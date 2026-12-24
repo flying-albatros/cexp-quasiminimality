@@ -194,6 +194,13 @@ for all N, with no further idea needed.
   points of X × W are **Zariski dense** for every free curve W and every x with X irreducible.
   As far as I could check this is a new case of EAC (dim π₁(V) = n − 1, n ≥ 3); it needs expert
   confirmation.
+* **Theorem Z_E.** In Theorem E's case, the solutions are exponentially close to an algebraic
+  family, because the end coordinate is about e^{−c|y|}. A defining equation of a proper
+  subvariety would then be exponentially small at the lattice points of an open cone, which an
+  algebraic function cannot be. So Theorem E's points are Zariski dense too.
+* **Theorem P′.** Combining these: for X × W (X an irreducible hypersurface of degree ≥ 2, W a
+  free curve), the exponential points are **Zariski dense**, i.e. EAC holds, outside an explicit
+  non-generic residue.
 * **It explains the disproof side.** Its Construction 7 (light cone: 6–7 solutions on every
   sheet t·(3,4,5), at the points where s₁³s₂⁴ = s₃⁵) is exactly K2 at a rational isotropic point.
   Its Construction 3 (y₁y₂y₃) is K2 on coordinate hyperplanes.
@@ -223,8 +230,10 @@ In order of what would unlock the most:
    * **a uniform Kronecker lemma** for the real loci where every leading root is purely
      imaginary. Done for products with a curve (§4.5). For general V it needs an
      intersection-theoretic version of the line lemma (`KRONECKER.md` §7);
-   * Zariski density in the complex-top-form case of Theorem E (its solutions converge to
-     punctures, so the limit-set argument of Theorem Z_K falls one dimension short).
+   * the residue of Theorem P′ for products with a curve (all puncture directions are zeros of
+     Φ_d; or a real hyperbolic Φ_d whose simple factors are rational hyperplanes with a
+     coincidence condition on Φ_{d−1});
+   * Theorem Z_E for higher-dimensional W (Theorem E_m), which should go through the same way.
 
    Both would imply generic EAC for the families Bays–Kirby 11.6 needs, hence the conjecture.
    The leading-term machinery of `proof_side/LEMMA_G.md` is the natural tool for the first.

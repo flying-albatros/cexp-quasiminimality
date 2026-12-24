@@ -1,7 +1,8 @@
 # The Kronecker mechanism: exponential points where the End–Rouché method is blind
 
 **Status.**
-* **Lemma R, Theorem K, Lemma H, Theorem P and Theorem Z_K** below are proved at paper level.
+* **Lemma R, Theorem K, Lemma H, Theorems P and P′, and Theorems Z_K and Z_E** below are proved
+  at paper level.
   They use only one-variable complex analysis (Rouché, the open mapping theorem), the structure
   of closed subgroups of ℂ, and elementary facts about hyperbolic polynomials. None of it is
   machine-checked.
@@ -9,8 +10,8 @@
   predicted solutions in both cases of Theorem K.
 * **What this settles.** For products X × W, with X a hypersurface and W a free curve, this note
   closes the "real loci" gap of `END_ROUCHE_GENERAL.md` §5 except for an explicit, non-generic
-  residue (Theorem P). Where Φ's top form is real, it gives *Zariski-dense* exponential points
-  (Theorem Z_K).
+  residue (Theorem P). With Theorem Z_E, which handles Theorem E's case, the exponential points
+  are in fact *Zariski dense* outside a slightly larger residue (Theorem P′).
 * **What it does not settle.** EAC for general V. §7 says what the same idea needs there.
 
 Notation is that of `PROP_D.md`:
@@ -235,9 +236,65 @@ For n ≥ 3, with Φ nonlinear and X × W of this kind, dim π₁(V) = n − 1. 
 proved EAC classes I know of (Brownawell–Masser: π₁ dominant; Mantova–Masser: dim π₁ = 1 or
 n = 2; Gallinaro: L × W). An expert should confirm this.
 
-Zariski density in the case of Theorem E (complex top forms) is **not** proved here: those
-solutions converge to punctures of W, and the limit-set argument then gives only dimension
-n − 2.
+### 5.1 Zariski density in the case of Theorem E
+
+The limit-set argument fails for Theorem E's solutions: they converge to punctures of W and give
+only dimension n − 2. A sharper invariant works. At |y| ≈ K the end coordinate is exponentially
+small, so the solutions are exponentially close to an *algebraic* family.
+
+> **Theorem Z_E.** Let X = {Φ = x} be irreducible, and let W be a curve with a puncture vector v
+> at which (⋆) of `PROP_D.md` holds. Then the exponential points of X × W are Zariski dense in
+> X × W.
+
+*Proof.*
+1. **Solutions on every lattice point of an open cone.**
+   * Roots persist (Rouché), and p_{tθ}(tω) = t^d p_θ(ω). So the set Θ of θ ∈ ℝⁿ for which
+     p_θ(ω) = Φ_d(vω + 2πiθ) has a root with Re ω < 0 is an open cone.
+   * Shrinking Θ, we may take that root to be a holomorphic branch ω₀(θ) of constant
+     multiplicity m.
+   * The proof of Theorem E is uniform for θ/|θ| in a compact subset of Θ. It needs only Kθ ∈ ℤⁿ.
+     So for **every** k ∈ ℤⁿ in a closed subcone Θ′ with |k| large, there is a solution
+     y(k) = v·w(k) + α + L(e^{w(k)}) + 2πik.
+   * Here w(k) = |k|·ω₀(k/|k|) + O(1). So the end coordinate u(k) = e^{w(k)} satisfies
+     |u(k)| ≤ e^{−c|k|}.
+2. **Exponentially close algebraic solutions.**
+   * Since |L(e^w)| = O(e^{−c|k|}), Rouché on a circle of radius e^{−c|k|/(2m)} gives a root w̃(k)
+     of the *polynomial* equation Φ(v·w̃ + α + 2πik) = x, with |w(k) − w̃(k)| = O(e^{−c′|k|}).
+   * So ỹ(k) := v·w̃(k) + α + 2πik ∈ X, and |y(k) − ỹ(k)| = O(e^{−c′|k|}).
+   * k ↦ w̃(k) is a branch of an algebraic function, holomorphic near the real cone Θ′.
+3. **A defining equation of a proper subvariety becomes exponentially small.**
+   * Let 𝒵 ⊊ X × W be closed, containing all the y(k), and let g ∈ ℂ[y, s^{±1}] vanish on 𝒵 but
+     not on X × W.
+   * Near the puncture, s = s(u), and on X × W we have g = Σ_{j≥j₀} g_j(y)·u^j. Here g_j ∈ ℂ[y],
+     and j₀ is the least j with g_j|_X ≢ 0.
+   * Cauchy estimates give |g_j(y)| ≤ C(1 + |y|)^D ρ^{−j}. So g(y(k), s(u(k))) = 0 forces
+     |g_{j₀}(y(k))| = O(|k|^D e^{−c|k|}), hence φ(k) := g_{j₀}(ỹ(k)) = O(e^{−c″|k|}).
+4. **An algebraic function cannot do that.**
+   * φ is algebraic over ℂ(k). If φ ≢ 0 on the branch, its minimal polynomial Σ aᵢ(k)Tⁱ has
+     a₀ ≢ 0, and |a₀(k)| ≤ |φ(k)|·poly(|k|), because φ has polynomial growth.
+   * In an open subcone where the top form of a₀ does not vanish, |a₀(k)| ≥ c|k|^{deg a₀} at
+     every lattice point. This contradicts step 3.
+   * So φ ≡ 0 near the real cone. The map (k, w̃) ↦ v·w̃ + α + 2πik is a submersion from
+     {Φ(v·w̃ + α + 2πik) = x} onto X. Hence g_{j₀} vanishes on an open subset of X, so on X:
+     a contradiction. ∎
+
+The same argument should apply to Theorem E_m (`END_ROUCHE_GENERAL.md`), whose end coordinates
+are also exponentially small. I have not written it out.
+
+> **Theorem P′ (Zariski density for products with a curve).** Let n ≥ 2, d ≥ 2, X = {Φ = x}
+> irreducible, and W a free curve. The exponential points of X × W are Zariski dense unless
+> (A) holds, or the following weakening (B₀) of (B) holds: in (B), drop the condition that s^q
+> omit e^{−κ_q}.
+
+*Proof.*
+* If Theorem E applies at some puncture, Theorem Z_E gives density.
+* Otherwise Φ_d is real hyperbolic, by Theorem P's proof.
+* A simple factor that is not a rational hyperplane gives density by the Corollary to
+  Theorem Z_K.
+* A rational simple factor with c/μ non-constant gives density by Theorem Z_K(ii). ∎
+
+In the remaining case, the solutions from K2 have limit set ℙ(q^⊥) × {s^q = e^{−κ_q}}, of
+dimension n − 2. Density there needs one more idea.
 
 ## 6. Agreement with the disproof side, and numerics
 
