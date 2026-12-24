@@ -321,6 +321,26 @@ for all N, with no further idea needed.
     product of divisors.
   * Degenerate contact.
 
+### 4.10 Eighth round: W not a complete intersection (`combined/RI_NONCI.md`)
+
+* **Theorem P (proved).** Call Σ′ *contact-good* if, for a.e. real linear image, a cone has a
+  submersive contact point with it. Then all stable sections Σ′ · Y(Δ_{j+1}) ⋯ Y(Δ_k) by
+  full-dimensional tropical hypersurfaces are good.
+  * Base cases: ℝⁿ, linear spaces, and every balanced codimension-2 fan (via `RI_DIM2.md`
+    Theorem B).
+  * Proof: mollified tropical current, Lemma J, a no-mass-at-0 estimate, translation of the
+    hypersurfaces, and the fan displacement rule.
+* **Corollary P.** Weak RI holds for W = W₂ ∩ t₃V(g₃) ∩ ⋯, with W₂ any codimension-2
+  subvariety and generic t_i. This includes linear spaces whose matroid is an iterated
+  truncation of a corank-2 matroid.
+* **Theorem AP.** Set-theoretic sections by degenerate tropical hypersurfaces are also good.
+  This covers products and gives a new proof of RB.
+* **Lemma Sub, Lemma Cyl.** Subspace and cylinder reductions.
+* **Correction to the first draft.** Hypersurfaces inside subtorus cosets do not have the
+  set-theoretic intersection as tropicalisation.
+* **Open.** Irreducible fans of codimension ≥ 3 outside this class, for example Bergman fans
+  of non-erectible matroids.
+
 ## 5. The combined open core
 
 In order of what would unlock the most:
@@ -351,7 +371,8 @@ In order of what would unlock the most:
      2 ≤ dim π₁(V) ≤ n/2 for complex X.
      * Weak form proved for dim π₁ = 2, in every n (`RI_DIM2.md`).
      * Weak form proved for every dim π₁ when W is a complete intersection (`RI_HIGHER.md`).
-     * Still open: degenerate contact, and dim π₁ ≥ 3 with W not a complete intersection. A
+     * Extended to W₂ ∩ generic hypersurfaces, with W₂ of codimension 2 (`RI_NONCI.md`).
+     * Still open: degenerate contact, and dim π₁ ≥ 3 with Trop W outside that class. A
        certified counterexample there would refute EAC;
    * for general V (`GENERAL_V.md` §8): mixed subgroups and non-transversal cases beyond
      Lemma H_e, the isolatedness (b′), Zariski density in the dense case, a Lemma R for general V,

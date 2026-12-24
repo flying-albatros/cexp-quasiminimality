@@ -27,6 +27,8 @@ complete intersection.
 * **Also (§4).** Weak RI holds for every Σ when C contains a complex linear subspace of dimension
   ≥ k/2. For dimension exactly k/2 this needs ℙ(C) smooth (hard Lefschetz).
 * **Open.** k ≥ 3 with W **not** a complete intersection, and the degenerate contact cases.
+  *Update:* `RI_NONCI.md` extends Theorem MA to W₂ ∩ (generic hypersurfaces) with W₂ of
+  codimension 2, and to degenerate Newton polytopes.
 
 All proofs here are written out on paper only and are not machine-checked. There are no new
 numerics this round.
@@ -176,7 +178,7 @@ support of a complete-intersection fan.
 
 ## 6. Next steps
 
-1. **Non-complete-intersection W for k ≥ 3.**
+1. **Non-complete-intersection W for k ≥ 3.** Partly done in `RI_NONCI.md`.
    * Find a positive closed current S with supp S ⊆ Re⁻¹(Σ) that can be built by Lemma J-type
      steps.
    * Alternatively, use a degeneration of W to a complete intersection that keeps

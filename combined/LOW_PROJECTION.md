@@ -20,7 +20,9 @@
   * For **dim π₁ ≥ 3**: weak RI is proved when W is a complete intersection with
     full-dimensional Newton polytopes, in every degree (`RI_HIGHER.md`, Theorem MA,
     potential theory).
-  * Open: degenerate contact, and dim π₁ ≥ 3 with W not a complete intersection.
+  * Extended (`RI_NONCI.md`) to W = W₂ ∩ generic hypersurfaces, with W₂ of codimension 2.
+  * Open: degenerate contact, and dim π₁ ≥ 3 with Trop W outside the class of
+    `RI_NONCI.md` §6.
 * **So EAC in this range comes down to Conjecture RI (§5).** If RI is false for one free rotund
   product, then EAC fails, and so does Zilber's conjecture ℂ_exp ≅ 𝔹 (not, by itself,
   quasiminimality).
