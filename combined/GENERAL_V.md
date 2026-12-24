@@ -294,6 +294,11 @@ Then check at y independently, with s = exp(y), at 30 digits.
 
 ## 8. Next steps
 
+*Update.* The range 2 ≤ dim π₁(V) ≤ n/2 is analysed in `LOW_PROJECTION.md`. For complex X it
+reduces to whether Re(C_X) meets the fibre fan (Theorem R), proved for odd degree in the top case
+(Theorem OD) and open in general (Conjecture RI).
+
+
 1. **The rest of §5** (e ≥ 2): mixed subgroups H, non-transversal intersections at infinity, and
    the isolatedness (b′).
 2. **Zariski density in the dense case**: a second-order form of Theorem Z_E.

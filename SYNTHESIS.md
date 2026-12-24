@@ -241,6 +241,37 @@ for all N, with no further idea needed.
   All 60 runs converged at 30 digits, with residuals ≤ 10⁻²², and the secondary prediction was
   accurate to O(|δ_⊥|/K).
 
+### 4.7 Fifth round: the range 2 ≤ dim π₁(V) ≤ n/2 (`combined/LOW_PROJECTION.md`, `num/realpart/`)
+
+* **Why it is different.** Here X = π₁(V) generically has no real directions at infinity
+  (C_X ∩ iℝⁿ = {0} on an open dense set of coefficients). So the Kronecker mechanism is
+  unavailable, and |Re y| ≥ (c − o(1))|y| on X.
+* **Lemma O and Theorem R (products).** Exponential points can escape only on the exponential
+  scale. As a result, X × W has infinitely many exponential points iff the real-part cone
+  Re(C_X) meets the relative interior of a maximal cone of Trop(W), up to non-degeneracy:
+  * if Re(C_X) ∩ Trop(W) = {0}, there are only finitely many;
+  * otherwise Theorem E_m gives infinitely many.
+
+  In this range, **EAC becomes a statement of real algebraic geometry.**
+* **Theorem RB.** Real parts of complex k-cones without real points meet every real subspace of
+  dimension ≥ n − k. The proof is a finite complex projection onto ℂ^k, hitting the imaginary
+  axis.
+* **Theorem OD.** If n = 2k, deg C_X is odd and C_X ∩ C̄_X = {0}, then Re(C_X) = ℝⁿ. The proof is
+  a parity count over the fixed points of ζ ↦ 2v − ζ̄. So EAC holds for X × W with W schön.
+* **Conjecture RI (open).** Re(C) meets every tropical fan of complementary dimension.
+  * RI implies EAC for complex products in this range.
+  * A counterexample to RI would give a free rotund product with finitely many exponential
+    points, refuting EAC and Zilber's conjecture, though not quasiminimality by itself.
+* **Evidence.** Even-degree cones genuinely leave gaps: Re(C) misses up to 94% of directions.
+  Still, no balanced fan avoided Re(C) in any test:
+  * 240 random fans on quadric cones;
+  * adversarially optimised fans (hits persist near "fold planes");
+  * 30 fans on pairs of complex quadrics, 20 on odd cubics, and 18 three-dimensional fans in ℂ⁵
+    with k = 2 < n/2.
+
+  An early apparent counterexample turned out to be a coarse-sampling artefact; that episode is
+  documented in the note's §6.
+
 ## 5. The combined open core
 
 In order of what would unlock the most:
@@ -267,6 +298,9 @@ In order of what would unlock the most:
      Φ_d; or a real hyperbolic Φ_d whose simple factors are rational hyperplanes with a
      coincidence condition on Φ_{d−1});
    * Theorem Z_E for higher-dimensional W (Theorem E_m), which should go through the same way;
+   * **Conjecture RI** (`LOW_PROJECTION.md` §5), which is the whole difficulty of the range
+     2 ≤ dim π₁(V) ≤ n/2 for complex X: prove it (even degree; k < n/2), or find a certified
+     counterexample, which would refute EAC;
    * for general V (`GENERAL_V.md` §8): mixed subgroups and non-transversal cases beyond
      Lemma H_e, the isolatedness (b′), Zariski density in the dense case, a Lemma R for general V,
      and removing the complete-intersection hypothesis.
