@@ -190,33 +190,32 @@ So in Bays–Kirby's reduction, the End–Rouché method leaves exactly two resi
 2. **Real loci.** A uniform Kronecker argument: when all leading roots are purely imaginary, the
    phases are dense in a torus and solutions are created rather than lost. This is the
    mechanism `disproof_side` observed in every real-degenerate construction (Rounds 5–6), and the
-   one Gallinaro made rigorous for L × W.
+   one Gallinaro made rigorous for L × W. **Done for products with a curve** in `KRONECKER.md`
+   (Theorems K and P); open for general V (that note, §7).
 
 Together, these two items would imply generic EAC for the families that Bays–Kirby 11.6 needs,
 and hence quasiminimality. They are the whole remaining difficulty on this route, and I claim
 neither. The new content here is that everything *else* on this route is now an explicit,
 rigorous criterion, confirmed numerically.
 
-## 7. A first step into the real loci: second-order End–Rouché (sketch, not checked)
+## 7. The real loci for products with a curve: superseded by `KRONECKER.md`
 
-Take the product case X × W with W a curve and X = {Φ = x}, and suppose (⋆) fails because every
-leading root is purely imaginary. Then Φ_d vanishes at some iξ with ξ ∈ ℝⁿ ∖ 0. Suppose further
-that iξ is a smooth point of Z(Φ_d), and put ℓ := ∇Φ_d(iξ).
+An earlier version of this section sketched a "second-order End–Rouché" for the case where every
+leading root is purely imaginary. It claimed to produce solutions when ℓ = ∇Φ_d(iξ) has
+ℝ-independent real and imaginary parts. **That sketch added nothing.** By Lemma R of
+`KRONECKER.md`:
+* at a puncture with Φ_d(v) ≠ 0, all leading roots are purely imaginary only if Φ_d is a complex
+  multiple of a real hyperbolic form;
+* then ℓ is a complex multiple of a real vector.
 
-**Ansatz.** Take y = K·iξ + η, with η on an end of the rotated curve exp⁻¹(e^{−iKξ}W) and
-|η| ≍ K′, where K′ → ∞ and K′²/K → 0. Then
+So whenever the sketch applied, Theorem E applied already.
 
-  Φ(y) − x = K^{d−1}·[ ℓ(η) + Φ_{d−1}(iξ) + O(K′²/K) + O(1/K) ].
+The genuine mechanism in the real loci is the Kronecker mechanism of `KRONECKER.md` (Theorem K).
+* Solutions sit on sheets p ≈ Kξ₀ along a real zero ξ₀ of Φ_d, with e^y in a *compact* part of W.
+  They are not at the ends.
+* They exist whenever ℓ·ℤⁿ is dense in a line (Corollary K1), or when a character of W takes a
+  specific value (Corollary K2).
 
-**Reduction.** At leading order this is the *linear* problem ℓ(η) = c on exp⁻¹(e^{−iKξ}W).
-* The rotation does not change the valuation vectors of the punctures.
-* Theorem E with d = 1 applies, uniformly in the rotation, provided ℓ(v) ≠ 0 and ℓ(ℝⁿ) = ℂ.
-
-So exponential points exist whenever Re ℓ and Im ℓ are ℝ-independent and ℓ(v) ≠ 0. The
-remaining real loci are then those where ∇Φ_d(iξ) ∈ i·ℝⁿ as well, for instance Φ with real
-coefficients.
-
-**Consistency check.** The light cone of `disproof_side` (Construction 7),
-Φ = y₁² + y₂² − y₃², has ℓ = 2i(ξ₁, ξ₂, −ξ₃) ∈ iℝ³. So it lies in that residual real locus. The
-numerics there found solutions through a different, lattice mechanism, with solutions on every
-far sheet. That mechanism is the Kronecker-type argument that item 2 of §6 asks for.
+That note's Theorem P reduces products with a curve to an explicit non-generic residue. Its
+Theorem Z_K gives Zariski density for real top forms. It also explains `disproof_side`
+Constructions 3 and 7.

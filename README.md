@@ -22,6 +22,8 @@ it and the other tried to refute it. It also adds new results that combine the t
 | `combined/num/end_rouche_check.py` | **New.** Numerical confirmation of Theorem E's predicted solutions |
 | `combined/END_ROUCHE_GENERAL.md` | **New (round 2).** End–Rouché for arbitrary V (Theorems GER, E_m), what transfers to Bays–Kirby's generic Γ-closedness, and the two residual classes |
 | `combined/num/ger_check.py` | **New (round 2).** Numerical check of GER: a non-product V, and the two-dimensional ends of Construction 8 |
+| `combined/KRONECKER.md` | **New (round 3).** The Kronecker mechanism: Lemma R (Theorem E's blind spot is exactly the real hyperbolic top forms), Theorem K, Theorem P (products with a curve, down to a non-generic residue), Theorem Z_K (Zariski-dense exponential points for real top forms) |
+| `combined/num/kronecker_check.py` | **New (round 3).** 50-digit check of Theorem K, both cases; output in `kronecker_check.out` |
 | `proof_side/` | The session that tried to prove the conjecture: WACP for N = 2 (`N2_WACP`, `LOCKING`, `BADPOINT`, `LEMMA_G`), the N ≥ 3 program (`NGEQ3`, `PINNING`), Theorem N (`PROOF_ATTEMPT`) |
 | `disproof_side/` | The session that tried to refute it: `REPORT.md`, `ATTEMPTS.md` (six rounds, Theorem B, Proposition D), numerical experiments in `num/` |
 | `lean/CexpQM/` | Lean files of the proof side (12) |

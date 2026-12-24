@@ -8,7 +8,7 @@ and neither does this combination. What the combination does:
   axioms only);
 * checks the two sessions against each other. They turn out to study the same mechanism from
   opposite sides, and each corrects the other in one place (§3);
-* adds three new pieces (§4):
+* adds new pieces (§4; the Kronecker mechanism of §4.5 is the strongest):
   1. a **rigorous** proof of a strengthened Proposition D (a case of exponential-algebraic
      closedness, EAC, not in the published lists I checked);
   2. a **machine-checked bridge** from no-escape (WACP) to countable/co-countable existential
@@ -167,8 +167,39 @@ for all N, with no further idea needed.
   2. real loci, needing a Kronecker-type argument, the mechanism the disproof side saw in every
      real-degenerate construction.
 
-  A second-order sketch (§7 of that note) already handles the part of class 2 where the gradient
-  at the imaginary root is non-real.
+  (An earlier "second-order" sketch for class 2 turned out to add nothing beyond Theorem E;
+  see §4.5.)
+
+### 4.5 Third round: the Kronecker mechanism (`combined/KRONECKER.md`, `num/kronecker_check.py`)
+
+* **Lemma R.** At a puncture direction v with Φ_d(v) ≠ 0, Theorem E fails exactly when
+  Φ_d = λR with R a *real form hyperbolic in direction v* (Gårding). So the blind spot of the
+  End–Rouché method is a classical class of polynomials, and such R have (n − 1)-dimensional real
+  zero sets.
+* **Theorem K (paper proof).** Take a real zero ξ₀ of Φ_d with ℓ = ∇Φ_d(ξ₀) ≠ 0. On the sheets
+  p ≈ Kξ₀ the equation linearises to ℓ·log s + Φ_{d−1}(ξ₀) = −2πi·ℓ·p. If the closure of ℓ·ℤⁿ
+  meets the image of ℓ·log s (on the universal cover of W) suitably, exponential points exist on
+  every far sheet, with e^y in a *compact* part of W.
+  * **K1 (dense case).** If ℓ·ℤⁿ is not discrete, this always holds for free W, by Kronecker plus
+    a connectivity lemma: ℓ·log s meets every line.
+  * **K2 (rational case).** If ℓ ∈ ℂ·ℚⁿ, it holds iff a character s^q of W takes one specific
+    value.
+* **Theorem P.** For X × W with X = {Φ = x} a hypersurface (d ≥ 2) and W a free curve,
+  exponential points exist for every x, except in two explicit non-generic residues:
+  * all puncture directions are zeros of Φ_d; or
+  * Φ_d is real hyperbolic, its simple factors are rational hyperplanes, and a coincidence
+    condition holds on Φ_{d−1} and on W.
+* **Theorem Z_K.** For real top forms with a simple factor that is not a rational hyperplane
+  (e.g. any irreducible indefinite real quadratic form, such as the light cone), the exponential
+  points of X × W are **Zariski dense** for every free curve W and every x with X irreducible.
+  As far as I could check this is a new case of EAC (dim π₁(V) = n − 1, n ≥ 3); it needs expert
+  confirmation.
+* **It explains the disproof side.** Its Construction 7 (light cone: 6–7 solutions on every
+  sheet t·(3,4,5), at the points where s₁³s₂⁴ = s₃⁵) is exactly K2 at a rational isotropic point.
+  Its Construction 3 (y₁y₂y₃) is K2 on coordinate hyperplanes.
+* **Numerics.** Both cases were checked at 50 digits: irrational isotropic directions of the
+  light cone (K1), and y₁y₂y₃ + lower terms (K2). From K = 1000 on, every case converged near the
+  predicted point, with |Φ(y) − x| ≤ 10⁻⁴¹ and an independent membership check of e^y in W.
 
 ## 5. The combined open core
 
@@ -190,7 +221,10 @@ In order of what would unlock the most:
    * **chart completeness**: for free rotund V, some asymptotic chart (exponential, logarithmic
      or bounded scale) has a non-degenerate leading system;
    * **a uniform Kronecker lemma** for the real loci where every leading root is purely
-     imaginary.
+     imaginary. Done for products with a curve (§4.5). For general V it needs an
+     intersection-theoretic version of the line lemma (`KRONECKER.md` §7);
+   * Zariski density in the complex-top-form case of Theorem E (its solutions converge to
+     punctures, so the limit-set argument of Theorem Z_K falls one dimension short).
 
    Both would imply generic EAC for the families Bays–Kirby 11.6 needs, hence the conjecture.
    The leading-term machinery of `proof_side/LEMMA_G.md` is the natural tool for the first.
