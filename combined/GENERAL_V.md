@@ -4,18 +4,23 @@
 * **Theorem GK and Corollaries GK1, GK2** are proved at paper level. They use the
   implicit-function / Rouché argument of `KRONECKER.md` in n variables. Nothing here is
   machine-checked.
-* **Theorem Z_GK1 (Zariski density)** and **Corollary D′_gen** are proved under hypotheses that
-  are stated explicitly.
+* **Theorem Z_GK1 (Zariski density)**, **Corollary D′_gen**, **Lemma H_e** and **Corollary GK3**
+  are proved under hypotheses that are stated explicitly. Lemma H_e relies on two published
+  results: Sturmfels–Tevelev on tropical pushforwards, and Bergman / Bieri–Groves on logarithmic
+  limit sets.
 * **Numerics** (`num/general_kronecker_check.py`, output in `general_kronecker_check.out`) confirm
-  the predictions on two non-product varieties whose fibres move with y: one with curve fibres
-  in ℂ³, and one with surface fibres in ℂ⁵.
+  the predictions on three non-product varieties whose fibres move with y: curve fibres in ℂ³,
+  surface fibres in ℂ⁵ (dense case), and surface fibres in ℂ⁴ over a real X (amoeba–plane case).
 * **What this gives.**
   * For V with dim π₁(V) = n − 1 (curve fibres), the product theory carries over in both
     regimes: real directions at infinity (Kronecker) and none (exponential scale).
   * For dim π₁(V) ≥ (n + 1)/2, existence follows in the "dense" case, which is the generic case
     whenever X has real directions at infinity.
-* **What it does not give.** The case 2 ≤ dim π₁(V) ≤ n/2 without such structure. The
-  "intermediate" cases reduce to an amoeba-intersection problem (§5) that I could not solve.
+  * For e ≥ 2 and real X, an amoeba–plane lemma (Lemma H_e, §5) gives the needed intersection
+    under a transversality condition at infinity.
+* **What it does not give.** The case 2 ≤ dim π₁(V) ≤ n/2 in general: mixed real/complex
+  structure, non-transversal tropical intersections, and an isolatedness condition (§5) remain
+  open.
 
 ## 1. Setting: V near a real direction at infinity looks like a product
 
@@ -155,29 +160,75 @@ fibre. This parallels the product theory, but the transfer is not complete:
 * Lemma R's "only real hyperbolic forms are blind" has no proved analogue yet;
 * Theorem Z_E's density argument has not yet been transferred.
 
-## 5. The intermediate cases (e ≥ 2): an amoeba problem
+## 5. The real case (e ≥ 2): an amoeba–plane lemma
 
 When H is neither discrete nor all of ℂ^e, condition (c) is a real intersection problem. The
 basic example is real X: then L is real up to row scalars, and H lies in a real e-dimensional
 subspace.
 
-Take L real, Lℤⁿ dense in ℝ^e, and write c′ := Re c. Then (c) splits into two parts:
+Take L real (after dividing rows by scalars), Lℤⁿ dense in ℝ^e, and write c′ := Re c. Then (c)
+splits into two parts:
 * the imaginary part, L·arg τ + 2πLδ = −Im c, which can always be solved for δ ∈ ℝⁿ;
 * the real part, **L·log|τ| = −c′**.
 
-So exponential points exist if the **amoeba** Log|T₁(ξ₀)| ⊆ ℝⁿ meets the affine subspace
-{u : Lu = −c′}, of complementary dimension n − e, at an étale point.
-* For e = 1 this is exactly Lemma H. Amoebas of curves are connected and unbounded in balanced
-  directions on both sides of every hyperplane.
-* For e ≥ 2, I conjecture that the amoeba of an e-dimensional T₁ meets every translate of a
-  linear (n − e)-plane E whenever the tropical stable intersection Trop(T₁)·E is nonzero. This
-  holds for the tropical limit; the question is whether it survives at finite scale. I have not
-  found it in the literature on amoebas (Henriques' higher convexity concerns a different
-  statement) and could not prove it.
-* When L is rational, the condition becomes T₁(ξ₀) ∩ (a coset of a codimension-e subtorus) ≠ ∅.
-  This is an algebraic intersection, nonempty for generic cosets when the tropical intersection
-  number is nonzero. Here the multiplicative half of **rotundity** of V is exactly what
-  should enter.
+So the question is whether the **amoeba** Log|T₁| ⊆ ℝⁿ meets the affine subspace
+{u : Lu = −c′}, of complementary dimension n − e.
+* For e = 1 this is Lemma H.
+* For e ≥ 2, the answer is yes under a transversality condition at infinity.
+
+> **Lemma H_e (amoeba–plane).** Let T₁ ⊆ (ℂ^×)ⁿ be irreducible of dimension e. Let
+> G: ℝⁿ → ℝ^e be real-linear and onto, with E := ker G. Suppose:
+>   (i) Trop(T₁) ∩ E = {0}; and
+>   (ii) some maximal cone σ of Trop(T₁) has span(σ) ∩ E = {0}.
+> Then G∘Log|·|: T₁ → ℝ^e is **onto**. Every translate of E meets the amoeba of T₁.
+
+*Proof.*
+1. **Rational G.** Suppose E is a rational subspace, let S be the subtorus with Log|S| = E, and
+   let χ: (ℂ^×)ⁿ → (ℂ^×)ⁿ/S ≅ (ℂ^×)^e. Then G∘Log|·| = Ḡ∘Log|χ(·)| for an invertible Ḡ.
+   * Consider the pushforward of the tropical fan, (π_E)_*[Trop T₁]. Its weights are positive
+     sums of lattice indices. By (ii) it is nonzero, so it is a positive multiple of [ℝ^e].
+   * By Sturmfels–Tevelev (*Elimination theory for tropical varieties*, Thm 1.1), this
+     pushforward equals deg(χ|_{T₁})·[Trop χ(T₁)]. So χ|_{T₁} is dominant, and its image
+     contains a dense Zariski-open O ⊆ (ℂ^×)^e.
+   * The real torus {w : Log|w| = Ḡ^{−1}c} is Zariski dense in (ℂ^×)^e: a Laurent polynomial
+     vanishing on a product of circles is zero. So it meets O. That gives τ ∈ T₁ with
+     G Log|τ| = c.
+2. **Irrational G.** Conditions (i) and (ii) are open in E. So take rational G_m → G satisfying
+   them, and τ_m ∈ T₁ with G_m Log|τ_m| = c.
+   * If |Log|τ_m|| → ∞ along a subsequence, the directions Log|τ_m|/|Log|τ_m|| accumulate at a
+     point w of the logarithmic limit set. By Bergman and Bieri–Groves (see Maclagan–Sturmfels
+     §1.4), this set is Trop(T₁) ∩ S^{n−1}.
+   * But G w = lim (c + (G − G_m)Log|τ_m|)/|Log|τ_m|| = 0, contradicting (i).
+   * So τ_m stays in a compact subset of T₁, and a limit point τ* satisfies G Log|τ*| = c. ∎
+
+For e = 1, (i) says G·v_P ≠ 0 for every puncture, and (ii) is automatic. Lemma H needed neither.
+For e ≥ 2, (i) and (ii) hold for a generic (n − e)-plane E, since Trop(T₁) is a finite union of
+e-dimensional cones.
+
+> **Corollary GK3 (real case).** Let L = ΛG with Λ invertible diagonal, G real, Gℤⁿ dense in
+> ℝ^e, and suppose ker G satisfies (i) and (ii) for T₁(ξ₀). Then condition (c) of Theorem GK
+> holds at some τ₀ ∈ T₁(ξ₀). If moreover τ₀ is isolated in its h-fibre (b′), V has infinitely
+> many exponential points.
+
+Theorem GK only needs isolated zeros: multivariable Rouché works with positive local degree. So
+(b′) can replace (b). I have **not** proved (b′) in general.
+* h is generically finite here: near the end of T₁ along the cone σ of (ii), G∘dlog is
+  injective.
+* So (b′) fails only if the whole real e-dimensional set {G Log|τ| = −c′} lies in the proper
+  analytic set of positive-dimensional h-fibres.
+* For generic data it does not.
+
+**The rational case.** If L is rational (H discrete), (c) asks for a point of T₁(ξ₀) with
+χ(τ) = w*, where χ is the character map and w* = e^{−Λ^{−1}c} is a specific point. By step 1, χ is
+dominant under (ii). So this holds unless w* lies in a proper Zariski-closed subset of
+(ℂ^×)^e. That is a coincidence condition, as in Corollary K2. This is where the multiplicative
+half of **rotundity** enters: (ii) is a tropical form of "T₁ meets cosets of complementary
+subtori".
+
+**What is still open for e ≥ 2:**
+* mixed subgroups H (part real, part complex);
+* failures of (i), where Trop(T₁) meets ker G;
+* the isolatedness (b′).
 
 ## 6. What this means for the Bays–Kirby route
 
@@ -194,6 +245,7 @@ Status by e = n − dim π₁(V):
 * **e = 1**: GK1 and D′_gen, as in §4. Residue: discrete real directions with coincidences, and
   degenerate limit fibres.
 * **e ≥ 2, n ≥ 2e + 1, complex X with real directions at infinity**: GK2 (existence only).
+* **e ≥ 2, real X**: GK3, via Lemma H_e (existence, under (i), (ii) and (b′)).
 * **e ≥ 2 otherwise**: GER on higher-dimensional cones, where the orthant sign condition is no
   longer automatic, and the amoeba problem of §5. Mantova–Masser settle dim π₁(V) = 1. The range
   2 ≤ dim π₁(V) ≤ n/2 remains the core difficulty.
@@ -222,7 +274,17 @@ Then check at y independently, with s = exp(y), at 30 digits.
 * random complex coefficients, seed 7;
 * the limit fibre is a surface.
 
+**Example C** (e = 2, n = 4, real X):
+* two real quadrics through an irrational real direction ξ₀, with complex lower-order terms;
+* two fibre equations of y-degree 1, with random complex coefficients (seed 11);
+* L is real, so closure(Lℤ⁴) = ℝ² is not all of ℂ². The amoeba–plane intersection
+  L Log|τ| = −Re c on the limit surface is found by Gauss–Newton. Lemma H_e guarantees it
+  exists; (i) and (ii) hold for this generic plane.
+
 **Results.** See `general_kronecker_check.out`.
+* Example C: all 12 runs converged (2 amoeba–plane points, 2 values of x, 3 K ranges). Residuals
+  are ≤ 10⁻²⁵ and the Kronecker mismatch in ℝ² is ε ≈ 10⁻². |τ* − τ(σ₁)|·K/|δ_⊥| lies between
+  3.5 and 11, except for one pre-asymptotic run at K ≈ 740, where it is 41.
 * All 48 runs converged: ξ₀ at two angles (A), two starting points each, three values of x (A)
   or two (B), three K ranges each. The effective K ranged from about 2·10² to 2.5·10⁴.
 * Residuals at the exponential point are ≤ 10⁻²² relative to K^{degree}.
@@ -232,8 +294,8 @@ Then check at y independently, with s = exp(y), at 30 digits.
 
 ## 8. Next steps
 
-1. **The amoeba–plane conjecture of §5** (e ≥ 2). It is the precise analogue of Lemma H that
-   general V needs.
+1. **The rest of §5** (e ≥ 2): mixed subgroups H, non-transversal intersections at infinity, and
+   the isolatedness (b′).
 2. **Zariski density in the dense case**: a second-order form of Theorem Z_E.
 3. **A Lemma R for general V.** Characterise the V for which GER fails on every exponential cone;
    for products these are exactly the real hyperbolic top forms.

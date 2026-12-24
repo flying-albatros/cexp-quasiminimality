@@ -224,14 +224,22 @@ for all N, with no further idea needed.
 * **Dense case (GK2).** If Lℤⁿ is dense in ℂ^e, which needs n ≥ 2e + 1 and is generic for
   complex X with real directions at infinity, every point of the limit fibre works. So existence
   holds for such V with dim π₁(V) ≥ (n + 1)/2.
-* **What remains for general V.** For e ≥ 2 with real or intermediate structure, the condition
-  becomes an **amoeba–plane intersection problem**. It is the precise analogue of Lemma H, and is
-  stated as a conjecture. In the rational case it becomes torus-coset intersection, where the
-  multiplicative half of rotundity enters. Zariski density in the dense case is also open.
-* **Numerics.** Two non-product varieties whose fibres move with y: curve fibres in ℂ³ with a
-  light-cone X, outside every proved EAC class; and surface fibres in ℂ⁵ in the dense case. All
-  48 runs converged at 30 digits, residuals ≤ 10⁻²², and the secondary prediction was accurate to
-  O(|δ_⊥|/K).
+* **Real X with e ≥ 2: Lemma H_e (amoeba–plane).** If Trop(T₁) meets E = ker G only at 0, and
+  some maximal cone is transverse to E, then every translate of E meets the amoeba of T₁. The
+  proof uses rational approximation, Sturmfels–Tevelev pushforwards, Zariski density of real
+  tori, and Bergman's logarithmic limit sets to exclude escape. Corollary GK3 then gives
+  exponential points, under an isolatedness condition (b′) that is generic but not proved in
+  general.
+* **What remains for general V.** Mixed real/complex subgroups H, non-transversal tropical
+  intersections, (b′), and Zariski density in the dense case. In the rational case the condition
+  becomes torus-coset intersection, where the multiplicative half of rotundity enters.
+* **Numerics.** Three non-product varieties whose fibres move with y:
+  * curve fibres in ℂ³ with a light-cone X, outside every proved EAC class;
+  * surface fibres in ℂ⁵, in the dense case;
+  * surface fibres in ℂ⁴ over a real X, in the amoeba–plane case.
+
+  All 60 runs converged at 30 digits, with residuals ≤ 10⁻²², and the secondary prediction was
+  accurate to O(|δ_⊥|/K).
 
 ## 5. The combined open core
 
@@ -259,8 +267,9 @@ In order of what would unlock the most:
      Φ_d; or a real hyperbolic Φ_d whose simple factors are rational hyperplanes with a
      coincidence condition on Φ_{d−1});
    * Theorem Z_E for higher-dimensional W (Theorem E_m), which should go through the same way;
-   * for general V (`GENERAL_V.md` §8): the amoeba–plane conjecture, Zariski density in the
-     dense case, a Lemma R for general V, and removing the complete-intersection hypothesis.
+   * for general V (`GENERAL_V.md` §8): mixed subgroups and non-transversal cases beyond
+     Lemma H_e, the isolatedness (b′), Zariski density in the dense case, a Lemma R for general V,
+     and removing the complete-intersection hypothesis.
 
    Both would imply generic EAC for the families Bays–Kirby 11.6 needs, hence the conjecture.
    The leading-term machinery of `proof_side/LEMMA_G.md` is the natural tool for the first.

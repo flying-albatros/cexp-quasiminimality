@@ -188,6 +188,92 @@ def example_B(x, seed=7):
     return dict(n=n, e=2, xi0=xi0, L=L, c=c, tau_of=tau_of, F=F)
 
 
+# ---------------- Example C ----------------
+def example_C(x, seed=11):
+    """e = 2, n = 4, REAL X (real quadrics through a real direction xi0): L is real, so
+    closure(L Z^4) = R^2 is not all of C^2. The secondary condition splits into
+    Re: L log|tau| = -Re c on the limit fibre (an amoeba-plane intersection, Lemma H_e), and
+    Im: solved by the lattice (Kronecker in R^2)."""
+    rng = np.random.default_rng(seed)
+    n = 4
+    rc = lambda *sh: rng.normal(size=sh) + 1j * rng.normal(size=sh)
+    xi0n = rng.normal(size=n); xi0n /= np.linalg.norm(xi0n)
+    xi0 = [mp.mpf(v) for v in xi0n]
+    Q = [rng.normal(size=(n, n)) for _ in range(2)]
+    Q = [(q + q.T) / 2 for q in Q]
+    a = [rc(n) for _ in range(2)]
+    b = rc(2)
+    B = rc(2, n, n)
+    beta = rc(2, n)
+    C = rc(2, n)
+    gam = rc(2)
+    Qm = [[[mp.mpf(q[i, j]) for j in range(n)] for i in range(n)] for q in Q]
+    quad = lambda q, y: sum(q[i][j] * y[i] * y[j] for i in range(n) for j in range(n))
+    qx = [quad(q, xi0) for q in Qm]
+    xx = sum(v * v for v in xi0)
+    L = [[2 * sum(Qm[k][i][j] * xi0[j] for j in range(n)) - 2 * qx[k] * xi0[i] / xx
+          for i in range(n)] for k in range(2)]
+    c = [sum(mp.mpc(a[k][i]) * xi0[i] for i in range(n)) for k in range(2)]
+    M = mp.matrix([[sum(xi0[i] * mp.mpc(B[j][i][l]) for i in range(n)) for l in range(n)]
+                   for j in range(2)])
+    m = mp.matrix([sum(xi0[i] * mp.mpc(beta[j][i]) for i in range(n)) for j in range(2)])
+    tau_of = affine_param(M, m, [2, 3])
+
+    def F(y, s, K):
+        yy = sum(v * v for v in y)
+        Phis = [quad(Qm[k], y) - qx[k] * yy / xx
+                + sum(mp.mpc(a[k][i]) * y[i] for i in range(n)) + mp.mpc(b[k]) - x[k]
+                for k in range(2)]
+        Gs = [sum(y[i] * (sum(mp.mpc(B[j][i][l]) * s[l] for l in range(n)) - mp.mpc(beta[j][i]))
+                  for i in range(n))
+              + sum(mp.mpc(C[j][l]) * s[l] for l in range(n)) - mp.mpc(gam[j]) for j in range(2)]
+        return [v / K ** 2 for v in Phis] + [v / K for v in Gs]
+    return dict(n=n, e=2, xi0=xi0, L=L, c=c, tau_of=tau_of, F=F)
+
+
+def sigma0_C(ex, how_many=2, seed=0):
+    """points of the limit fibre on the amoeba-plane intersection  L log|tau| = -Re c
+    (two real equations on a complex surface): random sampling, then minimum-norm
+    Gauss-Newton in the four real coordinates of sigma."""
+    tau_of, L, c = ex['tau_of'], ex['L'], ex['c']
+    def resid(z):
+        t = tau_of([mp.mpc(z[0], z[1]), mp.mpc(z[2], z[3])])
+        return mp.matrix([sum(L[k][i] * mp.log(abs(t[i])) for i in range(4)) + mp.re(c[k])
+                          for k in range(2)]), t
+    rng = np.random.default_rng(seed)
+    starts = []
+    for _ in range(3000):
+        z = list(rng.normal(size=4) * 2)
+        try:
+            r, t = resid(z)
+        except (ValueError, ZeroDivisionError):
+            continue
+        if min(abs(w) for w in t) > 0.05:
+            starts.append((float(mp.norm(r)), z))
+    starts.sort(key=lambda q: q[0])
+    out = []
+    for _, z in starts[:30]:
+        z = mp.matrix([mp.mpf(v) for v in z])
+        for _ in range(60):
+            r, t = resid(z)
+            if mp.norm(r) < mp.mpf(10) ** -25:
+                break
+            h = mp.mpf(10) ** -12
+            J = mp.matrix(2, 4)
+            for q in range(4):
+                dz = z.copy(); dz[q] += h
+                J[:, q] = (resid(dz)[0] - r) / h
+            z = z - J.T * mp.lu_solve(J * J.T, r)
+        r, t = resid(z)
+        if mp.norm(r) < mp.mpf(10) ** -20 and min(abs(w) for w in t) > 0.05 and max(abs(w) for w in t) < 50:
+            s0 = [mp.mpc(z[0], z[1]), mp.mpc(z[2], z[3])]
+            if all(max(abs(a - b) for a, b in zip(s0, o)) > 0.3 for o in out):
+                out.append(s0)
+        if len(out) >= how_many:
+            break
+    return out
+
+
 def fmt(r):
     if not r['ok']:
         return f"K={r['K']}: FAIL ({r['why']})"
@@ -196,7 +282,27 @@ def fmt(r):
             f"(x K/|d_perp|: {r['dfull'] * r['Keff'] / max(r['dperp'], 1e-9):.2f})")
 
 
+def main_C():
+    print("Example C: e = 2, n = 4, real X (amoeba-plane case), surface fibres")
+    for x in [(0, 0), (mp.mpc(3, 1), -2)]:
+        exC = example_C(x)
+        s0s = sigma0_C(exC)
+        if not s0s:
+            print("  no amoeba-plane point found")
+        for s0 in s0s:
+            t = exC['tau_of'](s0)
+            reh = [float(sum(exC['L'][k][i] * mp.log(abs(t[i])) for i in range(4)) + mp.re(exC['c'][k]))
+                   for k in range(2)]
+            print(f"  x={tuple(complex(v) for v in x)}, sigma0={[complex(v) for v in s0]}, "
+                  f"Re h(tau0)={reh}")
+            print("    " + "; ".join(fmt(run(exC, K, s0, T=4000)) for K in [100, 1000, 10000]))
+
+
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "C":
+        main_C()
+        sys.exit()
     print("Example A: e = 1, n = 3, non-product V with moving curve fibres (light-cone X)")
     for a in [mp.mpf(1), mp.mpf('2.3')]:
         exA = example_A(a, 0)
@@ -213,3 +319,4 @@ if __name__ == "__main__":
             print(f"  x={tuple(complex(v) for v in x)}, sigma0={[complex(v) for v in s0]}, "
                   f"min|tau0|={float(min(abs(v) for v in t)):.2f}")
             print("    " + "; ".join(fmt(run(exB, K, s0, T=20000)) for K in [100, 1000, 10000]))
+    main_C()
