@@ -23,6 +23,8 @@ it and the other tried to refute it. It also adds new results that combine the t
 | `combined/END_ROUCHE_GENERAL.md` | **New (round 2).** End–Rouché for arbitrary V (Theorems GER, E_m), what transfers to Bays–Kirby's generic Γ-closedness, and the two residual classes |
 | `combined/num/ger_check.py` | **New (round 2).** Numerical check of GER: a non-product V, and the two-dimensional ends of Construction 8 |
 | `combined/KRONECKER.md` | **New (round 3).** The Kronecker mechanism: Lemma R (Theorem E's blind spot is exactly the real hyperbolic top forms), Theorem K, Theorem P (products with a curve, down to a non-generic residue), Theorems Z_K, Z_E and P′ (Zariski-dense exponential points, i.e. EAC, for products with a curve outside an explicit residue) |
+| `combined/GENERAL_V.md` | **New (round 4).** General varieties: Theorem GK (reduction to the limit fibre at a real direction at infinity), curve fibres (GK1, D′_gen, Z_GK1), the dense case (GK2), the amoeba–plane problem for e ≥ 2 |
+| `combined/num/general_kronecker_check.py` | **New (round 4).** 30-digit check of Theorem GK on two non-product V with moving fibres (n = 3 and n = 5); output in `general_kronecker_check.out` |
 | `combined/num/kronecker_check.py` | **New (round 3).** 50-digit check of Theorem K, both cases; output in `kronecker_check.out` |
 | `proof_side/` | The session that tried to prove the conjecture: WACP for N = 2 (`N2_WACP`, `LOCKING`, `BADPOINT`, `LEMMA_G`), the N ≥ 3 program (`NGEQ3`, `PINNING`), Theorem N (`PROOF_ATTEMPT`) |
 | `disproof_side/` | The session that tried to refute it: `REPORT.md`, `ATTEMPTS.md` (six rounds, Theorem B, Proposition D), numerical experiments in `num/` |

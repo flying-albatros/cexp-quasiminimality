@@ -208,6 +208,31 @@ for all N, with no further idea needed.
   light cone (K1), and y₁y₂y₃ + lower terms (K2). From K = 1000 on, every case converged near the
   predicted point, with |Φ(y) − x| ≤ 10⁻⁴¹ and an independent membership check of e^y in W.
 
+### 4.6 Fourth round: general varieties (`combined/GENERAL_V.md`, `num/general_kronecker_check.py`)
+
+* **Theorem GK (paper proof).** Let V = Z(Φ₁..Φ_e, G_{e+1}..G_n) with Φ_k ∈ ℂ[y], and let ξ₀ be
+  a real direction at infinity of X = π₁(V). Then near the sheets 2πiKξ₀, V behaves like a
+  product of X's tangent data at infinity with the **limit fibre** T₁(ξ₀) = {G^top(ξ₀, τ) = 0}.
+  * The secondary equations L(log τ + 2πiδ) + c = 0 have constant coefficients, by Euler.
+  * Exponential points exist whenever h = L log τ + c on T₁(ξ₀) meets −2πi·closure(Lℤⁿ) at an
+    étale point.
+* **Curve fibres (dim π₁(V) = n − 1).**
+  * GK1: if X has a real direction at infinity, Lemma H applies to the limit fibre.
+  * D′_gen: if X has no real direction at infinity, the sign condition of the exponential-scale
+    theorem is automatic.
+  * Theorem Z_GK1 gives Zariski density for real top forms.
+* **Dense case (GK2).** If Lℤⁿ is dense in ℂ^e, which needs n ≥ 2e + 1 and is generic for
+  complex X with real directions at infinity, every point of the limit fibre works. So existence
+  holds for such V with dim π₁(V) ≥ (n + 1)/2.
+* **What remains for general V.** For e ≥ 2 with real or intermediate structure, the condition
+  becomes an **amoeba–plane intersection problem**. It is the precise analogue of Lemma H, and is
+  stated as a conjecture. In the rational case it becomes torus-coset intersection, where the
+  multiplicative half of rotundity enters. Zariski density in the dense case is also open.
+* **Numerics.** Two non-product varieties whose fibres move with y: curve fibres in ℂ³ with a
+  light-cone X, outside every proved EAC class; and surface fibres in ℂ⁵ in the dense case. All
+  48 runs converged at 30 digits, residuals ≤ 10⁻²², and the secondary prediction was accurate to
+  O(|δ_⊥|/K).
+
 ## 5. The combined open core
 
 In order of what would unlock the most:
@@ -233,7 +258,9 @@ In order of what would unlock the most:
    * the residue of Theorem P′ for products with a curve (all puncture directions are zeros of
      Φ_d; or a real hyperbolic Φ_d whose simple factors are rational hyperplanes with a
      coincidence condition on Φ_{d−1});
-   * Theorem Z_E for higher-dimensional W (Theorem E_m), which should go through the same way.
+   * Theorem Z_E for higher-dimensional W (Theorem E_m), which should go through the same way;
+   * for general V (`GENERAL_V.md` §8): the amoeba–plane conjecture, Zariski density in the
+     dense case, a Lemma R for general V, and removing the complete-intersection hypothesis.
 
    Both would imply generic EAC for the families Bays–Kirby 11.6 needs, hence the conjecture.
    The leading-term machinery of `proof_side/LEMMA_G.md` is the natural tool for the first.

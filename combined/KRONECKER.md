@@ -325,7 +325,15 @@ dimension n − 2. Density there needs one more idea.
   * **Failures.** All Newton failures occurred at K = 10, or at K = 100 with x = 1000. These are
     pre-asymptotic: the error term is O((1 + |x|)/K).
 
-## 7. Towards general V
+## 7. Towards general V (carried out in `GENERAL_V.md`)
+
+*Update.* The program below is carried out in `GENERAL_V.md`.
+* Theorem GK reduces any complete-intersection V to its limit fibre T₁(ξ₀) at a real direction
+  at infinity. There, X's linearised equations have **constant** coefficients, by Euler.
+* Lemma H then applies verbatim when the fibres are curves.
+* The remaining e ≥ 2 question is the amoeba–plane problem of that note's §5.
+
+The original sketch follows.
 
 The proof of Theorem K uses three things:
 1. a **degenerate bounded-scale leading system**: the σ = 0 system of `END_ROUCHE_GENERAL.md`,
