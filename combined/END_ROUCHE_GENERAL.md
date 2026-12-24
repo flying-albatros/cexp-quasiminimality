@@ -1,0 +1,222 @@
+# The End–Rouché method in general: a sufficient criterion for exponential points
+
+**Status, stated plainly.**
+* **Theorem GER and Theorem E_m.** These extend Theorem E (`PROP_D.md`) from products with a
+  curve to arbitrary varieties V. The proofs are complete at paper level, using standard facts:
+  Puiseux/toric charts at infinity, and Rouché's theorem for holomorphic maps ℂ^m → ℂ^m. They
+  are not machine-checked.
+* **What genericity transfers to Bays–Kirby's setting** (§5) is proved. What it does *not*
+  transfer is stated exactly.
+* **Numerics** (`combined/num/ger_check.py`): solutions appear exactly where predicted, including
+  `disproof_side`'s Construction 8, which lies outside every proved case of EAC.
+* **No new case of the conjecture follows.** The method gives exponential points for large and
+  explicit classes of V. Reducing *all* of EAC to it needs two inputs that I could not supply
+  (§6).
+
+---
+
+## 1. Setting
+
+V ⊆ ℂⁿ × (ℂ^×)ⁿ, with coordinates (y, s), is cut out (near the end considered) by
+G₁, …, G_n ∈ ℂ[y, s^{±1}]. An exponential point is y ∈ ℂⁿ with G(y, e^y) = 0.
+
+**Ends.** Let σ = cone(v₁, …, v_m) be a unimodular cone (0 ≤ m ≤ n). Complete v₁, …, v_m to a
+ℤ-basis (v₁, …, v_m, e₁, …, e_{n−m}), and write V = [v₁ … v_m] and E = [e₁ … e_{n−m}]. Change
+torus coordinates to s = u^V τ^E, with u ∈ (ℂ^×)^m and τ ∈ (ℂ^×)^{n−m}. Call σ **regular for
+G** if each G_j = u^{b_j}·Ĝ_j with Ĝ_j polynomial in u and Ĝ_j(y, 0, τ) ≢ 0.
+
+The **leading system on σ** is
+
+  L_j(ζ, τ) := top-y-degree part of Ĝ_j(y, 0, τ), evaluated at y = ζ,   j = 1, …, n,
+
+and we evaluate it at ζ = Vω + 2πiθ, with ω ∈ ℂ^m and θ ∈ ℝⁿ.
+
+## 2. The theorem
+
+> **Theorem GER (General End–Rouché).** Let σ be regular for G, and let θ ∈ ℝⁿ. Suppose the
+> system
+>
+>   L_j(Vω + 2πiθ, τ) = 0   (j = 1, …, n),   in (ω, τ) ∈ ℂ^m × (ℂ^×)^{n−m},
+>
+> has an isolated solution (ω₀, τ₀) with all Re ω₀,ᵢ < 0. Then Z(G) has infinitely many
+> exponential points. They lie near y = K(Vω₀ + 2πiθ) + E·log τ₀ for all large K (θ rational,
+> K a multiple of its denominator), with e^y → τ₀ in the τ-coordinates and y/K converging at
+> rate O(1/K).
+
+**Proof.**
+* **Rational, integral θ.** Isolated zeros of holomorphic maps persist under small
+  perturbations (multivariable Rouché). So we may take θ rational. Each Lⱼ is homogeneous of
+  degree dⱼ in y, so (ω, θ) ↦ (Dω, Dθ) rescales the system, and we may take θ ∈ ℤⁿ.
+* **The ansatz.** For K ∈ ℕ, (ω, τ) near (ω₀, τ₀) and a holomorphic branch of log τ, put
+  y := K(Vω + 2πiθ) + E log τ. Since Kθ ∈ ℤⁿ, we get e^y = u^V τ^E with u = e^{Kω}. So
+  G(y, e^y) = 0 is a system in (ω, τ).
+* **Size of the u-terms.** On a small closed ball B around (ω₀, τ₀) we have Re ωᵢ ≤ −c < 0, so
+  |u| ≤ e^{−cK}. Since Ĝⱼ is polynomial in u, Ĝⱼ(y, u, τ) = Ĝⱼ(y, 0, τ) + O(e^{−cK}·poly(K)).
+* **Rescaled limit.** Expanding by y-degree,
+  K^{−dⱼ} Ĝⱼ(y, u, τ) = Lⱼ(Vω + 2πiθ, τ) + O(1/K),
+  uniformly on B.
+* **Rouché.** Rouché's theorem for holomorphic maps (Aizenberg–Yuzhakov, *Integral
+  representations and residues*, §2; Lloyd, *Degree Theory*, Ch. 1) then gives a zero
+  (ω_K, τ_K) ∈ B for all large K.
+* **Conclusion.** The points y_K are exponential points of Z(G), and |y_K| ≍ K, so infinitely
+  many of them are distinct. ∎
+
+**Symmetry.** Each Lⱼ is homogeneous in y, so (ω, θ) ↦ (−ω, −θ) maps solutions to solutions. So
+"all Re ω₀,ᵢ < 0" may be replaced by "all Re ω₀,ᵢ > 0". For m = 1 the sign condition is just
+**ω₀ ∉ iℝ**.
+
+## 3. Special cases
+
+**(a) σ = 0: imaginary directions only.**
+* *The criterion.* The leading system is G_j^{top}(2πiθ, τ) = 0 in τ ∈ (ℂ^×)ⁿ, and there is no
+  sign condition. By Bernstein–Kushnirenko, it has isolated solutions for coefficients outside a
+  proper Zariski-closed set whenever the y-top-degree s-supports have positive mixed volume.
+* *Checked numerically.* Example 1 of `ger_check.py` (a non-product V) confirms this: e^y → τ₀
+  at rate 1/K on the sheet K·θ.
+* *Honest limitation.* An isolated solution for generic θ forces the projection π₁: V → ℂⁿ_y
+  to be dominant, so case (a) only reaches the Brownawell–Masser class (dim π₁(V) = n), where
+  EAC is already known. It adds explicit asymptotics there, not new cases.
+
+**(b) Products with a curve, m = 1:** Theorem E of `PROP_D.md`.
+
+**(c) Products with dim W = m: Theorem E_m.**
+
+> **Theorem E_m.** Let X = {Φ₁ = x₁, …, Φ_m = x_m} ⊆ ℂⁿ, and let W ⊆ (ℂ^×)ⁿ be irreducible of
+> dimension m. Suppose W has a **regular end** along a unimodular cone σ: a point p of a toric
+> compactification W̄ lying in the orbit O_σ, where W̄ is smooth and transversal to O_σ. If for
+> some θ ∈ ℝⁿ the top-form system
+>
+>   Φ_{j,top}(Vω + 2πiθ) = 0   (j = 1, …, m),   ω ∈ ℂ^m,
+>
+> has an isolated root ω₀ with Re ω₀ in an open orthant (all coordinates negative, or all
+> positive), then X × W has infinitely many exponential points for **every** x ∈ ℂ^m.
+
+*Proof.* Transversality makes W̄ near p a graph τ = g(u). This gives the explicit family
+y(w, k) = Vw + E log g(e^w) + 2πik ∈ exp⁻¹(W). Then apply the proof of GER to the m equations
+Φⱼ(y) = xⱼ, in ω alone. ∎
+
+* **Where regular ends exist.** For schön W (Tevelev 2007, Hacking 2008), every maximal cone of
+  a unimodular tropical fan gives regular ends. This includes linear spaces and generic complete
+  intersections.
+* **The geometric criterion.** The hypothesis holds if the real-part map Re: Z(Φ_top) → ℝⁿ hits
+  ±relint σ at a point where it is a submersion.
+  * If 2(n − m) ≥ n and this map is onto ℝⁿ, every maximal cone of every Trop(W) qualifies, so
+    X × W has exponential points for all W with regular ends.
+  * Example: n = 2, m = 1, Φ_top = y₁² + y₂², where Re(Z) = ℝ².
+* **Checked numerically.** Example 2 of `ger_check.py` is `disproof_side` Construction 8:
+  * n = 4, m = 2, W = {a·s = 1, b·s = 1} (a linear space, hence schön),
+    X = {y₁y₂ + y₃y₄ = x, y₁² − y₂y₃ + y₄ = 0}.
+  * On the flag cones (e₁, e₁+e₂), (e₁, e₁+e₄), (e₂, e₂+e₁) and (e₄, e₄+e₁) the criterion holds.
+  * For x ∈ {0, 25 + 40i, −100}, Newton started at the predicted point converges to an
+    exponential point, with |y/K − ζ₀| ≈ 1.5/K and residuals 10⁻¹⁸ to 10⁻³⁰.
+  * The other eight flag cones had no root in the open orthant for |θᵢ| ≤ 3, so the criterion
+    is a genuine restriction, not automatic.
+
+**(d) Non-product V in the open region** (2 ≤ dim π₁(V) ≤ n − 1). Here one needs cones with
+m ≥ n − dim π₁(V). GER applies verbatim. The leading system couples the y-top forms with the
+initial forms in τ.
+
+## 4. Zariski density
+
+For Bays–Kirby one needs exponential points that are Zariski-dense in V, not just infinitely
+many.
+
+> **Proposition Z.** In the situation of GER, suppose the set of θ for which the leading system
+> has an isolated solution with the sign condition contains an open subset of ℝⁿ. Suppose also
+> that the resulting branch θ ↦ (ω₀(θ), τ₀(θ)) is algebraic with complexification of dimension
+> n − 1 after projectivising. Then the exponential points of V are Zariski-dense in V (for V
+> irreducible and equal to the relevant component of Z(G)).
+
+*Proof.*
+* Let Z ⊊ V be a proper subvariety. Its points at infinity in this chart (limits of
+  ([y], u, τ) as K → ∞) form a set of dimension ≤ dim Z − 1 ≤ n − 2.
+* The limits ([Vω₀(θ) + 2πiθ], τ₀(θ)) of our exponential points, over an open set of real θ,
+  are Zariski-dense in an (n − 1)-dimensional set. This is because real points are Zariski-dense
+  in complex space, and the branch is a generically finite algebraic correspondence.
+* So not all the exponential points can lie in Z. ∎
+
+## 5. Transfer to Bays–Kirby's setting
+
+Bays–Kirby, Thm 11.6 (checked in arXiv:1512.04262): ℂ_exp is quasiminimal if it is
+**generically Γ-closed over some countable K** (Def. 11.1). That definition only asks for
+Zariski-dense exponential points on V where:
+* V is a component of the fibre W_α of a K-definable family W → P;
+* α is an exponential point, linearly independent over Γ(K);
+* and α is therefore a **generic point of P = Loc(α/K)**.
+
+The criterion of GER splits into two kinds of conditions:
+* **Zariski-open conditions, defined over K.** The end σ is regular, and the leading system has
+  an isolated solution for θ in a dense Zariski-open set of ℂⁿ. If these hold for the generic
+  fibre, they hold on a nonempty K-Zariski-open subset of P, hence **at α**. Real θ are
+  Zariski-dense in ℂⁿ, so a real θ is available.
+* **The real sign condition** (Re ω₀ in an open orthant). This is semialgebraic. A K-generic α
+  *can* lie on the real locus where it fails. For example, the coefficients of the fibre can be
+  real when α is real.
+
+> **Proposition T (what transfers).** Let W → P be K-definable, and suppose the leading system
+> on a regular ray end (m = 1) of the generic fibre has an isolated root that is not identically
+> purely imaginary in θ. Then for every α ∈ P outside a proper real-analytic subset R ⊂ P, every
+> component of W_α carrying that end has infinitely many exponential points, and Zariski-dense
+> ones under the hypotheses of Proposition Z. R is the set of α at which the root lies on iℝ for
+> all real θ.
+
+So in Bays–Kirby's reduction, the End–Rouché method leaves exactly two residual classes:
+1. **Degenerate families**: at the generic fibre, every regular end has a leading system without
+   isolated solutions. This is a Zariski-closed, structural condition.
+   * Example: Φ = y₁y₂y₃ with W a line (`disproof_side` Construction 3). Every leading system
+     there has only imaginary roots or vanishes identically, yet numerics find solutions coming
+     from next-order terms.
+2. **Real loci**: the sign condition fails at α.
+   * Example: L × W with L defined over ℝ. Here the roots are purely imaginary, and Gallinaro's
+     Kronecker-type argument is what produces the solutions.
+   * Example: y·e^y = 1 (n = 1). On the ray v = −1 the leading root ω = 2πiθ lies on iℝ, at the
+     edge of the exponential-scale chart. The actual solutions live on the logarithmic scale
+     Re y ≈ −log|y|, which the two-scale ansatz y = Kζ + O(1) cannot see.
+
+## 6. What a full proof of EAC along these lines would need
+
+1. **Multi-scale charts.** Replace the two-scale ansatz by the full set of asymptotic charts of
+   (y, e^y)-space:
+   * exponential scale (the cones σ above);
+   * logarithmic scale, Re y = q·log|y| with q ∈ ℚ;
+   * bounded scale.
+
+   These are exactly the walls and corners of `proof_side/LEMMA_G.md`, there with units
+   h = x^k E^l: there they serve *no escape*, here *existence*. A "chart completeness" statement
+   would say that for free rotund V, some chart has a non-degenerate leading system. That would
+   settle residual class 1. It is the existence counterpart of the proof side's Lemma G / Speed
+   Lemma, and I conjecture it holds (with rotundity providing the non-degeneracy). I have not
+   proved it.
+2. **Real loci.** A uniform Kronecker argument: when all leading roots are purely imaginary, the
+   phases are dense in a torus and solutions are created rather than lost. This is the
+   mechanism `disproof_side` observed in every real-degenerate construction (Rounds 5–6), and the
+   one Gallinaro made rigorous for L × W.
+
+Together, these two items would imply generic EAC for the families that Bays–Kirby 11.6 needs,
+and hence quasiminimality. They are the whole remaining difficulty on this route, and I claim
+neither. The new content here is that everything *else* on this route is now an explicit,
+rigorous criterion, confirmed numerically.
+
+## 7. A first step into the real loci: second-order End–Rouché (sketch, not checked)
+
+Take the product case X × W with W a curve and X = {Φ = x}, and suppose (⋆) fails because every
+leading root is purely imaginary. Then Φ_d vanishes at some iξ with ξ ∈ ℝⁿ ∖ 0. Suppose further
+that iξ is a smooth point of Z(Φ_d), and put ℓ := ∇Φ_d(iξ).
+
+**Ansatz.** Take y = K·iξ + η, with η on an end of the rotated curve exp⁻¹(e^{−iKξ}W) and
+|η| ≍ K′, where K′ → ∞ and K′²/K → 0. Then
+
+  Φ(y) − x = K^{d−1}·[ ℓ(η) + Φ_{d−1}(iξ) + O(K′²/K) + O(1/K) ].
+
+**Reduction.** At leading order this is the *linear* problem ℓ(η) = c on exp⁻¹(e^{−iKξ}W).
+* The rotation does not change the valuation vectors of the punctures.
+* Theorem E with d = 1 applies, uniformly in the rotation, provided ℓ(v) ≠ 0 and ℓ(ℝⁿ) = ℂ.
+
+So exponential points exist whenever Re ℓ and Im ℓ are ℝ-independent and ℓ(v) ≠ 0. The
+remaining real loci are then those where ∇Φ_d(iξ) ∈ i·ℝⁿ as well, for instance Φ with real
+coefficients.
+
+**Consistency check.** The light cone of `disproof_side` (Construction 7),
+Φ = y₁² + y₂² − y₃², has ℓ = 2i(ξ₁, ξ₂, −ξ₃) ∈ iℝ³. So it lies in that residual real locus. The
+numerics there found solutions through a different, lattice mechanism, with solutions on every
+far sheet. That mechanism is the Kronecker-type argument that item 2 of §6 asks for.

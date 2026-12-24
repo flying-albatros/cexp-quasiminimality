@@ -1,1 +1,52 @@
-# cexp-quasiminimality
+# Quasiminimality of ℂ_exp: combined workspace
+
+This workspace merges two research sessions on Zilber's quasiminimality conjecture: every
+subset of ℂ definable in (ℂ; +, ·, exp) is countable or co-countable. One session tried to prove
+it and the other tried to refute it. It also adds new results that combine the two.
+
+**The conjecture is still open. Nothing here proves or refutes it.**
+
+**Start with [`SYNTHESIS.md`](SYNTHESIS.md).** It has:
+* the status of every result, by level of verification;
+* how the two sessions' findings match up;
+* what is new here;
+* the combined open core.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `SYNTHESIS.md` | Combined findings, cross-checks, new results, open core, next steps |
+| `combined/PROP_D.md` | **New.** Theorem E (End–Rouché): a rigorous proof of a strengthened Proposition D, a case of exponential-algebraic closedness |
+| `combined/BRIDGE.md` | **New.** No escape (WACP) ⇒ countable/co-countable existential sets, with corollaries for the one-variable fragment |
+| `combined/num/end_rouche_check.py` | **New.** Numerical confirmation of Theorem E's predicted solutions |
+| `combined/END_ROUCHE_GENERAL.md` | **New (round 2).** End–Rouché for arbitrary V (Theorems GER, E_m), what transfers to Bays–Kirby's generic Γ-closedness, and the two residual classes |
+| `combined/num/ger_check.py` | **New (round 2).** Numerical check of GER: a non-product V, and the two-dimensional ends of Construction 8 |
+| `proof_side/` | The session that tried to prove the conjecture: WACP for N = 2 (`N2_WACP`, `LOCKING`, `BADPOINT`, `LEMMA_G`), the N ≥ 3 program (`NGEQ3`, `PINNING`), Theorem N (`PROOF_ATTEMPT`) |
+| `disproof_side/` | The session that tried to refute it: `REPORT.md`, `ATTEMPTS.md` (six rounds, Theorem B, Proposition D), numerical experiments in `num/` |
+| `lean/CexpQM/` | Lean files of the proof side (12) |
+| `lean/CExp/` | Lean files of the disproof side (5) |
+| `lean/Combined/` | **New.** `Continuation.lean` (path continuation) and `Bridge.lean` (no escape ⇒ co-countable projection) |
+
+## Building the Lean project
+
+Toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib commit `ee8bf71`, the same as both sessions.
+
+```
+cd lean
+lake exe cache get
+lake build          # builds CexpQM, CExp and Combined
+```
+
+Everything builds with no `sorry`. Every main theorem depends only on `propext`,
+`Classical.choice` and `Quot.sound`.
+
+## Provenance
+
+Both sessions' files existed only in their own (ephemeral) containers and were never pushed. They
+were rebuilt here by replaying, in order, every file write, edit and patch script recorded in the
+two transcripts.
+* One `sed` edit that the replay missed (in `CexpQM/Assembly.lean`) was re-applied by hand.
+* All 17 Lean files then compile unchanged, which checks the replay.
+* Scratch files outside the two project folders (paper downloads, axiom-check stubs) were not
+  carried over.

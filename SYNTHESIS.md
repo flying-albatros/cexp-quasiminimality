@@ -1,0 +1,208 @@
+# Quasiminimality of ℂ_exp: combined findings of the two sessions, and the next steps
+
+**Bottom line.** Zilber's conjecture is still **open**. Neither session proved or disproved it,
+and neither does this combination. What the combination does:
+
+* merges both sessions' work, reconstructed from their transcripts, into one project whose Lean
+  files build together (`lean/`: 17 files from the sessions plus 2 new ones, no `sorry`, standard
+  axioms only);
+* checks the two sessions against each other. They turn out to study the same mechanism from
+  opposite sides, and each corrects the other in one place (§3);
+* adds three new pieces (§4):
+  1. a **rigorous** proof of a strengthened Proposition D (a case of exponential-algebraic
+     closedness, EAC, not in the published lists I checked);
+  2. a **machine-checked bridge** from no-escape (WACP) to countable/co-countable existential
+     sets;
+  3. a **conditional theorem**: if the proof side's N = 2 argument holds, the disproof side's
+     "residual one-variable loophole" closes at depth 1.
+* states the combined open core and the most promising next steps (§5–§6).
+
+Provenance. `proof_side/` is the session asked to prove the conjecture. `disproof_side/` is the
+session asked to refute it. Both were rebuilt by replaying every file write and edit recorded in
+their transcripts. The fact that all their Lean files compile unchanged is a check on the
+replay. One `sed` edit that the replay missed was re-applied by hand.
+
+---
+
+## 1. The two routes to the conjecture, and where each session worked
+
+| Route | Statement | Session |
+|---|---|---|
+| **Wilkie** (Model Theory 3, 2024) | WACP for all N ⇒ quasiminimal. WACP: along generic segments, non-singular solution branches of exponential systems in N unknowns cannot escape to ∞ | proof side: N = 2 chain, N ≥ 3 program |
+| **Bays–Kirby** (ANT 2018) | (almost) EAC ⇒ quasiminimal. EAC: free rotund V ⊆ ℂⁿ × (ℂ^×)ⁿ have exponential points | disproof side: any refutation must break EAC uncountably often; its constructions all target the open EAC region |
+| Fragments | particular formula shapes are countable or co-countable | both sides |
+
+## 2. Status ledger: everything from both sessions, by level of verification
+
+**L** = machine-checked in Lean, no `sorry`, axioms only `propext`, `Classical.choice`,
+`Quot.sound`. **P** = paper proof, unrefereed. **S** = sketch. **N** = numerical evidence only.
+The originating session is marked [proof] or [disproof]; this session's additions are marked
+[new].
+
+### Fragments of the conjecture
+
+| Result | Level | Where |
+|---|---|---|
+| Quantifier-free definable sets are countable or co-countable | L (both, independently) | `CexpQM.qf_definable_coCount`, `CExp.countableOrCocountable_of_isQF` |
+| ∀ȳ (t₁ = t₂) is countable or co-countable | L (both) | `CexpQM.forall_atomic_coCount`, `CExp.countableOrCocountable_forall_eq` |
+| Boxall: ∃ȳ t = 0 | L, from Henson–Rubel as a hypothesis | `CexpQM.boxall` |
+| **Theorem B** [disproof]: ∃y (F₁ = … = F_k = 0), one variable, any terms, any number of equations. Unconditional, via Ax + Boxall | P (proof re-checked in this session; it holds, including the rescaling needed when the eliminated exponent has coefficient ≠ ±1) | `disproof_side/ATTEMPTS.md` Round 2 |
+| **Theorem N** [proof]: ∃y ψ with arbitrary quantifier-free ψ, each disjunct having an anchor that is polynomial in x, polynomial in y, or an exponential polynomial | L for the core (Borel as a hypothesis for (a)), P otherwise | `proof_side/PROOF_ATTEMPT.md`, `CexpQM/Components.lean` |
+| Theorems B2, C [disproof]: polynomial exponents plus an inequation; an inequation no faster than the equations | S (need a uniform Ax–Schanuel and Cartan / Ru–Stoll) | `ATTEMPTS.md` Rounds 2–3 |
+| Quantifiers over ℤ inside formulas (exponential-linear in k) | P | `ATTEMPTS.md` Round 6 |
+| ℂ_exp is not minimal (ℤ is ∅-definable) | L | `CExp.not_minimal` |
+| Refutation criteria: definable ℝ, iℝ, S¹, half-plane, disc, conjugation, √, log branch, fundamental domain, open sets, a definable injection ℂ² → ℂ | L | `CExp/Basic.lean`, `Choice.lean`, `Injection.lean` |
+| Shape of an existential witness: U ∪ N with ∂U uncountable, so uncountably many escape points | L (steps 4–6), P (steps 1–3) | `CExp/Shape.lean` |
+
+### Wilkie route (WACP)
+
+| Result | Level | Where |
+|---|---|---|
+| WACP N = 1 | published (Wilkie), plus a new short speed proof [proof] (P) | `LOCKING.md` §2 |
+| Speed criterion, confinement, Assembly over walls, shift lemma, log-transcendence | L | `CexpQM/Speed`, `Confinement`, `Link`, `Assembly`, `ShiftLemma`, `LogTranscendence` |
+| **WACP N = 2** [proof] | P/S: conditional on Steps 1–3 (valuation arguments), Lemma G (toroidal asymptotics, written out), and the β = 1 residue case | `N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md` |
+| N ≥ 3 program [proof]: potential form, frozen-value lemma, tight gluing on moving cluster centres | L (abstract pieces), P (frozen-value lemma), open (Cluster Speed Hypothesis) | `NGEQ3.md`, `PINNING.md`, `CexpQM/Potential`, `Pinning`, `MovingCenter` |
+| **Bridge**: WACP(f) ⇒ E(f, Q) is ∅ or co-countable [new] | L (core), P (analytic inputs) | `combined/BRIDGE.md`, `lean/Combined/` |
+
+### Bays–Kirby route (EAC)
+
+| Result | Level | Where |
+|---|---|---|
+| Map of the open EAC region: n ≥ 3, 2 ≤ dim π₁ ≤ n − 1, not L × W | literature | `disproof_side/REPORT.md` §2 |
+| Eight counterexample constructions, each failing at an *end* | N + P | `ATTEMPTS.md` Rounds 5–6 |
+| **Theorem E / D′** [new]: {Φ = x} × W, with W any curve and Φ satisfying (⋆) (e.g. Φ_d(iξ) ≠ 0 on ℝⁿ ∖ 0), has infinitely many exponential points for every x | P (complete), N | `combined/PROP_D.md` |
+
+## 3. Cross-checks: the two sessions see the same mechanism
+
+The disproof side's diagnosis of why every counterexample failed (`ATTEMPTS.md`, "The common
+mechanism") lines up point by point with the proof side's Lemma G / Speed Lemma picture.
+
+| Disproof side (EAC, existence) | Proof side (WACP, no escape) |
+|---|---|
+| Solutions leave compacta only through an **end** of the solution space, governed by an initial (tropical) system | Asymptotic charts at infinity: **walls and corners** of a toric compactification, with initial forms on each (`LEMMA_G.md` §§2–5) |
+| Escape needs the initial system to degenerate. Complex-analytic degenerations (rational frequencies, vanishing coefficients) occur for countably many x | Degeneration of leading coefficients is the zero set of a nonzero Θ ∈ E₀[P]. Genericity, Θ(P(r)) ≠ 0, excludes it (`LEMMA_G.md` §1) |
+| Measured escape rates toward a degenerate parameter: \|y\| ~ 1/dist (rational frequency), \|y\| ~ log 1/ε (vanishing coefficient) | The non-generic escape example x′/x ≈ −λ₁′/(λ₁ − 1) (`BADPOINT.md` §6): blow-up at a special parameter, with the same type of rate |
+| Real-analytic degenerations (ℝ-relations among frequencies) can occur on uncountable sets, but Kronecker density *creates* solutions there | **Consistent, no gap.** In Wilkie's normal form the frequencies are integers. An x-dependent frequency like e^{xy} becomes an extra unknown w = xy, and ℝ-relations turn into slopes and arguments on the *solution* side, which the walls handle. Genericity is only ever needed for complex-algebraic non-vanishing |
+| Light cone and Proposition D: infinitely many solutions on far lattice sheets | Pinning: discrete pinned sets spaced about 2π/\|l\| on walls (`PINNING.md` §4) |
+| `Shape.lean`: a witness has uncountably many escape points | WACP: no escape along generic segments. **The bridge (§4.2) makes these one statement** |
+
+**Corrections found by crossing the two sessions.**
+
+1. *Proof side, `N2_WACP.md` §5*: "even a complete WACP(N = 2) gives no class of formulas for
+   which quasiminimality follows". This is too pessimistic. WACP(N) gives every existential set
+   defined by a non-singular N-system (Bridge Theorem), and every one-variable formula of
+   exponential complexity N − 1 (Corollary 2). The remark is right only about the full conjecture
+   through Wilkie's Theorem 1.
+2. *Disproof side, Proposition D*: the sketch's step "solution count locally constant in x,
+   positive for large \|x\|" is not meaningful. Under its own hypotheses the count is infinite for
+   every x, and Φ need not be proper on exp⁻¹(W). Example: Φ = y₁² + y₂², W = {s₁ + s₂ = 1}
+   (`PROP_D.md` §4). The conclusion is true, and is now proved by a different argument (§4.1).
+3. *Theorem B* (disproof side), re-checked: correct. The elimination step needs the rescaling
+   z ↦ z/N when the eliminated exponent has coefficient ≠ ±1. The setup mentions this but the
+   proof does not, so it should be made explicit.
+
+## 4. New in this session
+
+### 4.1 Theorem E (End–Rouché): a rigorous existence theorem in the open EAC region
+
+`combined/PROP_D.md`. Exponential points of {Φ = x} × W are parametrised along an end of W by
+y = v·w + α + L(e^w) + 2πik. Rescaling w = Kω, k = Kθ turns Φ(y) = x into
+p_θ(ω) + O(1/K) = 0, where p_θ(ω) = Φ_d(vω + 2πiθ). Rouché then gives a solution for every large
+K, provided p_θ has a zero in the left half-plane, and that holds under (⋆).
+* Under the disproof side's hypothesis Φ_d(iξ) ≠ 0, the symmetry p_{−θ}(ω) = ±p_θ(−ω) gives (⋆)
+  for any curve W, free or not.
+* Numerically confirmed: solutions sit exactly where predicted, w/K → ω₀ with error ≈ 1.36/K,
+  residuals 10⁻³⁵ (`combined/num/end_rouche_check.py`).
+* For n ≥ 3 this is in the region the survey lists as open. It is not among the proved cases I
+  checked (Aslanyan–Gallinaro §3; Mantova–Masser Thms 1.1–1.2), but the method is elementary
+  and an expert should confirm novelty.
+
+### 4.2 The bridge: WACP ⇒ countable/co-countable (Lean core)
+
+`combined/BRIDGE.md` and `lean/Combined/`.
+* `Combined.lift_exists`: path continuation. A lift through non-singular solutions that never
+  escapes, with no bad points over the path, exists on all of [0, 1].
+* `Combined.proj_compl_subset_of_noEscape`: combined with the proof side's
+  `CexpQM.compl_subset_of_segment`, this gives π(G)ᶜ ⊆ N, with N countable.
+
+So WACP(f) implies that {x : ∃w (f = 0 ∧ J ≠ 0 ∧ Q ≠ 0)} is ∅ or co-countable.
+
+### 4.3 The combined conditional theorem
+
+> If the proof side's N = 2 argument is correct, then {x : ∃y ψ(x, y)} is countable or
+> co-countable for **every** quantifier-free ψ of exponential complexity ≤ 1. That covers one
+> genuinely new exponential besides eˣ and eʸ, such as e^{xy}, e^{y²} or e^{e^y}, with any
+> equations and inequations.
+
+This is BRIDGE.md Corollary 2 with N = 2. It closes the disproof side's residual one-variable
+loophole (iterated exponents plus an inequation) at depth 1. It also extends the proof side's
+Theorem N to nested anchors. More generally, the whole one-variable fragment follows from WACP
+for all N, with no further idea needed.
+
+### 4.4 Second round: the End–Rouché method for arbitrary V, and what Bays–Kirby needs
+
+`combined/END_ROUCHE_GENERAL.md`, numerics in `combined/num/ger_check.py`.
+
+* **Theorem GER (paper proof).** For any V and any unimodular cone σ that is regular for V's
+  equations, an isolated solution of the leading system on σ with the sign condition gives
+  infinitely many exponential points. The leading system consists of the y-top forms at
+  Vω + 2πiθ, coupled with the initial forms in the orbit coordinates τ. The points sit at the
+  predicted positions.
+  * It contains Theorem E (σ a ray, products with a curve).
+  * It contains Theorem E_m: products with dim W = m, at regular ends; for schön W these exist on
+    every maximal cone.
+* **The criterion is real, and not automatic.** In the disproof side's Construction 8 (outside
+  every proved EAC case), it holds on 4 of the 12 flag cones of Trop(W). On each of those 4,
+  Newton started at the predicted point finds exponential points for every x tested, with
+  |y/K − ζ₀| ≈ 1.5/K. On the other 8 there is no admissible root for |θᵢ| ≤ 3.
+* **Honest limitation.** The σ = 0 case (imaginary directions only) needs π₁ to be dominant, so
+  on its own it stays inside the known Brownawell–Masser class.
+* **Bays–Kirby transfer.** Theorem 11.6 (generic Γ-closedness over a countable K) needs EAC only
+  at K-generic points of K-definable families. All the Zariski-open parts of the criterion hold
+  there automatically. Only the real sign condition does not transfer. So, on this route, the
+  conjecture comes down to two residual classes:
+  1. families that are degenerate on every regular end. Here the multi-scale charts are needed,
+     and they are exactly the walls and corners of the proof side's Lemma G, used for existence
+     instead of no escape;
+  2. real loci, needing a Kronecker-type argument, the mechanism the disproof side saw in every
+     real-degenerate construction.
+
+  A second-order sketch (§7 of that note) already handles the part of class 2 where the gradient
+  at the imaginary root is non-real.
+
+## 5. The combined open core
+
+In order of what would unlock the most:
+
+1. **Verify the N = 2 chain** (`proof_side/`). The least-checked parts are:
+   * Steps 1–3 of `N2_WACP.md` (property 1, which uses Wilkie's (A)/(B) lemma and weak
+     Schanuel);
+   * the β = 1 residue case of the wall Speed Lemma;
+   * the referee questions in `BADPOINT.md` §7.
+
+   With the bridge, verifying the chain would give §4.3 at once.
+2. **WACP for N ≥ 3**: the Cluster Speed Hypothesis (`PINNING.md` §6) and the arithmetic inputs
+   (special convergence for N ≥ 3, where the ε-trick fails). This, for all N, is equivalent in
+   strength to the conjecture by Wilkie's theorems.
+3. **The Reduction Lemma** (`BRIDGE.md` §4): reduce several quantified variables to non-singular
+   square systems *without* adding unknowns. It is partly argued; the staged case is open.
+4. **EAC side** (after §4.4). The two residual classes of `END_ROUCHE_GENERAL.md` §5:
+   * **chart completeness**: for free rotund V, some asymptotic chart (exponential, logarithmic
+     or bounded scale) has a non-degenerate leading system;
+   * **a uniform Kronecker lemma** for the real loci where every leading root is purely
+     imaginary.
+
+   Both would imply generic EAC for the families Bays–Kirby 11.6 needs, hence the conjecture.
+   The leading-term machinery of `proof_side/LEMMA_G.md` is the natural tool for the first.
+
+## 6. Suggested next sessions
+
+* *Referee pass on the N = 2 chain.* Re-derive `N2_WACP.md` Steps 1–3 against the text of Wilkie
+  arXiv:2306.14562, and attack `BADPOINT.md` §7's questions numerically. The disproof side's
+  numerical infrastructure in `disproof_side/num/` adapts directly: track N = 2 branches along
+  generic segments and measure |x′/x| outside the excluded discs.
+* *Theorem E in higher dimension.* Write the regular-end parametrisation for dim W = 2. Test it
+  on `ATTEMPTS.md` Construction 8, where the numerics found solutions for all 57 targets.
+* *Lean.* Formalise the one-variable reduction (Corollary 2's triangular Jacobian) on top of
+  `Combined.Bridge`, so that "WACP(N) ⇒ one-variable fragment of complexity N − 1" is
+  machine-checked modulo WACP and the implicit function theorem.
