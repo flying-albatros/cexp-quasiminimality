@@ -341,6 +341,23 @@ for all N, with no further idea needed.
 * **Open.** Irreducible fans of codimension ≥ 3 outside this class, for example Bergman fans
   of non-erectible matroids.
 
+### 4.11 Ninth round: matroid fans (`combined/RI_NONCI.md` §7)
+
+* **Lemma E.** A degenerate polytope Δ can be used in Theorem P if it is positive on the
+  partial product. The test is that cone(Σ ∩ U_Δ) contains no line. The result is then the
+  stable intersection.
+* **Lemma M.** The simplex Δ_A is positive on B(N) iff A spans N. The proof is by exact covers
+  by flats.
+* **Proposition Q.**
+  * Modifications along principal modular cuts are hypersurface sections by simplices.
+    Positivity holds iff the extension is free, which is the truncation case.
+  * Non-principal cuts (union-flat case) admit no convex modification function.
+* **Proposition T.** In corank 3, M is a truncation iff the ≥ 3-point lines of M* are disjoint
+  or concurrent.
+* **Smallest open case.** M_△, the dual of a triangle with three side points (7 points, top
+  case), with explicit exponential equations. It is not reachable through matroid fans; other
+  routes are open.
+
 ## 5. The combined open core
 
 In order of what would unlock the most:
