@@ -358,6 +358,27 @@ for all N, with no further idea needed.
   case), with explicit exponential equations. It is not reachable through matroid fans; other
   routes are open.
 
+### 4.12 Tenth round: weak RI for B(M_△) (`combined/RI_NONCI.md` §8)
+
+* **Theorem P♯ (proved).** Positivity can be dropped. It suffices that the zero set Z of
+  h_Δ − ℓ on Σ′ lies in the target fan. Then either Re(AC) meets Z, or u is an exhaustion on
+  supp S and Theorem P goes through.
+* **Corollary M.** For corank 3, B(M) is good whenever some element v is a principal extension
+  of M∖v. The reason is that Z lies on the graph of the modification function, which is inside
+  B(M).
+* **Weak RI for B(M_△).** Take v = a vertex of the triangle. So for W the linear space with
+  matroid M_△ and any 3-dimensional X without real asymptotic points, Lemma O never applies to
+  X × W.
+* **Checks.**
+  * The modular cut is principal.
+  * The displacement-selected cones and the zero set lie in B(M_△).
+  * The set-theoretic intersection does not.
+  * Among all 81 candidate matroids N, none gives a positive polytope.
+* **Still open.**
+  * Strong contact for B(M_△).
+  * Corank-3 matroids with no principal element.
+  * Corank ≥ 4.
+
 ## 5. The combined open core
 
 In order of what would unlock the most:
@@ -388,7 +409,8 @@ In order of what would unlock the most:
      2 ≤ dim π₁(V) ≤ n/2 for complex X.
      * Weak form proved for dim π₁ = 2, in every n (`RI_DIM2.md`).
      * Weak form proved for every dim π₁ when W is a complete intersection (`RI_HIGHER.md`).
-     * Extended to W₂ ∩ generic hypersurfaces, with W₂ of codimension 2 (`RI_NONCI.md`).
+     * Extended to W₂ ∩ generic hypersurfaces, with W₂ of codimension 2, and to corank-3 matroids
+       with a principal element, including M_△ (`RI_NONCI.md` §8).
      * Still open: degenerate contact, and dim π₁ ≥ 3 with Trop W outside that class. A
        certified counterexample there would refute EAC;
    * for general V (`GENERAL_V.md` §8): mixed subgroups and non-transversal cases beyond

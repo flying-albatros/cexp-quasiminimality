@@ -1,0 +1,83 @@
+candidate N (M_tri an elementary quotient): 81
+L=[] blocks=[[0, 6], [1, 4], [2], [3, 5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1, 4], [2], [3], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1, 4], [2, 5], [3]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1], [2, 3, 4], [5]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1], [2], [3, 5], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1], [2], [3], [4], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1], [2, 5], [3], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1, 3], [2], [4], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1, 3], [2, 5], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1, 5], [2, 3, 4]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 6], [1, 5], [2], [3], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1, 4], [2, 6], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1, 4], [2], [5, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1, 4], [2], [5], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1, 4], [2, 5], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1], [2, 6], [4], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1], [2], [4, 6], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1], [2], [4], [5, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1], [2], [4], [5], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1], [2, 5], [4, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1], [2, 5], [4], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1, 6], [2], [4], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1, 6], [2, 5], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1, 5], [2, 6], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1, 5], [2], [4, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 3], [1, 5], [2], [4], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 4, 5], [1], [2, 6], [3]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 4, 5], [1], [2], [3, 6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 4, 5], [1], [2], [3], [6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 4, 5], [1, 6], [2], [3]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 4, 5], [1, 3], [2, 6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 4, 5], [1, 3], [2], [6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 1, 2], [3, 5], [4, 6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 1, 2], [3, 5], [4], [6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 1, 2], [3, 6], [4], [5]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 1, 2], [3], [4, 6], [5]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 1, 2], [3], [4], [5, 6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0, 1, 2], [3], [4], [5], [6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 4], [2, 6], [3, 5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 4], [2, 6], [3], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 4], [2], [3, 5], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 4], [2], [3, 6], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 4], [2], [3], [5, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 4], [2], [3], [5], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 4], [2, 5], [3, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 4], [2, 5], [3], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2, 3, 4], [5, 6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2, 3, 4], [5], [6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2, 6], [3, 5], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2, 6], [3], [4], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2], [3, 5], [4, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2], [3, 5], [4], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2], [3, 6], [4], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2], [3], [4, 6], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2], [3], [4], [5, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2], [3], [4], [5], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2, 5], [3, 6], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2, 5], [3], [4, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1], [2, 5], [3], [4], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 6], [2, 3, 4], [5]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 6], [2], [3, 5], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 6], [2], [3], [4], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 6], [2, 5], [3], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 3], [2, 6], [4], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 3], [2], [4, 6], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 3], [2], [4], [5, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 3], [2], [4], [5], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 3], [2, 5], [4, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 3], [2, 5], [4], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 5], [2, 3, 4], [6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 5], [2, 6], [3], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 5], [2], [3, 6], [4]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 5], [2], [3], [4, 6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[] blocks=[[0], [1, 5], [2], [3], [4], [6]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+L=[0] blocks=[[1, 2], [3], [4, 5], [6]] |cut|=1 P_nonempty=True max_slack=-0.0 convex=True
+L=[1] blocks=[[0, 2], [3], [4], [5], [6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[2] blocks=[[0, 1], [3, 4], [5], [6]] |cut|=1 P_nonempty=True max_slack=-0.0 convex=True
+L=[3] blocks=[[0], [1], [2, 4], [5], [6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[4] blocks=[[0, 5], [1], [2, 3], [6]] |cut|=1 P_nonempty=True max_slack=-0.0 convex=True
+L=[5] blocks=[[0, 4], [1], [2], [3], [6]] |cut|=2 P_nonempty=True max_slack=-0.0 convex=False
+L=[6] blocks=[[0], [1], [2], [3], [4], [5]] |cut|=3 P_nonempty=True max_slack=-0.0 convex=False
+N giving convex AND positive modification function: 0

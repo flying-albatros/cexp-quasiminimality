@@ -44,10 +44,13 @@ machine-checked. There are no numerics.
   * Goodness passes to larger supports and to Hausdorff limits.
 * **What remains (§6, §7).** Fans of codimension k ≥ 3 that are not, support-wise, of the
   form above.
-  * §7 proves that, through matroid fans, the methods reach a corank-3 Bergman fan exactly when
-    the matroid is a truncation (Lemmas E and M, Propositions Q and T).
-  * §7 also gives an explicit smallest open case: the dual M_△ of a triangle with three side
-    points, which yields three linear relations among seven exponentials.
+  * §7: with *positive* polytopes, matroid fans reach a corank-3 Bergman fan only for
+    truncations (Lemmas E and M, Propositions Q and T). The test case there is M_△, the dual of
+    a triangle with three side points.
+  * **§8 (proved): weak RI for B(M_△).** Theorem P♯ drops positivity: it only needs the zero
+    set of h_Δ − ℓ to lie in the target fan.
+    * So every corank-3 matroid with a *principal* element is covered (Corollary M).
+    * M_△ has one: each vertex of the triangle.
 
 ---
 
@@ -255,7 +258,7 @@ because on a k-dimensional cone a (k+1)-fold product of dd^c vanishes.
 
 **Why topology falls short.** `RI_HIGHER.md` §5 shows that homology gives no constraint for odd k.
 
-## 7. Matroid fans: exactly what the methods reach
+## 7. Matroid fans: what positive polytopes reach
 
 **Conventions.**
 * Max convention throughout. For a loopless matroid N on E, B(N) ⊆ ℝ^E/ℝ𝟙 has rays −e_G, for G
@@ -322,9 +325,10 @@ because on a k-dimensional cone a (k+1)-fold product of dd^c vanishes.
 h_Δ|_{B(N)} with f_𝓜 in general would need "functions on B(N) with zero divisor are linear".
 I have not checked this, so the converse direction through B(N) is stated only for Δ_G.
 
-**Conclusion for corank 3.** Through matroid fans, either as a cylinder over a deletion or as a
-corank-2 B(N) cut by a simplex, Theorem P reaches B(M) only when M is a truncation of a corank-2
-matroid. This is exactly the case already in Corollary P.
+**Conclusion for corank 3, with positive polytopes only.** Through matroid fans, either as a
+cylinder over a deletion or as a corank-2 B(N) cut by a simplex, Theorem P with a *positive*
+polytope reaches B(M) only when M is a truncation of a corank-2 matroid. *Superseded by §8:*
+positivity can be dropped (Theorem P♯), and principal extensions suffice.
 
 > **Proposition T (truncations in corank 3).** Let M have corank 3 with M* simple, so M* has
 > rank 3 and can be read as points in a plane. Then M = T(N) for some N iff the lines of M*
@@ -364,19 +368,98 @@ matroid. This is exactly the case already in Corollary P.
   T). It could still be reached through a non-matroidal codimension-2 fan, which I have not
   ruled out. Freeness and rotundity of X × W also still need to be checked.
 
-## 8. Next steps
+## 8. Weak RI for B(M_△): positivity is not needed, only a zero set inside the target
 
-1. **Weak RI for B(M_△).** Is Re(C) ∩ B(M_△) ≠ {0} for every 3-dimensional cone C ⊆ ℂ⁶ without
-   real points?
-   * One route is a non-matroidal codimension-2 fan Σ₂ ⊇ B(M_△) and a Σ₂-positive Δ with
-     div_{Σ₂}(h_Δ) = B(M_△). Lemma E reduces this to a finite linear-programming search over
-     candidate Σ₂.
-   * The other is a direct contact-goodness argument.
-2. **Positivity on Re(AC) only.** Lemma J needs the exhaustion only on supp S. So positivity is
-   needed only off a cone Z with Re(AC) ∩ Z = {0}, which holds for a.e. A when
-   2k + dim Z ≤ n.
-   * For towers of modifications, Z is spanned by the earlier deleted coordinates. This gives
-     B(M) for principal-extension towers when n ≥ 3k − 3, and k = 3 is free.
-   * But for non-free principal extensions, dim Z grows with n (Proposition Q(b)'s cover).
-     Worth a careful count.
-3. **Degenerate contact** (`RI_HIGHER.md` §3).
+The only use of positivity in Theorem P is to make u = (h_Δ − ℓ)∘Re an exhaustion on supp S.
+When it fails, the zero set of h_Δ − ℓ either meets Re(AC), or it does not and Theorem P runs
+unchanged.
+
+> **Theorem P♯.** Let Σ′ be a contact-good fan of codimension k − 1 (for example any balanced
+> codimension-2 fan, when k = 3). Let Δ be a polytope of dimension ≥ 1, and ℓ a linear form
+> with h_Δ − ℓ ≥ 0 on Σ′. Let Z := {x ∈ Σ′ : h_Δ(x) = ℓ(x)}. If
+>
+> supp Σ ⊇ supp(Σ′ ·_st Y(Δ)) ∪ Z,
+>
+> then Σ is good.
+>
+> When Δ is Σ′-positive one can take Z = {0}, which recovers Lemma E.
+
+*Proof.* Fix C. By the limit argument it suffices to treat AC for a.e. A, and to assume that AC
+carries the non-zero current S of Theorem P, Step 1, supported in AC ∩ Re⁻¹(Σ′).
+* **Case 1: Re(AC) ∩ Z ≠ {0}.** Since Z ⊆ supp Σ, we are done.
+* **Case 2: Re(AC) ∩ Z = {0}.** Re(AC) ∩ Σ′ is a closed cone, and h_Δ − ℓ is ≥ 0 on it and
+  vanishes only at 0. So h_Δ − ℓ ≥ c|x| there.
+  * Hence u := (h_Δ − ℓ)∘Re ≥ c′|ζ| on AC ∩ Re⁻¹(Σ′) ⊇ supp S. It is a continuous psh
+    exhaustion on supp S, because ℓ∘Re is pluriharmonic.
+  * The rest is Theorem P, Steps 2–4, with u^s(ζ) := h_Δ(Re ζ − st) − ℓ(Re ζ):
+    * u^s is still an exhaustion on supp S;
+    * S ∧ dd^c u^s is supported over Σ′ ∩ (Y(Δ) + st) by the local support lemma, which holds
+      for any Δ;
+    * μ₀ = S ∧ dd^c u ≠ 0 by Lemma J, and μ₀({0}) = 0 by Lemma N;
+    * the fan displacement rule gives a point of Re(AC) ∩ supp(Σ′ ·_st Y(Δ)) ∖ {0}. ∎
+
+> **Corollary M.** Let M be a simple matroid of corank 3, and v ∈ E not a coloop. Suppose the
+> modular cut of v in M∖v is principal. More generally, it suffices that the modification
+> function f_v is the restriction to B(M∖v) of a support function h_P. Then B(M) is good.
+
+*Proof.* Take:
+* Σ′ := B(M∖v) × ℝ_v, a balanced codimension-2 fan, hence contact-good (§3).
+* Δ := conv({e_v} ∪ P), where P = Δ_{c∖v} for a circuit c ∋ v with cl(c∖v) equal to the
+  generator. So h_Δ(y, t) = max(t, h_P(y)).
+* ℓ := λe_v + (1 − λ)m₀, with 0 < λ < 1 and m₀ ∈ relint P. For instance m₀ is the barycentre.
+
+Then:
+* **Nonnegativity.** Minimising over t,
+  h_Δ − ℓ ≥ min_t[max(t, h_P(y)) − λt] − (1 − λ)⟨m₀, y⟩ = (1 − λ)(h_P(y) − ⟨m₀, y⟩) ≥ 0,
+  everywhere.
+* **The zero set lies in B(M).** On Σ′ the zero set is Z = {(y, h_P(y)) : y ∈ B(M∖v),
+  h_P(y) = ⟨m₀, y⟩}. Every point (y, f_v(y)), y ∈ B(M∖v), lies in B(M): lift the chain of
+  flats of M∖v carrying y to the chain of flats of M obtained by adding v to the members of the
+  modular cut. So Z ⊆ graph(f_v) ⊆ B(M).
+* **The stable intersection is B(M).** Σ′ ·_st Y(Δ) = div_{Σ′}(max(t, f_v)) is the modification
+  of B(M∖v) along f_v. This is B(M) (Shaw). ∎
+
+> **Theorem (weak RI for M_△).** Re(C) ∩ B(M_△) ≠ {0} for every 3-dimensional cone
+> C ⊆ ℂ⁶ without real points. Through the graph trick and Lemma Cyl, the same holds in ℝ⁷
+> with the lineality ℝ𝟙. So for every 3-dimensional X with C_X ∩ iℝ⁷ = {0}, Lemma O never
+> applies to X × W, with W = ker V ∩ (ℂ^×)⁷ as in §7.
+
+*Proof.* Take v = a vertex of the triangle (element 1, 3 or 5).
+* **The cut is principal.** The circuits of M_△ through 1 are {1,2,6,7} and 5-sets. Every 5-set
+  minus 1 spans M∖1, because no 2-point line of M*_△ lies inside the 3-point line {3,4,5}. So
+  the modular cut of 1 is generated by cl({2,6,7}).
+* **Apply Corollary M** with c = {1,2,6,7}. ∎
+
+**Checks** (`num/matroid/verify_dichotomy.py`, `num/matroid/quotient_lp.py`).
+* **(A) The cut.** The modular cut of vertex 1 is {cl{2,6,7}}.
+* **(B) The stable intersection.** For three generic displacement vectors, all 215–227 cone
+  pairs selected by the fan displacement rule lie in B(M_△). Each pair was tested with 40
+  random points.
+* **(C) The zero set.** 2880 sampled points of Z lie in B(M_△).
+* **(D) Control.** The *set-theoretic* Σ′ ∩ Y(Δ_c) has points outside B(M_△) in 48 cone
+  pairs. So the stable intersection, and Theorem P♯ rather than Theorem AP, is what makes the
+  argument work.
+* **(E) The 81 candidates.** Over all 81 matroids N with M_△ as elementary quotient:
+  * only the three vertex deletions give a convex modification function;
+  * none is positive (maximal LP slack 0). So Lemma E alone could not do it.
+
+**Correction to §7.** The "Conclusion for corank 3" in §7 is superseded. It is correct only for
+*positive* polytopes. With Theorem P♯, a principal single-element extension of any corank-2
+matroid suffices; truncations are the special case of the free extension.
+
+**What weak RI does not give.** Theorem R(ii) needs *strong* contact. Case 1 of Theorem P♯ only
+produces a point of Z, so it gives no transversality. Strong RI for B(M_△) remains open, as
+does the step from RI to infinitely many exponential points, which still rests on Theorem E_m.
+
+## 9. Next steps
+
+1. **Corank-3 matroids where no element is principal.**
+   * In M_△ the side points and 7 are non-principal. A matroid in which *every* deletion has a
+     non-convex modification function, for example one with a dual configuration that has no
+     "principal" point, is the next test case.
+   * For such M, Theorem P♯ with a non-matroidal Σ′, or several hypersurfaces, is the remaining
+     route.
+2. **Corank ≥ 4.** Theorem P♯ needs a contact-good (or current-good) Σ′ of codimension k − 1.
+   The cylinder over B(M∖v) is only known to be good, not current-good.
+3. **Strong contact for B(M_△)**, as input to Theorem R(ii).
+4. **Degenerate contact** (`RI_HIGHER.md` §3).

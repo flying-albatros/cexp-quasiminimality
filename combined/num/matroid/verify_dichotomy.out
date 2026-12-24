@@ -1,0 +1,6 @@
+(A) proper flats of M\v in the modular cut: [[2, 6, 7]]
+(B) displacement-selected pairs: 215; pairs with a sampled point outside B(M): 0
+(C) sampled zero-set points: 2880; outside B(M): 0
+(D) w seed 2: selected 227, outside B(M): 0
+(D) w seed 3: selected 227, outside B(M): 0
+(D) set-theoretic Sigma2 ∩ Y(Delta_c): pairs with points outside B(M): 48 (so the stable intersection matters)
