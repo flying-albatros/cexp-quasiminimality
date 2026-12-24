@@ -298,6 +298,29 @@ for all N, with no further idea needed.
   the true figure is 0.5%. It was found with an exact slicing method. That method's first version
   had a root-ordering bug, caught because membership depended on the slicing plane.
 
+### 4.9 Seventh round: dim π₁(V) ≥ 3 (`combined/RI_HIGHER.md`)
+
+* **Theorem MA (proved).** For every k, let C be a k-dimensional cone without real points and Σ
+  the stable intersection of k tropical hypersurfaces with full-dimensional Newton polytopes,
+  i.e. Trop of a generic complete intersection. Then Re(C) ∩ Σ ≠ {0}.
+  * Proof: the functions h_{Δ_j}∘Re are continuous psh exhaustions on C.
+  * A Lelong–Jensen argument (Lemma J) shows that their mixed Monge–Ampère measure on C is
+    non-zero.
+  * A mixed-volume criterion shows that it is supported over Σ.
+* **Strong contact is automatic** near maximal cones, because the measure is a pull-back by
+  π_σ. It fails only when some π_τ(C) is a complexified real subspace.
+* **Consequence.** For products X × W with W a generic complete intersection, Lemma O never
+  applies in any dimension k ≤ n/2. Generically, Theorem R(ii) gives infinitely many exponential
+  points.
+* **Proposition L.** Weak RI holds for every fan if C contains a complex linear subspace of
+  dimension ≥ k/2 (hard Lefschetz in the equality case).
+* **Why topology fails for odd k.** For smooth complete-intersection ℙ(C) and odd k, there are no
+  transfer classes in degree k − 2, so every linking functional is unconstrained.
+* **Open.**
+  * dim π₁ ≥ 3 with W not a complete intersection: a general tropical cycle is not a positive
+    product of divisors.
+  * Degenerate contact.
+
 ## 5. The combined open core
 
 In order of what would unlock the most:
@@ -327,8 +350,9 @@ In order of what would unlock the most:
    * **Conjecture RI** (`LOW_PROJECTION.md` §5), which is the whole difficulty of the range
      2 ≤ dim π₁(V) ≤ n/2 for complex X.
      * Weak form proved for dim π₁ = 2, in every n (`RI_DIM2.md`).
-     * Still open: degenerate contact for dim π₁ = 2, and all of dim π₁ ≥ 3, where a certified
-       counterexample would refute EAC;
+     * Weak form proved for every dim π₁ when W is a complete intersection (`RI_HIGHER.md`).
+     * Still open: degenerate contact, and dim π₁ ≥ 3 with W not a complete intersection. A
+       certified counterexample there would refute EAC;
    * for general V (`GENERAL_V.md` §8): mixed subgroups and non-transversal cases beyond
      Lemma H_e, the isolatedness (b′), Zariski density in the dense case, a Lemma R for general V,
      and removing the complete-intersection hypothesis.

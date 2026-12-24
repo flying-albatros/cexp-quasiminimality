@@ -17,7 +17,10 @@
   * *Update:* for **dim π₁ = 2**, Conjecture RI is now proved in its weak form, Re(C_X) ∩ Σ ≠ {0},
     for **every n ≥ 4 and every degree** (`RI_DIM2.md`, Theorem A).
   * Strong contact holds generically. For n = 4 it holds under a local condition on C_X alone.
-  * Open: degenerate contact and dim π₁ ≥ 3.
+  * For **dim π₁ ≥ 3**: weak RI is proved when W is a complete intersection with
+    full-dimensional Newton polytopes, in every degree (`RI_HIGHER.md`, Theorem MA,
+    potential theory).
+  * Open: degenerate contact, and dim π₁ ≥ 3 with W not a complete intersection.
 * **So EAC in this range comes down to Conjecture RI (§5).** If RI is false for one free rotund
   product, then EAC fails, and so does Zilber's conjecture ℂ_exp ≅ 𝔹 (not, by itself,
   quasiminimality).

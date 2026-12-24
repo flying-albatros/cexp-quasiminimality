@@ -27,6 +27,7 @@ it and the other tried to refute it. It also adds new results that combine the t
 | `combined/num/general_kronecker_check.py` | **New (round 4).** 30-digit check of Theorem GK on three non-product V with moving fibres (n = 3, 5, 4); output in `general_kronecker_check.out` |
 | `combined/LOW_PROJECTION.md` | **New (round 5).** The range 2 ≤ dim π₁ ≤ n/2: Lemma O and Theorem R (EAC ⟺ Re(C_X) meets the fibre fan), Theorem RB, Theorem OD (odd degree), Conjecture RI |
 | `combined/RI_DIM2.md` | **New (round 6).** Conjecture RI for dim π₁ = 2: weak form proved for every n ≥ 4 (Hopf torsion vs. linking); strong contact generically; n = 4 convexity of ℝ⁴ ∖ Re(C); what fails for dim π₁ ≥ 3 |
+| `combined/RI_HIGHER.md` | **New (round 7).** dim π₁ ≥ 3: weak RI for complete-intersection W in every dimension (Monge–Ampère / Lelong–Jensen), automatic strong contact, linear-subspace case, why linking fails for odd k |
 | `combined/num/realpart/` | **New (round 5).** Experiments on real parts of complex cones vs. balanced fans (see its README) |
 | `combined/num/kronecker_check.py` | **New (round 3).** 50-digit check of Theorem K, both cases; output in `kronecker_check.out` |
 | `proof_side/` | The session that tried to prove the conjecture: WACP for N = 2 (`N2_WACP`, `LOCKING`, `BADPOINT`, `LEMMA_G`), the N ≥ 3 program (`NGEQ3`, `PINNING`), Theorem N (`PROOF_ATTEMPT`) |

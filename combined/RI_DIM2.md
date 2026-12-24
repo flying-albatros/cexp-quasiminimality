@@ -343,7 +343,10 @@ paper-level.
 * **Complex slicing loses complementarity.** Cutting C and Σ by a generic subspace lowers both
   dimensions by the same amount.
 
-So RI for k ≥ 3 is open, apart from odd degree in the top case (Theorem OD).
+So the linking method stops at k = 2. *Update:* `RI_HIGHER.md` handles k ≥ 3 by potential theory.
+It gives weak RI for every k when W is a complete intersection with full-dimensional Newton
+polytopes (Theorem MA), and for any W when C contains a linear subspace of dimension ≥ k/2
+(Proposition L). It also explains why no linking argument can work for odd k.
 
 ## 8. Numerics and a correction
 
