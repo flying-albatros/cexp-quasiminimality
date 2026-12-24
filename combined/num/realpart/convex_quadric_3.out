@@ -1,0 +1,4 @@
+seed 3: |c|=0.56  coverage of S^3 by Re C = 0.164; complement points 250794
+  components with >1% of complement points: 2, sizes [125543, 125251] (of 250794)
+  comp size 125543: hemisphere margin t = 0.0572 (>0: inside an open hemisphere); antipodes in same component: 0.000; geodesic pairs hitting K: 0/3000
+  comp size 125251: hemisphere margin t = 0.0616 (>0: inside an open hemisphere); antipodes in same component: 0.000; geodesic pairs hitting K: 0/3000

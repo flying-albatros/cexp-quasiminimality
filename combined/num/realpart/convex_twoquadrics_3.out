@@ -1,0 +1,4 @@
+seed 3: coverage 0.919; non-members re-tested with another plane and finer sweep: 0 of 300 flip to member  (489s)
+  visibility graph: 1962 edges; components (sizes): [251, 237]  (644s)
+  component of 251 pts: hemisphere margin 0.8894; nearest-antipode in same component 0.00; random pairs NOT mutually visible: 0/399
+  component of 237 pts: hemisphere margin 0.8895; nearest-antipode in same component 0.00; random pairs NOT mutually visible: 0/396

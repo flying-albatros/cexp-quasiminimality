@@ -1,0 +1,1 @@
+ci.py qq seed 0: slice coverage 0.990; brute-force coverage 0.990; brute finds a witness where slice says no: 0; slice yes, brute none: 0

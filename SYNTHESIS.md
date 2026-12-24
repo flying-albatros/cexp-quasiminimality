@@ -272,6 +272,32 @@ for all N, with no further idea needed.
   An early apparent counterexample turned out to be a coarse-sampling artefact; that episode is
   documented in the note's §6.
 
+### 4.8 Sixth round: Conjecture RI when dim π₁(V) = 2 (`combined/RI_DIM2.md`)
+
+* **Theorem A (weak RI, proved).** Let n ≥ 4, let C ⊆ ℂⁿ be a complex algebraic cone of
+  dimension 2 without real points, and let Σ be a balanced (n−2)-fan. Then Re(C) ∩ Σ ≠ {0}, with
+  no degree hypothesis. The proof has two ingredients:
+  * the circles Re(ℂζ) are images of Hopf fibres, a class of order deg C in H_1(S(C));
+  * Σ, oriented against a plane P and weighted by W_σ|det(σ,P)|, is a cycle (balancing), whose
+    linking number with S(P) is the positive stable degree.
+
+  So **Lemma O never applies when dim π₁ = 2**: there is no EAC counterexample of that type.
+* **Strong contact.**
+  * Theorem B: for almost every real linear image of C, Re(C) meets the relative interior of a
+    maximal cone. Lemma S makes the transversality of Theorem R(ii) automatic. Hence infinitely
+    many exponential points.
+  * Theorem C (n = 4): under a generic local condition on C alone, the components of
+    ℝ⁴ ∖ Re(C) are convex cones in half-spaces (fold signature, then Tietze for cones). The
+    contact is then at an interior point.
+  * Numerically, 7 of 7 cones have convex complement components.
+* **Open.**
+  * Degenerate contact.
+  * dim π₁ ≥ 3: circles no longer link, and folds can be concave (§7 of the note).
+  * Non-products.
+* **Correction.** A "9% missing" figure in `LOW_PROJECTION.md` §7 was a least-squares artefact;
+  the true figure is 0.5%. It was found with an exact slicing method. That method's first version
+  had a root-ordering bug, caught because membership depended on the slicing plane.
+
 ## 5. The combined open core
 
 In order of what would unlock the most:
@@ -299,8 +325,10 @@ In order of what would unlock the most:
      coincidence condition on Φ_{d−1});
    * Theorem Z_E for higher-dimensional W (Theorem E_m), which should go through the same way;
    * **Conjecture RI** (`LOW_PROJECTION.md` §5), which is the whole difficulty of the range
-     2 ≤ dim π₁(V) ≤ n/2 for complex X: prove it (even degree; k < n/2), or find a certified
-     counterexample, which would refute EAC;
+     2 ≤ dim π₁(V) ≤ n/2 for complex X.
+     * Weak form proved for dim π₁ = 2, in every n (`RI_DIM2.md`).
+     * Still open: degenerate contact for dim π₁ = 2, and all of dim π₁ ≥ 3, where a certified
+       counterexample would refute EAC;
    * for general V (`GENERAL_V.md` §8): mixed subgroups and non-transversal cases beyond
      Lemma H_e, the isolatedness (b′), Zariski density in the dense case, a Lemma R for general V,
      and removing the complete-intersection hypothesis.

@@ -1,0 +1,6 @@
+fan 0 (product): max |boundary| at rays = 7.11e-15;  deg_P = 19.9058;  linking number via hemisphere = -19.9058
+fan 1 (Bergman): max |boundary| at rays = 7.72e-15;  deg_P = 13.3044;  linking number via hemisphere = -13.3044
+fan 2 (product): max |boundary| at rays = 7.99e-15;  deg_P = 12.8563;  linking number via hemisphere = -12.8563
+fan 3 (Bergman): max |boundary| at rays = 8.88e-15;  deg_P = 23.7400;  linking number via hemisphere = -23.7400
+fan 4 (product): max |boundary| at rays = 5.33e-15;  deg_P = 18.4466;  linking number via hemisphere = -18.4466
+fan 5 (Bergman): max |boundary| at rays = 2.49e-14;  deg_P = 15.7679;  linking number via hemisphere = -15.7679

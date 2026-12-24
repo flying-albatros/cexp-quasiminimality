@@ -13,8 +13,11 @@
   * Theorem RB: real parts of complex cones meet every complementary real subspace.
   * Theorem OD: in the top case dim π₁ = n/2, an asymptotic cone of **odd degree** has
     Re(C_X) = ℝⁿ, so EAC holds for all such products with tropically regular fibres.
-* **Open.** Even degree. There Re(C_X) genuinely misses directions, but in every experiment it
-  still met every balanced fan tested, including fans optimised to avoid it.
+* **Even degree.** There Re(C_X) genuinely misses directions.
+  * *Update:* for **dim π₁ = 2**, Conjecture RI is now proved in its weak form, Re(C_X) ∩ Σ ≠ {0},
+    for **every n ≥ 4 and every degree** (`RI_DIM2.md`, Theorem A).
+  * Strong contact holds generically. For n = 4 it holds under a local condition on C_X alone.
+  * Open: degenerate contact and dim π₁ ≥ 3.
 * **So EAC in this range comes down to Conjecture RI (§5).** If RI is false for one free rotund
   product, then EAC fails, and so does Zilber's conjecture ℂ_exp ≅ 𝔹 (not, by itself,
   quasiminimality).
@@ -168,9 +171,13 @@ happens (§7). Two observations:
     Bays–Kirby's Definition 11.1, and so affect their sufficient condition, I have not checked.
   * Rotundity and freeness of such products are easy to arrange (checked in §7 for the
     examples).
-* **What is proved.** RI holds for linear C (transverse, nonzero stable intersection), and for
-  n = 2k with δ odd and C ∩ C̄ = {0} (Theorem OD). Theorem RB proves the weaker "span" version
-  in general.
+* **What is proved.** RI holds:
+  * for linear C (transverse, nonzero stable intersection);
+  * for n = 2k with δ odd and C ∩ C̄ = {0} (Theorem OD);
+  * for **k = 2 and every n ≥ 4** in the weak form Re(C) ∩ Σ ≠ {0}, and in the strong form for
+    generic contact (`RI_DIM2.md`, Theorems A–C).
+
+  Theorem RB proves the weaker "span" version in general.
 
 ## 6. A cautionary note on numerics
 
@@ -193,7 +200,10 @@ by direct, independent root-finding, or by fine sampling with a robust margin.
 
 **Two complex quadrics** (n = 4, k = 2, degree 4, C ∩ C̄ = {0}):
 * coverage of 81–98% from a quick search;
-* after a wide search (|Im ζ| up to 100), 1% and 9% of directions are genuinely missing;
+* after a wide search, 1% (seed 0) and 0.5% (seed 2) of directions are genuinely missing.
+  *Corrected:* an earlier version of this note said 9% for seed 2. That figure included
+  directions whose witnesses have |Im ζ| ≈ 60·|Re ζ|, which least squares missed. Exact
+  great-circle slicing settles it (`RI_DIM2.md` §8);
 * **30 random fans: all met Re(C).**
 
 **Cubic plus linear** (n = 4, k = 2, degree 3, C ∩ C̄ = {0}):
@@ -208,14 +218,11 @@ by direct, independent root-finding, or by fine sampling with a robust margin.
 
 ## 8. Next steps
 
-1. **Prove RI in the top case for even degree.** A natural route is a signed count of
-   {ζ ∈ C : Re ζ ∈ σ} with orientations, summed over the cones around a codimension-1 face.
-   Balancing should make this locally constant, in the way the pushforward argument of Lemma H_e
-   is. The fold-plane mechanism suggests that cancellations of the degree of Re|_C are
-   compensated by the fans' balancing.
-2. **Prove RI for k < n/2.** Here Re(C) has measure zero, and an argument must use how the
-   k-dimensional family of real k-cones {ζ ∈ C : Re ζ ∈ span σ} (Theorem RB) moves as σ varies
-   over the fan.
+1. **Done for k = 2** (`RI_DIM2.md`), in every n ≥ 4 including k < n/2. The mechanism is
+   Hopf torsion of the circles Re(ℂζ) ⊆ Re(C) against positive linking with the tropical cycle
+   oriented against a plane. Remaining for k = 2: degenerate contact.
+2. **Prove RI for k ≥ 3.** `RI_DIM2.md` §7 explains why neither the linking argument nor
+   convexity extends directly.
 3. **Search for counterexamples among products.** The best candidates are even-degree cones with
    C ∩ C̄ = {0} and large gaps, against fans tuned to their gaps, with exact algebraic
    certification of any miss.
