@@ -12,6 +12,10 @@ it and the other tried to refute it. It also adds new results that combine the t
 * the prioritized next steps to a full proof;
 * what does not work.
 
+[`REVIEW.md`](REVIEW.md) is the report of one referee pass over the whole project: the proofs,
+the Lean code, the literature claims and the numerics. It lists every issue found, with its
+repair, downgrade or open status. The notes mark each change as "*Revised in review*".
+
 [`SYNTHESIS.md`](SYNTHESIS.md) is the detailed ledger. It has:
 * the status of every result, by level of verification;
 * how the two sessions' findings match up;
@@ -24,6 +28,8 @@ it and the other tried to refute it. It also adds new results that combine the t
 |---|---|
 | `ROADMAP.md` | **Entry point.** The simplified arguments, their status, and the next steps to a full proof |
 | `SYNTHESIS.md` | Combined findings, cross-checks, new results, open core, next steps (detailed ledger) |
+| `REVIEW.md` | Referee report: every issue found in review, with its severity and resolution, and the status of each result after the review |
+| `combined/num/review/` | Scripts behind the review's findings, each with its output (the Lean axiom audit, and the counterexample to the original incidence count of Lemma T) |
 | `combined/PROP_D.md` | **New.** Theorem E (End–Rouché): a rigorous proof of a strengthened Proposition D, a case of exponential-algebraic closedness |
 | `combined/BRIDGE.md` | **New.** No escape (WACP) ⇒ countable/co-countable existential sets, with corollaries for the one-variable fragment |
 | `combined/num/end_rouche_check.py` | **New.** Numerical confirmation of Theorem E's predicted solutions |
@@ -35,7 +41,7 @@ it and the other tried to refute it. It also adds new results that combine the t
 | `combined/LOW_PROJECTION.md` | **New (round 5).** The range 2 ≤ dim π₁ ≤ n/2: Lemma O and Theorem R (EAC ⟺ Re(C_X) meets the fibre fan), Theorem RB, Theorem OD (odd degree), Conjecture RI |
 | `combined/RI_DIM2.md` | **New (round 6).** Conjecture RI for dim π₁ = 2: weak form proved for every n ≥ 4 (Hopf torsion vs. linking); strong contact generically; n = 4 convexity of ℝ⁴ ∖ Re(C); what fails for dim π₁ ≥ 3 |
 | `combined/RI_NONCI.md` | Rounds 8–9. Non-complete-intersection W: propagation through hypersurface sections of codimension-2 fans (Theorem P), degenerate Newton polytopes (Theorem AP, Lemma E), subspace/cylinder reductions; §7 matroid fans with positive polytopes; §8 Theorem P♯ (no positivity needed) and weak RI for B(M_△) and all corank-3 matroids with a principal element |
-| `combined/GOOD_FANS.md` | **New (round 11).** Headline, new and needing an independent check: weak RI for every balanced fan (Corollary W, via the local Lemma T and sweeps, Theorem SW). Also: Good fans have isolated contact for a.e. linear image (Lemma W⇒I); generic EAC for X × W with W schön and Trop W good (Theorem G, via E_m); good ⇒ current-good; Theorem P♭ (stable hypersurface sections of good fans are good; tropically proper complete intersections); principal-reducible matroids in every corank; survey of corank-3 matroids with no principal element; numerical exponential points for X × W(M_△) |
+| `combined/GOOD_FANS.md` | **New (round 11).** Headline, new and needing an independent check: weak RI for every balanced fan (Corollary W, via the local Lemma T and sweeps, Theorem SW; checked once and repaired in review, now for 2 ≤ k ≤ n − 2, see `REVIEW.md` #A1–#A3). Also: Good fans have isolated contact for a.e. linear image (Lemma W⇒I); generic EAC for X × W with W schön and Trop W good (Theorem G, via E_m); good ⇒ current-good; Theorem P♭ (stable hypersurface sections of good fans are good; tropically proper complete intersections); principal-reducible matroids in every corank; survey of corank-3 matroids with no principal element; numerical exponential points for X × W(M_△) |
 | `combined/RI_HIGHER.md` | **New (round 7).** dim π₁ ≥ 3: weak RI for complete-intersection W in every dimension (Monge–Ampère / Lelong–Jensen), automatic strong contact, linear-subspace case, why linking fails for odd k |
 | `combined/num/realpart/` | **New (round 5).** Experiments on real parts of complex cones vs. balanced fans (see its README) |
 | `combined/num/kronecker_check.py` | **New (round 3).** 50-digit check of Theorem K, both cases; output in `kronecker_check.out` |
@@ -56,7 +62,9 @@ lake build          # builds CexpQM, CExp and Combined
 ```
 
 Everything builds with no `sorry`. Every main theorem depends only on `propext`,
-`Classical.choice` and `Quot.sound`.
+`Classical.choice` and `Quot.sound`. The review re-checked this for all 336 declarations
+(`combined/num/review/AxiomCheck.lean`; run it with `cd lean && lake env lean
+../combined/num/review/AxiomCheck.lean`).
 
 ## Provenance
 

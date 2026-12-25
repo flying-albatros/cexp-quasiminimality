@@ -124,6 +124,7 @@ y(w, k) = Vw + E log g(e^w) + 2πik ∈ exp⁻¹(W). Then apply the proof of GER
   * On the flag cones (e₁, e₁+e₂), (e₁, e₁+e₄), (e₂, e₂+e₁) and (e₄, e₄+e₁) the criterion holds.
   * For x ∈ {0, 25 + 40i, −100}, Newton started at the predicted point converges to an
     exponential point, with |y/K − ζ₀| ≈ 1.5/K and residuals 10⁻¹⁸ to 10⁻³⁰.
+    *Checked in review (REVIEW.md §7): the rate is 1.5/K to 2.8/K, depending on the cone.*
   * The other eight flag cones had no root in the open orthant for |θᵢ| ≤ 3, so the criterion
     is a genuine restriction, not automatic.
 

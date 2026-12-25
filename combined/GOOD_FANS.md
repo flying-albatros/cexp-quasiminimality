@@ -407,20 +407,26 @@ Theorem Q with a *sheetwise* function gives an induction on the codimension that
 special structure at all.
 
 > **Theorem SW (sweeps).** Let F ⊆ ℝⁿ be a balanced fan with positive weights, of codimension k,
-> with 3 ≤ k ≤ n/2. Let w ∈ ℚⁿ be generic, and π: ℝⁿ → ℝⁿ/ℝw. If supp(π_*F) is good, as a
-> balanced fan of codimension k − 1 in ℝ^{n−1}, then F is good.
+> with 3 ≤ k ≤ ~~n/2~~ n − 2. Let w ∈ ℚⁿ be generic, and π: ℝⁿ → ℝⁿ/ℝw. If supp(π_*F) is good,
+> as a balanced fan of codimension k − 1 in ℝ^{n−1}, then F is good.
+>
+> *Revised in review, REVIEW.md #A3: the range was 3 ≤ k ≤ n/2; see the Remark after the proof.*
 
-> **Corollary W (the weak form of Conjecture RI, in full).** Let 2 ≤ k ≤ n/2. Every balanced
-> fan F ⊆ ℝⁿ of codimension k with positive weights is good. In particular:
+> **Corollary W (the weak form of Conjecture RI, in full).** Let 2 ≤ k ≤ ~~n/2~~ n − 2. Every
+> balanced fan F ⊆ ℝⁿ of codimension k with positive weights is good. In particular:
 > * Re(C) ∩ Trop W ≠ {0} for every irreducible W ⊆ (ℂ^×)ⁿ of codimension k and every
 >   k-dimensional cone C without real points.
-> * Lemma O never applies to a product X × W in the range 2 ≤ dim X ≤ n/2.
+> * Lemma O never applies to a product X × W in the range 2 ≤ dim X ≤ ~~n/2~~ n − 2, nor, by
+>   Theorem RB, for dim X = n − 1.
 > * Theorem G holds for **every** schön W.
+>
+> *Revised in review, REVIEW.md #A3: the range was 2 ≤ k ≤ n/2.*
 
 *Proof of Corollary W.* Induction on k.
 * k = 2 is Theorem A (n ≥ 4).
 * For k ≥ 3, π_*F is balanced with positive weights (images of distinct cones add), of the same
-  dimension n − k, and of codimension k − 1 in ℝ^{n−1}. Also 2(k − 1) ≤ n − 1.
+  dimension n − k, and of codimension k − 1 in ℝ^{n−1}. Also ~~2(k − 1) ≤ n − 1~~
+  k − 1 ≤ (n − 1) − 2 (review, #A3).
 * So supp π_*F is good by induction, and Theorem SW applies. ∎
 
 *Proof of Theorem SW.*

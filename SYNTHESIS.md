@@ -4,6 +4,11 @@
 > detailed, round-by-round ledger. Where they differ, `ROADMAP.md` is current. In particular,
 > `ROADMAP.md` §4.5 records that the real-part regime (no real directions at infinity) also occurs
 > for dim π₁ > n/2. The rounds below did not treat that case.
+>
+> **Referee pass.** One referee pass over the whole project is recorded in
+> [`REVIEW.md`](REVIEW.md): every issue found, with its repair, downgrade or open status. The
+> entries below that it changed are marked "*review*". Where this ledger and `REVIEW.md` differ,
+> `REVIEW.md` and `ROADMAP.md` are current.
 
 **Bottom line.** Zilber's conjecture is still **open**. Neither session proved or disproved it,
 and neither does this combination. What the combination does:
@@ -51,8 +56,8 @@ The originating session is marked [proof] or [disproof]; this session's addition
 | Quantifier-free definable sets are countable or co-countable | L (both, independently) | `CexpQM.qf_definable_coCount`, `CExp.countableOrCocountable_of_isQF` |
 | ∀ȳ (t₁ = t₂) is countable or co-countable | L (both) | `CexpQM.forall_atomic_coCount`, `CExp.countableOrCocountable_forall_eq` |
 | Boxall: ∃ȳ t = 0 | L, from Henson–Rubel as a hypothesis | `CexpQM.boxall` |
-| **Theorem B** [disproof]: ∃y (F₁ = … = F_k = 0), one variable, any terms, any number of equations. Unconditional, via Ax + Boxall | P (proof re-checked in this session; it holds, including the rescaling needed when the eliminated exponent has coefficient ≠ ±1) | `disproof_side/ATTEMPTS.md` Round 2 |
-| **Theorem N** [proof]: ∃y ψ with arbitrary quantifier-free ψ, each disjunct having an anchor that is polynomial in x, polynomial in y, or an exponential polynomial | L for the core (Borel as a hypothesis for (a)), P otherwise | `proof_side/PROOF_ATTEMPT.md`, `CexpQM/Components.lean` |
+| **Theorem B** [disproof]: ∃y (F₁ = … = F_k = 0), one variable, any terms, any number of equations. Unconditional, via Ax + Boxall | P (proof re-checked in this session; it holds, including the rescaling needed when the eliminated exponent has coefficient ≠ ±1). *Review: the rescaling is now written out in the proof (REVIEW.md #F3)* | `disproof_side/ATTEMPTS.md` Round 2 |
+| **Theorem N** [proof]: ∃y ψ with arbitrary quantifier-free ψ, each disjunct having an anchor that is polynomial in x, polynomial in y, or an exponential polynomial | L for the core (Borel as a hypothesis for (a)), P otherwise. *Review: one off-by-one index fixed (REVIEW.md #F2)* | `proof_side/PROOF_ATTEMPT.md`, `CexpQM/Components.lean` |
 | Theorems B2, C [disproof]: polynomial exponents plus an inequation; an inequation no faster than the equations | S (need a uniform Ax–Schanuel and Cartan / Ru–Stoll) | `ATTEMPTS.md` Rounds 2–3 |
 | Quantifiers over ℤ inside formulas (exponential-linear in k) | P | `ATTEMPTS.md` Round 6 |
 | ℂ_exp is not minimal (ℤ is ∅-definable) | L | `CExp.not_minimal` |
@@ -65,9 +70,9 @@ The originating session is marked [proof] or [disproof]; this session's addition
 |---|---|---|
 | WACP N = 1 | published (Wilkie), plus a new short speed proof [proof] (P) | `LOCKING.md` §2 |
 | Speed criterion, confinement, Assembly over walls, shift lemma, log-transcendence | L | `CexpQM/Speed`, `Confinement`, `Link`, `Assembly`, `ShiftLemma`, `LogTranscendence` |
-| **WACP N = 2** [proof] | P/S: conditional on Steps 1–3 (valuation arguments), Lemma G (toroidal asymptotics, written out), and the β = 1 residue case | `N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md` |
+| **WACP N = 2** [proof] | ~~P/S: conditional on Steps 1–3 (valuation arguments), Lemma G (toroidal asymptotics, written out), and the β = 1 residue case~~ P. *Review: each of the three steps was checked once (REVIEW.md #B1–#B5), with small repairs. A specialist's check of `LEMMA_G.md` §4 is still advisable* | `N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md` |
 | N ≥ 3 program [proof]: potential form, frozen-value lemma, tight gluing on moving cluster centres | L (abstract pieces), P (frozen-value lemma), open (Cluster Speed Hypothesis) | `NGEQ3.md`, `PINNING.md`, `CexpQM/Potential`, `Pinning`, `MovingCenter` |
-| **Bridge**: WACP(f) ⇒ E(f, Q) is ∅ or co-countable [new] | L (core), P (analytic inputs) | `combined/BRIDGE.md`, `lean/Combined/` |
+| **Bridge**: WACP(f) ⇒ E(f, Q) is ∅ or co-countable [new] | L (core), P (analytic inputs). *Review: WACP is needed over a countable field containing the parameters (REVIEW.md #F1)* | `combined/BRIDGE.md`, `lean/Combined/` |
 
 ### Bays–Kirby route (EAC)
 
@@ -104,7 +109,7 @@ mechanism") lines up point by point with the proof side's Lemma G / Speed Lemma 
    (`PROP_D.md` §4). The conclusion is true, and is now proved by a different argument (§4.1).
 3. *Theorem B* (disproof side), re-checked: correct. The elimination step needs the rescaling
    z ↦ z/N when the eliminated exponent has coefficient ≠ ±1. The setup mentions this but the
-   proof does not, so it should be made explicit.
+   proof does not, so it should be made explicit. *Done in review (REVIEW.md #F3).*
 
 ## 4. New in this session
 
@@ -159,7 +164,8 @@ for all N, with no further idea needed.
 * **The criterion is real, and not automatic.** In the disproof side's Construction 8 (outside
   every proved EAC case), it holds on 4 of the 12 flag cones of Trop(W). On each of those 4,
   Newton started at the predicted point finds exponential points for every x tested, with
-  |y/K − ζ₀| ≈ 1.5/K. On the other 8 there is no admissible root for |θᵢ| ≤ 3.
+  |y/K − ζ₀| ≈ 1.5/K (*review:* 1.5/K to 2.8/K, depending on the cone; REVIEW.md §7). On the
+  other 8 there is no admissible root for |θᵢ| ≤ 3.
 * **Honest limitation.** The σ = 0 case (imaginary directions only) needs π₁ to be dominant, so
   on its own it stays inside the known Brownawell–Masser class.
 * **Bays–Kirby transfer.** Theorem 11.6 (generic Γ-closedness over a countable K) needs EAC only
@@ -389,6 +395,10 @@ for all N, with no further idea needed.
 * **Headline (new; needs an independent check): Corollary W.** For 2 ≤ k ≤ n/2, every balanced
   fan of codimension k with positive weights is good. This is the weak form of Conjecture RI,
   in full.
+  * *Review (REVIEW.md #A1–#A3):* checked once. Two gaps were repaired: Lemma T's incidence
+    count, and the exceptional sets of the non-closed sheet currents. The repaired proof does not
+    use k ≤ n/2, so Corollary W holds for 2 ≤ k ≤ n − 2, and k = n − 1 is Theorem RB. Now [P];
+    an independent specialist check is still advisable.
   * **The proof is an induction on k through sweeps** (Theorem SW). Σ′ = F + ℝw is good by
     induction and Lemma Cyl, so it carries the current S of Proposition C. The sheetwise
     coordinate s along w is harmonic on S, because F is balanced, and |s| is an exhaustion.
@@ -437,6 +447,11 @@ In order of what would unlock the most:
    * the referee questions in `BADPOINT.md` §7.
 
    With the bridge, verifying the chain would give §4.3 at once.
+
+   *Review (REVIEW.md §4):* done once. Each step was re-derived, with small repairs (#B1–#B3),
+   and `BADPOINT.md` §7's question 2 is answered: no other cancellation occurs. WACP_2 is now P.
+   Left: a specialist's check of `LEMMA_G.md` §4 (#B5), and question 3 (#B4), which the speed
+   proof does not need.
 2. **WACP for N ≥ 3**: the Cluster Speed Hypothesis (`PINNING.md` §6) and the arithmetic inputs
    (special convergence for N ≥ 3, where the ε-trick fails). This, for all N, is equivalent in
    strength to the conjecture by Wilkie's theorems.
@@ -451,7 +466,10 @@ In order of what would unlock the most:
    * the residue of Theorem P′ for products with a curve (all puncture directions are zeros of
      Φ_d; or a real hyperbolic Φ_d whose simple factors are rational hyperplanes with a
      coincidence condition on Φ_{d−1});
-   * Theorem Z_E for higher-dimensional W (Theorem E_m), which should go through the same way;
+   * Theorem Z_E for higher-dimensional W (Theorem E_m), which should go through the same way.
+     *Review (REVIEW.md #A7):* the general density statement, Proposition Z of
+     `END_ROUCHE_GENERAL.md` §4, is proved only for m = 0, so this is genuinely open for
+     dim W ≥ 2;
    * **Conjecture RI** (`LOW_PROJECTION.md` §5), which is the whole difficulty of the range
      2 ≤ dim π₁(V) ≤ n/2 for complex X.
      * Weak form proved for dim π₁ = 2, in every n (`RI_DIM2.md`).
@@ -464,6 +482,8 @@ In order of what would unlock the most:
      * **New, needs an independent check:** weak RI for *every* balanced fan, for 2 ≤ k ≤ n/2
        (`GOOD_FANS.md` Corollary W, via Lemma T and Theorem SW). Checking Lemma T is now the
        highest-value verification task on the EAC side.
+       *Review:* checked once and repaired (REVIEW.md #A1–#A2), and extended to 2 ≤ k ≤ n − 2
+       (#A3). Now P. A specialist's check is still the highest-value verification task here.
      * Goodness of a schön Trop W now gives exponential points on X × W for a.e. linear image of
        X (`GOOD_FANS.md` Theorem G, via E_m).
      * Still open: degenerate contact, which would remove the exceptional set of Theorem G. Also
@@ -480,7 +500,8 @@ In order of what would unlock the most:
 ## 6. Suggested next sessions
 
 * *Referee pass on the N = 2 chain.* Re-derive `N2_WACP.md` Steps 1–3 against the text of Wilkie
-  arXiv:2306.14562, and attack `BADPOINT.md` §7's questions numerically. The disproof side's
+  arXiv:2306.14562, and attack `BADPOINT.md` §7's questions numerically. *Review: the
+  re-derivation is done (REVIEW.md §4). The numerical attack was not made.* The disproof side's
   numerical infrastructure in `disproof_side/num/` adapts directly: track N = 2 branches along
   generic segments and measure |x′/x| outside the excluded discs.
 * *Theorem E in higher dimension.* Write the regular-end parametrisation for dim W = 2. Test it

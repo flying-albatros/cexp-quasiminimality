@@ -16,7 +16,109 @@ Superseded text is struck through, not deleted. Scripts that support a finding a
 
 ## Summary
 
-*(Filled in at the end of the review; see the last section.)*
+**Checked.** Every proof the ROADMAP relies on was re-derived and tested against attempted
+counterexamples:
+* route A's real-part regime (§2) and its existence engine and Kronecker regime (§3);
+* route B's N = 2 chain (§4);
+* the Bridge and the two fragments (§5).
+
+In addition:
+* the Lean project was built and its axioms audited (§1);
+* the cited theorems were compared with the papers (§6);
+* the numerics behind the ROADMAP were re-run (§7).
+
+**Survived as written.** These are correct, and every hypothesis is used:
+* *Route A:* Theorem E and Corollary D′; Theorems GER and E_m; Lemma O; Theorems R, RB and OD
+  (OD after #A5); Lemma W⇒I; Theorem G (modulo E_m); Proposition C; Theorem A and its lemmas;
+  Lemmas N, Cyl and J; Theorem MA; Theorems P♭ and Q.
+* *Kronecker regime:* Lemma R; Theorems K, P, P′, Z_K and Z_E; Theorems GK, GK2 and GK3; Lemma
+  H_e; Theorem Z_GK1.
+* *Route B:* the Speed Lemma as assembled in `LEMMA_G.md` §6; Confinement and Assembly; the
+  N = 1 speed proof; `PINNING.md`; the frozen-value lemma.
+* *Bridge:* the Bridge Theorem and Corollary 1.
+* *Lean:* every [L] statement. It is non-vacuous, and its hypotheses are published theorems
+  (Henson–Rubel in Boxall's form, Borel) or the project's own open steps, stated as hypotheses.
+  336 declarations use only `propext`, `Classical.choice` and `Quot.sound`.
+* *Numerics:* every committed output was reproduced byte for byte.
+
+**Repaired.** Each repair is marked in the note:
+* **Two gaps in the newest step of route A.**
+  * Lemma T's incidence count was false (#A1). At points with Re η ∈ T_ηC the
+    non-biholomorphy condition is vacuous. These include all points with a complexified-real
+    tangent space, and an explicit example is in `combined/num/review/`. A new lemma bounds that
+    locus by 2k − 1, and the conclusion dim E ≤ k − 1 holds.
+  * The sweep's "exceptional sets carry no mass, as in Lemma T" did not apply to the non-closed
+    sheet currents (#A2). It is replaced by a grouping argument. Lemma J's use for the sheets was
+    then confirmed (#A2′).
+* **A small gap in route B:** the β = 1 wall case is now written out (#B3).
+* **Minor:** #A4, #A5, #A8, #B1, #B2, #E4, #F2 and #F3. **Cosmetic:** #E5, #N1.
+
+**Downgraded or refuted.**
+* **#A6 (false):** the "geometric criterion" of `END_ROUCHE_GENERAL.md` §3(c) is false for
+  m ≥ 2, with an explicit linear counterexample. It is struck. No result depended on it.
+* **#A7 (gap, downgraded):** Proposition Z (Zariski density at an end) is proved only for m = 0.
+  For m ≥ 1 its limit set is too small, and it is now [C]. So Zariski density is proved only for
+  products with a curve (Theorem Z_E), and density for dim W ≥ 2 is open. Proposition T is
+  restated.
+
+**Status changes.**
+* *Upgraded, after the check and repair:*
+  * Lemma T: [P*] → [P].
+  * Theorem SW and Corollary W, the ROADMAP's Theorem W: [P].
+  * WACP for N = 2: "[P], conditional on three unrefereed steps" → [P].
+* *Extended (#A3):* the repaired sweep never uses k ≤ n/2. So Corollary W holds for
+  2 ≤ k ≤ n − 2, and with Theorem RB weak RI holds in every codimension. This is new in review
+  and needs an independent check.
+* *Downgraded:* Proposition Z for m ≥ 1: [P] → [C].
+
+**Still open, or needing a specialist.**
+* An independent check of `GOOD_FANS.md` §5b–5c, which carries #A1–#A3.
+* A check of `LEMMA_G.md` §4 (#B5). Its standard inputs were not re-derived line by line.
+* #B4: reconciliation with Wilkie's "immediate" approaches. It is a consistency question; the
+  speed proof does not need it.
+* Density for dim W ≥ 2 (ROADMAP A8, raised in priority).
+* The other ROADMAP §7 items, unchanged in substance: A4–A7, B5–B8 and the Reduction Lemma
+  (#F4).
+* The theorem numbers cited from Maclagan–Sturmfels (§6; the source was unreachable).
+* #F1: WACP is needed over a countable field containing the parameters. This is a matter of
+  formulation and is noted in the Bridge.
+* Left as is: #A9, #E6, #L5 and #R1.
+
+The conjecture remains open. No step of the review produced a counterexample to EAC or to any
+claimed theorem other than those listed under "Downgraded or refuted".
+
+**Index of issues.**
+
+| ID | Where | Severity | Outcome |
+|---|---|---|---|
+| A1 | `GOOD_FANS.md` Lemma T, incidence count | gap | Fixed |
+| A2 | `GOOD_FANS.md` Theorem SW, exceptional sets | gap | Fixed |
+| A2′ | `GOOD_FANS.md` Lemma J for sheet currents | check | Confirmed |
+| A3 | `GOOD_FANS.md` Theorem SW, Corollary W, range | minor (scope) | Extended to k ≤ n − 2 |
+| A4 | ROADMAP §4.1, Theorem E | minor | Fixed |
+| A5 | `LOW_PROJECTION.md` Corollary OD | minor | Fixed |
+| A6 | `END_ROUCHE_GENERAL.md` §3(c), geometric criterion | fatal (remark only) | Refuted, struck |
+| A7 | `END_ROUCHE_GENERAL.md` Propositions Z, T | gap | Z downgraded to [C] for m ≥ 1; T restated |
+| A8 | ROADMAP §7.4 | minor | Fixed |
+| A9 | `RI_DIM2.md` §5, (G) | — | No change |
+| E4 | `GENERAL_V.md` Corollary GK1 | minor | Fixed |
+| E5 | `KRONECKER.md` Theorem Z_E | cosmetic | Fixed |
+| E6 | `GENERAL_V.md` Theorem GK | cosmetic | No change |
+| B1 | `N2_WACP.md` Step 3 | minor | Fixed |
+| B2 | `BADPOINT.md` §3 | minor | Fixed |
+| B3 | `LOCKING.md` Lemma L, β = 1 | gap (small) | Fixed |
+| B4 | `BADPOINT.md` §7, question 3 | — | Open (not needed) |
+| B5 | `LEMMA_G.md` §§2–4 | check | Accepted; specialist check advisable |
+| B6 | `PINNING.md`, `NGEQ3.md` §7.3 | check | Correct |
+| B7 | N ≥ 3 | — | [C], no change |
+| F1 | `BRIDGE.md` §1 | minor | Noted |
+| F2 | `PROOF_ATTEMPT.md` §2.4, `BRIDGE.md` Corollary 2 | minor | Fixed |
+| F3 | `ATTEMPTS.md` Theorem B | minor | Fixed |
+| F4 | `BRIDGE.md` §4, Reduction Lemma | — | [C], no change |
+| L1–L4 | Lean statements | check | Faithful |
+| L5 | READMEs, Mathlib version | cosmetic | No change |
+| R1 | `proof_side/README.md`, Mantova–Masser | cosmetic | No change |
+| N1 | `END_ROUCHE_GENERAL.md` §3(c), rate | cosmetic | Noted |
 
 ---
 
@@ -290,7 +392,7 @@ Each cited theorem was checked against the arXiv text (`arXiv:<id>v<k>` as downl
 | Boxall's theorem and Henson–Rubel in Boxall's form (Lean `boxall`) | Boxall 1608.06400v1, Thms 1.2–1.4 | ✓; see #L1 |
 | Known EAC cases (ROADMAP §1; `PROP_D.md`) | Aslanyan–Gallinaro 2409.12860, §3: Thms 3.6 (Gal23 Thm 8.8, L × W), 3.7 (n = 1), 3.8 (BM17 Prop. 2, dim π₁ = n), 3.9 (MM24 Thm 1.1, dim π₁ = 1, no vertical projections), and "together all of ℂ² × (ℂ^×)²" | ✓ |
 | Mantova–Masser (`PROP_D.md`) | 2303.05592, Thms 1.1–1.2 | ✓ (dim π₁ = 1; n = 2 surfaces) |
-| Kirby's survey (`proof_side/README.md`) | 2306.05811 | ✓. It confirms the list of known cases and that n = 2 was then unpublished. `proof_side/README.md` calls Mantova–Masser "unpublished"; it is now arXiv:2303.05592, to appear in Proc. LMS according to Aslanyan–Gallinaro (cosmetic) |
+| Kirby's survey (`proof_side/README.md`) | 2306.05811 | ✓. It confirms the list of known cases and that n = 2 was then unpublished. **#R1** (cosmetic): `proof_side/README.md` calls Mantova–Masser "unpublished"; it is now arXiv:2303.05592, to appear in Proc. LMS according to Aslanyan–Gallinaro. Left as is (historical note of that session) |
 | Schön ⇒ regular ends (GOOD_FANS Thm G; `END_ROUCHE_GENERAL.md` §3(c)) | Tevelev math/0412329, Thm 1.4; Hacking 0711.1847, §2 | ✓. Every tropical compactification of a schön variety has a smooth multiplication map, so with a unimodular fan the closure is smooth and meets each orbit transversally |
 | Tropical currents closed ⟺ balanced (RI_NONCI §3) | Babaee–Huh 1502.00299, Thm 1.3 | ✓ |
 | Proper intersections lift (GOOD_FANS Cor. PP) | Osserman–Payne 1007.1314, Thm 1.1 (and §5 for multiplicities) | ✓ as used, with "proper" meaning the expected dimension everywhere |
@@ -315,7 +417,7 @@ The scripts without a committed output support the claims as stated:
 | Script | Claim | Re-run |
 |---|---|---|
 | `end_rouche_check.py` | `PROP_D.md` §5: solutions for all x and K; residuals ≤ 10⁻³³; \|w/K − ω₀\| ≈ 1.36/K | ✓: max residual 7.7·10⁻³⁴; 1.36·10⁻² at K = 100 and 1.36·10⁻³ at K = 1000 |
-| `ger_check.py` | `END_ROUCHE_GENERAL.md` §3: 4 of 12 cones; residuals 10⁻¹⁸–10⁻³⁰; \|y/K − ζ₀\| ≈ 1.5/K | ✓ for 4/12 and the residuals. The rate is 1.5/K–2.8/K depending on the cone (cosmetic) |
+| `ger_check.py` | `END_ROUCHE_GENERAL.md` §3: 4 of 12 cones; residuals 10⁻¹⁸–10⁻³⁰; \|y/K − ζ₀\| ≈ 1.5/K | ✓ for 4/12 and the residuals. **#N1** (cosmetic): the rate is 1.5/K–2.8/K depending on the cone. Noted in `END_ROUCHE_GENERAL.md` §3(c) and SYNTHESIS §4.4 |
 | `general_kronecker_check.py C` | `GENERAL_V.md` §7: ratio 3.5–11, and 41 once | ✓: 3.45–11.5, and 41 at K = 739 |
 | `realpart/fans.py`, `n5.py 0`, `ci.py 0 qq` | 0/240, 0/18 (3 seeds) and 0/30 fans miss | ✓: 0/240; 0/6 for seed 0; 0/10 for seed 0 (coverage 0.97) |
 

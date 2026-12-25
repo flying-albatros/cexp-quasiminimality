@@ -5,24 +5,35 @@ in their simplest form. It then lists what is still missing for a full proof, in
 which to attack it. The detailed notes hold the full proofs, the numerics and the dead ends;
 Appendix B maps this document to them.
 
-**Status labels.** Nothing here is refereed.
+**Status labels.** ~~Nothing here is refereed.~~ One referee pass has been made
+(**[`REVIEW.md`](REVIEW.md)**). It checked the proofs, the Lean code, the literature and the
+numerics, repaired what it could and downgraded what it could not. Nothing has been refereed by
+an outside specialist.
 
 | Label | Meaning |
 |---|---|
 | **[lit]** | Published |
 | **[L]** | Machine-checked in Lean 4: no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only |
-| **[P]** | Written-out paper proof in this project, unrefereed |
-| **[P*]** | Paper proof resting on Lemma T (§4.4), which still needs an independent check |
+| **[P]** | Written-out paper proof in this project, not refereed by an outside specialist. Where `REVIEW.md` checked it, the entry cites the review item |
+| **[P*]** | Paper proof resting on Lemma T (§4.4), which still needs an independent check. *After the review, no result carries this label: Lemma T was checked and repaired (REVIEW.md #A1)* |
 | **[C]** | Open: a conjecture or a missing step |
 | **[N]** | Numerical evidence only |
 
 **Bottom line.**
 * Zilber's conjecture is still **open**.
-* **Route A (existence).** One large class is settled on paper: products X × W with W schön and
-  dim X ≤ n/2, in the "real-part regime", for almost every linear position of X (Theorem G, §4).
-  * The newest step, Lemma T, needs an independent check.
+* **Route A (existence).** One large class is settled on paper: products X × W with W schön, in
+  the "real-part regime", for almost every linear position of X (Theorem G, §4).
+  * *Review:* the newest step, Lemma T, has now been checked. Its incidence count was wrong and
+    has been repaired, and the sweep needed one extra argument (REVIEW.md #A1–#A2).
+  * The repaired proof does not use dim X ≤ n/2. So weak RI (Theorem W) is now [P] in every
+    codimension (#A3), and Theorem G applies to every dim X with C_X ∩ iℝⁿ = {0}.
+  * Zariski density is proved only for products with a curve (Theorem Z_E). The general density
+    argument, Proposition Z of `END_ROUCHE_GENERAL.md`, is valid only in the case σ = 0 (#A7).
+    So density for dim W ≥ 2 is open.
   * Products with a curve are settled outside explicit residual cases (§5).
-* **Route B (no escape).** WACP for two unknowns is reduced to three unrefereed steps (§8).
+* **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
+  *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
+  [P]. A specialist's check of `LEMMA_G.md` §4 is still advisable.
 * §7 lists what is missing for a full proof, route by route, with an order of attack.
 
 ---
@@ -60,6 +71,10 @@ Two published theorems reduce it to statements about systems of exponential equa
 * Then w(t) does not tend to ∞ as t → r.
 
 Wilkie proved N = 1, and sketched "diagonal" systems.
+
+*Review note (REVIEW.md #F1).* "Generic" is over a countable real-closed field K that Wilkie fixes
+once. For definable sets with arbitrary parameters, WACP is needed over every such K, or over
+one K that contains the parameters. The Bridge (§8) uses it in that form.
 
 Route A asks that solutions **exist**, and route B that they **do not escape**. Both are
 governed by the same asymptotics: solutions leave compact sets only through the *ends* of the
@@ -116,8 +131,11 @@ Every V is in exactly one regime. So route A splits into four parts:
 >
 >   Φ_top(v·ω + 2πiθ) = 0,   ω ∈ ℂ^m,
 >
-> has an **isolated** root ω₀ with Re ω₀ in an open orthant. Then X × W has infinitely many
-> exponential points, for every x.
+> has an **isolated** root ω₀ with Re ω₀ in ~~an open orthant~~ the open negative orthant, or
+> the open positive one. Then X × W has infinitely many exponential points, for every x.
+>
+> *Revised in review, REVIEW.md #A4: a mixed-sign orthant does not suffice, because then
+> Re(v·ω₀) ∉ ±σ and the end chart does not apply. `END_ROUCHE_GENERAL.md` states it correctly.*
 
 *Proof.*
 * **Parametrise exp⁻¹(W) near the end.**
@@ -195,13 +213,19 @@ exponential points (Lemma O). That refutes EAC, though not by itself quasiminima
 Then ω₀ = a and θ = Im ζ₀/2π satisfy Theorem E, at an end that is regular because W is
 schön. ∎
 
-### 4.4 Weak RI for every fan [P*]
+### 4.4 Weak RI for every fan ~~[P*]~~ [P]
 
-> **Theorem W.** Let 1 ≤ k ≤ n/2. Every fan F ⊆ ℝⁿ of codimension k is good.
+> **Theorem W.** Let 1 ≤ k ≤ ~~n/2~~ n − 1. Every fan F ⊆ ℝⁿ of codimension k is good.
 > * k = 1: elementary.
-> * k = 2: [P]. Also proved independently by a topological argument (Theorem A: Hopf fibres and
->   linking).
-> * k ≥ 3: [P*].
+> * k = 2, n ≥ 4: [P]. Also proved independently by a topological argument (Theorem A: Hopf
+>   fibres and linking).
+> * ~~k ≥ 3: [P*].~~ 3 ≤ k ≤ n − 2: [P], by the sweep below.
+> * k = n − 1: [P], by Theorem RB (§4.5).
+>
+> *Revised in review, REVIEW.md #A1–#A3.* Lemma T was checked; its incidence count was wrong and
+> has been repaired (#A1). The sweep needed an extra argument at its exceptional sets (#A2). After
+> the repairs no step uses k ≤ n/2, so the range extends to k ≤ n − 2 (#A3). The range
+> n/2 < k ≤ n − 2 is new in review and, like the rest of the sweep, needs an independent check.
 
 **Two reductions.**
 * Re(AC) = A·Re(C) for real A.
@@ -221,7 +245,8 @@ AC.
 **Induction step k − 1 → k: the sweep.** Fix C and a generic A.
 1. **The swept fan is good.**
    * Pick a generic w ∈ ℚⁿ and let π: ℝⁿ → ℝⁿ/ℝw. Then π_*F is a fan of codimension k − 1 in
-     ℝ^{n−1}, so it is good by induction; here 2(k − 1) ≤ n − 1.
+     ℝ^{n−1}, so it is good by induction; here ~~2(k − 1) ≤ n − 1~~ k − 1 ≤ (n − 1) − 2 (review,
+     #A3).
    * Pull-backs of good fans are good (*cylinder lemma*). If π_ℂ is not finite on C, or π_ℂ(C)
      has real points, then Re(C) already meets ker π. Otherwise apply goodness to π_ℂ(C).
    * So Σ′ := F + ℝw is good, of codimension k − 1. Its maximal cones are the *sheets* σ + ℝw,
@@ -247,18 +272,27 @@ AC.
        weight is −s(Σ_σ m_σ v_σ) = 0, because F is balanced at τ.
      * *Where sheets cross.* Each sheet current is closed on its own there.
      * *Exceptional sets* carry no mass.
+
+       *Revised in review, REVIEW.md #A2.* This is not "as in Lemma T": the S_σ are not closed,
+       so Chern–Levine–Nirenberg does not apply to them. Instead, group the sheets through each
+       point by their preimage in F. Each group is closed, and its u_σ are nearly constant. This
+       bounds μ by Cr^k on small balls, and a covering argument shows that μ has no part on the
+       exceptional set.
    * Likewise μ_r := Σ_σ dd^c(max(u_σ, r) S_σ) ≥ 0.
 4. **Maximum principle.** Suppose Re(AC) ∩ F = {0}.
-   * Then μ = 0. Lemma N rules out mass at the origin.
+   * Then μ = 0. ~~Lemma N rules out mass at the origin.~~ The grouping argument of #A2 rules
+     out mass at the origin. Lemma N needs a closed current.
    * Each u_σ ≥ c|ζ| on supp S_σ.
    * Lemma J then gives S = 0, contradicting step 2. ∎
 
    **Lemma J.** If T is a positive closed current, φ is a continuous psh function that is an
    exhaustion on supp T, and dd^c φ ∧ T = 0, then T = 0. Its integration-by-parts proof uses only
    μ = 0, μ_r ≥ 0 and the exhaustion property, so it applies to the sheet currents.
+   *Checked in review (REVIEW.md #A2′), including the boundary terms at faces.*
 
-**Lemma T, the one new step [P*].** For a.e. A, every weak limit S as above, and every φ that is
-a difference of convex piecewise-linear functions (affine on the cells of a refinement of Σ′):
+**Lemma T, the one new step ~~[P*]~~ [P] (checked and repaired in review, REVIEW.md #A1).**
+For a.e. A, every weak limit S as above, and every φ that is a difference of convex
+piecewise-linear functions (affine on the cells of a refinement of Σ′):
 
   S ∧ dd^c(φ∘Re) = κ Σ_τ c_τ(φ) · 1_{Re⁻¹(relint τ)} · (π_τ|_{AC})^*Θ_k.
 
@@ -281,12 +315,20 @@ In words: S ∧ dd^c(φ∘Re) is the tropical divisor of φ, lifted to AC.
 * **E carries no mass.** E consists of the points over cells of codimension ≥ 2, the singular
   points, and the critical points of the projections.
   * For a.e. A, dim_ℝ E ≤ k − 1, by an incidence count.
+
+    *Revised in review, REVIEW.md #A1.* The count as first written was wrong. At points η with
+    Re η ∈ T_ηC, for example points with a complexified-real tangent space, non-biholomorphy
+    imposes no condition at all. These points form a set of dimension ≤ 2k − 1: otherwise the
+    flow x + iy ↦ x + isy would stay in C, and s → 0 would give a real point of C. With this
+    bound the corrected count still gives dim_ℝ E ≤ k − 1.
   * S has mass ≤ Cr^{k+1} on r-balls. Chern–Levine–Nirenberg bounds S ∧ dd^c(φ_i∘Re) by Cr^k
     there.
   * E is covered by O(r^{1−k}) such balls, so it carries no mass.
 
-*To check:* the incidence count and the no-mass estimate. So far each has been checked once, and
-only in the range 2k ≤ n.
+~~*To check:* the incidence count and the no-mass estimate. So far each has been checked once,
+and only in the range 2k ≤ n.~~ *Checked in review (REVIEW.md #A1).* The incidence count has
+been repaired as above. The no-mass estimate is correct as written. Neither uses 2k ≤ n. An
+independent check by a specialist is still advisable.
 
 **Evidence that Theorem W is right.**
 * At k = 2 the sweep reproves Theorem A, whose topological proof is entirely different.
@@ -305,7 +347,7 @@ only in the range 2k ≤ n.
 * **Products with dim X ≤ n/2.**
   * *Done:*
     * Lemma O and Theorem E reduce existence to contact;
-    * Theorem W [P*] gives contact for every C;
+    * Theorem W ~~[P*]~~ [P] (review, #A1–#A2) gives contact for every C;
     * Theorem G gives infinitely many exponential points for almost every linear position of X,
       for every schön W.
   * *Missing: degenerate contact.* These are cones whose every contact with Trop(W) is on a
@@ -314,13 +356,19 @@ only in the range 2k ≤ n.
       parameter can lie in it (§6).
     * A version of Theorem E for such contacts would settle products {Φ = x} × W with W schön in
       this regime, for every Φ.
+  * *Missing: Zariski density* when dim W ≥ 2. Theorem G gives infinitely many exponential
+    points, not Zariski-dense ones (§6; review, #A7).
 * **Products with dim X > n/2.**
   * *Done:*
     * dim X = n − 1: Re(C) meets every line (Theorem RB), so Re(C) = ℝⁿ and every fan is met.
       This is consistent with §5.
     * Generic complete-intersection W (Theorem MA, any k).
-  * *Missing:* general fans with n/2 < k ≤ n − 2. The sweep may extend, but its exceptional-set
-    count must be redone for 2k > n.
+    * *Added in review (REVIEW.md #A3), [P]:* general fans with n/2 < k ≤ n − 2. The repaired
+      exceptional-set count does not use 2k ≤ n, so Theorem W, and with it Theorem G, holds in
+      this range too. It needs an independent check.
+  * ~~*Missing:* general fans with n/2 < k ≤ n − 2. The sweep may extend, but its exceptional-set
+    count must be redone for 2k > n.~~
+  * *Missing:* degenerate contact and Zariski density, as for dim X ≤ n/2.
 * **Non-products.**
   * *Missing:* Lemma O and RI for the *fibre fan*, the tropical variety of the fibres V_y over
     generic y ∈ X, together with the strata where it jumps.
@@ -375,6 +423,11 @@ to the non-constant function h. ∎
     to vanish identically, which is a contradiction.
   * This is written out for W a curve (Theorem Z_E), with a Kronecker analogue (Z_K). It is not
     written out for dim W ≥ 2.
+  * *Review, REVIEW.md #A7:* the general density statement, Proposition Z of
+    `END_ROUCHE_GENERAL.md` §4, is proved only at m = 0. For an end of dimension m ≥ 1 its limit
+    directions fill a set of dimension ≤ n − m − 1, too small for its counting argument. So for
+    dim W ≥ 2 density is open, not just unwritten. A count of limit directions alone does not
+    suffice. The natural candidate is the exponential closeness used in Theorem Z_E.
 * **Transfer to Bays–Kirby [P].**
   * At a K-generic parameter, every Zariski-open condition above holds as soon as it holds on
     the generic fibre. These are: regularity of the end, isolatedness of the root, and the
@@ -404,24 +457,24 @@ the others are new mathematics.
 
 | # | Step | What it settles | Status and approach |
 |---|---|---|---|
-| A1 | **Check Lemma T** and its sheetwise use (§4.4). *Verification* | Weak RI for every fan with k ≤ n/2, hence Theorem G for every schön W | [P*]. A local computation plus a dimension count. The cheapest high-value item |
-| A2 | **Referee the engine**: Theorem E/GER, Lemma W⇒I, Proposition C. *Verification* | The existence mechanism of route A | [P]. Short proofs: Rouché, transversality, finite maps |
-| A3 | **Weak RI for n/2 < k ≤ n − 2** | Products in the real-part regime with dim X > n/2 | [C]. Redo the exceptional-set count of Lemma T for 2k > n. Done for k = n − 1 (Theorem RB) and generic complete intersections (Theorem MA) |
+| A1 | **Check Lemma T** and its sheetwise use (§4.4). *Verification* | Weak RI for every fan with k ≤ n/2, hence Theorem G for every schön W | ~~[P*]. A local computation plus a dimension count. The cheapest high-value item~~ **Done once in review** (REVIEW.md #A1–#A2). The incidence count was wrong and has been repaired. The sheet currents needed a grouping argument at the exceptional sets. Now [P]. *Left:* an independent specialist check of `GOOD_FANS.md` §5b–5c |
+| A2 | **Referee the engine**: Theorem E/GER, Lemma W⇒I, Proposition C. *Verification* | The existence mechanism of route A | [P]. Short proofs: Rouché, transversality, finite maps. **Checked in review** (REVIEW.md §2–3): correct, with small fixes (#A4, #A5, #E4, #E5). A side remark, the "geometric criterion", was false and has been struck (#A6). Proposition Z was downgraded (#A7; see A8) |
+| A3 | **Weak RI for n/2 < k ≤ n − 2** | Products in the real-part regime with dim X > n/2 | ~~[C]. Redo the exceptional-set count of Lemma T for 2k > n.~~ **[P], found in review** (REVIEW.md #A3): the repaired count does not use 2k ≤ n, so the sweep covers 2 ≤ k ≤ n − 2. Also done for k = n − 1 (Theorem RB) and generic complete intersections (Theorem MA). *Left:* an independent check, together with A1 |
 | A4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G |
 | A5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | [C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem |
 | A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V | [C]. Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter |
 | A7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G (B2, B7). Rotundity should supply non-degeneracy in some chart |
-| A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves. Extend Theorem Z_E to E_m by the same argument |
-| A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each, and Bays–Kirby Thm 11.6 concludes |
+| A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves (Theorem Z_E). [C] for dim W ≥ 2. *Review, REVIEW.md #A7:* the proof of Proposition Z, the general density claim, fails for ends of dimension m ≥ 1, so this is open, not just unwritten. Extend Theorem Z_E to E_m, using the exponential closeness of the points to an algebraic family rather than a count of limit directions. *Raised in priority by the review:* without it, Theorem G gives existence but not the density that Bays–Kirby need |
+| A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each (A3 is now [P]), and Bays–Kirby Thm 11.6 concludes |
 
 ### 7.2 Route B: no escape
 
 | # | Step | What it settles | Status and approach |
 |---|---|---|---|
-| B1 | **Referee Property 1** (`N2_WACP.md` Steps 1–3). *Verification* | The arithmetic half of WACP_2 | [P], the least checked part of the N = 2 chain. Check it against the exact form of Wilkie's (A)/(B) lemma and his genericity notions (LD = D̃; λ(r) ecl-generic). Also check the choice of t* with prescribed residues in the ultrapower, and the ε-lemma (T7) |
-| B2 | **Referee Lemma G** (`LEMMA_G.md`). *Verification* | Uniform monomial asymptotics at x = ∞ | [P]. Is every region near infinity covered by the sector, transition and wall charts, uniformly in t? Do finitely many walls and excluded points suffice? Also check Kummer covers with parameters and meromorphy at the boundary (`LEMMA_G.md` §8) |
-| B3 | **Finish the cancellation analysis** of the Speed Lemma (`BADPOINT.md` §3). *Verification* | The Speed Lemma, hence WACP_2 | [P]. Show that 𝔡F cancels only in the rational case (c), including wall interactions through the k/x correction, and write out the β = 1 residue case. A second, independent pass through the case analysis is the cheapest check |
-| B4 | **Reconcile with Wilkie's valuation picture** | Closes a possible blind spot of the speed method | [C]. Show that "immediate" approaches (rank 1, residue td 0) show up only as stays near excluded points (`BADPOINT.md` §7, question 3) |
+| B1 | **Referee Property 1** (`N2_WACP.md` Steps 1–3). *Verification* | The arithmetic half of WACP_2 | [P], the least checked part of the N = 2 chain. Check it against the exact form of Wilkie's (A)/(B) lemma and his genericity notions (LD = D̃; λ(r) ecl-generic). Also check the choice of t* with prescribed residues in the ultrapower, and the ε-lemma (T7). **Checked in review** (REVIEW.md #B1): correct against Wilkie's definitions. One step (the case ε ≡ 0 with a non-primitive relation) needed a unimodular change of basis, now written out |
+| B2 | **Referee Lemma G** (`LEMMA_G.md`). *Verification* | Uniform monomial asymptotics at x = ∞ | [P]. Is every region near infinity covered by the sector, transition and wall charts, uniformly in t? Do finitely many walls and excluded points suffice? Also check Kummer covers with parameters and meromorphy at the boundary (`LEMMA_G.md` §8). **Checked in review, structurally** (REVIEW.md #B5): the covering, the finiteness of the walls and the uniformity in t hold. The standard inputs (Kummer covers with parameters, Riemann extension) were not re-derived line by line. *Left:* a specialist's check of `LEMMA_G.md` §4 |
+| B3 | **Finish the cancellation analysis** of the Speed Lemma (`BADPOINT.md` §3). *Verification* | The Speed Lemma, hence WACP_2 | [P]. Show that 𝔡F cancels only in the rational case (c), including wall interactions through the k/x correction, and write out the β = 1 residue case. A second, independent pass through the case analysis is the cheapest check. **Done in review** (REVIEW.md #B2, #B3): 𝔡F cancels only in the rational case, the k/x correction included, and the β = 1 case is now written out in `LOCKING.md` |
+| B4 | **Reconcile with Wilkie's valuation picture** | Closes a possible blind spot of the speed method | [C]. Show that "immediate" approaches (rank 1, residue td 0) show up only as stays near excluded points (`BADPOINT.md` §7, question 3). *Review (#B4):* the speed proof is pointwise and does not need this, so it is a consistency question, not a gap |
 | B5 | **WACP_2 in Wilkie's form** | Lets Wilkie's Theorem 2 use WACP_2, not only the Bridge | [C]. Two exponential unknowns plus one polynomial unknown (the J-trick), and no singular limit J → 0 with W bounded at a generic endpoint (`N2_WACP.md` §5). The surface analysis should be unchanged: the polynomial unknown is algebraic over (W, E) |
 | B6 | **Special convergence for N ≥ 3** | The arithmetic inputs for N ≥ 3 | [C]. The ε-trick fails for N ≥ 3. Proposed replacement (`NGEQ3.md` §5(A)): turn a convergent combination into a restricted-analytic relation. This needs WACP for mixed systems 𝒮(N, m), in the quantitative "potential" form QWACP (`NGEQ3.md` §7.1) |
 | B7 | **Cluster Speed Hypothesis** (`PINNING.md` §6) | The analytic half of WACP_N | [C]. Needs Lemma G_N (toroidal asymptotics in N dimensions) and three parts. (i) A Speed Lemma one level down, for cluster centres, from the residue formula on the boundary of the cluster polydisc. (ii) Membership changes: their O(ε/‖W‖) jumps must be summable or confined to annuli. (iii) Bounded nesting depth, from bounded multiplicity at generic parameters |
@@ -430,12 +483,22 @@ the others are new mathematics.
 
 ### 7.3 Order of attack
 
-1. **Verification first:** A1, A2 and B1–B3. They are cheap and decisive.
-   * A1 makes weak RI a theorem for k ≤ n/2.
-   * B1–B3 make WACP_2 a theorem. Through the Bridge, WACP_2 gives the one-variable fragment of
-     exponential complexity ≤ 1.
+1. ~~**Verification first:** A1, A2 and B1–B3. They are cheap and decisive.~~
+   * ~~A1 makes weak RI a theorem for k ≤ n/2.~~
+   * ~~B1–B3 make WACP_2 a theorem. Through the Bridge, WACP_2 gives the one-variable fragment
+     of exponential complexity ≤ 1.~~
+
+   *Revised after the review (REVIEW.md).* The first verification pass is done. A1, A2 and
+   B1–B3 were each checked once and repaired where needed. Weak RI is now [P] in every
+   codimension (A1, A3), and WACP_2 is [P], which gives the one-variable fragment of exponential
+   complexity ≤ 1 through the Bridge. What is left of step 1 is an **independent specialist
+   check** of the two most delicate pieces:
+   * Lemma T and the sheet argument (`GOOD_FANS.md` §5b–5c, with the repairs #A1–#A3);
+   * Lemma G, §4 (`LEMMA_G.md`; #B5).
 2. **Then the new mathematics.**
-   * Route A has more open items, A3–A8, but each extends a mechanism that already works.
+   * Route A has more open items, A4–A8, but each extends a mechanism that already works.
+     *Review:* A8 (density for dim W ≥ 2) moves up. It is now known to be open rather than
+     unwritten (#A7), and without it Theorem G gives existence but not density.
    * Route B's core, B6–B7, is a single hard problem: speed control on degenerate strata for
      N ≥ 3.
 3. **One investment serves both routes:** the asymptotic charts at infinity. They are Lemma G_N
@@ -445,8 +508,13 @@ the others are new mathematics.
 
 * If quasiminimality fails, then uncountably many free rotund V have exponential points that are
   not Zariski dense (Bays–Kirby). The converse is not known.
-* For a product in the real-part regime with dim X ≤ n/2, such a V would need either a non-good
-  fan, which Theorem W excludes if Lemma T holds, or a degenerate contact.
+* ~~For a product in the real-part regime with dim X ≤ n/2, such a V would need either a
+  non-good fan, which Theorem W excludes if Lemma T holds, or a degenerate contact.~~
+* *Revised in review, REVIEW.md #A8.* For a product in the real-part regime, such a V would need
+  a degenerate contact, or exponential points that are infinite in number but not Zariski dense.
+  Theorem W, now [P] in every codimension, excludes a non-good fan. But Theorem G gives
+  infinitely many exponential points, not dense ones, and density is proved only when W is a
+  curve (A8). The struck-out sentence forgot density.
 
 ## 8. Route B: no escape (WACP)
 
@@ -462,7 +530,8 @@ the others are new mathematics.
     which is open in a "staged" case. Wilkie's own theorems avoid it, but need WACP for all N.
 * **N = 1 [lit; short new proof, P].** The speed x′/x stays bounded along the path, so log|x|
   stays bounded.
-* **N = 2 [P, conditional on three unrefereed steps].**
+* **N = 2 ~~[P, conditional on three unrefereed steps]~~ [P]** *(each of the three steps was
+  checked once in review, REVIEW.md #B1–#B5; see the end of this item)*.
   1. **Property 1** (`proof_side/N2_WACP.md`, Steps 1–3). Every non-zero integer combination of
      the escaping coordinates tends to ∞.
      * Any other behaviour gives rank + transcendence degree ≥ 3 in Abhyankar's inequality, at a
@@ -485,8 +554,13 @@ the others are new mathematics.
      visit changes log|x| by only O(δ/|x|), and costs time at least δ/(C|x|). So log|x| stays
      bounded.
 
-  The three unrefereed steps are Property 1, Lemma G (written out in `LEMMA_G.md`) and the β = 1
-  wall case.
+  ~~The three unrefereed steps are Property 1, Lemma G (written out in `LEMMA_G.md`) and the
+  β = 1 wall case.~~ *Checked in review:*
+  * Property 1 is correct, with one repair (#B1).
+  * Lemma G was checked structurally (#B5). A specialist's check of `LEMMA_G.md` §4 is still
+    advisable.
+  * The β = 1 wall case is correct and is now written out (#B3).
+  * No cancellation other than the three configurations above is possible (#B2, and REVIEW.md §4).
 * **N ≥ 3 [C].**
   * Moving cluster centres remove the gluing obstruction. The potential estimate for them is
     [L].
@@ -518,9 +592,9 @@ These are recorded so that they are not tried again.
 | Quantifier-free | [L] |
 | ∀ȳ (t₁ = t₂) | [L] |
 | ∃ȳ (t = 0) (Boxall) | [L], with the Henson–Rubel theorem as a hypothesis |
-| ∃y (F₁ = ⋯ = F_k = 0), any terms (Theorem B: Ax + Boxall) | [P] |
-| ∃y ψ, ψ quantifier-free, each disjunct with a polynomial or exponential-polynomial "anchor" (Theorem N) | [L] core, [P] |
-| ∃y ψ, ψ quantifier-free of exponential complexity ≤ 1 | [P], given WACP_2 (via the Bridge) |
+| ∃y (F₁ = ⋯ = F_k = 0), any terms (Theorem B: Ax + Boxall) | [P]; one rescaling step written out in review (REVIEW.md #F3) |
+| ∃y ψ, ψ quantifier-free, each disjunct with a polynomial or exponential-polynomial "anchor" (Theorem N) | [L] core, [P]; one index corrected in review (REVIEW.md #F2) |
+| ∃y ψ, ψ quantifier-free of exponential complexity ≤ 1 | [P], given WACP_2 (via the Bridge). WACP_2 is itself [P] after the review (§8) |
 
 The Lean code also proves that ℂ_exp is not minimal. It also proves that if any of the following
 were definable, the conjecture would be refuted: ℝ, a half-plane, a disc, conjugation, a branch
@@ -544,14 +618,15 @@ of log, or an injection ℂ² → ℂ.
 | Fragments, refutation attempts | `proof_side/PROOF_ATTEMPT.md`, `disproof_side/` |
 | Numerics (each script has its `.out`) | `combined/num/`, `disproof_side/num/` |
 | Full status ledger and history | `SYNTHESIS.md` |
+| Referee report: every issue found, with its repair, downgrade or open status | `REVIEW.md` |
 
 **Names that clash between notes.**
 * "Lemma T" means `GOOD_FANS.md` §5b, not the lemma of that name in `RI_DIM2.md`.
 * "Theorem P" means `KRONECKER.md`, not `RI_NONCI.md`.
 * "Theorem B" means `disproof_side/ATTEMPTS.md`, not `RI_DIM2.md`.
 
-**Left out of this document.** If Lemma T holds, none of the following is needed. They stay in
-the notes as independent fallbacks:
+**Left out of this document.** If Lemma T holds (checked once in review, REVIEW.md #A1), none of
+the following is needed. They stay in the notes as independent fallbacks:
 * the other special-case proofs of weak RI: Theorems P, AP, P♯ and Corollary M (`RI_NONCI.md`),
   and Theorems P♭, M, Q with Corollaries PP, MR, QM (`GOOD_FANS.md` §5–6);
 * the matroid survey;
