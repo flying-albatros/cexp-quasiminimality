@@ -38,8 +38,9 @@ an outside specialist.
     coordinates (Theorem KGER), the complete-intersection hypothesis (CI) and a regularity
     condition (TRI). Density is open there.
   * *New since the review:* degenerate contact, the residual class of the real-part regime, is
-    handled on lower faces in the dense case (Theorem FK, `combined/FACE_KRONECKER.md`). What
-    remains is a rational residue, as for products with a curve.
+    handled on lower faces in the dense case (Theorem FK, `combined/FACE_KRONECKER.md`). On walls
+    everything except a rank-1 rational coincidence is handled (Corollary FK1). What remains is
+    a rational residue, as for products with a curve.
 * **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
   *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
   [P]. A specialist's check of `LEMMA_G.md` §4 is still advisable.
