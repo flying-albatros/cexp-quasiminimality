@@ -27,7 +27,12 @@
   Theorem P, Brownawell–Masser, Mantova–Masser and Gallinaro.
 * **General V** (§3): a reduction (Proposition R1), the general form of the log-scale mechanism
   (not proved), and an honest list of what A7 still needs.
-* Density of the log-scale points is **not** proved.
+* Density of the log-scale points is **not** proved, and the leading-order method cannot prove
+  it.
+  * Along LS points, q·y = −c/μ + O(u) and s^q = e^{−c/μ}(1 + O(u)). So they accumulate on the
+    weakly special section {q·y = −c/μ, s^q = e^{−c/μ}} of V.
+  * This is an aligned resonance in the sense of `DENSITY_IRRATIONAL.md` §5, and density there
+    needs the O(u) deviations, that is, a finer expansion.
 * Nothing here is machine-checked. It needs an independent check.
 
 ## 1. What A7 asks

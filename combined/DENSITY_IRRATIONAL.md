@@ -317,20 +317,96 @@ by the closure of the twist flow, as long as Ax's theorem makes that closure's c
   such direction cannot give density. It must come from a family of directions (Theorem Z_GK) or
   from another chart.
 
+## 5b. Non-products: the K-adic charts (Theorem ZI_K)
+
+**Setting.** This is the setting of `FIBRE_FAN.md` §1–3.
+* V = Z(Φ, G) satisfies (CI), with fibres of dimension m.
+* σ = cone(V) is a maximal cone of the fibre fan, (V | E) is a ℤ-basis, and v ∈ ℚ^{n−m} is a
+  K-adic weight.
+* ζ₀ = Vω₀ + 2πiθ, with Re ω₀ < 0. In the coordinates y = Va + Eb, write a(ζ₀) =: α₀ and
+  b(ζ₀) = 2πiθ_E.
+
+**Non-degeneracy (N_K).**
+* (i) c⁰_{j,α}(ζ₀) ≠ 0 for all j and α.
+* ζ₀ is a smooth point of C_X, and LV is invertible, where L := DΦ_top(ζ₀). This is the
+  non-degeneracy of the root ω₀.
+* t₀ is a *non-degenerate* zero of t ↦ L^{(v)}(ζ₀, t): the Jacobian is invertible.
+
+**Irrationality (I).** Im ζ₀ = (Im α₀, 2πθ_E) has ℚ-linearly independent coordinates.
+
+> **Theorem ZI_K.** Under (N_K) and (I), the exponential points of V are Zariski dense in V.
+
+*Proof.* We run the proof of Theorem ZI with four changes.
+
+1. **Normalised coordinates.**
+   * Put w₀ := Ev − V(LV)^{−1}LEv. Then Lw₀ = 0, and the E-part of w₀ is v.
+   * Write y = ζ₀/ε + log(1/ε)·w₀ + η̃. Since Φ_top(ζ₀) = 0 and Lw₀ = 0, the scaled X-equations
+     read Lη̃ + c + O(ε log²(1/ε)) = 0. So η̃ ranges over a deformation of A := A_X(ζ₀).
+   * KGER's point y_K = K(Vω_K + 2πiθ) + (log K)Ev + E log t_K has this form with η̃ bounded:
+     KV(ω_K − ω₀) = −(log K)V(LV)^{−1}LEv + O(1).
+   * On the fibres, s = u^Vτ^E. Put t := ε^{v}τ and ũ := u·e^{−α₀/ε}ε^{a_w}, where a_w is the
+     V-part of w₀.
+   * With these choices, the exponential condition e^y = s becomes exactly ũ = e^{a(η̃)} and
+     t = e^{2πiθ_E/ε}e^{b(η̃)}.
+2. **The limit problem and the accumulation.**
+   * At ε = 0, the K-adic fibre equations K^{−M_j}Ĝ_j become L^{(v)}(ζ₀, t) = 0 (`FIBRE_FAN.md`,
+     proof of KGER). The errors are O(ε^{δ₁}), O(ε log(1/ε)) and O(e^{−c/ε}).
+   * By (N_K), the fibre near the σ-stratum is a graph t = T(ε, η̃, u), with T → t₀.
+   * At exponential points ũ = e^{a(η̃)} is determined, and the remaining condition is
+     t₀e^{−b(η̃)}(1 + o(1)) = e^{2πiθ_E/ε}.
+   * Since LV is invertible, ker L ∩ span V = 0. So η ↦ b(η) is an isomorphism from the direction
+     space of A onto ℂ^{n−m}, and η̃ ↦ t₀e^{−b(η̃)} is a local biholomorphism A → (ℂ^×)^{n−m}.
+   * As in Step 2 of Theorem ZI, the exponential points accumulate on every point of
+     Σ_K := {η̃ ∈ A : |t₀e^{−b(η̃)}| = 1}, which is maximal totally real in A.
+     * They do so jointly with every value of the V-phases φ := e^{i·Im α₀/ε} ∈ (S¹)^m.
+     * The joint phase (φ, e^{2πiθ_E/ε}) is dense by (I).
+     * The deformed maps converge in C¹. The error terms are analytic and tend to 0 with all
+       their derivatives.
+3. **Expansion.**
+   * On V near the stratum, F|_V = Σ_j F̂_j(y)u^j, where F̂_j(y) is the u^j-coefficient of
+     F(y, u, τ(y, u)).
+   * At exponential points, u^j = e^{jα₀/ε}ε^{−ja_w}ũ^j.
+   * Along y = ζ₀/ε + log(1/ε)w₀ + η̃, each F̂_j has an expansion Σ ε^a(log ε)^b f_{j,a,b}(η̃),
+     with a ∈ (1/N)ℤ bounded below and b bounded. The fibre coordinate τ = ε^{−v}t is a Puiseux
+     series in ε^{1/N} with coefficients polynomial in log(1/ε).
+   * The terms are ordered first by e^{j·Re α₀/ε}, which gives a leading Newton face J₀, then by
+     ε^{a − j·Re a_w}, then by (log ε)^b.
+4. **Phases.**
+   * The fast phases e^{ij·Im α₀/ε} = φ^j enter as Laurent monomials in φ.
+   * Besides them, the factors ε^{−ja_w} carry slow phases e^{−i(j·Im a_w)·log ε}.
+   * Because log ε varies slowly, the fast phases equidistribute independently over any range of
+     log ε. So the closure of the joint phase is (torus) × (closure of the slow curve).
+   * A coefficient Σ_j φ^j e^{−i(j·Im a_w)λ}c_j that vanishes for all φ in the torus and all
+     λ ∈ ℝ has every c_j = 0. It is a trigonometric polynomial in λ for each frequency class of
+     φ^j, and the classes are separated by φ.
+
+Run the induction of Step 4 of Theorem ZI.
+* At each stage, the leading coefficient Σ_{j∈J₀} φ^j(slow phase)_j e^{j·a(η̃)}f_{j,a,b}(η̃)
+  vanishes for all phases and all η̃ ∈ Σ_K.
+* So each f_{j,a,b} vanishes on Σ_K, hence on A.
+* For each j only finitely many (a, b) occur. So F̂_j ≡ 0 on an open subset of X, hence on X,
+contradicting j ∈ J. ∎
+
+* **Resonant ζ₀.** Theorem ZR's argument applies verbatim with this V_lim. Density holds under
+  (ZR), and failures are aligned resonances.
+* **What it gives.** Density for non-products at every non-degenerate K-adic chart at a maximal
+  cone, with an irrational direction or with (ZR).
+
 ## 6. What is left of density (A8)
 
 1. **Aligned resonances**, where (ZR) fails (§5). The leading-order limit data then lie in a
    proper weakly special section of the limit problem, which is a degenerate chart for density.
    ~~Resonant directions outside Theorem Z_GK~~ are otherwise settled by Theorem ZR.
-2. **Non-products in the real-part regime** (Theorem KGER of `FIBRE_FAN.md`). The K-adic charts
+2. ~~**Non-products in the real-part regime** (Theorem KGER of `FIBRE_FAN.md`). The K-adic charts
    carry log K terms, so the expansion in Step 3 is in ε and log ε. The method should extend,
-   but this is not done.
+   but this is not done.~~ *Done at non-degenerate maximal-cone K-adic charts (Theorem ZI_K,
+   §5b).* K-adic charts at lower faces have no existence theorem yet (non-product FK). They
+   belong with A5/A7.
 3. **Degenerate charts** (A7). Density there is part of chart completeness. This includes the new
    log-scale charts of `CHART_COMPLETENESS.md`, whose density is not proved.
 
-At a K-generic parameter, (N) transfers from the generic fibre. So **in route A, density at a
-non-degenerate chart now fails only for aligned resonances (item 1), or for non-products
-(item 2).**
+At a K-generic parameter, (N) transfers from the generic fibre. So **in route A, density at a non-degenerate chart now fails only for aligned resonances
+(item 1)**, and for non-product face charts, where existence itself is not yet written.
 
 ## 7. Checks
 
