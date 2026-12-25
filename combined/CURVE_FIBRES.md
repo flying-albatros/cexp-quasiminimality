@@ -31,8 +31,9 @@ the ROADMAP's chart-completeness list.
   point (the steepest edge does not see the logarithmic drift of the fibre) is checked.
 * **Theorem PC_V (assembly) [P].** Under (CI) and a K-adic schön condition (TR), every V with
   curve fibres has exponential points, outside one residual case (R). In (R), Φ_d's only real
-  factors with an (n − 1)-dimensional real zero set are rational linear forms, and every
-  crossing is at vertices whose curves omit the coincidence value. For products, (R) is exactly
+  factors with an (n − 1)-dimensional real zero set are rational linear forms with **constant**
+  coincidence values, and every crossing is at vertices whose curves omit those values. Moving
+  coincidence values are handled by Lemma K_V (transcendence via Ax), the transfer of Lemma K(ii). For products, (R) is exactly
   where Theorems LS⁺ and LS_S were needed. Its non-product version (a K-adic log-scale chart
   along edges inside q^⊥) is open.
 * **Numerics** (`num/curve_fibres_check.py`, output `.out`, §8). There are two examples whose
@@ -391,6 +392,34 @@ the K-adic fibre along the unbounded edge −v. Two points need checking.
     L^{(a)}(−ζ, t) = (−1)^{M_j}L^{(a)}(ζ, e^{−iπa}t).
   * So T(−ζ) = T(ζ), with translated initial degenerations, and (TR) and the edge −v persist. ∎
 
+> **Lemma K_V (moving coincidence values).** Let S = q·y with q ∈ ℤⁿ primitive, with m = 1 or
+> (c). Let w*(ξ₀) be a root of g_{ξ₀}, for m = 1 the value −Φ_{d−1}(ξ₀)/T(ξ₀): a branch, on an
+> open subset of q^⊥ ∩ ℝⁿ, of an algebraic function that is homogeneous of degree 0. Suppose that
+> on that open set, (TR) holds, the combinatorial type of Trop(𝒞_{2πiξ₀}) is constant, and a is a
+> crossing vertex with a component Γ(ξ₀) of in_a(𝒞) on which s^q is non-constant. If w* is not
+> constant, then outside a meagre subset, s^q takes the value e^{w*(ξ₀)} on Γ(ξ₀).
+
+*Proof.*
+* **The omitted values are algebraic.** s^q is a non-constant rational function on the
+  completion of Γ(ξ₀), so it takes every value there. On Γ(ξ₀) it can omit only values attained
+  exclusively at punctures, and these are values s^q(P) at punctures P whose direction w has
+  q·w = 0.
+  * There are finitely many such punctures. Their values are given locally by branches ω_i(ξ₀)
+    of algebraic functions, because the coefficients c⁰_{j,α}(2πiξ₀) of the initial system are
+    polynomial in ξ₀.
+* **No identity e^{w*} = ω_i.** Suppose e^{w*(ξ₀)} = ω_i(ξ₀) on a non-empty open set.
+  * By analytic continuation it holds on an open subset of the complexification. Restrict it to
+    a complex line on which w* is non-constant.
+  * Then e^{w*} would be algebraic over ℂ(w*). This contradicts Ax's theorem for one function
+    (*On Schanuel's conjectures*, Thm 3, with n = 1): tr.deg ℂ(f, e^f) ≥ 2 for a non-constant
+    germ f.
+  * So each set {e^{w*} = ω_i} is a proper real-analytic subset, hence nowhere dense, and their
+    countable union over branches and open sets is meagre. ∎
+
+So **Lemma K(ii) of `PRODUCTS_CURVE.md` transfers**. For products the omitted values are fixed
+and the argument is a count; here they move algebraically, and transcendence replaces the count.
+With Corollary VK(2), every rational factor whose coincidence values move gives points.
+
 > **Theorem PC_V (curve fibres, assembly).** Assume (CI) with e = 1, X = {Φ = x} with Φ − x
 > irreducible of degree d ≥ 1 (additively free if d = 1). Assume (TR) at generic points of each
 > component of Z(Φ_d)_red: on a dense open subset of the real points used, and at generic points
@@ -398,8 +427,8 @@ the K-adic fibre along the unbounded edge −v. Two points need checking.
 > case:
 >
 > **(R)** dim Z_ℝ(Φ_d) = n − 1, and every real factor S of Φ_d with dim Z_ℝ(S) = n − 1 is a
-> real multiple of a rational linear form q·y, has m = 1 or satisfies (c), and has the
-> following property at generic ξ₀ ∈ q^⊥:
+> real multiple of a rational linear form q·y, has m = 1 or satisfies (c), **has the roots of
+> g_{ξ₀} constant on q^⊥**, and has the following property at generic ξ₀ ∈ q^⊥:
 > * q^⊥ meets Trop(𝒞_{2πiξ₀}) only at vertices and along edges inside q^⊥;
 > * at every crossing vertex a, s^q omits every value e^{w*} (g_{ξ₀}(w*) = 0) on every component
 >   of in_a(𝒞) on which it is non-constant.
@@ -410,14 +439,19 @@ the K-adic fibre along the unbounded edge −v. Two points need checking.
   * m = 1: Theorem KC.
   * m ≥ 2 and (c) fails: Proposition E⁺_V. By (F4) some unbounded edge has ∂_vS(ξ̂) ≠ 0.
   * m ≥ 2 and (c) holds: Corollary K_SV.
+  * For S = q·y with m = 1 or (c), suppose some root of g_{ξ₀} moves on q^⊥. At a transverse
+    crossing Corollary EK (or K_SV) applies. Otherwise Lemma X gives a crossing vertex, and
+    Lemma K_V supplies the coincidence that Corollary VK(2) (m = 1) or Corollary K_SV (m ≥ 2)
+    needs there.
 * What is not covered is exactly (R). ∎
 
 *Remarks.*
-* **Products.** For X × W, (R) holds iff S = q·y and s^q omits the coincidence values on W. This
-  is the case where `PRODUCTS_CURVE.md` needs Theorems LS⁺ and LS_S, together with Lemma K(ii)
-  when the roots of g vary.
-  * Lemma K(ii) does not transfer: for a non-product the omitted values of s^q on in_a(𝒞_{2πiξ₀})
-    move with ξ₀, as the roots of g do.
+* **Products.** For X × W, (R) holds iff S = q·y, the roots of g are constant, and s^q omits
+  the coincidence values on W. This is exactly the case where `PRODUCTS_CURVE.md` needs Theorems
+  LS⁺ and LS_S.
+  * *Corrected:* an earlier version of this remark said that Lemma K(ii) does not transfer. It
+    does, by Lemma K_V. Moving omitted values are algebraic, and e^{w*} with w* non-constant is
+    not.
 * **(R) occurs for non-products.** Twist a product by y: V := {(s₁, s₂/y₂, s₃/y₃) ∈ W₀}. Then
   T(ζ₀) = Trop(W₀) + (0, 1, 1). For q = e₁ the vertex (0, 1, 1) lies on q^⊥. If s₁ omits the
   coincidence value on W₀, this is (R).

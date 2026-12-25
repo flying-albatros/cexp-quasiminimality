@@ -299,7 +299,7 @@ Fix X = {Φ = x}, with Φ − x irreducible of degree d ≥ 2, and a free curve 
       this note transfer to dim π₁(V) = n − 1, under (CI) and a K-adic schön condition. The
       single curve W becomes the K-adic tropical curve of the fibre, and a new edge chart needs
       no Kronecker or coincidence condition. The residual case is the analogue of the LS⁺/LS_S
-      branch of §4: a rational linear factor with omitted coincidence values.
+      branch of §4: a rational linear factor with constant, omitted coincidence values.
 * **Checks.**
   * An independent check of Lemma D, Theorems K_S and LS_S, and the case analysis is needed.
   * An expert should confirm that the class is new.

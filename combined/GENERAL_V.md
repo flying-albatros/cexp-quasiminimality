@@ -359,7 +359,7 @@ Status by e = n − dim π₁(V):
 * **e = 1**: GK1 and D′_gen, as in §4. Residue: discrete real directions with coincidences, and
   degenerate limit fibres. *Update:* `CURVE_FIBRES.md` (Theorem PC_V) [P] gives existence under
   (CI) and (TR), outside the residual case (R), which is a rational linear factor of Φ_d with
-  omitted coincidence values at every crossing vertex of the K-adic fibre.
+  constant coincidence values omitted at every crossing vertex of the K-adic fibre.
 * **e ≥ 2, n ≥ 2e + 1, complex X with real directions at infinity**: GK2 (existence only).
 * **e ≥ 2, real X**: GK3, via Lemma H_e (existence, under (i), (ii) and (b′)).
 * **e ≥ 2 otherwise**: GER on higher-dimensional cones, where the orthant sign condition is no
