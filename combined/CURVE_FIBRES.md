@@ -43,7 +43,7 @@ the ROADMAP's chart-completeness list.
     LS_V. For products, (R) is exactly
   where Theorems LS⁺ and LS_S were needed. Its non-product version (a K-adic log-scale chart
   along edges inside q^⊥) is open.
-* **Numerics** (`num/curve_fibres_check.py`, output `.out`, §8). There are two examples whose
+* **Numerics** (§8; five examples, four scripts). For the edge charts there are two examples whose
   limit fibre T₁(ξ₀) is empty, so Theorem GK is blind. One has an irrational direction, the
   other a rational direction with an omitted coincidence value. For **every** lattice point
   tested (612 runs, K up to 10⁸) the exponential point is where Corollary EK puts it. The
@@ -937,7 +937,11 @@ A ray that fails (ND) lies in a proper weakly special subvariety {μ·y = c, s^�
 μ·y = 2πiμ·p₀ + log s^μ on 𝒟 when μ·r = 0. This is an aligned resonance in the sense of
 Theorem ZR. A rational direction is degenerate for density only if all its rays fail (ND).
 
-## 8. Numerical check (`num/curve_fibres_check.py`, output `num/curve_fibres_check.out`)
+## 8. Numerical checks
+
+Scripts in `num/`, each with its `.out`: `curve_fibres_check.py` (Examples A, B: edge charts),
+`kadic_cell_check.py` (Example C: cell charts, e = 2), `kz_check.py` (Example D: zero chart),
+and `lsv_check.py` (Example E: skeleton chart with coupling).
 
 Both examples have n = 3 and d = 2, and neither is a product. In both the top-degree limit fibre
 T₁(ξ₀) is empty, so Theorem GK says nothing.
