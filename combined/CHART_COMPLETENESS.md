@@ -41,6 +41,14 @@
 * **Theorem Q₃ [P], new (§2.9).** Every irreducible **cubic** X times every free curve W has
   infinitely many exponential points. With Q₂ and Gallinaro, this covers every additively free X
   of degree ≤ 3 times a free curve. Existence only; density is not claimed.
+* **Then `PRODUCTS_CURVE.md` (Theorem PC) [P]:** the residue of Theorem P⁺⁺ is empty in every
+  degree.
+  * If dim Z_ℝ(Φ_d) ≤ n − 2, Theorem E applies (Lemma D).
+  * Otherwise a real factor S^m of Φ_d has smooth real zeros. It is handled by Lemma S, by E⁺,
+    or, when S^{m−j} | Φ_{d−j} for all j < m, by the new singular Kronecker and singular
+    log-scale charts (Theorems K_S, LS_S).
+  * So every irreducible hypersurface of degree ≥ 2 times every free curve has infinitely many
+    exponential points (existence only). Quartics (Corollary Q₄) are one case of this.
 * **Theorem Q₂ [P], new (§2.6).** Every quadric X = {Φ = x} (Φ − x irreducible of degree 2)
   times every free curve W has infinitely many exponential points. Lemma Q shows that (LS4) is
   automatic in degree 2. With Gallinaro's theorem this settles existence for all additively free
@@ -611,11 +619,14 @@ at every contact order.
   * Some c_{ijk} ≠ 0. At ξ := v_i + v_j every monomial vanishes, and ∂Φ₃/∂y′_k(ξ) = c_{ijk} ≠ 0.
     So ξ is a smooth real zero, contradicting (b). ∎
 
-**What is left for curves.** Degree d ≥ 4, in the residue (a)–(c) of Theorem P⁺⁺.
-* *Case (i), d = 4:* Φ₄ = λS² with S an irreducible real hyperbolic quadric and S | Φ₃; or
-  Φ₄ = λℓ₁²ℓ₂² with ℓ₁ℓ₂ | Φ₃. (Φ₄ = λℓ⁴ is excluded as in the proof above.)
-* *Case (A):* forms of degree ≥ 4 whose real zeros are all singular but contain a spanning set.
-* The singular Kronecker chart above would cover much of this.
+**What is left for curves.** ~~Degree d ≥ 4, in the residue (a)–(c) of Theorem P⁺⁺.~~ Nothing,
+for existence. `PRODUCTS_CURVE.md` (Theorem PC) closes the residue in every degree, with the
+singular Kronecker chart sketched in §2.8 (Theorem K_S) and a singular log-scale chart
+(Theorem LS_S).
+* The d = 4 cases listed before are covered there (Corollary Q₄):
+  * case (i): Φ₄ = λS² with S | Φ₃, and Φ₄ = λℓ₁²ℓ₂² with ℓ₁ℓ₂ | Φ₃;
+  * case (A): forms whose real zeros are all singular.
+* Zariski density for curves remains open in the E⁺, LS and LS_S cases.
 
 ### 2.10 Numerical checks (`num/eplus_check.py`, `num/ls_plus_check.py`, outputs `.out`)
 
@@ -706,5 +717,5 @@ coincidence to the condition χ(γ) = w*, for a character map χ on the boundary
 
 **What this note changes.** Products with a curve earlier left two open residual cases. Now they
 leave only the explicit residue of Theorem P⁺⁺, and none at all in degree ≤ 3 (Theorems Q₂,
-Q₃). The log-scale chart, which `END_ROUCHE_GENERAL.md` §6 named as missing, is now constructed
+Q₃). With `PRODUCTS_CURVE.md` that residue is empty in every degree (existence). The log-scale chart, which `END_ROUCHE_GENERAL.md` §6 named as missing, is now constructed
 for curves at every contact order. A7 in general remains the main open problem of route A.

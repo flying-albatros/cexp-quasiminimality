@@ -197,8 +197,9 @@ K may apply. I have not pursued it.
 * At singular real zeros, Theorem E⁺ (§2.5 there) gives points from a multiple real factor at a
   puncture. With it, degree 2 is settled completely (Theorem Q₂).
 * Theorem LS⁺ (§2.7 there) removes the LS-degenerate residue, and every smooth real zero gives
-  points (Lemma S). Degree 3 is settled too (Theorem Q₃). What is left is the explicit residue of
-  Theorem P⁺⁺, in degree ≥ 4.
+  points (Lemma S). Degree 3 is settled too (Theorem Q₃).
+* `PRODUCTS_CURVE.md`, Theorem PC: every irreducible {Φ = x} of degree ≥ 2 times every free curve
+  has infinitely many exponential points (existence; density open in part).
 
 *Example of (B).* Take Φ_d = y₁y₂y₃ with Φ_{d−1} ≡ 0 (Construction 3, homogeneous). Then κ = 0
 for each factor, and (B) requires every s_j to omit the value 1 on W. A generic line does not.
