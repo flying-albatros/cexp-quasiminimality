@@ -37,6 +37,9 @@ an outside specialist.
     a.e. linear position too (Theorem G_V, `combined/FIBRE_FAN.md`). This needs K-adic boundary
     coordinates (Theorem KGER), the complete-intersection hypothesis (CI) and a regularity
     condition (TRI). Density is open there.
+  * *New since the review:* degenerate contact, the residual class of the real-part regime, is
+    handled on lower faces in the dense case (Theorem FK, `combined/FACE_KRONECKER.md`). What
+    remains is a rational residue, as for products with a curve.
 * **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
   *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
   [P]. A specialist's check of `LEMMA_G.md` §4 is still advisable.
@@ -554,6 +557,26 @@ the others are new mathematics.
      N ≥ 3.
 3. **One investment serves both routes:** the asymptotic charts at infinity. They are Lemma G_N
    on route B (B2, B7) and chart completeness on route A (A7).
+
+**Revised order after the post-review work** (`DENSITY_EM.md`, `FIBRE_FAN.md`,
+`FACE_KRONECKER.md`). The real-part regime of route A now has a generic theory for every V:
+* existence: Theorem G for products, Theorem G_V for non-products;
+* density: Theorem Z_m, for products;
+* degenerate contact: Theorem FK, in the dense case.
+
+The sign condition is free there (C_X = −C_X). So the remaining work, in order of value:
+1. **Independent checks** of the new results (Z_m, KGER/G_V, FK). Also the two delicate older
+   pieces: Lemma T with the sweep, and `LEMMA_G.md` §4.
+2. **The rational residue of degenerate contact** (A4, `FACE_KRONECKER.md` §4). This means
+   contact sets tangent to rational hyperplanes, where Theorem FK needs a coincidence
+   condition. This is the real-part analogue of the residue (B₀) of products with a curve.
+   Non-isolated contacts belong here too.
+3. **Density for non-products** (`FIBRE_FAN.md` §6). The face case needs Lindemann–Weierstrass
+   over a field with logarithms, and freeness plus rotundity to exclude the resulting identity.
+4. **The imaginary regime for general V** (A6: GK3's isolatedness, mixed subgroups) and **chart
+   completeness** (A7). Together with item 2, these are the residual classes at K-generic
+   parameters.
+5. **Route B**, B6–B7, unchanged.
 
 ### 7.4 What a counterexample would need
 

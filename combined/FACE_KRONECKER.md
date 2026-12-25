@@ -82,10 +82,15 @@ with the fan lies on a lower-dimensional face, or is not isolated.
    near γ̃₀.
 3. **Kronecker, uniformly in K.** Let g* ∈ H with h(γ̃₀) + 2πig* = 0. For every ε > 0 there is
    R(ε) such that for every K some κ ∈ ℤ^{k+r} has |κ − Kθ₀| ≤ R(ε) and |Λκ − g*| < ε.
-   * Indeed Λ(ℤ^{k+r} − s) = Λℤ^{k+r} for s ≡ Kθ₀ mod ℤ^{k+r}, again because Λθ₀ = 0.
-   * For each shift s on the compact torus ℝ^{k+r}/ℤ^{k+r}, some lattice point of ℤ^{k+r} − s
-     works with ε/2. It keeps working with ε for nearby shifts.
-   * Finitely many such neighbourhoods cover the torus. R(ε) is the largest |δ| used.
+   * Let S be the closure of {Kθ₀ mod ℤ^{k+r} : K > 0} in the torus ℝ^{k+r}/ℤ^{k+r}. It is
+     compact.
+   * For s ∈ S with lift s̃, Λs̃ is a limit of points Λ(Kθ₀ − p) = −Λp with p ∈ ℤ^{k+r}, again
+     by Λθ₀ = 0. So Λs̃ ∈ H, and Λ(ℤ^{k+r} − s̃) = Λℤ^{k+r} − Λs̃ is dense in H.
+   * So for each s ∈ S some lattice point of ℤ^{k+r} − s̃ has its Λ-image within ε/2 of g*. It
+     stays within ε for nearby shifts.
+   * Finitely many such neighbourhoods cover S. R(ε) is the largest |δ| used.
+   * This step uses only shifts in S. For a general shift s, Λ(ℤ^{k+r} − s̃) need not come near
+     g*.
 4. **Rouché.** For such κ, the limit system has a non-degenerate zero within O(ε) of
    (ŵ*(δ), γ̃₀), by the inverse function theorem. Since δ ranges over a bounded set, the margin
    is uniform. The full system differs from it by O(1/K) + O(e^{−cK}). Rouché's theorem for
