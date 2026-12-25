@@ -410,6 +410,11 @@ contradicting j ∈ J. ∎
 At a K-generic parameter, (N) transfers from the generic fibre. So **in route A, density at a non-degenerate chart now fails only for aligned resonances
 (item 1)**, and for non-product face charts, where existence itself is not yet written.
 
+*Update (`CURVE_FIBRES.md` §7a) [P].* The K-adic Kronecker charts of non-products at real
+directions (Theorem GKK: points y = 2πip + a·log K + log t with ℓ·a = 0) are non-degenerate
+charts too. Theorem ZI_KK gives density there under (I), by this note's Theorem ZI with the
+normalisation of Theorem ZI_K (w₀ = a). As before, rational directions give aligned resonances.
+
 ## 7. Checks
 
 * **Step 2, the accumulation on Σ.** `num/general_kronecker_check.py` exercises this.
