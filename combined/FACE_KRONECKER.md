@@ -14,8 +14,12 @@ with the fan lies on a lower-dimensional face, or is not isolated.
 * **Corollary FK′ (dense case) [P].** Suppose k ≥ r + 1 and the contact set at τ is not tangent to
   a rational hyperplane. Then the Kronecker condition holds as soon as a log-map on Γ_τ is étale
   at one point. So *irrational* degenerate contacts are not an obstruction.
+* **Corollary FK1 (walls, r = 1) [P].** With KRONECKER's line lemma and a half-plane argument,
+  FK applies at every wall contact. The one exception is rank-1 rational data, where a character
+  must take a given value; this is the analogue of K2.
 * **What is left of A4:**
-  * rational (flat) contact sets;
+  * rational (flat) contact sets on faces of codimension r ≥ 2, and on walls the rank-1
+    rational case with an omitted value;
   * contacts on faces of codimension r ≥ k;
   * non-isolated contacts.
 
@@ -106,6 +110,39 @@ with the fan lies on a lower-dimensional face, or is not isolated.
 *Proof.* The closure of ℤ^{k+r} + ker Λ is ℝ^{k+r} exactly when no non-zero integer covector
 vanishes on ker Λ. ∎
 
+### 2b. Walls (r = 1): the line lemma removes all but a rational residue
+
+For r = 1, Γ_τ is a curve and Λ =: λ ∈ ℂ^{1×(k+1)}.
+* The punctures P of the smooth completion of Γ_τ have valuation vectors v_P ∈ ℤ^{k+1}. These are
+  the primitive images in ℝⁿ/span τ of the maximal cones σ ⊃ τ, so Trop(Γ_τ) is the star of τ.
+* This fan is balanced, so Σ_P v_P = 0, counted with multiplicity.
+* Put a_P := λ·v_P.
+
+> **Corollary FK1 (walls).** Let r = 1, assume (b), and let W be schön, so that (a) holds along
+> all of Γ_τ. Suppose a_P ≠ 0 for some puncture P; otherwise h is constant on Γ_τ. Then X × W
+> has infinitely many exponential points, with one possible exception: λ = μq with μ ∈ ℂ^× and
+> q ∈ ℤ^{k+1} primitive. In that case they exist iff the character γ^q takes the value e^{−c′/μ}
+> at a non-critical point of Γ_τ. That fails only if e^{−c′/μ} is one of the finitely many values
+> that γ^q omits on Γ_τ, or one of its finitely many critical values.
+
+*Proof.* Near a puncture P, log γ = v_P w + α_P + O(e^{Re w}) on a half-plane Re w ≪ 0. So
+h = a_P w + b_P + O(e^{Re w}). If a_P ≠ 0, Rouché on unit discs shows that h maps a region near P
+étale onto a half-plane H_P = {Re((z − b_P)/a_P) < −R_P} (`KRONECKER.md`, Lemma H). Consider the
+closed subgroup H = closure(λℤ^{k+1}) ⊆ ℂ.
+* *H not discrete.* Then H contains a real line ρℝ. Lemma H applies unchanged. Its proof uses
+  only that some a_P ≠ 0, that Σ_P a_P = 0, and that h is open. So h(Γ̃_τ) meets −2πiρℝ in a
+  relatively open set. That set contains a point of −2πiH that is not a critical value. ✓
+* *H a lattice.* The half-plane H_P contains a fundamental domain of the lattice 2πiH, so it
+  contains a point of −2πiH, and h is étale above H_P. ✓
+* *H discrete of rank 1.* Then λ = μq with q primitive. As in Corollary K2,
+  h(γ̃) + 2πiμk = 0 for some k ∈ ℤ iff γ^q(γ̃) = e^{−c′/μ}, and every branch occurs.
+* *H = {0}* is excluded by a_P ≠ 0. ∎
+
+So **for walls the residue of A4 is the rank-1 rational case**, λ ∈ ℂ·ℚ^{k+1}, with an omitted
+value. It is the exact analogue of Corollary K2 and of the residual (B₀) for products with a
+curve. In particular, the rank-2 rational case, which Corollary FK′ does not cover, needs no
+condition at all.
+
 ## 3. What the dense condition means: contact sets
 
 * **The contact set at τ** is Γ_C(τ) := {ζ ∈ C : Re ζ ∈ span τ}.
@@ -149,6 +186,11 @@ is generic along a contact set of positive dimension.
 1. **Rational contact sets**, where H ≠ ℂ^r at every contact. Then FK needs its coincidence
    condition h(γ̃₀) ∈ −2πiH. This is the analogue of case K2 and of the residual (B₀) of
    `KRONECKER.md`.
+   * *On walls (r = 1) this is settled by Corollary FK1*, except for the rank-1 rational case
+     λ ∈ ℂ·ℚ^{k+1}. There the condition is that a character takes a given value, which fails for
+     at most finitely many values.
+   * For r ≥ 2 the rational cases are open. They need a higher-dimensional half-space argument,
+     as in `GENERAL_V.md` GK3.
 2. **Faces of codimension r ≥ k.** There the contact set at τ has dimension ≤ 0, so Λℤ^{k+r} is
    a lattice at best. Example: X a curve (k = 1), where Mantova–Masser apply.
 3. **Non-isolated contacts**, where LV_τ is rank-deficient, or ζ₀ is singular.
