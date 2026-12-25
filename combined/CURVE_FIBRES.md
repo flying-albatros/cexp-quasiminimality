@@ -47,6 +47,15 @@ the ROADMAP's chart-completeness list.
   * So density holds for curve fibres whenever Φ_d has a real factor with an (n − 1)-dimensional
     real zero set that is not a rational linear form, and in Case II under (I).
   * Rational linear factors give aligned resonances, as for products, and stay open here.
+* **Fibres of dimension e ≥ 2: K-adic cell charts (Theorem GKK_e, Lemma X_e, Theorem KC_e) [P],
+  §7b.**
+  * For real X, a transverse crossing of ker G with a maximal cell of the K-adic tropical fibre
+    gives exponential points over every lattice point near Kξ₀, with no Kronecker or
+    coincidence condition.
+  * This covers real directions where V has no e-dimensional boundary (A7, item (5)), whenever
+    such a crossing exists. Lemma X_e gives the crossing under Lemma H_e-type recession
+    conditions.
+  * Checked numerically for e = 2, n = 4, with an empty limit fibre (`num/kadic_cell_check.py`).
 * **Not claimed.** Density at rational directions and at E⁺_V points; the residual case (R); V
   failing (CI) or (TR). Nothing here is machine-checked, and it needs an independent check.
 
@@ -527,6 +536,115 @@ at irrational directions.
   separately: accumulation on Σ in `general_kronecker_check.py`, and the K-adic mechanism in
   `curve_fibres_check.py`.
 
+## 7b. Fibres of dimension e ≥ 2: K-adic cell charts
+
+The K-adic mechanism does not depend on e = 1.
+
+**Setting.**
+* (CI) holds with fibres of dimension e: V = Z(Φ₁, …, Φ_e, G_{e+1}, …, G_n) (`GENERAL_V.md` §1).
+* ξ₀ is a real direction at infinity of X and a smooth point of C_X. Put
+  L := (∇Φ_{k,top}(ξ₀))_k (e × n, rank e), c := (Φ_{k,d_k−1}(ξ₀))_k and ζ₀ := 2πiξ₀.
+* The K-adic fibre 𝒱_{ζ₀}, the initial forms L_j^{(a)}, the sets Γ_a and condition (TR) are as in
+  §1, with 𝒞 an irreducible free component of dimension e.
+
+> **Theorem GKK_e.** Assume (TR)(i) at ζ₀, and let a ∈ ℝⁿ with **La = 0**. Suppose there are
+> t₀ ∈ Γ_a(ζ₀), a logarithm L₀ of t₀ and g* ∈ H := closure of Lℤⁿ in ℂ^e, such that:
+>   (a) Γ_a is smooth of dimension e at t₀, cut out transversally by the L_j^{(a)}, j > e;
+>   (b) L∘dlog: T_{t₀}Γ_a → ℂ^e is an isomorphism (or (b′): t₀ is an isolated zero of the limit
+>       system);
+>   (c) L·L₀ + c + 2πig* = 0.
+>
+> Then V has infinitely many exponential points y = 2πip + a·log K + log t, with |p − Kξ₀|
+> bounded and log t → L₀.
+
+*Proof.* This is the proof of Theorem GKK, with Theorem GK (`GENERAL_V.md` §2) for e ≥ 2 in place
+of its e = 1 case. The X-rows give LZ + c + O((log K)^{max d}/K) with LZ = 2πiLδ + L·log t,
+because La = 0. ∎
+
+> **Corollary EK_e (cell chart).** Suppose Γ_a(ζ₀) contains an orbit O = t₀·T_U of the
+> e-dimensional subtorus T_U whose cocharacter space is a rational subspace U ⊆ ℝⁿ, with (a)
+> along O.
+>   (1) If La = 0 and L restricted to U ⊗ ℂ is invertible, then every lattice point p with
+>       |p − Kξ₀| ≤ r carries an exponential point, for every r and every large K.
+>   (2) If L: ℝⁿ → ℂ^e is onto (complex X in the dense case of `GENERAL_V.md` §3.2) and L
+>       restricted to U ⊗ ℂ is invertible, the conclusion of (1) holds without La = 0, for every
+>       p with |p − Kξ₀ − b·log K| ≤ r. Here b ∈ ξ₀^⊥ is any solution of L(a + 2πib) = 0; one
+>       exists because Lξ₀ = 0 and L is onto.
+
+*Proof.*
+* **(1)** On O, L·log t = L·L₀ + Lu with u ∈ U ⊗ ℂ, which takes every value in ℂ^e. So the limit
+  system has a non-degenerate zero for every g = Lδ, uniformly for |δ| ≤ r, as in Corollary EK.
+* **(2)** Put p = Kξ₀ + b·log K + δ. Then Z = 2πi(b·log K + δ) + a·log K + log t is still
+  O(log K), and
+  LZ = 2πiLδ + L·log t + L(a + 2πib)·log K = 2πiLδ + L·log t.
+  Then argue as in (1). ∎
+
+> **Lemma X_e (crossing, real type).** Let 𝒞 ⊆ (𝕂^×)ⁿ be irreducible of dimension e, and
+> G: ℝⁿ → ℝ^e linear and onto. Assume, as in Lemma H_e of `GENERAL_V.md` §5:
+>   (i) rec(Trop 𝒞) ∩ ker G = {0};
+>   (ii) some maximal cone σ of rec(Trop 𝒞) has span σ ∩ ker G = {0}.
+>
+> Then ker G ∩ Trop(𝒞) ≠ ∅. If moreover ker G meets no cell of Trop(𝒞) of dimension < e, then
+> every point a of ker G ∩ Trop(𝒞) lies in the relative interior of a maximal cell with
+> direction space U, U ∩ ker G = 0, and in_a(𝒞) is a finite union of T_U-orbits.
+
+*Proof.*
+* **Properness.** Suppose a_m ∈ Trop(𝒞), |a_m| → ∞ and G a_m stays bounded. Then the directions
+  a_m/|a_m| accumulate at a point of rec(Trop 𝒞) ∩ S^{n−1} lying in ker G, which contradicts (i).
+  So G is proper on Trop(𝒞).
+* **Rational G.** Since G is proper on Trop(𝒞), the tropical pushforward G_*[Trop 𝒞] is a
+  balanced e-dimensional weighted complex in ℝ^e, hence a constant multiple m·[ℝ^e]. At a
+  generic point of ℝ^e, m is a sum of non-negative contributions (weight times lattice index)
+  over the preimages.
+  * Let P be a cell of Trop(𝒞) whose recession cone is the σ of (ii). Then P ⊇ q + σ for some
+    q, so G(P) contains the translate G(q) + G(σ) of a full-dimensional cone. Generic points far
+    out in it have preimages.
+  * So m > 0 and G(Trop 𝒞) = ℝ^e ∋ 0.
+* **Irrational G.** Conditions (i) and (ii) are open, so they hold for rational G_m → G. Take
+  a_m ∈ Trop(𝒞) with G_m a_m = 0.
+  * If |a_m| → ∞, a limit direction w ∈ rec(Trop 𝒞) would satisfy
+    Gw = lim (G − G_m)a_m/|a_m| = 0, contradicting (i).
+  * So the a_m are bounded, and a limit point a ∈ Trop(𝒞) has Ga = 0. This is step 2 of Lemma H_e.
+* **Transversality.** Let a lie in the relative interior of a maximal cell σ′, and suppose
+  U ∩ ker G ≠ 0.
+  * Then ker G ∩ σ′ is a convex set of positive dimension through a. It is bounded by (i),
+    since rec(σ′) ⊆ rec(Trop 𝒞).
+  * So it meets the relative boundary of σ′, a union of cells of dimension < e. This is excluded.
+* **The orbits.** in_a(𝒞) is invariant under T_U, because a is in the relative interior of a
+  cell with direction space U. It has dimension e = dim T_U, so it is a finite union of
+  T_U-orbits. ∎
+
+> **Theorem KC_e (real X).** Let ξ₀ be a smooth real point of C_X with L = ΛG, where
+> Λ ∈ GL_e(ℂ) and G is real. Assume (TR) at ζ₀, and (i), (ii) of Lemma X_e for 𝒞_{ζ₀} and ker G.
+> If ker G meets no cell of Trop(𝒞_{ζ₀}) of dimension < e, then V has an exponential point over
+> every lattice point near Kξ₀.
+
+*Proof.* Lemma X_e gives a point a with Ga = 0, hence La = 0. At a, in_a(𝒞) consists of
+T_U-orbits along which (a) holds, by (TR)(iii). L restricted to U ⊗ ℂ is Λ·G|_U ⊗ ℂ, which is
+invertible because U ∩ ker G = 0 and dim U = e. Apply Corollary EK_e(1). ∎
+
+*Remarks.*
+* **Where the hypothesis fails.**
+  * ker G always contains 0. So if 0 ∈ Trop(𝒞), that is, if T₁(ξ₀) ≠ ∅, the cells through 0 are
+    always met. That is the situation of Theorem GK at a = 0, settled by `BOUNDARY_EAC.md`
+    (Corollary GG) under (E) and (F), or up to one coincidence.
+  * A cell τ ∌ 0 of dimension ≤ e − 1 spans a cone ℝ₊τ of dimension ≤ e. An (n − e)-plane meeting
+    it non-trivially satisfies a condition of codimension ≥ 1 in the Grassmannian. Here
+    ker G(ξ₀) = T_{ξ₀}C_X(ℝ) moves with the Gauss map of C_X(ℝ), so this is a special position
+    of ξ₀, unless the Gauss map is degenerate.
+* **What this adds to the existing theory.** Item (5) of A7 is "real directions where V has no
+  e-dimensional boundary". When T₁(ξ₀) is empty or has the wrong dimension, Theorem GK and
+  Corollary GG have nothing to work with. Theorem KC_e gives points there, with no Kronecker or
+  coincidence condition. The same holds at transverse crossings away from 0 when T₁(ξ₀) exists
+  but its coincidence fails.
+* **Products.** For X × W, Trop(𝒞) = Trop(W) is a fan, so every cell contains 0 in its closure.
+  In the real case only the vertex 0 is met (generically), and Theorem KC_e gives nothing new.
+  Corollary EK_e(2) for products recovers points of the kind of Theorem E near the real
+  direction.
+* **Status.** [P]. Lemma X_e uses the tropical pushforward of balanced complexes under proper
+  rational linear maps, and the approximation step of Lemma H_e. Theorem GKK_e and Corollary
+  EK_e are the e = 1 proofs with matrices.
+
 ## 8. Numerical check (`num/curve_fibres_check.py`, output `num/curve_fibres_check.out`)
 
 Both examples have n = 3 and d = 2, and neither is a product. In both the top-degree limit fibre
@@ -570,6 +688,31 @@ T₁(ξ₀) is empty, so Theorem GK says nothing.
   * K|y* − y_pred| grows slowly, from 1.6 to 2.6, consistent with an O(log K/K) error.
   * K|y₁* + κ| = 0.0431 is constant, which is the O(1/K) correction from Φ.
 
+**Example C (e = 2, real X; `num/kadic_cell_check.py`, output `.out`).**
+* n = 4. X = {Q₁ + φ₁·y + c₀₁ = 0, Q₂ + φ₂·y + c₀₂ = 0} with Q₁ = y₁² + y₂² − y₃² and
+  Q₂ = y₄² − y₁² − 2y₂².
+* ξ₀ = (1, √2, √3, √5), so L is real of rank 2 and (I) holds.
+* The fibres are the plane W₀ = {σ₃ = 1 + σ₁ + σ₂, σ₄ = 1 + ασ₁ + βσ₂} twisted by σ₃ = y₃s₃:
+  G₃ = y₃s₃ − 1 − s₁ − s₂ and G₄ = s₄ − 1 − αs₁ − βs₂.
+* The K-adic tropical surface is (0, 0, −1, 0) + Trop(W₀), a shifted Bergman fan of U_{3,5}. It
+  does not contain 0, so T₁(ξ₀) = ∅ and Theorem GK says nothing.
+* The script runs over the 20 maximal cones and finds four transverse crossings with ker L, at
+  a ≈ (−1.73, 0, −1, −0.77), (−1.13, 1.90, 0.90, 1.90), (0, −1.22, −1, −1.55) and
+  (15.2, 6.64, 14.2, 15.2).
+  * At each, the initial forms of G₃ and G₄ cut out a 2-dimensional orbit transversally. The
+    script checks rank 2, and that the kernel is spanned by the cell's directions.
+* For every lattice point p of a 3⁴ box around K₀ξ₀ (81 points), it solves the 2 × 2 limit
+  system on the orbit and runs Newton on the full 4 × 4 system.
+* **Result.**
+  * First three crossings: Newton converges at every point and every K₀ from 10² to 10⁸, with
+    relative residuals ≤ 8·10⁻⁴⁶. K·dev/(log K)² decreases to 0.61, 0.68 and 0.078 at K = 10⁸.
+    All 81 points lie within distance 1 of the prediction from K₀ = 10³ on for the first two
+    crossings (72 and 78 of 81 at K₀ = 10²), and from 10² on for the third.
+  * Fourth crossing: the K-adic weights are about 15, so the error constant (|a|·log K)²/K is
+    large. All 81 points pass from K₀ = 10⁶ on (75 of 81 at 10⁴, none below), with relative
+    residuals ≤ 7·10⁻³⁵ at 60 digits. This is pre-asymptotic behaviour, consistent with the
+    O((|a| log K)²/K) error. The deviation at K = 10⁸ is 2.4·10⁻⁴.
+
 **What the check does and does not show.** It confirms the edge mechanism: there is a solution
 over every lattice point, at the K-adic position, with the predicted error rates, in two cases
 where the limit fibre is empty. It does not test vertex charts other than a = 0, which are
@@ -593,14 +736,9 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
     * Irrational directions are done (Theorem ZI_KK, Corollary ZC).
     * For rational ones, the method of `DENSITY_CURVE.md` (Lemmas RR and A) needs a K-adic ray
       curve whose s-projection lies in no coset of a proper subtorus.
-* **Fibres of dimension e ≥ 2.** Theorem GKK and its proof extend verbatim. Replace ℓ by the
-  e × n matrix L, ask for La = 0, and let Γ_a have dimension e.
-  * At a transverse crossing of ker L_ℝ (for real type L = ΛG) with a maximal cell of the K-adic
-    tropical variety, Γ_a is a union of e-dimensional orbits. The edge argument then gives points
-    with no Kronecker condition whenever L is injective on the cell's direction space.
-  * What does not extend verbatim is Lemma X. Its analogue needs ker G ∩ Trop(𝒞) ≠ ∅, via stable
-    intersection and a dominance condition as in Lemma H_e, together with transversality at a
-    maximal cell. Not done here.
+* **Fibres of dimension e ≥ 2.** See §7b: Theorem KC_e covers transverse crossings for real X.
+  Left there: non-transverse crossings away from 0, the failure of Lemma X_e's recession
+  conditions (i) and (ii), and complex X outside the dense case of Corollary EK_e(2).
 * **For the conjecture.** Curve fibres (e = 1) are one stratum of A7. The strata e ≥ 2 outside the
   real-part regime remain open, and so do density at the degenerate charts. Nothing here proves
   Zilber's conjecture.

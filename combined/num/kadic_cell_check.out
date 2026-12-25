@@ -1,0 +1,50 @@
+Q1(xi0) = -3.11e-61, Q2(xi0) = 6.22e-61
+transverse crossings of ker L with relint of maximal cones of a0 + Trop(W0):
+  flag {s1} c {s1,s4}: a = ['-1.7321', '0.0', '-1.0', '-0.7746']
+  flag {s1} c {s1,1}: a = ['-1.1272', '1.9029', '0.90294', '1.9029']
+  flag {s4} c {s4,s2}: a = ['0.0', '-1.2247', '-1.0', '-1.5492']
+  flag {1} c {1,s2}: a = ['15.191', '6.6388', '14.191', '15.191']
+
+-- crossing on flag {s1} c {s1,s4}: initial-form residual 3.37e-51, J.r = 0.0, rank 2: True
+   K-adic gap eta = 0.7746
+            K   #p   #ok    max|dl|      max dev   K dev/(logK)^2 max relres
+        100.0   81    72       2.53         1.33            6.286   5.45e-57
+       1.0e+3   81    81        2.1         0.14            2.925   1.89e-50
+       1.0e+4   81    81       2.34       0.0175            2.059   5.28e-55
+       1.0e+6   81    81       2.32     0.000138           0.7249   2.03e-46
+       1.0e+8   81    81       2.28      2.06e-6           0.6081    6.7e-51
+
+-- crossing on flag {s1} c {s1,1}: initial-form residual 1.58e-61, J.r = 7.78e-62, rank 2: True
+   K-adic gap eta = 1.9029
+            K   #p   #ok    max|dl|      max dev   K dev/(logK)^2 max relres
+        100.0   81    78       2.53         1.12            5.309   7.77e-46
+       1.0e+3   81    81        2.1        0.112            2.351   5.63e-55
+       1.0e+4   81    81       2.34       0.0114            1.343   7.95e-48
+       1.0e+6   81    81       2.32     0.000192            1.008   5.21e-52
+       1.0e+8   81    81       2.28      2.32e-6           0.6823   5.53e-50
+
+-- crossing on flag {s4} c {s4,s2}: initial-form residual 1.53e-61, J.r = 0.0, rank 2: True
+   K-adic gap eta = 1.2247
+            K   #p   #ok    max|dl|      max dev   K dev/(logK)^2 max relres
+        100.0   81    81       2.53        0.133           0.6243   5.05e-57
+       1.0e+3   81    81        2.1       0.0136           0.2856   7.83e-50
+       1.0e+4   81    81       2.34      0.00192            0.226   5.78e-55
+       1.0e+6   81    81       2.32       2.1e-5           0.1103   1.64e-48
+       1.0e+8   81    81       2.28      2.64e-7          0.07783   6.53e-51
+
+-- crossing on flag {1} c {1,s2}: initial-form residual 1.05e-61, J.r = 2.09e-61, rank 2: True
+   K-adic gap eta = 8.5524
+            K   #p   #ok    max|dl|      max dev   K dev/(logK)^2 max relres
+        100.0   81     0       2.53        156.0            735.3    0.00331
+       1.0e+3   81     0        2.1         11.7            245.4   5.59e-38
+       1.0e+4   81    75       2.34         1.14            134.7   5.07e-39
+       1.0e+6   81    81       2.32        0.017            89.23   3.18e-37
+       1.0e+8   81    81       2.28      0.00024             70.7    6.9e-35
+
+limit fibre T1(xi0): top y-degree parts are -y3*s3... -> 'y3 s3' alone in G3, so zeta3*s3 = 0 has no torus solution: T1 is empty.
+(#ok: relative residual < 1e-30 and |y* - y_pred| < 1.  K = 100 is pre-asymptotic and not counted in the summary.)
+SUMMARY (per crossing: smallest K0 = 10^k from which every lattice point of the box passes at every larger K0 tested):
+   flag {s1} c {s1,s4}: 10^3
+   flag {s1} c {s1,1}: 10^3
+   flag {s4} c {s4,s2}: 10^2
+   flag {1} c {1,s2}: 10^6

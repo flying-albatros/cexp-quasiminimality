@@ -367,7 +367,12 @@ Status by e = n − dim π₁(V):
   2 ≤ dim π₁(V) ≤ n/2 remains the core difficulty.
 * *Update (`BOUNDARY_EAC.md`, Corollary GG).* For every e ≥ 1, wherever X has a real direction at
   infinity ξ₀, existence follows from Gallinaro's theorem under (CI), (a), (E) and (F), or with
-  one coincidence condition in place of (F). The amoeba problem of §5 is subsumed. Without real
+  one coincidence condition in place of (F).
+* *Update (`CURVE_FIBRES.md` §7b) [P].* When T₁(ξ₀) is empty or degenerate (fibre coefficients of
+  different y-degrees), Corollary GG has nothing to work with. The K-adic tropical variety of the
+  fibre then gives cell charts (Theorem GKK_e). For real X, Theorem KC_e gives points over every
+  lattice point near Kξ₀ wherever ker G crosses a maximal cell transversally, with no Kronecker
+  or coincidence condition (Lemma X_e gives the crossing under recession conditions). The amoeba problem of §5 is subsumed. Without real
   directions at infinity (the real-part regime), see `FIBRE_FAN.md` and `FACE_KRONECKER.md`.
 
 ## 7. Numerics (`num/general_kronecker_check.py`)
