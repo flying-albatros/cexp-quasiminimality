@@ -380,3 +380,42 @@ with T₂ a quadratic form, U₁ and φ linear forms, and Gaussian-rational coef
     Bays–Kirby reduction does not reduce it to products.
 * **Checks needed.** An independent check of Lemma RR, Lemma A, and the ray conditions of
   Proposition GR against the existence proofs.
+
+## 6. Dependency map for the class dim π₂(V) = 1
+
+This section lists, for an independent check, everything the statement "every free rotund V
+with dim π₂(V) = 1 has Zariski-dense exponential points" rests on.
+* [lit] means a published result.
+* [P] means proved at paper level in this repository. None of the [P] items has been checked by
+  anyone else.
+* "num." names the numerical check of a mechanism. Numerics are evidence, not proof.
+
+| Step | Statement | Where | Status |
+|---|---|---|---|
+| Reduction | dim π₂(V) = 1 ⇒ π₁ dominant, or V = X × W with W a curve | §3, Corollary (dim π₂(V) = 1) | [P], elementary |
+| Dominant case | EAC for dim π₁(V) = n | Brownawell–Masser (ROADMAP §1) | [lit] |
+| Ax | power-series Ax–Schanuel, one variable | Ax, Ann. Math. 93 (1971), Thm 3 | [lit] |
+| Lemma RR | one good ray ⇒ vanishing on a ray curve | §1 | [P] |
+| Lemma A | ray curves are Zariski dense (uses Ax, W free) | §1 | [P] |
+| Prop. GR | good rays from E, E⁺, K_S2/K2, LS⁺/LS_S | §2 | [P]; num. `curve_density_check` |
+| Prop. LK | limit-set density at irrational Kronecker points | §3; `KRONECKER.md` §5 (Z_K) | [P] |
+| Lemma D | real zeros of Φ_d: E applies, or a real factor S^m with smooth real zeros | `PRODUCTS_CURVE.md` §1 | [P] |
+| Theorem E | End–Rouché at a puncture under (⋆) | `PROP_D.md` | [P], refereed (REVIEW.md); num. `end_rouche_check` |
+| Theorem E⁺, Lemma E | multiple real factor at a puncture | `CHART_COMPLETENESS.md` §2.5 | [P]; num. `eplus_check` |
+| Theorem K, Lemma H, K1, K2 | Kronecker chart at a smooth real zero; line lemma | `KRONECKER.md` §§2–4 | [P], refereed; num. `kronecker_check` |
+| Theorem LS⁺ (with LS, RA) | log-scale chart at any contact order | `CHART_COMPLETENESS.md` §§2.1–2.2, 2.7 | [P]; num. `ls_check`, `ls_plus_check` |
+| Theorem K_S, Lemma K | singular Kronecker chart | `PRODUCTS_CURVE.md` §2 | [P]; num. `ks_check` |
+| Theorem LS_S | singular log-scale chart (two-scale Newton polygon) | `PRODUCTS_CURVE.md` §3 | [P]; num. `lss_check` |
+| Theorem PC | existence, assembled | `PRODUCTS_CURVE.md` §4 | [P] |
+| Theorem PCZ, Cor. PCZ₁ | density, assembled | §3 | [P] |
+| Degree 1, existence | L × W | Gallinaro, Selecta Math. 2023, Thm 8.8 | [lit] (not needed for density, which uses only Theorem E and Prop. LK) |
+
+**Where a check is most needed.** In order:
+1. Proposition GR(c2): Theorems LS⁺ and LS_S applied along a fixed sheet (a ray) at a rational
+   direction, for a generic offset.
+2. The Newton-polygon steps 5–7 of Theorem LS_S.
+3. Step 3 of Theorem E⁺ (choosing a root that points into the end).
+4. Lemma RR, step 2 (the asymptotics of a polynomial in log u with meromorphic coefficients).
+
+A re-reading of the K_S, LS_S, Lemma D and Theorem PC proofs, done while writing this note,
+found no gap. It does not replace an independent check.
