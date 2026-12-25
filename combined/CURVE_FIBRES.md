@@ -64,8 +64,12 @@ the ROADMAP's chart-completeness list.
     such a crossing exists. Lemma X_e gives the crossing under Lemma H_e-type recession
     conditions.
   * Checked numerically for e = 2, n = 4, with an empty limit fibre (`num/kadic_cell_check.py`).
-* **Not claimed.** Density at rational directions and at E⁺_V points; the residual case (R); V
-  failing (CI) or (TR). Nothing here is machine-checked, and it needs an independent check.
+* **Density along rays (§7e) [P].** At rational directions, a K-adic ray lemma (Lemma RR_K, by
+  o-minimality of ℝ_{an,exp}) and Ax's theorem (Lemma A_K) give density whenever some ray
+  satisfies a non-degeneracy condition (ND). Theorem ZI_KK extends to e ≥ 2.
+* **Not claimed.** Density at rays failing (ND) and at E⁺_V points; the degenerate leftovers of
+  (R); V failing (CI) or (TR). Nothing here is machine-checked, and it needs an independent
+  check.
 
 ---
 
@@ -841,6 +845,79 @@ y-dependence of the fibre, which enters at the same order 1/K as the X-equation.
 * **Status.** [P]. The proof is a transcription of LS⁺/LS_S with the coupling term; its new
   ingredient, the form of 𝔩, is checked numerically in Example E of §8.
 
+## 7e. Density along rays, and density for e ≥ 2
+
+**Theorem ZI_KK for e ≥ 2.** The proof of Theorem ZI_KK (§7a) uses e = 1 nowhere: A becomes
+{Lη + c = 0}, of dimension n − e, and Γ becomes an e-dimensional orbit or vertex variety.
+(b) of Theorem GKK_e again says that Ψ₀ = e^{η}t^{−1} is a local biholomorphism on A × Γ°. So
+**at irrational directions (I), the cell charts of §7b give Zariski-dense exponential points**,
+whenever Σ ≠ ∅. At a transverse cell, Σ ≠ ∅ holds by the argument of the remark in §7a, with
+L|_{U⊗ℂ} invertible.
+
+**Rays at rational directions.** Suppose ξ₀ is rational, so ξ₀ ∥ r with r ∈ ℤⁿ primitive. Take a
+chart from Corollary EK, Theorem KZ or Theorem LS_V that puts a point over every lattice point of
+a cylinder around ℝ₊ξ₀, and a ray p₀ + 𝔪r (𝔪 ∈ ℕ) in that cylinder.
+* Each of these proofs solves for t with p := p₀ + 𝔪r and y := 2πip + a·log K + log t, by the
+  inverse function theorem, Rouché's theorem or a contraction.
+* None of these steps uses integrality of 𝔪. So for complex 𝔪 in a sector around ℝ₊, they give
+  an analytic branch 𝒟 = {(y(𝔪), s(𝔪))} ⊆ V, the **K-adic ray curve**.
+* On 𝒟, y − log s ∈ 2πi(p₀ + ℂr). At integer 𝔪, (y(𝔪), s(𝔪)) is an exponential point.
+
+> **Lemma RR_K (ray lemma, K-adic).** If G ∈ ℂ[y, s^{±1}] vanishes at the exponential points
+> y(𝔪) for infinitely many integers 𝔪, then G vanishes on 𝒟.
+
+*Proof.*
+* For real 𝔪 → ∞, the real and imaginary parts of 𝔪 ↦ G(y(𝔪), s(𝔪)) are definable in the
+  o-minimal structure ℝ_{an,exp} (van den Dries–Macintyre–Marker, *Ann. Math.* 140 (1994)).
+  * K is an affine function of 𝔪, and s(𝔪) = K^a t(𝔪).
+  * t(𝔪) is the unique solution, in a small ball, of equations built from polynomials, exp, log
+    and restricted analytic functions. Its graph is therefore a definable set, and so it is a
+    definable function.
+  * This covers the second-level scales (log K)^{−1/k} and log log K of Theorem LS_V too.
+* A definable function of one variable with infinitely many zeros tending to infinity vanishes
+  on a half-line, since its zero set is a finite union of points and intervals.
+* G∘𝒟 is analytic in 𝔪 on the sector, so it vanishes identically. ∎
+
+This is simpler than Lemma RR of `DENSITY_CURVE.md`. There the points tend to a puncture of a
+fixed curve, and a resultant in log u was needed. When only powers of K, 1/K and log K/K occur
+(Corollary EK and Theorem KZ), the same conclusion follows by hand: the branch has an absolutely
+convergent expansion Σ C_{ρ,b}𝔪^ρ(log 𝔪)^b, whose leading term would dominate.
+
+> **Lemma A_K.** Suppose **(ND)**: no monomial s^μ with 0 ≠ μ ∈ r^⊥ ∩ ℤⁿ is constant on 𝒟. Then
+> 𝒟 is Zariski dense in V.
+
+*Proof.* This is the proof of Lemma A of `DENSITY_CURVE.md`.
+* Fix k with r_k ≠ 0. On 𝒟, f_j := r_k y_j − r_j y_k (j ≠ k) equals r_k log s_j − r_j log s_k
+  plus a constant. So e^{f_j} is a constant times the monomial s_j^{r_k}s_k^{−r_j}.
+* By (ND), the f_j are ℚ-linearly independent modulo constants. Ax's theorem gives
+  tr.deg ℂ(f_j, e^{f_j}) ≥ n.
+* So the Zariski closure of 𝒟 has dimension ≥ n = dim V, and V is irreducible. ∎
+
+> **Corollary RD_K.** If some ray of a chart of Corollary EK, Theorem KZ or Theorem LS_V at a
+> rational direction satisfies (ND), the exponential points of V are Zariski dense.
+
+*When (ND) holds.*
+* On 𝒟, s^μ = K^{⟨a,μ⟩}t(𝔪)^μ. For μ ∈ r^⊥ with ⟨a, μ⟩ ≠ 0 the monomial is non-constant,
+  since K varies.
+* For μ ∈ r^⊥ ∩ a^⊥ ∩ ℤⁿ, (ND) asks that log t(𝔪) moves along 𝒟 in a direction not orthogonal
+  to μ. The motion is given by the first corrections: O(K^{−η}) from the non-initial terms,
+  O(log K/K) from the y-dependence of the fibre, and the X-equation's 1/K term.
+* For example, at a rational factor S = q·y one has q ∈ r^⊥ ∩ a^⊥, and
+  s^q = e^{w*}e^{σ_X}(1 + …) with σ_X ≍ S₁/K. So s^q is non-constant as soon as S₁ ≠ 0.
+* So (ND) is a finite list of non-vanishing conditions on first-order coefficients, which holds
+  for generic data. I do not prove it in general.
+* The products' Lemma A needed only freeness of W, because there s(𝔪) runs along W itself.
+
+**What this gives.** Together with Corollary ZC, density holds for curve fibres in the following
+cases:
+* every chart at an irrational direction;
+* at rational directions, every chart whose rays satisfy (ND), which covers the rational linear
+  factors S = q·y.
+
+A ray that fails (ND) lies in a proper weakly special subvariety {μ·y = c, s^μ = e^c}, since
+μ·y = 2πiμ·p₀ + log s^μ on 𝒟 when μ·r = 0. This is an aligned resonance in the sense of
+Theorem ZR. A rational direction is degenerate for density only if all its rays fail (ND).
+
 ## 8. Numerical check (`num/curve_fibres_check.py`, output `num/curve_fibres_check.out`)
 
 Both examples have n = 3 and d = 2, and neither is a product. In both the top-degree limit fibre
@@ -969,10 +1046,9 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
   * Degenerate K-adic data: (TR) failing at generic points, for example non-free 𝒞, non-schön
     initial degenerations, or a coefficient c⁰_{j,α} vanishing identically on a component of
     C_X.
-  * Zariski density at rational directions (aligned resonances) and at E⁺_V points.
+  * Zariski density where every ray fails (ND), and at E⁺_V points.
     * Irrational directions are done (Theorem ZI_KK, Corollary ZC).
-    * For rational ones, the method of `DENSITY_CURVE.md` (Lemmas RR and A) needs a K-adic ray
-      curve whose s-projection lies in no coset of a proper subtorus.
+    * Rational directions are done for rays satisfying (ND) (Corollary RD_K, §7e).
 * **Fibres of dimension e ≥ 2.** See §7b: Theorem KC_e covers transverse crossings for real X.
   Left there: non-transverse crossings away from 0, the failure of Lemma X_e's recession
   conditions (i) and (ii), and complex X outside the dense case of Corollary EK_e(2).

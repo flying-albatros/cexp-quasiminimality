@@ -829,9 +829,11 @@ yet. Route A needs all of the following.
      Ax's theorem (Lemma A).
    * Still open: products with dim W ≥ 2 outside the real-part regime, which needs a
      several-variable Lemma RR, and non-products.
-   * *Non-products with curve fibres* (`CURVE_FIBRES.md` §7a) [P]: density at irrational
-     directions (Theorem ZI_KK, Corollary ZC). Rational linear factors (aligned resonances) and
-     E⁺_V points are open.
+   * *Non-products with curve fibres* (`CURVE_FIBRES.md` §§7a, 7e) [P]: density at irrational
+     directions (Theorem ZI_KK, Corollary ZC; also for e ≥ 2). At rational directions, density
+     holds along any ray satisfying (ND), by a K-adic ray lemma (via o-minimality of
+     ℝ_{an,exp}) and Ax's theorem (Corollary RD_K). Open: rays failing (ND) (aligned
+     resonances) and E⁺_V points.
 3. **Independent verification** of everything marked [P] from this session: BG/BR, C1/C2/AX,
    ZI/ZR/ZI_K/Z_GK, RA/LS/LS′/P⁺. None of it has been checked by anyone else.
 
