@@ -194,6 +194,8 @@ K may apply. I have not pursued it.
   gives exponential points (Theorem LS, checked numerically in `num/ls_check.py`).
 * What is left (Theorem P⁺) is doubly degenerate: every usable real zero of Φ_d is singular, or
   its next-order polynomial ν vanishes identically.
+* At singular real zeros, Theorem E⁺ (§2.5 there) gives points from a multiple real factor at a
+  puncture. With it, degree 2 is settled completely (Theorem Q₂).
 
 *Example of (B).* Take Φ_d = y₁y₂y₃ with Φ_{d−1} ≡ 0 (Construction 3, homogeneous). Then κ = 0
 for each factor, and (B) requires every s_j to omit the value 1 on W. A generic line does not.

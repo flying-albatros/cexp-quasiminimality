@@ -147,6 +147,9 @@ definite on ℝⁿ: y₁² + y₂² + y₃², y₁⁴ + y₂⁴ + y₃⁴ + y₁
    numerics there still found solutions, coming from the next-order terms of the expansion.
    A Newton-polygon version of Step 2, scaling the end coordinate and the sheet index
    differently, is the natural next step.
+   * *Done for multiple real factors:* `CHART_COMPLETENESS.md` §2.5, Theorem E⁺. The end
+     coordinate scales like |p|^θ with θ = (m − 1 − k)/(m − k). For y₁y₂y₃ the factors are
+     simple, so Theorem K and LS apply there instead (`CHART_COMPLETENESS.md` §2.4).
 4. **Higher-dimensional W (conjectural).** Suppose dim W = m and X = {Φ₁ = x₁, …, Φ_m = x_m}.
    * At a regular end along a unimodular cone ⟨v₁, …, v_m⟩ of a tropical compactification of W,
      the same parametrisation y = Σ vⱼwⱼ + α + L(e^{w}) + 2πik works.
