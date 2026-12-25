@@ -111,3 +111,60 @@ of which assume k = n/2.
 * Theorem SW and Corollary W [P], now for 2 ≤ k ≤ n − 2.
 * Theorem W, the ROADMAP's name for Corollary W: [P] for every 1 ≤ k ≤ n − 1.
 * All other results listed above unchanged.
+
+---
+
+## 3. Route A, existence engine and Kronecker regime
+
+**What was checked:**
+* `PROP_D.md`: Theorem E and Corollary D′;
+* `END_ROUCHE_GENERAL.md`: GER, E_m, Propositions Z and T, and the transfer of §5;
+* `KRONECKER.md`: Lemma R, Theorem K, Lemma H, Corollaries K1 and K2, Theorems P, Z_K, Z_E and P′,
+  and the Corollary to Z_K;
+* `GENERAL_V.md`: Theorem GK, Corollaries GK1, GK2, D′_gen and GK3, Theorem Z_GK1 and Lemma H_e;
+* `LOW_PROJECTION.md`: Lemma O and Theorems R, RB and OD.
+
+**The five specific points.**
+* *Tropical sign conventions.* They are consistent. In GER and E_m, σ is a cone of the fan of
+  the toric compactification (min convention). The end is u → 0, so Log|s| → −relint σ, the
+  amoeba side. The sign condition Re ω₀ < 0 puts Re y = KV·Re ω₀ + O(1) there. Lemma O uses the
+  amoeba (max) convention. For products the two are interchangeable, because Re(C) = −Re(C) and
+  goodness depends only on Σ ∪ −Σ. Theorem G uses the positive orthant through the symmetry
+  (ω, θ) ↦ (−ω, −θ), which is valid because Φ_top is homogeneous.
+* *Parametrisation of exp⁻¹(W) at a regular end.* It is correct. Transversality to O_σ makes
+  T_pW̄ complementary to {du = 0}, so W̄ is a graph τ = g(u) near p, and
+  y = Vw + E log g(e^w) + 2πik. For curves this is the Puiseux form of `PROP_D.md` §2. For schön
+  W, every maximal cone of a unimodular fan structure on Trop W gives such ends (Tevelev
+  Thm 1.4: every tropical compactification of a schön variety has a smooth multiplication map;
+  Hacking §2).
+* *"For every x".* In Theorems E, GER, E_m and K, and in GK, x enters only through the
+  lower-order error O((1 + |x|)/K). So for each fixed x, all large K work. The claims are correct
+  as stated, and the numerics show the predicted delay for large |x|.
+* *Isolatedness and multiplicity behind Rouché.*
+  * Theorem E: zeros of a non-zero polynomial in one variable.
+  * GER and E_m: isolated zeros of holomorphic maps ℂ^n → ℂ^n. The local degree is positive,
+    so no simplicity is needed. The perturbation of θ to a rational value also preserves
+    isolated zeros.
+  * Theorem K: h − h(c̃₀) is non-constant because the v_P span ℝⁿ.
+  * GK: étale in (b), or isolated in (b′).
+  * The one imprecision is #E4.
+* *Zariski density.* Theorems Z_E, Z_K and Z_GK1 are correct. Proposition Z is not (#A7).
+
+| ID | Location | Severity | What is wrong | Resolution |
+|---|---|---|---|---|
+| A4 | `ROADMAP.md` §4.1, Theorem E as summarised | minor | "Re ω₀ in an open orthant" is taken literally to include mixed-sign orthants. Then Re ζ₀ ∉ ±σ, and the end chart (all u_i → 0) does not apply. `END_ROUCHE_GENERAL.md` states it correctly ("all coordinates negative, or all positive") | **Fixed** in ROADMAP §4.1 |
+| A6 | `END_ROUCHE_GENERAL.md` §3(c), "The geometric criterion" | **fatal** (for the remark; nothing depends on it) | "The hypothesis holds if Re: Z(Φ_top) → ℝⁿ hits ±relint σ at a point where it is a submersion", and its corollary "if 2(n − m) ≥ n and Re is onto, every maximal cone qualifies", are false for m ≥ 2. Counterexample: C = span_ℂ(e₁+ie₂, e₃+ie₄) ⊂ ℂ⁴. Re: C → ℝ⁴ is a linear isomorphism, but for span σ = span(e₁, e₂) every fibre C ∩ (ζ + span_ℂσ) is a line. For m = 1 the criterion is correct | **Fixed**: struck out and replaced by the correct isolatedness criterion. No result used it; Corollary OD has its own argument (#A5) |
+| A7 | `END_ROUCHE_GENERAL.md` §4, Proposition Z; §5, Proposition T | **gap** (Z, for m ≥ 1); minor (T) | Proposition Z's proof claims the limit points ([Vω₀(θ)+2πiθ], τ₀(θ)) fill an (n − 1)-dimensional set. They do not when m ≥ 1. The map is constant along θ + span σ, because (ω₀ − 2πit, τ₀) solves the system at θ + Vt. So the limit set has dimension ≤ n − m − 1 ≤ n − 2, and the comparison with the points at infinity of a proper subvariety (dimension ≤ n − 2) gives nothing. Proposition T says "for every α outside a real-analytic R", but this must also exclude the K-Zariski-closed set where the end or the root degenerates. Its density clause relied on Proposition Z | **Downgraded**: Proposition Z is [P] for m = 0 and [C] for m ≥ 1. For products with a curve, Theorem Z_E (a different argument) still gives density. Proposition T is restated. ROADMAP §6 already cites only Z_E; SYNTHESIS updated |
+| E4 | `GENERAL_V.md` Corollary GK1, rational bullet | minor | "One may take τ₀ smooth and non-critical" can fail in case K2, where the admissible points are finitely many | **Fixed**: replaced by isolatedness (b′). It holds when h is non-constant on the components of T₁ through the point |
+| E5 | `KRONECKER.md` Theorem Z_E, step 1 | cosmetic | "w(k) = \|k\|ω₀ + O(1)" holds only for a simple root. The Rouché radius in step 2 needs the usual adaptive choice for a multiple root | **Fixed** (remark added; the proof only uses \|u(k)\| ≤ e^{−c\|k\|}) |
+| E6 | `GENERAL_V.md` Theorem GK, step 1 | cosmetic | For linear Φ_k (d_k = 1), x is not divided by K. The equation is then exact, as in `KRONECKER.md`'s remark for d = 1 | No change needed |
+
+**Survived as written.**
+* Theorem E and Corollary D′, checked in every step, including the symmetry p_{−θ}(ω) = (−1)^d p_θ(−ω).
+* GER, E_m and Lemma R.
+* Theorem K, Lemma H and Corollaries K1 and K2.
+* Theorem P, including the degree argument R₁ \| m·∇R₁ ⟹ m·∇R₁ ≡ 0 and the countability argument for c/μ.
+* Theorems Z_K, Z_E and P′.
+* GK and GK2, D′_gen, Lemma H_e (Sturmfels–Tevelev Thm 1.1 is applied correctly) and GK3, with (b′) open as stated.
+* Z_GK1. The sentence "the preimage of a Zariski-dense subset of the base is Zariski dense" is true here because the limit points are dense in every (irreducible) fibre.
+* The description of Bays–Kirby Def. 11.1 in §5, checked against the paper: see §6 of this report.

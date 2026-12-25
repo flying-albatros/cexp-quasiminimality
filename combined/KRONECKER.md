@@ -257,6 +257,10 @@ small, so the solutions are exponentially close to an *algebraic* family.
      y(k) = v·w(k) + α + L(e^{w(k)}) + 2πik.
    * Here w(k) = |k|·ω₀(k/|k|) + O(1). So the end coordinate u(k) = e^{w(k)} satisfies
      |u(k)| ≤ e^{−c|k|}.
+     *Review (REVIEW.md #E5):* the O(1) holds for a simple root. For multiplicity m it is
+     O(|k|^{1−1/m}). Only |u(k)| ≤ e^{−c|k|} is used, and that holds in both cases. In step 2
+     the Rouché circle must be chosen among m + 1 radii between e^{−c|k|/(2m)} and
+     3^m·e^{−c|k|/(2m)}, so that it avoids the cluster of zeros; this is standard.
 2. **Exponentially close algebraic solutions.**
    * Since |L(e^w)| = O(e^{−c|k|}), Rouché on a circle of radius e^{−c|k|/(2m)} gives a root w̃(k)
      of the *polynomial* equation Φ(v·w̃ + α + 2πik) = x, with |w(k) − w̃(k)| = O(e^{−c′|k|}).

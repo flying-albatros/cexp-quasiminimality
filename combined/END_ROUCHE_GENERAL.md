@@ -12,6 +12,13 @@
 * **No new case of the conjecture follows.** The method gives exponential points for large and
   explicit classes of V. Reducing *all* of EAC to it needs two inputs that I could not supply
   (§6).
+* *Review (REVIEW.md §3):*
+  * GER, E_m and the transfer description of §5 were re-derived and are correct. That includes
+    the sign convention: σ is a cone of the toric fan, the end is u → 0, and Re y → −relint σ
+    is the amoeba side.
+  * Proposition Z is proved only for m = 0 (#A7).
+  * The "geometric criterion" remark of §3(c) was false for m ≥ 2 and has been replaced (#A6).
+  * Proposition T is restated (#A7).
 
 ---
 
@@ -98,11 +105,19 @@ y(w, k) = Vw + E log g(e^w) + 2πik ∈ exp⁻¹(W). Then apply the proof of GER
 * **Where regular ends exist.** For schön W (Tevelev 2007, Hacking 2008), every maximal cone of
   a unimodular tropical fan gives regular ends. This includes linear spaces and generic complete
   intersections.
-* **The geometric criterion.** The hypothesis holds if the real-part map Re: Z(Φ_top) → ℝⁿ hits
-  ±relint σ at a point where it is a submersion.
-  * If 2(n − m) ≥ n and this map is onto ℝⁿ, every maximal cone of every Trop(W) qualifies, so
-    X × W has exponential points for all W with regular ends.
+* **The geometric criterion.** ~~The hypothesis holds if the real-part map Re: Z(Φ_top) → ℝⁿ hits
+  ±relint σ at a point where it is a submersion.~~
+  * ~~If 2(n − m) ≥ n and this map is onto ℝⁿ, every maximal cone of every Trop(W) qualifies, so
+    X × W has exponential points for all W with regular ends.~~
   * Example: n = 2, m = 1, Φ_top = y₁² + y₂², where Re(Z) = ℝ².
+  * *Revised in review, REVIEW.md #A6.* The struck-out criterion is false for m ≥ 2. Submersivity
+    of Re at ζ₀ does not make ζ₀ isolated in C ∩ (ζ₀ + span_ℂ σ), C := Z(Φ_top). Example: n = 4,
+    C = span_ℂ(e₁ + ie₂, e₃ + ie₄). Then Re: C → ℝ⁴ is a linear isomorphism, so it is onto and
+    submersive everywhere. But for σ with span σ = span(e₁, e₂), C ∩ span_ℂ σ ∋ e₁ + ie₂, and
+    every fibre is a line. The correct criterion: some ζ₀ ∈ C with Re ζ₀ ∈ ±relint σ is isolated
+    in C ∩ (ζ₀ + span_ℂ σ), e.g. a smooth ζ₀ with T_{ζ₀}C ∩ span_ℂ σ = {0} (`LOW_PROJECTION.md`
+    Theorem R(ii)). For m = 1 the two criteria agree: a complex line ℂη is complementary to a real
+    line ℂv iff Re η, Im η are independent, i.e. iff Re is submersive on ℂη.
 * **Checked numerically.** Example 2 of `ger_check.py` is `disproof_side` Construction 8:
   * n = 4, m = 2, W = {a·s = 1, b·s = 1} (a linear space, hence schön),
     X = {y₁y₂ + y₃y₄ = x, y₁² − y₂y₃ + y₄ = 0}.
@@ -130,10 +145,23 @@ many.
 *Proof.*
 * Let Z ⊊ V be a proper subvariety. Its points at infinity in this chart (limits of
   ([y], u, τ) as K → ∞) form a set of dimension ≤ dim Z − 1 ≤ n − 2.
-* The limits ([Vω₀(θ) + 2πiθ], τ₀(θ)) of our exponential points, over an open set of real θ,
+* ~~The limits ([Vω₀(θ) + 2πiθ], τ₀(θ)) of our exponential points, over an open set of real θ,
   are Zariski-dense in an (n − 1)-dimensional set. This is because real points are Zariski-dense
-  in complex space, and the branch is a generically finite algebraic correspondence.
-* So not all the exponential points can lie in Z. ∎
+  in complex space, and the branch is a generically finite algebraic correspondence.~~
+* ~~So not all the exponential points can lie in Z.~~ ∎
+
+*Revised in review, REVIEW.md #A7: the proof is valid only for m = 0. For m ≥ 1, Proposition Z is
+unproved, status [C].*
+* The struck-out step is false for m ≥ 1. If (ω₀, τ₀) solves the leading system at θ, then
+  (ω₀ − 2πit, τ₀) solves it at θ + Vt, for every t ∈ ℝ^m, because
+  V(ω₀ − 2πit) + 2πi(θ + Vt) = Vω₀ + 2πiθ.
+* So the limit point ([Vω₀(θ) + 2πiθ], τ₀(θ)) is constant along θ + span σ, and also under
+  θ ↦ λθ, λ > 0. The limit set therefore has dimension ≤ n − m − 1 ≤ n − 2. That is no larger
+  than the bound for the points at infinity of Z, so no contradiction follows.
+* For m = 0 (σ = 0) the limit set is {([2πiθ], τ₀(θ))}, and the argument works as written.
+* For products with a curve (m = 1), Zariski density is proved by a different argument, which
+  uses that the end coordinate is exponentially small (`KRONECKER.md` Theorem Z_E).
+* For m ≥ 2 the analogous argument is open (`ROADMAP.md` §7, A8).
 
 ## 5. Transfer to Bays–Kirby's setting
 
@@ -159,6 +187,14 @@ The criterion of GER splits into two kinds of conditions:
 > component of W_α carrying that end has infinitely many exponential points, and Zariski-dense
 > ones under the hypotheses of Proposition Z. R is the set of α at which the root lies on iℝ for
 > all real θ.
+>
+> *Revised in review, REVIEW.md #A7:*
+> * "every α ∈ P outside R" should read "every α in the K-Zariski-open set P₀ ⊆ P where the end
+>   stays regular and the root stays isolated, and outside R". P₀ contains every K-generic α.
+>   Outside P₀ the leading system can degenerate.
+> * The Zariski-density clause rests on Proposition Z, which is proved only for m = 0 (above).
+>   So for m = 1 it is unproved in general. For products X × W with W a curve it holds by
+>   `KRONECKER.md` Theorem Z_E.
 
 So in Bays–Kirby's reduction, the End–Rouché method leaves exactly two residual classes:
 1. **Degenerate families**: at the generic fibre, every regular end has a leading system without

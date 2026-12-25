@@ -93,6 +93,15 @@ with W replaced by T₁(ξ₀).
 *Proof.* Lemma H (respectively Corollary K2) gives τ̃₀ with (c). h is non-constant, so one may
 take τ₀ smooth and non-critical, which gives (a) and (b). ∎
 
+*Revised in review, REVIEW.md #E4.* "One may take τ₀ smooth and non-critical" is right in the
+dense case: Lemma H gives a relatively open arc of admissible values. In the rational case K2 the
+admissible points {s^q = e^{−c/μ}} on the component form a finite set, and they may all be
+singular or critical. The bullet is still true, because Theorem GK needs only an isolated zero
+of the limit system: condition (b′) of §5, with multivariable Rouché. Every such point is
+isolated in its h-fibre, provided h = μ·log s^q is non-constant on every component of T₁(ξ₀)
+through it. That holds whenever T₁(ξ₀) has no component on which s^q is constant, e.g. when its
+components through the point are free curves.
+
 > **Theorem Z_GK1 (Zariski density).** Let e = 1 and Z(Φ, G) = V. Suppose Φ_top = λR, with
 > R ∈ ℝ[y] having a factor R₁ of multiplicity one such that:
 >   * dim Z_ℝ(R₁) = n − 1, and R₁ is not a rational linear form;
