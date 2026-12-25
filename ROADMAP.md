@@ -1,0 +1,537 @@
+# Quasiminimality of ℂ_exp: the arguments, simplified, and the road to a full proof
+
+This is the entry point to the project. It states the goal and gives the arguments that matter,
+in their simplest form. It then lists what is still missing for a full proof, in the order in
+which to attack it. The detailed notes hold the full proofs, the numerics and the dead ends;
+Appendix B maps this document to them.
+
+**Status labels.** Nothing here is refereed.
+
+| Label | Meaning |
+|---|---|
+| **[lit]** | Published |
+| **[L]** | Machine-checked in Lean 4: no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only |
+| **[P]** | Written-out paper proof in this project, unrefereed |
+| **[P*]** | Paper proof resting on Lemma T (§4.4), which still needs an independent check |
+| **[C]** | Open: a conjecture or a missing step |
+| **[N]** | Numerical evidence only |
+
+**Bottom line.**
+* Zilber's conjecture is still **open**.
+* **Route A (existence).** One large class is settled on paper: products X × W with W schön and
+  dim X ≤ n/2, in the "real-part regime", for almost every linear position of X (Theorem G, §4).
+  * The newest step, Lemma T, needs an independent check.
+  * Products with a curve are settled outside explicit residual cases (§5).
+* **Route B (no escape).** WACP for two unknowns is reduced to three unrefereed steps (§8).
+* §7 lists what is missing for a full proof, in order.
+
+---
+
+## 1. The goal and the two reductions
+
+> **Zilber's quasiminimality conjecture.** Every subset of ℂ definable with parameters in
+> ℂ_exp = (ℂ; +, ·, exp) is countable or co-countable.
+
+Two published theorems reduce it to statements about systems of exponential equations.
+
+**Route A: existence (Bays–Kirby, ANT 2018). [lit]**
+* **Thm 1.5.** Quasiminimality follows from **exponential-algebraic closedness (EAC)**: every
+  free rotund irreducible V ⊆ ℂⁿ × (ℂ^×)ⁿ of dimension n has Zariski-dense exponential points
+  y, meaning points with (y, e^y) ∈ V.
+* **Thm 11.6.** It is enough to have this for components of fibres V_α of K-definable families,
+  for one countable ecl-closed field K, at parameters α that are generic over K ("generic
+  Γ-closedness").
+* **Thm 11.9.** It is also enough to have it for all but countably many V.
+* **Known [lit]:**
+  * n = 1;
+  * dim π₁(V) = n (Brownawell–Masser);
+  * dim π₁(V) = 1 without vertical projections (Mantova–Masser);
+  * V = L × W with L linear (Gallinaro);
+  * all of n = 2, from these together.
+
+  Here π₁ is the projection to ℂⁿ. Essentially everything with n ≥ 3 and 2 ≤ dim π₁(V) ≤ n − 1
+  is open.
+
+**Route B: no escape (Wilkie, Model Theory 3, 2024). [lit]** Quasiminimality follows from
+**WACP_N for every N**:
+* Let λ: [0, 1] → ℂⁿ be a generic segment.
+* Let w: [0, r) → ℂ^N, with r ≤ 1, be a continuous branch of *non-singular* solutions of an
+  exponential-polynomial system f(λ(t), w) = 0 of N equations.
+* Then w(t) does not tend to ∞ as t → r.
+
+Wilkie proved N = 1, and sketched "diagonal" systems.
+
+Route A asks that solutions **exist**, and route B that they **do not escape**. Both are
+governed by the same asymptotics: solutions leave compact sets only through the *ends* of the
+varieties involved, where initial (tropical) systems take over. Either route suffices on its
+own.
+
+## 2. Notation
+
+* **Varieties.** V ⊆ ℂⁿ × (ℂ^×)ⁿ, X := closure of π₁(V), and k := dim X. A *product* is
+  V = X × W, with W ⊆ (ℂ^×)ⁿ of dimension n − k.
+* **Asymptotic cone.** C_X ⊆ ℂⁿ is the asymptotic cone of X, a complex algebraic cone of
+  dimension k. For X = {Φ = x} it is Z(Φ_top), when that has dimension k.
+* **Tropical fan.** Trop(W) ⊆ ℝⁿ is the tropical fan of W, of codimension k. "Fan" below always
+  means a balanced rational fan with positive weights.
+* **Ends.** An *end* of W is a maximal cone σ of a unimodular fan structure on Trop(W). It is
+  *regular* if the closure of W in the toric variety is smooth and transverse to the orbit O_σ
+  at some point of it. If W is schön, every end is regular (Tevelev, Hacking). Linear spaces and
+  generic complete intersections are schön.
+* **Good fans.** A fan Σ of codimension k is **good** if Re(C) ∩ Σ ≠ {0} for every complex
+  algebraic cone C ⊆ ℂⁿ of pure dimension k with C ∩ iℝⁿ = {0}. Here Re(C) := {Re ζ : ζ ∈ C}.
+  Since C is a complex cone, C ∩ iℝⁿ = {0} is the same as C ∩ ℝⁿ = {0}: "C has no real points".
+
+## 3. The organising dichotomy
+
+Let y_j be exponential points of V with |y_j| → ∞. Every limit ζ of y_j/|y_j| lies in C_X.
+
+* **Imaginary regime: C_X ∩ iℝⁿ ≠ {0}.**
+  * X has real directions at infinity. When k > n/2 this is the typical case: the real points
+    of C_X have expected dimension 2k − n > 0, and they exist, for instance, if all degrees are
+    odd.
+  * Exponential points can be found near y ≈ 2πiKξ₀ with e^y in a *compact* part of the fibre.
+    They are produced by **Kronecker density** of the lattice sheets (§5).
+* **Real-part regime: C_X ∩ iℝⁿ = {0}.**
+  * This is the generic case when k ≤ n/2. It also occurs, on open sets, for larger k; for
+    example {z₁² + ⋯ + z_n² = 0} has no real points.
+  * Here |Re y_j| ≍ |y_j|, so e^{y_j} runs to the boundary of the fibre. For products,
+    Re ζ ∈ Trop(W).
+  * Exponential points are produced by the **End–Rouché** mechanism (§4). Existence becomes a
+    question of real algebraic geometry: does Re(C_X) meet Trop(W)?
+
+Every V is in exactly one regime. So route A splits into four parts:
+* the mechanism in each regime;
+* a non-degenerate starting point for the mechanism;
+* Zariski density;
+* the transfer to Bays–Kirby's generic fibres (§6).
+
+## 4. Route A, real-part regime
+
+### 4.1 The existence engine: End–Rouché [P]
+
+> **Theorem E (End–Rouché, products).** Let W be irreducible of dimension m, with a regular end
+> along σ = cone(v₁, …, v_m), and write v·ω := Σ ω_i v_i. Let X = {Φ₁ = x₁, …, Φ_m = x_m} ⊆ ℂⁿ.
+> Suppose that for some θ ∈ ℝⁿ the top-form system
+>
+>   Φ_top(v·ω + 2πiθ) = 0,   ω ∈ ℂ^m,
+>
+> has an **isolated** root ω₀ with Re ω₀ in an open orthant. Then X × W has infinitely many
+> exponential points, for every x.
+
+*Proof.*
+* **Parametrise exp⁻¹(W) near the end.**
+  * Complete v₁, …, v_m to a basis of ℤⁿ. In the adapted toric coordinates (u, τ), with u = 0
+    on the orbit, transversality makes the closure of W a graph τ = g(u) near the end.
+  * So exp⁻¹(W) contains y(w, k) = v·w + E·log g(e^w) + 2πik, for k ∈ ℤⁿ and Re w ≪ 0, where E
+    is the matrix of the added basis vectors.
+* **Fix the sign.** The system is homogeneous, so (ω, θ) ↦ (−ω, −θ) maps roots to roots. Take
+  Re ω₀ < 0.
+* **Rescale.** Put w = Kω and k = round(Kθ). Then log g is bounded, and
+  K^{−d_j}(Φ_j(y) − x_j) = Φ_{j,top}(v·ω + 2πiθ) + O(1/K), uniformly near ω₀.
+* **Apply Rouché.** Multivariable Rouché gives a root ω_K → ω₀ for each large K. The points
+  y_K ≈ K(v·ω₀ + 2πiθ) are distinct exponential points. ∎
+
+* **General V.** The same proof works with a leading system that couples Φ_top with the initial
+  forms of the fibre equations along σ (Theorem GER).
+* **Numerics [N].** Test case: W the 4-dimensional linear space of a corank-3 matroid in
+  (ℂ^×)⁷, and X cut out by four random quadrics.
+  * Newton's method was started at the predicted points, with the sheet k held fixed. All 27
+    runs with K ≥ 32 converged, with independent residual ≤ 10⁻⁵⁶.
+  * |y − Kζ₀| ≈ 5.5 at K = 128, as the proof predicts.
+  * The failures were all at K ≤ 16, before the asymptotic regime.
+
+### 4.2 Where the points must be: Lemma O [P]
+
+> **Lemma O.** Let C_X ∩ iℝⁿ = {0}. If exponential points y_j of X × W tend to ∞, the limit
+> directions of Re y_j lie in Re(C_X) ∩ Trop(W). Hence if Re(C_X) ∩ Trop(W) = {0}, X × W has
+> only finitely many exponential points.
+
+*Proof.*
+* The directions of y_j accumulate in C_X, where Re ζ ≠ 0.
+* Re y_j = Log|e^{y_j}| lies in the amoeba of W, whose directions at infinity lie in Trop(W)
+  (Bergman, Bieri–Groves).
+* If no sequence escapes, the exponential points form a compact analytic subset of ℂⁿ, hence a
+  finite set. ∎
+
+So for products in this regime, **infinitely many exponential points ⟺ Re(C_X) meets Trop(W)**.
+Lemma O gives ⟹. Theorem E gives ⟸ when the contact is non-degenerate. This leads to:
+
+> **Conjecture RI.** Let C be a k-dimensional complex cone without real points, and W
+> irreducible of dimension n − k, not in a coset of a proper subtorus.
+> * *Weak form:* Re(C) ∩ Trop(W) ≠ {0}; that is, Trop(W) is good.
+> * *Strong form:* Re(C) meets the relative interior of a maximal cone of Trop(W).
+
+A counterexample to weak RI with C = C_X and X × W free and rotund would give only finitely many
+exponential points (Lemma O). That refutes EAC, though not by itself quasiminimality.
+
+### 4.3 From contact to exponential points [P]
+
+> **Lemma W⇒I.** Let Σ be good of codimension k, and C as above. Then for almost every
+> A ∈ GL_n(ℝ), AC has an **isolated contact** with Σ: a point ζ with Re ζ in the relative interior
+> of a maximal cone σ, isolated in AC ∩ (ζ + span_ℂ σ). The same holds for any fixed refinement
+> of the fan structure.
+
+*Proof.*
+* **Finiteness.** For a.e. A, AC ∩ span_ℂ σ = {0} for every maximal σ. So the projection
+  AC → ℂⁿ/span_ℂ σ is finite, and every contact point is isolated in its fibre.
+* **Transversality.** (A, ζ) ↦ A·Re ζ is a submersion on GL_n(ℝ) × (each stratum of C ∖ 0),
+  because Re ζ ≠ 0 there. So for a.e. A, the map A·Re(·) is transverse to every open face of Σ.
+* **Push into a maximal cone.** Goodness gives some contact. Near a contact on a face τ,
+  transversality makes A·Re(·) open modulo span τ. So the contact can be moved into the relative
+  interior of an adjacent maximal cone.
+* **Refinements.** Compose A with maps that preserve span σ and fix a complement. These leave the
+  projection unchanged and move the contact off the walls of a refinement inside σ. Fubini over
+  such maps finishes the proof. ∎
+
+> **Theorem G (generic EAC for products).** Let W be schön of dimension n − k with Trop(W) good,
+> and let Φ = (Φ₁, …, Φ_{n−k}) with Z(Φ_top) of pure dimension k and without real points. Then:
+> * for almost every A ∈ GL_n(ℝ) and every x, {y : Φ(A⁻¹y) = x} × W has infinitely many
+>   exponential points;
+> * the top-form tuples for which the argument fails form a relatively closed semialgebraic set
+>   with empty interior.
+
+*Proof.* Lemma W⇒I gives an isolated contact ζ₀ ∈ AC with Re ζ₀ = Σ a_i v_i and all a_i > 0.
+Then ω₀ = a and θ = Im ζ₀/2π satisfy Theorem E, at an end that is regular because W is
+schön. ∎
+
+### 4.4 Weak RI for every fan [P*]
+
+> **Theorem W.** Let 1 ≤ k ≤ n/2. Every fan F ⊆ ℝⁿ of codimension k is good.
+> * k = 1: elementary.
+> * k = 2: [P]. Also proved independently by a topological argument (Theorem A: Hopf fibres and
+>   linking).
+> * k ≥ 3: [P*].
+
+**Two reductions.**
+* Re(AC) = A·Re(C) for real A.
+* Re(C) is closed, since Re is proper on C.
+
+So contact for a dense set of A gives contact for all A, and it suffices to treat almost every
+AC.
+
+**Base case k = 1.**
+* C is a finite union of lines ℂζ. Each Re(ℂζ) = span(Re ζ, Im ζ) is a real 2-plane P, because
+  ζ is not a multiple of a real vector.
+* A codimension-1 fan is a tropical hypersurface Y(Δ).
+* Suppose P ∖ 0 missed Y(Δ). Being connected, it would lie in a single normal cone of Δ.
+* A linear subspace inside a normal cone lies in the lineality space (Δ − Δ)^⊥ ⊆ Y(Δ).
+  Contradiction. ∎
+
+**Induction step k − 1 → k: the sweep.** Fix C and a generic A.
+1. **The swept fan is good.**
+   * Pick a generic w ∈ ℚⁿ and let π: ℝⁿ → ℝⁿ/ℝw. Then π_*F is a fan of codimension k − 1 in
+     ℝ^{n−1}, so it is good by induction; here 2(k − 1) ≤ n − 1.
+   * Pull-backs of good fans are good (*cylinder lemma*). If π_ℂ is not finite on C, or π_ℂ(C)
+     has real points, then Re(C) already meets ker π. Otherwise apply goodness to π_ℂ(C).
+   * So Σ′ := F + ℝw is good, of codimension k − 1. Its maximal cones are the *sheets* σ + ℝw,
+     for σ maximal in F.
+2. **A current on the contact set (Proposition C).** Let S be a weak limit of
+   [AC] ∧ (T_{Σ′} ∗ ρ_ε), where T_{Σ′} is the tropical current of Σ′ pulled back by Re. Then S is
+   a **non-zero** positive closed current of bidimension (1, 1), supported in AC ∩ Re⁻¹(Σ′).
+   * *Non-zero:* slice C by a generic hyperplane M. Lemma W⇒I gives an isolated contact of
+     A(C ∩ M) with Σ′.
+   * At that contact, the map (projection, linear form with kernel AM) is finite on AC. This
+     bounds the mass of S from below.
+3. **Sheet functions.**
+   * For σ maximal in F, let s_σ be linear with s_σ = 0 on span σ and s_σ(w) = 1. Put
+     u_σ := |s_σ∘Re|, a psh function.
+   * Split S = Σ_σ S_σ into sheet currents.
+   * Lemma T, applied sheet by sheet, gives
+     μ := Σ_σ dd^c(u_σ S_σ) = 2κ Σ_σ m_σ · (a positive measure on AC ∩ Re⁻¹(relint σ)).
+
+     So **μ ≥ 0, and μ is carried by Re⁻¹(F)**. The reasons:
+     * *Inside a sheet.* S_σ is an average of holomorphic curves on which s_σ∘Re is harmonic.
+       So only the crease s_σ = 0 contributes, and it lies over σ ⊆ F.
+     * *At a face τ + ℝw.* The s_σ glue to one piecewise-linear function. Its tropical divisor
+       weight is −s(Σ_σ m_σ v_σ) = 0, because F is balanced at τ.
+     * *Where sheets cross.* Each sheet current is closed on its own there.
+     * *Exceptional sets* carry no mass.
+   * Likewise μ_r := Σ_σ dd^c(max(u_σ, r) S_σ) ≥ 0.
+4. **Maximum principle.** Suppose Re(AC) ∩ F = {0}.
+   * Then μ = 0. Lemma N rules out mass at the origin.
+   * Each u_σ ≥ c|ζ| on supp S_σ.
+   * Lemma J then gives S = 0, contradicting step 2. ∎
+
+   **Lemma J.** If T is a positive closed current, φ is a continuous psh function that is an
+   exhaustion on supp T, and dd^c φ ∧ T = 0, then T = 0. Its integration-by-parts proof uses only
+   μ = 0, μ_r ≥ 0 and the exhaustion property, so it applies to the sheet currents.
+
+**Lemma T, the one new step [P*].** For a.e. A, every weak limit S as above, and every φ that is
+a difference of convex piecewise-linear functions (affine on the cells of a refinement of Σ′):
+
+  S ∧ dd^c(φ∘Re) = κ Σ_τ c_τ(φ) · 1_{Re⁻¹(relint τ)} · (π_τ|_{AC})^*Θ_k.
+
+Here:
+* τ runs over the codimension-1 cells;
+* c_τ(φ) is the weight of the tropical divisor div(φ|_{Σ′}) on τ;
+* π_τ: ℂⁿ → ℂⁿ/span_ℂ(τ − τ) ≅ ℂ^k;
+* Θ_k is the lattice-normalised Lebesgue measure on iℝ^k;
+* κ > 0 is a universal constant.
+
+In words: S ∧ dd^c(φ∘Re) is the tropical divisor of φ, lifted to AC.
+
+*Proof sketch.*
+* **Off an exceptional set E, the computation is local.**
+  * Over the interior of a maximal cell, S is woven from holomorphic curves on which φ∘Re is
+    pluriharmonic, so nothing contributes there.
+  * Over relint τ, π_τ is a local biholomorphism of AC. This reduces the formula to the
+    one-dimensional identity T_Γ ∧ dd^c(ψ∘Re) = κ(div ψ)Θ_k, for the balanced one-dimensional
+    fan Γ = star(τ). That identity is the one-dimensional case of Babaee's formula.
+* **E carries no mass.** E consists of the points over cells of codimension ≥ 2, the singular
+  points, and the critical points of the projections.
+  * For a.e. A, dim_ℝ E ≤ k − 1, by an incidence count.
+  * S has mass ≤ Cr^{k+1} on r-balls. Chern–Levine–Nirenberg bounds S ∧ dd^c(φ_i∘Re) by Cr^k
+    there.
+  * E is covered by O(r^{1−k}) such balls, so it carries no mass.
+
+*To check:* the incidence count and the no-mass estimate. So far each has been checked once, and
+only in the range 2k ≤ n.
+
+**Evidence that Theorem W is right.**
+* At k = 2 the sweep reproves Theorem A, whose topological proof is entirely different.
+* The topological analogue of RI is false. The argument uses the complex structure in exactly
+  three places: finite projections, pluriharmonicity on leaves, and plurisubharmonicity.
+* Numerical searches for counterexamples (k = 2, n = 4, 5, about 300 random fans) found none
+  [N].
+
+**Proved without Lemma T [P].** Weak RI also holds for:
+* every codimension-2 fan, when n ≥ 4 (Theorem A);
+* tropical complete intersections, both generic (Theorem MA, any k) and tropically proper;
+* Bergman fans of "principal-reducible" matroids.
+
+### 4.5 Real-part regime: status
+
+* **Products with dim X ≤ n/2.**
+  * *Done:*
+    * Lemma O and Theorem E reduce existence to contact;
+    * Theorem W [P*] gives contact for every C;
+    * Theorem G gives infinitely many exponential points for almost every linear position of X,
+      for every schön W.
+  * *Missing: degenerate contact.* These are cones whose every contact with Trop(W) is on a
+    lower face or is non-isolated.
+    * They form a semialgebraic set with empty interior. But it is a *real* set, so a K-generic
+      parameter can lie in it (§6).
+    * A version of Theorem E for such contacts would settle products {Φ = x} × W with W schön in
+      this regime, for every Φ.
+* **Products with dim X > n/2.**
+  * *Done:*
+    * dim X = n − 1: Re(C) meets every line (Theorem RB), so Re(C) = ℝⁿ and every fan is met.
+      This is consistent with §5.
+    * Generic complete-intersection W (Theorem MA, any k).
+  * *Missing:* general fans with n/2 < k ≤ n − 2. The sweep may extend, but its exceptional-set
+    count must be redone for 2k > n.
+* **Non-products.**
+  * *Missing:* Lemma O and RI for the *fibre fan*, the tropical variety of the fibres V_y over
+    generic y ∈ X, together with the strata where it jumps.
+  * Theorem GER already supplies the mechanism, once a non-degenerate root of the coupled
+    leading system is known.
+
+## 5. Route A, imaginary regime: Kronecker [P]
+
+Take X = {Φ = x}, a hypersurface of degree d ≥ 2, and W a free curve. Let ξ₀ ∈ ℝⁿ be a smooth
+real zero of Φ_d, and put:
+* ℓ := ∇Φ_d(ξ₀) and c := Φ_{d−1}(ξ₀);
+* H := the closure of ℓ·ℤⁿ;
+* h := ℓ·log s, on the universal cover of W.
+
+**Linearisation.** Consider the far sheets y = 2πip + log s, with p ∈ ℤⁿ at bounded distance
+from Kξ₀. Taylor expansion and Euler's identity ℓ·ξ₀ = 0 reduce the equation to
+
+  h + c + 2πi ℓ·p = O(1/K).
+
+> **Theorem K.** If h takes a value in −c − 2πiH, then {Φ = x} × W has exponential points y with
+> y/K → 2πiξ₀, for every x and every large K.
+
+*Proof.* Choose the sheet p by Kronecker approximation in H, uniformly in K. Then apply Rouché
+to the non-constant function h. ∎
+
+* **Dense case (K1): ℓ·ℤⁿ is not discrete.** Then H contains a real line, and a line lemma shows
+  that h meets every real line. So Theorem K always applies.
+* **Rational case (K2): ℓ = μq with q ∈ ℤⁿ.** Theorem K applies iff the character s^q takes the
+  value e^{−c/μ} on W.
+* **Products with a curve (Theorems P and P′).** For X irreducible, the exponential points of
+  {Φ = x} × W are Zariski dense, except in two explicit residual cases:
+  * (A) Φ_d vanishes at the valuation vector of every puncture of W;
+  * (B₀) Φ_d is, up to a scalar, a real polynomial that is hyperbolic in the puncture
+    directions, its simple factors are rational linear forms q·y, and Φ_{d−1} satisfies a
+    coincidence condition on each q^⊥.
+
+  The proof combines Theorem E at the punctures with Kronecker at the real zeros.
+* **General V (Theorem GK).** Near 2πiKξ₀, V looks like the tangent data of X at infinity times
+  the *limit fibre* T₁(ξ₀), and the same argument runs on T₁(ξ₀).
+  * For curve fibres (dim π₁(V) = n − 1), the product theory carries over in both regimes.
+  * The dense case (GK2) needs dim π₁(V) ≥ (n + 1)/2.
+  * A real case (GK3) needs tropical transversality conditions and an isolatedness condition.
+    The isolatedness condition is not proved in general.
+
+## 6. Route A: density, transfer, and what is left
+
+* **Density [P].**
+  * The points from Theorem E exist at every lattice point k of an open cone. They are
+    exponentially close to an algebraic family ỹ(k) ∈ X.
+  * Suppose a function vanishes on a proper subvariety containing them. Then an algebraic
+    function of k is exponentially small at every lattice point of an open cone. That forces it
+    to vanish identically, which is a contradiction.
+  * This is written out for W a curve (Theorem Z_E), with a Kronecker analogue (Z_K). It is not
+    written out for dim W ≥ 2.
+* **Transfer to Bays–Kirby [P].**
+  * At a K-generic parameter, every Zariski-open condition above holds as soon as it holds on
+    the generic fibre. These are: regularity of the end, isolatedness of the root, and the
+    non-vanishing conditions.
+  * The **real sign condition**, Re ω₀ in an open orthant, does not transfer: a K-generic
+    parameter can be real.
+  * So route A comes down to two residual classes.
+* **Residual class 1: degenerate families [C].** At the generic fibre, no regular end has a
+  leading system with an isolated root.
+  * Example: Φ = y₁y₂y₃ with W a line. There the solutions come from next-order terms.
+  * This needs the full set of **asymptotic charts**: the exponential scale (ends), the
+    logarithmic scale Re y = q·log|y|, and the bounded scale.
+  * *Chart completeness* would say that for free rotund V, some chart has a non-degenerate
+    leading system.
+  * These charts are the walls and corners of route B's Lemma G (§8).
+* **Residual class 2: real loci [C].** All leading roots are purely imaginary.
+  * Examples: L × W with L real, and y·e^y = 1.
+  * Here Kronecker density must take over, through **a uniform Kronecker lemma**. This is done
+    for products with a curve (§5) and open in general.
+
+## 7. The next steps to a full proof
+
+| # | Step | What it settles | Status and approach |
+|---|---|---|---|
+| 1 | **Check Lemma T** and its sheetwise use (§4.4) | Weak RI for every fan with k ≤ n/2, hence Theorem G for every schön W | [P*]. A local computation plus a dimension count. The cheapest high-value item |
+| 2 | **Referee the engine**: Theorem E/GER, Lemma W⇒I, Proposition C | The existence mechanism of route A | [P]. Short proofs: Rouché, transversality, finite maps |
+| 3 | **Weak RI for n/2 < k ≤ n − 2** | Products in the real-part regime with dim X > n/2 | [C]. Redo the exceptional-set count of Lemma T for 2k > n. Done for k = n − 1 (Theorem RB) and generic complete intersections (Theorem MA) |
+| 4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G |
+| 5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | [C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem |
+| 6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V | [C]. Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter |
+| 7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G. Rotundity should supply non-degeneracy in some chart |
+| 8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves. Extend Theorem Z_E to E_m by the same argument |
+| 9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. Steps 3–8 give dense exponential points in each, and Bays–Kirby Thm 11.6 concludes |
+
+**Route B in parallel** (§8):
+1. Referee the N = 2 chain.
+2. Prove the Cluster Speed Hypothesis and Property 1 for N ≥ 3.
+
+Lemma G and chart completeness (step 7) are one asymptotic analysis, used on one side for no
+escape and on the other for existence.
+
+**What a counterexample would need.**
+* If quasiminimality fails, then uncountably many free rotund V have exponential points that are
+  not Zariski dense (Bays–Kirby). The converse is not known.
+* For a product in the real-part regime with dim X ≤ n/2, such a V would need either a non-good
+  fan, which Theorem W excludes if Lemma T holds, or a degenerate contact.
+
+## 8. Route B: no escape (WACP)
+
+* **Bridge [L core, P].** If WACP holds for f, then
+  {x : ∃w (f(x, w) = 0 ∧ det ∂_w f ≠ 0 ∧ Q ≠ 0)} is empty or co-countable.
+  * *Proof.* The non-singular solution set is a curve with countably many components. The
+    projections of the singular points on their closures, together with the non-generic
+    points, form a countable set N. Continuation along segments that avoid N uses only WACP, so
+    each component projects onto the complement of N.
+  * *Consequence.* WACP_{c+1} gives the conjecture for every {x : ∃y ψ(x, y)} with ψ
+    quantifier-free of exponential complexity c.
+  * *Several quantified variables.* This direct route then needs the **Reduction Lemma** [C],
+    which is open in a "staged" case. Wilkie's own theorems avoid it, but need WACP for all N.
+* **N = 1 [lit; short new proof, P].** The speed x′/x stays bounded along the path, so log|x|
+  stays bounded.
+* **N = 2 [P, conditional on three unrefereed steps].**
+  1. **Property 1** (`proof_side/N2_WACP.md`, Steps 1–3). Every non-zero integer combination of
+     the escaping coordinates tends to ∞.
+     * Any other behaviour gives rank + transcendence degree ≥ 3 in Abhyankar's inequality, at a
+       well-chosen point of an ultrapower.
+     * Inputs: Wilkie's dichotomy lemma, his N = 1 theorem, and weak Schanuel (Ax).
+  2. **Speed Lemma.**
+     * On a branch, y = A(x, e^x) and e^y = B(x, e^x), so F := A − log B is locally constant
+       along the path. With 𝔡 := x·d/dx (along e^x), the speed is x′/x = −F_t/𝔡F.
+     * **Lemma G** (toroidal monomialisation at x = ∞) makes the leading terms monomial in x and
+       e^x, uniformly in t, except at finitely many excluded points on finitely many *walls*
+       h = x^k e^{lx}.
+     * 𝔡 multiplies x^α e^{νx} by (α + νx), so the leading term of 𝔡F survives, except in three
+       configurations:
+       * one is impossible because log is transcendental [L];
+       * one, the wall case β = 1, is reduced by a residue computation to the third;
+       * the third, a rational multiple of x as leading part, is removed by changing basis in
+         the lattice, which Property 1 allows.
+     * So |x′/x| ≤ C away from the excluded points.
+  3. **Confinement and Assembly [L].** Near an excluded point the path may do anything. But each
+     visit changes log|x| by only O(δ/|x|), and costs time at least δ/(C|x|). So log|x| stays
+     bounded.
+
+  The three unrefereed steps are Property 1, Lemma G (written out in `LEMMA_G.md`) and the β = 1
+  wall case.
+* **N ≥ 3 [C].**
+  * Moving cluster centres remove the gluing obstruction. The potential estimate for them is
+    [L].
+  * What remains is the **Cluster Speed Hypothesis**: centres of clusters of nearly colliding
+    solutions move with linear speed. It is a Speed Lemma one level down.
+  * Also needed: the arithmetic inputs, namely Property 1 for N ≥ 3 and Wilkie's extra
+    polynomial unknown (the J-trick).
+
+## 9. What does not work
+
+These are recorded so that they are not tried again.
+* **Pure valuation counting** cannot finish WACP_2. A "staircase" path satisfies every counting
+  constraint. Speeds, which use the equations, are needed.
+* **Convex sweeps** cannot prove RI for matroid fans (`GOOD_FANS.md` Remark S). This is why Lemma
+  T handles non-convex sheet functions.
+* **Topology alone** cannot prove RI. A closed symmetric cone can meet every plane and still miss
+  a fan, so the complex structure must enter.
+* **Coarse numerics** of Re(C) give false negatives, because Re(C) has thin fins. Every apparent
+  miss of a fan was a sampling artefact.
+* **Counterexample constructions to EAC** (`disproof_side/`) all failed at an end. Next-order
+  terms, or Kronecker density, produced the missing solutions.
+* **WACP_2 through Wilkie's theorems** yields no fragment, because his back-and-forth needs every
+  N. Through the Bridge it does yield one.
+
+## Appendix A. Fragments already proved
+
+| Definable sets in one variable x | Status |
+|---|---|
+| Quantifier-free | [L] |
+| ∀ȳ (t₁ = t₂) | [L] |
+| ∃ȳ (t = 0) (Boxall) | [L], with the Henson–Rubel theorem as a hypothesis |
+| ∃y (F₁ = ⋯ = F_k = 0), any terms (Theorem B: Ax + Boxall) | [P] |
+| ∃y ψ, ψ quantifier-free, each disjunct with a polynomial or exponential-polynomial "anchor" (Theorem N) | [L] core, [P] |
+| ∃y ψ, ψ quantifier-free of exponential complexity ≤ 1 | [P], given WACP_2 (via the Bridge) |
+
+The Lean code also proves that ℂ_exp is not minimal. It also proves that if any of the following
+were definable, the conjecture would be refuted: ℝ, a half-plane, a disc, conjugation, a branch
+of log, or an injection ℂ² → ℂ.
+
+## Appendix B. Where the details are
+
+| Topic | Note |
+|---|---|
+| Theorem E for curves | `combined/PROP_D.md` |
+| Theorems GER and E_m (= Theorem E here); transfer; residual classes | `combined/END_ROUCHE_GENERAL.md` |
+| Kronecker regime: K, K1, K2, P, P′, Z_E, Z_K | `combined/KRONECKER.md` |
+| Kronecker regime for general V: GK, GK2, GK3 | `combined/GENERAL_V.md` |
+| Lemma O, Theorems R and RB, Conjecture RI | `combined/LOW_PROJECTION.md` |
+| Theorem A (k = 2) | `combined/RI_DIM2.md` |
+| Lemma J, Theorem MA | `combined/RI_HIGHER.md` |
+| Lemmas N and Cyl | `combined/RI_NONCI.md` |
+| Lemma W⇒I, Theorem G, Proposition C, Lemma T, Theorem SW and Corollary W (= Theorem W here) | `combined/GOOD_FANS.md` |
+| Bridge, Reduction Lemma | `combined/BRIDGE.md`, `lean/Combined/` |
+| WACP | `proof_side/` (`N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md`, `PINNING.md`, `NGEQ3.md`) |
+| Fragments, refutation attempts | `proof_side/PROOF_ATTEMPT.md`, `disproof_side/` |
+| Numerics (each script has its `.out`) | `combined/num/`, `disproof_side/num/` |
+| Full status ledger and history | `SYNTHESIS.md` |
+
+**Names that clash between notes.**
+* "Lemma T" means `GOOD_FANS.md` §5b, not the lemma of that name in `RI_DIM2.md`.
+* "Theorem P" means `KRONECKER.md`, not `RI_NONCI.md`.
+* "Theorem B" means `disproof_side/ATTEMPTS.md`, not `RI_DIM2.md`.
+
+**Left out of this document.** If Lemma T holds, none of the following is needed. They stay in
+the notes as independent fallbacks:
+* the other special-case proofs of weak RI: Theorems P, AP, P♯ and Corollary M (`RI_NONCI.md`),
+  and Theorems P♭, M, Q with Corollaries PP, MR, QM (`GOOD_FANS.md` §5–6);
+* the matroid survey;
+* Theorem OD (`LOW_PROJECTION.md`).
+
+Also left out:
+* the history of corrections (`SYNTHESIS.md` §3);
+* the intermediate N = 2 reductions, namely the Locking Lemma and the Bad-point Lemma. The
+  argument of `BADPOINT.md` makes them unnecessary.

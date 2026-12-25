@@ -103,7 +103,12 @@ Notation for the tropical side:
   completely different method.
 * Pure powers (all Δ_j equal) already give something new for k ≥ 3: Re(C) meets the
   codimension-k skeleton of the normal fan of any full-dimensional polytope.
-* The argument nowhere uses k ≤ n/2, only C ∩ iℝⁿ = {0}, which forces k ≤ n/2 anyway.
+* The argument nowhere uses k ≤ n/2, only C ∩ iℝⁿ = {0}.
+  * *Correction (later round).* An earlier version added "which forces k ≤ n/2 anyway". That is
+    true only for **linear** C. The quadric cone {z₁² + ⋯ + z_n² = 0} has dimension n − 1 and no
+    real points.
+  * So Theorem MA also covers the real-part regime with k > n/2. The other RI results, including
+    `GOOD_FANS.md` Corollary W, are stated only for k ≤ n/2 (`ROADMAP.md` §4.5).
 
 ## 3. Strong contact
 

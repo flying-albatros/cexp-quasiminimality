@@ -6,17 +6,24 @@ it and the other tried to refute it. It also adds new results that combine the t
 
 **The conjecture is still open. Nothing here proves or refutes it.**
 
-**Start with [`SYNTHESIS.md`](SYNTHESIS.md).** It has:
+**Start with [`ROADMAP.md`](ROADMAP.md).** It is a clean, self-contained account of the project:
+* the goal and the two published reductions;
+* the arguments that matter, in their simplest form, each with its verification level;
+* the prioritized next steps to a full proof;
+* what does not work.
+
+[`SYNTHESIS.md`](SYNTHESIS.md) is the detailed ledger. It has:
 * the status of every result, by level of verification;
 * how the two sessions' findings match up;
-* what is new here;
-* the combined open core.
+* the history of corrections;
+* the round-by-round results.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `SYNTHESIS.md` | Combined findings, cross-checks, new results, open core, next steps |
+| `ROADMAP.md` | **Entry point.** The simplified arguments, their status, and the next steps to a full proof |
+| `SYNTHESIS.md` | Combined findings, cross-checks, new results, open core, next steps (detailed ledger) |
 | `combined/PROP_D.md` | **New.** Theorem E (End–Rouché): a rigorous proof of a strengthened Proposition D, a case of exponential-algebraic closedness |
 | `combined/BRIDGE.md` | **New.** No escape (WACP) ⇒ countable/co-countable existential sets, with corollaries for the one-variable fragment |
 | `combined/num/end_rouche_check.py` | **New.** Numerical confirmation of Theorem E's predicted solutions |

@@ -1,5 +1,10 @@
 # Quasiminimality of ℂ_exp: combined findings of the two sessions, and the next steps
 
+> **For a clean, simplified account, read [`ROADMAP.md`](ROADMAP.md) first.** This file is the
+> detailed, round-by-round ledger. Where they differ, `ROADMAP.md` is current. In particular,
+> `ROADMAP.md` §4.5 records that the real-part regime (no real directions at infinity) also occurs
+> for dim π₁ > n/2. The rounds below did not treat that case.
+
 **Bottom line.** Zilber's conjecture is still **open**. Neither session proved or disproved it,
 and neither does this combination. What the combination does:
 
