@@ -830,7 +830,9 @@ yet. Route A needs all of the following.
      must be found.
    * (c) Non-reduced or non-transverse boundaries (W not schön).
    * (d) A termination statement: rotundity of V forces the iteration to reach a good chart.
-   * (e) For non-products: K-adic face charts (FK for non-products), TRI failures and (CI).
+   * (e) For non-products: ~~K-adic face charts (FK for non-products)~~ *Theorem FK_V
+     (`FACE_KRONECKER.md` §6) [P]: FK at a K-adic weight v′ with Λv′ = 0, unconditional at
+     transverse cells (FK_V-cell), and via Gallinaro under (E), (F) (FG_K)*; TRI failures and (CI).
      *For curve fibres* (`CURVE_FIBRES.md`): K-adic Kronecker charts at real directions are done
      (Theorem GKK), and what is left there is the residual case (R) and the failure of (TR).
      *For fibres of dimension e ≥ 2* (§7b): K-adic cell charts (Theorem GKK_e, Corollary EK_e)

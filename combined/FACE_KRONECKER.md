@@ -445,3 +445,75 @@ does not apply.
   Re w* ≈ (−5.3, −24.6). So the next-order shift η is large (|η| ≈ 30), and the asymptotic
   regime starts only around K ≈ 10³. For smaller K, Newton converges to other exponential
   points.
+
+## 6. Non-products: K-adic face charts (Theorem FK_V)
+
+*Added with `CURVE_FIBRES.md`.* For a non-product V the boundary variety Γ_τ = W̄ ∩ {u = 0} is
+replaced by the K-adic initial degeneration of the fibre along τ, as KGER (`FIBRE_FAN.md`) does
+at maximal cones. Theorem FK then transfers in the way Theorem GK did (Theorem GKK).
+`DENSITY_IRRATIONAL.md` §6 lists this ("non-product FK") as missing.
+
+**Setting.**
+* (CI): V = Z(Φ₁, …, Φ_m, G_{m+1}, …, G_n), with fibres of dimension m and fibre fan Σ
+  (`FIBRE_FAN.md` §1), in the real-part regime C ∩ iℝⁿ = {0}.
+* τ is a unimodular cone of dimension m − r of a fan structure on Σ, regular for G. Coordinates
+  s = u^{V_τ}τ^{E_τ} as in §1.
+* Write Ĝ_j(y, 0, τ) = Σ_{α∈A_j} c_{j,α}(y)τ^α for the initial forms along τ. For v′ ∈ ℝ^{k+r}
+  let L_j^{(v′)}(ζ, t) be their K-adic initial forms (`FIBRE_FAN.md` §1), and
+  Γ^{(v′)} := {t ∈ (ℂ^×)^{k+r} : L^{(v′)}(ζ₀, t) = 0}, the **K-adic boundary variety**.
+* The contact ζ₀ = V_τω₀ + 2πiE_τθ₀ ∈ C with Re ω₀ < 0, condition (b) of §1, and the next-order
+  data ℓ, Λ = ℓLE_τ, c′ = ℓc and H are as in §1. Assume c⁰_{j,α}(ζ₀) ≠ 0 for α ∈ A_j.
+
+> **Theorem FK_V.** Let v′ ∈ ℝ^{k+r} with **Λv′ = 0**. Suppose there is t₀ ∈ Γ^{(v′)} at which
+> Γ^{(v′)} is smooth of dimension r, cut out transversally by the L_j^{(v′)}, and such that
+> h := Λ·log t + c′ has dh(t̃₀) invertible on T_{t₀}Γ^{(v′)} and h(t̃₀) ∈ −2πiH. Then V has
+> infinitely many exponential points
+>
+>   y_K = V_τ(Kω₀ + ŵ_K) + E_τ(v′·log K + log t_K + 2πiκ_K),  t_K → t₀, |κ_K − Kθ₀| ≤ R,
+>
+> with ŵ_K = O(log K). In particular y_K = Kζ₀ + O(log K).
+
+*Proof.* This is the proof of Theorem FK, with KGER's normalisation.
+1. **Expansion.** Put η := V_τŵ + E_τ(v′·log K + log t + 2πiδ), so |η| = O(log K).
+   * The X-rows give K^{−(d_j−1)}(Φ_j − x_j) = L_jη + c_j + O((log K)²/K).
+   * Since |u| = |e^{Kω₀+ŵ}| ≤ e^{−cK}K^C, the u-dependent terms of the fibre equations are
+     negligible. The τ-rows give
+     K^{−M_j}Ĝ_j(y, 0, K^{v′}t) = L_j^{(v′)}(ζ₀, t) + O(K^{−η′} + log K/K),
+     as in the proof of KGER.
+2. **The limit system.** Split ℂ^m as range(LV_τ) ⊕ (a complement), as in FK.
+   * The range component, including the range part of LE_τv′·log K, fixes ŵ uniquely, because
+     LV_τ is injective. Hence ŵ = O(log K).
+   * The ℓ-component is Λ(v′·log K + log t + 2πiδ) + c′ = h(t̃) + 2πiΛδ, because Λv′ = 0.
+   * Together with L^{(v′)}(ζ₀, t) = 0, the Jacobian is block triangular with invertible blocks
+     LV_τ and (∂_tL^{(v′)}, dh).
+3. **Kronecker** as in step 3 of FK, using Λθ₀ = 0. **Rouché** as in step 4. ∎
+
+> **Corollary FK_V-cell.** If Γ^{(v′)} contains an r-dimensional orbit of the subtorus T_U along
+> which the L_j^{(v′)} are transversal, and Λ restricted to U ⊗ ℂ is invertible, then every
+> κ ∈ ℤ^{k+r} with |κ − Kθ₀| ≤ R carries an exponential point. No Kronecker condition is
+> needed.
+
+*Proof.* As Corollary EK_e of `CURVE_FIBRES.md`: on the orbit, h takes every value in ℂ^r. ∎
+
+> **Corollary FG_K [P, conditional on Gallinaro's Theorem 8.8].** If (E) holds for Λ on an
+> r-dimensional component of Γ^{(v′)} (Λ∘dlog an isomorphism at a smooth point), and (F) holds
+> for Λ, or more generally w* ∉ B of Proposition BR, then V has infinitely many exponential
+> points.
+
+*Proof.* Theorem BG of `BOUNDARY_EAC.md` supplies the point t₀ of Theorem FK_V. ∎
+
+**Where v′ comes from.**
+* For each ζ near ζ₀, the boundary fibre over y = Kζ (the u = 0 part) is an r-dimensional
+  variety over the Puiseux field 𝕂 of `CURVE_FIBRES.md` §1. Its tropicalization T_τ(ζ₀) ⊆ ℝ^{k+r}
+  is an r-dimensional balanced complex, and its initial degenerations are the Γ^{(v′)}.
+* If Λ = MG with G real of rank r, Lemma X_e of `CURVE_FIBRES.md` (with n replaced by k + r and
+  e by r) gives v′ ∈ ker G ∩ T_τ(ζ₀) under its recession conditions. At a transverse cell,
+  Corollary FK_V-cell applies.
+* For products, T_τ is the fan Trop(Γ_τ), v′ = 0 is always available, and Theorem FK_V is
+  Theorem FK.
+
+**Status.** [P]. The proof combines the proofs of FK and KGER, both checked numerically
+(`fk_check.py`, `kger_check.py`), with the K-adic weight condition Λv′ = 0 of Theorem GKK. It
+has no numerical check of its own. It supplies existence at non-product face contacts, which
+`DENSITY_IRRATIONAL.md` §6 lists as missing. Density there would follow as in Theorem ZI_K,
+with the face phases of Theorem ZI; this is not written out.
