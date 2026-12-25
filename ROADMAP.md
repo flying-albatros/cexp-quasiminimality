@@ -775,6 +775,11 @@ yet. Route A needs all of the following.
          D·D < 0 obstruction: some coincidence curve always has a good corner, or is in case (α).
          What is left for surfaces is degenerate sub-cases, real type where Lemma H_e's
          conditions fail, (E) failures, singular real points, and degenerate real-part contacts.
+       * *Assembled as Theorem PS* (§4c) [P]. In the imaginary regime every smooth real point of C
+         gives a chart (E₂, GG, LS₂, GK3, GC with LS₂c, BC₂), under non-degeneracy conditions
+         listed in one table. Still open for surfaces: no smooth real point (degenerate real-part
+         contacts, or all real points singular), the listed conditions, non-schön W, and density
+         at the log-scale and boundary charts.
    * (b) Log-scale charts for boundary varieties of dimension ≥ 2. On a divisorial stratum the
      leading coincidence system is overdetermined by one equation, so an extra scale freedom
      must be found.
@@ -932,7 +937,7 @@ of log, or an injection ℂ² → ℂ.
 | Chart completeness: good charts (Theorem CC₀), products with a curve (Theorems RA, LS, P⁺), Proposition R1 | `combined/CHART_COMPLETENESS.md` |
 | Products of a hypersurface with a free curve, every degree: Lemma D, singular Kronecker chart K_S, singular log-scale chart LS_S, Theorem PC, Corollary Q₄ | `combined/PRODUCTS_CURVE.md` |
 | Zariski density for products with a free curve: Lemma RR (ray resultant), Lemma A (ray curves are Zariski dense, by Ax's theorem), Proposition GR (good rays from Theorems E, E⁺, K_S2, LS⁺, LS_S), Proposition LK, Theorem PCZ, Corollary PCZ₁ (d = 1), the class dim π₂(V) = 1 | `combined/DENSITY_CURVE.md` |
-| Products with a surface: rotundity (Proposition RS), inventory (Theorem PS₀), omitted coincidences (Lemma B), log-scale chart at a boundary curve (Theorem LS₂), corner chart (Lemma C, Theorem LS₂c), balancing criterion (Corollary BC), two rational characters (Lemma P, Theorem BC₂), end charts from smooth real points (Lemma E₂, Theorem E₂), good corners in case (γ) (Lemma Q, Theorem GC) | `combined/PRODUCTS_SURFACE.md` |
+| Products with a surface: rotundity (Proposition RS), inventory (Theorem PS₀), omitted coincidences (Lemma B), log-scale chart at a boundary curve (Theorem LS₂), corner chart (Lemma C, Theorem LS₂c), balancing criterion (Corollary BC), two rational characters (Lemma P, Theorem BC₂), end charts from smooth real points (Lemma E₂, Theorem E₂), good corners in case (γ) (Lemma Q, Theorem GC), assembly in the imaginary regime (Theorem PS) | `combined/PRODUCTS_SURFACE.md` |
 | Bridge, Reduction Lemma | `combined/BRIDGE.md`, `lean/Combined/` |
 | WACP | `proof_side/` (`N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md`, `PINNING.md`, `NGEQ3.md`) |
 | Fragments, refutation attempts | `proof_side/PROOF_ATTEMPT.md`, `disproof_side/` |

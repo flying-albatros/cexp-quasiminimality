@@ -57,6 +57,10 @@
   * In the rigid case, where C contains the rational plane, e = 0. `num/s2_check.py` checks a
     point coincidence at a generic boundary point, one at a corner, and a curve coincidence, to
     K = 10²⁰.
+* **Assembly (§4c), Theorem PS [P].** In the imaginary regime every smooth real point of C now
+  leads to a chart, under explicit non-degeneracy conditions listed in one table. What stays open
+  for existence is: no smooth real point (the real-part regime's degenerate contacts, or all real
+  points singular); those non-degeneracy conditions; and non-schön W.
 * **Literature.** For n = 3, X is a curve and dim π₁(V) = 1. That is the range of Mantova–Masser
   (without vertical projections). The new range is n ≥ 4, where 2 ≤ dim π₁(V) = n − 2 ≤ n − 1.
 * Nothing here is machine-checked, and it needs an independent check.
@@ -607,6 +611,51 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 * a point coincidence at a generic boundary point, where the omitted set χ(D) is a curve;
 * a point coincidence at a corner;
 * a curve coincidence.
+
+## 4c. Assembly: every smooth real point gives a chart
+
+> **Theorem PS (surfaces, imaginary regime).** Let X = {Φ₁ = x₁, Φ₂ = x₂} ⊆ ℂⁿ be a complete
+> intersection of dimension n − 2, and W ⊆ (ℂ^×)ⁿ a free schön surface, with X × W rotund.
+> Suppose C = Z(F₁, F₂) has a smooth real point ξ₀. Then X × W has infinitely many exponential
+> points, provided the non-degeneracy conditions of the case into which ξ₀ falls hold:
+>
+> | Case at ξ₀ (R = real part of the row space of L(ξ₀)) | Chart | Conditions |
+> |---|---|---|
+> | R = 0 (possible for n ≥ 5) | Theorem E₂(a): E_m near ξ₀ | some maximal σ with L(ξ₀)V_σ invertible |
+> | R = ℝr, r not rational | Theorem E₂(b) | r vanishes on no ray; L(ξ₀)V_σ invertible at a σ with the sign condition |
+> | R = ℝq, q rational (s = 1, non-real type): w* attained | Corollary GG | (E) |
+> | same, w* omitted | Theorem LS₂(α) or (β) at a coincidence curve | (E), (ν), h_D non-constant |
+> | R real of dimension 2 (real type), s = 0 | Corollary GK3 (Lemma H_e) | Lemma H_e (i), (ii), and (b′) |
+> | real type, s = 1, w* attained | Corollary GG | (E) |
+> | real type, s = 1, w* omitted (case γ) | Theorem GC, then LS₂c or LS₂(α) | (E), (ν), h_D non-constant |
+> | real type, s = 2, w* attained | Corollary GG | (E) |
+> | real type, s = 2, w* omitted | Theorem BC₂ | its transversality conditions |
+
+*Proof.*
+* By Lemma E₂, Euler's identity and the definitions, R(ξ₀) has dimension 0, 1 or 2.
+* If dim R = 1, R is rational or not. If R = ℝ² (up to GL₂(ℂ), L real), s = dim(row space ∩ ℚⁿ)
+  is 0, 1 or 2.
+* Each row is the cited result:
+  * GG: `BOUNDARY_EAC.md` Corollary GG, with Proposition BR;
+  * GK3: `GENERAL_V.md`;
+  * the rest are §§2a, 4, 4a and 4b here.
+* In the rational rank-one non-real case with w* omitted, Lemma Q shows E₂ is blind (q never
+  changes sign on a 2-cone). Since L₂′ is then non-real modulo q, G spans ℂ over ℝ.
+  * Theorem LS₂(α)'s Kronecker condition holds, because h_D(D̃) contains half-planes (Lemma H on
+    D).
+  * Theorem LS₂(β)'s disc hypothesis holds on such a half-plane, where h_D is injective. ∎
+
+**What Theorem PS does not cover.**
+* (a) No smooth real point at all: either the real-part regime (C ∩ ℝⁿ = {0}), handled by
+  Theorem W and Theorem PS₀(i), (ii) up to degenerate contacts (S1); or real points that are all
+  singular (S2c).
+* (b) The non-degeneracy conditions in the table, together with the hypothesis that W is schön.
+* (c) Zariski density. It is known for E_m points under Theorem Z_m's conditions, and is open for
+  the log-scale and boundary charts (§6).
+
+None of the conditions in (b) is known to fail on a whole Zariski-open set of data. Each is a
+proper closed condition on the data, or concerns special geometry such as constant boundary data.
+But a free rotund V can satisfy one identically, so they are real gaps, not formalities.
 
 ## 5. Numerical check (`num/ls2_check.py`, output `num/ls2_check.out`)
 
