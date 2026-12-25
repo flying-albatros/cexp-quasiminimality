@@ -341,6 +341,11 @@ dimension n − 2. Density there needs one more idea.
   at infinity. There, X's linearised equations have **constant** coefficients, by Euler.
 * Lemma H then applies verbatim when the fibres are curves.
 * The remaining e ≥ 2 question is the amoeba–plane problem of that note's §5.
+* *Update (`BOUNDARY_EAC.md`).* That question, "does the linearised map meet the closure of
+  the lattice image?", is exponential-algebraic closedness for ker L × T, a linear space times a
+  variety. Gallinaro proved that case (Selecta Math. 2023, Thm 8.8). So it holds whenever the
+  linearised map is étale somewhere on T and the row space of L contains no rational vector.
+  Otherwise one coincidence condition decides, as in Corollary K2.
 
 The original sketch follows.
 

@@ -27,11 +27,28 @@ with the fan lies on a lower-dimensional face, or is not isolated.
   * In mixed real rank, a local argument at one end works under a sign condition.
 * **Consequence: A4 and A6 are one problem.** What is left of degenerate contact is the open part
   of the real case of Theorem GK (§2d).
+* **Update (`BOUNDARY_EAC.md`) [P, conditional on Gallinaro's Theorem 8.8].**
+  * The Kronecker condition of Theorem FK is exponential-algebraic closedness for
+    ker Λ × Γ_τ, a linear space times a variety. Gallinaro proved that case.
+  * So FK applies as soon as two conditions hold: (E) h is étale somewhere on Γ_τ, which is
+    equivalent to rotundity of ker Λ × Γ_τ; and (F) the row space of Λ contains no rational
+    vector. When (F) fails, a single coincidence condition decides (Corollary FG,
+    Proposition BR).
+  * This contains FK′, FK1, FK2 and FK3(a). For existence it makes the following unnecessary:
+    the sign condition of FK3(b), the subspace lemma of §2c, Lemma H_e's condition (i), the
+    isolatedness, and a non-degenerate end.
 * **What is left of A4:**
-  * mixed real rank without an end satisfying the sign condition; fully real Λ where Lemma H_e's
-    condition (i) or isolatedness fails; rational coincidences. On walls the only residue is the
-    rank-1 rational case with an omitted value;
-  * contacts on faces of codimension r ≥ k;
+  * ~~mixed real rank without an end satisfying the sign condition; fully real Λ where Lemma
+    H_e's condition (i) or isolatedness fails; rational coincidences. On walls the only residue
+    is the rank-1 rational case with an omitted value;~~
+  * ~~contacts on faces of codimension r ≥ k;~~ *covered by Corollary FG whenever such a contact
+    exists and satisfies (b);*
+  * *Update (`BOUNDARY_EAC.md` §6.3).* Two cases are left:
+    * non-rotund boundary data, where (E) fails on every component of Γ_τ;
+    * rational coincidences, where the row space of Λ contains rational vectors and the
+      coincidence value w* lies in an exceptional proper closed set B.
+
+    On walls this is again the rank-1 rational case with an omitted value.
   * non-isolated contacts.
 
   These mirror the residual (B₀) of products with a curve (`KRONECKER.md` Theorem P′).
@@ -211,6 +228,10 @@ set.
   For r ≥ 2 the analogous statement would be a "subspace lemma": h(Γ̃_τ) meets every translate of
   iS. It would have to come from the balancing of Trop(Γ_τ), presumably through a degree
   argument. It is open.
+* *Update: the subspace lemma is not needed.* Theorem BG of `BOUNDARY_EAC.md` gives FK's
+  hypothesis directly from Gallinaro's theorem, under (E) and additive freeness (F) of
+  ker Λ × Γ_τ, whatever the real rank of Λ. Without (F), Proposition BR reduces the problem to a
+  single coincidence condition.
 
 ### 2d. Real-rank-deficient Λ: the same problem as the real case of Theorem GK
 
@@ -272,6 +293,16 @@ variety is the limit fibre T₁(ξ₀). Here it is the boundary variety Γ_τ. S
 (A4) and the uniform Kronecker lemma (A6) are one problem**: Kronecker density on a variety with
 mixed real and complex structure. Both should be attacked together.
 
+*Update (`BOUNDARY_EAC.md`).* The common problem is exponential-algebraic closedness for
+ker Λ × Γ, which Gallinaro proved (Selecta Math. 2023, Thm 8.8). Of the list above, only two items
+remain:
+* (E) fails on every component of Γ, so the boundary data are not rotund;
+* rational coincidences: (F) fails and the coincidence value lies in an exceptional closed set
+  (Proposition BR).
+
+Mixed real rank, failures of Lemma H_e's condition (i), isolatedness and the absence of a
+non-degenerate end are no longer obstacles to existence. Non-isolated contacts remain.
+
 ## 3. What the dense condition means: contact sets
 
 * **The contact set at τ** is Γ_C(τ) := {ζ ∈ C : Re ζ ∈ span τ}.
@@ -328,6 +359,13 @@ is generic along a contact set of positive dimension.
    Mantova–Masser apply.
 3. **Non-isolated contacts**, where LV_τ is rank-deficient, or ζ₀ is singular.
 4. **h nowhere étale.**
+
+*Update (`BOUNDARY_EAC.md`, Corollary FG).*
+* Item 1 is settled when the row space of Λ contains no rational vector. Otherwise one
+  coincidence condition is left (Proposition BR).
+* Item 2 is settled whenever such a contact exists and satisfies (b).
+* Item 4 is exactly the failure of rotundity of ker Λ × Γ_τ (Lemma 3 there).
+* Item 3 is unchanged.
 
 Non-products need the K-adic charts of `FIBRE_FAN.md` in place of the exponential family. That
 case is not written out.

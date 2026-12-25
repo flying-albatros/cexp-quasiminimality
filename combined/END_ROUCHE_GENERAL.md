@@ -234,6 +234,13 @@ So in Bays–Kirby's reduction, the End–Rouché method leaves exactly two resi
    mechanism `disproof_side` observed in every real-degenerate construction (Rounds 5–6), and the
    one Gallinaro made rigorous for L × W. **Done for products with a curve** in `KRONECKER.md`
    (Theorems K and P); open for general V (that note, §7).
+   * *Update (`BOUNDARY_EAC.md`).* At a real direction at infinity of a complete-intersection V,
+     the problem left by Theorem GK is Gallinaro's L × W case itself, for ker L × T₁(ξ₀). So it is
+     settled whenever L∘dlog is étale somewhere on T₁(ξ₀) and the row space of L contains no
+     rational vector (Corollary GG). Otherwise one coincidence condition decides.
+   * The same holds for degenerate contact in the real-part regime (Corollary FG).
+   * What is left of item 2: non-rotund boundary data, rational coincidences, and Zariski
+     density of the points obtained.
 
 Together, these two items would imply generic EAC for the families that Bays–Kirby 11.6 needs,
 and hence quasiminimality. They are the whole remaining difficulty on this route, and I claim

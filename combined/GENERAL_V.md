@@ -21,6 +21,14 @@
 * **What it does not give.** The case 2 ≤ dim π₁(V) ≤ n/2 in general: mixed real/complex
   structure, non-transversal tropical intersections, and an isolatedness condition (§5) remain
   open.
+  * *Update (`BOUNDARY_EAC.md`) [P, conditional on Gallinaro's Theorem 8.8].* Condition (c) of
+    Theorem GK is exponential-algebraic closedness for ker L × T₁(ξ₀), a linear space times a
+    variety, which Gallinaro proved.
+  * So GK applies at ξ₀ as soon as L∘dlog is étale somewhere on a reduced e-dimensional component
+    of T₁(ξ₀) satisfying (a), and the row space of L contains no rational vector. Otherwise one
+    coincidence condition decides (Corollary GG, Proposition BR).
+  * Mixed subgroups, non-transversal intersections and the isolatedness (b′) are thereby
+    settled for existence.
 
 ## 1. Setting: V near a real direction at infinity looks like a product
 
@@ -235,9 +243,20 @@ half of **rotundity** enters: (ii) is a tropical form of "T₁ meets cosets of c
 subtori".
 
 **What is still open for e ≥ 2:**
-* mixed subgroups H (part real, part complex);
-* failures of (i), where Trop(T₁) meets ker G;
-* the isolatedness (b′).
+* ~~mixed subgroups H (part real, part complex);~~
+* ~~failures of (i), where Trop(T₁) meets ker G;~~
+* ~~the isolatedness (b′).~~
+
+*Update (`BOUNDARY_EAC.md`, Theorem BG and Corollary GG).* All three are settled for existence.
+Condition (c) at an étale point is exponential-algebraic closedness for ker L × T₁(ξ₀), and
+Gallinaro's Theorem 8.8 gives it under two conditions:
+* (E) L∘dlog is an isomorphism at one point of T₁, which is the rotundity of ker L × T₁;
+* (F) the row space of L contains no rational vector.
+
+In the real case of GK3, (F) is the density of Gℤⁿ in ℝ^e, so neither (i), (ii) nor (b′) is
+needed. When (F) fails, Proposition BR reduces (c) to one coincidence condition for a character
+map that is dominant by (E). This extends the "rational case" above, where dominance needed (ii).
+What is left: (E) failing on every component, and coincidence values in the exceptional set.
 
 ## 6. What this means for the Bays–Kirby route
 
@@ -258,6 +277,10 @@ Status by e = n − dim π₁(V):
 * **e ≥ 2 otherwise**: GER on higher-dimensional cones, where the orthant sign condition is no
   longer automatic, and the amoeba problem of §5. Mantova–Masser settle dim π₁(V) = 1. The range
   2 ≤ dim π₁(V) ≤ n/2 remains the core difficulty.
+* *Update (`BOUNDARY_EAC.md`, Corollary GG).* For every e ≥ 1, wherever X has a real direction at
+  infinity ξ₀, existence follows from Gallinaro's theorem under (CI), (a), (E) and (F), or with
+  one coincidence condition in place of (F). The amoeba problem of §5 is subsumed. Without real
+  directions at infinity (the real-part regime), see `FIBRE_FAN.md` and `FACE_KRONECKER.md`.
 
 ## 7. Numerics (`num/general_kronecker_check.py`)
 
@@ -308,8 +331,9 @@ reduces to whether Re(C_X) meets the fibre fan (Theorem R), proved for odd degre
 (Theorem OD) and open in general (Conjecture RI).
 
 
-1. **The rest of §5** (e ≥ 2): mixed subgroups H, non-transversal intersections at infinity, and
-   the isolatedness (b′).
+1. ~~**The rest of §5** (e ≥ 2): mixed subgroups H, non-transversal intersections at infinity, and
+   the isolatedness (b′).~~ *Done for existence (`BOUNDARY_EAC.md`).* What is left is (E) failing
+   everywhere and rational coincidences.
 2. **Zariski density in the dense case**: a second-order form of Theorem Z_E.
 3. **A Lemma R for general V.** Characterise the V for which GER fails on every exponential cone;
    for products these are exactly the real hyperbolic top forms.

@@ -41,7 +41,18 @@ an outside specialist.
     handled on lower faces in the dense case (Theorem FK, `combined/FACE_KRONECKER.md`). On walls
     everything except a rank-1 rational coincidence is handled (Corollary FK1). In any
     codimension, rational contact sets are handled when a linear map Λ has full real rank
-    (Corollary FK2). What remains is a real-rank-deficient residue, as for products with a curve.
+    (Corollary FK2). ~~What remains is a real-rank-deficient residue, as for products with a
+    curve.~~
+  * *Newer:* the boundary problem left by Theorems FK and GK is exponential-algebraic closedness
+    for "linear space × variety", the case Gallinaro proved (Selecta Math. 2023, Thm 8.8)
+    (`combined/BOUNDARY_EAC.md`).
+    * So degenerate contact (A4) and real directions at infinity (A6) give exponential points
+      whenever the boundary data are rotund (h étale somewhere) and additively free (no
+      rational vector in the row space of Λ). Otherwise one coincidence condition decides.
+    * The real-rank-deficient residue, the subspace lemma and GK3's isolatedness are no longer
+      needed for existence.
+    * What is left of A4/A6: non-rotund boundary data and rational coincidences. Density of
+      these points is open.
 * **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
   *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
   [P]. A specialist's check of `LEMMA_G.md` §4 is still advisable.
@@ -68,7 +79,8 @@ Two published theorems reduce it to statements about systems of exponential equa
   * n = 1;
   * dim π₁(V) = n (Brownawell–Masser);
   * dim π₁(V) = 1 without vertical projections (Mantova–Masser);
-  * V = L × W with L linear (Gallinaro);
+  * V = L × W with L linear (Gallinaro; his Theorem 8.8 needs only *additive* freeness and
+    rotundity, and `combined/BOUNDARY_EAC.md` uses it for the boundary problems of route A);
   * all of n = 2, from these together.
 
   Here π₁ is the projection to ℂⁿ. Essentially everything with n ≥ 3 and 2 ≤ dim π₁(V) ≤ n − 1
@@ -392,7 +404,16 @@ independent check by a specialist is still advisable.
       * **Corollary FK3.** Real-rank-deficient Λ is handled by GENERAL_V's amoeba–plane Lemma
         H_e (fully real) or by an end sign condition (mixed). What remains is exactly the open
         part of the real case of Theorem GK, so A4 and A6 are one problem.
-      * *Left:* rational contact sets, faces of codimension ≥ k, non-isolated contacts.
+      * ~~*Left:* rational contact sets, faces of codimension ≥ k, non-isolated contacts.~~
+      * **Corollary FG** (`combined/BOUNDARY_EAC.md`) [P, conditional on Gallinaro's Theorem
+        8.8]. FK's Kronecker condition is exponential-algebraic closedness for ker Λ × Γ_τ.
+        It holds when h is étale somewhere on Γ_τ (rotundity) and the row space of Λ contains
+        no rational vector (additive freeness), whatever the real rank of Λ. When the row
+        space has rational vectors, one coincidence condition decides (Proposition BR). This
+        contains FK′, FK1, FK2 and FK3(a), and covers faces of codimension ≥ k when contacts
+        exist there.
+      * *Left:* non-rotund boundary data (h nowhere étale), rational coincidences,
+        non-isolated contacts.
   * ~~*Missing: Zariski density* when dim W ≥ 2. Theorem G gives infinitely many exponential
     points, not Zariski-dense ones (§6; review, #A7).~~ *Done after the review [P]:* Theorem
     Z_m and Corollary G_Z (`DENSITY_EM.md`) give Zariski density whenever Theorem E_m applies
@@ -463,6 +484,11 @@ to the non-constant function h. ∎
   * The dense case (GK2) needs dim π₁(V) ≥ (n + 1)/2.
   * A real case (GK3) needs tropical transversality conditions and an isolatedness condition.
     The isolatedness condition is not proved in general.
+  * *Update (`combined/BOUNDARY_EAC.md`, Corollary GG) [P, conditional on Gallinaro's
+    Theorem 8.8].* For every e, GK's condition on T₁(ξ₀) is exponential-algebraic closedness for
+    ker L × T₁(ξ₀). So it holds when L∘dlog is étale somewhere on T₁(ξ₀) and the row space of L
+    contains no rational vector, and otherwise up to one coincidence condition. GK3's
+    transversality and isolatedness conditions are not needed.
 
 ## 6. Route A: density, transfer, and what is left
 
@@ -526,8 +552,16 @@ to the non-constant function h. ∎
     * Settled when the subgroup is co-compact (Λ of full real rank, with a non-degenerate end).
     * Settled in the fully real case under Lemma H_e's transversality condition.
     * Settled in mixed real rank under an end sign condition.
-    * Open: mixed real rank without the sign condition, failures of transversality, isolatedness,
-      and rational coincidences.
+    * ~~Open: mixed real rank without the sign condition, failures of transversality,
+      isolatedness, and rational coincidences.~~
+    * *Update (`combined/BOUNDARY_EAC.md`).* This problem is exponential-algebraic closedness for
+      ker Λ × Γ, a linear space times a variety, which Gallinaro proved. It is settled when
+      (E) Λ∘dlog is étale somewhere on Γ (equivalently, ker Λ × Γ is rotund) and (F) the row
+      space of Λ contains no rational vector. Without (F), one coincidence condition decides
+      (Proposition BR).
+    * Open: (E) failing on every component (non-rotund boundary data), and coincidence values
+      in the exceptional closed set. At a K-generic parameter the coincidence value is the
+      exponential of algebraic data, so Zariski genericity alone does not exclude it.
 
 ## 7. The next steps to a full proof
 
@@ -541,12 +575,12 @@ the others are new mathematics.
 | A1 | **Check Lemma T** and its sheetwise use (§4.4). *Verification* | Weak RI for every fan with k ≤ n/2, hence Theorem G for every schön W | ~~[P*]. A local computation plus a dimension count. The cheapest high-value item~~ **Done once in review** (REVIEW.md #A1–#A2). The incidence count was wrong and has been repaired. The sheet currents needed a grouping argument at the exceptional sets. Now [P]. *Left:* an independent specialist check of `GOOD_FANS.md` §5b–5c |
 | A2 | **Referee the engine**: Theorem E/GER, Lemma W⇒I, Proposition C. *Verification* | The existence mechanism of route A | [P]. Short proofs: Rouché, transversality, finite maps. **Checked in review** (REVIEW.md §2–3): correct, with small fixes (#A4, #A5, #E4, #E5). A side remark, the "geometric criterion", was false and has been struck (#A6). Proposition Z was downgraded (#A7; see A8) |
 | A3 | **Weak RI for n/2 < k ≤ n − 2** | Products in the real-part regime with dim X > n/2 | ~~[C]. Redo the exceptional-set count of Lemma T for 2k > n.~~ **[P], found in review** (REVIEW.md #A3): the repaired count does not use 2k ≤ n, so the sweep covers 2 ≤ k ≤ n − 2. Also done for k = n − 1 (Theorem RB) and generic complete intersections (Theorem MA). *Left:* an independent check, together with A1 |
-| A4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G. **Partly done after the review, [P]** (`combined/FACE_KRONECKER.md`). At next order, a contact on a face of codimension r is a Kronecker problem on the boundary variety W̄ ∩ O_τ (Theorem FK). Its dense case, k ≥ r + 1 with an irrational contact set, always has solutions (Corollary FK′). On walls (r = 1), the line lemma and a half-plane argument leave only a rank-1 rational coincidence, the analogue of K2 (Corollary FK1). In every codimension, co-compactness suffices in place of density: if Λ has full real rank 2r (generic whenever the face carries contacts) and Γ_τ has a non-degenerate end, rational contact sets need no condition (Corollary FK2). Real-rank-deficient Λ is handled by GENERAL_V's amoeba–plane Lemma H_e in the fully real case, and by an end argument under a sign condition in mixed rank (Corollary FK3). *Left:* exactly the open items of the real case of Theorem GK (A6): mixed real rank without the sign condition, failures of Lemma H_e's condition (i) or of isolatedness, and rational coincidences. Also no non-degenerate end, non-isolated contacts, and non-products (K-adic charts). **So A4 and A6 are now one problem.** |
+| A4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G. **Partly done after the review, [P]** (`combined/FACE_KRONECKER.md`). At next order, a contact on a face of codimension r is a Kronecker problem on the boundary variety W̄ ∩ O_τ (Theorem FK). Its dense case, k ≥ r + 1 with an irrational contact set, always has solutions (Corollary FK′). On walls (r = 1), the line lemma and a half-plane argument leave only a rank-1 rational coincidence, the analogue of K2 (Corollary FK1). In every codimension, co-compactness suffices in place of density: if Λ has full real rank 2r (generic whenever the face carries contacts) and Γ_τ has a non-degenerate end, rational contact sets need no condition (Corollary FK2). Real-rank-deficient Λ is handled by GENERAL_V's amoeba–plane Lemma H_e in the fully real case, and by an end argument under a sign condition in mixed rank (Corollary FK3). ~~*Left:* exactly the open items of the real case of Theorem GK (A6): mixed real rank without the sign condition, failures of Lemma H_e's condition (i) or of isolatedness, and rational coincidences. Also no non-degenerate end, non-isolated contacts, and non-products (K-adic charts).~~ **So A4 and A6 are now one problem.** *Newer, [P] conditional on Gallinaro's Theorem 8.8* (`combined/BOUNDARY_EAC.md`): that problem is exponential-algebraic closedness for ker Λ × Γ_τ, a linear space times a variety. So FK applies whenever h is étale somewhere on Γ_τ (rotundity) and the row space of Λ contains no rational vector (additive freeness), whatever the real rank, and otherwise up to one coincidence condition (Corollary FG, Proposition BR). *Left:* non-rotund boundary data, rational coincidences, non-isolated contacts, non-products (K-adic charts) |
 | A5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | ~~[C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem~~ **Existence done after the review, [P]** (`combined/FIBRE_FAN.md`). The fibre fan is Trop of the generic fibre, and Theorem W applies to it as it stands. The mechanism needs K-adic boundary coordinates (Theorem KGER). Theorem G_V gives exponential points for a.e. A, assuming (CI) and TRI. *Left:* density for non-products (face case: Lindemann–Weierstrass with logarithms); Lemma O for the fibre fan; dropping (CI); TRI failures (these belong with A7) |
-| A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V; *after the review, also the residue of degenerate contact (A4)* | [C]. *Post-review:* the residue of A4 is the same problem, with the limit fibre T₁ replaced by the boundary variety W̄ ∩ O_τ (`FACE_KRONECKER.md` §2d). Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter |
+| A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V; *after the review, also the residue of degenerate contact (A4)* | ~~[C]~~ **[P] for existence outside two residues, conditional on Gallinaro's Theorem 8.8** (`combined/BOUNDARY_EAC.md`). *Post-review:* the residue of A4 is the same problem, with the limit fibre T₁ replaced by the boundary variety W̄ ∩ O_τ (`FACE_KRONECKER.md` §2d). ~~Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter~~ *Newer:* the problem is exponential-algebraic closedness for ker Λ × Γ, a linear space times a variety. Theorem BG settles it when Λ∘dlog is étale somewhere on Γ (equivalent to rotundity) and the row space of Λ contains no rational vector (additive freeness). Proposition BR reduces a rational row space to one coincidence condition for a dominant character map. Mixed real/complex L, non-transverse cases and GK3's isolatedness are no longer obstacles. *Left [C]:* non-rotund boundary data ((E) fails on every component), coincidence values in the exceptional set, and (for GK) the hypothesis (CI) |
 | A7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G (B2, B7). Rotundity should supply non-degeneracy in some chart |
 | A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves (Theorem Z_E). [C] for dim W ≥ 2. *Review, REVIEW.md #A7:* the proof of Proposition Z, the general density claim, fails for ends of dimension m ≥ 1, so this is open, not just unwritten. Extend Theorem Z_E to E_m, using the exponential closeness of the points to an algebraic family rather than a count of limit directions. *Raised in priority by the review:* without it, Theorem G gives existence but not the density that Bays–Kirby need. **Done for products after the review, [P]:** Theorem Z_m (`combined/DENSITY_EM.md`), when X is free and the top forms are generically reduced. *Left:* an independent check; non-products (GER), where the approximants are exponential-algebraic; the imaginary regime with dim W ≥ 2; non-reduced top forms |
-| A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each (A3 is now [P]), and Bays–Kirby Thm 11.6 concludes. *Post-review status of the pieces:* existence in the real-part regime is reduced to A6 (via FK) and A7 (TRI, regularity, non-isolated contacts). Density is proved for products at maximal-cone ends (Z_m). Density is open for non-products, for face points (FK) and for Kronecker points with fibres of dimension ≥ 2 |
+| A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each (A3 is now [P]), and Bays–Kirby Thm 11.6 concludes. *Post-review status of the pieces:* existence in the real-part regime is reduced to A6 (via FK) and A7 (TRI, regularity, non-isolated contacts). Density is proved for products at maximal-cone ends (Z_m). Density is open for non-products, for face points (FK) and for Kronecker points with fibres of dimension ≥ 2. *After `BOUNDARY_EAC.md`:* the Kronecker part of A4 and A6 is settled for existence, up to non-rotund boundary data and rational coincidences. So existence comes down to these two boundary residues and A7 (non-regular ends, non-isolated contacts, TRI). Density (A8) for FK/GK points and for non-products is now the larger gap |
 
 ### 7.2 Route B: no escape
 
@@ -607,6 +641,22 @@ The sign condition is free there (C_X = −C_X). So the remaining work, in order
    completeness** (A7). Together with item 2, these are the residual classes at K-generic
    parameters.
 5. **Route B**, B6–B7, unchanged.
+
+**Order after `BOUNDARY_EAC.md`.** Items 2 and 4 (the A6 part) are settled for existence, up to
+two boundary residues, by reduction to Gallinaro's theorem for "linear space × variety". The
+order becomes:
+1. **Independent checks**: Z_m, KGER/G_V, FK, and now Theorem BG with Proposition BR (Lemma 4,
+   and the fibre argument of BR(c)). Also Lemma T with the sweep, and `LEMMA_G.md` §4.
+2. **Density (A8)** for the points produced by FK and GK, and for non-products. Existence is now
+   in place far more widely than density, and Bays–Kirby need density.
+3. **The boundary residues** (`BOUNDARY_EAC.md` §6.3):
+   * non-rotund boundary data. Show that for free rotund V at a K-generic parameter, some
+     contact or real direction at infinity has rotund boundary data;
+   * rational coincidences, where w* = e^{−c′_M} lies in the exceptional set.
+
+   Together with chart completeness (A7: non-regular ends, non-isolated contacts, TRI), this is
+   what remains of existence.
+4. **Route B**, B6–B7, unchanged.
 
 ### 7.4 What a counterexample would need
 
@@ -724,6 +774,7 @@ of log, or an injection ℂ² → ℂ.
 | Theorem Z_m and Corollary G_Z (Zariski density at ends of every dimension; Theorem G with density) | `combined/DENSITY_EM.md` |
 | Non-products in the real-part regime: Theorem KGER (K-adic End–Rouché), Theorem G_V | `combined/FIBRE_FAN.md` |
 | Degenerate contact on lower faces: Theorem FK, Corollary FK′ (dense case) | `combined/FACE_KRONECKER.md` |
+| Boundary Kronecker problems as EAC for "linear × variety": Theorem BG, Proposition BR, Corollaries FG (for FK) and GG (for GK), via Gallinaro's Theorem 8.8 | `combined/BOUNDARY_EAC.md` |
 | Bridge, Reduction Lemma | `combined/BRIDGE.md`, `lean/Combined/` |
 | WACP | `proof_side/` (`N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md`, `PINNING.md`, `NGEQ3.md`) |
 | Fragments, refutation attempts | `proof_side/PROOF_ATTEMPT.md`, `disproof_side/` |
