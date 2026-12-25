@@ -68,6 +68,10 @@ an outside specialist.
       degenerate for density.
     * For products with a curve, the residual cases of Theorem P are reduced to a doubly
       degenerate class (Theorems RA, LS, P⁺). This uses the first logarithmic-scale chart.
+    * *Then (Theorems E⁺ and Q₂, `CHART_COMPLETENESS.md` §§2.5–2.6):* a Newton-polygon step at
+      multiple real factors handles most singular real zeros. Products of a **quadric** with a
+      free curve are settled completely (existence; for n ≥ 3 apparently a new class, to be
+      confirmed by an expert). For curves, what is left is degree d ≥ 3 only.
     * Chart completeness in general (A7) remains the core open problem.
   * *Non-product density (Theorem ZI_K, `DENSITY_IRRATIONAL.md` §5b):* density at non-degenerate
     maximal-cone K-adic charts. So at every non-degenerate chart for which existence is proved,
