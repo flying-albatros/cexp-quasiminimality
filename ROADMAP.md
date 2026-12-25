@@ -769,6 +769,19 @@ mechanisms, and their degenerate cases are merged into A7. The remaining order:
 3. **chart completeness (A7)**, the single remaining existence problem of route A;
 4. route B.
 
+**Latest summary (non-products).** `combined/CURVE_FIBRES.md` [P] is new. It contains:
+* the K-adic tropical curve or variety of the fibre, which replaces the limit fibre when the
+  fibre coefficients have different y-degrees;
+* K-adic Kronecker and cell charts (GKK, GKK_e), which are unconditional at transverse crossings;
+* existence for curve fibres (Theorem PC_V, with Lemma K_V and Theorems KZ and LS_V inside the
+  residual case), leaving only degenerate zeros, cancellation cases and failures of (CI)/(TR);
+* density at irrational directions (ZI_KK, also for e ≥ 2), and along rays satisfying (ND) at
+  rational directions (RD_K);
+* for e ≥ 2 and real X, existence at transverse cell crossings (Theorem KC_e).
+
+These are paper-level results with numerical checks of each new mechanism. None of them has
+been checked independently.
+
 **What a full proof still needs (end of this session).** Neither route proves the conjecture
 yet. Route A needs all of the following.
 1. **Chart completeness (A7) in general.** This is the core.
