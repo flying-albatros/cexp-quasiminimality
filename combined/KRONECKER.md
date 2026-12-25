@@ -188,6 +188,13 @@ Case (B) is a coincidence condition: generic W, or generic lower-order terms, av
 can often be reduced further, since each v_P is then a rational real zero of Φ_d where Theorem
 K may apply. I have not pursued it.
 
+*Update (`CHART_COMPLETENESS.md` §2).* Both cases are now largely removed.
+* Case (A) reduces to Theorem K, with Theorem BG, at the puncture directions v_P (Theorem RA).
+* An omitted coincidence value is a boundary value at a puncture, and a log-scale chart there
+  gives exponential points (Theorem LS, checked numerically in `num/ls_check.py`).
+* What is left (Theorem P⁺) is doubly degenerate: every usable real zero of Φ_d is singular, or
+  its next-order polynomial ν vanishes identically.
+
 *Example of (B).* Take Φ_d = y₁y₂y₃ with Φ_{d−1} ≡ 0 (Construction 3, homogeneous). Then κ = 0
 for each factor, and (B) requires every s_j to omit the value 1 on W. A generic line does not.
 

@@ -224,7 +224,11 @@ So in Bays–Kirby's reduction, the End–Rouché method leaves exactly two resi
    * bounded scale.
 
    These are exactly the walls and corners of `proof_side/LEMMA_G.md`, there with units
-   h = x^k E^l: there they serve *no escape*, here *existence*. A "chart completeness" statement
+   h = x^k E^l: there they serve *no escape*, here *existence*.
+   * *Update (`CHART_COMPLETENESS.md` §2.2).* The first logarithmic-scale chart is now
+     constructed (Theorem LS). Along a real direction it lets s approach a puncture with
+     log|u| ≈ −log K, which is the y·e^y = 1 mechanism. It settles most of the residual cases of
+     products with a curve. A "chart completeness" statement
    would say that for free rotund V, some chart has a non-degenerate leading system. That would
    settle residual class 1. It is the existence counterpart of the proof side's Lemma G / Speed
    Lemma, and I conjecture it holds (with rotundity providing the non-degeneracy). I have not
