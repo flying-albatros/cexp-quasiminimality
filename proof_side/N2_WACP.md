@@ -92,6 +92,17 @@ Put ε = N(ψ − q·λ − d), with N an integer clearing denominators. Then ε
 * *If ε ≡ 0:* the path lies in an affine hyperplane. Eliminating one coordinate leaves an
   equation g ∈ E_{n+1} ∖ E_n in the other coordinate. Both reduced equations cannot vanish,
   since the solutions are isolated. That coordinate tends to ∞, contradicting (T4).
+  *Revised in review, REVIEW.md #B1.* As written, the elimination can leave E_{n+1}: e^{q·λ}
+  with q ∉ ℤⁿ is not an exponential polynomial in λ. The fix:
+  * Take ψ primitive in Λ; this is allowed because ψ converges iff ψ/m does.
+  * Change basis of Λ unimodularly so that ψ is the first coordinate. The other coordinate is
+    then an integer combination ψ₂, and each e^{γ_j} is a Laurent monomial in e^ψ, e^{ψ₂}.
+  * Replace λ by λ′ := λ/D, with D a common denominator of q. Then
+    e^ψ = e^d·∏ (e^{λ′_i})^{Dq_i} and e^{λ_i} = (e^{λ′_i})^D.
+  * λ′ is again D̃-generic, since LD-closure is invariant under multiplication by rationals.
+    Multiplying through by a monomial clears negative powers. So the reduced equation lies in
+    E_{n+1} ∖ E_n in the variables (λ′, ψ₂). The coordinate that tends to ∞ is ψ₂: otherwise
+    γ would be bounded.
 * *If ε ≢ 0:* choose t* with ε(t*) ≠ 0. By (T7), v(H^×) has rank 1 and res H ⊆ F̃_r. Apply (T3)
   to the coordinate tending to ∞. Case (A) forces rank 2. Case (B) produces a unit with residue
   outside F̃_r. Both contradict (T7).

@@ -82,7 +82,14 @@ Writing this out in full is the main remaining work.
 
 ## 3. The Speed Lemma: |x'/x| ≤ C on 𝓡_δ
 
-*Proof.* By property 1, |y| → ∞, so the leading part of F is infinite and |F_t| ≤ C·|F_lead|.
+*Proof.* ~~By property 1, |y| → ∞, so the leading part of F is infinite and |F_t| ≤ C·|F_lead|.~~
+*Revised in review, REVIEW.md #B2.* As stated, the struck-out sentence is false. Along the path
+F is **constant** (in 2πiℤ), so its leading part cannot be infinite there. The correct statement
+is in `LEMMA_G.md` §6. Split F = F₀ − δ_B log x − log b on each chart. Property 1, applied to
+q(y − ν_B x), gives |F₀| → ∞ along the path, while F₀ = 2πin + δ_B log x + log b there. The
+comparison below is with the dominant monomial m* of F₀, and |F_t| ≤ C|m*| holds in every
+chart. On wall charts the coefficient b = b(h) depends on h, and only D log b enters 𝔡F (see
+(b)).
 It remains to show |𝔡F| ≥ c·|F_lead|. Write F = Σ c_{α,ν} x^αE₁^ν. By (★):
 
     𝔡F = Σ (α c_{α,ν} + ν c_{α−1,ν}) x^α E₁^ν.

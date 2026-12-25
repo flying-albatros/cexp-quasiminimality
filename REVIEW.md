@@ -168,3 +168,72 @@ of which assume k = n/2.
 * GK and GK2, D′_gen, Lemma H_e (Sturmfels–Tevelev Thm 1.1 is applied correctly) and GK3, with (b′) open as stated.
 * Z_GK1. The sentence "the preimage of a Zariski-dense subset of the base is Zariski dense" is true here because the limit points are dense in every (irreducible) fibre.
 * The description of Bays–Kirby Def. 11.1 in §5, checked against the paper: see §6 of this report.
+
+---
+
+## 4. Route B (`proof_side/`)
+
+**What was checked:**
+* `N2_WACP.md` §§1–2 in full: (T1)–(T7) and Steps 1–5. Steps 1–3 were re-derived line by line,
+  against the text of Wilkie (arXiv:2306.14562v1): Def. 4, eq. (15)–(16), the (A)/(B) lemma and
+  the N = 1 proof on pp. 18–20.
+* `LEMMA_G.md` §§0–6.
+* `BADPOINT.md` §§0–5.
+* `LOCKING.md` §§1–3, with Lemma L's β = 1 case in detail.
+* `PINNING.md`, and `NGEQ3.md` §§4 and 7.3.
+
+**Property 1, Steps 1–3: correct, with one repair (#B1).** In detail:
+* **Abhyankar (T2).** trdeg_F̃ H ≤ 2 needs that (W, E) is not on a 3-dimensional component of
+  {P₁ = P₂ = 0}. If it were, P₁ and P₂ would share an irreducible factor g vanishing there, and
+  then the exponential Jacobian (P_j/g)·(∂_W g + E ∂_E g) would have rank ≤ 1. That
+  contradicts det ∂f/∂w ≠ 0. The valuation is trivial on F̃ by (15), and res F̃ = F̃_r.
+* **(T3).** Wilkie's (B) has (k, l) ≠ 0 with k ≥ 0. The restriction l ≠ 0 is justified, because
+  |φᵏ| → ∞ when l = 0. "Under (A), the valuations are ℚ-independent at every t*" is the
+  contrapositive of Wilkie's saturation remark.
+* **(T4).** Wilkie's N = 1 proof uses non-singularity only to rule out f ∈ E_n, which genericity
+  rules out anyway.
+* **t* with prescribed residues.** For a standard sequence t_j → r with g(t_j) → α,
+  t* = [t_j] satisfies g(t*) ≈ α. In Step 2(B) the residues c and e^c hold at every t* ≈ r, and
+  α comes from the (B) sequence. The (B) sequence can be perturbed off the isolated zeros of the
+  real-analytic ε.
+* **Weak Schanuel (T6).** Since LD(∅) = D̃(∅) ⊇ ecl(E₀), λ(r) is ecl-generic. The inequality
+  then gives ldim(λ(r), c / C₀) = n, so c = q·λ(r) + d with d ∈ C₀. Also
+  td(λ(r), e^{λ(r)} / C₀) = 2n, so F̃_r ∩ C₀ = E₀. This gives d ∈ E₀, and e^d ∈ C₀ ∩ F̃_r = E₀.
+* **ε-lemma (T7).** It is correct: P(X, e^X) is a non-zero series with Fin-bounded
+  coefficients, its first non-zero coefficient is a unit, and transfer gives the expansion in
+  ★ℂ.
+
+**Speed Lemma (`BADPOINT.md` §3, `LEMMA_G.md` §§5–6, `LOCKING.md` Lemma L): correct as
+assembled in `LEMMA_G.md` §6, with the clarifications #B2 and #B3.**
+* *Corner charts.* F₀ = c·m*·U with m* non-constant and |m*| → ∞, because property 1 is
+  applied to q(y − ν_B x). The shift lemma (`CexpQM.shift_lemma`) and the monomialisation of
+  𝔡F₀ give |𝔡F₀| ≥ (|c′|/2)|M| ≥ c|m*|, and |F_t| ≤ C|m*|. The δ_B log x term only changes 𝔡F
+  by the constant δ_B, which is negligible since |m*| → ∞.
+* *Wall charts.* 𝔡(c_α(h)x^α) = x^{α+1}D c_α + x^α(α c_α + (k/l)D c_α). The k/x correction
+  appears only at the same order as αc_α. At the order where an identity could cancel the
+  leading coefficient, the relevant c is constant in h; otherwise a strictly higher order of
+  𝔡F is non-zero. So the k/x term vanishes there. The only identities to exclude are:
+  * D(c_{β−1} − b″) = −βc_β for β ≠ 1, impossible by log-transcendence (`CexpQM.eq_zero_of_algebraic_affine_log`);
+  * c₁ + D(c₀ − log b) = 0 for β = 1. Residues on Σ_ρ at a point over h = 0 give
+    c₁ = l·ord_P(b)/e_P ∈ ℚ. Then the next coefficient, at order β′ − 1 with 0 < β′ < 1
+    (β′ > 0 by property 1 for q(y − c₁x)), is ≢ 0, again by log-transcendence.
+
+  **This answers `BADPOINT.md` §7, question 2: no other cancellation is possible.** The β = 1
+  case is now written out (#B3).
+
+| ID | Location | Severity | What is wrong | Resolution |
+|---|---|---|---|---|
+| B1 | `N2_WACP.md` Step 3, case ε ≡ 0 | minor | "Eliminating one coordinate leaves g ∈ E_{n+1} ∖ E_n" is false as written when q ∉ ℤⁿ or ψ is not primitive: e^{q·λ} is not an exponential polynomial | **Fixed**: take ψ primitive, change basis unimodularly, rescale λ ↦ λ/D (still D̃-generic) |
+| B2 | `BADPOINT.md` §3, first line; §2 "log B has the same form" | minor | "The leading part of F is infinite": F is *constant* on the path. On wall charts log B also contains log b(h), ν_Bx and δ_B log x, which is not "the same form". Both are already corrected in substance in `LEMMA_G.md` §6 (F = F₀ − δ_B log x − log b, with F₀ → ∞ along the path) | **Fixed**: struck through, with a pointer to the correct version. Notation clash: b means both "excluded point" and "leading coefficient of B"; noted |
+| B3 | `LOCKING.md` Lemma L, β = 1 | gap (small) | "Redo the computation with (x, y′)" leaves two things implicit: c₁ ∈ ℚ makes c₁ independent of t, so F_t = O(\|x\|^{β′}), which is essential; and F′ = qF, so the redo is a re-bookkeeping of F_x | **Fixed**: written out |
+| B4 | `BADPOINT.md` §7, question 3; ROADMAP B4 | — (open) | Reconciliation with Wilkie's "immediate" (rank 1, residue td 0) approaches | Not needed by the speed proof, which is pointwise. Remains a consistency question, [C] |
+| B5 | `LEMMA_G.md` §§2–4; §8 risks 1–2 | — (check) | Toric partial compactification, Kummer covers with parameters, meromorphy at the boundary | The structure of the argument was checked: compactness of the closure of {\|u\| ≤ 1/R}, finiteness of the walls (tropical directions of the bad curve and the new rays from monomialisation), uniformity in P through one Θ ≠ 0 with Θ(P(r)) ≠ 0, and the covering by corner charts, wall charts and excluded discs. The standard inputs (π₁ of a punctured bidisc × a ball is ℤ², hence Kummer covers; Riemann extension after monomialising the leading coefficient) are correct in kind but were not re-derived line by line | Accepted as [P]. A specialist's check of §4 is still advisable |
+| B6 | `PINNING.md` §3, `NGEQ3.md` §7.3 | — (check) | N = 1 by pinning; Frozen-value Lemma | Correct |
+| B7 | `NGEQ3.md`, `PINNING.md` §6 (N ≥ 3) | — | Programmatic, correctly labelled [C] (CSH_N, tight QWACP, mixed systems) | No change |
+
+**Status after review.**
+* The three steps on which WACP(N = 2) was said to rest have each been checked once: Property 1
+  (#B1), Lemma G (#B5) and the β = 1 wall case (#B3).
+* WACP(N = 2) for f ∈ E_{n+2}² is therefore [P]. It is still unrefereed by a specialist, and
+  Lemma G §4 most needs one.
+* Wilkie's form with the J-trick (ROADMAP B5) and N ≥ 3 remain [C].

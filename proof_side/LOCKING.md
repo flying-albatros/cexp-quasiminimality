@@ -128,6 +128,19 @@ Pinning makes the x^β-coefficient vanish.
   q ∈ ℤ, the element y' := q(y − c₁x) ∈ Λ has top exponent β' < 1. Property 1 forces y' → ∞,
   so β' > 0. Redo the computation with (x, y') in place of (x, y): the case β' ≠ 1 applies.
 
+  *Checked in review, REVIEW.md #B3. Two points make this step complete.*
+  * **F_t.** Being rational, c₁ does not depend on t. So ∂_t(c₁x) = 0 and F_t = O(|x|^{β′})
+    with β′ < 1. Without this, F_t = O(|x|) would give only |x′| = O(|x|^{2−β′}).
+  * **What "redo" means.** For y′ the relation is F′ = q(A − c₁x) − q(log B − c₁x) = qF. So the
+    redo is a re-bookkeeping of the same F_x, not a new equation (cf. `LEMMA_G.md` §6). The
+    x^{β′−1}-coefficient of F_x is β′c_{β′} + D(c_{β′−1} − b″), where:
+    * c_{β′} is constant in h; otherwise D c_{β′} x^{β′} is a non-zero term of higher order;
+    * the k/x correction (k/l)D c_{β′} therefore vanishes;
+    * c_{β′−1} and b″ are algebraic, since log b only occurs at order 0 and β′ − 1 ≠ 0.
+
+    By log-transcendence this coefficient is ≢ 0. Away from its zeros (excluded points), with
+    F_t = O(|x|^{β′}), this gives |x′| ≤ C|x|.
+
 In both cases |F_t/F_x| ≤ C|x|^{β − (β−1)} = C|x|. ∎
 
 **Corollary.** If h(t) eventually stays in a compact K ⊂ ℂ ∖ 𝔅_r, then by Lemmas P and L
