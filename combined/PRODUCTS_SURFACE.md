@@ -199,6 +199,23 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
 * With no rational coincidence, real type is a Kronecker problem: the real part asks that
   −Re c lie in the image of the amoeba of W under the real map L, which is GENERAL_V's Lemma
   H_e.
+* **Real type in more detail.** Up to GL₂(ℂ), L = ΛG with G real.
+  * *s = 0:* Corollary GK3 applies under Lemma H_e's conditions, (i) Trop(W) ∩ ker G = {0} and
+    (ii) some maximal cone injective under G, together with the isolatedness (b′).
+  * *s = 1:* this is case (γ), with r(ξ) the normal of the real locus Σ inside the hyperplane
+    q^⊥ ⊇ Σ. As ξ moves on Σ, the sign condition at the corners of a coincidence curve D is tested
+    against the Gauss image of Σ. So the corner chart can fail at every ξ only if that Gauss
+    image lies in the closed "bad" cones {r : (r·v_ρ)(r·v_{ρ_j}) ≥ 0 for all corners j} of every
+    coincidence curve D. That forces D·D < 0 for each D (Corollary BC), and it always happens
+    when Σ is a plane.
+  * *s = 2:* Theorem BC₂.
+* **Higher-dimensional W.** Lemma E₂ and its proof hold verbatim for dim W = m, with σ an
+  m-dimensional cone and Gordan's alternative in ℝ^m. The condition is that no non-zero real
+  vector of the row space is ≥ 0 on σ.
+  * The existence argument of Theorem E₂(b) also works when dim R = 1, through codimension-one
+    connectivity.
+  * For 2 ≤ dim R ≤ m − 1, one needs a maximal cone whose rays positively span R* after
+    projection. That needs a degree argument, which is not done here.
 * `num/e2_check.py` (§5) checks Lemma E₂ in two cases, with a control:
   * n = 5 with R = 0;
   * n = 4 with R = ℝr and the sign condition;
@@ -580,6 +597,11 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
 * r vanishing on a ray;
 * W not schön.
 
+* **The open core.** It is real type with:
+  * an omitted rank-one coincidence, the Gauss image of Σ lying in the bad cones of every
+    coincidence curve (so every such D has D·D < 0; a planar Σ is the extreme case);
+  * or failure of Lemma H_e's conditions;
+  * or a degenerate BC₂.
 * **(S1)** The degenerate real-part contacts listed in §2.
 * **(S2a)** Rational coincidences that remain open:
   * case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
