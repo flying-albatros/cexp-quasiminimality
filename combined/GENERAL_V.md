@@ -18,6 +18,10 @@
     whenever X has real directions at infinity.
   * For e ≥ 2 and real X, an amoeba–plane lemma (Lemma H_e, §5) gives the needed intersection
     under a transversality condition at infinity.
+* **Lemma E₂ for general V** (§5a) [P], new. Under (CI), near a real direction ξ₀, pushing θ off
+  ξ₀ gives Theorem GER at a cone σ of the limit fibre's tropicalisation, as soon as no non-zero
+  real vector of the row space of L(ξ₀) is ≥ 0 on σ. The proof is the product proof with a
+  block-triangular Jacobian.
 * **What it does not give.** The case 2 ≤ dim π₁(V) ≤ n/2 in general: mixed real/complex
   structure, non-transversal tropical intersections, and an isolatedness condition (§5) remain
   open.
@@ -266,6 +270,58 @@ In the real case of GK3, (F) is the density of Gℤⁿ in ℝ^e, so neither (i),
 needed. When (F) fails, Proposition BR reduces (c) to one coincidence condition for a character
 map that is dominant by (E). This extends the "rational case" above, where dominance needed (ii).
 What is left: (E) failing on every component, and coincidence values in the exceptional set.
+
+## 5a. End charts near a real direction (Lemma E₂ for general V)
+
+The perturbation argument of `PRODUCTS_SURFACE.md` §2a does not use the product structure,
+only the fact that the X-equations involve y alone.
+
+**Setting.**
+* Assume (CI), and let ξ₀ be a real direction at infinity of X with L := L(ξ₀) of rank e.
+* Let σ = cone(v₁, …, v_e) be a unimodular e-dimensional cone that is regular for G
+  (`END_ROUCHE_GENERAL.md` §1). Write V_σ := (v₁ | … | v_e), with torus coordinates s = u^{V_σ}τ^E.
+* Suppose τ₀ is a transversal zero of the G-part of GER's leading system at ζ = 2πiξ₀. That is,
+  L_j(2πiξ₀, τ₀) = 0 for j > e, with ∂_τ(L_j)_{j>e} invertible at τ₀.
+  * For a product this says τ₀ ∈ W̄ ∩ O_σ with W̄ transverse to O_σ.
+  * In general it is a point of the boundary of the limit fibre T₁(ξ₀) over σ, at which the
+    orders of y → ∞ and u → 0 do not interfere.
+* Put R := (row space of L) ∩ ℝⁿ.
+
+> **Lemma E₂ (general V).** Under the setting above, suppose LV_σ is invertible and no non-zero
+> r ∈ R satisfies r·v_i ≥ 0 for i = 1, …, e. Then Theorem GER applies at σ, with θ arbitrarily
+> close to ξ₀. So V has infinitely many exponential points.
+
+*Proof.*
+* The rows k ≤ e of GER's leading system are Φ_{k,top}(V_σω + 2πiθ). They do not involve τ.
+* So at (ω, θ, τ) = (0, ξ₀, τ₀) the Jacobian in (ω, τ) is block triangular. Its diagonal blocks
+  are (2πi)^{d_k−1}LV_σ and ∂_τ(L_j)_{j>e}, and both are invertible.
+* The implicit function theorem gives, for θ = ξ₀ + η, an isolated solution with
+  ω(η) = −2πi(LV_σ)^{−1}Lη + O(|η|²). This is read off from the X-rows alone, as for products.
+* Steps 2–4 of Lemma E₂ in `PRODUCTS_SURFACE.md` §2a (the image of Im[(LV_σ)^{−1}L], Gordan's
+  alternative, and a rational θ near ξ₀) then apply verbatim. ∎
+
+*Remarks.*
+* **Euler's constraint.** Lξ₀ = 0 gives dim R ≥ 2e − (n − 1).
+  * For e = 1, R ≠ 0 means L is a complex multiple of a real vector. Then ±r is ≥ 0 on the ray,
+    and Lemma E₂ applies only when L is not of that kind. This is the general-V form of Lemma
+    D(b) of `PRODUCTS_CURVE.md`, and it fits §4 here.
+  * For e = 2 the picture is that of surfaces: R = 0, or R = ℝr with the sign condition.
+* **Relation to coincidences.**
+  * If the row space contains no rational vector, Theorem GK with Gallinaro's theorem already
+    gives points at ξ₀ (`BOUNDARY_EAC.md`, Corollary GG).
+  * Lemma E₂ matters for rational coincidences whose value is omitted on T₁(ξ₀). There, by the
+    argument of Lemma Q of `PRODUCTS_SURFACE.md`, an omitted value of s^q forbids sign changes of
+    q on the 2-cones of Trop(T₁(ξ₀)). So q itself never helps in Gordan's condition.
+  * Lemma E₂ helps when R contains further real vectors, and the e rays of a cone σ positively
+    span R* after projection. That needs e ≥ dim R + 1, so it can help only for fibres of
+    dimension e ≥ 2, with R = ℝq ⊕ (more) and e ≥ 3 if dim R = 2.
+  * For e = 2 with R = ℝq and w* omitted, Lemma E₂ is blind. The log-scale charts of
+    `PRODUCTS_SURFACE.md` §4 are the product version of what is needed then.
+* **Existence of a good σ.** For dim R = 1 with r vanishing on no ray of Trop(T₁(ξ₀)), the
+  argument of Theorem E₂(b) of `PRODUCTS_SURFACE.md` works for a free component of T₁(ξ₀). It
+  uses Tevelev completeness, freeness, and Cartwright–Payne connectivity.
+* **Status.** [P]. The proof is the product proof with one extra block of the Jacobian. It has no
+  numerical check of its own; `num/e2_check.py` checks the product case.
 
 ## 6. What this means for the Bays–Kirby route
 

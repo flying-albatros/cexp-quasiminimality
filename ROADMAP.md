@@ -934,7 +934,7 @@ of log, or an injection ℂ² → ℂ.
 | Theorem E for curves | `combined/PROP_D.md` |
 | Theorems GER and E_m (= Theorem E here); transfer; residual classes | `combined/END_ROUCHE_GENERAL.md` |
 | Kronecker regime: K, K1, K2, P, P′, Z_E, Z_K | `combined/KRONECKER.md` |
-| Kronecker regime for general V: GK, GK2, GK3 | `combined/GENERAL_V.md` |
+| Kronecker regime for general V: GK, GK2, GK3; end charts near a real direction (Lemma E₂ for general V) | `combined/GENERAL_V.md` |
 | Lemma O, Theorems R and RB, Conjecture RI | `combined/LOW_PROJECTION.md` |
 | Theorem A (k = 2) | `combined/RI_DIM2.md` |
 | Lemma J, Theorem MA | `combined/RI_HIGHER.md` |
