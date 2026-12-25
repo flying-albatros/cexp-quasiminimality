@@ -1,4 +1,4 @@
-# Products with a surface: what the charts give, and the log-scale chart at a boundary curve
+# Products with a surface: what the charts give, and log-scale charts at a boundary curve and its corners
 
 **Status.**
 * **Surfaces are not settled.** This note is the first step past curves (`PRODUCTS_CURVE.md`).
@@ -16,13 +16,20 @@
 * **Numerics.** `num/ls2_check.py` checks case (β) for n = 4 and K = 10³ … 10³⁰. The sheet grows
   like log K, u → 0 at the log scale, the predictions hold to 10⁻²⁵, and residuals are
   ≤ 10⁻⁴⁴.
-* **The new obstruction is case (γ).**
-  * G lies in a real line while L₂′·v_ρ ≠ 0. This always happens when the top forms are real, and
-    for every rank-one coincidence when n = 3.
-  * The logarithmic term can then be balanced only at a corner of the boundary curve, and only
-    under a sign condition. This is the 2-dimensional form of the orthant condition of Theorem
-    E_m.
-  * It is not resolved here.
+* **Case (γ)** (§4a). G lies in a real line while L₂′·v_ρ ≠ 0. This always happens when the top
+  forms are real, and for every rank-one coincidence when n = 3.
+  * **Theorem LS₂c [P], new: the corner chart.** At a regular corner of D, the second row fixes
+    log u₂ as a complex linear function of log u₁. Under the corner condition (CC), which in case
+    (γ) is the sign condition (r·v_ρ)(r·v_{ρ′}) < 0, every sheet near Kξ₀ gives an exponential
+    point.
+    * Both coordinates go to 0 on log scales, along the irrational direction v_* ∈ relint σ with
+      r·v_* = 0.
+    * No Kronecker condition is needed.
+  * **Corollary BC.** By the balancing identity Σ m_j v_{ρ_j} = −(D·D)v_ρ, some corner satisfies
+    the sign condition whenever D·D ≥ 0 (for example, planes).
+  * `num/corner_check.py` checks it for n = 3 and n = 4 to K = 10³⁰.
+  * What stays open is the case D·D < 0 with the sign condition failing at every corner. That is
+    the 2-dimensional form of the orthant condition of Theorem E_m.
 * **Literature.** For n = 3, X is a curve and dim π₁(V) = 1. That is the range of Mantova–Masser
   (without vertical projections). The new range is n ≥ 4, where 2 ≤ dim π₁(V) = n − 2 ≤ n − 1.
 * Nothing here is machine-checked, and it needs an independent check.
@@ -183,23 +190,115 @@ D.
 4. **Conclusion.** The zero (u_K, γ_K) gives the exponential point
    y_K = 2πi(Kξ₀ + δ_K) + v_ρ log u_K + log h(u_K, γ_K), with e^{y_K} → D. ∎
 
-**Case (γ): the corner obstruction.** Suppose G ⊆ ℝa is contained in a real line and
-L₂′·v_ρ ≠ 0. This happens for example when C is defined over ℝ and L is real, and for every
+**Case (γ): no solutions over compact parts of D.** Suppose G ⊆ ℝa is contained in a real line
+and L₂′·v_ρ ≠ 0. This happens for example when C is defined over ℝ and L is real, and for every
 s = 1 coincidence when n = 3.
 * Then L₂′|_{q^⊥} = a·r with r real, and L₂′·v_ρ = a(r·v_ρ).
 * Dividing row 2 by a and taking real parts gives
   (r·v_ρ)·log|u| + Re((h_D(γ) + c″)/a) = o(1),
   because 2πi r·δ is purely imaginary.
 * So over compact parts of D the chart has no solutions. The logarithmic term can be balanced
-  only by letting γ run into a corner of D, where h_D ≈ (L₂′·v_{ρ′})log(γ − γ_c).
-* At the corner σ = cone(v_ρ, v_{ρ′}) this needs the **sign condition** (r·v_ρ)(r·v_{ρ′}) < 0,
-  so that log|u| and log|γ − γ_c| can both tend to −∞ in a fixed ratio.
-* If it holds at some corner of some such D, a corner chart in (u, γ − γ_c) is the natural
-  candidate. It is not carried out here.
-* If it fails at every corner, the chart gives nothing, and other charts must take over: other
-  ξ₀, or other components of C.
-* This is the 2-dimensional form of the orthant condition in Theorem E_m (REVIEW.md #A4), now in
-  the imaginary regime. It is the main new obstruction for surfaces.
+  only by letting γ run into a corner of D. This is done next.
+
+### 4a. The corner chart
+
+Let P_c be a **corner** of D̄: a point where D̄ meets another boundary curve D′, over a ray ρ′,
+with σ = cone(v_ρ, v_{ρ′}) ⊆ Trop(W).
+* Assume P_c is **regular**: W̄ is smooth at P_c, with coordinates (u₁, u₂), D = {u₁ = 0} and
+  D′ = {u₂ = 0}.
+* Assume also that s = u₁^{v_ρ}u₂^{v_{ρ′}}h(u₁, u₂), with h holomorphic and non-vanishing near 0.
+  This holds for schön W.
+
+> **Lemma C.** At a regular corner of a curve D with χ ≡ w*:
+> * q·v_{ρ′} = 0;
+> * χ − w* = u₁^k u₂^{k′}κ̂(u₁, u₂) with κ̂(0, 0) ≠ 0, k ≥ 1 and k′ ≥ 0. Here k′ > 0 exactly when
+>   χ ≡ w* on D′ as well.
+
+*Proof.*
+* χ = u₂^{q·v_{ρ′}}h^q, since q·v_ρ = 0, and χ(0, u₂) ≡ w*. Since h is holomorphic and
+  non-vanishing, q·v_{ρ′} = 0.
+* By Lemma B the zero set of χ − w* lies in the boundary, which near P_c is D ∪ D′. ∎
+
+Put λ := L₂′·v_ρ and λ′ := L₂′·v_{ρ′}. Both are well defined, because v_ρ and v_{ρ′} lie in q^⊥.
+Put ζ := λ/λ′ and Λ := k − k′ζ.
+
+> **Theorem LS₂c (corner chart).** Assume the setting of §3 with w* omitted, a regular corner
+> P_c of D as above, and λ′ ≠ 0. Assume:
+> * **(CC)** Re(1/Λ) > 0 and Re(ζ/Λ) < 0;
+> * **(ν)** the next-order term N₁′ is not identically zero along the chart family (step 3 below).
+>
+> Then X × W has infinitely many exponential points y_K, one for each large K, with
+> e^{y_K} → P_c and
+> (Re log u₁, Re log u₂) = log K·(−Re(1/Λ), Re(ζ/Λ)) + O(log log K).
+> * No Kronecker condition on the sheet is needed. Every p with q·p = −j₀ and |p − Kξ₀| bounded
+>   gives a solution.
+> * **In case (γ)**, ζ = (r·v_ρ)/(r·v_{ρ′}) is real, and (CC) is the **sign condition**
+>   (r·v_ρ)(r·v_{ρ′}) < 0, for every k′. With t := −ζ > 0, the rates are θ₁ = 1/(k + k′t) and
+>   θ₂ = t/(k + k′t).
+
+*Proof.*
+1. **The equations on the log-cover of the corner.**
+   * Exactly as for the ends of Theorem E_m, exp⁻¹(W) near P_c contains
+     y = 2πip + v_ρL₁ + v_{ρ′}L₂ + log h(e^{L₁}, e^{L₂}), with Re L_i ≪ 0.
+   * Take p with q·p = −j₀ and |p − Kξ₀| ≤ C, and put Z := y − 2πiKξ₀. By Lemma C, the two rows
+     of §3 read
+     κ̂(0,0)·e^{kL₁+k′L₂}(1 + O(|u|)) + (2πiK)^{−1}N₁′(Z) + O(|Z|³/K²) = 0,
+     λL₁ + λ′L₂ + B + O(|u|) + O(|Z|²/K) = 0,
+     where B := 2πiL₂′·δ + L₂′·log h(0) + c″ is bounded.
+2. **Solve row 2 for L₂.**
+   * Row 2 involves L₂ linearly, with coefficient λ′ ≠ 0, plus corrections that depend on L₂
+     only through u₂ = e^{L₂} and through Z/K.
+   * So for large K it has a holomorphic solution L₂ = ℓ₂(L₁) = −ζL₁ − B/λ′ + o(1). This holds on
+     the region where Re L₁ and Re ℓ₂(L₁) are ≪ 0, |L₁| = O(log K), and ℓ₂(L₁) = O(log K).
+3. **Row 1 becomes one equation in L₁.**
+   * kL₁ + k′ℓ₂(L₁) = ΛL₁ + B′ + o(1), with B′ := −k′B/λ′.
+   * So row 1 reads κ̂(0,0)e^{ΛL₁+B′}(1 + o(1)) + (2πiK)^{−1}ν(L₁)(1 + o(1)) = 0, where
+     ν(L₁) := N₁′(2πiδ + v_ρL₁ + v_{ρ′}ℓ₂(L₁) + log h). Up to o(1), ν is a polynomial of degree ≤ 2
+     in L₁, not identically zero by (ν).
+4. **Rouché.**
+   * The comparison roots L₁⁰ = Λ^{−1}[log(−e^{−B′}ν(L₁⁰)/(2πiKκ̂(0,0))) + 2πim] are simple, and
+     spaced 2π/|Λ| apart.
+   * L₁⁰ = −log K/Λ + O(log log K). So Re L₁⁰ = −Re(1/Λ)log K + O(log log K), and
+     Re ℓ₂(L₁⁰) = Re(ζ/Λ)log K + O(log log K). By (CC) both tend to −∞, so the point stays in the
+     corner chart, and all corrections are o(1).
+   * Step 6 of Theorem LS, with e^{ΛL₁} in place of u^k, gives a zero L₁ near L₁⁰ for every large
+     K. With L₂ = ℓ₂(L₁) this is an exponential point.
+5. **Distinctness.** |y_K| ≥ 2πK|ξ₀| − O(log K), so different K give different points.
+6. **Case (γ).** ζ is real. If ζ < 0, then Λ = k − k′ζ > 0, and both inequalities of (CC) hold.
+   If ζ > 0, they cannot both hold. ∎
+
+**Geometric meaning.**
+* The points satisfy Re y ≈ v_ρRe L₁ + v_{ρ′}Re L₂ = −θ₁log K·v_*, with v_* := v_ρ + tv_{ρ′} in the
+  relative interior of σ, and r·v_* = 0 in case (γ).
+* So the points run to infinity along the direction in σ where the real constraint
+  r·Re y = O(1) holds.
+* t = −(r·v_ρ)/(r·v_{ρ′}) is usually irrational. Then v_* is not a ray of any rational fan,
+  and no refinement turns the corner chart into case (α).
+* If t is rational, blowing up the corner makes v_* a ray. The chart is then case (α) at the
+  exceptional curve, where L₂′·v_* = 0.
+
+> **Corollary BC (when a corner works).** Let W̄ be a smooth complete compactification,
+> transverse to the toric strata. Let D be a curve over ρ with χ ≡ w*, with corners on the curves
+> over rays ρ_j, m_j of them on the j-th. Then
+>   Σ_j m_j v_{ρ_j} = −(D·D)·v_ρ.
+> In case (γ), suppose D·D ≥ 0. Then some corner satisfies the sign condition, unless D·D = 0 and
+> r·v_{ρ_j} = 0 for every j.
+
+*Proof.*
+* For m ∈ ℤⁿ, transversality gives div(χ^m)|_{W̄} = Σ_{ρ″} (m·v_{ρ″})·W̄_{ρ″}, with
+  W̄_{ρ″} := W̄ ∩ D_{ρ″}.
+* Restrict to D, where the degree is 0. The terms are W̄_{ρ_j}·D = m_j, and W̄_ρ·D = D·D, because
+  the other components of W̄_ρ are disjoint from D. So Σ_j m_j(m·v_{ρ_j}) + (m·v_ρ)(D·D) = 0 for
+  all m.
+* Now apply r: Σ_j m_j(r·v_{ρ_j}) = −(D·D)(r·v_ρ). If D·D ≥ 0, the left side has the sign of
+  −(r·v_ρ), or is 0. ∎
+
+* *Example.* For a generic plane W ⊆ (ℂ^×)³, W̄ = ℙ² and the boundary curves are four lines with
+  D·D = 1. So in case (γ) some corner always works.
+* *When D·D < 0* (for example after blowing up corners) the sign condition can fail at every corner
+  of D. Then the chart family near ξ₀ gives nothing, and other ξ₀ or other components of C must
+  take over.
+* Deciding when some chart works is the remaining global question (§6).
 
 ## 5. Numerical check (`num/ls2_check.py`, output `num/ls2_check.out`)
 
@@ -224,17 +323,35 @@ s = 1 coincidence when n = 3.
     K = 10³⁰.
   * Residuals are ≤ 10⁻⁴⁴ relative to K.
 
+**Corner chart (`num/corner_check.py`, output `num/corner_check.out`).**
+* **Setting.** Real top forms (case γ) with ξ₀ = (0, 1, √2) for n = 3 and ξ₀ = (0, 1, √2, 0) for
+  n = 4.
+  * F₁ = y₁(a·y) + b₁y₁² + Q(√2y₂ − y₃, y₄) and F₂ = (r·y)(e·y) + y₁(f·y) + f₁₁y₁², with
+    r = (0, √2, −1) and r = (0, √2, −1, √3) respectively.
+  * So q = e₁ is the only rational direction in the row space, and L₂′ = e·r is real.
+  * W = {(w*(1 + κu₁), u₁(1 + au₂), u₂(1 + bu₁ + cu₂)[, d + u₁ + eu₂])}. Here χ = s₁ omits w*, the
+    corner u = 0 has v_ρ = e₂ and v_{ρ′} = e₃, and r·v_ρ = √2 > 0 > −1 = r·v_{ρ′}.
+* **Results.** For K = 10³, …, 10³⁰, the exact 2 × 2 system in (log u₁, log u₂) has a solution for
+  every K, with no tuning of the sheet.
+  * Re log u₁/log K → −1, reaching −0.99 and −0.98 at K = 10³⁰.
+  * Re log u₂/Re log u₁ → √2 = −(r·v_ρ)/(r·v_{ρ′}), reaching 1.39 and 1.38, with the expected
+    O(1/log K) lag.
+  * The leading prediction holds to 10⁻²¹. Residuals are ≈ 10⁻⁶⁹ relative to K².
+
 ## 6. What is left for surfaces
 
 * **(S1)** The degenerate real-part contacts listed in §2.
 * **(S2a)** Rational coincidences that remain open:
-  * case (γ) of LS₂, the corner sign condition;
+  * case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
+    (possible only if D·D < 0, Corollary BC);
   * s = 2, where χ maps to (ℂ^×)² and the omitted set can be a curve;
   * w* ∈ B ∖ (omitted values), where the fibre problem degenerates;
   * failure of (ν), where the cancellation argument of Theorem LS⁺ should apply.
 * **(S2b), (S2c)** (E) failing at every smooth real point, and real points that are all
   singular: surface versions of the singular charts of `PRODUCTS_CURVE.md`.
 * **A global argument.** For curves, Lemma D showed that some chart always works. For surfaces
-  the sign conditions, (γ) and the orthant condition of E_m, need a topological input of the
-  kind Theorem W gives in the real-part regime. That input is open in the imaginary regime.
+  there are two sign conditions: the corner condition (CC) of Theorem LS₂c and the orthant
+  condition of E_m. They need a topological input of the kind Theorem W gives in the real-part
+  regime. That input is open in the imaginary regime. Corollary BC is a first instance: D·D ≥ 0
+  suffices for (CC).
 * **Density.** Open for LS₂ points, as for LS points (aligned resonance).
