@@ -286,7 +286,8 @@ Fix X = {Φ = x}, with Φ − x irreducible of degree d ≥ 2, and a free curve 
   * *Zariski density* for these products. It is known only for points of Theorem K and Theorem E
     type (Theorems Z_K, Z_E). E⁺, LS and LS_S points accumulate at punctures, and the limit-set
     argument does not reach them.
-  * *Products X × W with dim W ≥ 2,* outside the real-part regime of Theorem G.
+  * *Products X × W with dim W ≥ 2,* outside the real-part regime of Theorem G. The first step
+    for surfaces is `PRODUCTS_SURFACE.md`.
   * *Non-products:* chart completeness (A7) for general V, density there, TRI and (CI).
 * **Checks.**
   * An independent check of Lemma D, Theorems K_S and LS_S, and the case analysis is needed.
