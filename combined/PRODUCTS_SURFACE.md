@@ -5,6 +5,10 @@
   Its scope is V = X × W with W ⊆ (ℂ^×)ⁿ a free surface and X ⊆ ℂⁿ irreducible of dimension
   n − 2.
 * **What it contains.**
+  * **Lemmas CYL and EF [P], new (§1).** A T_R-invariant W reduces X × W to a product in
+    dimension n − r. (E) fails exactly when W is fibred by curves in cosets of T_R with
+    R ⊆ ker L rational, by Ax's theorem. When dim R = 1, W is T_R-invariant, so (E)-failure
+    reduces to a curve product, which Theorem PC settles.
   * **Theorem E₂ [P], new (§2a).** At a smooth real point ξ₀ of C, pushing the direction off ξ₀
     turns the imaginary regime into an end chart. Theorem E_m applies at a maximal cone σ as soon
     as no non-zero real vector of the row space of L(ξ₀) is ≥ 0 on σ.
@@ -89,6 +93,63 @@
 
 So rotundity is a real hypothesis for surfaces: cylinders X = X′ + R are excluded when W is
 fibred by curves in cosets of exp(R).
+
+> **Lemma CYL (cylindrical W reduces to a smaller product).** Let R ⊆ ℚⁿ be a rational subspace
+> of dimension r ≥ 1. Let π: ℂⁿ → ℂⁿ/R_ℂ ≅ ℂ^{n−r} be the quotient map and [π] the corresponding
+> map of tori, with kernel T_R. Suppose W·T_R = W, so that W = [π]^{−1}(W′) with W′ := [π](W) of
+> dimension dim W − r. Let X × W be free and rotund. Then:
+> * the exponential points of X × W are exactly the y ∈ X with π(y) an exponential point of
+>   X′ × W′, where X′ := the closure of π(X);
+> * X′ × W′ ⊆ ℂ^{n−r} × (ℂ^×)^{n−r} is a free rotund product with dim X′ + dim W′ = n − r.
+>
+> So existence for X × W follows from existence for X′ × W′. In particular, for a surface W
+> (r = 1), X′ is a hypersurface and W′ a free curve, and Theorem PC (for deg X′ ≥ 2) or
+> Gallinaro's theorem (deg X′ = 1) gives exponential points.
+
+*Proof.*
+* **Exponential points.** W is a union of T_R-cosets, so e^y ∈ W iff [π](e^y) = e^{π(y)} ∈ W′.
+  Conversely, an exponential point y′ of X′ × W′ that lies in π(X) lifts to y ∈ X with π(y) = y′,
+  and then e^y ∈ W automatically. The exponential points of X′ × W′ outside the constructible set
+  π(X) lie in a proper closed subset; by Theorem PCZ (and its analogue for higher-dimensional
+  quotients, where that is available) the others are Zariski dense, so lifts exist.
+* **Dimensions.** Rotundity of X × W for M = π gives dim π(X) + dim [π](W) ≥ n − r, that is,
+  dim π(X) ≥ n − dim W = dim X. So π|_X is generically finite and dim X′ = dim X.
+* **Freeness.** If X′ lay in a proper rational affine subspace, X would lie in its preimage,
+  contradicting additive freeness. If W′ lay in a coset of a proper subtorus, so would W.
+* **Rotundity.** For a rational M′: ℂ^{n−r} → ℂ^k, apply rotundity of X × W to M′∘π. This gives
+  dim M′(X′) + dim [M′](W′) ≥ k. ∎
+
+*Remark (density).* Lemma CYL transfers existence, not density. Over an exponential point y′ of
+X′ × W′, the exponential points of X × W have T_R-coordinates s_R = e^{y_R}, with y_R an algebraic
+function of y′. Density in X × W would need these to be independent of the quotient data. That
+is plausible by an Ax-type argument, but Lemma RR does not apply directly, because e^{y_R} grows
+exponentially along a ray. It is not claimed.
+
+> **Lemma EF (when (E) fails).** Let ξ₀ be a smooth real point of C, and suppose (E) fails for
+> L := L(ξ₀) on W, that is, L∘dlog has rank ≤ 1 on W. Then W is fibred by curves lying in cosets
+> of a subtorus T_R with R ⊆ ker L rational and r = dim R ≥ 1. If r = 1, W is T_R-invariant, and
+> Lemma CYL applies.
+
+*Proof.*
+* **A line field.** At a generic s ∈ W, the 2-plane T_s(log W) := dlog(T_sW) meets ker L in a
+  line ℓ_s. Let C be an integral curve of the line field ℓ. Then log C lies in an affine
+  translate c + ker L.
+* **Ax.** Apply Ax's theorem to the germ (log C, C) in the graph of exp. Let k be the rational
+  rank of log s|_C modulo constants, so that C lies in a coset s₀T of a subtorus of dimension k.
+  * Ax gives tr.deg ≥ k + 1.
+  * The Zariski closure of the germ lies in (c + (ker L ∩ Lie T_ℂ)) × (W ∩ s₀T), and W ∩ s₀T
+    has dimension ≤ 1 because W is free. So tr.deg ≤ dim(ker L ∩ Lie T_ℂ) + 1.
+  * Hence k ≤ dim(ker L ∩ Lie T_ℂ) ≤ k, and Lie T ⊆ ker L. So C is a piece of the algebraic curve
+    W ∩ s₀T.
+* **One subtorus.** Countably many rational subspaces occur, so one R serves a family of curves
+  covering W.
+* **r = 1.** A curve in a 1-dimensional coset is an open part of that coset, so W is a union of
+  T_R-cosets. ∎
+
+So (S2b) is settled for existence when r = 1. For r ≥ 2, W is a surface inside [π]^{−1}(W′) (of
+dimension r + 1 ≥ 3). The quotient X′ = π(X) is then all of ℂ^{n−r} or overdetermined, and a
+two-scale chart (quotient first, then the fibre condition at next order) would be needed. That
+case is open.
 
 ## 2. Theorem PS₀: what the existing charts give
 
@@ -753,7 +814,9 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   * w* ∈ B ∖ (omitted values), where the fibre problem degenerates;
   * failure of (ν), where the cancellation argument of Theorem LS⁺ should apply.
 * **(S2b), (S2c)** (E) failing at every smooth real point, and real points that are all
-  singular: surface versions of the singular charts of `PRODUCTS_CURVE.md`.
+  singular: surface versions of the singular charts of `PRODUCTS_CURVE.md`. *(S2b) with r = 1 is
+  settled* (Lemmas EF and CYL with Theorem PC): W is then T_R-invariant, and X × W reduces to a
+  curve product. (S2b) with r ≥ 2 and (S2c) are open.
 * **A global argument.** For curves, Lemma D showed that some chart always works. For surfaces
   there are two sign conditions: the corner condition (CC) of Theorem LS₂c and the orthant
   condition of E_m. They need a topological input of the kind Theorem W gives in the real-part
