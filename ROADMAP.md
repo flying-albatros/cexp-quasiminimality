@@ -33,6 +33,10 @@ an outside specialist.
     gives Zariski-dense exponential points (Corollary G_Z). This needs an independent check.
     Density for non-products is still open.
   * Products with a curve are settled outside explicit residual cases (§5).
+  * *New since the review:* non-products in the real-part regime have exponential points for
+    a.e. linear position too (Theorem G_V, `combined/FIBRE_FAN.md`). This needs K-adic boundary
+    coordinates (Theorem KGER), the complete-intersection hypothesis (CI) and a regularity
+    condition (TRI). Density is open there.
 * **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
   *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
   [P]. A specialist's check of `LEMMA_G.md` §4 is still advisable.
@@ -389,6 +393,18 @@ independent check by a specialist is still advisable.
     generic y ∈ X, together with the strata where it jumps.
   * Theorem GER already supplies the mechanism, once a non-degenerate root of the coupled
     leading system is known.
+  * *New after the review (`combined/FIBRE_FAN.md`) [P]:*
+    * **Theorem KGER.** GER's bounded ansatz is not enough: when the fibre coefficients have
+      different y-degrees, the boundary coordinates drift like K^v, and some coordinates sit on
+      the logarithmic scale. GER with K-adic boundary coordinates handles this.
+    * **Theorem G_V.** The fibre fan is Σ = Trop(V_y) for generic y. Theorem W gives the contact,
+      for every codimension. Assume the complete-intersection hypothesis, a generically reduced
+      C_X without real points, and a tropical regularity condition at infinity (TRI). Then
+      V_A := {(Ay, s)} has infinitely many exponential points for a.e. A.
+    * In the real-part regime the sign condition is free, since C_X = −C_X. So the residual
+      class there is degenerate contact, as for products.
+  * *Still missing:* density for non-products, and the necessity direction (Lemma O for the fibre
+    fan), which needs care where fibre coefficients become exponentially small.
 
 ## 5. Route A, imaginary regime: Kronecker [P]
 
@@ -486,7 +502,7 @@ the others are new mathematics.
 | A2 | **Referee the engine**: Theorem E/GER, Lemma W⇒I, Proposition C. *Verification* | The existence mechanism of route A | [P]. Short proofs: Rouché, transversality, finite maps. **Checked in review** (REVIEW.md §2–3): correct, with small fixes (#A4, #A5, #E4, #E5). A side remark, the "geometric criterion", was false and has been struck (#A6). Proposition Z was downgraded (#A7; see A8) |
 | A3 | **Weak RI for n/2 < k ≤ n − 2** | Products in the real-part regime with dim X > n/2 | ~~[C]. Redo the exceptional-set count of Lemma T for 2k > n.~~ **[P], found in review** (REVIEW.md #A3): the repaired count does not use 2k ≤ n, so the sweep covers 2 ≤ k ≤ n − 2. Also done for k = n − 1 (Theorem RB) and generic complete intersections (Theorem MA). *Left:* an independent check, together with A1 |
 | A4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G |
-| A5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | [C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem |
+| A5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | ~~[C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem~~ **Existence done after the review, [P]** (`combined/FIBRE_FAN.md`). The fibre fan is Trop of the generic fibre, and Theorem W applies to it as it stands. The mechanism needs K-adic boundary coordinates (Theorem KGER). Theorem G_V gives exponential points for a.e. A, assuming (CI) and TRI. *Left:* density for non-products (face case: Lindemann–Weierstrass with logarithms); Lemma O for the fibre fan; dropping (CI); TRI failures (these belong with A7) |
 | A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V | [C]. Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter |
 | A7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G (B2, B7). Rotundity should supply non-degeneracy in some chart |
 | A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves (Theorem Z_E). [C] for dim W ≥ 2. *Review, REVIEW.md #A7:* the proof of Proposition Z, the general density claim, fails for ends of dimension m ≥ 1, so this is open, not just unwritten. Extend Theorem Z_E to E_m, using the exponential closeness of the points to an algebraic family rather than a count of limit directions. *Raised in priority by the review:* without it, Theorem G gives existence but not the density that Bays–Kirby need. **Done for products after the review, [P]:** Theorem Z_m (`combined/DENSITY_EM.md`), when X is free and the top forms are generically reduced. *Left:* an independent check; non-products (GER), where the approximants are exponential-algebraic; the imaginary regime with dim W ≥ 2; non-reduced top forms |
@@ -646,6 +662,7 @@ of log, or an injection ℂ² → ℂ.
 | Lemmas N and Cyl | `combined/RI_NONCI.md` |
 | Lemma W⇒I, Theorem G, Proposition C, Lemma T, Theorem SW and Corollary W (= Theorem W here) | `combined/GOOD_FANS.md` |
 | Theorem Z_m and Corollary G_Z (Zariski density at ends of every dimension; Theorem G with density) | `combined/DENSITY_EM.md` |
+| Non-products in the real-part regime: Theorem KGER (K-adic End–Rouché), Theorem G_V | `combined/FIBRE_FAN.md` |
 | Bridge, Reduction Lemma | `combined/BRIDGE.md`, `lean/Combined/` |
 | WACP | `proof_side/` (`N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md`, `PINNING.md`, `NGEQ3.md`) |
 | Fragments, refutation attempts | `proof_side/PROOF_ATTEMPT.md`, `disproof_side/` |

@@ -240,3 +240,6 @@ by direct, independent root-finding, or by fine sampling with a robust margin.
    C ∩ C̄ = {0} and large gaps, against fans tuned to their gaps, with exact algebraic
    certification of any miss.
 4. **Remove the product assumption** in Lemma O and Theorem R, using the fibre fan of V over X.
+   *Done after the review for the existence direction:* `FIBRE_FAN.md` (Theorems KGER and G_V).
+   The mechanism needs K-adic boundary coordinates. The necessity direction (Lemma O) is still
+   only sketched there.

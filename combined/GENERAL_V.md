@@ -314,3 +314,8 @@ reduces to whether Re(C_X) meets the fibre fan (Theorem R), proved for odd degre
 3. **A Lemma R for general V.** Characterise the V for which GER fails on every exponential cone;
    for products these are exactly the real hyperbolic top forms.
 4. **Drop (CI).** Work with the scheme-theoretic limit fibre of the closure of V at infinity.
+
+*Update after the review:* for e ≥ 2 with no real directions at infinity, `FIBRE_FAN.md` gives
+existence for a.e. linear position (Theorem G_V). It uses GER with K-adic boundary coordinates
+(Theorem KGER), because GER's bounded ansatz fails when the fibre coefficients have different
+y-degrees.
