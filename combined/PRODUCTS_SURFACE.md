@@ -39,8 +39,14 @@
   * **Corollary BC.** By the balancing identity Σ m_j v_{ρ_j} = −(D·D)v_ρ, some corner satisfies
     the sign condition whenever D·D ≥ 0 (for example, planes).
   * `num/corner_check.py` checks it for n = 3 and n = 4 to K = 10³⁰.
-  * What stays open is the case D·D < 0 with the sign condition failing at every corner. That is
-    the 2-dimensional form of the orthant condition of Theorem E_m.
+  * ~~What stays open is the case D·D < 0 with the sign condition failing at every corner. That is
+    the 2-dimensional form of the orthant condition of Theorem E_m.~~ **Theorem GC [P], new:** some
+    corner of some coincidence curve always satisfies the sign condition, or some coincidence
+    curve is in case (α), under (E) and for schön W.
+    * The proof uses the surjectivity of (s^q, s^r): W̄ → (ℙ¹)² for rational r, and Lemma Q, which
+      says an omitted value of s^q forbids sign changes of q on 2-cones.
+    * A polyhedral density argument passes from rational to real r.
+    * So case (γ) is settled up to (ν), non-schön W and degenerate data.
 * **Two rational characters (s = 2)** (§4b). When the row space at ξ₀ is rational and the
   coincidence value is omitted, the omitted point is the image of a boundary point or of a
   boundary curve.
@@ -207,7 +213,8 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
     against the Gauss image of Σ. So the corner chart can fail at every ξ only if that Gauss
     image lies in the closed "bad" cones {r : (r·v_ρ)(r·v_{ρ_j}) ≥ 0 for all corners j} of every
     coincidence curve D. That forces D·D < 0 for each D (Corollary BC), and it always happens
-    when Σ is a plane.
+    when Σ is a plane. *Superseded:* Theorem GC (§4a) shows the bad set is contained in
+    N_q ∪ ⋃v_{D_i}^⊥, so under (E) a good corner, or case (α), exists at every ξ.
   * *s = 2:* Theorem BC₂.
 * **Higher-dimensional W.** Lemma E₂ and its proof hold verbatim for dim W = m, with σ an
   m-dimensional cone and Gordan's alternative in ℝ^m. The condition is that no non-zero real
@@ -420,9 +427,87 @@ Put ζ := λ/λ′ and Λ := k − k′ζ.
 * *Example.* For a generic plane W ⊆ (ℂ^×)³, W̄ = ℙ² and the boundary curves are four lines with
   D·D = 1. So in case (γ) some corner always works.
 * *When D·D < 0* (for example after blowing up corners) the sign condition can fail at every corner
-  of D. Then the chart family near ξ₀ gives nothing, and other ξ₀ or other components of C must
-  take over.
-* Deciding when some chart works is the remaining global question (§6).
+  of D. ~~Then the chart family near ξ₀ gives nothing, and other ξ₀ or other components of C must
+  take over.~~ It cannot fail at every corner of **every** coincidence curve: Theorem GC below.
+* ~~Deciding when some chart works is the remaining global question (§6).~~ For case (γ) this is
+  now Theorem GC.
+
+**The global argument for case (γ).** Using the second character s^r for rational r forces a good
+corner to exist. A polyhedral density argument then covers every real r.
+
+> **Lemma Q (an omitted value splits the tropical surface).** Let W be a free schön surface, and
+> suppose χ₁ = s^q omits w* ∈ ℂ^× on W. Then:
+> * q does not change sign on any 2-dimensional cone of Trop(W): each such cone lies in {q ≥ 0}
+>   or in {q ≤ 0};
+> * χ₁ extends to a morphism W̄ → ℙ¹;
+> * χ₁^{−1}(w*) is exactly the union of the coincidence curves D₁, …, D_k, the boundary curves on
+>   which χ₁ ≡ w*.
+
+*Proof.*
+* **No sign change.**
+  * Suppose q·v_ρ > 0 > q·v_{ρ′} on a cone σ = cone(v_ρ, v_{ρ′}). Toric blow-ups at the corner
+    P_σ produce an exceptional curve E over v_E = av_ρ + bv_{ρ′} with a, b > 0 and q·v_E = 0.
+  * On E ≅ ℙ¹, χ₁|_E is a non-constant monomial times the unit h(P_σ)^q. So it takes the value
+    w* at some point ζ₀ of E away from the strict transforms of D_ρ and D_{ρ′}, with
+    ∂_ζχ₁(ζ₀) ≠ 0.
+  * Near ζ₀ the only boundary curve is E. So the smooth curve {χ₁ = w*} through ζ₀, which is
+    transverse to E, enters W. This contradicts the omission.
+* **No indeterminacy.** The indeterminacy points of χ₁ are the corners where q changes sign, and
+  there are none.
+* **The fibre over w*.** χ₁^{−1}(w*) is a fibre of a non-constant morphism from an irreducible
+  surface to ℙ¹, so it has pure dimension 1. It does not meet W, so it is a union of boundary
+  curves. ∎
+
+> **Theorem GC (good corners in case (γ)).** Assume the setting of §3: a smooth real point ξ₀, (E)
+> for L(ξ₀), s = 1, and w* omitted. Assume case (γ), so that L₂′ ≡ a·r modulo q with r real, and
+> that W is schön. Then one of the following holds:
+> * some coincidence curve D has r·v_D = 0, which is case (α) of Theorem LS₂ at D;
+> * some corner of some coincidence curve satisfies the sign condition (r·v_D)(r·v′) < 0, so
+>   Theorem LS₂c applies there, given (ν).
+>
+> No condition on D·D is needed.
+
+*Proof.*
+1. **(E) means r ∉ N_q.** Put N_q := {r ∈ ℝⁿ : dlog s^q ∧ (r·dlog s) ≡ 0 on W}, a linear
+   subspace. (E) for L = (q; L₂′) says exactly that q·dlog s ∧ L₂′·dlog s ≢ 0 on W. Since
+   L₂′ ≡ a·r modulo q, this says r ∉ N_q. Also N_q ≠ ℝⁿ: otherwise every dlog s_j would be
+   parallel to dlog s^q on the surface W, but the dlog s_j span T*W.
+2. **Rational r.** Let r ∈ ℚⁿ, r ∉ N_q, with r·v_{D_i} ≠ 0 for every coincidence curve D_i. Then
+   χ := (s^q, s^r): W → (ℂ^×)² is dominant.
+   * Resolve its indeterminacy at boundary points. The result χ̃: W̃ → (ℙ¹)² is proper and
+     dominant, so surjective.
+   * Take c ∈ ℂ^×. A preimage of (w*, c) is a boundary point with χ₁ = w*. By Lemma Q it lies on
+     the total transform of ∪D_i.
+   * On the strict transform of D_i, s^r has order r·v_{D_i} ≠ 0, so it equals 0 or ∞ there.
+   * On an exceptional curve over a point of D_i where s^r is determinate, s^r is constant, equal
+     to 0 or ∞.
+   * So the preimage lies on an exceptional curve over a corner of some D_i at which s^r is
+     indeterminate, that is, where r changes sign strictly. That corner is good.
+3. **Real r.** Let B be the set of real r for which no corner of any coincidence curve has
+   strictly opposite signs.
+   * B is a finite union of rational polyhedral cones, since it is cut out by finitely many sign
+     conditions on the rational vectors v.
+   * By step 2, the rational points of B lie in N_q ∪ ⋃_i v_{D_i}^⊥.
+   * The relative interior of a rational polyhedral cone has rational points. A convex cone inside
+     a finite union of subspaces lies in one of them. So every cone of B lies in N_q or in some
+     v_{D_i}^⊥, and B ⊆ N_q ∪ ⋃_i v_{D_i}^⊥.
+   * Apply this to r = r(ξ₀). It is not in N_q, by step 1. So either r·v_{D_i} = 0 for some i,
+     or r ∉ B. ∎
+
+*Remarks.*
+* Corollary BC is the single-curve version of the same fact: when D·D ≥ 0 the good corner is
+  on D itself, and for every r.
+* In the first alternative, case (α) at D in case (γ), the Kronecker condition of Theorem LS₂(α)
+  holds as soon as r is not orthogonal to every corner ray of D. Indeed balancing gives
+  Σ_j m_j(r·v_{ρ_j}) = −(D·D)(r·v_D) = 0, so the corner rays of D carry both signs of r.
+  * Then Re(h_D/a) tends to +∞ at one corner and to −∞ at another, and every level set is
+    nonempty.
+  * Along a level set, Im(h_D/a) takes every value on the universal cover, because it winds
+    around a corner with r·v ≠ 0. So the coset condition holds whether G is dense or discrete in
+    its line.
+  * If r is orthogonal to the whole star of D, then Re(h_D/a) is bounded and harmonic off the
+    corners, hence constant, and h_D is constant. This is a degenerate case.
+* **What is left of case (γ).** Failure of (ν), non-schön W, and h_D constant.
 
 ### 4b. Two rational characters (s = 2): boundary charts
 
@@ -598,14 +683,17 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
 * W not schön.
 
 * **The open core.** It is real type with:
-  * an omitted rank-one coincidence, the Gauss image of Σ lying in the bad cones of every
-    coincidence curve (so every such D has D·D < 0; a planar Σ is the extreme case);
+  * ~~an omitted rank-one coincidence, the Gauss image of Σ lying in the bad cones of every
+    coincidence curve (so every such D has D·D < 0; a planar Σ is the extreme case)~~ *removed by
+    Theorem GC:* the bad set lies in N_q ∪ ⋃v_{D_i}^⊥, which (E) and case (α) take care of;
   * or failure of Lemma H_e's conditions;
-  * or a degenerate BC₂.
+  * or a degenerate BC₂;
+  * or the degenerate cases of (γ): failure of (ν), non-schön W, h_D constant.
 * **(S1)** The degenerate real-part contacts listed in §2.
 * **(S2a)** Rational coincidences that remain open:
-  * case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
-    (possible only if D·D < 0, Corollary BC);
+  * ~~case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
+    (possible only if D·D < 0, Corollary BC)~~ *settled by Theorem GC*, up to its degenerate
+    cases;
   * ~~s = 2, where χ maps to (ℂ^×)² and the omitted set can be a curve~~ *Done generically:*
     Theorem BC₂ (§4b). Left inside s = 2: f not étale at a point coincidence; ν tangent to f(D);
     [κ] constant on D (this includes unequal orders k₁ ≠ k₂); and N^♮ ≡ 0;
