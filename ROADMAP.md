@@ -41,6 +41,8 @@ an outside specialist.
     density argument needs only one ray of lattice points carrying infinitely many exponential
     points (Lemma RR, a resultant in the ray parameter with log u as a variable; Lemma A, Ax's
     theorem on the ray curve).
+    * With d = 1 (Corollary PCZ₁) and Brownawell–Masser, this settles **every free rotund V with
+      dim π₂(V) = 1**, in every n. Such a V is π₁-dominant or a product X × W with W a curve.
   * *New since the review:* non-products in the real-part regime have exponential points for
     a.e. linear position too (Theorem G_V, `combined/FIBRE_FAN.md`). This needs K-adic boundary
     coordinates (Theorem KGER), the complete-intersection hypothesis (CI) and a regularity
@@ -921,7 +923,7 @@ of log, or an injection ℂ² → ℂ.
 | Zariski density at irrational directions (Theorem ZI) and at rational real directions of real type (Theorem Z_GK) | `combined/DENSITY_IRRATIONAL.md` |
 | Chart completeness: good charts (Theorem CC₀), products with a curve (Theorems RA, LS, P⁺), Proposition R1 | `combined/CHART_COMPLETENESS.md` |
 | Products of a hypersurface with a free curve, every degree: Lemma D, singular Kronecker chart K_S, singular log-scale chart LS_S, Theorem PC, Corollary Q₄ | `combined/PRODUCTS_CURVE.md` |
-| Zariski density for products with a free curve: Lemma RR (ray resultant), Lemma A (ray curves are Zariski dense, by Ax's theorem), Proposition GR (good rays from Theorems E, E⁺, K_S2, LS⁺, LS_S), Proposition LK, Theorem PCZ | `combined/DENSITY_CURVE.md` |
+| Zariski density for products with a free curve: Lemma RR (ray resultant), Lemma A (ray curves are Zariski dense, by Ax's theorem), Proposition GR (good rays from Theorems E, E⁺, K_S2, LS⁺, LS_S), Proposition LK, Theorem PCZ, Corollary PCZ₁ (d = 1), the class dim π₂(V) = 1 | `combined/DENSITY_CURVE.md` |
 | Products with a surface: rotundity (Proposition RS), inventory (Theorem PS₀), omitted coincidences (Lemma B), log-scale chart at a boundary curve (Theorem LS₂), corner chart (Lemma C, Theorem LS₂c), balancing criterion (Corollary BC) | `combined/PRODUCTS_SURFACE.md` |
 | Bridge, Reduction Lemma | `combined/BRIDGE.md`, `lean/Combined/` |
 | WACP | `proof_side/` (`N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md`, `PINNING.md`, `NGEQ3.md`) |

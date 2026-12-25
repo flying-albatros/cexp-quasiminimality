@@ -12,6 +12,9 @@
     Z_K cannot reach them.
   * For n ≥ 3 the class has dim π₁(V) = n − 1. As for Theorem PC, this seems to lie outside the
     known cases (ROADMAP §1); an expert should confirm.
+  * With d = 1 (Corollary PCZ₁) and Brownawell–Masser, it gives **every free rotund V with
+    dim π₂(V) = 1**: such a V is either π₁-dominant or a product X × W with W a curve
+    (Corollary in §3).
 * **The new argument: one ray is enough.**
   * *Lemma RR (ray resultant).* Suppose the lattice points of one ray p₁ + ℤω carry infinitely
     many exponential points tending to a point of W̄. Then every polynomial that vanishes at
@@ -248,11 +251,47 @@ m = 1 it is literally Theorem Z_K(i).
   * the distinction between K_S2 and LS_S.
 
   In each, one rational direction ξ₀ already gives a good ray.
-* **d = 1.** Here existence is Gallinaro's theorem, for X additively free.
-  * The same two mechanisms should give density. If ℓ := ∇Φ₁ ∉ ℂ·ℝⁿ, use Theorem E and GR(a).
-    Otherwise ℓ is irrational, since X is additively free, and the limit-set argument applies.
-  * I have not checked the d = 1 cases of the cited theorems line by line, so d = 1 is not
-    claimed.
+* **d = 1.** See Corollary PCZ₁ below.
+> **Corollary PCZ₁ (degree 1).** Theorem PCZ holds for d = 1 too, when X = {ℓ·y = x − c₀} is
+> additively free, that is, ℓ ∉ ℂ·ℚⁿ.
+
+*Proof.*
+* Lemma D (stated for d ≥ 1) and Theorem E (`PROP_D.md`, stated for d ≥ 1) apply as they are.
+* **ℓ ∉ ℂ·ℝⁿ.** Then dim Z_ℝ(Φ₁) = n − 2, so Theorem E applies at a puncture (Lemma D(b)). Use
+  GR(a) and Corollary RD. Lemma A only needs X to be an irreducible hypersurface.
+* **ℓ = λℓ_ℝ with ℓ_ℝ ∈ ℝⁿ.** Additive freeness makes ℓ_ℝ irrational, so ℓ·ℤⁿ is dense in the
+  line λℝ.
+  * Here the Kronecker equation is exact (`KRONECKER.md`, remark after Theorem K): an
+    exponential point is y = 2πip + log s(c̃) with h(c̃) + c₀ − x + 2πiℓ·p = 0, where h = ℓ·log s.
+  * Steps 2 and 3 of Theorem K run near any point Kξ₀ with ξ₀ ∈ ℓ_ℝ^⊥ ∩ ℝⁿ. Take p₀ nearest to
+    Kξ₀, correct it by a bounded lattice vector, and use Rouché near c̃₀.
+  * So, as in Proposition LK, every ([iξ₀], s(c̃₀)) with ξ₀ ∈ ℓ_ℝ^⊥ real and c̃₀ on the
+    (nonempty, by Lemma H) level set {Re(h/λ) = Re((x − c₀)/λ)} is a limit of exponential
+    points.
+  * The Zariski closure of these limit points contains ℙ(ℓ^⊥) × W̄, which has dimension n − 1.
+    The dimension count of Proposition LK concludes. ∎
+
+> **Corollary (dim π₂(V) = 1).** Every free rotund irreducible V ⊆ ℂⁿ × (ℂ^×)ⁿ of dimension n
+> whose projection to (ℂ^×)ⁿ has a curve as closure has Zariski-dense exponential points. This
+> holds at paper level, with the [lit] input named in the proof.
+
+*Proof.*
+* **The dichotomy.** Let W be the closure of π₂(V). For generic s ∈ W, the fibre V_s ⊆ ℂⁿ has
+  dimension n − 1.
+  * If π₁(V) is dominant, this is the case dim π₁(V) = n of Brownawell–Masser (ROADMAP §1).
+  * Otherwise the closure of π₁(V) has dimension n − 1 and contains every V_s, so each V_s is a
+    union of components of it. V is irreducible of dimension n, so V = X × W for one
+    irreducible hypersurface X.
+* **The product case.** Freeness of V makes W free and X additively free. Theorem PCZ (d ≥ 2) and
+  Corollary PCZ₁ (d = 1) conclude. ∎
+
+So, granting the cited Brownawell–Masser theorem, the whole class dim π₂(V) = 1 is settled in
+every n.
+* Its π₁-dominant part was known.
+* For n ≥ 3 its new part is the products with d ≥ 2. For these, existence is Theorem PC and
+  density is Theorem PCZ.
+* For d = 1, existence is Gallinaro's theorem; the density argument for it is Corollary PCZ₁.
+
 * **Beyond curves.**
   * Lemma RR is one-dimensional: it uses that the points sit on one ray in one unknown. Lemma A
     needs only that the s-projection of the ray curve is a free curve.
