@@ -17,9 +17,14 @@ with the fan lies on a lower-dimensional face, or is not isolated.
 * **Corollary FK1 (walls, r = 1) [P].** With KRONECKER's line lemma and a half-plane argument,
   FK applies at every wall contact. The one exception is rank-1 rational data, where a character
   must take a given value; this is the analogue of K2.
+* **Corollary FK2 (any codimension, co-compact case) [P].** What FK needs is that the subgroup H
+  be co-compact, not dense. Suppose Λ has full real rank 2r, which is generic whenever τ carries
+  contacts, and some end of Γ_τ is non-degenerate. Then FK applies with no coincidence condition,
+  for rational contact sets as well.
 * **What is left of A4:**
-  * rational (flat) contact sets on faces of codimension r ≥ 2, and on walls the rank-1
-    rational case with an omitted value;
+  * contacts where Λ has real rank < 2r. These need a "subspace lemma" generalising the line
+    lemma, open for r ≥ 2 (§2c). On walls the only residue is the rank-1 rational case with an
+    omitted value;
   * contacts on faces of codimension r ≥ k;
   * non-isolated contacts.
 
@@ -143,6 +148,64 @@ value. It is the exact analogue of Corollary K2 and of the residual (B₀) for p
 curve. In particular, the rank-2 rational case, which Corollary FK′ does not cover, needs no
 condition at all.
 
+### 2c. Any codimension: what matters is co-compactness, not density
+
+The half-plane argument of §2b works in every codimension. In Theorem FK, H need not be dense.
+It suffices that H is **co-compact**, which is the generic situation whenever the face carries
+contacts at all.
+
+> **Corollary FK2 (co-compact case).** Assume (b), and let W be schön. Suppose:
+> * (i) Λ, as an ℝ-linear map ℝ^{k+r} → ℂ^r, has real rank 2r;
+> * (ii) some maximal cone ρ of a unimodular fan structure on Trop(Γ_τ), with generators
+>   V_ρ ∈ ℤ^{(k+r)×r}, has ΛV_ρ invertible.
+>
+> Then the hypothesis of Theorem FK holds, so X × W has infinitely many exponential points. **No
+> coincidence condition is needed**, and the contact set at τ may be rational.
+
+*Proof.*
+1. **H is co-compact.** By (i), Λ(ℝ^{k+r}) = ℂ^r. Since ℝ^{k+r} = ℤ^{k+r} + [0, 1)^{k+r},
+   ℂ^r = Λℤ^{k+r} + Λ[0, 1)^{k+r}. So every closed ball of radius D₀ := diam Λ[0, 1]^{k+r}
+   meets every coset of Λℤ^{k+r}, and hence of H, in particular −2πiH.
+2. **Γ_τ has a regular end along ρ.** W is schön, so W̄ is smooth and transverse to all orbits.
+   Hence the closure of Γ_τ in the orbit closure of τ is smooth and transverse to that variety's
+   orbits, which correspond to the cones σ ⊃ τ. So near the orbit of ρ, Γ_τ is parametrised as in
+   Theorem E_m:
+   log γ = V_ρw + E_ρ log g_ρ(e^w),  Re w_i ≪ 0.
+   Here (V_ρ | E_ρ) is a ℤ-basis of ℤ^{k+r}, and g_ρ is holomorphic with g_ρ(0) ∈ (ℂ^×)^k.
+3. **The image of h near this end.** There h(w) = ΛV_ρw + b + O(|e^w|), with
+   b := ΛE_ρ log g_ρ(0) + c′.
+   * Let s₀ > 0 be the smallest singular value of ΛV_ρ.
+   * For w* with Re w*_i ≤ −R − 1, consider the sphere |w − w*| = 1. On it
+     |ΛV_ρ(w − w*)| ≥ s₀, while the error term is O(e^{−R}) < s₀ for R large.
+   * So by Rouché h takes the value ΛV_ρw* + b near w*, and dh = ΛV_ρ + O(e^{−R}) is invertible
+     there.
+   * Hence h(Γ̃_τ) ⊇ Ω := b + ΛV_ρ(Q), where Q := {Re w_i ≤ −R − 1 for all i}, and h is étale
+     above Ω.
+4. **Large balls.** Q contains the ball of radius T around (−R − 1 − T, …, −R − 1 − T). Its
+   image under ΛV_ρ contains a ball of radius s₀T. Take s₀T > D₀. Then Ω contains a point of
+   −2πiH, by step 1, and it is an étale value of h. ∎
+
+**When the hypotheses hold.**
+* The contact set at τ has expected dimension k − r (§3). Since it is a cone, contacts on τ
+  exist in general position only if k − r ≥ 1.
+* Then k + r ≥ 2r + 1, and real rank 2r is the generic case. Condition (ii) is also generic.
+* So FK2 covers generic degenerate contacts, rational or not.
+* FK′ and FK2 overlap without either containing the other. FK′ needs density but only étaleness
+  of h somewhere. FK2 needs a non-degenerate end but allows rational contact sets.
+
+**What fails without (i).** If Λ has real rank < 2r, then H spans a proper real subspace S of
+ℂ^r. The question becomes whether h(Γ̃_τ) meets the coset −2πiH, a translate of a lower-dimensional
+set.
+* Near an end, h(Γ̃_τ) ⊇ b + M + C_ρ. Here M := ΛV_ρ(iℝ^r) is a real r-dimensional subspace, and
+  C_ρ := ΛV_ρ(ℝ^r_{≤−R−1}) is a simplicial cone in the complementary subspace ΛV_ρ(ℝ^r).
+* Write −b = s₁ + m₁ with s₁ ∈ ΛV_ρ(ℝ^r) and m₁ ∈ M. Then this end meets iS iff the affine
+  subspace s₁ + i(S ∩ M) meets C_ρ. That is a *sign condition* on the end data. At minimal real
+  rank r it reduces to s₁ ∈ C_ρ.
+* For r = 1 the line lemma combines two ends of opposite signs (Σ_P a_P = 0) with connectedness.
+  For r ≥ 2 the analogous statement would be a "subspace lemma": h(Γ̃_τ) meets every translate of
+  iS. It would have to come from the balancing of Trop(Γ_τ), presumably through a degree
+  argument. It is open.
+
 ## 3. What the dense condition means: contact sets
 
 * **The contact set at τ** is Γ_C(τ) := {ζ ∈ C : Re ζ ∈ span τ}.
@@ -183,16 +246,20 @@ The conditions (a), (b) and étaleness are Zariski-open. The irrationality of th
 is generic along a contact set of positive dimension.
 
 **What is left of A4:**
-1. **Rational contact sets**, where H ≠ ℂ^r at every contact. Then FK needs its coincidence
-   condition h(γ̃₀) ∈ −2πiH. This is the analogue of case K2 and of the residual (B₀) of
-   `KRONECKER.md`.
-   * *On walls (r = 1) this is settled by Corollary FK1*, except for the rank-1 rational case
-     λ ∈ ℂ·ℚ^{k+1}. There the condition is that a character takes a given value, which fails for
-     at most finitely many values.
-   * For r ≥ 2 the rational cases are open. They need a higher-dimensional half-space argument,
-     as in `GENERAL_V.md` GK3.
-2. **Faces of codimension r ≥ k.** There the contact set at τ has dimension ≤ 0, so Λℤ^{k+r} is
-   a lattice at best. Example: X a curve (k = 1), where Mantova–Masser apply.
+1. ~~**Rational contact sets**, where H ≠ ℂ^r at every contact. Then FK needs its coincidence
+   condition h(γ̃₀) ∈ −2πiH.~~ *Settled by Corollary FK2 when Λ has real rank 2r and some end of
+   Γ_τ is non-degenerate.* What remains is:
+   * **real-rank-deficient Λ** (real rank < 2r). This is the true analogue of K2 and of the
+     residual (B₀) of `KRONECKER.md`.
+     * *On walls (r = 1) it is settled by Corollary FK1*, except for the rank-1 rational case
+       λ ∈ ℂ·ℚ^{k+1}. There a character must take a given value, which fails for at most
+       finitely many values.
+     * For r ≥ 2 it needs the subspace lemma of §2c, which is open.
+   * **no non-degenerate end**: ΛV_ρ is singular for every maximal cone ρ of Trop(Γ_τ).
+2. **Faces of codimension r ≥ k.** There the contact set at τ has expected dimension k − r ≤ 0.
+   Since it is a cone, such contacts occur only in special position, and Λ has real rank
+   ≤ k + r ≤ 2r, so (i) can hold only for r = k. Example: X a curve (k = 1), where
+   Mantova–Masser apply.
 3. **Non-isolated contacts**, where LV_τ is rank-deficient, or ζ₀ is singular.
 4. **h nowhere étale.**
 
@@ -231,3 +298,36 @@ case is not written out.
 These points lie at the wall, which Theorem E_m does not use. The theorem only needs the
 construction to work at this contact, so the check does not depend on whether non-degenerate
 contacts exist elsewhere in this example.
+
+### 5b. The co-compact case (`num/fk2_check.py`, output `num/fk2_check.out`)
+
+This checks Corollary FK2 at a **rational** contact ray on a face of codimension r = 2, where FK′
+does not apply.
+
+**The example.**
+* n = 6. W = {As = 1} with A a random complex 3 × 6 matrix: a linear space of dimension m = 3,
+  so schön. X = three quadrics (k = 3).
+* τ = ray(e₆), so r = 2. The boundary variety Γ_τ = {A′s′ = 1} ⊂ (ℂ^×)⁵ is a plane.
+
+**The contact.**
+* θ₀ = (1, −2, 1, 3, −1) ∈ ℤ⁵ and ω₀ = −1 + 2i are prescribed, and the quadrics are adjusted so
+  that ζ₀ = (2πiθ₀, ω₀) ∈ C.
+* The contact set is the rational ray through ζ₀. So H = Λℤ⁵ is a lattice in ℂ², not dense.
+* Λθ₀ = 0 holds to 3·10⁻³⁶, and Λ has real rank 4 = 2r.
+
+**The construction.**
+* The end ρ = cone(e₁, e₁ + e₂) of Γ_τ has |det ΛV_ρ| ≈ 3·10⁷.
+* The script picks κ* ∈ ℤ⁵ with w* := (ΛV_ρ)⁻¹(−2πiΛκ* − b) inside the end region, and solves
+  h(w) = −2πiΛκ* there. Newton moves w* by only 8·10⁻¹⁰: the end approximation is very good.
+* For each K it takes κ = Kθ₀ + κ*. Then Λκ = Λκ* exactly, by Euler.
+
+**Result.**
+* Newton on the full system of six equations converges for K = 20, …, 20480, with residuals
+  ≤ 7·10⁻³⁰.
+* |y − y_pred| decreases like 1/K, from 27.6 at K = 20 to 0.022 at K = 20480.
+* Re y = (−29.87, −24.58, −1.11, 0.06, −0.84, −20461.5) at K = 20480. That is a point deep in
+  the ρ-end of Γ_τ in coordinates 1–5, and decay along τ in coordinate 6. And y/K → ζ₀.
+* In this example the achievable end points Re w* form a coarse lattice, which forces
+  Re w* ≈ (−5.3, −24.6). So the next-order shift η is large (|η| ≈ 30), and the asymptotic
+  regime starts only around K ≈ 10³. For smaller K, Newton converges to other exponential
+  points.
