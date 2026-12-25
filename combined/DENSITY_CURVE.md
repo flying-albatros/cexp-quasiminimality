@@ -105,6 +105,15 @@ parameter at P on the normalisation of W̄.
    * The sets {u ∈ Δ : H_R(𝔪_i(u); u, Log u) = 0} are analytic, and together they cover Δ. So
      one of them is all of Δ, and G vanishes on the ray curve of that 𝔪_i. ∎
 
+*Remark (an alternative proof of Lemma RR, added with `CURVE_FIBRES.md` §7e).*
+* On a sector, the ray curve u ↦ 𝔪(u) solves F_R(𝔪; u, Log u) = 0, and its coefficients are
+  convergent Laurent series in u and polynomials in Log u. So it is definable in the o-minimal
+  structure ℝ_{an,exp}, and so is H_R(𝔪(u); u, Log u) on a small closed sector.
+* A definable holomorphic function on such a sector has finitely many zeros unless it vanishes
+  identically. The zeros u_𝔪 → 0 of (G2) are infinitely many, so G vanishes on the ray curve.
+* This does not replace the asymptotic content of (G1) and (G2). It only bypasses the resultant
+  in step 2.
+
 > **Lemma A (ray curves are Zariski dense).** Let X ⊆ ℂⁿ be an irreducible hypersurface and
 > W ⊆ (ℂ^×)ⁿ a free irreducible curve. Every ray curve 𝒞 ⊂ X × W is Zariski dense in X × W.
 

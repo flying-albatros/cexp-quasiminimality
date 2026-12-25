@@ -1075,6 +1075,16 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
 * **Fibres of dimension e ≥ 2.** See §7b: Theorem KC_e covers transverse crossings for real X.
   Left there: non-transverse crossings away from 0, the failure of Lemma X_e's recession
   conditions (i) and (ii), and complex X outside the dense case of Corollary EK_e(2).
+* **Transfer to Bays–Kirby's setting** (as in `GENERAL_V.md` §6 and `END_ROUCHE_GENERAL.md` §5).
+  Bays–Kirby need exponential points at K-generic parameters α of K-definable families V_α.
+  * The hypotheses used here are Zariski-open or constructible in (α, ξ₀): (CI); (TR) (the
+    combinatorial type of the K-adic tropical variety is constant on a dense open set of
+    parameters, and freeness, reducedness and transversality of the initial degenerations are
+    open there); the non-vanishing conditions (S1), (NC), the A of LS_V, and ν < 1 with K-adic
+    simplicity; and (ND), a finite list of non-vanishing first-order coefficients.
+  * So each holds at K-generic α as soon as it holds for one member of the family.
+  * The choices of ξ₀ (irrational, or rational on q^⊥) and of the lattice rays are made after α
+    is fixed, as in `GENERAL_V.md` §6.
 * **For the conjecture.** Curve fibres (e = 1) are one stratum of A7. The strata e ≥ 2 outside the
   real-part regime remain open, and so do density at the degenerate charts. Nothing here proves
   Zilber's conjecture.
