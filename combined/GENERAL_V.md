@@ -39,6 +39,10 @@
   and G_j ∈ ℂ[y, s^{±1}]. The Φ_k cut out X; the G_j cut out the fibres.
   * Without (CI), everything below still produces exponential points of Z(Φ, G). They lie on
     those components whose closure at infinity contains the limit points named.
+  * *Update (`BOUNDARY_EAC.md` §8.2, Proposition C2).* This is now a theorem. Take V to be a
+    component of a generic complete intersection, and use V's own limit fibre
+    T₁^V(ξ₀) = {τ : ([iξ₀], τ) ∈ V̄}. At a point where (a) holds, the closure of Z(Φ, G) is
+    smooth, so the points produced lie on V. So (CI) is not a restriction.
 * **Real direction at infinity.** A vector ξ₀ ∈ ℝⁿ ∖ {0} with Φ_{k,top}(ξ₀) = 0 for all k. That
   is, iξ₀ lies in the asymptotic cone C_X of X. At such a ξ₀ put:
   * L := the e × n matrix with rows ∇Φ_{k,top}(ξ₀), and c := (Φ_{k,d_k−1}(ξ₀))_k;

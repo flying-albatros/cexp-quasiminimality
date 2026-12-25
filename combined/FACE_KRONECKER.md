@@ -50,6 +50,13 @@ with the fan lies on a lower-dimensional face, or is not isolated.
 
     On walls this is again the rank-1 rational case with an omitted value.
   * non-isolated contacts.
+  * *Closed as a mechanism (`BOUNDARY_EAC.md` §8).*
+    * FK's limit problem is A_X × in_τ(W), an affine space times the initial degeneration of W.
+      (b) and (E) together are exactly its rotundity, so non-isolated contacts at smooth points of
+      C are non-rotund limits.
+    * Every remaining case is a degenerate next-order limit: a singular contact, a non-rotund
+      limit, a non-reduced boundary, or a rigid coincidence. These are moved to A7 (chart
+      completeness).
 
   These mirror the residual (B₀) of products with a curve (`KRONECKER.md` Theorem P′).
 * **Numerics:** `num/fk_check.py`, output `num/fk_check.out`, §5.

@@ -18,6 +18,11 @@
   a non-degenerate end, and every condition on the real rank of Λ.
 * **What it does not give:** Zariski density in V of the resulting exponential points (A8), the
   non-product version of FK (K-adic charts), chart completeness (A7). See §6.3 for the residue.
+* **§8 closes A4 and A6 as mechanisms.**
+  * Their limit problems are "affine × variety", and non-degeneracy is rotundity. Condition (b),
+    the isolatedness of the contact, is part of it (Proposition C1).
+  * Theorem GK no longer needs (CI) (Proposition C2).
+  * The degenerate cases are moved to A7 (§8.4).
 
 ## 1. The boundary Kronecker problem
 
@@ -297,13 +302,14 @@ Theorem FK. ∎
      K-generic parameter does not exclude w* ∈ B by itself.
    * When the contact ζ₀, or the direction ξ₀, moves in a positive-dimensional family on which M
      stays constant, w* moves with it. The condition then fails only if w* stays inside B along
-     the family. Not analysed.
+     the family. ~~Not analysed.~~ *For families of real type such a persistent coincidence is
+     rigid (§8.3).*
 3. **A4 only:**
    * non-isolated contacts, where (b) fails;
    * components of Γ_τ along which (a) fails generically, when W is not schön;
    * non-products, where FK needs the K-adic charts of `FIBRE_FAN.md`.
 
-   **A6 only:** (CI), and non-reduced limit fibres.
+   **A6 only:** ~~(CI),~~ *(CI) is removed by Proposition C2 (§8.2);* non-reduced limit fibres.
 4. **Density in V** of the points of FK and GK (A8) is not addressed.
 
 So the two problems that `FACE_KRONECKER.md` §2d merged, degenerate contact (A4) and the uniform
@@ -323,3 +329,164 @@ data**. This is natural, since at infinity X looks like its tangent data, which 
   already exercise the analytic part (Theorems FK and GK).
 * *An independent check is advisable* of Lemma 4 and of the fibre argument in Proposition
   BR(c).
+
+## 8. Closing A4 and A6
+
+This section finishes A4 and A6 *as mechanisms*. Every case of these two steps either has a
+non-degenerate next-order limit, where exponential points exist by §§4–6, or has a degenerate
+one. The degenerate cases form one problem, "chart completeness", which is ROADMAP step A7, and
+they are moved there.
+
+### 8.1 Both limit problems are "affine × variety", and non-degeneracy is rotundity
+
+**The FK chart.** Fix a face τ of Trop(W) and a contact ζ₀ that is a smooth point of Z(Φ_top),
+so that L = DΦ_top(ζ₀) has rank m (notation of `FACE_KRONECKER.md` §1). Put:
+* A_X := {y ∈ ℂⁿ : Ly + c = 0}, an affine space of dimension k = n − m;
+* in_τ(W) := {u^{V_τ}γ^{E_τ} : u ∈ (ℂ^×)^{m−r}, γ ∈ Γ_τ}, the initial degeneration of W along
+  τ. It has dimension m and is invariant under the subtorus T_τ := exp(span_ℂ V_τ);
+* V_lim := A_X × in_τ(W) ⊆ ℂⁿ × (ℂ^×)ⁿ, of dimension n.
+
+> **Proposition C1.**
+> (i) The limit system of Theorem FK (its proof, step 2) is the equation for exponential points
+>     of V_lim, written as y′ = V_τŵ + E_τ(log γ + 2πiκ).
+> (ii) At a point of V_lim over γ ∈ (Γ_τ)_reg, the δ-map of V_lim is a submersion iff (b) holds
+>     and Λ∘dlog is injective on T_γΓ_τ. Hence V_lim is rotund iff (b) and (E) hold.
+> (iii) Assume (b). Dividing by span V_τ (additively) and by T_τ (multiplicatively) turns V_lim
+>     into the boundary data V_Γ of §3, for Γ = Γ_τ, Λ = ℓLE_τ and c′ = ℓc. Additive freeness of
+>     the quotient is (F).
+
+*Proof.*
+* **(i)** FK's limit system is L(V_τŵ + E_τ(log γ + 2πiδ)) + c = 0 with γ ∈ Γ_τ (its proof,
+  step 2). Since Λθ₀ = 0, δ may be replaced by κ. This says exactly that y′ ∈ A_X and
+  e^{y′} = e^{V_τŵ}γ^{E_τ} ∈ in_τ(W).
+* **(ii)**
+  * At s = u^{V_τ}γ^{E_τ}, dlog of the tangent space of in_τ(W) is
+    U := span V_τ ⊕ E_τ·dlog(T_γΓ_τ), of dimension m.
+  * The δ-map is a submersion iff ker L + U = ℂⁿ. Since dim ker L + dim U = k + m = n, this
+    means ker L ∩ U = 0, that is, L|_U injective.
+  * Suppose L|_U is injective. Then LV_τ is injective, which is (b). If Λv = 0 with
+    v ∈ dlog(T_γΓ_τ), then LE_τv = LV_τw for some w, and L(E_τv − V_τw) = 0 forces v = 0.
+  * Conversely, assume (b) and (E) at γ. If L(V_τw + E_τv) = 0, applying ℓ gives Λv = 0, so
+    v = 0, and then LV_τw = 0 gives w = 0.
+  * Lemma 3 (ii)–(iii) holds verbatim for any (affine space) × (variety). So rotundity is
+    generic submersivity of δ, and that is (b) together with (E) at a generic point.
+* **(iii)** Under (b), an affine z ∈ ℂ^{k+r} lies in the image of A_X iff some ŵ has
+  L(V_τŵ + E_τz) + c = 0. Since ℓ is a left inverse on a complement of range(LV_τ), this holds
+  iff Λz + c′ = 0. The rest is Lemma 2. ∎
+
+**The GK chart.** Fix a real direction ξ₀ at infinity that is a smooth point of C_X, so that
+L = (∇Φ_{k,top}(ξ₀))_k has rank e. With A_X(ξ₀) := {y : Ly + c = 0}, of dimension n − e, the limit
+system of Theorem GK (its proof, step 2) is the equation for exponential points of
+A_X(ξ₀) × T₁(ξ₀). Its rotundity is (E), by the same computation, and its additive freeness is
+(F).
+
+**Summary.**
+* In both charts, Theorems FK and GK lift a *non-degenerate* exponential point of the limit
+  problem to infinitely many exponential points of V.
+* By Theorem BG and Proposition BR, the limit problem has a non-degenerate exponential point iff
+  it is rotund, and either it is additively free or the coincidence value avoids B.
+* Condition (b), the isolatedness of the contact, is part of rotundity. So **non-isolated
+  contacts at smooth points of C are non-rotund limits**, not a separate case.
+
+### 8.2 Theorem GK without the complete-intersection hypothesis
+
+Let V be any irreducible variety of dimension n, with X := closure of π₁(V) of codimension e.
+* Choose Φ₁, …, Φ_e to be generic combinations of generators of I(X), and G_{e+1}, …, G_n to be
+  generic combinations of generators of I(V) in ℂ[y, s^{±1}].
+* Then V is an irreducible component of Z := Z(Φ, G), which satisfies (CI).
+* Define **V's own limit fibre** T₁^V(ξ₀) := {τ : ([iξ₀], τ) ∈ V̄}, where V̄ is the closure of V
+  in ℙⁿ × (ℂ^×)ⁿ. It does not depend on the choice of (Φ, G), and T₁^V(ξ₀) ⊆ T₁(ξ₀).
+
+> **Proposition C2.** Let ξ₀ be a smooth point of C_X, and let τ₀ ∈ T₁^V(ξ₀) be a point at which
+> condition (a) of Theorem GK holds for Z. Then all exponential points that Theorem GK produces
+> near ([iξ₀], τ₀) lie on V. So Theorem GK and Corollary GG hold for V with T₁(ξ₀) replaced by
+> an e-dimensional component of T₁^V(ξ₀), at whose generic point (a) holds.
+
+*Proof.*
+* Work in an affine chart of ℙⁿ at [iξ₀]: t = y₀/y_l and v_i = y_i/y_l, with ξ₀,l ≠ 0.
+  * The homogenised equations are Φ_k^h = Σ_j t^{d_k−j}Φ_{k,j}(v) and
+    G_j^h = Σ_i t^{D_j−i}G_{j,i}(v, s).
+  * At t = 0 they reduce to Φ_top(v) and G^top(v, s).
+* **The Jacobian with respect to (v, s) has rank n at (0, v₀, τ₀).**
+  * It is block triangular, since Φ does not involve s.
+  * The v-block has rank e. The gradients ∇Φ_{k,top}(ξ₀) have rank e, and by Euler they vanish
+    on ξ₀, so they keep rank e on the v-directions, which complement ℂξ₀.
+  * The s-block ∂_sG^top(ξ₀, τ₀) has rank n − e by (a).
+* So near this point the zero set of the homogenised equations is a connected complex manifold
+  M of dimension n.
+  * M is not contained in {t = 0}: the equations at t = 0 have the same rank, so M ∩ {t = 0}
+    has dimension n − 1.
+  * M ∩ {t ≠ 0} is connected and lies in Z, so it lies in a single irreducible component of Z.
+  * Hence near ([iξ₀], τ₀), the closure Z̄ equals M and equals the closure of one component.
+    Since ([iξ₀], τ₀) ∈ V̄, that component is V.
+* Theorem GK's points converge to ([iξ₀], τ₀) in ℙⁿ × (ℂ^×)ⁿ, so for large K they lie in
+  M ∩ {t ≠ 0} ⊆ V. ∎
+
+So (CI) is no longer a hypothesis of A6. It only fixes the bookkeeping: which components of the
+limit fibre belong to V.
+
+### 8.3 Coincidences along families
+
+Suppose the directions ξ₀ (or contacts ζ₀) move in a family of *real type*: there is an
+irreducible variety P such that the directions (or contacts) used contain a non-empty open piece
+of a totally real submanifold of P of real dimension dim_ℂ P. For instance, take the real points
+of P, when they are Zariski dense in P. Suppose also that the rational structure M stays
+constant over P, so χ is fixed and w*(ξ) = e^{−c′_M(ξ)}, with c′_M algebraic on P.
+
+> **Lemma AX.** Let P be an irreducible complex variety of dimension d, and let S ⊆ P_reg contain
+> a non-empty open piece of a totally real submanifold of real dimension d. Let
+> y = (y₁, …, y_s): P ⇢ ℂ^s be a rational map, regular near S. If y₁, …, y_s are ℚ-linearly
+> independent modulo ℂ as functions on P, then {(ξ, e^{y(ξ)}) : ξ ∈ S} is Zariski dense in
+> P × (ℂ^×)^s.
+
+*Proof.*
+* Let Q be a regular function on P × (ℂ^×)^s vanishing on that set.
+* **Q vanishes on the whole graph.** The function g(ξ) := Q(ξ, e^{y(ξ)}) is holomorphic on the
+  connected open set of P_reg where y is regular, and it vanishes on S. A holomorphic function
+  vanishing on an open piece of a totally real submanifold of maximal dimension vanishes
+  identically. So the graph {(ξ, e^{y(ξ)})} lies in Y := Z(Q).
+* Suppose, for a contradiction, that Q ≢ 0, so Y is a proper closed subset.
+* **A slice on which y is generically finite.** Let D be the dimension of the image of y. Take
+  P′ ⊆ P irreducible of dimension D, a generic complete intersection through a generic point.
+  * Then y|_{P′} is generically finite and dominant onto the closure of y(P).
+  * Y ∩ (P′ × (ℂ^×)^s) is still proper, because Y_ξ ≠ (ℂ^×)^s for generic ξ.
+  * The y_i stay ℚ-linearly independent modulo ℂ on P′. A relation Σq_iy_i = c on P′ would put
+    y(P′), which is dense in y(P), inside a hyperplane, so it would hold on P.
+* **Ax's theorem.** Apply Ax's theorem (*On Schanuel's conjectures*, Ann. Math. 93 (1971),
+  Thm 3) to the germs of the y_i at a generic point of P′, in D local coordinates. It gives
+  tr.deg_ℂ ℂ(y, e^y) ≥ s + D.
+  * Since tr.deg_ℂ ℂ(y) = D, it follows that tr.deg_{ℂ(y)} ℂ(y)(e^y) ≥ s.
+  * ℂ(P′) is algebraic over ℂ(y), so tr.deg_{ℂ(P′)} ℂ(P′)(e^y) ≥ s.
+  * But Q restricted to P′ is a non-trivial algebraic relation for e^y over ℂ(P′).
+    Contradiction. ∎
+
+* Apply Lemma AX with y := −c′_M. If the components of c′_M are ℚ-linearly independent modulo
+  constants on P, the points (ξ, w*(ξ)), for ξ in the family, are Zariski dense in
+  P × (ℂ^×)^s.
+* So they leave the proper closed set {(ξ, w) : w ∈ B(ξ)} on a Zariski-dense set of ξ. Here B(ξ)
+  depends algebraically on ξ, so this set is contained in a proper closed subset.
+* So a coincidence that persists along such a family is **rigid**: a ℚ-linear combination of
+  the coincidence data c′_M is constant on P.
+* This covers GK at a component of the real directions at infinity whose real points are
+  Zariski dense, and FK contact sets that are of real type in the above sense.
+
+### 8.4 What is moved to A7
+
+After §§4–8.3, a contact (A4) or real direction (A6) fails to produce exponential points only
+when its next-order limit problem is **degenerate** in one of these ways:
+1. the contact ζ₀, or the direction ξ₀, is a singular point of C_X. The next order is then
+   quadratic, not linear;
+2. the limit problem is not rotund: (b) or (E) fails at every point of every relevant component.
+   This includes non-isolated contacts at smooth points of C;
+3. the boundary variety Γ_τ, or the limit fibre T₁^V(ξ₀), is non-reduced or non-transverse along
+   the relevant component, so (a) fails generically;
+4. a rigid coincidence (§8.3), or a coincidence at an isolated contact or direction;
+5. for A6: real directions over which V has no e-dimensional boundary in ℙⁿ × (ℂ^×)ⁿ, because the
+   fibres escape to the toric boundary. These need mixed charts (real direction × toric face).
+
+Each item says that one asymptotic chart has a degenerate leading or next-order system. Whether
+some other chart is then non-degenerate is the question of **chart completeness**, step A7, which
+already contained non-regular ends, failures of TRI and identically vanishing leading systems.
+These items are moved there. **A4 and A6 are closed as mechanisms**: every non-degenerate face
+contact or real direction gives exponential points, conditional only on Gallinaro's
+Theorem 8.8. Density of these points is step A8.
