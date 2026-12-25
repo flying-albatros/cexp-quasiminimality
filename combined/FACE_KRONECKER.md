@@ -21,10 +21,16 @@ with the fan lies on a lower-dimensional face, or is not isolated.
   be co-compact, not dense. Suppose Λ has full real rank 2r, which is generic whenever τ carries
   contacts, and some end of Γ_τ is non-degenerate. Then FK applies with no coincidence condition,
   for rational contact sets as well.
+* **Corollary FK3 (real-rank-deficient Λ) [P].**
+  * In the fully real case, GENERAL_V's amoeba–plane Lemma H_e gives the solution, under its
+    transversality condition and isolatedness, exactly as for Corollary GK3.
+  * In mixed real rank, a local argument at one end works under a sign condition.
+* **Consequence: A4 and A6 are one problem.** What is left of degenerate contact is the open part
+  of the real case of Theorem GK (§2d).
 * **What is left of A4:**
-  * contacts where Λ has real rank < 2r. These need a "subspace lemma" generalising the line
-    lemma, open for r ≥ 2 (§2c). On walls the only residue is the rank-1 rational case with an
-    omitted value;
+  * mixed real rank without an end satisfying the sign condition; fully real Λ where Lemma H_e's
+    condition (i) or isolatedness fails; rational coincidences. On walls the only residue is the
+    rank-1 rational case with an omitted value;
   * contacts on faces of codimension r ≥ k;
   * non-isolated contacts.
 
@@ -205,6 +211,66 @@ set.
   For r ≥ 2 the analogous statement would be a "subspace lemma": h(Γ̃_τ) meets every translate of
   iS. It would have to come from the balancing of Trop(Γ_τ), presumably through a degree
   argument. It is open.
+
+### 2d. Real-rank-deficient Λ: the same problem as the real case of Theorem GK
+
+Let ρ_ℝ := dim_ℝ Λ(ℝ^{k+r}), with r ≤ ρ_ℝ ≤ 2r. The lower bound holds as soon as some ΛV_ρ is
+invertible. Put S := Λ(ℝ^{k+r}).
+* H is co-compact in S, so −2πiH is co-compact in the real subspace iS.
+* The real functionals vanishing on iS are z ↦ Im(bᵀz) with bᵀΛ = iβ for some real covector β.
+  Let G be a real (2r − ρ_ℝ) × (k + r) matrix whose rows span these β.
+* For such b, Im(bᵀh) = β·Log|γ| + Im(bᵀc′). So FK's condition h(γ̃) ∈ −2πiH splits in two:
+  * (1) an **amoeba condition**, G·Log|γ| = c″ for a fixed c″ ∈ ℝ^{2r−ρ_ℝ};
+  * (2) inside iS, hitting the co-compact coset −2πiH.
+
+> **Corollary FK3.** Assume (b), let W be schön, and let ρ_e be a maximal cone of
+> Trop(Γ_τ) with ΛV_{ρ_e} invertible.
+> * **(a) Fully real case, ρ_ℝ = r.** Then Λ = DG with D := ΛV_{ρ_e} ∈ GL_r(ℂ) and G := D⁻¹Λ
+>   real. Suppose Trop(Γ_τ) ∩ ker G = {0}, and Gℤ^{k+r} is dense in ℝ^r. Then some γ₀ ∈ Γ_τ has
+>   h(γ̃₀) ∈ −2πiH. If moreover γ̃₀ is isolated in its h-fibre, X × W has infinitely many
+>   exponential points.
+> * **(b) Mixed case, r < ρ_ℝ ≤ 2r, with an end sign condition.** Suppose GV_{ρ_e} maps onto
+>   ℝ^{2r−ρ_ℝ}, and its kernel meets the open negative orthant ℝ^r_{<0}. Then FK's hypothesis
+>   holds, with h étale at the solution. For ρ_ℝ = 2r, G is empty and this is Corollary FK2.
+
+*Proof.*
+* **(a)** S ⊇ ΛV_{ρ_e}(ℝ^r) = D(ℝ^r), and both have real dimension r, so S = D(ℝ^r). Hence
+  D⁻¹Λ maps ℝ^{k+r} into ℝ^r and is real.
+  * Then D⁻¹h = G log γ + D⁻¹c′. By density, H = D(ℝ^r), so the condition becomes
+    Re(D⁻¹h) = 0, that is, G·Log|γ| = −Re(D⁻¹c′).
+  * Lemma H_e (`GENERAL_V.md` §5) applies to Γ_τ ⊆ (ℂ^×)^{k+r} with E = ker G. Its condition (i)
+    is assumed. Its condition (ii) holds at ρ_e, because GV_{ρ_e} = D⁻¹ΛV_{ρ_e} is invertible.
+    So the amoeba of Γ_τ meets every translate of ker G.
+  * Isolatedness replaces étaleness in the Rouché step of Theorem FK, as in Corollary GK3.
+* **(b)** Near the end ρ_e, h = ΛV_{ρ_e}w + b₀ + O(|e^w|) with w = a + ib, a ≤ −R.
+  * Condition (1) becomes GV_{ρ_e}a = c‴ for a fixed c‴.
+  * Since GV_{ρ_e} is onto, this affine slice is non-empty. Since its kernel meets ℝ^r_{<0},
+    adding large multiples of a kernel vector in ℝ^r_{<0} moves solutions into {a ≤ −R}. The
+    resulting set contains arbitrarily large balls of the slice.
+  * As b ranges over ℝ^r, the values ΛV_{ρ_e}(a + ib) + b₀ fill a region of iS, of dimension
+    (ρ_ℝ − r) + r = ρ_ℝ. It contains arbitrarily large balls of iS, because ΛV_{ρ_e} is
+    injective.
+  * Such a ball meets the co-compact coset −2πiH. By Rouché, as in FK2, h takes that value near
+    the corresponding w, and is étale there. ∎
+
+**The rational fully real case.** If G is rational, (a) becomes a coincidence condition: a
+character map χ: Γ_τ → (ℂ^×)^r must hit a specific point. χ is dominant under (ii) (`GENERAL_V.md`
+§5, step 1), so this fails only on a proper Zariski-closed set of values. This is the analogue of
+Corollary K2.
+
+**The residue of A4 is the open part of A6.** Combining FK, FK′, FK1, FK2 and FK3, a degenerate
+contact fails to give exponential points only in one of these cases:
+* **mixed real rank**, r < ρ_ℝ < 2r, without an end satisfying the sign condition of FK3(b);
+* **fully real** Λ, where Lemma H_e's transversality condition (i) fails, or the isolatedness
+  needed for Rouché fails;
+* **rational coincidences**: a character map omits the required point;
+* **no non-degenerate end**, or a non-isolated contact.
+
+These are exactly the open items of `GENERAL_V.md` §5 for Theorem GK in the imaginary regime:
+mixed subgroups, failures of (i), the isolatedness (b′), and rational coincidences. There the
+variety is the limit fibre T₁(ξ₀). Here it is the boundary variety Γ_τ. So **degenerate contact
+(A4) and the uniform Kronecker lemma (A6) are one problem**: Kronecker density on a variety with
+mixed real and complex structure. Both should be attacked together.
 
 ## 3. What the dense condition means: contact sets
 
