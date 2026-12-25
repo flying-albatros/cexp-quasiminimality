@@ -207,9 +207,12 @@ residual case.
   or coincidence condition (Corollary EK).
 * Theorem E_V weakens D′_gen's hypothesis to dim Z_ℝ(Φ_d) ≤ n − 2. Corollary K_SV and
   Proposition E⁺_V cover multiple real factors.
-* Theorem PC_V assembles these under (CI) and a K-adic schön condition (TR). The residual case
-  (R) is a rational linear factor whose coincidence values are omitted at every crossing vertex;
-  it needs a K-adic version of Theorem LS⁺. Density is still open.
+* Theorem PC_V assembles these under (CI) and a K-adic regularity condition, which §7f of that note
+  weakens to (TR°), with no schön condition (Theorem TR°). The residual case (R) is a rational
+  linear factor whose coincidence values are omitted at every crossing vertex. Theorems KZ and
+  LS_V (§§7c–7d there) cover most of it, and a small residue is left.
+* Density holds at irrational directions (Theorem ZI_KK, Corollary ZC) and along rays satisfying
+  (ND) (Corollary RD_K). Rays failing (ND) and E⁺_V points are open.
 
 ## 5. The real case (e ≥ 2): an amoeba–plane lemma
 

@@ -29,8 +29,9 @@ the ROADMAP's chart-completeness list.
 * **Corollary K_SV and Proposition E⁺_V (multiple real factors) [P].** The singular Kronecker
   chart and Theorem E⁺ transfer. For E⁺_V the proof is a reduction to Theorem E⁺, and the one new
   point (the steepest edge does not see the logarithmic drift of the fibre) is checked.
-* **Theorem PC_V (assembly) [P].** Under (CI) and a K-adic schön condition (TR), every V with
-  curve fibres has exponential points, outside one residual case (R). In (R), Φ_d's only real
+* **Theorem PC_V (assembly) [P].** Under (CI) and a K-adic regularity condition (TR), every V
+  with curve fibres has exponential points, outside one residual case (R). §7f weakens (TR) to
+  (TR°), with no schön condition. In (R), Φ_d's only real
   factors with an (n − 1)-dimensional real zero set are rational linear forms with **constant**
   coincidence values, and every crossing is at vertices whose curves omit those values. Moving
   coincidence values are handled by Lemma K_V (transcendence via Ax), the transfer of Lemma K(ii).
@@ -39,11 +40,21 @@ the ROADMAP's chart-completeness list.
   * Theorem LS_V (§7d) [P] gives skeleton charts, where the y-dependence of the fibre enters at
     the same order as the X-equation as a coupling term. It is checked numerically, including the
     coupling.
-  * What is left of (R): zeros at kinks with value < 1 that are not K-adically simple, and the cancellation cases of
-    LS_V. For products, (R) is exactly
-  where Theorems LS⁺ and LS_S were needed. Its non-product version (a K-adic log-scale chart
-  along edges inside q^⊥) is open.
-* **Numerics** (§8; five examples, four scripts). For the edge charts there are two examples whose
+  * What is left of (R): zeros at kinks with value < 1 that are not K-adically simple, and the
+    cancellation cases of LS_V.
+  * For products, (R) is exactly where Theorems LS⁺ and LS_S were needed. Theorems KZ and LS_V
+    are their non-product versions.
+* **Theorem TR° (§7f) [P], new: the schön condition is removed.** (TR) is weakened to (TR°).
+  * The fibre equations may be replaced by any *admissible system*: a combination of G and
+    Φ − x whose transition matrix is invertible at the chart. This repairs bad generators and
+    coefficients that vanish identically on a component of C_X.
+  * The schön condition (iii) becomes a complete-intersection condition (iii°). Rouché's theorem
+    with local degrees replaces the inverse function theorem, so non-reduced and singular initial
+    degenerations are allowed. A double orbit gives two points per lattice point (Example F).
+  * Freeness becomes non-orthogonality to the lattice of the curve (Lemma X^U). What is left is
+    the case (NF), where the relevant factor of Φ_d is invariant under that lattice, and the
+    *coupled* cases, where no admissible system satisfies (iii°).
+* **Numerics** (§8; six examples, five scripts). For the edge charts there are two examples whose
   limit fibre T₁(ξ₀) is empty, so Theorem GK is blind. One has an irrational direction, the
   other a rational direction with an omitted coincidence value. For **every** lattice point
   tested (612 runs, K up to 10⁸) the exponential point is where Corollary EK puts it. The
@@ -68,8 +79,9 @@ the ROADMAP's chart-completeness list.
   o-minimality of ℝ_{an,exp}) and Ax's theorem (Lemma A_K) give density whenever some ray
   satisfies a non-degeneracy condition (ND). Theorem ZI_KK extends to e ≥ 2.
 * **Not claimed.** Density at rays failing (ND) and at E⁺_V points; the degenerate leftovers of
-  (R); V failing (CI) or (TR). Nothing here is machine-checked, and it needs an independent
-  check.
+  (R°); V failing (CI), or (TR°) for every admissible system, or in case (NF) (§7f); density at
+  initial components of multiplicity ≥ 2. Nothing here is machine-checked, and it needs an
+  independent check.
 
 ---
 
@@ -133,6 +145,9 @@ Fundamental Theorem 3.2.3 and the Structure Theorem 3.3.5). Let 𝒞 be an irred
   only uses it at generic points, in the sense made precise in each statement.
 * Along an unbounded edge, (iii) gives an isolated solution of KGER's K-adic initial system.
   This is the tropical regularity condition TRI of `FIBRE_FAN.md` §4 at that ray.
+* §7f weakens (TR) to (TR°). The equations may be replaced by an admissible system, (iii) by a
+  complete-intersection condition, and freeness by non-orthogonality (Lemma X^U). All results of
+  §§2–7e hold under (TR°), with the changes listed in Theorem TR°.
 
 ## 2. Theorem GKK: the K-adic Kronecker chart
 
@@ -208,8 +223,10 @@ replaces s = τ.
   step. ∎
 
 *Remarks.*
-* The exponential points of an edge chart are indexed by **all** lattice points of a cylinder
-  around ℝ₊ξ₀. Kronecker charts use only a relatively dense but thin subset (step 3), and need
+* The exponential points of an edge chart lie over **all** lattice points of a cylinder around
+  ℝ₊ξ₀. Lattice points that differ by a multiple of w carry the same point (replacing p by p + jw
+  shifts log λ by −2πij), so the distinct points are indexed by the classes modulo ℤw. Kronecker
+  charts use only a relatively dense but thin subset (step 3), and need
   (c).
 * At a point a in the relative interior of an edge of Trop(𝒞) with direction w, Γ_a contains
   in_a(𝒞), a union of w-orbits (F3). (TR)(iii) gives (a) along them.
@@ -946,11 +963,271 @@ A ray that fails (ND) lies in a proper weakly special subvariety {μ·y = c, s^�
 μ·y = 2πiμ·p₀ + log s^μ on 𝒟 when μ·r = 0. This is an aligned resonance in the sense of
 Theorem ZR. A rational direction is degenerate for density only if all its rays fail (ND).
 
+## 7f. Removing the schön condition: Rouché charts and admissible systems
+
+Condition (TR)(iii) is about the given equations G_j, and it fails in simple examples. In
+Example F of §8 an initial degeneration is a double orbit. There no choice of generators makes it
+transversal: along a double orbit the differentials of the elements of the initial ideal span
+only an (n − 2)-dimensional space. Two observations remove the condition.
+* The charts need only **isolated** zeros of their limit systems. Rouché's theorem then replaces
+  the inverse function theorem, and zeros count with multiplicity. For this the initial forms
+  only have to cut out the initial degenerations as a complete intersection.
+* The fibre equations may be replaced by any **admissible system**: a combination of G and
+  Φ − x whose transition matrix is invertible at the chart. This repairs a bad choice of
+  generators, and coefficients that vanish identically on a component of C_X.
+
+**Admissible systems.**
+* An admissible system at ζ₀ is F = AG + B·(Φ − x), with A ∈ M_{n−1}(ℂ[y, s^{±1}]),
+  B ∈ ℂ[y, s^{±1}]^{n−1}, and det A = κs^βh(y), where κ ∈ ℂ^×, β ∈ ℤⁿ and h⁰(ζ₀) ≠ 0 (h⁰ is
+  the top-degree form of h). G itself is admissible.
+* Every F_j vanishes on V. Conversely, where Φ(y) = x and h(y) ≠ 0, F = 0 implies G = 0.
+* The charts work in the region y = Kζ₀ + O(log K), where h(y) = K^{deg h}(h⁰(ζ₀) + o(1)) ≠ 0. So
+  every solution of (Φ − x, F) that they produce lies on V.
+* The K-adic fibre 𝒱^F_{ζ₀}, the initial forms L_j^{F,(a)}, the sets Γ^F_a(ζ₀) and the
+  initial degenerations are defined from F as in §1. Below they are written without the F.
+
+> **(TR°) at ζ₀, for an admissible F.**
+> (i) The top-degree forms of the non-zero coefficients of the F_j (as polynomials in y) do not
+> vanish at ζ₀.
+> (ii°) 𝒱^F_{ζ₀} has an irreducible component 𝒞 of dimension 1. Let U = U(𝒞) ⊆ ℤⁿ be the
+> smallest saturated sublattice such that 𝒞 lies in a coset of the subtorus T_U.
+> (iii°) For every a ∈ Trop(𝒞), Γ_a(ζ₀) has dimension 1 at every point of in_a(𝒞).
+
+* (TR) for G is (TR°) for F = G with U = ℤⁿ. Condition (iii) implies (iii°): where n − 1
+  differentials are independent, Γ_a is a smooth curve.
+* Every irreducible component of Γ_a has dimension ≥ 1, since Γ_a is cut out by n − 1 equations
+  in n variables. So (iii°) says that the L_j^{(a)} form a complete intersection along in_a(𝒞).
+  Then every irreducible component of in_a(𝒞) is a component of Γ_a.
+* (iii°) allows non-reduced initial degenerations (multiple orbits, as in Example F), singular
+  vertex curves (nodes, cusps, tangencies), and components of in_a(𝒞) that meet each other or
+  other components of Γ_a.
+* For a component Γ of Γ_a write m_Γ for its multiplicity in the scheme Γ_a: the length of the
+  local ring at its generic point. (iii) at one point of Γ forces m_Γ = 1.
+* Call a component C of Γ_a **flat** if ℓ·dlog t vanishes identically on C, so that ℓ·log t is
+  locally constant on C.
+
+> **Lemma X^U (crossing for non-free curves).** Let 𝒞 ⊆ (𝕂^×)ⁿ be an irreducible curve with
+> lattice U as in (ii°), and let r ∈ ℝⁿ be non-zero on U_ℝ. Then the conclusions of Lemma X hold.
+
+*Proof.* Write 𝒞 = t₁𝒞′ with t₁ ∈ (𝕂^×)ⁿ and 𝒞′ ⊆ T_U. By minimality of U, 𝒞′ is free in
+T_U ≅ (𝕂^×)^{rk U}. So Trop(𝒞) = b + Trop(𝒞′) with b := −val(t₁), and by (F4) in T_U the
+unbounded directions of Trop(𝒞′) ⊆ U_ℝ span U_ℝ and sum to 0 with multiplicities. Hence r takes
+both signs on them, and φ(a) = r·a is unbounded above and below on Trop(𝒞). The rest of the
+proof of Lemma X does not use freeness. ∎
+
+* For a free 𝒞, U = ℤⁿ and this is Lemma X.
+* U is locally constant at generic ξ₀. If r = ℓ_ℝ ∝ ∇S(ξ₀) vanishes on U for all ξ₀ in an open
+  set 𝒰 of Z_ℝ(S), then ∂_uS vanishes on Z(S), so ∂_uS ≡ 0 for all u ∈ U: S is invariant under
+  translation by U_ℂ.
+* The same holds for the choice of v in Theorem E_V and in Proposition E⁺_V. The unbounded
+  directions of Trop(𝒞) span U_ℝ, so one of them has ∂_vR ≢ 0 unless R is U_ℂ-invariant.
+* Call this case **(NF)**: the relevant factor of Φ_d is invariant under U_ℂ. Then r·a is
+  constant on Trop(𝒞). If the constant is non-zero there is no K-adic chart at these directions.
+  For example s₁ = y₂ with S = y₁ gives Trop(𝒞) ⊆ {a₁ = 1}. There Re y₁ = log|y₂| ≈ log K, so
+  S(y)T(y) ≫ K^{d−1} ≍ Φ_{d−1}(y), the X-equation cannot hold, and V has no exponential points
+  tending to infinity in a generic real direction of Z(S).
+
+> **Lemma IS (isolated zeros).** Assume (iii°) at a. Let t₀ ∈ in_a(𝒞), κ := ℓ·L₀ for a logarithm
+> L₀ of t₀, and N(t) := (ℓ·log t − κ, L^{(a)}(ζ₀, t)) near t₀, with the branch of log near L₀.
+>   (1) t₀ is an isolated zero of N iff no flat component of Γ_a passes through t₀.
+>   (2) Suppose t₀ is a smooth point of Γ_red for a component Γ, lies on no other component of
+>       Γ_a, and d(ℓ·log t) does not vanish on T_{t₀}Γ_red. Then the local degree of N at t₀ is m_Γ.
+
+*Proof.*
+* **(1)** Near t₀ the zeros of N are the points of Γ_a with ℓ·log t = κ, and Γ_a is a curve
+  there by (iii°). On an irreducible curve germ, a holomorphic function is either constant or has
+  an isolated zero.
+* **(2)** The local degree of a holomorphic germ with an isolated zero is dim_ℂ O_{ℂⁿ,t₀}/(N). Here
+  this is length(A/fA), with A := O_{ℂⁿ,t₀}/(L_j^{(a)}) and f := ℓ·log t − κ.
+  * A is a 1-dimensional complete intersection, hence Cohen–Macaulay. So length(A/fA) is the
+    multiplicity e(f; A).
+  * By the associativity formula, e(f; A) = Σ_𝔭 length(A_𝔭)·e(f; A/𝔭) over the minimal primes 𝔭.
+  * Here there is one minimal prime, the germ of Γ_red. Its term is m_Γ·1, since f restricts to a
+    coordinate on the smooth germ. ∎
+
+For e ≥ 2 the same holds with ℓ·log t replaced by L·log t ∈ ℂ^e. In (1), t₀ must be an isolated
+point of the fibre of L·log t on every component of Γ_a through t₀. In (2), L∘dlog must be an
+isomorphism on T_{t₀}Γ_red.
+
+> **Theorem TR° (Rouché charts) [P].** Let F be admissible, and assume (TR°) for F wherever a
+> statement of §§2–7e assumes (TR) (or (TR)(i)). Take 𝒞, Trop(𝒞), in_a(𝒞) and Γ_a from F.
+> Then the following hold.
+>   (1) **Theorem GKK** holds with (a) and (b) replaced by (b′) alone.
+>   (2) **Corollary EK.** Let O ⊆ in_a(𝒞) be a w-orbit with ℓ·w ≠ 0, and put
+>       t(g) := t₀λ(g)^w, with log λ(g) = −(ℓ·L₀ + c + 2πig)/(ℓ·w). Let E_O ⊆ O be the finite
+>       set of points of O on flat components of Γ_a. For every r, ε > 0 there is K₁ such that
+>       every lattice point p with K ≥ K₁, |δ| ≤ r and dist(t(ℓ·δ), E_O) ≥ ε carries an
+>       exponential point y = 2πip + a·log K + log t(ℓ·δ) + o(1).
+>       * If t(ℓ·δ) lies on no other component of Γ_a, there are m_O such points near
+>         K^a t(ℓ·δ), counted with multiplicity.
+>       * If E_O = ∅, the condition on t(ℓ·δ) is void, and every lattice point with |δ| ≤ r
+>         carries a point.
+>   (3) **Corollary VK.** Let Γ be a component of in_a(𝒞) with a puncture of direction w,
+>       ℓ·w ≠ 0. Part (1) of VK holds with (a)–(c) replaced by (b′) and (c). In part (2), (b′)
+>       and (c) hold at every t₀ ∈ Γ with s^q(t₀) = e^{−c/μ} that lies on no flat component
+>       of Γ_a.
+>   (4) **Theorems KC, K_SV, E_V, Proposition E⁺_V, Lemma K_V and Theorem PC_V** hold with these
+>       changes.
+>       * Freeness is replaced by: ℓ_ℝ, resp. ℓ′, is non-zero on U (KC, K_SV), and the factor R,
+>         resp. S, is not U_ℂ-invariant (E_V, E⁺_V).
+>       * The transverse case gives the lattice points of (2).
+>       * (R) is replaced by (R°): in its second bullet, s^q may also take the value e^{w*} at
+>         points of flat components of Γ_a.
+>       * Theorem PC_V excludes (NF) as well as (R°).
+>   (5) **e ≥ 2.** Replace (iii°) by: Γ_a(ζ₀) has dimension e at every point of in_a(𝒞).
+>       * Theorem GKK_e holds under (b′).
+>       * Corollary EK_e and Theorem KC_e hold for the lattice points with dist(t(Lδ), E_O) ≥ ε,
+>         where E_O := O ∩ (the other components of Γ_a) is a proper closed subset of O, and
+>         t(g) ∈ O is the zero of L·log t + c + 2πig.
+>       * Corollary GG_K holds for every e-dimensional component T of in_a(𝒞), with (a) dropped.
+>   (6) **Density.**
+>       * Theorem ZI_KK and Corollary ZC (1)–(2) hold if the component Γ used has m_Γ = 1.
+>       * ZC (3) needs the zero given by TRI to be non-degenerate.
+>       * Lemmas RR_K and A_K and Corollary RD_K hold for the charts of (2), applied to an
+>         irreducible component of the K-adic ray curve.
+>   (7) **Theorems KZ and LS_V** hold under (TR°) together with (TR)(iii) at their chart: at
+>       (a_z, t_z) for KZ, and along E near a* for LS_V.
+
+*Proof.*
+* **Rouché with isolated zeros.** Let t₀ be an isolated zero of N(·; g₀). Choose ρ > 0 such that
+  B̄ := B̄(t₀, ρ) contains no other zero, and put m := min_{∂B}|N(·; g₀)| > 0.
+  * Let |g − g₀| < m/(4π), and let N′ be holomorphic with sup_{B̄}|N′ − N(·; g)| < m/4.
+  * Then |N′ − N(·; g₀)| < m on ∂B, so by Rouché's theorem in n variables N′ has as many zeros in
+    B, counted with multiplicity, as N(·; g₀). That is its local degree, which is ≥ 1.
+* **(1)** In the proof of Theorem GKK, (a) and (b) are used only in step 2, to make the Jacobian
+  invertible. In step 4 apply the previous point with g₀ = g*, g = ℓ·δ and N′ = N_K. Step 3
+  is unchanged. The solutions lie on V by admissibility.
+* **(2)**
+  * Let t(g) ∉ E_O. On O, ℓ·log t = ℓ·L₀ + (ℓ·w)log λ is non-constant, and the other components
+    through t(g) are not flat. So Lemma IS(1) makes t(g) an isolated zero of N(·; g).
+  * The set of g = ℓ·δ with |δ| ≤ r and dist(t(g), E_O) ≥ ε is compact. Finitely many of the
+    Rouché balls above cover it, and give a common K₁.
+  * The count is Lemma IS(2), since d(ℓ·log t) restricts to (ℓ·w)dλ/λ ≠ 0 on O.
+  * E_O is finite, because O meets each of the finitely many other components of Γ_a in a
+    finite set.
+* **(3)**
+  * In VK(1), replace "non-critical" by "not a lift of one of the finitely many points of Γ that
+    lie on another component of Γ_a". Their h-values form a countable set, so an admissible
+    point avoiding them exists. At such a point Γ_a = Γ near t₀, and h is non-constant on Γ. So
+    (b′) holds by Lemma IS(1).
+  * VK(2) is Lemma IS(1) directly, since s^q is non-constant on Γ and so Γ is not flat.
+* **(4)**
+  * These proofs use freeness only through Lemma X and through the choice of an unbounded edge
+    with ∂_vR ≢ 0. Both are covered by Lemma X^U and the remark after it.
+  * They use (TR)(iii) only through Corollaries EK and VK, and through zeros of K-adic initial
+    systems along unbounded edges: TRI in Theorem E_V, and the zero τ̂₀ in Proposition E⁺_V.
+  * At a point a far out on an unbounded edge, write s = u^vτ^E. Then L_j^{(a)} is a monomial in
+    u times the initial form in τ used by KGER, so Γ_a = ℂ^×_u × {τ : L^{(v)}(ζ, τ) = 0}. Hence
+    (iii°) there says that the KGER system has isolated zeros. That is TRI, which is all that
+    Theorem E_V uses.
+  * In E⁺_V, the joint limit system (E_ξ̂(σ), L̂(ζ̂, τ̂)) is block diagonal with an isolated
+    zero, and its local degree is the product of the two local degrees. So the Rouché step
+    applies.
+  * Uniformity in ξ̂ over a compact subset of 𝒪 follows from the stability of the local degree
+    and compactness, as in (2).
+  * Lemma K_V and Theorem PC_V use (TR) only through these statements. The change in (R) is the
+    exception in (3).
+* **(5)** Use the same arguments with L in place of ℓ.
+  * On O = t₀T_U, L·log t = L·L₀ + Lu with u ∈ U ⊗ ℂ, and L|_{U⊗ℂ} is invertible. So each g has
+    exactly one zero on O, and outside E_O it is isolated in Γ_a.
+  * For GG_K, apply Theorem BG of `BOUNDARY_EAC.md` with Z ⊇ the union of the singular locus of
+    T_red, the other components of Γ_a, and the locus where (b) fails on T_red. It gives t₀
+    with (b) on T_red and (c), and (b′) follows from Lemma IS(1).
+* **(6)**
+  * If m_Γ = 1, the complete intersection Γ_a is reduced at the generic point of Γ. By the
+    Jacobian criterion, (a) holds on a dense open subset of Γ, which is all that Theorem ZI_KK
+    uses.
+  * For the ray lemma, let the local degree be m. For complex 𝔪 in a sector, the solutions form
+    an analytic curve, finite of degree m over the sector.
+  * For real 𝔪 → ∞, this curve is a finite union of graphs of definable functions, by cell
+    decomposition in ℝ_{an,exp}. On each graph, G vanishes at all large integers. So G vanishes
+    on a half-line, and hence on the irreducible component that contains the graph.
+  * Lemma A_K is then applied to that component.
+* **(7)** The proofs of KZ (step 2) and LS_V (the orbit coordinate Λ) use transversality only at
+  their chart. Everything else is (4). ∎
+
+*Remarks.*
+* **Lattice points versus points.** In Corollary EK and in (2), lattice points that differ by a
+  multiple of w carry the same points. Replacing p by p + jw shifts log λ by −2πij, which cancels
+  2πijw. So the distinct points of an edge chart are indexed by the lattice points modulo ℤw.
+  Likewise, in EK_e they are indexed modulo U. Example F confirms this.
+* **Multiplicity and depth.** In Example F, m_O = 2, and the two points over each lattice point
+  are distinct. They separate at depth 1/4: in the annulus coordinate μ̂ := K^{1/4}(s₁ − 1) the
+  fibre is t = (1 + K^{−1/4}μ̂, ζ₂μ̂², ζ₂ζ₃μ̂²), a double cover of the orbit. Rouché sees only their
+  sum. Density at such a chart (m_Γ ≥ 2) needs the annulus coordinate, that is, a
+  parametrisation from the skeleton of 𝒞 rather than from Γ_a. This is not done here.
+
+**Examples of admissible systems.**
+* **Bad generators.** n = 3, G₂ = s₁ + s₂ + 1, G₃ = y₁²(s₁ + s₂ + 1) + s₃ − y₂, so V is free and
+  s₃ = y₂ on V.
+  * 𝒞 = {s₁ + s₂ + 1 = 0, s₃ = Kζ₂}, so every a ∈ Trop(𝒞) has a₃ = 1. There the y₁²-terms of G₃
+    have order ≥ 2 and s₃ − y₂ has order 1, so L₃^{(a)} = ζ₁²L₂^{(a)}. Hence Γ_a is a surface, and
+    (iii°) fails for G at every a and every ζ₀.
+  * F := (G₂, G₃ − y₁²G₂) = (G₂, s₃ − y₂) has det A = 1. It satisfies (i), (iii), and (ii°) with
+    U = ⟨e₁, e₂⟩, so (TR°) holds.
+* **A coefficient vanishing on a component of C_X.** Let m = 1, so Φ_d = ST, and suppose
+  c_{j,α} = Sh + c′ with deg c′ < D_{j,α}.
+  * Then (TR)(i) fails for G at every ζ₀ ∈ Z(S).
+  * Since ST ≡ x − Φ_{<d} modulo Φ − x, put F_j := TG_j − hs^α(Φ − x), and F_k := G_k for k ≠ j.
+  * This system is admissible wherever T(ζ₀) ≠ 0, with det A = T. Its s^α-coefficient is
+    Tc′ − h(Φ_{<d} − x), of degree D_{j,α} − 1 + deg T. Its top-degree form at ζ₀ is
+    T(ζ₀)c′_{D−1}(ζ₀) − h⁰(ζ₀)Φ_{d−1}(ζ₀), which is generically non-zero.
+  * This is the effective size of the coefficient on X. There
+    S(y) = K^{deg S−1}(−Φ_{d−1}(ζ₀)/T(ζ₀) + O(log K/K)), so c_{j,α}(y) has order K^{D−1}, not
+    K^D. The K-adic fibre of G misses this term; that of F has it.
+* **A combination vanishing on C_X.** n = 3, Φ_d = y₁² − y₂², G₂ = y₁(s₁ + s₂) + y₂ and
+  G₃ = y₂(s₁ + s₂) + y₁ + s₃.
+  * At ζ₀ on the component ζ₁ = ζ₂, 𝒱^G_{ζ₀} = {s₁ + s₂ + 1 = 0, s₃ = 0} has no point in the
+    torus, so (TR)(ii) fails.
+  * F₃ := y₂G₂ − y₁G₃ + (Φ − x) = Φ_{<2}(y) − x − y₁s₃ has det A = −y₁. It gives the K-adic
+    curve {s₁ + s₂ + 1 = 0, s₃ = Φ₁(ζ₀)/ζ₁}, provided Φ₁(ζ₀) ≠ 0.
+  * This curve is not free: U = ⟨e₁, e₂⟩. The factor S = y₁ − y₂ is non-zero on U, so Lemma X^U
+    gives the crossing.
+
+**Remark (what the K-adic data are; a sketch, not used above).**
+* Let 𝕃 be the function field of X near "y = Kζ₀ + Z" over 𝕂: 𝕂(Z₁, …, Z_n) modulo
+  Φ(Kζ₀ + Z) = x, with the valuation that extends val and has v(Z_i) = 0.
+  * Its residue field is ℂ(H) with H := {ℓ·Z + c = 0}, since the normalised X-equation reduces to
+    ℓ·Z + c.
+  * Let 𝒱^X be the fibre of V over 𝕃. Its tropicalisation and initial degenerations involve no
+    choice of equations.
+* Suppose F is admissible and satisfies (i) and (iii°) at a.
+  * Over 𝕃, Φ − x = 0, and det A is a unit near the chart, so F and G generate the same ideal
+    there.
+  * A sequence whose initial forms are a complete intersection is a standard basis, by the usual
+    lifting of Koszul syzygies. So near in_a(𝒞), in_a(𝒱^X) is cut out by the L_j^{F,(a)}.
+  * Hence the data that the charts use are those of 𝒱^X, whichever admissible system is used. In
+    particular they are defined over ℂ: they do not move along H.
+* So when the initial degenerations of 𝒱^X move along H, no admissible system satisfies (i) and
+  (iii°).
+  * The X-equation then enters the fibre at leading order. That is the mechanism of the coupling
+    term 𝔩 of Theorem LS_V.
+  * These **coupled** cases are not treated here.
+* The localisation that the standard-basis step needs is not written out.
+
+**What §7f leaves.**
+* (iii°) failing for every admissible system. This includes the coupled cases above, and
+  cancellations that would need transition matrices with coefficients in 𝕂 rather than in
+  ℂ[y, s^{±1}].
+* (NF): the relevant factor of Φ_d is U_ℂ-invariant.
+* Coefficients whose leading term on X depends on the point of H after all cancellations. For
+  example, if the effective coefficient T(ζ)c′_{D−1}(ζ) − h⁰(ζ)Φ_{d−1}(ζ) of the second example
+  vanishes identically on Z(S), the next order involves terms such as ∇h⁰(ζ₀)·Z and
+  ∇T(ζ₀)·Z, which are not multiples of ℓ·Z. This is a coupled case. (Φ_{d−1} ≡ 0 on Z(S) alone is
+  harmless: then S(y) = K^{deg S−2}(−Φ_{d−2}(ζ₀)/T(ζ₀) + o(1)) on X, and the same repair works one
+  order lower.)
+* Density at components with m_Γ ≥ 2, and Corollary ZC(3) when the TRI zero is degenerate.
+* (TR)(iii) at the chart point of Theorems KZ and LS_V. This is part of the residue of (R).
+* **Status.** [P]. The new ingredients are standard: multivariable Rouché with local degrees, the
+  associativity formula for Cohen–Macaulay rings, and Lemma X^U, which is the proof of Lemma X
+  inside T_U. The double-orbit mechanism is checked numerically in Example F of §8.
+
 ## 8. Numerical checks
 
 Scripts in `num/`, each with its `.out`: `curve_fibres_check.py` (Examples A, B: edge charts),
 `kadic_cell_check.py` (Example C: cell charts, e = 2), `kz_check.py` (Example D: zero chart),
-and `lsv_check.py` (Example E: skeleton chart with coupling).
+`lsv_check.py` (Example E: skeleton chart with coupling), and `nonschon_check.py` (Example F:
+Rouché edge chart at a non-schön point, §7f).
 
 Both examples have n = 3 and d = 2, and neither is a product. In both the top-degree limit fibre
 T₁(ξ₀) is empty, so Theorem GK says nothing.
@@ -1057,6 +1334,27 @@ the mechanism only, so n = 2.
   comparable to the log log K and O(1) terms up to very large K, so the pure asymptotic formula
   is not yet accurate, although the scaling was already visible.
 
+**Example F (non-schön edge, Theorem TR°(2); `num/nonschon_check.py`, output `.out`).**
+* n = 3, Φ = S + φ·y + c₀ with S = y₁² − 1.5y₂² + 0.5y₃², and ξ₀ = (1, 1, 1), so ℓ = (2, −3, 1).
+* G₂ = y₂(s₁ − 1)² − s₂ and G₃ = s₃ − y₃s₂ − 1. The fibre over y is the rational curve
+  μ ↦ (1 + μ, y₂μ², 1 + y₃y₂μ²).
+* Trop(𝒞) has the vertices (0, −1, 0) and (0, 1, 2), joined by an edge of direction w = (0, 1, 1)
+  and weight 2, on which s₁ = 1 + μ with 0 < val μ < 1.
+  * In the interior of that edge the initial form of G₂ is ζ₂(t₁ − 1)². So in_a(𝒞) is the orbit
+    {t₁ = 1, t₃ = ζ₃t₂} with multiplicity 2, and (TR)(iii) fails.
+  * (iii°) holds: Γ_a is that orbit, and E_O = ∅.
+* ℓ^⊥ crosses the edge transversally at a = (0, 1/2, 3/2), with ℓ·w = −2. Theorem TR°(2) predicts
+  m_O = 2 points over every lattice point near Kξ₀.
+* In the annulus coordinate μ̂ := K^{1/4}(s₁ − 1) the limit equation ℓ·(2πiδ + log t) + c = 0
+  fixes μ̂², and the two points are ±μ̂, with t = (1 + K^{−1/4}μ̂, ζ₂μ̂², ζ₂ζ₃μ̂²). So the predicted
+  error is O(K^{−1/4}).
+* **Result.** For K₀ = 10², 10³, 10⁴, 10⁶, 10⁸ and the 27 lattice points of round(K₀ξ₀) + {−1, 0, 1}³,
+  Newton at 50 digits from each of the two predicted points converges, with relative residuals
+  ≤ 10⁻⁴⁰. The two sheets are distinct at every lattice point.
+  * K^{1/4}·(maximal deviation) is 1.69, 1.15, 1.04, 1.014, 1.012, so the error is ≍ K^{−1/4}.
+  * The 27 lattice points fall into 15 classes modulo w, and there are exactly 30 distinct
+    points, two per class. Lattice points that differ by a multiple of w carry the same points.
+
 **What the check does and does not show.** It confirms the edge mechanism: there is a solution
 over every lattice point, at the K-adic position, with the predicted error rates, in two cases
 where the limit fibre is empty. It does not test vertex charts other than a = 0, which are
@@ -1065,7 +1363,8 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
 
 ## 9. What this settles, and what is left
 
-* **Settled at paper level.** Existence for V with curve fibres under (CI) and (TR), outside (R).
+* **Settled at paper level.** Existence for V with curve fibres under (CI) and (TR°) for some
+  admissible system (§7f), outside (R°) and (NF).
   * Lemma D still organises the cases, because it concerns X alone.
   * What changes is the role of the fibre. The single curve W becomes the K-adic tropical curve
     of the fibre together with its initial degenerations.
@@ -1075,9 +1374,14 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
   * What is left of (R) after Theorems KZ and LS_V (§7d): zeros at kinks with
     value < 1 that are not K-adically simple, and the cancellation cases of LS_V (A = 0
     with the coupling non-constant, or S₁ = 𝔩₀), where the next order decides.
-  * Degenerate K-adic data: (TR) failing at generic points, for example non-free 𝒞, non-schön
-    initial degenerations, or a coefficient c⁰_{j,α} vanishing identically on a component of
-    C_X.
+  * Degenerate K-adic data after §7f.
+    * (iii°) failing for every admissible system: the coupled cases, where the initial
+      degenerations of the fibre over X move along H.
+    * (NF), and coefficients whose leading term on X still moves along H.
+    * Non-schön initial degenerations, bad generators, non-free 𝒞 outside (NF), and
+      coefficients vanishing on a component of C_X are handled by Theorem TR°.
+  * Density at initial components of multiplicity ≥ 2, which needs the annulus coordinate of
+    the skeleton (§7f, remark after Theorem TR°).
   * Zariski density where every ray fails (ND), and at E⁺_V points.
     * Irrational directions are done (Theorem ZI_KK, Corollary ZC).
     * Rational directions are done for rays satisfying (ND) (Corollary RD_K, §7e).
@@ -1086,10 +1390,10 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
   conditions (i) and (ii), and complex X outside the dense case of Corollary EK_e(2).
 * **Transfer to Bays–Kirby's setting** (as in `GENERAL_V.md` §6 and `END_ROUCHE_GENERAL.md` §5).
   Bays–Kirby need exponential points at K-generic parameters α of K-definable families V_α.
-  * The hypotheses used here are Zariski-open or constructible in (α, ξ₀): (CI); (TR) (the
-    combinatorial type of the K-adic tropical variety is constant on a dense open set of
-    parameters, and freeness, reducedness and transversality of the initial degenerations are
-    open there); the non-vanishing conditions (S1), (NC), the A of LS_V, and ν < 1 with K-adic
+  * The hypotheses used here are Zariski-open or constructible in (α, ξ₀): (CI); (TR°) for an
+    admissible system depending polynomially on α (the combinatorial type of the K-adic tropical
+    variety is constant on a dense open set of parameters, and the lattice U, the dimension of
+    Γ_a along in_a(𝒞) and the non-vanishing of det A are constructible there); the non-vanishing conditions (S1), (NC), the A of LS_V, and ν < 1 with K-adic
     simplicity; and (ND), a finite list of non-vanishing first-order coefficients.
   * So each holds at K-generic α as soon as it holds for one member of the family.
   * The choices of ξ₀ (irrational, or rational on q^⊥) and of the lattice rays are made after α
