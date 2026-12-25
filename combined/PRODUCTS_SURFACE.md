@@ -1,4 +1,4 @@
-# Products with a surface: what the charts give, and log-scale charts at a boundary curve and its corners
+# Products with a surface: what the charts give, and log-scale charts at a boundary curve, its corners, and for two rational characters
 
 **Status.**
 * **Surfaces are not settled.** This note is the first step past curves (`PRODUCTS_CURVE.md`).
@@ -30,6 +30,16 @@
   * `num/corner_check.py` checks it for n = 3 and n = 4 to K = 10³⁰.
   * What stays open is the case D·D < 0 with the sign condition failing at every corner. That is
     the 2-dimensional form of the orthant condition of Theorem E_m.
+* **Two rational characters (s = 2)** (§4b). When the row space at ξ₀ is rational and the
+  coincidence value is omitted, the omitted point is the image of a boundary point or of a
+  boundary curve.
+  * **Theorem BC₂ [P], new.** Under generic transversality conditions, every bounded sheet gives
+    exponential points converging to that boundary point, at rate (log K)^e/K. There is no
+    Kronecker condition and no sign condition: two characters give two smallness conditions,
+    where one character gave one smallness condition and one real-part condition.
+  * In the rigid case, where C contains the rational plane, e = 0. `num/s2_check.py` checks a
+    point coincidence at a generic boundary point, one at a corner, and a curve coincidence, to
+    K = 10²⁰.
 * **Literature.** For n = 3, X is a curve and dim π₁(V) = 1. That is the range of Mantova–Masser
   (without vertical projections). The new range is n ≥ 4, where 2 ≤ dim π₁(V) = n − 2 ≤ n − 1.
 * Nothing here is machine-checked, and it needs an independent check.
@@ -300,6 +310,105 @@ Put ζ := λ/λ′ and Λ := k − k′ζ.
   take over.
 * Deciding when some chart works is the remaining global question (§6).
 
+### 4b. Two rational characters (s = 2): boundary charts
+
+Now let the row space of L(ξ₀) be rational, at a smooth real point ξ₀ of C with (E). It is
+spanned by q₁, q₂ ∈ ℤⁿ, a basis of its intersection with ℤⁿ (s = 2).
+
+**Setting.**
+* *Rows.* Row-reduce to q_i·Z + c_i + (2πiK)^{−1}N_i(Z) + O(|Z|³/K²) for i = 1, 2.
+* *The character and the coincidence value.* Put χ := (s^{q₁}, s^{q₂}): W → (ℂ^×)². It is
+  dominant, by (E) (Proposition BR(a)). Put w* := (e^{−c₁}, e^{−c₂}).
+* *Sheets.* They are the lattice points of the affine lattice Λ := {p : q_i·p = −j_i} with
+  |p − Kξ₀| bounded. Its real span contains ξ₀, because q_i·ξ₀ = 0 by Euler.
+* *If w* ∈ χ(W)*, this is Corollary GG, with no condition on the sheet.
+* *So assume w* is omitted.*
+  * Resolve the indeterminacy of χ at finitely many boundary points of W̄. This only adds
+    boundary curves. Then χ̄: W̄ → (ℙ¹)² is proper and dominant, hence surjective, and
+    χ̄^{−1}(w*) is a nonempty set of boundary points.
+  * Take P in it, and put f := log(χ/w*) near P, componentwise with f(P) = 0. Then f is
+    holomorphic near P in W̄, and f^{−1}(0) ∩ W = ∅.
+
+> **Lemma P (local form).** χ is holomorphic and non-vanishing near P. So every boundary curve D
+> through P has q₁·v_ρ = q₂·v_ρ = 0. On the coincidence branch (p ∈ Λ, with branches fixed so
+> that q_i·log h(P) − 2πij_i = −c_i), q_i·Z + c_i = f_i.
+
+*Proof.* The order of χ_i along D is q_i·v_ρ, and it is 0 because χ_i(P) ∈ ℂ^×. Since
+q_i·V = 0, q_i·Z = q_i·log h. ∎
+
+So the chart equations are
+**f(x) + (2πiK)^{−1}N(Z) + O(|Z|³/K²) = 0**, with Z = 2πiδ + V·L + log h(x).
+* Here x = (u, γ) at a generic point P of a boundary curve D, and V = v_ρ, L = log u.
+* Or x = (u₁, u₂) at a regular corner, with V = (v_ρ, v_{ρ′}) and L = (log u₁, log u₂).
+
+**The frozen next-order term.**
+* Put N^♮(L) := N(2πiδ + V·L + log h(P)). It is a polynomial of degree e ≤ 2 in L.
+* At a corner, evaluate it along L₁ = L₂ =: L, which is where the solutions below lie.
+* Let ν ∈ ℂ² ∖ {0} be the coefficient of L^e, assuming N^♮ ≢ 0. As K → ∞ the target
+  t := −(2πiK)^{−1}N^♮ has size ≍ (log K)^e/K and direction tending to [ν].
+
+> **Theorem BC₂ (boundary charts for s = 2).** Assume s = 2 at ξ₀, (E), w* omitted, and
+> N^♮ ≢ 0.
+> * **(a) Point coincidence.** Suppose P is an isolated point of f^{−1}(0), lying at a generic
+>   point of a boundary curve D or at a regular corner D ∩ D′, and f is étale at P. Suppose
+>   ν is not tangent at 0 to f(D) (nor to f(D′), at a corner). At a corner, suppose also that
+>   both components of Df(P)^{−1}ν are non-zero.
+> * **(b) Curve coincidence.** Suppose χ ≡ w* on a boundary curve D, so that
+>   f = u^k(κ(γ) + O(u)) with κ = (κ₁, κ₂) ≢ 0. Suppose the map [κ]: D → ℙ¹ is non-constant, and
+>   that there is γ₁ ∈ D, not a corner, at which [κ] takes the value [ν] with non-zero derivative.
+>
+> Then X × W has infinitely many exponential points y_K, for **every** sheet p ∈ Λ with
+> |p − Kξ₀| bounded and K large.
+> * In (a), e^{y_K} → P, with |u| (resp. |u₁|, |u₂|) ≍ (log K)^e/K.
+> * In (b), e^{y_K} → (0, γ₁) ∈ D, with |u|^k ≍ (log K)^e/K.
+> * No Kronecker condition and no sign condition is needed.
+
+*Proof.*
+1. **Leading order.**
+   * *(a)* f is a local biholomorphism, so x = f^{−1}(t) is defined for small t, with
+     x − P = Df(P)^{−1}t + O(|t|²). The u-component vanishes only for t on f(D). Since ν is not
+     tangent to f(D), for t → 0 near the direction ν it stays ≍ |t|. At a corner, both
+     components stay ≍ |t| by the last hypothesis, so L₁ − L₂ = O(1), as assumed in the
+     definition of N^♮.
+   * *(b)* The equation u^k(κ(γ) + O(u)) = t splits into [κ(γ)] = [t] + O(|u|) and u^k = t₁/κ₁(γ)
+     (or t₂/κ₂(γ)). The first is solved near γ₁ by the hypothesis, and the second has k roots.
+2. **The fixed point.**
+   * t depends on L, and L = log u ≈ log|t| + O(1) ≍ −log K.
+   * On a polydisc around the predicted point, of relative radius ϱ, L varies by O(ϱ). So N^♮
+     varies by a relative O(ϱ/log K) when e ≥ 1, and not at all when e = 0.
+   * The difference N(Z) − N^♮(L) is O((x − P)·(1 + |L|)²), and the remainder is
+     O(|Z|³/K²) = O((log K)³/K²). Relative to |t| both are o(1).
+   * On the boundary of the polydisc, |f(x) − f(x⁰)| ≳ ϱ|t| in (a) and ≳ ϱ|t| in (b) (k-th
+     roots and simple [κ]-preimages being separated).
+   * So Rouché for maps ℂ² → ℂ² gives a zero for every large K, as in LS₂ step 2 and LS₂c.
+3. **No condition on the sheet.** δ enters only through N^♮, and only at order ≤ 1 in δ for
+   bounded δ. So every bounded sheet gives a point. ∎
+
+> **Remark (the rigid case).** Suppose C contains the rational plane Π := (q₁, q₂)^⊥ near ξ₀.
+> This is exactly the case where s = 2 persists along the real points of C near ξ₀, and then
+> F_i ∈ (q₁·y, q₂·y). Write c(ξ) for the coincidence data at ξ ∈ Π.
+> * Then ½Vᵀ∇²F_i(ξ₀)V = 0, and the coefficient of L in the reduced N^♮ is ∂_V c(ξ₀).
+> * So if w* is the same for every ξ ∈ Π, the case in which the omission persists along Π, then
+>   N^♮ = n is a constant vector, e = 0, and the points reach P like 1/K, with no logarithm at
+>   leading order.
+> * Otherwise w*(ξ) moves, and for generic ξ it is omitted only if w*(Π_ℝ) lies on a curve of
+>   omitted values.
+
+*Proof of the remark.*
+* F_i vanishes on Π, so its Hessian vanishes on Π × Π.
+* For v ∈ Π, ∂_v∇F_i(ξ₀) lies in span(q₁, q₂), so the term ½Zᵀ∇²F_iZ is linear in the
+  Π-component of Z, with coefficient read off at q_i·Z = −c_i.
+* Differentiating the defining identity Φ_{i,d_i−1} = A_i·c₁ + B_i·c₂ along v ∈ Π (with
+  F_i = (q₁·y)A_i + (q₂·y)B_i) gives the L-coefficient (M∂_vc)_i before reduction, and ∂_vc
+  after. ∎
+
+*Example and check.* `num/s2_check.py` (§5) covers the rigid case with
+Φ_i = (y₁ + c₀₁)A_i + (y₂ + c₀₂)B_i + α_iy₁ + β_iy₂ + k_i in ℂ⁴, where the equations are exact
+at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surfaces W:
+* a point coincidence at a generic boundary point, where the omitted set χ(D) is a curve;
+* a point coincidence at a corner;
+* a curve coincidence.
+
 ## 5. Numerical check (`num/ls2_check.py`, output `num/ls2_check.out`)
 
 * **Setting.** n = 4, and X = {Φ₁ = x₁, Φ₂ = x₂} with top forms F₁ = μy₁y₂ + Q₁(y₁, y₃, y₄) and
@@ -338,13 +447,30 @@ Put ζ := λ/λ′ and Λ := k − k′ζ.
     O(1/log K) lag.
   * The leading prediction holds to 10⁻²¹. Residuals are ≈ 10⁻⁶⁹ relative to K².
 
+**Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
+* **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
+* **The three surfaces**, in each of which χ = (s₁, s₂) omits w*:
+  * (P) s = (w₁(1 + at₁ + bt₂), w₂(1 + ct₁ + dt₂), t₁(1 + et₂), g₀ + t₂): a point coincidence at
+    the generic boundary point t = 0 of D = {t₁ = 0}, where χ(D) is a curve of omitted values;
+  * (C) the same with s₄ = t₂(g₀ + t₁): a point coincidence at a corner;
+  * (D) s = (w₁(1 + t₁(a + bt₂)), w₂(1 + t₁(c + dt₂)), t₁(1 + et₂), g₀ + t₂): a curve coincidence.
+* **Results.** For K = 10, …, 10²⁰ and two different sheets, the exact 2 × 2 system has a
+  solution for every K.
+  * K·t₁ and K·t₂ converge, in (P) and (C) to the values predicted by f = −M⁻¹n/(2πiK). In (D),
+    K·t₁ converges and t₂ → γ₁, the point of D with [κ(γ₁)] = [ν].
+  * The relative deviation from the prediction is ≈ 0.15·log K/K, down to 7·10⁻²⁰ at K = 10²⁰.
+    This is the size of the cross terms f·A(Z) with |Z| ≍ log K.
+  * Residuals are ≤ 10⁻⁵³ relative to K.
+
 ## 6. What is left for surfaces
 
 * **(S1)** The degenerate real-part contacts listed in §2.
 * **(S2a)** Rational coincidences that remain open:
   * case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
     (possible only if D·D < 0, Corollary BC);
-  * s = 2, where χ maps to (ℂ^×)² and the omitted set can be a curve;
+  * ~~s = 2, where χ maps to (ℂ^×)² and the omitted set can be a curve~~ *Done generically:*
+    Theorem BC₂ (§4b). Left inside s = 2: f not étale at a point coincidence; ν tangent to f(D);
+    [κ] constant on D (this includes unequal orders k₁ ≠ k₂); and N^♮ ≡ 0;
   * w* ∈ B ∖ (omitted values), where the fibre problem degenerates;
   * failure of (ν), where the cancellation argument of Theorem LS⁺ should apply.
 * **(S2b), (S2c)** (E) failing at every smooth real point, and real points that are all
