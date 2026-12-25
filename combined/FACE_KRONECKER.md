@@ -377,6 +377,9 @@ is generic along a contact set of positive dimension.
 Non-products need the K-adic charts of `FIBRE_FAN.md` in place of the exponential family. That
 case is not written out.
 
+*Density.* For products, the exponential points of Theorem FK are Zariski dense in X × W whenever
+Im ζ₀ has ℚ-linearly independent coordinates (`DENSITY_IRRATIONAL.md`, Theorem ZI).
+
 ## 5. Numerical check (`num/fk_check.py`, output `num/fk_check.out`)
 
 **The example.**

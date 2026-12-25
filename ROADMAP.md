@@ -58,6 +58,11 @@ an outside specialist.
         rotundity, and (CI) is dropped.
       * The leftover cases are degenerate next-order limits, merged into chart completeness
         (A7), which is now the only open existence step of route A.
+  * *Density (`combined/DENSITY_IRRATIONAL.md`, Theorem ZI):* exponential points are Zariski
+    dense at every non-degenerate chart whose direction has ℚ-linearly independent imaginary
+    part. This covers real directions of any V (complex X included), face contacts and
+    maximal-cone contacts. Resonant directions of real type are covered by Theorem Z_GK. Open:
+    other resonant directions, and non-products in the real-part regime.
 * **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
   *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
   [P]. A specialist's check of `LEMMA_G.md` §4 is still advisable.
@@ -520,6 +525,18 @@ to the non-constant function h. ∎
       it holds wherever E_m applies.
     * Still open: density for non-products (GER), in the imaginary regime with dim W ≥ 2, and
       for non-reduced top forms.
+  * *New, `combined/DENSITY_IRRATIONAL.md` [P]:* **Theorem ZI.**
+    * At a non-degenerate chart whose direction has ℚ-linearly independent imaginary part, the
+      exponential points are Zariski dense. This holds for real directions of any V, face
+      contacts and maximal-cone contacts.
+    * Mechanism: parametrise V near infinity by ε = 1/K. Irrationality makes the twists
+      e^{i·Im ζ₀/ε} dense in the compact torus, so the exponential points accumulate on a
+      maximal totally real submanifold of the limit problem. The ε-coefficients of a vanishing
+      polynomial then vanish identically.
+    * This settles density in the imaginary regime with dim W ≥ 2, and for FK points, at
+      irrational directions.
+    * **Theorem Z_GK** handles rational real directions of real type, via Lemma AX.
+    * Still open: resonant directions outside Z_GK, and non-products in the real-part regime.
 * **Transfer to Bays–Kirby [P].**
   * At a K-generic parameter, every Zariski-open condition above holds as soon as it holds on
     the generic fibre. These are: regularity of the end, isolatedness of the root, and the
@@ -588,7 +605,7 @@ the others are new mathematics.
 | A5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | ~~[C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem~~ **Existence done after the review, [P]** (`combined/FIBRE_FAN.md`). The fibre fan is Trop of the generic fibre, and Theorem W applies to it as it stands. The mechanism needs K-adic boundary coordinates (Theorem KGER). Theorem G_V gives exponential points for a.e. A, assuming (CI) and TRI. *Left:* density for non-products (face case: Lindemann–Weierstrass with logarithms); Lemma O for the fibre fan; dropping (CI); TRI failures (these belong with A7) |
 | A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V; *after the review, also the residue of degenerate contact (A4)* | ~~[C]~~ **[P] for existence outside two residues, conditional on Gallinaro's Theorem 8.8** (`combined/BOUNDARY_EAC.md`). *Post-review:* the residue of A4 is the same problem, with the limit fibre T₁ replaced by the boundary variety W̄ ∩ O_τ (`FACE_KRONECKER.md` §2d). ~~Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter~~ *Newer:* the problem is exponential-algebraic closedness for ker Λ × Γ, a linear space times a variety. Theorem BG settles it when Λ∘dlog is étale somewhere on Γ (equivalent to rotundity) and the row space of Λ contains no rational vector (additive freeness). Proposition BR reduces a rational row space to one coincidence condition for a dominant character map. Mixed real/complex L, non-transverse cases and GK3's isolatedness are no longer obstacles. ~~*Left [C]:* non-rotund boundary data ((E) fails on every component), coincidence values in the exceptional set, and (for GK) the hypothesis (CI)~~ **Closed as a mechanism** (`BOUNDARY_EAC.md` §8). The hypothesis (CI) is removed (Proposition C2). Coincidences persisting along a real-type family of directions are rigid (Lemma AX). The degenerate cases, namely singular directions, non-rotund limits, non-reduced limit fibres, rigid coincidences, and real directions over which V has no boundary (mixed real/toric charts), **are moved to A7** |
 | A7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G (B2, B7). Rotundity should supply non-degeneracy in some chart *After `BOUNDARY_EAC.md` §8.4, A7 also contains the degenerate next-order limits left by A4 and A6:* (1) singular contacts or real directions; (2) non-rotund limit problems, including non-isolated contacts; (3) non-reduced or non-transverse boundary varieties and limit fibres; (4) rigid coincidences, and coincidences at isolated contacts; (5) real directions where V has no e-dimensional boundary (mixed real/toric charts). **A7 is now the only open existence step of route A**, apart from A5's TRI and density (A8) |
-| A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves (Theorem Z_E). [C] for dim W ≥ 2. *Review, REVIEW.md #A7:* the proof of Proposition Z, the general density claim, fails for ends of dimension m ≥ 1, so this is open, not just unwritten. Extend Theorem Z_E to E_m, using the exponential closeness of the points to an algebraic family rather than a count of limit directions. *Raised in priority by the review:* without it, Theorem G gives existence but not the density that Bays–Kirby need. **Done for products after the review, [P]:** Theorem Z_m (`combined/DENSITY_EM.md`), when X is free and the top forms are generically reduced. *Left:* an independent check; non-products (GER), where the approximants are exponential-algebraic; the imaginary regime with dim W ≥ 2; non-reduced top forms |
+| A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves (Theorem Z_E). [C] for dim W ≥ 2. *Review, REVIEW.md #A7:* the proof of Proposition Z, the general density claim, fails for ends of dimension m ≥ 1, so this is open, not just unwritten. Extend Theorem Z_E to E_m, using the exponential closeness of the points to an algebraic family rather than a count of limit directions. *Raised in priority by the review:* without it, Theorem G gives existence but not the density that Bays–Kirby need. **Done for products after the review, [P]:** Theorem Z_m (`combined/DENSITY_EM.md`), when X is free and the top forms are generically reduced. *Left:* an independent check; non-products (GER), where the approximants are exponential-algebraic; the imaginary regime with dim W ≥ 2; non-reduced top forms *After `DENSITY_IRRATIONAL.md`* [P]: **Theorem ZI** gives Zariski density at every non-degenerate chart whose direction has ℚ-linearly independent imaginary part. The charts are real directions (any V, any e, complex X included), face contacts (products) and maximal-cone contacts. **Theorem Z_GK** covers resonant real directions of real type with non-rigid coincidences. *Left:* resonant isolated or rational directions outside Z_GK (Ax's theorem should extend ZI there), non-products in the real-part regime (K-adic charts, log ε terms), and degenerate charts (A7) |
 | A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each (A3 is now [P]), and Bays–Kirby Thm 11.6 concludes. *Post-review status of the pieces:* existence in the real-part regime is reduced to A6 (via FK) and A7 (TRI, regularity, non-isolated contacts). Density is proved for products at maximal-cone ends (Z_m). Density is open for non-products, for face points (FK) and for Kronecker points with fibres of dimension ≥ 2. *After `BOUNDARY_EAC.md`:* the Kronecker part of A4 and A6 is settled for existence, up to non-rotund boundary data and rational coincidences. So existence comes down to these two boundary residues and A7 (non-regular ends, non-isolated contacts, TRI). Density (A8) for FK/GK points and for non-products is now the larger gap. *After §8 of that note:* A4 and A6 are closed as mechanisms, and their degenerate leftovers are part of A7. So existence comes down to A7 alone (with A5's TRI), and density (A8) is the other open piece |
 
 ### 7.2 Route B: no escape
@@ -673,6 +690,14 @@ mechanisms, and their degenerate cases are merged into A7. The remaining order:
 2. **density (A8)**;
 3. **chart completeness (A7)**, the single remaining existence problem of route A;
 4. route B.
+
+*Update:* density is done at irrational directions (Theorem ZI, `DENSITY_IRRATIONAL.md`). What is
+left of A8 is resonant directions and non-products. The order is now:
+1. independent checks of BG/BR, C1/C2/AX and ZI/Z_GK;
+2. the resonant case of density, via Ax's theorem (`DENSITY_IRRATIONAL.md` §5, item 1);
+3. chart completeness (A7);
+4. the non-product K-adic charts, for existence (TRI) and density;
+5. route B.
 
 ### 7.4 What a counterexample would need
 
@@ -791,6 +816,7 @@ of log, or an injection ℂ² → ℂ.
 | Non-products in the real-part regime: Theorem KGER (K-adic End–Rouché), Theorem G_V | `combined/FIBRE_FAN.md` |
 | Degenerate contact on lower faces: Theorem FK, Corollary FK′ (dense case) | `combined/FACE_KRONECKER.md` |
 | Boundary Kronecker problems as EAC for "linear × variety": Theorem BG, Proposition BR, Corollaries FG (for FK) and GG (for GK), via Gallinaro's Theorem 8.8 | `combined/BOUNDARY_EAC.md` |
+| Zariski density at irrational directions (Theorem ZI) and at rational real directions of real type (Theorem Z_GK) | `combined/DENSITY_IRRATIONAL.md` |
 | Bridge, Reduction Lemma | `combined/BRIDGE.md`, `lean/Combined/` |
 | WACP | `proof_side/` (`N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md`, `PINNING.md`, `NGEQ3.md`) |
 | Fragments, refutation attempts | `proof_side/PROOF_ATTEMPT.md`, `disproof_side/` |

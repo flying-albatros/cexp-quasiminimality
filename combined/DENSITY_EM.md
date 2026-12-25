@@ -12,6 +12,11 @@ This note proves that the exponential points produced by Theorem E_m (`END_ROUCH
   and a generically reduced cone at infinity without real points, X × W has Zariski-dense
   exponential points for almost every linear position of X.
 * **Numerics:** `num/density_check.py`, output in `num/density_check.out`; see §8.
+* *Update (`DENSITY_IRRATIONAL.md`, Theorem ZI).* When Im ζ₀ has ℚ-linearly independent
+  coordinates, the same conclusion follows from a shorter argument. That argument needs neither
+  freeness of X nor the frequency-separation and Lindemann–Weierstrass steps, and it extends to
+  face contacts (Theorem FK) and to real directions (Theorem GK). Theorem Z_m remains the result
+  for resonant ζ₀.
 * Written once and checked once, by the same author. It needs an independent check.
 
 **What it means for the route.** Theorem Z_m needs only Theorem E_m's hypotheses plus:

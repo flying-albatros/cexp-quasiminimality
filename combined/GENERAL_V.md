@@ -152,9 +152,14 @@ n − 1 ≥ 2e (recall Lξ₀ = 0). For complex (non-real) X this is the generic
 So: **for V with dim π₁(V) ≥ (n + 1)/2 whose X has a real direction at infinity with
 non-degenerate data, exponential points exist.**
 
-Zariski density in the dense case is **not** proved. The limit-set argument gives only
+~~Zariski density in the dense case is **not** proved. The limit-set argument gives only
 dimension (n − 2e − 1) + e < n − 1 when C_X has few real points. A second-order version of the
-argument of `KRONECKER.md` Theorem Z_E is the natural tool; I have not carried it out.
+argument of `KRONECKER.md` Theorem Z_E is the natural tool; I have not carried it out.~~
+*Update (`DENSITY_IRRATIONAL.md`, Theorem ZI).* Zariski density holds at any real direction ξ₀
+whose coordinates are ℚ-linearly independent, given (a) and (E) at a generic point of a component
+of V's limit fibre. That covers complex X. The argument replaces the limit-set count with an
+expansion in ε = 1/K, whose coefficients vanish on a maximal totally real submanifold of the
+limit problem.
 
 ## 4. No real directions at infinity: the exponential scale (e = 1)
 
