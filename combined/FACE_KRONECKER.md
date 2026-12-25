@@ -488,6 +488,16 @@ at maximal cones. Theorem FK then transfers in the way Theorem GK did (Theorem G
      LV_τ and (∂_tL^{(v′)}, dh).
 3. **Kronecker** as in step 3 of FK, using Λθ₀ = 0. **Rouché** as in step 4. ∎
 
+> **Corollary FK_V(2) (dense case, any weight).** If Λ: ℝ^{k+r} → ℂ^r is onto and Λℤ^{k+r} is
+> dense in ℂ^r (the case of Corollary FK′), the conclusion of Theorem FK_V holds for every
+> v′ ∈ ℝ^{k+r}, without Λv′ = 0. Then κ_K lies near Kθ₀ + b·log K, where b ∈ ℝ^{k+r} is any
+> solution of Λ(v′ + 2πib) = 0.
+
+*Proof.* Write κ = Kθ₀ + b·log K + δ′. The ℓ-component of the X-equation becomes
+Λ·log t + c′ + 2πiΛδ′, because Λ(v′ + 2πib) = 0. In the dense case, Λ(ℤ^{k+r} − s̃) is dense in
+ℂ^r for every shift s̃, so step 3 of FK works along the shifted sequence Kθ₀ + b·log K. The
+remaining steps are unchanged, since |η| = O(log K). ∎
+
 > **Corollary FK_V-cell.** If Γ^{(v′)} contains an r-dimensional orbit of the subtorus T_U along
 > which the L_j^{(v′)} are transversal, and Λ restricted to U ⊗ ℂ is invertible, then every
 > κ ∈ ℤ^{k+r} with |κ − Kθ₀| ≤ R carries an exponential point. No Kronecker condition is
