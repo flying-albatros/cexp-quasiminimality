@@ -23,7 +23,7 @@ Appendix B maps this document to them.
   * The newest step, Lemma T, needs an independent check.
   * Products with a curve are settled outside explicit residual cases (§5).
 * **Route B (no escape).** WACP for two unknowns is reduced to three unrefereed steps (§8).
-* §7 lists what is missing for a full proof, in order.
+* §7 lists what is missing for a full proof, route by route, with an order of attack.
 
 ---
 
@@ -397,26 +397,52 @@ to the non-constant function h. ∎
 
 ## 7. The next steps to a full proof
 
+Either route alone proves the conjecture. Steps marked "verification" check existing paper proofs;
+the others are new mathematics.
+
+### 7.1 Route A: existence
+
 | # | Step | What it settles | Status and approach |
 |---|---|---|---|
-| 1 | **Check Lemma T** and its sheetwise use (§4.4) | Weak RI for every fan with k ≤ n/2, hence Theorem G for every schön W | [P*]. A local computation plus a dimension count. The cheapest high-value item |
-| 2 | **Referee the engine**: Theorem E/GER, Lemma W⇒I, Proposition C | The existence mechanism of route A | [P]. Short proofs: Rouché, transversality, finite maps |
-| 3 | **Weak RI for n/2 < k ≤ n − 2** | Products in the real-part regime with dim X > n/2 | [C]. Redo the exceptional-set count of Lemma T for 2k > n. Done for k = n − 1 (Theorem RB) and generic complete intersections (Theorem MA) |
-| 4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G |
-| 5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | [C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem |
-| 6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V | [C]. Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter |
-| 7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G. Rotundity should supply non-degeneracy in some chart |
-| 8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves. Extend Theorem Z_E to E_m by the same argument |
-| 9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. Steps 3–8 give dense exponential points in each, and Bays–Kirby Thm 11.6 concludes |
+| A1 | **Check Lemma T** and its sheetwise use (§4.4). *Verification* | Weak RI for every fan with k ≤ n/2, hence Theorem G for every schön W | [P*]. A local computation plus a dimension count. The cheapest high-value item |
+| A2 | **Referee the engine**: Theorem E/GER, Lemma W⇒I, Proposition C. *Verification* | The existence mechanism of route A | [P]. Short proofs: Rouché, transversality, finite maps |
+| A3 | **Weak RI for n/2 < k ≤ n − 2** | Products in the real-part regime with dim X > n/2 | [C]. Redo the exceptional-set count of Lemma T for 2k > n. Done for k = n − 1 (Theorem RB) and generic complete intersections (Theorem MA) |
+| A4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G |
+| A5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | [C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem |
+| A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V | [C]. Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter |
+| A7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G (B2, B7). Rotundity should supply non-degeneracy in some chart |
+| A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves. Extend Theorem Z_E to E_m by the same argument |
+| A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each, and Bays–Kirby Thm 11.6 concludes |
 
-**Route B in parallel** (§8):
-1. Referee the N = 2 chain.
-2. Prove the Cluster Speed Hypothesis and Property 1 for N ≥ 3.
+### 7.2 Route B: no escape
 
-Lemma G and chart completeness (step 7) are one asymptotic analysis, used on one side for no
-escape and on the other for existence.
+| # | Step | What it settles | Status and approach |
+|---|---|---|---|
+| B1 | **Referee Property 1** (`N2_WACP.md` Steps 1–3). *Verification* | The arithmetic half of WACP_2 | [P], the least checked part of the N = 2 chain. Check it against the exact form of Wilkie's (A)/(B) lemma and his genericity notions (LD = D̃; λ(r) ecl-generic). Also check the choice of t* with prescribed residues in the ultrapower, and the ε-lemma (T7) |
+| B2 | **Referee Lemma G** (`LEMMA_G.md`). *Verification* | Uniform monomial asymptotics at x = ∞ | [P]. Is every region near infinity covered by the sector, transition and wall charts, uniformly in t? Do finitely many walls and excluded points suffice? Also check Kummer covers with parameters and meromorphy at the boundary (`LEMMA_G.md` §8) |
+| B3 | **Finish the cancellation analysis** of the Speed Lemma (`BADPOINT.md` §3). *Verification* | The Speed Lemma, hence WACP_2 | [P]. Show that 𝔡F cancels only in the rational case (c), including wall interactions through the k/x correction, and write out the β = 1 residue case. A second, independent pass through the case analysis is the cheapest check |
+| B4 | **Reconcile with Wilkie's valuation picture** | Closes a possible blind spot of the speed method | [C]. Show that "immediate" approaches (rank 1, residue td 0) show up only as stays near excluded points (`BADPOINT.md` §7, question 3) |
+| B5 | **WACP_2 in Wilkie's form** | Lets Wilkie's Theorem 2 use WACP_2, not only the Bridge | [C]. Two exponential unknowns plus one polynomial unknown (the J-trick), and no singular limit J → 0 with W bounded at a generic endpoint (`N2_WACP.md` §5). The surface analysis should be unchanged: the polynomial unknown is algebraic over (W, E) |
+| B6 | **Special convergence for N ≥ 3** | The arithmetic inputs for N ≥ 3 | [C]. The ε-trick fails for N ≥ 3. Proposed replacement (`NGEQ3.md` §5(A)): turn a convergent combination into a restricted-analytic relation. This needs WACP for mixed systems 𝒮(N, m), in the quantitative "potential" form QWACP (`NGEQ3.md` §7.1) |
+| B7 | **Cluster Speed Hypothesis** (`PINNING.md` §6) | The analytic half of WACP_N | [C]. Needs Lemma G_N (toroidal asymptotics in N dimensions) and three parts. (i) A Speed Lemma one level down, for cluster centres, from the residue formula on the boundary of the cluster polydisc. (ii) Membership changes: their O(ε/‖W‖) jumps must be summable or confined to annuli. (iii) Bounded nesting depth, from bounded multiplicity at generic parameters |
+| B8 | **Reduction Lemma, staged case** (`BRIDGE.md` §4) | The Bridge for several quantified variables | [C]. Needed only on the direct Bridge route. Wilkie's Theorems 1–3 avoid it, given WACP for all N |
+| B9 | **Assembly** | Quasiminimality | [lit]. Wilkie: WACP_N for every N, in the J-trick form of B5, implies quasiminimality |
 
-**What a counterexample would need.**
+### 7.3 Order of attack
+
+1. **Verification first:** A1, A2 and B1–B3. They are cheap and decisive.
+   * A1 makes weak RI a theorem for k ≤ n/2.
+   * B1–B3 make WACP_2 a theorem. Through the Bridge, WACP_2 gives the one-variable fragment of
+     exponential complexity ≤ 1.
+2. **Then the new mathematics.**
+   * Route A has more open items, A3–A8, but each extends a mechanism that already works.
+   * Route B's core, B6–B7, is a single hard problem: speed control on degenerate strata for
+     N ≥ 3.
+3. **One investment serves both routes:** the asymptotic charts at infinity. They are Lemma G_N
+   on route B (B2, B7) and chart completeness on route A (A7).
+
+### 7.4 What a counterexample would need
+
 * If quasiminimality fails, then uncountably many free rotund V have exponential points that are
   not Zariski dense (Bays–Kirby). The converse is not known.
 * For a product in the real-part regime with dim X ≤ n/2, such a V would need either a non-good
