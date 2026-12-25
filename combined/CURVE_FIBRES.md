@@ -39,7 +39,7 @@ the ROADMAP's chart-completeness list.
   * Theorem LS_V (§7d) [P] gives skeleton charts, where the y-dependence of the fibre enters at
     the same order as the X-equation as a coupling term. It is checked numerically, including the
     coupling.
-  * What is left of (R): degenerate zeros at kinks with value < 1, and the cancellation cases of
+  * What is left of (R): zeros at kinks with value < 1 that are not K-adically simple, and the cancellation cases of
     LS_V. For products, (R) is exactly
   where Theorems LS⁺ and LS_S were needed. Its non-product version (a K-adic log-scale chart
   along edges inside q^⊥) is open.
@@ -720,12 +720,12 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
   degenerate there (condition (b) fails), but the zero itself gives a chart.
 
 > **Theorem KZ (K-adic zero chart).** Let S = q·y, with m = 1, or with (c) and w* a simple root of
-> g, and suppose w* is constant on q^⊥. Let ξ₀ ∈ q^⊥ satisfy (TR) at ζ₀ = 2πiξ₀. Suppose f has a
-> simple zero z ∈ 𝒞(𝕂) at the K-adic position a_z ∈ Trop(𝒞) ∩ q^⊥, reducing to t_z ∈ in_{a_z}(𝒞).
-> Let λ be a local coordinate on 𝒞 at z whose reduction is a local coordinate of in_{a_z}(𝒞) at
-> t_z. Suppose that
+> g, and suppose w* is constant on q^⊥. Let ξ₀ ∈ q^⊥ satisfy (TR) at ζ₀ = 2πiξ₀. Suppose f has a zero z ∈ 𝒞(𝕂) of order k ≥ 1
+> at the K-adic position a_z ∈ Trop(𝒞) ∩ q^⊥, reducing to t_z ∈ in_{a_z}(𝒞). Let λ be a local
+> coordinate on 𝒞 at z whose reduction is a local coordinate of in_{a_z}(𝒞) at t_z, and write
+> f = c_k(λ − λ_z)^k(1 + O(λ − λ_z)). Suppose that
 >
->   ν(z) := val((df/dλ)(z)) < 1,
+>   ν(z) := val(c_k) < 1,
 >
 > and that the zero is **K-adically simple**: |f| ≤ C·K^{−ν(z)} on the disc |λ − λ_z| ≤ 1.
 > Then every p ∈ ℤⁿ with |p − Kξ₀| ≤ r and K large carries an exponential point
@@ -746,13 +746,22 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
      so ∂_y log t = O(1/K).
    * Put f_y(λ) := t(y, λ)^q/e^{w*} − 1. Here s^q = t^q, since q·a_z = 0. Then
      |f_y − f| = O((log K)^C/K) near λ_z.
-3. **The zero persists, and the target value is reached.** Put ν := ν(z) and ρ := K^{(ν−1)/2}.
-   * On |λ − λ_z| = ρ, the linear term f′(z)(λ − λ_z) has size ≍ K^{−ν}ρ = K^{−(1+ν)/2}.
-   * The perturbations |f_y − f| and |e^σ − 1|, for |σ| ≤ (log K)^C/K, are O((log K)^C/K). By
-     K-adic simplicity and Cauchy's estimate, the quadratic remainder of f is
-     O(K^{−ν}ρ²) = O(K^{−1}). Both are smaller, since (1 + ν)/2 < 1.
-   * So Rouché gives a unique solution λ(y, σ) of f_y(λ) = e^{σ} − 1 in that disc. It satisfies
-     |λ(y, σ) − λ_z| = O(K^{ν−1}(log K)^C) and ∂_yλ = O(K^{ν−1}).
+3. **The zero persists, and the target value is reached.** Put ν := ν(z).
+   * *k = 1.* Put ρ := K^{(ν−1)/2}. On |λ − λ_z| = ρ the linear term has size
+     ≍ K^{−ν}ρ = K^{−(1+ν)/2}.
+     * The perturbations |f_y − f| and |e^σ − 1|, for |σ| ≤ (log K)^C/K, are O((log K)^C/K).
+     * By K-adic simplicity and Cauchy's estimate, the quadratic remainder is
+       O(K^{−ν}ρ²) = O(K^{−1}).
+     * Both are smaller, since (1 + ν)/2 < 1. So Rouché gives a unique solution λ(y, σ) of
+       f_y(λ) = e^{σ} − 1 in that disc, with |λ(y, σ) − λ_z| = O(K^{ν−1}(log K)^C) and
+       ∂_yλ = O(K^{ν−1}).
+   * *k ≥ 2.* Put λ = λ_z + K^{(ν−1)/k}μ. Then K(f_y − e^σ + 1) = c̃_kμ^k − R + o(1), uniformly
+     for |μ| ≤ M, with c̃_k := K^{ν}c_k of size ≍ 1 and R := K(e^σ − 1 − (f_y − f)(λ_z)) = O((log K)^C).
+     * The remainder O(K^{−ν}|λ − λ_z|^{k+1}) is o(1/K) on this disc, because |λ − λ_z| → 0.
+     * In step 4 use the joint map (μ, y′) ↦ (c̃_kμ^k − R + o(1), y′ − Θ′(y)) instead of a
+       contraction in y′ alone. Its leading part has local degree k > 0 at each root of
+       c̃_kμ^k = R, a multiple root when R = 0. So multivariable Rouché gives a solution, with
+       |λ − λ_z| = O(K^{(ν−1)/k}(log K)^C) and the same estimates for y′.
 4. **Fixed point.**
    * Put Θ(y) := (w* + σ_X(y), 2πip′ + a_z′·log K + log t′(y, λ(y, σ_X(y)))), with the branch of
      log t′ near log t_z′ and the branch of log s₁ absorbing p₁.
@@ -763,8 +772,8 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
      contraction of the ball, and Banach's theorem gives the point. ∎
 
 *Remarks.*
-* **ν(z) = 0** is the case where t_z lies on a component of a crossing vertex on which s^q is
-  non-constant, so this is Corollary VK(2). Theorem KZ extends it to zeros at non-transverse
+* **ν(z) = 0 and k = 1** is the case where t_z lies on a component of a crossing vertex on which
+  s^q is non-constant and the zero is simple, so this is Corollary VK(2). Theorem KZ extends it to zeros at non-transverse
   positions, as long as f does not vary more slowly than 1/K there.
 * **Where the zeros are.** The zeros of f on the completion of 𝒞 number deg(s^q|𝒞). They avoid
   the interior of 𝒞 exactly when e^{w*} is an omitted value of s^q on 𝒞 over 𝕂, that is, when
@@ -775,16 +784,16 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
     K^{−ν₁}.
   * The kink value is ν(z), so Theorem KZ applies when it is < 1.
 * **What (R) now needs.** Call (R″) the part of (R) in which every zero of s^q − e^{w*} on
-  𝒞(𝕂), for every root w*, is multiple, or has ν ≥ 1, or is not K-adically simple, or no zero
-  exists. At a simple zero sitting at a kink of val(f), K-adic simplicity holds with ν equal to
-  the kink value. There the points must
-  come from a *skeleton chart*: points of the edges inside q^⊥ at which val(f) = 1, where f
-  balances the 1/K term of the X-equation.
-  * At that order the y-dependence of the fibre enters too. This is the coupling that the
-    product proofs of LS⁺ and LS_S did not have to face.
-  * It needs a two-scale Newton polygon with the coupling terms. Not done.
-* **Status.** [P]. The proof is a contraction argument with the estimates stated. Example D of
-  §8 checks it numerically, including the K^{ν−1} rate.
+  𝒞(𝕂), for every root w*, has ν ≥ 1 or is not K-adically simple, or no zero exists. At a zero
+  sitting at a kink of val(f), K-adic simplicity holds with ν equal to the kink value. Zeros of
+  higher order are covered since the k ≥ 2 case of step 3.
+  * There the points come from *skeleton charts*: points of the edges inside q^⊥ at which
+    val(f) = 1, where f balances the 1/K term of the X-equation.
+  * At that order the y-dependence of the fibre enters as a coupling term, which the product
+    proofs of LS⁺ and LS_S did not have to face. This is Theorem LS_V (§7d).
+* **Status.** [P]. The proof is a contraction argument (k = 1) or a degree argument (k ≥ 2), with
+  the estimates stated. Example D of §8 checks the case k = 1 numerically, including the K^{ν−1}
+  rate.
 
 ## 7d. The residual case (R): skeleton charts (Theorem LS_V)
 
@@ -856,7 +865,7 @@ y-dependence of the fibre, which enters at the same order 1/K as the X-equation.
   Theorem LS_V applies under (i) or (ii), or the first kink has value < 1. At a kink f has a
   zero, and Theorem KZ applies if that zero is simple and K-adically simple.
 * **What remains of (R).**
-  * Degenerate zeros at kinks with value < 1: multiple, or not K-adically simple.
+  * Zeros at kinks with value < 1 that are not K-adically simple.
   * The cancellation case of LS_V: A = 0 with 𝔩_lin ≠ 0 or S₁ = 𝔩₀. As in step 4 of Theorem
     LS_S, generic δ′ should avoid it; when it holds for all δ′, the next order K^{−2} decides.
   * A kink at value exactly 1, which gives a binomial edge polynomial. It is solvable in general
@@ -1063,8 +1072,8 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
   * The proofs of Theorems K, K_S and E⁺ transfer, with Lemma X in place of Lemma H's sign
     argument.
 * **Left for curve fibres.**
-  * What is left of (R) after Theorems KZ and LS_V (§7d): degenerate zeros at kinks with
-    value < 1 (multiple, or not K-adically simple), and the cancellation cases of LS_V (A = 0
+  * What is left of (R) after Theorems KZ and LS_V (§7d): zeros at kinks with
+    value < 1 that are not K-adically simple, and the cancellation cases of LS_V (A = 0
     with the coupling non-constant, or S₁ = 𝔩₀), where the next order decides.
   * Degenerate K-adic data: (TR) failing at generic points, for example non-free 𝒞, non-schön
     initial degenerations, or a coefficient c⁰_{j,α} vanishing identically on a component of
