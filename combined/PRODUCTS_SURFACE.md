@@ -57,8 +57,9 @@
   * In the rigid case, where C contains the rational plane, e = 0. `num/s2_check.py` checks a
     point coincidence at a generic boundary point, one at a corner, and a curve coincidence, to
     K = 10²⁰.
-* **Assembly (§4c), Theorem PS [P].** In the imaginary regime every smooth real point of C now
-  leads to a chart, under explicit non-degeneracy conditions listed in one table. What stays open
+* **Assembly (§4c), Theorem PS [P]**, conditional on Gallinaro's Theorem 8.8 in its GG rows. In
+  the imaginary regime every smooth real point of C now leads to a chart, under explicit
+  non-degeneracy conditions listed in one table. What stays open
   for existence is: no smooth real point (the real-part regime's degenerate contacts, or all real
   points singular); those non-degeneracy conditions; and non-schön W.
 * **Literature.** For n = 3, X is a curve and dim π₁(V) = 1. That is the range of Mantova–Masser
@@ -210,8 +211,9 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
   −Re c lie in the image of the amoeba of W under the real map L, which is GENERAL_V's Lemma
   H_e.
 * **Real type in more detail.** Up to GL₂(ℂ), L = ΛG with G real.
-  * *s = 0:* Corollary GK3 applies under Lemma H_e's conditions, (i) Trop(W) ∩ ker G = {0} and
-    (ii) some maximal cone injective under G, together with the isolatedness (b′).
+  * *s = 0:* Corollary GG of `BOUNDARY_EAC.md` applies with (E) alone. Gallinaro's theorem
+    handles ker L × W whenever the row space contains no rational vector, real or not. (Corollary
+    GK3, via Lemma H_e, is an older route that needs transversality conditions.)
   * *s = 1:* this is case (γ), with r(ξ) the normal of the real locus Σ inside the hyperplane
     q^⊥ ⊇ Σ. As ξ moves on Σ, the sign condition at the corners of a coincidence curve D is tested
     against the Gauss image of Σ. So the corner chart can fail at every ξ only if that Gauss
@@ -617,7 +619,8 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 > **Theorem PS (surfaces, imaginary regime).** Let X = {Φ₁ = x₁, Φ₂ = x₂} ⊆ ℂⁿ be a complete
 > intersection of dimension n − 2, and W ⊆ (ℂ^×)ⁿ a free schön surface, with X × W rotund.
 > Suppose C = Z(F₁, F₂) has a smooth real point ξ₀. Then X × W has infinitely many exponential
-> points, provided the non-degeneracy conditions of the case into which ξ₀ falls hold:
+> points, provided the non-degeneracy conditions of the case into which ξ₀ falls hold. (The GG
+> rows are conditional on Gallinaro's Theorem 8.8, as everywhere in `BOUNDARY_EAC.md`.)
 >
 > | Case at ξ₀ (R = real part of the row space of L(ξ₀)) | Chart | Conditions |
 > |---|---|---|
@@ -625,7 +628,7 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 > | R = ℝr, r not rational | Theorem E₂(b) | r vanishes on no ray; L(ξ₀)V_σ invertible at a σ with the sign condition |
 > | R = ℝq, q rational (s = 1, non-real type): w* attained | Corollary GG | (E) |
 > | same, w* omitted | Theorem LS₂(α) or (β) at a coincidence curve | (E), (ν), h_D non-constant |
-> | R real of dimension 2 (real type), s = 0 | Corollary GK3 (Lemma H_e) | Lemma H_e (i), (ii), and (b′) |
+> | R real of dimension 2 (real type), s = 0 | Corollary GG (Gallinaro's theorem for ker L × W) | (E) |
 > | real type, s = 1, w* attained | Corollary GG | (E) |
 > | real type, s = 1, w* omitted (case γ) | Theorem GC, then LS₂c or LS₂(α) | (E), (ν), h_D non-constant |
 > | real type, s = 2, w* attained | Corollary GG | (E) |
@@ -636,8 +639,9 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 * If dim R = 1, R is rational or not. If R = ℝ² (up to GL₂(ℂ), L real), s = dim(row space ∩ ℚⁿ)
   is 0, 1 or 2.
 * Each row is the cited result:
-  * GG: `BOUNDARY_EAC.md` Corollary GG, with Proposition BR;
-  * GK3: `GENERAL_V.md`;
+  * GG: `BOUNDARY_EAC.md` Corollary GG, with Proposition BR. This is conditional on Gallinaro's
+    Theorem 8.8. It needs only (E) and, when s = 0, no rational vector in the row space,
+    whether or not that row space is real. So Lemma H_e (GK3) is not needed;
   * the rest are §§2a, 4, 4a and 4b here.
 * In the rational rank-one non-real case with w* omitted, Lemma Q shows E₂ is blind (q never
   changes sign on a 2-cone). Since L₂′ is then non-real modulo q, G spans ℂ over ℝ.
@@ -735,7 +739,7 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   * ~~an omitted rank-one coincidence, the Gauss image of Σ lying in the bad cones of every
     coincidence curve (so every such D has D·D < 0; a planar Σ is the extreme case)~~ *removed by
     Theorem GC:* the bad set lies in N_q ∪ ⋃v_{D_i}^⊥, which (E) and case (α) take care of;
-  * or failure of Lemma H_e's conditions;
+  * ~~or failure of Lemma H_e's conditions~~ (not needed: Corollary GG covers s = 0 with (E));
   * or a degenerate BC₂;
   * or the degenerate cases of (γ): failure of (ν), non-schön W, h_D constant.
 * **(S1)** The degenerate real-part contacts listed in §2.
