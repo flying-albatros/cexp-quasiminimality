@@ -1,0 +1,13 @@
+xi0 = (0, 1, 3): coupling coefficient (a2* - r a3*) = 2 - 3 r = 1.0
+        K   #p       max dev    dev*K/logK     min|s2/s2p|    log|s2|-2logK max relres
+    100.0   25        0.0203        0.4429          0.0176      0.808..1.96   1.47e-49
+   1.0e+3   25       0.00209        0.3031          0.0175      0.798..1.63   1.53e-50
+   1.0e+4   25      0.000223        0.2426          0.0164      0.735..1.38   1.21e-50
+   1.0e+6   25       2.56e-6        0.1852          0.0143      0.602..1.01   1.05e-50
+   1.0e+8   25       2.94e-8        0.1594          0.0125     0.463..0.743    4.6e-46
+(dev: distance to the self-consistent leading-order skeleton balance, with coupling.
+ |s2/s2p|: ratio to the product-style prediction without coupling; it tends to 0 like
+ 1/log K, and log|s2| - 2 log K ~ -log log K, i.e. s2 ~ K^2/log K.)
+ p1 = q.p is absorbed by the branch of log s1, so the box runs over (p2, p3).)
+
+SUMMARY: every run converged, one exponential point per lattice point (p2, p3): True

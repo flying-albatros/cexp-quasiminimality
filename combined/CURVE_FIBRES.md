@@ -36,8 +36,11 @@ the ROADMAP's chart-completeness list.
   coincidence values are handled by Lemma K_V (transcendence via Ax), the transfer of Lemma K(ii).
   * Inside (R), Theorem KZ (§7c) [P] gives points near every K-adically simple zero of
     s^q − e^{w*} on the K-adic curve with ν < 1, for every lattice point.
-  * What is left, (R″), needs skeleton charts, where the y-dependence of the fibre enters at the
-    same order as the X-equation. For products, (R) is exactly
+  * Theorem LS_V (§7d) [P] gives skeleton charts, where the y-dependence of the fibre enters at
+    the same order as the X-equation as a coupling term. It is checked numerically, including the
+    coupling.
+  * What is left of (R): degenerate zeros at kinks with value < 1, and the cancellation cases of
+    LS_V. For products, (R) is exactly
   where Theorems LS⁺ and LS_S were needed. Its non-product version (a K-adic log-scale chart
   along edges inside q^⊥) is open.
 * **Numerics** (`num/curve_fibres_check.py`, output `.out`, §8). There are two examples whose
@@ -760,6 +763,84 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
 * **Status.** [P]. The proof is a contraction argument with the estimates stated. Example D of
   §8 checks it numerically, including the K^{ν−1} rate.
 
+## 7d. The residual case (R): skeleton charts (Theorem LS_V)
+
+This is the K-adic version of Theorem LS⁺. The one new feature is a coupling term: the
+y-dependence of the fibre, which enters at the same order 1/K as the X-equation.
+
+**Setting.**
+* We are in (R): q = e₁ after a unimodular change of coordinates, ξ₀ = (0, ξ₀′), and w* is
+  constant. Either m = 1, or (c) holds and w* is a simple root of g. Assume (TR) at ζ₀.
+* E ⊆ q^⊥ is an edge of Trop(𝒞) with primitive direction w (w₁ = 0), leaving a crossing vertex
+  a₀. Its orbit has t^q ≡ e^{w*}.
+* Write points of the fibre near E as s = K^{a₀}t₀Λ^w(1 + …), with Λ the orbit coordinate.
+  Put f_y(Λ) := s^q/e^{w*} − 1 on the fibre over y, and f := f_{Kζ₀} on 𝒞.
+
+**Hypotheses.**
+* **(S1) One monomial at the balance.** Along E, f(Λ) = c_E K^{μ₀}Λ^{−k}(1 + o(1)), with
+  c_E ≠ 0 and k ≥ 1, on a neighbourhood of the position a* := a₀ + κ*w, where
+  κ* := (1 + μ₀)/k. Here a* lies inside E, so val f = 1 at a* and no kink comes first.
+* **(S2) The coupling.** For y = Kζ₀ + Z with |Z| = O(log K), near a* we have
+  K(f_y − f)(Λ) = 𝔩(Z) + o(1), where
+  𝔩(Z) := Σ_{j,α} φ_{j,α}·(∇c⁰_{j,α}(ζ₀)·Z + c¹_{j,α}(ζ₀))/c⁰_{j,α}(ζ₀).
+  * Here φ_{j,α} is the sensitivity of the limiting value of s^q/e^{w*} along E (towards the far
+    end) to the relative change of the coefficient c_{j,α}, and c¹ is the next homogeneous part
+    of c_{j,α}.
+  * The part of ∂f/∂log c that is proportional to f contributes only O((log K)^C/K²), since
+    f = O(1/K) at the balance.
+* Let 𝔩 = 𝔩_lin + 𝔩₀ be the linear and constant parts. Put A := 𝔩_lin(a*), and
+  S₁ := lim Kσ_X along the chart, a constant (for m = 1, S₁ = −Ψ_{d−2}(ζ₀)/T(ζ₀), with −x
+  included when d = 2).
+
+> **Theorem LS_V.** In this setting, suppose either
+>   (i) A ≠ 0 (coupled case), or
+>   (ii) 𝔩_lin = 0 and S₁ ≠ 𝔩₀ (uncoupled case; for example when the limiting value of s^q along
+>        E is e^{w*} for every coefficient vector, as for products).
+>
+> Then every p ∈ ℤⁿ with |p − Kξ₀| ≤ r and K large carries an exponential point (p₁ = q·p is
+> absorbed by the branch), with s = K^{a₀}t₀Λ^w(1 + o(1)) and
+> * Λ ≍ K^{κ*}(log K)^{−1/k} in case (i), with c_E(Λ(log K)^{1/k}/K^{κ*})^{−k} → −A;
+> * Λ ≍ K^{κ*} in case (ii), with c_E(Λ/K^{κ*})^{−k} → S₁ − 𝔩₀.
+
+*Proof.*
+1. **One scalar equation.** As in step 1 of Theorem KZ, Φ(y) = x iff y₁ = w* + σ_X(y). The
+   exponential condition for the first coordinate is y₁ = w* + log(1 + f_y(Λ)), with the branch
+   absorbing p₁. So the system reduces to f_y(Λ) = e^{σ_X(y)} − 1, where y′ = 2πip′ + log s′_y(Λ)
+   is determined by Λ through a contraction, since ∂_y log s′ = O(1/K).
+2. **Balance.**
+   * Multiply by K and put Λ = K^{κ*}Λ̂. Then Z′ = 2πiδ′ + a*′·log K + log t₀′ + w′·log Λ̂ + o(1),
+     and the equation reads
+     c_E Λ̂^{−k} + A·log K + 𝔩(2πiδ′ + log t₀ + w·log Λ̂) − S₁ + o(1) = 0.
+   * In case (i), put Λ̂ = (log K)^{−1/k}Λ̃. The equation becomes c_E Λ̃^{−k} + A + o(1) = 0: the
+     O(1) and log Λ̂ = O(log log K) terms are o(log K). It has the k simple roots
+     Λ̃₀ = (−c_E/A)^{1/k}.
+   * In case (ii) the equation is c_E Λ̂^{−k} = S₁ − 𝔩₀ + o(1), again with k simple roots.
+3. **Errors and Rouché.** All of the following are o(1), uniformly on a small circle around the
+   root:
+   * the other monomials of f along E, by (S1);
+   * the O((log K)^C/K) remainders of Kσ_X and of the coupling;
+   * the deviation of the fibre from the orbit, O(K^{−η});
+   * the log log K/log K corrections in case (i).
+
+   Rouché in Λ̃ or Λ̂, together with the contraction for y′, gives the exponential point. This is
+   steps 5–7 of Theorem LS_S (`PRODUCTS_CURVE.md` §3), with the coupling added to the
+   right-hand side. ∎
+
+*Remarks.*
+* **Where this leaves (R).** At a crossing vertex a₀ of (R), s^q omits e^{w*} on the
+  non-constant components. So e^{w*} is reached at a puncture along an edge E ⊆ q^⊥, and val f
+  increases from 0 along E with slope k ≥ 1. Either val f reaches 1 before the first kink, and
+  Theorem LS_V applies under (i) or (ii), or the first kink has value < 1. At a kink f has a
+  zero, and Theorem KZ applies if that zero is simple and K-adically simple.
+* **What remains of (R).**
+  * Degenerate zeros at kinks with value < 1: multiple, or not K-adically simple.
+  * The cancellation case of LS_V: A = 0 with 𝔩_lin ≠ 0 or S₁ = 𝔩₀. As in step 4 of Theorem
+    LS_S, generic δ′ should avoid it; when it holds for all δ′, the next order K^{−2} decides.
+  * A kink at value exactly 1, which gives a binomial edge polynomial. It is solvable in general
+    but not written.
+* **Status.** [P]. The proof is a transcription of LS⁺/LS_S with the coupling term; its new
+  ingredient, the form of 𝔩, is checked numerically in Example E of §8.
+
 ## 8. Numerical check (`num/curve_fibres_check.py`, output `num/curve_fibres_check.out`)
 
 Both examples have n = 3 and d = 2, and neither is a product. In both the top-degree limit fibre
@@ -846,6 +927,27 @@ the mechanism only, so n = 2.
 * For the product X × W_c (y₂ frozen at c), s₁ takes e^{w*} at s₂ = ±√c, so that product is not
   in (R). The non-product has its zero at a K-adic position, where only Theorem KZ sees it.
 
+**Example E (skeleton chart with coupling, Theorem LS_V; `num/lsv_check.py`, output `.out`).**
+* n = 3, q = e₁, ξ₀ = (0, 1, 3) and r := ξ₂/ξ₃. Φ = (y₁ + κ)(y₂ + βy₃) + c₀ − x, so w* = −κ.
+* The fibre is W₀ twisted by (1, y₂, y₃) (vertex (0, 1, 1) on q^⊥, as in the remark on (R)), plus
+  a coupling term that vanishes along the real direction itself:
+  s₁ = e^{−κ}(1 + y₂/s₂) + γe^{−κ}(y₂ − ry₃)/y₂ and s₃ = y₃(1 + bs₂/y₂ + s₂²/y₂²).
+* On the K-adic leading fibre the coupling term vanishes, so e^{w*} is omitted over 𝕂 and there
+  is no zero chart. Along the edge in direction (0, 1, 2), f = Kζ₂/s₂, so k = 1 and a* = (0, 2, 3).
+* The coupling is 𝔩(Z) = γ(Z₂ − rZ₃)/ζ₂, so A = γ(2 − 3r)/ζ₂ ≠ 0: case (i). The prediction is
+  s₂ ≈ −y₂²/(γ(2 − 3r)·log K) ~ K²/log K. A product-style prediction that ignores the coupling
+  would give s₂ = y₂/σ_X ~ K².
+* For each (p₂, p₃) in a 5 × 5 box and K₀ = 10², …, 10⁸, the script solves the self-consistent
+  leading-order balance and runs Newton on the full system.
+* **Result.** All 125 runs converge, with relative residuals ≤ 5·10⁻⁴⁶, to distinct points, one
+  per lattice point.
+  * The distance to the coupled leading-order balance times K/log K decreases from 0.44 to 0.16.
+  * The ratio to the product-style prediction decreases from 0.018 to 0.0125, like 1/log K.
+  * log|s₂| − 2 log K follows log(4π²/|γ|) − log log K.
+* An earlier version of the check used a direction with 2 − 3r = −0.12. There the log K term is
+  comparable to the log log K and O(1) terms up to very large K, so the pure asymptotic formula
+  is not yet accurate, although the scaling was already visible.
+
 **What the check does and does not show.** It confirms the edge mechanism: there is a solution
 over every lattice point, at the K-adic position, with the predicted error rates, in two cases
 where the limit fibre is empty. It does not test vertex charts other than a = 0, which are
@@ -861,9 +963,9 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
   * The proofs of Theorems K, K_S and E⁺ transfer, with Lemma X in place of Lemma H's sign
     argument.
 * **Left for curve fibres.**
-  * The residual case (R″) of §7c: skeleton charts along edges of Trop(𝒞) inside q^⊥. There a
-    two-scale Newton polygon must include the y-dependence of the fibre. Theorem KZ covers the
-    zero charts with ν < 1.
+  * What is left of (R) after Theorems KZ and LS_V (§7d): degenerate zeros at kinks with
+    value < 1 (multiple, or not K-adically simple), and the cancellation cases of LS_V (A = 0
+    with the coupling non-constant, or S₁ = 𝔩₀), where the next order decides.
   * Degenerate K-adic data: (TR) failing at generic points, for example non-free 𝒞, non-schön
     initial degenerations, or a coefficient c⁰_{j,α} vanishing identically on a component of
     C_X.
