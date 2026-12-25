@@ -33,7 +33,11 @@ the ROADMAP's chart-completeness list.
   curve fibres has exponential points, outside one residual case (R). In (R), Φ_d's only real
   factors with an (n − 1)-dimensional real zero set are rational linear forms with **constant**
   coincidence values, and every crossing is at vertices whose curves omit those values. Moving
-  coincidence values are handled by Lemma K_V (transcendence via Ax), the transfer of Lemma K(ii). For products, (R) is exactly
+  coincidence values are handled by Lemma K_V (transcendence via Ax), the transfer of Lemma K(ii).
+  * Inside (R), Theorem KZ (§7c) [P] gives points near every K-adically simple zero of
+    s^q − e^{w*} on the K-adic curve with ν < 1, for every lattice point.
+  * What is left, (R″), needs skeleton charts, where the y-dependence of the fibre enters at the
+    same order as the X-equation. For products, (R) is exactly
   where Theorems LS⁺ and LS_S were needed. Its non-product version (a K-adic log-scale chart
   along edges inside q^⊥) is open.
 * **Numerics** (`num/curve_fibres_check.py`, output `.out`, §8). There are two examples whose
@@ -679,6 +683,83 @@ invertible because U ∩ ker G = 0 and dim U = e. Apply Corollary EK_e(1). ∎
   rational linear maps, and the approximation step of Lemma H_e. Theorem GKK_e and Corollary
   EK_e are the e = 1 proofs with matrices.
 
+## 7c. The residual case (R): zero charts
+
+In (R) the coincidence value e^{w*} is constant, and at every crossing vertex it is reached only
+along edges inside q^⊥. The relevant object is the function f := s^q/e^{w*} − 1 on the K-adic
+curve 𝒞 over 𝕂, not on its initial degenerations.
+* For a product, 𝒞 = W is defined over ℂ, and in (R) f has no zeros on W at all.
+* For a non-product, f can vanish at points z ∈ 𝒞(𝕂) whose reductions lie on orbits or
+  components where s^q is constant at leading order. Then Theorem GKK's limit system is
+  degenerate there (condition (b) fails), but the zero itself gives a chart.
+
+> **Theorem KZ (K-adic zero chart).** Let S = q·y, with m = 1, or with (c) and w* a simple root of
+> g, and suppose w* is constant on q^⊥. Let ξ₀ ∈ q^⊥ satisfy (TR) at ζ₀ = 2πiξ₀. Suppose f has a
+> simple zero z ∈ 𝒞(𝕂) at the K-adic position a_z ∈ Trop(𝒞) ∩ q^⊥, reducing to t_z ∈ in_{a_z}(𝒞).
+> Let λ be a local coordinate on 𝒞 at z whose reduction is a local coordinate of in_{a_z}(𝒞) at
+> t_z. Suppose that
+>
+>   ν(z) := val((df/dλ)(z)) < 1,
+>
+> and that the zero is **K-adically simple**: |f| ≤ C·K^{−ν(z)} on the disc |λ − λ_z| ≤ 1.
+> Then every p ∈ ℤⁿ with |p − Kξ₀| ≤ r and K large carries an exponential point
+> y = 2πip + a_z·log K + log t, with t → t_z.
+
+*Proof.* After a unimodular change of coordinates, q = e₁ and ξ₀ = (0, ξ₀′).
+1. **The X-equation fixes y₁.**
+   * For m = 1, write Φ_{d−1} + w*T = y₁R, which is possible because w* is constant. Then
+     Φ = (y₁ − w*)T̃ + Ψ, with T̃ := T + R and Ψ := w*R + Φ_{≤d−2}, so deg Ψ ≤ d − 2.
+   * For y = 2πiKξ₀ + Z with |Z| = O(log K), T̃(y) = (2πiK)^{d−1}(T(ξ₀) + o(1)) ≠ 0. So
+     Φ(y) = x iff y₁ = w* + σ_X(y), with σ_X := (x − Ψ)/T̃ = O((log K)^{d}/K).
+   * Under (c) with a simple root w*, the implicit function theorem gives the same form, since
+     ∂_{y₁}Φ = (2πiK)^{d−m}(g′(w*) + o(1)).
+2. **The fibre near z.**
+   * By (TR)(iii), the K-adic initial system at a_z is transversal at t_z. So for y as above,
+     the fibre V_y near the K-adic position of z is a graph t = t(y, λ) over λ.
+   * Its y-dependence enters only through the coefficients c_{j,α}(y) = K^D(c⁰_{j,α}(ζ₀) + O((1 + |Z|)/K)),
+     so ∂_y log t = O(1/K).
+   * Put f_y(λ) := t(y, λ)^q/e^{w*} − 1. Here s^q = t^q, since q·a_z = 0. Then
+     |f_y − f| = O((log K)^C/K) near λ_z.
+3. **The zero persists, and the target value is reached.** Put ν := ν(z) and ρ := K^{(ν−1)/2}.
+   * On |λ − λ_z| = ρ, the linear term f′(z)(λ − λ_z) has size ≍ K^{−ν}ρ = K^{−(1+ν)/2}.
+   * The perturbations |f_y − f| and |e^σ − 1|, for |σ| ≤ (log K)^C/K, are O((log K)^C/K). By
+     K-adic simplicity and Cauchy's estimate, the quadratic remainder of f is
+     O(K^{−ν}ρ²) = O(K^{−1}). Both are smaller, since (1 + ν)/2 < 1.
+   * So Rouché gives a unique solution λ(y, σ) of f_y(λ) = e^{σ} − 1 in that disc. It satisfies
+     |λ(y, σ) − λ_z| = O(K^{ν−1}(log K)^C) and ∂_yλ = O(K^{ν−1}).
+4. **Fixed point.**
+   * Put Θ(y) := (w* + σ_X(y), 2πip′ + a_z′·log K + log t′(y, λ(y, σ_X(y)))), with the branch of
+     log t′ near log t_z′ and the branch of log s₁ absorbing p₁.
+   * A fixed point of Θ is an exponential point: s₁ = e^{w*}(1 + f_y) = e^{w*}e^{σ_X} = e^{y₁},
+     s′ = e^{y′}, and Φ(y) = x by step 1.
+   * On a ball of fixed radius around (w*, 2πip′ + a_z′·log K + log t_z′), Θ is Lipschitz with
+     constant O(K^{ν−1}(log K)^C) and moves the centre by o(1). So for large K it is a
+     contraction of the ball, and Banach's theorem gives the point. ∎
+
+*Remarks.*
+* **ν(z) = 0** is the case where t_z lies on a component of a crossing vertex on which s^q is
+  non-constant, so this is Corollary VK(2). Theorem KZ extends it to zeros at non-transverse
+  positions, as long as f does not vary more slowly than 1/K there.
+* **Where the zeros are.** The zeros of f on the completion of 𝒞 number deg(s^q|𝒞). They avoid
+  the interior of 𝒞 exactly when e^{w*} is an omitted value of s^q on 𝒞 over 𝕂, that is, when
+  every solution of s^q = e^{w*} is a puncture. For products in (R) that is always the case.
+  * Along an edge E ⊆ q^⊥ that leaves a crossing vertex, val(f) is concave and starts with a
+    positive slope. It acquires zeros at a kink: where E meets another crossing vertex, or, for
+    an unbounded E, where the value of s^q at the puncture of 𝒞 differs from e^{w*} at some order
+    K^{−ν₁}.
+  * The kink value is ν(z), so Theorem KZ applies when it is < 1.
+* **What (R) now needs.** Call (R″) the part of (R) in which every zero of s^q − e^{w*} on
+  𝒞(𝕂), for every root w*, is multiple, or has ν ≥ 1, or is not K-adically simple, or no zero
+  exists. At a simple zero sitting at a kink of val(f), K-adic simplicity holds with ν equal to
+  the kink value. There the points must
+  come from a *skeleton chart*: points of the edges inside q^⊥ at which val(f) = 1, where f
+  balances the 1/K term of the X-equation.
+  * At that order the y-dependence of the fibre enters too. This is the coupling that the
+    product proofs of LS⁺ and LS_S did not have to face.
+  * It needs a two-scale Newton polygon with the coupling terms. Not done.
+* **Status.** [P]. The proof is a contraction argument with the estimates stated; it has no
+  numerical check of its own.
+
 ## 8. Numerical check (`num/curve_fibres_check.py`, output `num/curve_fibres_check.out`)
 
 Both examples have n = 3 and d = 2, and neither is a product. In both the top-degree limit fibre
@@ -762,7 +843,9 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
   * The proofs of Theorems K, K_S and E⁺ transfer, with Lemma X in place of Lemma H's sign
     argument.
 * **Left for curve fibres.**
-  * The residual case (R): a K-adic log-scale chart along edges of Trop(𝒞) inside q^⊥.
+  * The residual case (R″) of §7c: skeleton charts along edges of Trop(𝒞) inside q^⊥. There a
+    two-scale Newton polygon must include the y-dependence of the fibre. Theorem KZ covers the
+    zero charts with ν < 1.
   * Degenerate K-adic data: (TR) failing at generic points, for example non-free 𝒞, non-schön
     initial degenerations, or a coefficient c⁰_{j,α} vanishing identically on a component of
     C_X.
