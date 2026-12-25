@@ -668,6 +668,25 @@ because La = 0. ∎
 T_U-orbits along which (a) holds, by (TR)(iii). L restricted to U ⊗ ℂ is Λ·G|_U ⊗ ℂ, which is
 invertible because U ∩ ker G = 0 and dim U = e. Apply Corollary EK_e(1). ∎
 
+> **Corollary GG_K (K-adic Corollary GG) [P, conditional on Gallinaro's Theorem 8.8].** Let
+> a ∈ ℝⁿ with La = 0, and let T be an irreducible e-dimensional component of in_a(𝒞_{ζ₀}) along
+> which (a) of Theorem GKK_e holds at generic points. If (E) holds for L on T (L∘dlog is an
+> isomorphism at some smooth point of T), and (F) holds (no rational vector in the ℂ-row space
+> of L), or more generally w* ∉ B of Proposition BR, then V has infinitely many exponential
+> points.
+
+*Proof.* Theorem BG of `BOUNDARY_EAC.md`, with Z ⊇ (the locus where (a) or (b) fails), gives
+t₀ ∈ T satisfying (a), (b) and (c) of Theorem GKK_e. Apply Theorem GKK_e. ∎
+
+* For real X, Lemma X_e supplies the points a. At a transverse cell (E) holds automatically, and
+  (F) is not needed (Corollary EK_e).
+* At a non-transverse crossing point, including a = 0, where in_0(𝒞) = T₁(ξ₀) and this is
+  Corollary GG itself, Corollary GG_K applies whenever (E) holds on a component.
+* So for real X, existence at a smooth real direction can fail only in two ways:
+  * (E) fails on every component of in_a(𝒞) at every crossing point a, so all the K-adic limit
+    problems are non-rotund;
+  * (F) fails and the coincidence values lie in the exceptional sets.
+
 *Remarks.*
 * **Where the hypothesis fails.**
   * ker G always contains 0. So if 0 ∈ Trop(𝒞), that is, if T₁(ξ₀) ≠ ∅, the cells through 0 are

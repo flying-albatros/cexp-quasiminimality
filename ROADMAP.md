@@ -777,7 +777,10 @@ mechanisms, and their degenerate cases are merged into A7. The remaining order:
   residual case), leaving only degenerate zeros, cancellation cases and failures of (CI)/(TR);
 * density at irrational directions (ZI_KK, also for e ≥ 2), and along rays satisfying (ND) at
   rational directions (RD_K);
-* for e ≥ 2 and real X, existence at transverse cell crossings (Theorem KC_e).
+* for e ≥ 2 and real X, existence at transverse cell crossings (Theorem KC_e). At the other
+  crossing points, Corollary GG_K gives existence under (E) and (F), conditional on Gallinaro.
+  So at a smooth real direction what is left is non-rotund K-adic limits at every crossing, and
+  rational coincidences.
 
 These are paper-level results with numerical checks of each new mechanism. None of them has
 been checked independently.
