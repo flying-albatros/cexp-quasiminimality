@@ -132,10 +132,20 @@ an outside specialist.
   * *Non-product density (Theorem ZI_K, `DENSITY_IRRATIONAL.md` §5b):* density at non-degenerate
     maximal-cone K-adic charts. So at every non-degenerate chart for which existence is proved,
     density now holds outside aligned resonances.
+  * *Non-products with curve fibres, and K-adic charts (`combined/CURVE_FIBRES.md`) [P].* When
+    the fibre coefficients have different y-degrees, the limit fibre is replaced by a K-adic
+    tropical curve or variety of the fibre.
+    * This gives existence for curve fibres under (CI) and (TR), outside a small residue
+      (Theorem PC_V), with density at irrational directions and along rays satisfying (ND).
+    * For e ≥ 2 it gives cell charts and Theorem KC_e; it also gives non-product face charts
+      (Theorem FK_V, `FACE_KRONECKER.md` §6).
+    * §7.0 has a table of the status of every class.
 * **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
   *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
   [P]. A specialist's check of `LEMMA_G.md` §4 is still advisable.
-* §7 lists what is missing for a full proof, route by route, with an order of attack.
+* §7 gives the status by class and regime (§7.0), the open steps of both routes (§7.1–7.2), and
+  the milestones toward a proof (§7.3): first all V with dim π₁(V) ≥ n − 1, then surfaces, then
+  general V, with independent verification in parallel.
 
 ---
 
@@ -669,227 +679,148 @@ to the non-constant function h. ∎
 
 ## 7. The next steps to a full proof
 
-Either route alone proves the conjecture. Steps marked "verification" check existing paper proofs;
-the others are new mathematics.
+*Rewritten in full. This version replaces the earlier plans and their nested updates; their
+history is in `SYNTHESIS.md` and the git log. The labels A1–A9 and B1–B9 are kept, because
+other notes cite them.*
 
-### 7.1 Route A: existence
+**What would count as a proof.** Either route suffices on its own.
+* **Route A** needs this: for every free rotund V in a K-definable family, and every parameter α
+  generic over K, the exponential points of V_α are Zariski dense (Bays–Kirby, Thm 11.6). That
+  splits into existence (EAC) and density.
+* **Route B** needs WACP_N for every N (Wilkie).
+* Here [P] marks paper-level proofs written in this project that nobody else has checked, [lit]
+  marks published results, and [C] marks open problems. A [P] result is not yet a proof.
+* Several [P] results use published theorems: Gallinaro's Theorem 8.8 (EAC for "linear space ×
+  variety"), Ax's theorem, Sturmfels–Tevelev, and the o-minimality of ℝ_{an,exp}.
 
-| # | Step | What it settles | Status and approach |
+### 7.0 Where route A stands
+
+Write e := n − dim π₁(V). The *real-part regime* is C_X ∩ iℝⁿ = {0}; the *imaginary regime* is
+the case where X has real directions at infinity.
+
+| Class | Existence, real-part regime | Existence, imaginary regime | Density |
 |---|---|---|---|
-| A1 | **Check Lemma T** and its sheetwise use (§4.4). *Verification* | Weak RI for every fan with k ≤ n/2, hence Theorem G for every schön W | ~~[P*]. A local computation plus a dimension count. The cheapest high-value item~~ **Done once in review** (REVIEW.md #A1–#A2). The incidence count was wrong and has been repaired. The sheet currents needed a grouping argument at the exceptional sets. Now [P]. *Left:* an independent specialist check of `GOOD_FANS.md` §5b–5c |
-| A2 | **Referee the engine**: Theorem E/GER, Lemma W⇒I, Proposition C. *Verification* | The existence mechanism of route A | [P]. Short proofs: Rouché, transversality, finite maps. **Checked in review** (REVIEW.md §2–3): correct, with small fixes (#A4, #A5, #E4, #E5). A side remark, the "geometric criterion", was false and has been struck (#A6). Proposition Z was downgraded (#A7; see A8) |
-| A3 | **Weak RI for n/2 < k ≤ n − 2** | Products in the real-part regime with dim X > n/2 | ~~[C]. Redo the exceptional-set count of Lemma T for 2k > n.~~ **[P], found in review** (REVIEW.md #A3): the repaired count does not use 2k ≤ n, so the sweep covers 2 ≤ k ≤ n − 2. Also done for k = n − 1 (Theorem RB) and generic complete intersections (Theorem MA). *Left:* an independent check, together with A1 |
-| A4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G. **Partly done after the review, [P]** (`combined/FACE_KRONECKER.md`). At next order, a contact on a face of codimension r is a Kronecker problem on the boundary variety W̄ ∩ O_τ (Theorem FK). Its dense case, k ≥ r + 1 with an irrational contact set, always has solutions (Corollary FK′). On walls (r = 1), the line lemma and a half-plane argument leave only a rank-1 rational coincidence, the analogue of K2 (Corollary FK1). In every codimension, co-compactness suffices in place of density: if Λ has full real rank 2r (generic whenever the face carries contacts) and Γ_τ has a non-degenerate end, rational contact sets need no condition (Corollary FK2). Real-rank-deficient Λ is handled by GENERAL_V's amoeba–plane Lemma H_e in the fully real case, and by an end argument under a sign condition in mixed rank (Corollary FK3). ~~*Left:* exactly the open items of the real case of Theorem GK (A6): mixed real rank without the sign condition, failures of Lemma H_e's condition (i) or of isolatedness, and rational coincidences. Also no non-degenerate end, non-isolated contacts, and non-products (K-adic charts).~~ **So A4 and A6 are now one problem.** *Newer, [P] conditional on Gallinaro's Theorem 8.8* (`combined/BOUNDARY_EAC.md`): that problem is exponential-algebraic closedness for ker Λ × Γ_τ, a linear space times a variety. So FK applies whenever h is étale somewhere on Γ_τ (rotundity) and the row space of Λ contains no rational vector (additive freeness), whatever the real rank, and otherwise up to one coincidence condition (Corollary FG, Proposition BR). ~~*Left:* non-rotund boundary data, rational coincidences, non-isolated contacts, non-products (K-adic charts)~~ **Closed as a mechanism** (`BOUNDARY_EAC.md` §8). FK's limit problem is A_X × in_τ(W), and (b) with (E) is exactly its rotundity (Proposition C1). So every remaining case is a degenerate next-order limit: a singular contact, a non-rotund limit (this includes non-isolated contacts), a non-reduced boundary variety, or a rigid coincidence (§8.3, via Ax's theorem). **These are moved to A7.** Non-products are A5's business |
-| A5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | ~~[C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem~~ **Existence done after the review, [P]** (`combined/FIBRE_FAN.md`). The fibre fan is Trop of the generic fibre, and Theorem W applies to it as it stands. The mechanism needs K-adic boundary coordinates (Theorem KGER). Theorem G_V gives exponential points for a.e. A, assuming (CI) and TRI. *Left:* density for non-products (face case: Lindemann–Weierstrass with logarithms); Lemma O for the fibre fan; dropping (CI); TRI failures (these belong with A7) *For curve fibres* (`combined/CURVE_FIBRES.md`) [P]: Theorem E_V gives existence for the given V (not a.e. A) when dim Z_ℝ(Φ_d) ≤ n − 2, via Lemma D(b) and KGER, and the imaginary regime is handled by K-adic Kronecker charts (Theorem PC_V) |
-| A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V; *after the review, also the residue of degenerate contact (A4)* | ~~[C]~~ **[P] for existence outside two residues, conditional on Gallinaro's Theorem 8.8** (`combined/BOUNDARY_EAC.md`). *Post-review:* the residue of A4 is the same problem, with the limit fibre T₁ replaced by the boundary variety W̄ ∩ O_τ (`FACE_KRONECKER.md` §2d). ~~Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter~~ *Newer:* the problem is exponential-algebraic closedness for ker Λ × Γ, a linear space times a variety. Theorem BG settles it when Λ∘dlog is étale somewhere on Γ (equivalent to rotundity) and the row space of Λ contains no rational vector (additive freeness). Proposition BR reduces a rational row space to one coincidence condition for a dominant character map. Mixed real/complex L, non-transverse cases and GK3's isolatedness are no longer obstacles. ~~*Left [C]:* non-rotund boundary data ((E) fails on every component), coincidence values in the exceptional set, and (for GK) the hypothesis (CI)~~ **Closed as a mechanism** (`BOUNDARY_EAC.md` §8). The hypothesis (CI) is removed (Proposition C2). Coincidences persisting along a real-type family of directions are rigid (Lemma AX). The degenerate cases, namely singular directions, non-rotund limits, non-reduced limit fibres, rigid coincidences, and real directions over which V has no boundary (mixed real/toric charts), **are moved to A7** |
-| A7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G (B2, B7). Rotundity should supply non-degeneracy in some chart *After `BOUNDARY_EAC.md` §8.4, A7 also contains the degenerate next-order limits left by A4 and A6:* (1) singular contacts or real directions; (2) non-rotund limit problems, including non-isolated contacts; (3) non-reduced or non-transverse boundary varieties and limit fibres; (4) rigid coincidences, and coincidences at isolated contacts; (5) real directions where V has no e-dimensional boundary (mixed real/toric charts). **A7 is now the only open existence step of route A**, apart from A5's TRI and density (A8) *After `CHART_COMPLETENESS.md`:* a **good chart** (non-degenerate, free or with a satisfied coincidence, and (ZR) for density) gives Zariski-dense exponential points (Theorem CC₀). A7 is the statement that a good chart always exists. It is the remaining core of the conjecture on this route and is **not proved in general**. **Products with a curve [P]:** case (A) of Theorem P reduces to Kronecker at the puncture directions (Theorem RA). The new log-scale chart (Theorem LS, numerically checked, including an n = 3 case outside all known EAC classes) handles omitted coincidence values. What is left (Theorem P⁺) is doubly degenerate: singular real zeros, or LS-degenerate coincidences. *Open in general:* singular contacts (Newton-polygon iteration), non-rotund limits beyond Proposition R1, non-reduced boundaries, the log-scale chart for boundary varieties of dimension ≥ 2, and termination of the iteration *Then Theorems E⁺ and Q₂* (`CHART_COMPLETENESS.md` §§2.5–2.6) [P]: a multiple real factor S^m of Φ_d at a puncture gives points when 2·ord_S Φ_{d−1} < m (the first Newton-polygon step, checked numerically), and products of a quadric with a free curve are settled completely (existence; Lemma Q makes (LS4) automatic in degree 2). For curves, what is left is d ≥ 3: (P⁺-a′) and (P⁺-b) *Then Theorems LS⁺, P⁺⁺ and Q₃* (§§2.7–2.9) [P]: the log-scale chart works at every contact order (cross terms cancel on the rational hyperplane H), so (P⁺-b) is empty. Every smooth real zero of Φ_d gives points (Lemma S). E⁺ needs only S^{m−j} ∤ Φ_{d−j} for some j < m. Products of a **cubic** with a free curve are settled (existence). For curves, what is left is d ≥ 4, in the explicit residue of Theorem P⁺⁺ *Then Theorem PC* (`combined/PRODUCTS_CURVE.md`) [P]: the residue of P⁺⁺ is empty in every degree, so **products of a hypersurface with a free curve are settled** (existence). New: Lemma D (dim Z_ℝ(Φ_d) ≤ n − 2 ⇒ Theorem E), Theorem K_S (singular Kronecker chart), Theorem LS_S (singular log-scale chart, two-scale Newton polygon). *Left for A7:* products with dim W ≥ 2 outside the real-part regime, and every non-product case *Surfaces (`combined/PRODUCTS_SURFACE.md`) [P]:* inventory PS₀ and the boundary-curve log-scale chart LS₂ (cases α, β). Open: case (γ) (corner sign condition, all real-type coincidences), s = 2, (E) failures, singular real points, degenerate real-part contacts, and a global topological argument for the imaginary regime *Then the corner chart LS₂c* [P]: case (γ) works at any regular corner of D satisfying the sign condition (r·v_ρ)(r·v_{ρ′}) < 0, with no Kronecker condition, and some corner works when D·D ≥ 0 (Corollary BC). Open for surfaces: D·D < 0 with all corners failing, s = 2, (E) failures, singular real points, degenerate real-part contacts, and a global argument *Then the s = 2 boundary charts, Theorem BC₂* (`PRODUCTS_SURFACE.md` §4b) [P]: with two rational characters and an omitted coincidence point, generic transversality gives exponential points on every bounded sheet, converging to the boundary point or curve that χ̄ sends to w*, with no Kronecker or sign condition (checked numerically: point at a boundary point, at a corner, and curve coincidence, to K = 10²⁰). Open for surfaces: D·D < 0 with all corners failing, the non-transverse s = 2 sub-cases, (E) failures, singular real points, degenerate real-part contacts, and a global argument *Then Theorem E₂* (`PRODUCTS_SURFACE.md` §2a) [P]: **the imaginary regime is an end-chart problem away from real type.** At a smooth real point ξ₀ of C, pushing the direction off ξ₀ gives Theorem E_m at a maximal cone σ as soon as no non-zero real vector of the row space of L(ξ₀) is ≥ 0 on σ (Gordan). With no real vector (generic for n ≥ 5) every admissible σ works. With one real line ℝr (forced for n = 4 by Euler) the sign condition (r·v₁)(r·v₂) < 0 is needed, and freeness plus connectivity of Trop(W) in codimension one supply such σ when r vanishes on no ray. So the Kronecker and log-scale charts are needed only in real type, where case (γ) lives, and in a rank-one case where every sign change of r passes through r^⊥ (checked numerically, n = 4, 5, with a control). Open for surfaces: real type with D·D < 0 at every coincidence curve, that rank-one case, the degenerate cases of E₂ and BC₂, (E) failures, singular real points, degenerate real-part contacts *Then Lemma Q and Theorem GC* (§4a) [P]: an omitted value of s^q forbids sign changes of q on 2-cones of Trop(W) (Lemma Q). With the surjectivity of (s^q, s^r): W̄ → (ℙ¹)² for rational r and a polyhedral density argument, **case (γ) always has a good corner on some coincidence curve, or a coincidence curve in case (α), under (E)**, with no D·D condition (Theorem GC). Open for surfaces: the degenerate cases ((ν) failure, non-schön W, constant boundary data, degenerate E₂ and BC₂), (E) failures, singular real points, degenerate real-part contacts. Real type with s = 0 needs no Lemma H_e: Corollary GG (Gallinaro) covers it with (E) *Then Lemmas CYL and EF* (§1) [P]: a T_R-invariant W reduces X × W to a product in dimension n − r. By Ax's theorem, (E) fails exactly when W is fibred by curves in cosets of T_R with R ⊆ ker L rational. When dim R = 1, W is T_R-invariant and (E)-failure reduces to a curve product (Theorem PC). Left: (E)-failure with dim R ≥ 2, singular real points, degenerate real-part contacts, the degenerate sub-cases, non-schön W *Then Theorem PC_V* (`combined/CURVE_FIBRES.md`) [P]: **non-products with curve fibres (dim π₁(V) = n − 1), existence under (CI) and a K-adic schön condition (TR).** When fibre coefficients have different y-degrees, the limit fibre T₁(ξ₀) can be empty, and the K-adic tropical curve of the fibre replaces it. Theorem GKK is GK at a point of that curve on ℓ_ℝ^⊥ (Lemma X: such points exist). At a transverse edge crossing, every lattice point near Kξ₀ carries a point, with no Kronecker or coincidence condition (Corollary EK, checked numerically with T₁ = ∅, irrational and rational directions). Lemma D, K_S and E⁺ transfer (Theorems KC, E_V, Corollary K_SV, Proposition E⁺_V). Left for curve fibres: the residual case (R), a rational linear factor with constant coincidence values omitted at every crossing vertex (a K-adic LS⁺; moving values are handled by Lemma K_V, well-conditioned zeros of s^q − e^{w*} on the K-adic curve by the zero chart, Theorem KZ, and edges inside q^⊥ by the skeleton chart, Theorem LS_V, with a coupling term from the y-dependence of the fibre; left: zeros that are not K-adically simple, and cancellation cases), degenerate K-adic data, density *Then K-adic cell charts for e ≥ 2* (`CURVE_FIBRES.md` §7b) [P]: Theorem GKK_e; for real X, a transverse crossing of ker G with a maximal cell of the K-adic tropical fibre gives points over every lattice point near Kξ₀, with no condition (Theorem KC_e, Lemma X_e by tropical pushforward, checked numerically for e = 2 with T₁ = ∅). This covers item (5) of A7 wherever such a crossing exists |
-| A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves (Theorem Z_E). [C] for dim W ≥ 2. *Review, REVIEW.md #A7:* the proof of Proposition Z, the general density claim, fails for ends of dimension m ≥ 1, so this is open, not just unwritten. Extend Theorem Z_E to E_m, using the exponential closeness of the points to an algebraic family rather than a count of limit directions. *Raised in priority by the review:* without it, Theorem G gives existence but not the density that Bays–Kirby need. **Done for products after the review, [P]:** Theorem Z_m (`combined/DENSITY_EM.md`), when X is free and the top forms are generically reduced. *Left:* an independent check; non-products (GER), where the approximants are exponential-algebraic; the imaginary regime with dim W ≥ 2; non-reduced top forms *After `DENSITY_IRRATIONAL.md`* [P]: **Theorem ZI** gives Zariski density at every non-degenerate chart whose direction has ℚ-linearly independent imaginary part. The charts are real directions (any V, any e, complex X included), face contacts (products) and maximal-cone contacts. **Theorem Z_GK** covers resonant real directions of real type with non-rigid coincidences. *Left:* resonant isolated or rational directions outside Z_GK (Ax's theorem should extend ZI there), non-products in the real-part regime (K-adic charts, log ε terms), and degenerate charts (A7) *Then, Theorem ZR* (`DENSITY_IRRATIONAL.md` §5) [P]: at resonant directions, density holds whenever the complexified accumulation set δ^{−1}(K^ℂ) is Zariski dense in the limit problem. Ax's theorem gives an explicit criterion (Proposition ZR′). Its failures are **aligned resonances**: the limit data lie in a proper weakly special section. These include isolated rational directions and a rank-1 rational coincidence at a single direction. They are degenerate for density and are moved to A7. ~~*Left for A8:* non-products (K-adic charts)~~ *Then Theorem ZI_K* (`DENSITY_IRRATIONAL.md` §5b) [P]: density at every non-degenerate maximal-cone K-adic chart (non-products), with the log-scale normalisation and an expansion in ε, ε^{1/N} and log ε. *Left for A8:* aligned resonances, which include the log-scale (LS) points (they accumulate on the weakly special {q·y = c, s^q = e^c}); non-product face charts, whose existence is not written; degenerate charts (A7) *Then Theorem PCZ* (`DENSITY_CURVE.md`) [P]: **for products with a curve, density holds in every case**, the aligned resonances of LS, LS_S and E⁺ points included. A single good ray suffices (Lemma RR: resultant along the ray, with log u as a variable; Lemma A: Ax's theorem on the ray curve). *Left for A8:* products with dim W ≥ 2 outside the real-part regime (needs a several-variable Lemma RR, and existence first); non-products *Then Theorem ZI_KK* (`CURVE_FIBRES.md` §7a) [P]: density at the K-adic Kronecker charts of non-products with curve fibres under (I), so Corollary ZC gives density for curve fibres whenever Φ_d has a non-rational real factor with (n − 1)-dimensional real zeros, and in Case II under (I). *Left:* rational linear factors (aligned resonances; a K-adic Lemma A), E⁺_V points |
-| A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each (A3 is now [P]), and Bays–Kirby Thm 11.6 concludes. *Post-review status of the pieces:* existence in the real-part regime is reduced to A6 (via FK) and A7 (TRI, regularity, non-isolated contacts). Density is proved for products at maximal-cone ends (Z_m). Density is open for non-products, for face points (FK) and for Kronecker points with fibres of dimension ≥ 2. *After `BOUNDARY_EAC.md`:* the Kronecker part of A4 and A6 is settled for existence, up to non-rotund boundary data and rational coincidences. So existence comes down to these two boundary residues and A7 (non-regular ends, non-isolated contacts, TRI). Density (A8) for FK/GK points and for non-products is now the larger gap. *After §8 of that note:* A4 and A6 are closed as mechanisms, and their degenerate leftovers are part of A7. So existence comes down to A7 alone (with A5's TRI), and density (A8) is the other open piece |
+| e = 0 (π₁ dominant) | [lit] Brownawell–Masser | [lit] Brownawell–Masser | [lit] |
+| Products X × W, W a free curve | [P] Theorem E at a puncture (Lemma D(b), Corollary D′) | [P] Theorem PC, every degree (`PRODUCTS_CURVE.md`) | [P] Theorem PCZ (`DENSITY_CURVE.md`) |
+| Non-products with curve fibres (e = 1) | [P] Theorem E_V, under (CI) and TRI (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (CI) and (TR), outside a small residue of the case (R) (`CURVE_FIBRES.md` §§2–7d) | [P] at irrational directions (Theorem ZI_KK, Corollary ZC), and along rays satisfying (ND) (Corollary RD_K) |
+| Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR). Open at the LS₂, LS₂c and BC₂ points |
+| Products, dim W ≥ 3 | [P] as for surfaces | [P] Corollary GG at smooth real points with (E), and with (F) or a non-exceptional coincidence (Gallinaro); end charts of type E₂ away from real type | [P] Z_m, ZI and ZR, as for surfaces |
+| Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e); Corollary GG_K at the other crossings (Gallinaro) | [P] Theorems ZI_K and ZI_KK at irrational directions. Not written at FK_V points |
 
-### 7.2 Route B: no escape
+**What is not covered.** Each item is a degenerate chart in the sense of A7.
+* **D1. No usable direction or contact at infinity.**
+  * In the imaginary regime: every real point of C_X is singular, or no smooth real point has
+    good data.
+  * In the real-part regime: degenerate contacts that Theorem FK and Corollary FG do not cover,
+    such as non-isolated contacts and non-regular ends.
+  * For products with a curve this never happens (Lemma D). In higher dimension the missing
+    ingredient is a topological input in the imaginary regime, playing the role that Theorem W
+    plays in the real-part regime (`PRODUCTS_SURFACE.md` §6, "A global argument").
+* **D2. Non-rotund limits.** (E) fails at every usable direction or contact.
+  * By Ax's theorem, the limit variety is then fibred by cosets of a rational subtorus T_R
+    (Lemma EF, for surfaces).
+  * Done when dim R = 1: Lemma CYL reduces to a curve product. Open when dim R ≥ 2.
+* **D3. Rational coincidences with omitted values.**
+  * Log-scale charts exist for curves (LS⁺, LS_S), for surfaces (LS₂, LS₂c, BC₂) and for curve
+    fibres (KZ, LS_V).
+  * Open: boundary varieties of dimension ≥ 3; the small residues (cancellation cases of LS_V,
+    zeros that are not K-adically simple, degenerate BC₂).
+* **D4. Singular directions.** Newton-polygon charts (E⁺, K_S, LS_S) exist for curves and curve
+  fibres. For dim W ≥ 2 they are open.
+* **D5. Regularity hypotheses.** These are: schön W (regular ends), (TR) and TRI for
+  non-products, and (CI) for the K-adic charts.
+  * At K-generic parameters they are Zariski-open, so each holds as soon as it holds for one
+    member of the family.
+  * Open: families in which they fail identically.
+* **D6. Density at degenerate charts.** This covers:
+  * aligned resonances (the failures of Theorem ZR) in rank ≥ 2;
+  * K-adic rays failing (ND);
+  * E⁺_V points, LS₂-type points and FK_V points;
+  * non-reduced top forms.
 
-| # | Step | What it settles | Status and approach |
-|---|---|---|---|
-| B1 | **Referee Property 1** (`N2_WACP.md` Steps 1–3). *Verification* | The arithmetic half of WACP_2 | [P], the least checked part of the N = 2 chain. Check it against the exact form of Wilkie's (A)/(B) lemma and his genericity notions (LD = D̃; λ(r) ecl-generic). Also check the choice of t* with prescribed residues in the ultrapower, and the ε-lemma (T7). **Checked in review** (REVIEW.md #B1): correct against Wilkie's definitions. One step (the case ε ≡ 0 with a non-primitive relation) needed a unimodular change of basis, now written out |
-| B2 | **Referee Lemma G** (`LEMMA_G.md`). *Verification* | Uniform monomial asymptotics at x = ∞ | [P]. Is every region near infinity covered by the sector, transition and wall charts, uniformly in t? Do finitely many walls and excluded points suffice? Also check Kummer covers with parameters and meromorphy at the boundary (`LEMMA_G.md` §8). **Checked in review, structurally** (REVIEW.md #B5): the covering, the finiteness of the walls and the uniformity in t hold. The standard inputs (Kummer covers with parameters, Riemann extension) were not re-derived line by line. *Left:* a specialist's check of `LEMMA_G.md` §4 |
-| B3 | **Finish the cancellation analysis** of the Speed Lemma (`BADPOINT.md` §3). *Verification* | The Speed Lemma, hence WACP_2 | [P]. Show that 𝔡F cancels only in the rational case (c), including wall interactions through the k/x correction, and write out the β = 1 residue case. A second, independent pass through the case analysis is the cheapest check. **Done in review** (REVIEW.md #B2, #B3): 𝔡F cancels only in the rational case, the k/x correction included, and the β = 1 case is now written out in `LOCKING.md` |
-| B4 | **Reconcile with Wilkie's valuation picture** | Closes a possible blind spot of the speed method | [C]. Show that "immediate" approaches (rank 1, residue td 0) show up only as stays near excluded points (`BADPOINT.md` §7, question 3). *Review (#B4):* the speed proof is pointwise and does not need this, so it is a consistency question, not a gap |
-| B5 | **WACP_2 in Wilkie's form** | Lets Wilkie's Theorem 2 use WACP_2, not only the Bridge | [C]. Two exponential unknowns plus one polynomial unknown (the J-trick), and no singular limit J → 0 with W bounded at a generic endpoint (`N2_WACP.md` §5). The surface analysis should be unchanged: the polynomial unknown is algebraic over (W, E) |
-| B6 | **Special convergence for N ≥ 3** | The arithmetic inputs for N ≥ 3 | [C]. The ε-trick fails for N ≥ 3. Proposed replacement (`NGEQ3.md` §5(A)): turn a convergent combination into a restricted-analytic relation. This needs WACP for mixed systems 𝒮(N, m), in the quantitative "potential" form QWACP (`NGEQ3.md` §7.1) |
-| B7 | **Cluster Speed Hypothesis** (`PINNING.md` §6) | The analytic half of WACP_N | [C]. Needs Lemma G_N (toroidal asymptotics in N dimensions) and three parts. (i) A Speed Lemma one level down, for cluster centres, from the residue formula on the boundary of the cluster polydisc. (ii) Membership changes: their O(ε/‖W‖) jumps must be summable or confined to annuli. (iii) Bounded nesting depth, from bounded multiplicity at generic parameters |
-| B8 | **Reduction Lemma, staged case** (`BRIDGE.md` §4) | The Bridge for several quantified variables | [C]. Needed only on the direct Bridge route. Wilkie's Theorems 1–3 avoid it, given WACP for all N |
-| B9 | **Assembly** | Quasiminimality | [lit]. Wilkie: WACP_N for every N, in the J-trick form of B5, implies quasiminimality |
+### 7.1 Route A: the steps
 
-### 7.3 Order of attack
+| # | Step | Status |
+|---|---|---|
+| A1 | **Lemma T and the sheet argument** (Theorem W for k ≤ n/2). *Verification* | [P]. Checked once in review and repaired (REVIEW.md #A1–#A2). Needs an independent specialist check of `GOOD_FANS.md` §5b–5c |
+| A2 | **The engine**: GER, E_m, Lemma W⇒I, Proposition C. *Verification* | [P]. Checked in review (REVIEW.md §2–3), with small fixes. Proposition Z is proved only at m = 0 (#A7); density at ends is Theorem Z_m |
+| A3 | **Theorem W for n/2 < k ≤ n − 2** | [P] (review #A3), together with Theorem RB (k = n − 1) and Theorem MA (generic complete intersections). Check it together with A1 |
+| A4 | **Degenerate contact, real-part regime** | [P] as a mechanism. Theorem FK (`FACE_KRONECKER.md`) reduces a face contact to a Kronecker problem on the boundary variety. Corollary FG (Gallinaro) settles it under (E) and (F), and Proposition BR otherwise up to one coincidence. Theorem FK_V (§6 of that note) covers non-products. The leftovers are in A7: non-rotund boundary data (D2), rigid coincidences (D3), non-isolated contacts and non-regular ends (D1, D5) |
+| A5 | **Non-products, real-part regime** | [P]. Theorems KGER and G_V (`FIBRE_FAN.md`), for almost every linear position, under (CI) and TRI. For e = 1, Theorem E_V gives existence for the given V. Left: TRI failures (D5); Lemma O for the fibre fan, which is a necessity statement and is not needed for existence |
+| A6 | **The Kronecker problem** at real directions and on boundary varieties | [P] as a mechanism. It is EAC for ker Λ × Γ: Theorem BG (Gallinaro) and Proposition BR. (CI) is removed by Proposition C2, and coincidences along real-type families are rigid (Lemma AX). K-adic versions: GKK, GKK_e, GG_K (`CURVE_FIBRES.md`). The leftovers are in A7 |
+| A7 | **Chart completeness**: every free rotund V at a K-generic parameter has a good chart | **[C] in general. This is the core.** [P] for products with a curve (Theorem PC); for curve fibres, outside a small residue (Theorem PC_V); for surfaces at smooth real points (Theorem PS). What remains is D1–D5 of §7.0 |
+| A8 | **Density** | [P] at non-degenerate charts: Theorems Z_m, ZI, Z_GK, ZR, ZI_K, ZI_KK, PCZ and Corollary RD_K. Left: D6 |
+| A9 | **Assembly** | [lit] Bays–Kirby Thm 11.6, given A7 and A8 at K-generic parameters. The transfer of the hypotheses is in §6 and in `CURVE_FIBRES.md` §9 |
 
-1. ~~**Verification first:** A1, A2 and B1–B3. They are cheap and decisive.~~
-   * ~~A1 makes weak RI a theorem for k ≤ n/2.~~
-   * ~~B1–B3 make WACP_2 a theorem. Through the Bridge, WACP_2 gives the one-variable fragment
-     of exponential complexity ≤ 1.~~
+### 7.2 Route B: the steps
 
-   *Revised after the review (REVIEW.md).* The first verification pass is done. A1, A2 and
-   B1–B3 were each checked once and repaired where needed. Weak RI is now [P] in every
-   codimension (A1, A3), and WACP_2 is [P], which gives the one-variable fragment of exponential
-   complexity ≤ 1 through the Bridge. What is left of step 1 is an **independent specialist
-   check** of the two most delicate pieces:
-   * Lemma T and the sheet argument (`GOOD_FANS.md` §5b–5c, with the repairs #A1–#A3);
-   * Lemma G, §4 (`LEMMA_G.md`; #B5).
-2. **Then the new mathematics.**
-   * Route A has more open items, A4–A8, but each extends a mechanism that already works.
-     *Review:* A8 (density for dim W ≥ 2) moves up. It is now known to be open rather than
-     unwritten (#A7), and without it Theorem G gives existence but not density.
-     *Since then:* done for products (Theorem Z_m, `DENSITY_EM.md`). For products, the remaining
-     route-A problems now concern existence only: degenerate contact (A4) and the real loci
-     (A6).
-   * Route B's core, B6–B7, is a single hard problem: speed control on degenerate strata for
-     N ≥ 3.
-3. **One investment serves both routes:** the asymptotic charts at infinity. They are Lemma G_N
-   on route B (B2, B7) and chart completeness on route A (A7).
+| # | Step | Status |
+|---|---|---|
+| B1 | **Property 1** (`N2_WACP.md` Steps 1–3). *Verification* | [P]. Checked in review against Wilkie's definitions (REVIEW.md #B1). One step, a unimodular change of basis, is now written out |
+| B2 | **Lemma G** (`LEMMA_G.md`). *Verification* | [P]. Checked structurally in review (#B5): the covering by charts, the finiteness of the walls and uniformity in t. Left: a specialist's check of §4 |
+| B3 | **The cancellation analysis** of the Speed Lemma (`BADPOINT.md` §3) | [P]. Done in review (#B2, #B3); the β = 1 case is in `LOCKING.md` |
+| B4 | **Wilkie's valuation picture** | A consistency question, not a gap (#B4): the speed proof is pointwise |
+| B5 | **WACP_2 in Wilkie's form** (the J-trick) | [C]. Two exponential unknowns plus one polynomial unknown, and no singular limit J → 0 with W bounded at a generic endpoint (`N2_WACP.md` §5) |
+| B6 | **Special convergence for N ≥ 3** | [C]. The ε-trick fails. Proposed replacement (`NGEQ3.md` §5(A)): turn a convergent combination into a restricted-analytic relation. It needs WACP for mixed systems, in the quantitative form QWACP (§7.1 there) |
+| B7 | **Cluster Speed Hypothesis** (`PINNING.md` §6) | [C]. Needs Lemma G_N (toroidal asymptotics in N dimensions) and three parts: a Speed Lemma for cluster centres; control of membership changes; bounded nesting depth |
+| B8 | **Reduction Lemma, staged case** (`BRIDGE.md` §4) | [C]. Needed only on the direct Bridge route |
+| B9 | **Assembly** | [lit] Wilkie: WACP_N for every N, in the J-trick form of B5, implies quasiminimality |
 
-**Revised order after the post-review work** (`DENSITY_EM.md`, `FIBRE_FAN.md`,
-`FACE_KRONECKER.md`). The real-part regime of route A now has a generic theory for every V:
-* existence: Theorem G for products, Theorem G_V for non-products;
-* density: Theorem Z_m, for products;
-* degenerate contact: Theorem FK, in the dense case.
+### 7.3 Order of attack: milestones toward a proof
 
-The sign condition is free there (C_X = −C_X). So the remaining work, in order of value:
-1. **Independent checks** of the new results (Z_m, KGER/G_V, FK). Also the two delicate older
-   pieces: Lemma T with the sweep, and `LEMMA_G.md` §4.
-2. **The rational residue of degenerate contact** (A4, `FACE_KRONECKER.md` §4). This means
-   contact sets tangent to rational hyperplanes, where Theorem FK needs a coincidence
-   condition. This is the real-part analogue of the residue (B₀) of products with a curve.
-   Non-isolated contacts belong here too.
-3. **Density for non-products** (`FIBRE_FAN.md` §6). The face case needs Lindemann–Weierstrass
-   over a field with logarithms, and freeness plus rotundity to exclude the resulting identity.
-4. **The imaginary regime for general V** (A6: GK3's isolatedness, mixed subgroups) and **chart
-   completeness** (A7). Together with item 2, these are the residual classes at K-generic
-   parameters.
-5. **Route B**, B6–B7, unchanged.
+**Milestone M1: everything with dim π₁(V) ≥ n − 1 (e ≤ 1).** This is the closest to complete.
+For n ≥ 3 the class lies outside Brownawell–Masser, Mantova–Masser and Gallinaro, so finishing
+it would be a new EAC theorem by itself.
+* *Done [P]:* products (Theorems PC and PCZ); non-products under (CI) and (TR) (Theorem PC_V),
+  with density at irrational directions and along rays with (ND).
+* *To do, in order:*
+  1. **Remove (TR) for curve fibres.** Work on the skeleton of the K-adic fibre curve over the
+     Puiseux field. A curve has a semistable model, so the charts can be built intrinsically,
+     with no schön condition on the given equations.
+  2. **Remove (CI) for the K-adic charts**, as Proposition C2 did for Theorem GK.
+  3. **Close the residue of (R)**: the cancellation cases of LS_V and zeros that are not
+     K-adically simple, by the next order of the Newton polygon.
+  4. **Density** at E⁺_V points and along rays failing (ND).
+  5. **State the assembled theorem** (EAC with density for dim π₁(V) ≥ n − 1 at K-generic
+     parameters) and check its case analysis end to end.
 
-**Order after `BOUNDARY_EAC.md`.** Items 2 and 4 (the A6 part) are settled for existence, up to
-two boundary residues, by reduction to Gallinaro's theorem for "linear space × variety". The
-order becomes:
-1. **Independent checks**: Z_m, KGER/G_V, FK, and now Theorem BG with Proposition BR (Lemma 4,
-   and the fibre argument of BR(c)). Also Lemma T with the sweep, and `LEMMA_G.md` §4.
-2. **Density (A8)** for the points produced by FK and GK, and for non-products. Existence is now
-   in place far more widely than density, and Bays–Kirby need density.
-3. **The boundary residues** (`BOUNDARY_EAC.md` §6.3):
-   * non-rotund boundary data. Show that for free rotund V at a K-generic parameter, some
-     contact or real direction at infinity has rotund boundary data;
-   * rational coincidences, where w* = e^{−c′_M} lies in the exceptional set.
+**Milestone M2: surfaces** (e = 2, products and non-products).
+1. **The topological input for D1**: some smooth real point, or some contact, always has good
+   data. This is the imaginary-regime analogue of Theorem W.
+2. **D2 with dim R ≥ 2**: a two-scale chart, or a reduction in dimension.
+3. **Surface versions of E⁺, K_S and LS_S** (D4).
+4. **Density at LS₂, LS₂c and BC₂ points**: a two-variable ray lemma.
 
-   Together with chart completeness (A7: non-regular ends, non-isolated contacts, TRI), this is
-   what remains of existence.
-4. **Route B**, B6–B7, unchanged.
+**Milestone M3: general V.**
+* D1–D5 in every dimension.
+* **Termination**: a measure of complexity that strictly decreases along every chain of refined
+  charts, with rotundity forcing the chain to end at a good chart. Candidates for the measure
+  are the dimension of the boundary variety, the multiplicity at a singular direction, and the
+  number of rational relations in the row space.
 
-*Update:* item 3 is done as far as A4 and A6 go (`BOUNDARY_EAC.md` §8). Both steps are closed as
-mechanisms, and their degenerate cases are merged into A7. The remaining order:
-1. independent checks;
-2. **density (A8)**;
-3. **chart completeness (A7)**, the single remaining existence problem of route A;
-4. route B.
+**In parallel: verification.** Independent checks, in order of how much rests on them:
+* Theorem W (A1, A3), GER and E_m (A2);
+* GK with Proposition C2; Theorem BG and Proposition BR (the use of Gallinaro); FK and FG;
+* Z_m, ZI and ZR;
+* PC with PCZ; PS; the K-adic charts of `CURVE_FIBRES.md`;
+* on route B, `LEMMA_G.md` §4.
 
-**Latest summary (non-products).** `combined/CURVE_FIBRES.md` [P] is new. It contains:
-* the K-adic tropical curve or variety of the fibre, which replaces the limit fibre when the
-  fibre coefficients have different y-degrees;
-* K-adic Kronecker and cell charts (GKK, GKK_e), which are unconditional at transverse crossings;
-* existence for curve fibres (Theorem PC_V, with Lemma K_V and Theorems KZ and LS_V inside the
-  residual case; Theorem KZ covers zeros of any order), leaving only zeros that are not K-adically simple, cancellation cases and failures of (CI)/(TR);
-* density at irrational directions (ZI_KK, also for e ≥ 2), and along rays satisfying (ND) at
-  rational directions (RD_K);
-* for e ≥ 2 and real X, existence at transverse cell crossings (Theorem KC_e). At the other
-  crossing points, Corollary GG_K gives existence under (E) and (F), conditional on Gallinaro.
-  So at a smooth real direction what is left is non-rotund K-adic limits at every crossing, and
-  rational coincidences.
-
-These are paper-level results with numerical checks of each new mechanism. None of them has
-been checked independently.
-
-**What a full proof still needs (end of this session).** Neither route proves the conjecture
-yet. Route A needs all of the following.
-1. **Chart completeness (A7) in general.** This is the core.
-   * (a) Singular contacts and directions: a Newton-polygon iteration of charts.
-     * **Done for products with a curve, in every degree** (`combined/PRODUCTS_CURVE.md`,
-       Theorem PC): Theorem E⁺, the singular Kronecker chart K_S and the singular log-scale
-       chart LS_S, with Lemma D.
-     * Still open: products with dim W ≥ 2 outside the real-part regime, and all non-products.
-       For these the same charts, with boundary varieties of dimension ≥ 2, are the natural
-       next step.
-     * *Non-products with curve fibres* (`combined/CURVE_FIBRES.md`, Theorem PC_V) [P]: existence
-       for dim π₁(V) = n − 1 under (CI) and a K-adic schön condition (TR).
-       * The limit fibre T₁(ξ₀) is replaced by the K-adic tropical curve of the fibre, which is
-         needed when the fibre coefficients have different y-degrees.
-       * Theorem GKK is Theorem GK at a point of that curve on ℓ_ℝ^⊥. Where the crossing is
-         transverse, every lattice point near Kξ₀ carries a point, with no Kronecker or
-         coincidence condition (Corollary EK; numerically checked with an empty T₁).
-       * Theorem E_V, Corollary K_SV and Proposition E⁺_V transfer the other charts.
-       * Left: the residual case (R), a rational linear factor with constant coincidence values, omitted at
-         every crossing vertex, which needs a K-adic Theorem LS⁺; degenerate K-adic data; and
-         density.
-     * *Surfaces, first step* (`combined/PRODUCTS_SURFACE.md`): Theorem LS₂ covers cases (α)
-       and (β), with drifting sheets |δ| ≍ log K in (β). The corner chart LS₂c covers case (γ)
-       under the sign condition, which some corner satisfies when D·D ≥ 0 (Corollary BC). The
-       remaining obstruction is D·D < 0 with every corner failing. Settling it needs a global,
-       Theorem-W-type argument in the imaginary regime.
-       * *Since then:* Theorem E₂ (§2a) handles the imaginary regime off real type with end
-         charts (Gordan's alternative plus connectivity of Trop(W)). Theorem BC₂ (§4b) handles
-         two rational characters. ~~The open core for surfaces is now real type (C defined over ℝ
-         near a full-dimensional real locus) with an omitted rank-one coincidence and D·D < 0 at
-         every coincidence curve, plus degenerate sub-cases.~~ Theorem GC (§4a) then removes the
-         D·D < 0 obstruction: some coincidence curve always has a good corner, or is in case (α).
-         What is left for surfaces is degenerate sub-cases, (E) failures, singular real points,
-         and degenerate real-part contacts. Real type with s = 0 is Corollary GG, via
-         Gallinaro's theorem, not Lemma H_e.
-       * *Assembled as Theorem PS* (§4c) [P], with its GG cases conditional on Gallinaro's
-         Theorem 8.8. In the imaginary regime every smooth real point of C gives a chart (E₂,
-         GG, LS₂, GC with LS₂c, BC₂), under non-degeneracy conditions listed in one table. Still open for surfaces: no smooth real point (degenerate real-part
-         contacts, or all real points singular), the listed conditions, non-schön W, and density
-         at the log-scale and boundary charts.
-   * (b) Log-scale charts for boundary varieties of dimension ≥ 2. On a divisorial stratum the
-     leading coincidence system is overdetermined by one equation, so an extra scale freedom
-     must be found.
-   * (c) Non-reduced or non-transverse boundaries (W not schön).
-   * (d) A termination statement: rotundity of V forces the iteration to reach a good chart.
-   * (e) For non-products: ~~K-adic face charts (FK for non-products)~~ *Theorem FK_V
-     (`FACE_KRONECKER.md` §6) [P]: FK at a K-adic weight v′ with Λv′ = 0, unconditional at
-     transverse cells (FK_V-cell), and via Gallinaro under (E), (F) (FG_K)*; TRI failures and (CI).
-     *For curve fibres* (`CURVE_FIBRES.md`): K-adic Kronecker charts at real directions are done
-     (Theorem GKK), and what is left there is the residual case (R) and the failure of (TR).
-     *For fibres of dimension e ≥ 2* (§7b): K-adic cell charts (Theorem GKK_e, Corollary EK_e)
-     and, for real X, Theorem KC_e: a transverse crossing of ker G with a maximal cell gives
-     points with no Kronecker or coincidence condition. This addresses item (5) of A7 (real
-     directions where V has no e-dimensional boundary). Left: non-transverse crossings away from
-     0, and the failure of Lemma X_e's recession conditions.
-2. **Density at degenerate charts.** This includes aligned resonances, for example LS points,
-   which need a finer expansion than leading order.
-   * **Done for products with a curve** (`combined/DENSITY_CURVE.md`, Theorem PCZ). What was
-     needed was not a finer expansion but one ray of lattice points (Lemma RR) together with
-     Ax's theorem (Lemma A).
-   * Still open: products with dim W ≥ 2 outside the real-part regime, which needs a
-     several-variable Lemma RR, and non-products.
-   * *Non-products with curve fibres* (`CURVE_FIBRES.md` §§7a, 7e) [P]: density at irrational
-     directions (Theorem ZI_KK, Corollary ZC; also for e ≥ 2). At rational directions, density
-     holds along any ray satisfying (ND), by a K-adic ray lemma (via o-minimality of
-     ℝ_{an,exp}) and Ax's theorem (Corollary RD_K). Open: rays failing (ND) (aligned
-     resonances) and E⁺_V points.
-3. **Independent verification** of everything marked [P] from this session: BG/BR, C1/C2/AX,
-   ZI/ZR/ZI_K/Z_GK, RA/LS/LS′/P⁺. None of it has been checked by anyone else.
-
-Route B still needs B6–B7. Everything else on route A is now either [P] at paper level or
-reduced to items 1–2.
-
-*Update (previous):* resonant density is done up to aligned resonances (Theorem ZR). Chart
-completeness is settled for products with a curve, up to a doubly degenerate class (Theorem P⁺,
-`CHART_COMPLETENESS.md`). The order was then:
-1. independent checks: BG/BR, C1/C2/AX, ZI/ZR/Z_GK, RA/LS;
-2. **A7 for higher-dimensional W**: the log-scale chart for boundary varieties of dimension ≥ 2,
-   and the Newton-polygon iteration for singular contacts, with its termination;
-3. density at log-scale charts and for non-products;
-4. route B.
-
-*Previous update:* density is done at irrational directions (Theorem ZI, `DENSITY_IRRATIONAL.md`). What is
-left of A8 is resonant directions and non-products. The order was then:
-1. independent checks of BG/BR, C1/C2/AX and ZI/Z_GK;
-2. the resonant case of density, via Ax's theorem (`DENSITY_IRRATIONAL.md` §5, item 1);
-3. chart completeness (A7);
-4. the non-product K-adic charts, for existence (TRI) and density;
-5. route B.
+**Route B** (B5–B7) only if route A stalls. Its core, B6–B7, is a single hard problem: speed
+control on degenerate strata for N ≥ 3. The asymptotic charts serve both routes: they are
+Lemma G_N on route B and chart completeness on route A.
 
 ### 7.4 What a counterexample would need
 
 * If quasiminimality fails, then uncountably many free rotund V have exponential points that are
   not Zariski dense (Bays–Kirby). The converse is not known.
-* ~~For a product in the real-part regime with dim X ≤ n/2, such a V would need either a
-  non-good fan, which Theorem W excludes if Lemma T holds, or a degenerate contact.~~
-* *Revised in review, REVIEW.md #A8.* For a product in the real-part regime, such a V would need
-  a degenerate contact, or exponential points that are infinite in number but not Zariski dense.
-  Theorem W, now [P] in every codimension, excludes a non-good fan. But Theorem G gives
-  infinitely many exponential points, not dense ones, and density is proved only when W is a
-  curve (A8). The struck-out sentence forgot density.
-* *Update after the review.* Theorem Z_m (`DENSITY_EM.md`) gives density wherever Theorem E_m
-  applies with X free. So such a product V (with X free) would need one of the following at
-  every contact: a degenerate contact, an end that is not regular (W not schön), or a
-  non-reduced cone at infinity.
+* By the results above, such a V, at a K-generic parameter, would have to be degenerate in the
+  sense of D1–D6 at every direction and contact at infinity:
+  * a product with a free curve cannot be such a V (Theorems PC and PCZ);
+  * a non-product with curve fibres can be only through a failure of (CI), (TR) or (ND), or in
+    the small residue of (R);
+  * a product in the real-part regime with X free can be only with a degenerate contact, a
+    non-regular end (W not schön) or a non-reduced cone at infinity at every contact, because
+    Theorem Z_m gives density wherever Theorem E_m applies (REVIEW.md #A8).
 
 ## 8. Route B: no escape (WACP)
 
