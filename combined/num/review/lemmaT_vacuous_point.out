@@ -1,0 +1,7 @@
+f(eta), g(eta) = 0j 0j
+singular values of the Jacobian at eta (both > 0 => smooth): [1.41421356 0.14142136]
+max |components 3,4| of a basis of T_eta C: 2.8421709430404007e-13
+min f on 2e5 random real unit vectors (should be > 0): 0.3220531279587918
+eta:   max |det(B_C|T)| over 1000 random B with B Re(eta)=0: 1.4142430734209455e-12
+generic point residual: 1.7772239894833365e-16 0.0
+generic: min |det(B_C|T)| over 1000 random B with B Re(zeta)=0: 0.005246455001015277  median: 0.34552298020741967

@@ -7,6 +7,9 @@ to actual exponential points. It also makes the goodness results inductive and m
 numerical checks.
 * **Corollary W (new; needs an independent check).** For 2 ≤ k ≤ n/2, *every* balanced fan of
   codimension k with positive weights is good. This is the weak form of Conjecture RI, in full.
+  * *Review (REVIEW.md #A1–#A3):* checked once. Two gaps were repaired: Lemma T's incidence
+    count, and the exceptional sets of the sheet currents. The proof does not use k ≤ n/2, so it
+    gives 2 ≤ k ≤ n − 2 (§5c, Remark after Theorem SW).
   * The proof is by induction on k, through sweeps F ↦ F + ℝw (Theorem SW), starting from
     Theorem A.
   * It rests on a new local computation, Lemma T, which says that S sees only the tropical
@@ -273,8 +276,51 @@ intersection. A local computation shows that the current S sees only the divisor
 
   For a.e. A, dim_ℝ E ≤ k − 1:
   * the first piece by transversality, since Re⁻¹(cell) has real codimension ≥ k + 1;
-  * the others by an incidence count over Hom(ℝⁿ, ℝ^k). A non-biholomorphic point imposes
-    2 real conditions on π_τ∘A, and Re ζ ∈ span τ imposes k more.
+  * ~~the others by an incidence count over Hom(ℝⁿ, ℝ^k). A non-biholomorphic point imposes
+    2 real conditions on π_τ∘A, and Re ζ ∈ span τ imposes k more.~~
+    *Revised in review, REVIEW.md #A1: the struck-out count is false in general; see the
+    corrected count below. The conclusion dim_ℝ E ≤ k − 1 stands.*
+  * the singular points: Sing(AC) has real dimension ≤ 2k − 2, and transversality to the cells
+    of Σ′ (codimension ≥ k − 1 in ℝⁿ) leaves dimension ≤ k − 1;
+  * the critical points of π_τ|_{AC} over relint τ: by the corrected incidence count below;
+  * the fourth piece is not needed. Over relint σ the argument below uses only that S is closed
+    and supported where Re ζ ∈ σ, which holds at submersive and non-submersive points alike.
+
+  *Corrected incidence count (review, REVIEW.md #A1).* Fix a cell τ of dimension n − k, let
+  q: ℝⁿ → ℝⁿ/(τ − τ) ≅ ℝ^k, put B := q∘A and b := q(τ) (a point; b = 0 when τ is a cone). A
+  point ζ = Aη over relint τ (η ∈ C_reg, x := Re η) is critical for π_τ|_{AC} iff Bx = b and
+  f_η(B) := det(B_ℂ|_{T_ηC}) = 0. The conditions Bx = b are k independent affine conditions on B,
+  because x ≠ 0. The struck-out sentence assumed that f_η = 0 then cuts out codimension 2. That
+  fails in two ways:
+  * f_η can be real up to a fixed phase on {B : Bx = b}, for instance when T_ηC contains a real
+    vector; then f_η = 0 has codimension 1;
+  * f_η can vanish **identically** on {B : Bx = b}. This happens exactly when b = 0 and
+    x ∈ T_ηC (equivalently η̄ ∈ T_ηC): then B_ℂ kills x ∈ T_ηC for every such B. It includes
+    every point whose tangent space is a complexified real subspace U ⊗ ℂ, since then x ∈ U. If
+    b ≠ 0, or x ∉ T_ηC, a generic real kernel ker B is transverse to T_ηC, so f_η ≢ 0.
+    Example (k = 2, n = 4): C = {(z₁²+z₂²)² + z₃⁴ + z₄⁴ + ε(z₃z₁³ + z₄z₂³) = 0, z₂z₃ = z₁z₄} has no
+    real points, and at its smooth point η = (1, i, 0, 0) we have T_ηC = span_ℂ(e₁, e₂). So
+    *every* A with A e₁ ∈ span τ makes Aη critical (`num/review/lemmaT_vacuous_point.py`).
+
+  What rescues the count is a dimension bound on the vacuous locus:
+
+  > **Lemma (review).** N := {η ∈ C_reg : Re η ∈ T_ηC} has empty interior in C_reg. Hence
+  > dim_ℝ N ≤ 2k − 1.
+
+  *Proof.* N is real-analytic in each component C₁,reg, which is connected, so if N contains an
+  open subset of C₁,reg then N ⊇ C₁,reg. Then the linear vector field W(ζ) = i·Im ζ = (ζ − ζ̄)/2 is
+  tangent to C₁,reg, since ζ, ζ̄ ∈ T_ζC. Its flow is g_s(x + iy) = x + i·s·y (s = e^t > 0). Let
+  G := ⋃_{s>0} g_s(Sing C₁), of real dimension ≤ 2k − 1, and pick η ∈ C₁,reg ∖ (G ∪ {0}). The
+  integral curve of W through η stays in C₁,reg for all t ≤ 0: if it left at a finite time, its
+  limit point would lie in Sing C₁, putting η in G. Letting s → 0 gives Re η ∈ C₁, a real point
+  of C. So Re η = 0, hence η ∈ C ∩ iℝⁿ = {0}, a contradiction. ∎
+
+  Now let I := {(B, η) : η ∈ C_reg, Bx = b, f_η(B) = 0} ⊆ Hom(ℝⁿ, ℝ^k) × C_reg. Over η ∉ N the
+  fibre has codimension ≥ k + 1; over η ∈ N it has codimension k. So
+  dim I ≤ max(2k + nk − k − 1, (2k − 1) + nk − k) = nk + k − 1. By the semialgebraic
+  fibre-dimension theorem, dim I_B ≤ k − 1 for B outside a null set, and A ↦ q∘A is a
+  submersion. So the critical points over relint τ have dimension ≤ k − 1 for a.e. A.
+  This count does not use 2k ≤ n.
 * **No mass on E.**
   * mass(S, B_r(ζ)) ≤ C r^{k+1}, uniformly. The fibres of π_σ|_{AC} are algebraic curves of
     degree ≤ deg C, so they have area ≤ C r² in B_r. The parameters w whose fibres meet B_r
@@ -330,6 +376,14 @@ structures for different r are dilates of one another.
   * the no-mass estimate on E.
 
   Both are standard in kind but deserve an independent check.
+
+  *Checked in review (REVIEW.md #A1).* The incidence count as first written was wrong. At points
+  with Re ζ ∈ T_ζ(AC), which include all points with complexified-real tangent spaces, the
+  non-biholomorphy condition is vacuous. The count has been repaired above with a dimension bound
+  on that locus, and the conclusion dim E ≤ k − 1 holds. The no-mass estimate is correct as
+  written: the mass bound r^{k+1} holds uniformly because every fibre of π_σ|_{AC} is a curve of
+  degree ≤ deg C, and Chern–Levine–Nirenberg gives r^k per ball. The one-dimensional computation
+  and the local reductions were re-derived and are correct. Lemma T is now [P].
 
 > **Corollary QM (minorants suffice for matroids).** Let M be simple, and v a non-coloop whose
 > modification function f_v = min_{C∋v} max_{C∖v} (max convention) has a *linear minorant* on
@@ -394,18 +448,67 @@ special structure at all.
      the face contributes nothing.
   3. *At crossings.* Each crossing sheet is separately closed there, so it is treated on its
      own.
-  4. *Exceptional sets* carry no mass, as in Lemma T.
+  4. ~~*Exceptional sets* carry no mass, as in Lemma T.~~
+     *Revised in review, REVIEW.md #A2.* This is not literally "as in Lemma T". The S_σ are not
+     closed, and near cells of codimension ≥ 2 the u_σ need not glue to one function, so
+     Chern–Levine–Nirenberg cannot be applied to dd^c(u_σ S_σ). A priori μ is only a
+     distribution near E. Sheets of one star can cross arbitrarily close to such a cell when
+     span σ₁ + span σ₂ = ℝⁿ. The replacement argument:
+     * *Grouping.* Since w ∉ span σ for every σ, π|_F is finite-to-one. Fix ζ₀, put
+       x₀ := Re ζ₀, and write π⁻¹(π(x₀)) ∩ F = {a₁, …, a_p} with a_j ∈ relint τ_j. If a_j and
+       a_{j′} lie in one cone σ, then a_j − a_{j′} ∈ ℝw ∩ span σ = 0. So every sheet through x₀
+       is σ + ℝw with σ ⊇ τ_j for exactly one j. Near ζ₀, S^{(j)} := Σ_{σ⊇τ_j} S_σ is closed,
+       because star_F(τ_j) is balanced. On supp S_σ (σ ⊇ τ_j) one has u_σ(ζ₀) = |s_j|, where
+       x₀ = a_j + s_j w, and |u_σ − |s_j|| ≤ L·r on B_{2r}(ζ₀).
+     * *Estimate on adapted balls.* Take a ball B = B_{2r}(ζ₀) meeting only sheets through x₀.
+       Balls centred on a cell δ at distance ≥ M·r from ∂δ have this property, for a constant M
+       of the polyhedral complex. For χ ∈ C_c^∞(B),
+       ⟨μ, χ⟩ = Σ_j Σ_{σ⊇τ_j} ⟨(u_σ − |s_j|) S_σ, dd^c χ⟩, since each ⟨|s_j| S^{(j)}, dd^c χ⟩ = 0.
+       Hence |⟨μ, χ⟩| ≤ L r · mass(S, B) · ‖dd^c χ‖_∞ ≤ C r^k when ‖χ‖_{C²} ≤ C r^{−2}.
+     * *Conclusion.* Let ν be the measure given by items 1–3 off E. It is locally finite and
+       does not charge E. So μ − ν is a distribution supported on E. Cover E ∩ (compact) by
+       N(r) = O(r^{1−k} log(1/r)) adapted balls, working down the strata of the cell complex.
+       Take a partition of unity χ_i with ‖χ_i‖_{C²} ≤ C r^{−2} that equals 1 near E ∩ supp f,
+       for a test function f. Then
+       |⟨μ − ν, f⟩| ≤ Σ_i |⟨μ, fχ_i⟩| + ‖f‖_∞ ν(N_{Cr}(E)) ≤ C_f r log(1/r) + o(1) → 0.
+       So μ = ν. The same argument applies verbatim to μ_r, since max(u_σ, r) is Lipschitz and
+       equals max(|s_j|, r) + O(r) on each group. At the origin there is one group, all sheets
+       with s = 0. This replaces the appeal to Lemma N, which needs a closed current.
 
   Hence μ = 2κ Σ_σ m_σ 1_{Re⁻¹(relint σ)} (π_σ|_{AC})^*Θ_k ≥ 0 is carried over F. Likewise
   μ_r ≥ 0: the creases at |s| = r are convex, and faces contribute 0.
 * **Conclusion.** Suppose Re(AC) ∩ F = {0}.
-  * Then μ = 0, using Lemma N at the origin.
+  * Then μ = 0, using ~~Lemma N~~ item 4 at the origin (REVIEW.md #A2).
   * Each u_σ ≥ c|ζ| on supp S_σ, by compactness.
   * The proof of Lemma J goes through verbatim with uT replaced by Σ_σ u_σ S_σ. It uses only
     integration by parts against test functions and against |ζ|², the positivity of μ_r, and
     the exhaustion property.
+    *Checked in review (REVIEW.md #A2).* Yes, once item 4 has shown that μ and μ_r are the
+    measures ν and ν_r. Choose χ ∈ C_c^∞ equal to 1 on a large ball. Step 1:
+    ⟨μ_r, χ⟩ = Σ_σ ⟨max(u_σ, r) S_σ, dd^c χ⟩ = Σ_σ ⟨u_σ S_σ, dd^c χ⟩ = ⟨μ, χ⟩ = 0, since dd^c χ
+    is supported where u_σ > r on supp S_σ. As μ_r ≥ 0, μ_r = 0. Step 2:
+    G := Σ_σ (max(u_σ, r) − u_σ) S_σ has compact support and dd^c G = μ_r − μ = 0. So
+    Σ_σ ∫ (max(u_σ, r) − u_σ) ω ∧ S_σ = ⟨dd^c G, |ζ|²⟩ = 0, every term is ≥ 0, and each
+    S_σ = 0 on {u_σ < r}, for every r. The boundary terms of the individual S_σ at faces never
+    appear on their own: they sit inside the local computation of μ and μ_r, through the
+    grouping of item 2 and the closedness of each S^{(j)} in item 4.
   * So S = 0, a contradiction. Hence Re(AC) ∩ F ≠ {0} for a.e. A, and for all A by the limit
     argument. ∎
+
+**Remark (review, REVIEW.md #A3): the proof does not use k ≤ n/2.** With the repairs #A1 and
+#A2, no step of Theorem SW, or of its inputs (Proposition C, Lemma W⇒I, Lemmas Cyl, J and T),
+uses 2k ≤ n:
+* the incidence count of #A1 is uniform in k;
+* for a.e. A, the fibres of π_{σ+ℝw}|_{AC} are curves, since dim AC ∩ span_ℂ(σ, w) = 1, for
+  every k, so the mass bound r^{k+1} holds;
+* crossing sheets are treated sheet by sheet, and the grouping of #A2 needs only that π|_F is
+  finite-to-one.
+
+The sentence "since 2(n − k) ≥ n, distinct sheets may cross" says when crossings occur; it is
+not used. The induction (n, k) → (n − 1, k − 1) of Corollary W ends at (n − k + 2, 2), where
+Theorem A needs n − k + 2 ≥ 4. So the same proof gives Corollary W for **2 ≤ k ≤ n − 2**, and
+k = n − 1 is Theorem RB (`LOW_PROJECTION.md`). This extension is [P]. It was found in review
+and, like the rest of this section, needs an independent check.
 
 **Why this is plausible, and where the complex structure enters.**
 * The argument is a maximum principle. The contact set of AC with the swept fan carries a
@@ -434,6 +537,17 @@ of §5–6, *if* Lemma T and its sheetwise use are right. I have checked:
 Because the conclusion is so much stronger than everything before it, it needs an independent
 check before it is relied on. The older, convex-only results (Theorems P♭ and M, Corollaries PP
 and MR) do not depend on Lemma T.
+
+*Review (REVIEW.md #A1–#A3).* One referee pass has now been made. Every step was re-derived:
+* the face gluing (the divisor weight of the sheet coordinate is 0 by balancing at τ);
+* crossings;
+* creases;
+* the J-argument;
+* the inputs Proposition C, Lemma W⇒I, Lemma Cyl and Theorem A.
+
+Two gaps were found and repaired: the incidence count of Lemma T (#A1), and the exceptional sets
+for the non-closed sheet currents (#A2). After the repairs Theorem SW and Corollary W are [P].
+The range extends to 2 ≤ k ≤ n − 2 (#A3).
 
 **Closure properties of 𝔊.** The class 𝔊 of good fans:
 * contains every balanced fan of codimension ≤ 2 (`RI_DIM2.md` Theorem A, n ≥ 4);

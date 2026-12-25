@@ -137,12 +137,20 @@ more of the complex structure.
 
 > **Corollary OD.** Let n = 2k, and let X be a complete intersection of codimension k whose
 > asymptotic cone C_X has odd degree and C_X ∩ C̄_X = {0}. Then for every schön W of dimension k,
-> the hypothesis of Theorem R(ii) holds on **every** maximal cone of Trop(W), at generic points.
-> So X × W has infinitely many exponential points, for every value of X's constant terms.
+> the hypothesis of Theorem R(ii) holds on **every** maximal cone σ of Trop(W)
+> *with C_X ∩ span_ℂ σ = {0}* (added in review, REVIEW.md #A5), at generic points.
+> So X × W has infinitely many exponential points, for every value of X's constant terms, as soon as
+> one such σ exists. This holds for C_X in general position, for instance after a generic real
+> linear change of coordinates (`GOOD_FANS.md` Lemma W⇒I, Step 1).
 >
 > "Generic points": Re|_C is proper and onto, so Re^{−1}(relint σ) is a nonempty open subset of
 > C. The points where T_ζC meets span_ℂ σ form the ramification locus of the finite projection
 > C → ℂⁿ/span_ℂ σ, a proper subvariety.
+>
+> *Review (REVIEW.md #A5).* Without the added hypothesis the projection need not be finite or even
+> dominant, and the claim fails. Example: C = span_ℂ(η, ξ) ⊂ ℂ⁴ with η = (1 + i, 1, 1, 1) and ξ
+> generic, so that C ∩ C̄ = {0} and deg C = 1, and σ a cone with span σ = span(𝟙, e₁). Then
+> η ∈ C ∩ span_ℂ σ = T_ζC ∩ span_ℂ σ for every ζ ∈ C, so no point over relint σ is isolated.
 >
 > Example: X = {cubic = a, linear = b} in ℂ⁴ with generic complex coefficients.
 
