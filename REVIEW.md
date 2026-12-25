@@ -237,3 +237,90 @@ assembled in `LEMMA_G.md` §6, with the clarifications #B2 and #B3.**
 * WACP(N = 2) for f ∈ E_{n+2}² is therefore [P]. It is still unrefereed by a specialist, and
   Lemma G §4 most needs one.
 * Wilkie's form with the J-trick (ROADMAP B5) and N ≥ 3 remain [C].
+
+---
+
+## 5. The Bridge and the fragments
+
+**What was checked:**
+* `combined/BRIDGE.md`: the Bridge Theorem, Corollaries 1–2 and §4;
+* `proof_side/PROOF_ATTEMPT.md`: Theorem N, cases (a)–(c);
+* `disproof_side/ATTEMPTS.md`: Theorem B (Round 2), the indivisibility lemma, and the labels
+  of Theorems B2 and C.
+
+**Bridge Theorem: correct.**
+* The cl(C) ∖ C ⊆ A_C ∩ {J = 0} step, the countability of the bad set and the application of
+  `Combined.proj_compl_subset_of_noEscape` are all right.
+* `NoEscapeOff` asks for no escape along every segment missing N. N contains LD(∅), and for
+  n = 1 a segment is D̃-generic exactly when it misses LD(∅) (Wilkie p. 6). So the hypothesis
+  is exactly WACP(f) as Wilkie states it.
+* Corollary 2's triangular Jacobian is correct. After the off-by-one fix (#F2), the component
+  of the non-singular part over C is C minus a discrete set.
+
+**Theorem N: correct, modulo #F2.**
+* Case (c) is Wilkie's N = 1 with the Lean continuation step.
+* Case (a) is Borel plus Lagrange (Lean core).
+* Case (b) is elementary.
+
+**Theorem B: correct, modulo #F3.**
+* The induction on the complexity uses Ax's theorem for the curve C: td ≥ n + 1, so dim Z ≥ n + 1
+  and Z is a hypersurface V(H̃). Then H̃ | F̃_l.
+* Boxall is applied to H = H̃∘Φ.
+* The case of a ℚ-linear relation is handled by elimination.
+
+| ID | Location | Severity | What is wrong | Resolution |
+|---|---|---|---|---|
+| F1 | `BRIDGE.md` §1; ROADMAP §1, Route B | minor | Wilkie fixes one countable real-closed K. For ℂ_exp with arbitrary parameters, WACP is needed over every countable K, or over one K containing the parameters. The Bridge assumes this, and the ROADMAP's statement of WACP leaves it implicit | **Noted** in `BRIDGE.md` |
+| F2 | `PROOF_ATTEMPT.md` §2.4; `BRIDGE.md` Corollary 2 | minor | "Replace P by ∂_y^k P with k the multiplicity of C": with k = m, ∂_y^m P does not vanish on C. It should be k = m − 1 | **Fixed** in both notes |
+| F3 | `ATTEMPTS.md` Theorem B, step (b) | minor | When the eliminated exponent has coefficient q_{i*} ≠ ±1, e^{z_{i*}} is not a monomial in the lower exponentials on V(T). SYNTHESIS §3 had flagged this | **Fixed**: rescale the lower exponents, z′_i = z_i/q_{i*}. The complexity is unchanged, and e^{z_{i*}} becomes a Laurent monomial |
+| F4 | `BRIDGE.md` §4, Reduction Lemma | — | Open in the staged case, as stated | No change ([C]) |
+
+---
+
+## 6. Literature
+
+Each cited theorem was checked against the arXiv text (`arXiv:<id>v<k>` as downloaded):
+
+| Claim (where) | Source | Verdict |
+|---|---|---|
+| EAC ⇒ quasiminimal (ROADMAP §1, "Thm 1.5") | Bays–Kirby 1512.04262v3, Thm 1.5; the proof via Cor. 11.7, with CCP from Prop. 10.7 | ✓. Γ-closedness (Def. 10.3) = Zariski-dense exponential points on free rotund V of dim n |
+| Generic Γ-closedness suffices ("Thm 11.6", Def. 11.1; `END_ROUCHE_GENERAL.md` §5) | Thm 11.6, Def. 11.1 | ✓. Def. 11.1 restricts further: V is defined over K(α) with α ∈ Γ(F)^r, k_O-linearly independent over Γ(K), and Loc(α, β/K) strongly rotund. The project's version, "all K-generic fibres", demands at least as much, so it is still sufficient. The description in §5 is accurate |
+| "All but countably many V" ("Thm 11.9"; ROADMAP §7.4) | Cor. 11.8 (almost Γ-closed) and Thm 11.9 | ✓. Remark 11.10 confirms that the converse is unknown |
+| WACP and Wilkie's theorems (ROADMAP §1, §8; `N2_WACP.md` §0) | Wilkie 2306.14562v1, Def. 4, Thms 2–3, pp. 18–20 (N = 1), Proposition (diagonal) | ✓. The N = 1 proof and the diagonal Proposition ("sketched": proof indicated in one paragraph) are as described. E_n = E₀[z, e^z] with E₀ = K[i] |
+| Boxall's theorem and Henson–Rubel in Boxall's form (Lean `boxall`) | Boxall 1608.06400v1, Thms 1.2–1.4 | ✓; see #L1 |
+| Known EAC cases (ROADMAP §1; `PROP_D.md`) | Aslanyan–Gallinaro 2409.12860, §3: Thms 3.6 (Gal23 Thm 8.8, L × W), 3.7 (n = 1), 3.8 (BM17 Prop. 2, dim π₁ = n), 3.9 (MM24 Thm 1.1, dim π₁ = 1, no vertical projections), and "together all of ℂ² × (ℂ^×)²" | ✓ |
+| Mantova–Masser (`PROP_D.md`) | 2303.05592, Thms 1.1–1.2 | ✓ (dim π₁ = 1; n = 2 surfaces) |
+| Kirby's survey (`proof_side/README.md`) | 2306.05811 | ✓. It confirms the list of known cases and that n = 2 was then unpublished. `proof_side/README.md` calls Mantova–Masser "unpublished"; it is now arXiv:2303.05592, to appear in Proc. LMS according to Aslanyan–Gallinaro (cosmetic) |
+| Schön ⇒ regular ends (GOOD_FANS Thm G; `END_ROUCHE_GENERAL.md` §3(c)) | Tevelev math/0412329, Thm 1.4; Hacking 0711.1847, §2 | ✓. Every tropical compactification of a schön variety has a smooth multiplication map, so with a unimodular fan the closure is smooth and meets each orbit transversally |
+| Tropical currents closed ⟺ balanced (RI_NONCI §3) | Babaee–Huh 1502.00299, Thm 1.3 | ✓ |
+| Proper intersections lift (GOOD_FANS Cor. PP) | Osserman–Payne 1007.1314, Thm 1.1 (and §5 for multiplicities) | ✓ as used, with "proper" meaning the expected dimension everywhere |
+| Tropical pushforward (GENERAL_V Lemma H_e) | Sturmfels–Tevelev 0704.3471, Thm 1.1 | ✓. The argument uses the degree formula, and the fact that a non-generically-finite map has zero push-forward because Trop α(X) = A(Trop X) has lower dimension |
+| Maclagan–Sturmfels Thm 3.6.10, §1.4 (RI_HIGHER, RI_NONCI, LOW_PROJECTION) | book | **Not checked**: the author's PDF host returned HTTP 502. The statements (stable intersection = Trop of a generic complete intersection; logarithmic limit set = Trop) are standard; the theorem numbers are unverified |
+
+---
+
+## 7. Numerics
+
+The scripts behind the claims in ROADMAP.md were re-run with Python 3.13, numpy 2.5, scipy 1.18
+and mpmath 1.3, on copies in a scratch directory. Every re-run reproduced the committed output
+**byte for byte**:
+* `kronecker_check`, `general_kronecker_check`;
+* `good_fans/eac_mtri`, `good_fans/eac_mtri_sheets`, `principal_survey`, `lift_lp`,
+  `minorant_lp`, `lift_minorant`;
+* `matroid/quotient_lp`, `verify_dichotomy`, `triangle_config`;
+* `realpart/linkcheck`, `slice_vs_bruteforce` (seed 0), `witness` (seed 2).
+
+The scripts without a committed output support the claims as stated:
+
+| Script | Claim | Re-run |
+|---|---|---|
+| `end_rouche_check.py` | `PROP_D.md` §5: solutions for all x and K; residuals ≤ 10⁻³³; \|w/K − ω₀\| ≈ 1.36/K | ✓: max residual 7.7·10⁻³⁴; 1.36·10⁻² at K = 100 and 1.36·10⁻³ at K = 1000 |
+| `ger_check.py` | `END_ROUCHE_GENERAL.md` §3: 4 of 12 cones; residuals 10⁻¹⁸–10⁻³⁰; \|y/K − ζ₀\| ≈ 1.5/K | ✓ for 4/12 and the residuals. The rate is 1.5/K–2.8/K depending on the cone (cosmetic) |
+| `general_kronecker_check.py C` | `GENERAL_V.md` §7: ratio 3.5–11, and 41 once | ✓: 3.45–11.5, and 41 at K = 739 |
+| `realpart/fans.py`, `n5.py 0`, `ci.py 0 qq` | 0/240, 0/18 (3 seeds) and 0/30 fans miss | ✓: 0/240; 0/6 for seed 0; 0/10 for seed 0 (coverage 0.97) |
+
+ROADMAP §4.1: all 27 runs with K ≥ 32 converge (max residual 1·10⁻⁵⁶). K·\|y/K − ζ₀\| is 5.33–5.83
+at K = 128. All 11 failures are at K ≤ 16 (ZeroDivisionError in Newton's method). ✓
+
+Not re-run: `disproof_side/num/` (the qualitative claims of §9 only), `realpart/margin.py`, and
+`convex_*` (Theorem C of `RI_DIM2.md`, which nothing else depends on).

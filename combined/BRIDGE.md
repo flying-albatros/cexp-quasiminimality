@@ -35,6 +35,11 @@ As in `proof_side/N2_WACP.md` §0:
 A segment all of whose points avoid LD(∅) is D̃-generic in Wilkie's sense (one parameter
 coordinate).
 
+*Review note (REVIEW.md #F1).* Wilkie fixes K once (arXiv:2306.14562, p. 17). A formula has
+finitely many parameters, so the corollaries below need WACP for E over **every** countable
+real-closed K, or at least for one K containing the given parameters. That is the form used
+here, and it is what Wilkie's Theorem 3 needs for ℂ_exp with arbitrary parameters.
+
 **WACP(f)** for f = (f₁, …, f_N) ∈ E_{1+N}^N: along every D̃-generic segment λ: [0,1] → ℂ, and
 for every r ∈ (0, 1], a continuous γ: [0, r) → ℂ^N with f(λ(t), γ(t)) = 0 and
 J(λ(t), γ(t)) ≠ 0, where J = det ∂f/∂w, does not satisfy ‖γ(t)‖ → ∞ as t → r.
@@ -107,7 +112,8 @@ ATTEMPTS.md` Round 2 (Theorem B setup). If WACP holds for all f ∈ E_{1+c+1}^{c
   project to countable sets.
 * **Choosing H.** Let C be a non-vertical curve component of S with Q ≢ 0 on C. Then C is a
   component of Z(F_{i₀}) for some F_{i₀} ≢ 0. Replace F_{i₀} by H := ∂_y^k F_{i₀}, with k
-  the multiplicity of C (as in `PROOF_ATTEMPT.md` §2.4). Then H = 0 on C and ∂_y H ≢ 0 on C.
+  ~~the multiplicity of C~~ the multiplicity of C minus one (as in `PROOF_ATTEMPT.md` §2.4;
+  *revised in review, REVIEW.md #F2*). Then H = 0 on C and ∂_y H ≢ 0 on C.
 * **The square system.** Introduce unknowns w₁, …, w_c for the new exponent arguments, with
   equations wᵢ − zᵢ(x, y, e^{w_{<i}}) = 0. Together with H = 0 this is a square system in
   (y, w) ∈ ℂ^{c+1}. Its Jacobian is triangular, with determinant ±(total y-derivative of H), which

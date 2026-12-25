@@ -103,8 +103,9 @@ parameters.
 paper). Let λ be a segment in ℂ all of whose points avoid the countable set LD(∅). Then a
 continuous branch of non-singular zeros of f ∈ E₂ over λ cannot tend to ∞ at any time r ≤ 1.
 
-Let C be a non-vertical component. Replace P by ∂_y^k P ∈ E₂, with k the multiplicity of C, so
-that ∂_y P ≢ 0 on C. Let Σ_C be the countable set of critical values of π on C, and put
+Let C be a non-vertical component. Replace P by ∂_y^k P ∈ E₂, with k ~~the multiplicity of C~~
+**the multiplicity of C minus one** (*revised in review, REVIEW.md #F2*: with k = the
+multiplicity, ∂_y^k P does not vanish on C), so that P = 0 on C and ∂_y P ≢ 0 on C. Let Σ_C be the countable set of critical values of π on C, and put
 N = LD(∅) ∪ Σ_C, which is countable.
 
 Take x₀ ∈ π(C) and a segment [x₀, x₁] avoiding N. Start at a point of C over x₀, which is regular

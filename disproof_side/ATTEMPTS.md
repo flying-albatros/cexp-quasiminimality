@@ -256,7 +256,12 @@ co-countable.
     π(S) is co-countable.
   * **(b) A relation Σ q_i z_i = c holds on C, with q ≠ 0.** Let T := Σ q_i z_i − c. This is a
     term, T ≢ 0 by normalisation, and C ⊆ V(T). On V(T) the top exponential e^{z_{i*}} is a
-    monomial in the lower ones (i* is the largest index with q_{i*} ≠ 0). Substituting it into
+    monomial in the lower ones (i* is the largest index with q_{i*} ≠ 0).
+    *Revised in review, REVIEW.md #F3, making the rescaling explicit (as SYNTHESIS §3 asked).*
+    * Take q ∈ ℤⁿ. If q_{i*} ≠ ±1, replace the lower exponents by z′_i := z_i/q_{i*}, i < i*.
+    * Each z′_i is a polynomial in x, y and e^{z′_{<i}}, because e^{z_j} = (e^{z′_j})^{q_{i*}}.
+    * Every F_l is a polynomial in (x, y, e^{z′}). The complexity is unchanged.
+    * On V(T), e^{z_{i*}} = e^{c/q_{i*}}·∏_{i<i*} (e^{z′_i})^{−q_i} is a Laurent monomial. Substituting it into
     every F_l (and into the higher exponents) gives terms F'_l with F'_l = F_l on V(T). The
     system {T} ∪ {F'_l} has complexity ≤ n − 1, and its zero set S' = V(T) ∩ S lies inside S,
     with C a component of S'. By P(n − 1), either π(C) is countable or π(S') ⊆ π(S) is
