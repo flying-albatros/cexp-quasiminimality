@@ -43,6 +43,17 @@ an outside specialist.
     theorem on the ray curve).
     * With d = 1 (Corollary PCZ₁) and Brownawell–Masser, this settles **every free rotund V with
       dim π₂(V) = 1**, in every n. Such a V is π₁-dominant or a product X × W with W a curve.
+  * *Products with a surface (`combined/PRODUCTS_SURFACE.md`) [P].* In the imaginary regime every
+    smooth real point of C gives a chart, under non-degeneracy conditions listed in one table
+    (Theorem PS). The key steps are:
+    * Theorem E₂: off real type, pushing the direction off a real point gives an end chart, by
+      Gordan's alternative and connectivity of Trop(W);
+    * Theorem GC: in real type, a good corner always exists, so there is no D·D < 0 obstruction;
+    * Theorem BC₂: two rational characters.
+
+    Still open for surfaces: no smooth real point (degenerate real-part contacts, or all real
+    points singular), the listed non-degeneracy conditions, non-schön W, and density at the
+    log-scale and boundary charts.
   * *New since the review:* non-products in the real-part regime have exponential points for
     a.e. linear position too (Theorem G_V, `combined/FIBRE_FAN.md`). This needs K-adic boundary
     coordinates (Theorem KGER), the complete-intersection hypothesis (CI) and a regularity
