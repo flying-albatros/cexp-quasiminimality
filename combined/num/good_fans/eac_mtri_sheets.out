@@ -1,0 +1,14 @@
+maximal chains of flats: 174
+chains with an isolated contact found: 173 (searched 174 chains, 6 starts each)
+flag [[1], [1, 2], [1, 2, 3]]  omega0=[0.477 0.478 0.046 0.421]
+   x=0: K=8: fail (ZeroDivisionError); K=16: res=1e-58 K*dev=7.19 (8 it); K=32: res=8e-58 K*dev=13.62 (7 it); K=64: res=2e-57 K*dev=13.91 (6 it); K=128: res=1e-56 K*dev=5.47 (5 it); min distance between the 4 points = 34.7
+   x=(3+4j): K=8: fail (ZeroDivisionError); K=16: res=2e-58 K*dev=7.06 (8 it); K=32: res=7e-58 K*dev=13.58 (7 it); K=64: res=2e-57 K*dev=13.89 (6 it); K=128: res=9e-57 K*dev=5.47 (5 it); min distance between the 4 points = 34.7
+   x=-50: K=8: fail (ZeroDivisionError); K=16: res=2e-58 K*dev=8.92 (8 it); K=32: res=5e-58 K*dev=14.10 (8 it); K=64: res=4e-57 K*dev=14.12 (6 it); K=128: res=1e-56 K*dev=5.62 (5 it); min distance between the 4 points = 33.8
+flag [[1], [1, 2], [1, 2, 4]]  omega0=[0.589 0.312 0.099 0.22 ]
+   x=0: K=8: fail (ZeroDivisionError); K=16: fail (ZeroDivisionError); K=32: res=2e-58 K*dev=11.61 (7 it); K=64: res=1e-57 K*dev=6.40 (6 it); K=128: res=3e-57 K*dev=5.64 (5 it); min distance between the 3 points = 68.3
+   x=(3+4j): K=8: fail (ZeroDivisionError); K=16: fail (ZeroDivisionError); K=32: res=4e-58 K*dev=11.63 (7 it); K=64: res=2e-57 K*dev=6.40 (6 it); K=128: res=3e-57 K*dev=5.63 (5 it); min distance between the 3 points = 68.2
+   x=-50: K=8: res=2e-59 K*dev=14.25 (9 it); K=16: fail (ZeroDivisionError); K=32: res=2e-58 K*dev=12.14 (7 it); K=64: res=2e-57 K*dev=6.27 (6 it); K=128: res=6e-57 K*dev=5.83 (5 it); min distance between the 4 points = 38.7
+flag [[1], [1, 2], [1, 2, 5]]  omega0=[0.646 0.139 0.215 0.044]
+   x=0: K=8: res=6e-59 K*dev=2.63 (9 it); K=16: fail (ZeroDivisionError); K=32: res=3e-58 K*dev=1.86 (6 it); K=64: res=2e-57 K*dev=5.19 (6 it); K=128: res=6e-57 K*dev=5.34 (5 it); min distance between the 4 points = 46.3
+   x=(3+4j): K=8: res=3e-59 K*dev=2.67 (8 it); K=16: fail (ZeroDivisionError); K=32: res=2e-58 K*dev=1.84 (6 it); K=64: res=2e-57 K*dev=5.19 (6 it); K=128: res=4e-57 K*dev=5.33 (5 it); min distance between the 4 points = 46.5
+   x=-50: K=8: res=7e-59 K*dev=3.58 (8 it); K=16: fail (ZeroDivisionError); K=32: res=8e-58 K*dev=2.25 (6 it); K=64: res=2e-57 K*dev=5.33 (6 it); K=128: res=6e-57 K*dev=5.41 (5 it); min distance between the 4 points = 44.0

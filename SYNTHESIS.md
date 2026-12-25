@@ -379,6 +379,48 @@ for all N, with no further idea needed.
   * Corank-3 matroids with no principal element.
   * Corank ≥ 4.
 
+### 4.13 Eleventh round: good fans give exponential points; hypersurface sections (`combined/GOOD_FANS.md`)
+
+* **Headline (new; needs an independent check): Corollary W.** For 2 ≤ k ≤ n/2, every balanced
+  fan of codimension k with positive weights is good. This is the weak form of Conjecture RI,
+  in full.
+  * **The proof is an induction on k through sweeps** (Theorem SW). Σ′ = F + ℝw is good by
+    induction and Lemma Cyl, so it carries the current S of Proposition C. The sheetwise
+    coordinate s along w is harmonic on S, because F is balanced, and |s| is an exhaustion.
+    Lemma J then forces contact with F, the zero set of s.
+  * **The key new input is Lemma T.** It is a local computation showing that
+    S ∧ dd^c(φ∘Re) = κ Σ_τ c_τ(φ|_{Σ′})·(positive measures), for any PL φ. From it, Theorem Q
+    follows: effective divisors of PL functions with a linear minorant are good.
+  * The base case is Theorem A.
+  * **If correct, the goodness problem is settled**, and Theorem G gives exponential points for
+    every schön W. The items below are the convex-only results, which do not depend on Lemma T.
+* **Lemma W⇒I (proved).** If Trop W is good, then for a.e. A ∈ GL_n(ℝ) the cone AC has an
+  *isolated* contact with relint of a maximal cone, of any refinement. The proof uses stratified
+  parametric transversality, together with finiteness of every π_σ|_{AC} for a.e. A.
+* **Theorem G (proved modulo Theorem E_m).** Let W be schön with Trop W good, and X = {Φ = x}
+  with C_X ∩ iℝⁿ = {0}. Then X × W has infinitely many exponential points for a.e. real linear
+  image of X and every x. The exceptional top forms are a relatively closed semialgebraic set
+  with empty interior; that set is exactly where Bays–Kirby genericity can still fail (real
+  loci).
+* **Proposition C (proved).** Good ⇒ current-good, so all section theorems need only a good base.
+* **Theorem P♭ (proved).** Let Σ′ be good and Δ any polytope such that no maximal cone of Σ′ lies
+  in L_Δ = (Δ − Δ)^⊥. Then Σ′ ·_st Y(Δ) is good.
+  * The zero-set condition of Theorem P♯ becomes automatic, through Lemma D: div(h_Δ|_F) = 0
+    iff F ⊆ L_Δ.
+  * Corollary PP: tropically *proper* complete intersections W₂ ∩ V(g₃) ∩ ⋯ have good
+    tropicalisation, with no genericity and any Newton polytopes (Osserman–Payne).
+  * Theorem M: modifications along convex functions preserve goodness.
+* **Corollary MR.** B(M) is good for all principal-reducible matroids, in every corank.
+* **Survey.** The duals of the non-Fano plane, of M(K₄) plus a point, and of the Pappus
+  configuration have no principal element. None of their 23, 55 and 157 elementary lifts has a
+  convex modification function, and sweeps cannot work (Remark S). They are the first test cases
+  beyond the methods.
+* **Numerics.** For X × W(M_△) with X = 4 random quadrics in ℂ⁷, the E_m construction produces
+  exponential points on fixed sheets:
+  * 27 of 27 runs with K ≥ 32 converge;
+  * the full-system residual is ≤ 10⁻⁵⁶;
+  * y − Kζ₀ = O(1), as predicted.
+
 ## 5. The combined open core
 
 In order of what would unlock the most:
@@ -411,8 +453,18 @@ In order of what would unlock the most:
      * Weak form proved for every dim π₁ when W is a complete intersection (`RI_HIGHER.md`).
      * Extended to W₂ ∩ generic hypersurfaces, with W₂ of codimension 2, and to corank-3 matroids
        with a principal element, including M_△ (`RI_NONCI.md` §8).
-     * Still open: degenerate contact, and dim π₁ ≥ 3 with Trop W outside that class. A
-       certified counterexample there would refute EAC;
+     * Now closed under every stable hypersurface section satisfying a mild lineality condition,
+       including tropically proper complete intersections, and extended to principal-reducible
+       matroids in every corank (`GOOD_FANS.md` §5–6).
+     * **New, needs an independent check:** weak RI for *every* balanced fan, for 2 ≤ k ≤ n/2
+       (`GOOD_FANS.md` Corollary W, via Lemma T and Theorem SW). Checking Lemma T is now the
+       highest-value verification task on the EAC side.
+     * Goodness of a schön Trop W now gives exponential points on X × W for a.e. linear image of
+       X (`GOOD_FANS.md` Theorem G, via E_m).
+     * Still open: degenerate contact, which would remove the exceptional set of Theorem G. Also
+       open are fans outside the closure class, the first test cases being the duals of the
+       non-Fano plane, of M(K₄) plus a point, and of Pappus. A certified counterexample there
+       would refute EAC;
    * for general V (`GENERAL_V.md` §8): mixed subgroups and non-transversal cases beyond
      Lemma H_e, the isolatedness (b′), Zariski density in the dense case, a Lemma R for general V,
      and removing the complete-intersection hypothesis.

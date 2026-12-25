@@ -1,0 +1,7 @@
+M_tri (triangle + side points + generic): elements v with a linear minorant of f_v: [1, 2, 3, 4, 5, 6] (of 7)
+non-Fano: elements v with a linear minorant of f_v: [] (of 7)
+M(K4) + generic point: elements v with a linear minorant of f_v: [1, 2, 3, 4, 5, 6] (of 7)
+3 lines concurrent at 1, a 4th line {3,5,6}, + generic: elements v with a linear minorant of f_v: [1, 2, 3, 4, 5, 6, 7] (of 8)
+Pappus: elements v with a linear minorant of f_v: [] (of 9)
+two disjoint 3-lines + 2 generic: elements v with a linear minorant of f_v: [1, 2, 3, 4, 5, 6, 7, 8] (of 8)
+uniform U(3,8)^* (generic 8 points): elements v with a linear minorant of f_v: [1, 2, 3, 4, 5, 6, 7, 8] (of 8)

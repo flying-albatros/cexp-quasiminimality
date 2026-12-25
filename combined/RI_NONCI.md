@@ -453,6 +453,16 @@ does the step from RI to infinitely many exponential points, which still rests o
 
 ## 9. Next steps
 
+*Update (round 11, `GOOD_FANS.md`).* Items 1 and 2 are largely addressed there.
+* Theorem P♭ removes the zero-set condition, except for cones inside L_Δ.
+* Proposition C shows good ⇒ current-good, which settles the base of item 2 (the cylinder over
+  B(M∖v) is current-good).
+* Corollary MR covers principal-reducible matroids in every corank.
+* The survey there lists three corank-3 matroids where no element is principal and no elementary
+  lift is convex.
+
+The list below is kept as written in round 10.
+
 1. **Corank-3 matroids where no element is principal.**
    * In M_△ the side points and 7 are non-principal. A matroid in which *every* deletion has a
      non-convex modification function, for example one with a dual configuration that has no
