@@ -403,7 +403,9 @@ contradicting j ∈ J. ∎
    §5b).* K-adic charts at lower faces have no existence theorem yet (non-product FK). They
    belong with A5/A7.
 3. **Degenerate charts** (A7). Density there is part of chart completeness. This includes the new
-   log-scale charts of `CHART_COMPLETENESS.md`, whose density is not proved.
+   log-scale charts of `CHART_COMPLETENESS.md`, whose density is not proved. *Done since, for
+   products with a curve:* `DENSITY_CURVE.md`, Theorem PCZ. This covers the LS, LS_S and E⁺
+   points and the aligned resonances they produce.
 
 At a K-generic parameter, (N) transfers from the generic fibre. So **in route A, density at a non-degenerate chart now fails only for aligned resonances
 (item 1)**, and for non-product face charts, where existence itself is not yet written.

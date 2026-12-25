@@ -59,8 +59,9 @@
   Theorem P, Brownawell–Masser, Mantova–Masser and Gallinaro.
 * **General V** (§3): a reduction (Proposition R1), the general form of the log-scale mechanism
   (not proved), and an honest list of what A7 still needs.
-* Density of the log-scale points is **not** proved, and the leading-order method cannot prove
-  it.
+* ~~Density of the log-scale points is **not** proved, and the leading-order method cannot prove
+  it.~~ *Done since, for curves:* Theorem PCZ of `DENSITY_CURVE.md`. What was needed was not a
+  finer expansion but one ray of LS points (Lemma RR) and Ax's theorem (Lemma A).
   * Along LS points, q·y = −c/μ + O(u) and s^q = e^{−c/μ}(1 + O(u)). So they accumulate on the
     weakly special section {q·y = −c/μ, s^q = e^{−c/μ}} of V.
   * This is an aligned resonance in the sense of `DENSITY_IRRATIONAL.md` §5, and density there
@@ -506,7 +507,7 @@ Lemma Q is the case d = 2 of Theorem LS⁺ (§2.7), which removes (P⁺-b) in ev
 **Density is not claimed.** Theorem Q₂ is an existence statement.
 * Zariski density holds where Theorems Z_K and Z_E apply (`KRONECKER.md` §5).
 * For the E⁺ and LS points it is open. Both run into a puncture of W, and the limit-set argument
-  of `KRONECKER.md` §5 does not apply to them.
+  of `KRONECKER.md` §5 does not apply to them. *Done since:* Theorem PCZ of `DENSITY_CURVE.md`.
 * Products are only a test class for Bays–Kirby: the Rabinowitsch trick that turns existence into
   density leaves the class of products.
 
@@ -626,7 +627,8 @@ singular Kronecker chart sketched in §2.8 (Theorem K_S) and a singular log-scal
 * The d = 4 cases listed before are covered there (Corollary Q₄):
   * case (i): Φ₄ = λS² with S | Φ₃, and Φ₄ = λℓ₁²ℓ₂² with ℓ₁ℓ₂ | Φ₃;
   * case (A): forms whose real zeros are all singular.
-* Zariski density for curves remains open in the E⁺, LS and LS_S cases.
+* ~~Zariski density for curves remains open in the E⁺, LS and LS_S cases.~~ *Done since:*
+  Theorem PCZ of `DENSITY_CURVE.md`.
 
 ### 2.10 Numerical checks (`num/eplus_check.py`, `num/ls_plus_check.py`, outputs `.out`)
 
@@ -710,7 +712,9 @@ coincidence to the condition χ(γ) = w*, for a character map χ on the boundary
 4. **The general log-scale chart** for r ≥ 2 (above). The LS-degenerate case (P⁺-b) of curves is
    now empty (Theorem LS⁺). Its cancellation mechanism (levels vanishing on H factor through the
    defining linear form) should carry over to r ≥ 2.
-5. **Aligned resonances** for density (`DENSITY_IRRATIONAL.md` §5).
+5. **Aligned resonances** for density (`DENSITY_IRRATIONAL.md` §5). *Done for products with a
+   curve* (`DENSITY_CURVE.md`, Theorem PCZ); open for dim W ≥ 2, where a several-variable form
+   of Lemma RR is needed.
 6. **A termination statement.** For free rotund V at a K-generic parameter, the iteration of
    charts must reach a good one. Rotundity of V should be what forces this. Neither the iteration
    nor its termination is proved.

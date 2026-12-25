@@ -318,6 +318,13 @@ Lindemann–Weierstrass theorem.
 In the remaining case, the solutions from K2 have limit set ℙ(q^⊥) × {s^q = e^{−κ_q}}, of
 dimension n − 2. Density there needs one more idea.
 
+*Done since:* `DENSITY_CURVE.md`, Theorem PCZ. The missing idea is to use one ray of lattice
+points instead of the limit set. If the ray carries infinitely many exponential points, a
+resultant in the ray parameter, with log u treated as a variable, shows that every polynomial
+vanishing at them vanishes on an analytic "ray curve" (Lemma RR). By Ax's theorem the ray curve
+is Zariski dense (Lemma A). This settles (B₀), and in fact density for every product of an
+irreducible hypersurface of degree ≥ 2 with a free curve.
+
 ## 6. Agreement with the disproof side, and numerics
 
 * **Construction 7 (light cone).** The disproof side found ≈ 7 solutions on *every* far sheet

@@ -1,0 +1,83 @@
+working precision 130 digits; singular values below 10^-110 of the largest count as zero
+====================================================================================================
+Part 1.  Exponential points on rays (the input of Lemma RR).
+----------------------------------------------------------------------------------------------------
+Example A (Theorem LS+, value omitted), ray p = (0,3,-2) + m(0,2,5):
+   p = (0,   11,   18)   t = (0.00026973220928 - 0.00142953811174j) |t/t_lead - 1| = 0.33      resid = 3.5e-128
+   p = (0,   13,   23)   t = (0.000223738879626 - 0.00143119361743j) |t/t_lead - 1| = 0.22      resid = 2.2e-127
+   p = (0,   15,   28)   t = (0.000199529797218 - 0.00133695001136j) |t/t_lead - 1| = 0.17      resid = 2.5e-127
+   p = (0,  289,  713)   t = (1.45803629965e-5 - 7.95684749267e-5j) |t/t_lead - 1| = 0.0061    resid = 2.7e-124
+   140 points, max |t| = 0.00145, worst residual |Phi(y) - x| = 2.7e-124
+----------------------------------------------------------------------------------------------------
+Example B (Corollary K2, value attained), same ray:
+   p = (0,   11,   18)   t = (0.000829051046442 - 0.00132168429531j) |t/t_lead - 1| = 0.088     resid = 1.5e-127
+   p = (0,   13,   23)   t = (0.000558578587022 - 0.00133188187377j) |t/t_lead - 1| = 0.061     resid = 8.6e-128
+   p = (0,   15,   28)   t = (0.000423685975275 - 0.0012570028313j) |t/t_lead - 1| = 0.047     resid = 9.9e-128
+   p = (0,  289,  713)   t = (1.5034414763e-5 - 7.93573777592e-5j) |t/t_lead - 1| = 0.0014    resid = 2.4e-125
+   140 points, max |t| = 0.00156, worst residual |Phi(y) - x| = 2.9e-124
+----------------------------------------------------------------------------------------------------
+Control C (W0 in the coset s1 = e^-kap, not free), same ray:
+   p = (0,   11,   18)   t = (6.51323629953e-8 - 3.83698151618e-8j) |t/t_lead - 1| = 1.4e-9    resid = 8.1e-130
+   p = (0,   13,   23)   t = (-6.57840855798e-10 + 1.17063116066e-10j) |t/t_lead - 1| = 8.1e-12   resid = 1.6e-129
+   p = (0,   15,   28)   t = (5.81041100267e-12 + 1.05825435982e-12j) |t/t_lead - 1| = 5.3e-14   resid = 2.4e-129
+   p = (0,  289,  713)   t = (-7.75929569947e-294 + 2.56724549936e-293j) |t/t_lead - 1| = 4.2e-131  resid = 3.1e-128
+   140 points, max |t| = 7.56e-8, worst residual |Phi(y) - x| = 7.7e-128
+----------------------------------------------------------------------------------------------------
+Example A, four rays (35 points each):
+   p = (0,   11,   18)   t = (0.00026973220928 - 0.00142953811174j) |t/t_lead - 1| = 0.33      resid = 3.5e-128
+   p = (0,   13,   23)   t = (0.000223738879626 - 0.00143119361743j) |t/t_lead - 1| = 0.22      resid = 2.2e-127
+   p = (0,   79,  188)   t = (5.06610976935e-5 - 0.000290355155368j) |t/t_lead - 1| = 0.021     resid = 6.3e-126
+   p = (0,  191,  118)   t = (0.000815515666846 - 0.000265831458613j) |t/t_lead - 1| = 0.0078    resid = 6.2e-126
+   p = (0,  112, -151)   t = (-0.00227825388862 + 0.000870419006806j) |t/t_lead - 1| = 0.014     resid = 2.4e-126
+   p = (0,  -36,  230)   t = (0.000278801134706 - 0.000684074201382j) |t/t_lead - 1| = 0.0084    resid = 6.5e-126
+   140 points, max |t| = 0.0224, worst residual |Phi(y) - x| = 1.8e-125
+====================================================================================================
+Part 2.  Lemma A: the ray curve through the points of Part 1 is Zariski dense in X x W.
+         150 points of the curve at well-spread u; rank test in (y, t).
+   A, ray curve  D = 3: 150 x  35, rank  34  [dense:  34; in y1 = -kap: <= 10]  smallest kept 6.5e-22  largest dropped 2.3e-131 
+   B, ray curve  D = 3: 150 x  35, rank  34  [dense:  34; in y1 = -kap: <= 10]  smallest kept 2.0e-25  largest dropped 2.3e-131 
+   C, ray curve  D = 3: 150 x  35, rank  10  [dense:  34; in y1 = -kap: <= 10]  smallest kept 5.9e-6   largest dropped 2.2e-130 
+   A, ray curve  D = 4: 150 x  70, rank  65  [dense:  65; in y1 = -kap: <= 15]  smallest kept 2.9e-44  largest dropped 2.7e-131 
+   B, ray curve  D = 4: 150 x  70, rank  65  [dense:  65; in y1 = -kap: <= 15]  smallest kept 4.7e-52  largest dropped 2.4e-131 
+   C, ray curve  D = 4: 150 x  70, rank  15  [dense:  65; in y1 = -kap: <= 15]  smallest kept 2.1e-9   largest dropped 2.0e-130 
+   A, ray curve  D = 5: 150 x 126, rank 111  [dense: 111; in y1 = -kap: <= 21]  smallest kept 9.8e-83  largest dropped 1.1e-131 
+   B, ray curve  D = 5: 150 x 126, rank 111  [dense: 111; in y1 = -kap: <= 21]  smallest kept 5.0e-97  largest dropped 1.3e-131 
+   C, ray curve  D = 5: 150 x 126, rank  21  [dense: 111; in y1 = -kap: <= 21]  smallest kept 4.2e-14  largest dropped 1.9e-130 
+====================================================================================================
+Part 3.  The exponential points themselves.  Their projection to X (rank test in y):
+   A, four rays  D = 3: 140 x  20, rank  19  [dense:  19; on a line: <= 4]  smallest kept 0.00018  largest dropped 3.7e-130 
+   A, one ray    D = 3: 140 x  20, rank  19  [dense:  19; on a line: <= 4]  smallest kept 6.2e-21  largest dropped 3.1e-129 
+   B, one ray    D = 3: 140 x  20, rank  19  [dense:  19; on a line: <= 4]  smallest kept 2.0e-46  largest dropped 3.1e-129 
+   C, control    D = 3: 140 x  20, rank   4  [dense:  19; on a line: <= 4]  smallest kept 0.13     largest dropped 1.4e-130 
+   A, four rays  D = 4: 140 x  35, rank  31  [dense:  31; on a line: <= 5]  smallest kept 7.8e-9   largest dropped 6.1e-130 
+   A, one ray    D = 4: 140 x  35, rank  31  [dense:  31; on a line: <= 5]  smallest kept 9.9e-36  largest dropped 3.0e-129 
+   B, one ray    D = 4: 140 x  35, rank  31  [dense:  31; on a line: <= 5]  smallest kept 1.3e-78  largest dropped 3.3e-129 
+   C, control    D = 4: 140 x  35, rank   5  [dense:  31; on a line: <= 5]  smallest kept 0.057    largest dropped 1.7e-130 
+   A, four rays  D = 5: 140 x  56, rank  46  [dense:  46; on a line: <= 6]  smallest kept 4.9e-12  largest dropped 7.0e-130 
+   A, one ray    D = 5: 140 x  56, rank  46  [dense:  46; on a line: <= 6]  smallest kept 5.0e-54  largest dropped 2.5e-129 
+   B, one ray    D = 5: 140 x  56, rank  42  [dense:  46; on a line: <= 6]  smallest kept 1.8e-108 largest dropped 2.5e-111  <- no gap: unresolved at this precision
+   C, control    D = 5: 140 x  56, rank   6  [dense:  46; on a line: <= 6]  smallest kept 0.026    largest dropped 1.5e-130 
+   A, four rays  D = 6: 140 x  84, rank  64  [dense:  64; on a line: <= 7]  smallest kept 9.7e-17  largest dropped 6.8e-130 
+   A, one ray    D = 6: 140 x  84, rank  64  [dense:  64; on a line: <= 7]  smallest kept 1.2e-79  largest dropped 2.0e-129 
+   B, one ray    D = 6: 140 x  84, rank  45  [dense:  64; on a line: <= 7]  smallest kept 1.2e-109 largest dropped 5.6e-112  <- no gap: unresolved at this precision
+   C, control    D = 6: 140 x  84, rank   7  [dense:  64; on a line: <= 7]  smallest kept 0.012    largest dropped 1.3e-130 
+         and in (y, t):
+   A, four rays  D = 3: 140 x  35, rank  34  [dense:  34; relations would lower it]  smallest kept 1.5e-26  largest dropped 3.5e-130 
+   A, one ray    D = 3: 140 x  35, rank  34  [dense:  34; relations would lower it]  smallest kept 2.1e-49  largest dropped 2.6e-129 
+   B, one ray    D = 3: 140 x  35, rank  34  [dense:  34; relations would lower it]  smallest kept 7.1e-92  largest dropped 2.9e-129 
+   A, four rays  D = 4: 140 x  70, rank  65  [dense:  65; relations would lower it]  smallest kept 5.9e-47  largest dropped 4.9e-130 
+   A, one ray    D = 4: 140 x  70, rank  65  [dense:  65; relations would lower it]  smallest kept 2.6e-99  largest dropped 1.8e-129 
+   B, one ray    D = 4: 140 x  70, rank  45  [dense:  65; relations would lower it]  smallest kept 2.1e-108 largest dropped 4.6e-113  <- no gap: unresolved at this precision
+   A, four rays  D = 5: 140 x 126, rank 111  [dense: 111; relations would lower it]  smallest kept 1.0e-76  largest dropped 3.7e-130 
+   A, one ray    D = 5: 140 x 126, rank  84  [dense: 111; relations would lower it]  smallest kept 2.8e-110 largest dropped 2.2e-112  <- no gap: unresolved at this precision
+   B, one ray    D = 5: 140 x 126, rank  48  [dense: 111; relations would lower it]  smallest kept 5.3e-110 largest dropped 3.3e-114  <- no gap: unresolved at this precision
+====================================================================================================
+29 of 34 rank tests are resolved (a gap of >= 20 orders around the cut).
+In every resolved test the rank is the predicted one (A, B: full; C: deficient): True
+Every control test is resolved and deficient: True
+Unresolved at 130 digits (singular values decay continuously into the cut; no rank is claimed for them):
+   B, one ray    y     D = 5 (numerical rank 42 of 46)
+   B, one ray    y     D = 6 (numerical rank 45 of 64)
+   B, one ray    (y,t) D = 4 (numerical rank 45 of 65)
+   A, one ray    (y,t) D = 5 (numerical rank 84 of 111)
+   B, one ray    (y,t) D = 5 (numerical rank 48 of 111)

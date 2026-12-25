@@ -7,9 +7,10 @@
     free curve W has exponential points.
   * Theorems Q₂ and Q₃ of `CHART_COMPLETENESS.md` are the cases d = 2, 3. **Corollary Q₄**, the
     case d = 4, is what this note set out to prove.
-* **It is an existence theorem only.**
-  * Zariski density in X × W is not claimed. It is known only where Theorems Z_K and Z_E of
-    `KRONECKER.md` apply.
+* **It is an existence theorem.** ~~Zariski density in X × W is not claimed. It is known only
+  where Theorems Z_K and Z_E of `KRONECKER.md` apply.~~
+  * *Done since:* density holds in every case, by Theorem PCZ of `DENSITY_CURVE.md`. A single ray
+    of lattice points carrying infinitely many exponential points forces density.
   * Products are a test class. Zilber's conjecture needs all free rotund V (A7 for general V),
     and that remains open.
 * **For n ≥ 3 the class seems to be new.** It has dim π₁(V) = n − 1, outside Brownawell–Masser,
@@ -283,9 +284,11 @@ Fix X = {Φ = x}, with Φ − x irreducible of degree d ≥ 2, and a free curve 
   * The route went through Theorem P, Theorems RA, LS and P⁺, Theorems E⁺, Q₂, LS⁺, P⁺⁺ and Q₃,
     and finally the two singular charts here.
 * **Not settled.**
-  * *Zariski density* for these products. It is known only for points of Theorem K and Theorem E
-    type (Theorems Z_K, Z_E). E⁺, LS and LS_S points accumulate at punctures, and the limit-set
-    argument does not reach them.
+  * ~~*Zariski density* for these products. It is known only for points of Theorem K and
+    Theorem E type (Theorems Z_K, Z_E). E⁺, LS and LS_S points accumulate at punctures, and the
+    limit-set argument does not reach them.~~ *Done:* Theorem PCZ (`DENSITY_CURVE.md`), via a
+    resultant along one ray of lattice points (Lemma RR) and Ax's theorem on the ray curve
+    (Lemma A).
   * *Products X × W with dim W ≥ 2,* outside the real-part regime of Theorem G. The first step
     for surfaces is `PRODUCTS_SURFACE.md`.
   * *Non-products:* chart completeness (A7) for general V, density there, TRI and (CI).
