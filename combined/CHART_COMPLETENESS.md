@@ -23,16 +23,29 @@
     rank-1 rational with a degenerate log-scale chart: a higher-order contact with ν ≡ 0, or
     an isolated rational direction with Ψ ≡ 0.
 * **Theorem E⁺ [P], new (§2.5).** A multiple real factor S^m of Φ_d at a puncture gives
-  exponential points when 2·ord_S Φ_{d−1} < m, and more generally when the Newton polygon has a
-  binomial steepest edge of positive slope. The points run into the puncture with
-  Re y ~ −|y|^θ, θ = (m − 1 − k)/(m − k). This is the first Newton-polygon step at a singular
-  real zero, and it removes much of (P⁺-a). Checked numerically for m = 2 and m = 3
-  (`num/eplus_check.py`).
+  exponential points as soon as S^{m−j} ∤ Φ_{d−j} for some 1 ≤ j < m (Lemma E). The points run
+  into the puncture with Re y ~ −|y|^{θ*}, where θ* ∈ (0, 1) is the steepest slope of a local
+  Newton polygon.
+  * No binomial condition is needed. Roots come in orbits under q-th roots of unity, and for
+    θ* = 1/2 the symmetry ξ ↦ −ξ applies, so some root always points into the puncture.
+  * This is the first Newton-polygon step at a singular real zero. It is checked numerically for
+    four examples, including a non-binomial edge (`num/eplus_check.py`).
+* **Theorem LS⁺ [P], new (§2.7).** The log-scale chart works at **every** contact order. The
+  cross terms that blocked it cancel: each level of the K-expansion that vanishes on the rational
+  hyperplane H = {q·Z = −c/μ} is divisible by q·Z + c/μ, and q·ε(u) = O(u^k). So (P⁺-b) is
+  empty. A k = 3 example, where the old bound on the cross terms grows like K^{1/3}, confirms
+  this numerically (`num/ls_plus_check.py`).
+* **Lemma S and Theorem P⁺⁺ [P], new (§2.8).** Every smooth real zero of Φ_d gives exponential
+  points. What is left for curves is: Theorem E fails, Φ_d has no smooth real zero, and every real
+  multiple factor S^m of Φ_d has S^{m−j} | Φ_{d−j} for all j < m.
+* **Theorem Q₃ [P], new (§2.9).** Every irreducible **cubic** X times every free curve W has
+  infinitely many exponential points. With Q₂ and Gallinaro, this covers every additively free X
+  of degree ≤ 3 times a free curve. Existence only; density is not claimed.
 * **Theorem Q₂ [P], new (§2.6).** Every quadric X = {Φ = x} (Φ − x irreducible of degree 2)
   times every free curve W has infinitely many exponential points. Lemma Q shows that (LS4) is
   automatic in degree 2. With Gallinaro's theorem this settles existence for all additively free
-  X of degree ≤ 2 times free curves. For n ≥ 3 this class is outside the literature as far as I
-  know (to be confirmed by an expert). Density is not claimed.
+  X of degree ≤ 2 times free curves. For n ≥ 3 this class (and the cubic one, Q₃) is outside the
+  literature as far as I know (to be confirmed by an expert). Density is not claimed.
 * **Numerics** (`num/ls_check.py`, output `num/ls_check.out`): two case-(B) examples confirm
   Theorem LS to 30–40 digits. One has n = 3 (Construction 3 of `disproof_side`), outside
   Theorem P, Brownawell–Masser, Mantova–Masser and Gallinaro.
@@ -265,7 +278,12 @@ original.)
   Here, unlike in the old residue (B), the omitted coincidence value is no longer an obstruction
   by itself.
 
-*Updated by §§2.5–2.6.*
+*Updated by §§2.5–2.9 (current form: Theorem P⁺⁺).*
+* (P⁺-b) is empty (Corollary LS‴).
+* (P⁺-a) shrinks to conditions (a)–(c) of Theorem P⁺⁺. For d ≤ 3 they never hold (Theorems Q₂,
+  Q₃). For d = 4 the list is at the end of §2.9.
+
+*Intermediate update, by §§2.5–2.6:*
 * For d = 2 nothing is left (Theorem Q₂).
 * For d ≥ 3, (P⁺-a) shrinks to (P⁺-a′): every real zero of Φ_d is singular, and Theorem E⁺ (in
   its Newton-polygon form) applies to no pair (puncture, real multiple factor S^m of Φ_d). That
@@ -274,7 +292,7 @@ original.)
     slope (for instance 2·ord_S Φ_{d−1} ≥ m, with further vanishing at the next order); or
   * Φ_d has no real factor with smooth real zeros. This is possible only in case (A), where the
     real zeros of Φ_d contain the spanning set {v_P} but have dimension < n − 1.
-* (P⁺-b) is unchanged for d ≥ 3.
+* (P⁺-b) was then unchanged for d ≥ 3.
 
 ### 2.4 Numerical check (`num/ls_check.py`, output `num/ls_check.out`)
 
@@ -319,81 +337,111 @@ factors.
 * **(E⁺2)** Some ξ̂ ∈ ℝⁿ has S(ξ̂) = 0, ∂_vS(ξ̂) ≠ 0 and T(ξ̂) ≠ 0. Call such ξ̂ *transversal*.
   * They form an open subset 𝒰 of Z_ℝ(S). It is symmetric under ξ̂ ↦ −ξ̂, and Zariski dense in
     Z(S): it is an open piece of a real (n − 1)-manifold inside the irreducible hypersurface Z(S).
-* Write Φ_{d−1} = S^kU with S ∤ U, so k := ord_S Φ_{d−1}. If Φ_{d−1} = 0, put k = ∞.
-* **(E⁺3)** 2k < m.
 
 If S has a smooth real zero off Z(T), then (E⁺2) holds at some puncture, because the v_P span
 ℝⁿ. In case (i) of Theorem P⁺ every factor of R is real, with Zariski-dense real zeros
 (`KRONECKER.md` §1). Φ_d(v) ≠ 0 is **not** needed.
 
-> **Theorem E⁺.** Assume (E⁺1)–(E⁺3), and put θ := (m − 1 − k)/(m − k) ∈ (0, 1). Then
-> {Φ = x} × W has infinitely many exponential points y with e^y → P. Along them:
+**The local Newton polygon.**
+* For transversal ξ and s ∈ ℂ, F(ξ + vs) = Σ_{j,a} (2πi)^{d−j}c_{j,a}(ξ)s^a, where
+  c_{j,a} := (1/a!)∂_v^aB_j is homogeneous of degree d − j − a.
+* On Z(S), c_{0,a} = 0 for a < m, and c_{0,m} = (∂_vS)^mT ≠ 0 on 𝒰.
+* Put θ* := max{1 − j/(m − a) : j ≥ 1, 0 ≤ a < m, c_{j,a} ≢ 0 on Z(S)}. The pairs (j, a)
+  where the maximum is attained, together with (0, m), form the *steepest edge*.
+* Its *edge polynomial* is E_ξ̂(σ) := Σ_{(j,a) on the edge} (2πi)^{−j}c_{j,a}(ξ̂)σ^a. At
+  generic transversal ξ̂ it has degree m and a nonzero lowest coefficient at
+  a* := min{a : (j, a) on the edge} < m. So it has a nonzero root.
+
+> **Lemma E.** θ* > 0 iff S^{m−j} ∤ Φ_{d−j} for some 1 ≤ j ≤ m − 1.
+
+*Proof.*
+* Since v is transversal to Z(S), c_{j,a} ≡ 0 on Z(S) for all a < N iff S^N | B_j. The proof is
+  by induction on N: if B_j = S^iB′, then on Z(S), (1/i!)∂_v^iB_j = (∂_vS)^iB′.
+* So θ* > 0 iff S^{m−j} ∤ B_j for some j ≤ m − 1. Indeed θ* > 0 means some c_{j,a} ≢ 0 with
+  a < m − j.
+* Suppose S^{m−i} | Φ_{d−i} for all i < j (true for i = 0, since Φ_d = S^mT).
+  * Every term of B_j other than Φ_{d−j} is D^iΦ_{d−j+i}[α^i] with i ≥ 1.
+  * S^{m−j} divides each of them, because S^{m−(j−i)} | Φ_{d−(j−i)} and each derivative lowers
+    the S-adic order by at most one.
+  * So B_j ≡ Φ_{d−j} modulo S^{m−j}.
+* By induction on j, the least j with S^{m−j} ∤ B_j is therefore the least j with
+  S^{m−j} ∤ Φ_{d−j}. ∎
+
+> **Theorem E⁺.** Assume (E⁺1), (E⁺2) and θ* > 0, that is, S^{m−j} ∤ Φ_{d−j} for some
+> 1 ≤ j < m. Then {Φ = x} × W has infinitely many exponential points y with e^y → P. Along
+> them:
 > * y = 2πi(p + vt) + α + L(e^{2πit}), with p ∈ ℤⁿ and t = t₀(p) + s;
 > * t₀(p) ∈ ℝ, and p + vt₀(p) is a transversal zero of S;
-> * s = |p|^θ(σ + O(|p|^{−η})) for some η > 0, where σ is a root with Im σ > 0 of
->   σ^{m−k} = A(ξ̂) := −(∂_vS(ξ̂))^{k−m}U(ξ̂) / (2πi·T(ξ̂)),   ξ̂ := (p + vt₀(p))/|p|.
+> * s = |p|^{θ*}(σ + o(1)), where σ is a root with Im σ > 0 of E_ξ̂ and
+>   ξ̂ := (p + vt₀(p))/|p|.
 >
-> In particular Re y = −2π|p|^θ(Im σ + o(1))·v + O(1).
+> In particular Re y = −2π|p|^{θ*}(Im σ + o(1))·v + O(1).
+>
+> *Explicit case.* Write Φ_{d−1} = S^kU with S ∤ U. If 2k < m, the edge is binomial, with
+> θ* = (m − 1 − k)/(m − k) and
+> σ^{m−k} = A(ξ̂) := −(∂_vS(ξ̂))^{k−m}U(ξ̂) / (2πi·T(ξ̂)).
 
 *Proof.*
 1. **The local polynomial.**
-   * Let 𝒰₀ := {ξ̂ ∈ 𝒰 : U(ξ̂) ≠ 0}. It is open and symmetric. It is dense in 𝒰, because U ≢ 0
-     on Z(S) and 𝒰 is Zariski dense in Z(S).
+   * Let 𝒰₀ ⊂ 𝒰 be the set where every c_{j,a} that is ≢ 0 on Z(S) is nonzero. It is open,
+     dense and symmetric.
    * Fix ξ̂₀ ∈ 𝒰₀, to be chosen in step 3. Since ∂_vS(ξ̂₀) ≠ 0, the implicit function theorem
      gives an open cone Γ ∋ ξ̂₀ and a real-analytic t₀: Γ → ℝ, homogeneous of degree 1, with
      S(p + vt₀(p)) = 0.
    * Put ξ = ξ(p) := p + vt₀(p). The map p ↦ ξ(p) is a submersion onto Z_ℝ(S) near ξ̂₀.
-   * Expanding in s ∈ ℂ, F(ξ + vs) = Σ_{j,a} (2πi)^{d−j}c_{j,a}(ξ)s^a, where
-     c_{j,a} := (1/a!)∂_v^aB_j is homogeneous of degree d − j − a. On Z(S):
-     * *j = 0:* c_{0,a} = 0 for a < m, and c_{0,m} = (∂_vS)^mT ≠ 0 on 𝒰.
-     * *j = 1:* DΦ_d(z)α = mS^{m−1}(DS·α)T + S^m(DT·α) vanishes to order m − 1 along Z(S), and
-       Φ_{d−1} to order k. By (E⁺3), k ≤ m − 2, so c_{1,a} = 0 for a < k and
-       c_{1,k} = (∂_vS)^kU ≠ 0 on 𝒰₀.
 2. **The Newton polygon.**
-   * Put s = |p|^θσ. The term (j, a) has size |p|^{d−j−a(1−θ)}|σ|^a, and 1 − θ = 1/(m − k).
-   * The terms (0, m) and (1, k) have the same exponent E* := d − m/(m − k). Every other
-     nonzero term has a smaller exponent:
-     * (0, a) with a > m, because θ < 1;
-     * (1, a) with a > k, because then d − 1 − a/(m − k) < E*;
-     * every (j, a) with j ≥ 2, because d − j − a(1 − θ) ≤ d − 2 < E*. This last inequality is
-       m/(m − k) < 2, which is exactly (E⁺3).
-   * Let 𝒦 ⊂ 𝒰₀ be compact and M > 0. By homogeneity, uniformly for ξ̂ ∈ 𝒦 and |σ| ≤ M,
-     |p|^{−E*}(2πi)^{−d}F(ξ + v|p|^θσ) = (∂_vS)^mT(ξ̂)·σ^k(σ^{m−k} − A(ξ̂)) + O(|p|^{−η}),
+   * Put s = |p|^{θ*}σ and E* := d − m(1 − θ*). The term (j, a) has size
+     |p|^{d−j−a(1−θ*)}|σ|^a. Its exponent equals E* on the steepest edge and is smaller
+     everywhere else:
+     * for a < m off the edge, because 1 − j/(m − a) < θ* means j > (m − a)(1 − θ*);
+     * for a ≥ m and (j, a) ≠ (0, m), because θ* < 1.
+   * So, uniformly for ξ̂ in a compact subset of 𝒰₀ and |σ| ≤ M,
+     |p|^{−E*}(2πi)^{−d}F(ξ + v|p|^{θ*}σ) = E_ξ̂(σ) + O(|p|^{−η}),
      with η > 0 the least gap between exponents.
-   * The bracket has m − k simple roots, those of σ^{m−k} = A(ξ̂), with A ≠ 0 on 𝒰₀.
+   * In the explicit case the only points with 1 − j/(m − a) ≥ 1 − 1/(m − k) are (1, k) and
+     (0, m):
+     * c_{1,a} = 0 for a < k, and (1, a) with a > k gives 1 − 1/(m − a) < 1 − 1/(m − k);
+     * every (j, a) with j ≥ 2 has 1 − j/(m − a) ≤ 1 − 2/m, which is less than 1 − 1/(m − k)
+       exactly when 2k < m.
+   * Also c_{1,k} = (∂_vS)^kU, since k ≤ m − 2, so DΦ_d(z)α, which vanishes to order m − 1 on
+     Z(S), does not contribute.
 3. **A root pointing into the end.**
-   * If m − k ≥ 3, the m − k roots are spaced at angles 2π/(m − k) < π, so one lies in the open
-     upper half-plane.
-   * If m − k = 2, then A is homogeneous of degree m − k − 1 = 1, so A(−ξ̂) = −A(ξ̂). If
-     A(ξ̂) ∈ (0, ∞), then A(−ξ̂) < 0 and ±i|A|^{1/2} are its square roots.
-   * In both cases we can choose ξ̂₀ ∈ 𝒰₀ (ξ̂₀ or −ξ̂₀ of any first choice) with a root
-     Im σ > 0. The roots are simple, so there is a compact neighbourhood 𝒦 ⊂ 𝒰₀ of ξ̂₀ and a
-     continuous root σ(ξ̂) on 𝒦 with Im σ ≥ 2c₀ > 0.
+   * Write 1 − θ* = r/q in lowest terms. Every edge point has q | (m − a), because
+     j = r(m − a)/q is an integer. So E_ξ̂(σ) = σ^{a*}G(σ^q), and its nonzero roots are invariant
+     under multiplication by q-th roots of unity. Since θ* ∈ (0, 1), q ≥ 2.
+   * If q ≥ 3, every orbit of a nonzero root has a point in the open upper half-plane.
+   * If q = 2, then r = 1 and θ* = 1/2, and the edge points have j = (m − a)/2. By homogeneity
+     c_{j,a}(−ξ̂) = (−1)^{d−j−a}c_{j,a}(ξ̂), and a direct check gives
+     E_{−ξ̂}(−iτ) = (−1)^d i^m E_ξ̂(τ).
+     * If E_ξ̂ has a non-real root τ, then τ or −τ lies in the open upper half-plane.
+     * If all nonzero roots of E_ξ̂ are real, then E_{−ξ̂} has the purely imaginary roots −iτ,
+       in ± pairs.
+   * In every case we can choose ξ̂₀ ∈ 𝒰₀ (ξ̂₀ or −ξ̂₀ of any first choice) and a root σ₀ of
+     E_{ξ̂₀} with Im σ₀ > 0.
+   * Fix a circle C around σ₀ of radius r < Im σ₀/2 that contains no other root of E_{ξ̂₀}. By
+     continuity there is a compact neighbourhood 𝒦 ⊂ 𝒰₀ of ξ̂₀ such that, for ξ̂ ∈ 𝒦, E_ξ̂ has
+     no zero on C, |E_ξ̂| ≥ m₀ > 0 on C, and E_ξ̂ has at least one zero inside C.
 4. **Rouché.**
    * Let Γ′ := {p ∈ Γ : ξ(p)/|p| ∈ int 𝒦}. This is an open cone. Its lattice points fall into
      infinitely many classes modulo ℤv.
-   * For p ∈ Γ′ ∩ ℤⁿ, put G_p(σ) := |p|^{−E*}(2πi)^{−d}[Φ(y(2πi(t₀(p) + |p|^θσ), p)) − x].
-   * Since t₀(p) is real, Im t = |p|^θ Im σ. On the disc D := {|σ − σ(ξ̂)| ≤ r}, with r ≤ c₀
-     small enough to isolate the root, Im t ≥ c₀|p|^θ. So the end parametrisation applies for
-     large |p|, and |Φ(y) − F(p + vt)| ≤ C|p|^{d−1}e^{−2πc₀|p|^θ}.
-   * So G_p equals the bracket of step 2 up to O(|p|^{−η}), uniformly on D. The bracket has one
-     simple zero in D and is bounded below on ∂D, uniformly for ξ̂ ∈ 𝒦.
-   * By Rouché, G_p has a zero σ_p in D for all large |p|.
+   * For p ∈ Γ′ ∩ ℤⁿ, put G_p(σ) := |p|^{−E*}(2πi)^{−d}[Φ(y(2πi(t₀(p) + |p|^{θ*}σ), p)) − x].
+   * Since t₀(p) is real, Im t = |p|^{θ*} Im σ ≥ (Im σ₀/2)|p|^{θ*} inside C. So the end
+     parametrisation applies for large |p|, and
+     |Φ(y) − F(p + vt)| ≤ C|p|^{d−1}e^{−π Im σ₀ |p|^{θ*}}.
+   * So G_p = E_{ξ̂_p} + O(|p|^{−η}) on and inside C. By Rouché, G_p has a zero σ_p inside C for
+     all large |p|.
 5. **Conclusion.**
-   * y_p := y(2πi(t₀(p) + |p|^θσ_p), p) is an exponential point of X × W, with
-     |u| = e^{−2π Im t} ≤ e^{−2πc₀|p|^θ} → 0.
+   * y_p := y(2πi(t₀(p) + |p|^{θ*}σ_p), p) is an exponential point of X × W, with
+     |u| = e^{−2π Im t} → 0.
    * Lattice points in different classes modulo ℤv give different points: y fixes e^w, hence w
      modulo 2πi, hence p modulo v. ∎
 
-**Newton-polygon form.** The same proof gives more.
-* Let θ* := max{1 − j/(m − a) : a < m, c_{j,a} ≢ 0 on Z(S)}, and suppose that θ* > 0 and that
-  the maximum is attained at a single pair (j*, a*).
-* Then exponential points exist, with s ~ |p|^{θ*}σ and σ^{m−a*} = −(2πi)^{−j*}c_{j*,a*}/c_{0,m}.
-* The root with Im σ > 0 exists for the same reason as in step 3. If m − a* = 2, then θ* > 0
-  forces j* = 1, and the ratio has odd degree m − a* − j* = 1.
-* (E⁺3) is the case (j*, a*) = (1, k).
-* *Example.* Φ_d = λS³ with S² | Φ_{d−1} and S ∤ Φ_{d−2}. Then (j*, a*) = (2, 0) and θ* = 1/3,
-  because on Z(S) we have c_{2,0} = B₂ = Φ_{d−2}.
+*Examples.*
+* Φ_d = λS³ with S² | Φ_{d−1} and S ∤ Φ_{d−2}. On Z(S), c_{2,0} = B₂ = Φ_{d−2}, so the edge is
+  (0, 3)–(2, 0) and θ* = 1/3.
+* Φ_d = λS⁴ with Φ_{d−1} = S²G (S ∤ G) and S ∤ Φ_{d−2}. The edge has the three points (0, 4),
+  (1, 2) and (2, 0), with θ* = 1/2, so it is not binomial.
+* Both are checked numerically in §2.10.
 
 ### 2.6 Theorem Q₂: quadrics times curves
 
@@ -425,8 +473,8 @@ exceptional cases survives.
   * *Rank 1.* R = (a·y)².
     * Some puncture has a·v_P ≠ 0, because the v_P span ℝⁿ.
     * There Theorem E⁺ applies with S = a·y, m = 2 and T = λ. Every real ξ̂ ∈ a^⊥ is transversal.
-    * (E⁺3) says that a·y ∤ Φ₁. If a·y | Φ₁ instead, then Φ − x is a quadratic polynomial in
-      a·y alone, hence reducible, which is excluded. ∎
+    * By Lemma E (m = 2, j = 1), θ* > 0 iff a·y ∤ Φ₁. If a·y | Φ₁ instead, then Φ − x is a
+      quadratic polynomial in a·y alone, hence reducible, which is excluded. ∎
 
 > **Lemma Q.** Let d = 2 and Φ − x be irreducible. Then (LS4) holds at every configuration
 > (ξ₀, P) satisfying (LS1) and (LS2).
@@ -445,8 +493,7 @@ exceptional cases survives.
 * Then X would contain that hyperplane, hence equal it, which contradicts irreducibility in
   degree 2. ∎
 
-For d ≥ 3 the same argument gives only Ψ_δ ≢ 0 (Corollary LS″). The cross terms of order
-K^{d−2}, K^{d−3}, … are what make (P⁺-b) possible there.
+Lemma Q is the case d = 2 of Theorem LS⁺ (§2.7), which removes (P⁺-b) in every degree.
 
 **Density is not claimed.** Theorem Q₂ is an existence statement.
 * Zariski density holds where Theorems Z_K and Z_E apply (`KRONECKER.md` §5).
@@ -455,24 +502,165 @@ K^{d−2}, K^{d−3}, … are what make (P⁺-b) possible there.
 * Products are only a test class for Bays–Kirby: the Rabinowitsch trick that turns existence into
   density leaves the class of products.
 
-### 2.7 Numerical check of Theorem E⁺ (`num/eplus_check.py`, output `num/eplus_check.out`)
+### 2.7 Theorem LS⁺: the log-scale chart at every contact order
 
+Theorem LS needs (LS4), and Theorem LS′ needs a simple contact (k = 1). The obstruction in both
+was the cross terms of order K^{d−2}·|u|. They turn out to cancel, and the log-scale chart works
+at every contact order.
+
+**Notation** (as in §2.2).
+* Expand Φ(2πiKξ₀ + Z) − x = Σ_{j=0}^{d} (2πiK)^{d−j}P_j(Z). Here P_j is a polynomial in Z of
+  degree ≤ j, P₀ = Φ_d(ξ₀) = 0, P₁ = ℓ·Z + c = μ(q·Z + c/μ), P₂ = N and P_d = Φ − x.
+* H := {Z ∈ ℂⁿ : q·Z = −c/μ}, a rational affine hyperplane.
+* For admissible δ and every L, Z₀(δ) + v_PL ∈ H, because q·δ = −j₀, q·v_P = 0 and
+  q·log h(0) − 2πij₀ = −c/μ.
+
+> **Theorem LS⁺.** Assume (LS1) and (LS2), with any contact order k ≥ 1, and that Φ − x does
+> not vanish identically on H. (This holds whenever X is irreducible of degree ≥ 2.) Let
+> j₁ := min{j : P_j|_H ≢ 0}, so 2 ≤ j₁ ≤ d. Then X × W has infinitely many exponential points
+> y_K with e^{y_K} → P and log|u_K| = −((j₁ − 1)/k)·log K + O(log log K).
+
+*Proof.*
+1. **j₁ exists.** If every P_j vanished on H, then Φ − x would vanish on H + ℂξ₀ = H.
+2. **Factorisation below j₁.** For j < j₁, P_j vanishes on the hyperplane H, so
+   P_j = (q·Z + c/μ)·A_j(Z) with deg A_j ≤ j − 1.
+3. **Invariance of P_{j₁} along ξ₀.**
+   * The identity Φ(2πi(K + r)ξ₀ + Z) = Φ(2πiKξ₀ + Z + 2πirξ₀) holds for all K and r.
+   * Restrict both sides to Z ∈ H, which H + ℂξ₀ = H preserves, and compare the coefficients of
+     K^{d−j₁}. This gives P_{j₁}(Z + 2πirξ₀) = P_{j₁}(Z) on H.
+4. **A good δ.**
+   * As in Lemma Q, the admissible δ contain, modulo ℝξ₀, the projection of every
+     p ∈ Λ = {p ∈ ℤⁿ : q·p = −j₀}.
+   * log h(0) + 2πiΛ is Zariski dense in H.
+   * By step 3 and P_{j₁}|_H ≢ 0, some admissible δ₁ has ν(L) := P_{j₁}(Z₀(δ₁) + v_PL) ≢ 0.
+5. **The equation near P.**
+   * Take lattice points p ∈ Λ with δ := p − Kξ₀ near δ₁. Write y = 2πiKξ₀ + Z_b + ε, with
+     Z_b := Z₀(δ) + v_PL ∈ H and ε := log h(u) − log h(0) = O(u).
+   * Then q·ε = log(1 + κu^k + …) = κu^k + O(u^{k+1}). Level by level:
+     * P₁(Z_b + ε) = μ q·ε = μκu^k(1 + O(u));
+     * for 2 ≤ j < j₁, P_j(Z_b + ε) = (q·ε)·A_j(Z_b + ε) = O(|u|^k(1 + |L|)^{j−1}). **This is the
+       cancellation:** a crude bound would give only O(|u|(1 + |L|)^{j−1});
+     * P_{j₁}(Z_b + ε) = ν_δ(L) + O(|u|(1 + |L|)^{j₁−1});
+     * for j > j₁, P_j(Z_b + ε) = O((1 + |L|)^j).
+   * Dividing by (2πiK)^{d−j₁}, the equation becomes
+     G(u) = (2πiK)^{j₁−1}μκu^k[1 + O(u) + O((1 + |L|)/K)] + ν_δ(L) + E(u) = 0,
+     with |E(u)| ≤ C[|u|(1 + |L|)^{j₁−1} + (1 + |L|)^{j₁+1}/K].
+6. **Rouché.** This is step 6 of Theorem LS, with 2πiKμκ replaced by (2πiK)^{j₁−1}μκ. The
+   comparison roots satisfy |u⁰|^k ≍ (log K)^D/K^{j₁−1}, with D = deg ν_δ. ∎
+
+> **Corollary LS‴.** (P⁺-b) is empty. Whenever (LS1) and (LS2) hold and X is irreducible of
+> degree ≥ 2, X × W has infinitely many exponential points near P.
+> * The hypothesis on ξ₀ in Corollary LS″ is unnecessary. For rational ξ₀ the admissible δ
+>   form a full lattice coset, which is just as Zariski dense.
+> * Lemma Q is the case d = 2, where always j₁ = 2.
+
+### 2.8 Every smooth real zero gives points; what is left for curves
+
+> **Lemma S.** Let d ≥ 2, X = {Φ = x} irreducible, W a free curve, and ξ₀ ∈ ℝⁿ ∖ {0} a smooth
+> zero of Φ_d. Then X × W has infinitely many exponential points.
+
+*Proof.* Let ℓ := ∇Φ_d(ξ₀) ≠ 0 and c := Φ_{d−1}(ξ₀), and let H_ℓ be the closure of ℓ·ℤⁿ.
+* *H_ℓ not discrete:* Corollary K1.
+* *H_ℓ a lattice of rank 2:* by Lemma H, h(C̃) contains a half-plane. A half-plane meets the
+  lattice coset −c − 2πiH_ℓ, so Theorem K's hypothesis holds.
+* *H_ℓ = μℤ, that is, ℓ = μq:* Corollary K2 applies if s^q takes the value e^{−c/μ} on W.
+  Otherwise that value is a boundary value at a puncture P with q·v_P = 0 (Theorem RA(c)), and
+  Theorem LS⁺ applies. ∎
+
+> **Theorem P⁺⁺ (products with a curve).** Let n ≥ 2, X = {Φ = x} irreducible of degree d ≥ 2,
+> and W ⊆ (ℂ^×)ⁿ a free irreducible curve. Then X × W has infinitely many exponential points,
+> unless all three of the following hold:
+> * (a) Theorem E fails at every puncture (case (A) or case (i) of Theorem P⁺);
+> * (b) Φ_d has no smooth real zero;
+> * (c) every real factor S of Φ_d of multiplicity m ≥ 2 with a transversal real zero at some
+>   puncture satisfies S^{m−j} | Φ_{d−j} for 1 ≤ j ≤ m − 1.
+
+*Proof.* Use Theorem E, Lemma S, and Theorem E⁺ with Lemma E. ∎
+
+*Remarks.*
+* In case (i), (b) says that every factor of R is multiple, so (c) concerns all of them.
+* (c) says that near the cone Z(S), Φ is to leading order a polynomial in S. There the m local
+  roots stay bounded, and the points, if any, sit over a compact part of W.
+* The natural next tool is a *singular Kronecker chart*, not carried out here. Its leading
+  equation g_{ξ₀}(∇S(ξ₀)·Z) = 0, with g_{ξ₀}(w) := Σ_i T_i(ξ₀)w^i where Φ_{d−m+i} = S^iT_i, is
+  again a linear Kronecker problem in the real covector ∇S(ξ₀).
+* Theorem Q₂ is the case d = 2 of Theorem P⁺⁺.
+
+### 2.9 Theorem Q₃: cubics times curves
+
+> **Theorem Q₃.** Let n ≥ 2, let Φ ∈ ℂ[y] have degree 3 with Φ − x irreducible, and let
+> W ⊆ (ℂ^×)ⁿ be a free irreducible curve. Then {Φ = x} × W has infinitely many exponential
+> points.
+>
+> With Theorem Q₂ and Gallinaro's theorem, this covers every additively free X of degree ≤ 3.
+> It is an existence statement; density is not claimed (see §2.6). For n ≥ 3 the class lies
+> outside the cases listed in ROADMAP §1 (an expert should confirm this).
+
+*Proof.* By Theorem P⁺⁺ it suffices to show that (a), (b) and (c) cannot all hold.
+* **Case (i): Φ₃ = λR, R real and hyperbolic.**
+  * By (b), R has no simple factor, because a simple factor of a hyperbolic form has smooth real
+    zeros (`KRONECKER.md` §1). For a cubic this leaves R = ℓ³, with ℓ a real linear form.
+  * Some puncture has ℓ(v_P) ≠ 0, and every real ξ̂ ∈ ℓ^⊥ is transversal there.
+  * (c) would say that ℓ² | Φ₂ and ℓ | Φ₁. Then Φ is a polynomial in ℓ alone, and Φ − x, a
+    cubic in one linear form, splits into linear factors. That is excluded.
+* **Case (A): Φ₃(v_P) = 0 for every P.**
+  * By (b) every real zero of Φ₃ is singular, in particular every v_P.
+  * Choose n linearly independent v_P and the real coordinates y′ dual to them. Since
+    ∇Φ₃(v_P) = 0, Φ₃ has no monomial y′_i³ or y′_i²y′_j. So Φ₃ = Σ_{i<j<k} c_{ijk}y′_iy′_jy′_k.
+    For n = 2 this is already a contradiction.
+  * Some c_{ijk} ≠ 0. At ξ := v_i + v_j every monomial vanishes, and ∂Φ₃/∂y′_k(ξ) = c_{ijk} ≠ 0.
+    So ξ is a smooth real zero, contradicting (b). ∎
+
+**What is left for curves.** Degree d ≥ 4, in the residue (a)–(c) of Theorem P⁺⁺.
+* *Case (i), d = 4:* Φ₄ = λS² with S an irreducible real hyperbolic quadric and S | Φ₃; or
+  Φ₄ = λℓ₁²ℓ₂² with ℓ₁ℓ₂ | Φ₃. (Φ₄ = λℓ⁴ is excluded as in the proof above.)
+* *Case (A):* forms of degree ≥ 4 whose real zeros are all singular but contain a spanning set.
+* The singular Kronecker chart above would cover much of this.
+
+### 2.10 Numerical checks (`num/eplus_check.py`, `num/ls_plus_check.py`, outputs `.out`)
+
+**Theorem E⁺.**
 * **Setting.** n = 3, W is a generic line in (ℂ^×)³, P = {s₁ → 0}, v = e₁, and a = (1, √2, 0).
   * Φ_d = λ(a·y)^d has no smooth real zero, so Theorem K has nothing to work with.
   * Theorem E fails at every puncture.
-  * So both examples lie in (P⁺-a). For each lattice point p, the exact equation in L = log u
-    is solved by Newton's method from the predicted start.
-* **Example 1.** Φ = λ(a·y)² + b·y + c₀, with m = 2, k = 0 and θ = 1/2.
+  * So all four examples lie in (P⁺-a). For each lattice point p, the exact equation in
+    L = log u is solved by Newton's method, started from the root of the polynomial with u
+    frozen at 0.
+* **Example 1.** Φ = λ(a·y)² + b·y + c₀, with m = 2, k = 0 and a binomial edge (θ* = 1/2).
   * In five directions and for |p| = 10, …, 10⁶, Im s/|p|^{1/2} → Im σ.
-  * The relative error decays like |p|^{−1/2}, and Re L reaches −2903 at |p| = 10⁶, where
-    |u| ≈ 10^{−1261}.
-  * The pair of directions ±e₃ shows the sign flip A(−ξ̂) = −A(ξ̂) of step 3. In direction −e₃,
-    Im σ = 0.016 is small but positive, and the points still run into P, slowly.
-* **Example 2.** Φ = λ(a·y)³ + γy₂y₃ + b·y + c₀, with m = 3, k = 0 and θ = 2/3.
-  * In five generic directions, the error decays like |p|^{−2/3}, and Re L reaches about
-    −2.4·10⁴.
-  * Directions with ξ₂ξ₃ = 0 are excluded, because B₁ = γξ₂ξ₃ vanishes there.
-* Residuals are ≤ 10⁻⁵⁶ relative to |p|^{m−1} throughout.
+  * The relative error decays like |p|^{−1/2}, and Re L reaches −2903 at |p| = 10⁶.
+  * The pair of directions ±e₃ shows the sign flip A(−ξ̂) = −A(ξ̂).
+* **Example 2.** Φ = λ(a·y)³ + γy₂y₃ + b·y + c₀, with m = 3, k = 0 and θ* = 2/3, in five
+  generic directions. The axis directions are excluded, because B₁ = γξ₂ξ₃ vanishes there.
+* **Example 3 (the case Theorem Q₃ needs).** Φ = λ(a·y)³ + β(a·y)² + b·y + c₀, with
+  S² | Φ₂ and edge (0, 3)–(2, 0), so θ* = 1/3. In five directions the relative error goes from
+  0.8 to 0.017 between |p| = 10 and 10⁶, a factor 10^{1/3} per decade.
+* **Example 4 (a non-binomial edge).** Φ = λ(a·y)⁴ + (a·y)²(g·y) + Φ₂ + b·y + c₀, with edge
+  (0, 4), (1, 2), (2, 0) and θ* = 1/2.
+  * In six directions the relative error decays like |p|^{−1/2}.
+  * The roots at −ξ̂ are exactly −i times those at ξ̂, the symmetry used in step 3.
+* Residuals are ≤ 10⁻⁵⁶ relative to |p|^{d−1} throughout.
+
+**Theorem LS⁺.**
+* **Setting.** n = 3, d = 3, q = e₁, ξ₀ = e₂, and W = {(w(1 + κt^k), t(1 + at), t(b + t))},
+  so v_P = (0, 1, 1) at t = 0.
+  * Φ₃ = μy₁y₂² + y₂(q₁₁y₁² + q₁₃y₁y₃) + C₃(y₁, y₃), with Φ₂ and Φ₁ chosen so that P₂ vanishes
+    on H.
+  * sympy confirms that P₀, P₁ and P₂ vanish on H, and that P₃|_H ≠ 0 does not depend on Z₂
+    (step 3). So ν^{(2)} ≡ 0 for every admissible δ, Theorem LS is blind, and j₁ = 3.
+* **Example A (k = 2).** For K = 10, …, 10⁶, two sheets and both roots, solutions exist with
+  |u/u_pred − 1| going down to 10⁻⁶ at K = 10⁶.
+* **Example B (k = 3).** All three roots exist, with |u/u_pred − 1| down to 1.3·10⁻⁵.
+  log|u|/log K is −0.62 at K = 10⁶. It tends to −2/3 only up to the O(log log K/log K)
+  correction coming from ν(L) ~ L³, so |u/u_pred − 1| is the decisive check.
+  * The old crude bound on the level-2 cross terms grows from 7|ν| to 80|ν| over this range,
+    like K^{1/3}.
+  * So without the cancellation of step 5 the balance would fail; with it, the solutions sit
+    exactly where predicted.
+* **Example C (control).** ψ₂ is shifted so that P₂|_H is a nonzero constant. Then j₁ = 2, and
+  the scale switches to −1/3, as Theorem LS predicts: log|u|/log K = −0.41 at K = 10⁶, with an
+  O(1/log K) correction, and |u/u_pred − 1| ≈ 2·10⁻⁵.
+* Residuals are ≤ 10⁻⁴⁸ relative to K².
 
 ## 3. General V: what is reduced, and what remains
 
@@ -501,19 +689,22 @@ coincidence to the condition χ(γ) = w*, for a character map χ on the boundary
 **What A7 still needs in general.**
 1. **Singular contacts and directions** (ζ₀ or ξ₀ singular on C_X). The next order is quadratic.
    A Newton-polygon-type iteration of charts is needed. This includes (P⁺-a).
-   * *Started:* Theorem E⁺ is the first step for products with a curve, at a puncture with a
-     binomial steepest edge.
-   * Not done: non-binomial edges, real zeros with bounded local roots (a "singular Kronecker"
-     chart), and every non-product case.
+   * *Started:* Theorem E⁺ is the first step for products with a curve. It applies at every
+     multiple real factor at a puncture unless S^{m−j} | Φ_{d−j} for all j < m. With Lemma S and
+     LS⁺, curves are settled in degree ≤ 3 (Theorems Q₂, Q₃).
+   * Not done: real zeros with bounded local roots (the "singular Kronecker" chart of §2.8),
+     case-(A) forms whose real zeros are all singular, and every non-product case.
 2. **Non-rotund limits** not covered by Proposition R1.
 3. **Non-reduced or non-transverse boundaries** (W not schön along Γ).
-4. **The general log-scale chart** for r ≥ 2 (above), and the LS-degenerate case (P⁺-b).
+4. **The general log-scale chart** for r ≥ 2 (above). The LS-degenerate case (P⁺-b) of curves is
+   now empty (Theorem LS⁺). Its cancellation mechanism (levels vanishing on H factor through the
+   defining linear form) should carry over to r ≥ 2.
 5. **Aligned resonances** for density (`DENSITY_IRRATIONAL.md` §5).
 6. **A termination statement.** For free rotund V at a K-generic parameter, the iteration of
    charts must reach a good one. Rotundity of V should be what forces this. Neither the iteration
    nor its termination is proved.
 
-**What this note changes.** Products with a curve, which earlier left two open residual cases,
-now leave only doubly degenerate ones (P⁺-a′, P⁺-b), and none at all in degree 2 (Theorem Q₂). The log-scale chart, which `END_ROUCHE_GENERAL.md`
-§6 named as missing, is now constructed in the first case where it is needed. A7 in general
-remains the main open problem of route A.
+**What this note changes.** Products with a curve earlier left two open residual cases. Now they
+leave only the explicit residue of Theorem P⁺⁺, and none at all in degree ≤ 3 (Theorems Q₂,
+Q₃). The log-scale chart, which `END_ROUCHE_GENERAL.md` §6 named as missing, is now constructed
+for curves at every contact order. A7 in general remains the main open problem of route A.
