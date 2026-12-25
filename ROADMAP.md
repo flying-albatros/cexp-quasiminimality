@@ -496,6 +496,11 @@ to the non-constant function h. ∎
   * The **real sign condition**, Re ω₀ in an open orthant, does not transfer: a K-generic
     parameter can be real.
   * So route A comes down to two residual classes.
+  * *Post-review refinement* (`FIBRE_FAN.md` §5, `FACE_KRONECKER.md` §2d):
+    * In the real-part regime the sign condition is free, because C_X = −C_X: any contact in
+      ±relint σ can be used. So "real loci" occur only in the imaginary regime.
+    * In the real-part regime the only residue is degenerate contact. Theorem FK and its
+      corollaries reduce it to the same Kronecker problem as residual class 2.
 * **Residual class 1: degenerate families [C].** At the generic fibre, no regular end has a
   leading system with an isolated root.
   * Example: Φ = y₁y₂y₃ with W a line. There the solutions come from next-order terms.
@@ -504,10 +509,25 @@ to the non-constant function h. ∎
   * *Chart completeness* would say that for free rotund V, some chart has a non-degenerate
     leading system.
   * These charts are the walls and corners of route B's Lemma G (§8).
+  * *Post-review:* one part of this class is settled at next order. When contacts exist only on
+    lower faces, the overdetermined leading system along the face becomes a square Kronecker
+    problem on the boundary variety (Theorem FK). What is left of the class:
+    * ends that are not regular;
+    * non-isolated contacts;
+    * failures of TRI for non-products;
+    * leading systems that vanish identically, as in the example above.
 * **Residual class 2: real loci [C].** All leading roots are purely imaginary.
   * Examples: L × W with L real, and y·e^y = 1.
   * Here Kronecker density must take over, through **a uniform Kronecker lemma**. This is done
     for products with a curve (§5) and open in general.
+  * *Post-review:* the residue of degenerate contact (class 1, real-part regime) is the same
+    problem, with the limit fibre T₁(ξ₀) replaced by the boundary variety W̄ ∩ O_τ. Concretely:
+    find γ on an r-dimensional variety Γ with Λ·log γ + c ∈ −2πi·closure(Λℤ^N).
+    * Settled when the subgroup is co-compact (Λ of full real rank, with a non-degenerate end).
+    * Settled in the fully real case under Lemma H_e's transversality condition.
+    * Settled in mixed real rank under an end sign condition.
+    * Open: mixed real rank without the sign condition, failures of transversality, isolatedness,
+      and rational coincidences.
 
 ## 7. The next steps to a full proof
 
@@ -526,7 +546,7 @@ the others are new mathematics.
 | A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V; *after the review, also the residue of degenerate contact (A4)* | [C]. *Post-review:* the residue of A4 is the same problem, with the limit fibre T₁ replaced by the boundary variety W̄ ∩ O_τ (`FACE_KRONECKER.md` §2d). Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter |
 | A7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G (B2, B7). Rotundity should supply non-degeneracy in some chart |
 | A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves (Theorem Z_E). [C] for dim W ≥ 2. *Review, REVIEW.md #A7:* the proof of Proposition Z, the general density claim, fails for ends of dimension m ≥ 1, so this is open, not just unwritten. Extend Theorem Z_E to E_m, using the exponential closeness of the points to an algebraic family rather than a count of limit directions. *Raised in priority by the review:* without it, Theorem G gives existence but not the density that Bays–Kirby need. **Done for products after the review, [P]:** Theorem Z_m (`combined/DENSITY_EM.md`), when X is free and the top forms are generically reduced. *Left:* an independent check; non-products (GER), where the approximants are exponential-algebraic; the imaginary regime with dim W ≥ 2; non-reduced top forms |
-| A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each (A3 is now [P]), and Bays–Kirby Thm 11.6 concludes |
+| A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each (A3 is now [P]), and Bays–Kirby Thm 11.6 concludes. *Post-review status of the pieces:* existence in the real-part regime is reduced to A6 (via FK) and A7 (TRI, regularity, non-isolated contacts). Density is proved for products at maximal-cone ends (Z_m). Density is open for non-products, for face points (FK) and for Kronecker points with fibres of dimension ≥ 2 |
 
 ### 7.2 Route B: no escape
 
