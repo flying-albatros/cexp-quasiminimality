@@ -5,6 +5,17 @@
   Its scope is V = X × W with W ⊆ (ℂ^×)ⁿ a free surface and X ⊆ ℂⁿ irreducible of dimension
   n − 2.
 * **What it contains.**
+  * **Theorem E₂ [P], new (§2a).** At a smooth real point ξ₀ of C, pushing the direction off ξ₀
+    turns the imaginary regime into an end chart. Theorem E_m applies at a maximal cone σ as soon
+    as no non-zero real vector of the row space of L(ξ₀) is ≥ 0 on σ.
+    * If the row space contains no real vector, every admissible σ works (this needs n ≥ 5, by
+      Euler).
+    * If it contains one real line ℝr, the sign condition (r·v₁)(r·v₂) < 0 is needed. Freeness of
+      W and connectivity of Trop(W) in codimension one provide such a σ whenever r vanishes on no
+      ray.
+    * So the Kronecker and log-scale charts below are needed only in **real type**, where C is
+      defined over ℝ near a full-dimensional real locus, and in a rank-one case where every sign
+      change of r passes through rays in r^⊥.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -106,6 +117,92 @@ fibred by curves in cosets of exp(R).
 * So s := dim(row space ∩ ℚ³) = 3 − dim_ℚ span(ξ₀₁, ξ₀₂, ξ₀₃): (F) holds iff the coordinates of
   ξ₀ are ℚ-independent.
 * Every rank-one coincidence (s = 1) at a real point is therefore of real type, case (γ) below.
+
+### 2a. End charts reached from a smooth real point (Theorem E₂)
+
+The imaginary regime is not degenerate for end charts in general. Pushing a real direction ξ₀
+slightly off C's real locus moves the contact 2πiξ₀ to a nearby contact whose real part lies in
+a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough real vectors.
+
+**Notation.**
+* ξ₀ is a smooth real point of C, and L := L(ξ₀).
+* σ = cone(v₁, v₂) is a maximal cone of Trop(W), regular for W, with V := (v₁ | v₂) and LV
+  invertible.
+* M := (LV)^{−1}L, so that MV = I₂.
+* R := (row space of L) ∩ ℝⁿ, the real part of the row space.
+
+> **Lemma E₂ (first order).** Suppose no non-zero r ∈ R satisfies r·v₁ ≥ 0 and r·v₂ ≥ 0. Then
+> Theorem E_m applies at σ, with a direction θ arbitrarily close to ξ₀. So X × W has infinitely
+> many exponential points.
+> * If R = 0, the hypothesis always holds.
+> * If R = ℝr, it is the **sign condition (r·v₁)(r·v₂) < 0**.
+> * If dim R = 2 (the real type below), it never holds. In fact Re ω ≡ 0 near ξ₀ to all orders.
+>
+> **Euler's constraint.** Lξ₀ = 0 puts the row space inside the complexification of the real space
+> ξ₀^⊥. So dim R ≥ 5 − n. For n = 4 the row space always contains a real line, and R = 0 is the
+> generic case only from n = 5 on.
+
+*Proof.*
+1. **The contact moves.** For real η, solve F(Vω + 2πi(ξ₀ + η)) = 0 near ω = 0. The Jacobian in ω
+   at η = 0 is (2πi)^{d−1}LV, which is invertible. So the implicit function theorem gives a unique
+   solution ω(η) = −2πiMη + O(|η|²), and it is isolated. Hence Re ω(η) = 2π·Im(M)η + O(|η|²).
+2. **The image of Im M.**
+   * a ∈ ℝ² satisfies aᵀ Im M = 0 iff aᵀM is real, that is, iff r := aᵀM ∈ R.
+   * Conversely, every r ∈ R is aᵀM with a = (r·v₁, r·v₂), because MV = I.
+   * So the image S of Im M has S^⊥ = {(r·v₁, r·v₂) : r ∈ R}, and dimension 2 − dim R.
+3. **Gordan's alternative.** S meets the open negative orthant iff S^⊥ contains no non-zero
+   a ≥ 0. That is the hypothesis.
+4. **Conclusion.**
+   * Take η with Im(M)η in the open negative orthant. For small ε > 0, Re ω(εη) lies in it too.
+   * Isolated solutions persist, so θ := ξ₀ + εη may be taken rational (`END_ROUCHE_GENERAL.md`,
+     proof of Theorem GER).
+   * Theorem E_m, which is GER for products, then gives exponential points with |y| ≍ K.
+5. **Real type.** If dim R = 2, then up to GL₂(ℂ) both L and C are real near ξ₀. The real
+   implicit function theorem gives a purely imaginary solution ω = iτ, with τ real. By
+   uniqueness it is ω(η), so Re ω ≡ 0. ∎
+
+> **Theorem E₂ (the imaginary regime away from real type).** Let W be schön, and let ξ₀ be a
+> smooth real point of C with dim R(ξ₀) ≤ 1.
+> * **(a)** If R(ξ₀) = 0 and some maximal cone σ has L(ξ₀)V_σ invertible, then X × W has
+>   infinitely many exponential points.
+> * **(b)** If R(ξ₀) = ℝr and r·v_ρ ≠ 0 for every ray ρ of Trop(W), then some maximal cone
+>   satisfies the sign condition. If L(ξ₀)V_σ is invertible there, the same conclusion holds.
+>
+> The points are Zariski dense whenever Theorem Z_m applies (`DENSITY_EM.md`).
+
+*Proof.* (a) is Lemma E₂. For (b):
+* **r takes both signs on the rays.**
+  * Otherwise Trop(W) would lie in a closed half-space {r ≥ 0}, say. The dual cone of the
+    support of the rational fan Trop(W) is then a non-zero rational polyhedral cone, so it
+    contains a non-zero m ∈ ℤⁿ.
+  * On a tropical compactification W̄, which is complete (Tevelev), s^m then has order m·v_ρ ≥ 0
+    along every boundary curve. So it is regular on the normalisation of W̄, and hence constant.
+    This contradicts freeness of W.
+* **A cone where r changes sign.**
+  * Trop(W) is connected through codimension one (Cartwright–Payne, *Connectivity of
+    tropicalizations*, 2012). So a chain of maximal cones, consecutive ones sharing a ray, joins
+    a cone with a positive ray to a cone with a negative ray.
+  * Since r·v_ρ ≠ 0 on every ray, the sign of r cannot pass along the chain through shared rays
+    alone. So some cone of the chain has rays of opposite signs. ∎
+
+**What this leaves of the imaginary regime.**
+* Theorem E₂ needs only a smooth real point whose row space is not real. So the charts of §§3–4b
+  are needed only in two situations:
+  * **(T1) Real type.** The component of C through ξ₀ is defined over ℝ, and its real points have
+    full dimension n − 2.
+  * **(T2) A rank-one real part with every sign change through r^⊥.** R = ℝr, but every maximal
+    cone of Trop(W) has r ≥ 0 or r ≤ 0 on it. This includes rational r = q when the coincidence
+    ray of Lemma B and its neighbours (all in q^⊥, Lemma C) carry every sign change.
+* In real type with a rational coincidence of rank one, L₂′ is real modulo q. So G lies in a
+  real line: **real type is exactly where case (γ) lives.** Cases (α) and (β) of Theorem LS₂
+  occur only in (T2).
+* With no rational coincidence, real type is a Kronecker problem: the real part asks that
+  −Re c lie in the image of the amoeba of W under the real map L, which is GENERAL_V's Lemma
+  H_e.
+* `num/e2_check.py` (§5) checks Lemma E₂ in two cases, with a control:
+  * n = 5 with R = 0;
+  * n = 4 with R = ℝr and the sign condition;
+  * the control, n = 4 against the sign condition, where no direction works at first order.
 
 ## 3. Omitted coincidence values
 
@@ -447,6 +544,18 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
     O(1/log K) lag.
   * The leading prediction holds to 10⁻²¹. Residuals are ≈ 10⁻⁶⁹ relative to K².
 
+**Theorem E₂ (`num/e2_check.py`, output `num/e2_check.out`).**
+* **Setting.** F_i(y) = yᵀA_iy with complex symmetric A_i, normalised so that ξ₀ = (1, …, 1) is a
+  smooth real point of C. W has a regular corner over σ = cone(e₁, ±e₂).
+* **(a) n = 5, R = 0.** Im[(LV)⁻¹L] has rank 2, and θ = ξ₀ + η/200 gives an exact contact with
+  Re ω₀ = (−0.0041, −0.0052).
+* **(b) n = 4.** Here R = ℝr, as Euler forces. σ = cone(e₁, −e₂) satisfies the sign condition,
+  (r·v₁)(r·v₂) = −0.0084, and the exact contact has Re ω₀ = (−0.0095, −0.0034).
+* In (a) and (b) the exponential points y = Vw + log h(e^w) + 2πiKθ exist for every K tested, up
+  to 3.2·10⁸, with |w/K − ω₀| decaying like 1/K and residuals ≤ 10⁻⁴⁶ relative to K².
+* **(c) Control, n = 4, σ = cone(e₁, e₂).** This violates the sign condition. No direction η, out
+  of 360 on a circle, puts Im(M)η in the negative orthant.
+
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
 * **The three surfaces**, in each of which χ = (s₁, s₂) omits w*:
@@ -463,6 +572,13 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
   * Residuals are ≤ 10⁻⁵³ relative to K.
 
 ## 6. What is left for surfaces
+
+*After Theorem E₂ (§2a)*, the imaginary regime needs charts other than E_m only in real type (T1)
+and in the rank-one case (T2). Of the items below, (S2a), (S2b) and (S2c) are therefore needed
+only at real points of those two kinds. The degenerate cases of Theorem E₂ are also left:
+* L(ξ₀)V_σ singular at every cone with the sign condition;
+* r vanishing on a ray;
+* W not schön.
 
 * **(S1)** The degenerate real-part contacts listed in §2.
 * **(S2a)** Rational coincidences that remain open:
