@@ -757,8 +757,8 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
   * At that order the y-dependence of the fibre enters too. This is the coupling that the
     product proofs of LS⁺ and LS_S did not have to face.
   * It needs a two-scale Newton polygon with the coupling terms. Not done.
-* **Status.** [P]. The proof is a contraction argument with the estimates stated; it has no
-  numerical check of its own.
+* **Status.** [P]. The proof is a contraction argument with the estimates stated. Example D of
+  §8 checks it numerically, including the K^{ν−1} rate.
 
 ## 8. Numerical check (`num/curve_fibres_check.py`, output `num/curve_fibres_check.out`)
 
@@ -827,6 +827,24 @@ T₁(ξ₀) is empty, so Theorem GK says nothing.
     large. All 81 points pass from K₀ = 10⁶ on (75 of 81 at 10⁴, none below), with relative
     residuals ≤ 7·10⁻³⁵ at 60 digits. This is pre-asymptotic behaviour, consistent with the
     O((|a| log K)²/K) error. The deviation at K = 10⁸ is 2.4·10⁻⁴.
+
+**Example D (zero chart, Theorem KZ; `num/kz_check.py`, output `.out`).** This is a check of
+the mechanism only, so n = 2.
+* Φ = (y₁ − w*)y₂ + c₀ − x and G = s₁s₂y₂ − e^{w*}(s₂y₂ + y₂ − s₂²), so the fibre is the graph
+  s₁ = e^{w*}(1 + 1/s₂ − s₂/y₂). Take q = e₁ and ξ₀ = (0, 1).
+* The K-adic curve has vertices (0, 0) and (0, 1) on q^⊥, joined by an edge inside q^⊥. There is
+  no transverse crossing.
+* Both vertex curves, s₁ = e^{w*}(1 + 1/λ) and s₁ = e^{w*}(1 − λ/ζ₂), omit e^{w*}. So this is the
+  residual case (R), and Theorem GKK's limit system is degenerate on the edge.
+* f = 1/s₂ − s₂/y₂ has the simple zeros s₂ = ±√y₂ at the position (0, 1/2), with ν = 1/2. They
+  are K-adically simple.
+* **Result.** For both signs, p₁ ∈ {−1, 0, 1} and K = p₂ from 10² to 10⁸, all 36 runs converge
+  to the predicted point y = (w*, 2πip₂ + ½·log K + log(±√ζ₂)), with relative residuals
+  ≤ 3·10⁻⁴⁵.
+  * K^{1/2}|y* − y_pred| settles at 0.161, which is the K^{ν−1} rate of Theorem KZ's step 3.
+  * K|y₁* − w*| = 0.128 = |x − c₀|/2π is the O(1/K) term σ_X.
+* For the product X × W_c (y₂ frozen at c), s₁ takes e^{w*} at s₂ = ±√c, so that product is not
+  in (R). The non-product has its zero at a K-adic position, where only Theorem KZ sees it.
 
 **What the check does and does not show.** It confirms the edge mechanism: there is a solution
 over every lattice point, at the K-adic position, with the predicted error rates, in two cases
