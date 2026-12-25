@@ -1,0 +1,47 @@
+==============================================================================
+Example A: irrational real direction, empty limit fibre (GK blind)
+==============================================================================
+Phi_2(xi0) = -3.1115e-61
+limit fibre T1(xi0): top parts -zeta2*s1, -zeta3*s1 -> no torus zeros
+l.a (must vanish): {1: '1.56e-61', 2: '6.22e-61'}
+chart 1: w = (0,0,-1), l.w = 3.4641;  chart 2: w = (1,1,1), l.w = 1.36433
+
+-- chart 1 (eta = 0.5774) --
+         K    #p    max|dl|      max dev  max K^eta dev max relres
+     100.0    27       1.91       0.0617         0.8783   1.16e-53
+    1.0e+3    27        1.8       0.0109         0.5889   3.76e-58
+    1.0e+4    27       2.12      0.00263         0.5372   4.99e-49
+    1.0e+5    27        1.9     0.000591         0.4551   4.95e-56
+    1.0e+6    27       1.92     0.000152         0.4413    3.3e-55
+    1.0e+8    27        2.0      1.06e-5         0.4395   4.55e-53
+
+-- chart 2 (eta = 1.0) --
+         K    #p    max|dl|      max dev  max K^eta dev max relres
+     100.0    27       1.91        0.501          2.363    3.1e-46
+    1.0e+3    27        1.8       0.0495          1.037   1.06e-46
+    1.0e+4    27       2.12      0.00628         0.7404   5.39e-46
+    1.0e+5    27        1.9     0.000609         0.4594   3.15e-54
+    1.0e+6    27       1.92      7.19e-5         0.3768    2.2e-53
+    1.0e+8    27        2.0      7.57e-7         0.2232   2.73e-51
+   (chart 2 column 5 is K |dev| / (log K)^2)
+
+Example A: all Newton runs converged near the prediction: True
+
+==============================================================================
+Example B: rational direction q = e1, coincidence value omitted on W0
+==============================================================================
+W0: s1 = e^-kappa (1+t)/t omits e^-kappa (attained only at t = oo)
+roots of 1 + b t + t^2: ['(-0.31288 - 0.8428j)', '(-0.38712 + 1.0428j)']
+top-degree limit fibre: G2 top part = -e^-kappa y2^2 != 0 -> empty
+         K    #p      max dev    max K*dev   max|y1+k|K max relres
+     100.0    75       0.0164         1.64      0.04314    4.4e-55
+    1.0e+3    75      0.00175        1.754      0.04312    9.7e-47
+    1.0e+4    75     0.000189        1.891      0.04311   4.91e-53
+    1.0e+5    75      2.04e-5        2.044      0.04311   4.77e-52
+    1.0e+6    75      2.21e-6        2.208      0.04311   9.47e-46
+    1.0e+8    75      2.56e-8        2.561      0.04311   4.79e-49
+(p1 does not enter: y1 = 2 pi i p1 + log t1 with t1 = e^-kappa e^{-2 pi i p1})
+
+Example B: all Newton runs converged near the prediction: True
+
+SUMMARY: Example A ok = True, Example B ok = True

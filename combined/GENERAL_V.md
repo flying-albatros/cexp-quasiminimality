@@ -22,6 +22,10 @@
   ξ₀ gives Theorem GER at a cone σ of the limit fibre's tropicalisation, as soon as no non-zero
   real vector of the row space of L(ξ₀) is ≥ 0 on σ. The proof is the product proof with a
   block-triangular Jacobian.
+* **Curve fibres, completed for existence** (`CURVE_FIBRES.md`) [P], new. When the fibre
+  coefficients have different y-degrees, T₁(ξ₀) can be empty. The K-adic tropical curve of the
+  fibre then takes its place (Theorem GKK). Theorem PC_V gives existence for dim π₁(V) = n − 1
+  under (CI) and a K-adic schön condition, outside one residual case.
 * **What it does not give.** The case 2 ≤ dim π₁(V) ≤ n/2 in general: mixed real/complex
   structure, non-transversal tropical intersections, and an isolatedness condition (§5) remain
   open.
@@ -187,8 +191,25 @@ the G_j^top(ζ, ·) form a tropical basis.
 GK1. If not, use D′_gen. The residue is the same kind as in `KRONECKER.md` Theorem P: rational
 (discrete) real directions with a coincidence condition, and degenerate positions of the limit
 fibre. This parallels the product theory, but the transfer is not complete:
-* Lemma R's "only real hyperbolic forms are blind" has no proved analogue yet;
+* ~~Lemma R's "only real hyperbolic forms are blind" has no proved analogue yet;~~ *settled for
+  existence under TRI:* KGER's leading system along a ray of the fibre is block triangular, so
+  the X-part alone decides, and Lemma R and Lemma D apply verbatim (`CURVE_FIBRES.md` §6);
 * Theorem Z_E's density argument has not yet been transferred.
+
+*Update (`CURVE_FIBRES.md`) [P].* The existence part of the transfer is done, outside one
+residual case.
+* Lemma D of `PRODUCTS_CURVE.md` concerns X alone and organises the cases.
+* "Degenerate positions of the limit fibre" were the main gap. When the fibre coefficients have
+  different y-degrees, T₁(ξ₀) can be empty. The right object is then the K-adic tropical curve
+  of the fibre over y = 2πiKξ₀, of which T₁(ξ₀) is the initial degeneration at 0.
+* Theorem GKK is Theorem GK at a point a of that curve with ℓ·a = 0. Where ℓ_ℝ^⊥ crosses an edge
+  transversally, every lattice point near Kξ₀ carries an exponential point, with no Kronecker
+  or coincidence condition (Corollary EK).
+* Theorem E_V weakens D′_gen's hypothesis to dim Z_ℝ(Φ_d) ≤ n − 2. Corollary K_SV and
+  Proposition E⁺_V cover multiple real factors.
+* Theorem PC_V assembles these under (CI) and a K-adic schön condition (TR). The residual case
+  (R) is a rational linear factor whose coincidence values are omitted at every crossing vertex;
+  it needs a K-adic version of Theorem LS⁺. Density is still open.
 
 ## 5. The real case (e ≥ 2): an amoeba–plane lemma
 
@@ -336,7 +357,9 @@ Bays–Kirby need EAC at K-generic points α of K-definable families. In the cri
 Status by e = n − dim π₁(V):
 * **e = 0** (π₁ dominant): Brownawell–Masser; GER with σ = 0.
 * **e = 1**: GK1 and D′_gen, as in §4. Residue: discrete real directions with coincidences, and
-  degenerate limit fibres.
+  degenerate limit fibres. *Update:* `CURVE_FIBRES.md` (Theorem PC_V) [P] gives existence under
+  (CI) and (TR), outside the residual case (R), which is a rational linear factor of Φ_d with
+  omitted coincidence values at every crossing vertex of the K-adic fibre.
 * **e ≥ 2, n ≥ 2e + 1, complex X with real directions at infinity**: GK2 (existence only).
 * **e ≥ 2, real X**: GK3, via Lemma H_e (existence, under (i), (ii) and (b′)).
 * **e ≥ 2 otherwise**: GER on higher-dimensional cones, where the orthant sign condition is no

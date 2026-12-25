@@ -5,6 +5,9 @@
   and W ⊆ (ℂ^×)ⁿ a free irreducible curve. Then X × W has infinitely many exponential points.
   * With Gallinaro's Theorem 8.8 for d = 1, every additively free hypersurface X times every
     free curve W has exponential points.
+    * *Since then (`CURVE_FIBRES.md` §6):* d = 1 does not need Gallinaro's theorem. Theorem E
+      has no degree restriction, the expansion of Theorem K is exact for d = 1 (with x absorbed
+      into c), and additive freeness excludes a rational real-type ℓ.
   * Theorems Q₂ and Q₃ of `CHART_COMPLETENESS.md` are the cases d = 2, 3. **Corollary Q₄**, the
     case d = 4, is what this note set out to prove.
 * **It is an existence theorem.** ~~Zariski density in X × W is not claimed. It is known only
@@ -292,6 +295,11 @@ Fix X = {Φ = x}, with Φ − x irreducible of degree d ≥ 2, and a free curve 
   * *Products X × W with dim W ≥ 2,* outside the real-part regime of Theorem G. The first step
     for surfaces is `PRODUCTS_SURFACE.md`.
   * *Non-products:* chart completeness (A7) for general V, density there, TRI and (CI).
+    * *Curve fibres since then* (`CURVE_FIBRES.md`, Theorem PC_V) [P]. Lemma D and the charts of
+      this note transfer to dim π₁(V) = n − 1, under (CI) and a K-adic schön condition. The
+      single curve W becomes the K-adic tropical curve of the fibre, and a new edge chart needs
+      no Kronecker or coincidence condition. The residual case is the analogue of the LS⁺/LS_S
+      branch of §4: a rational linear factor with omitted coincidence values.
 * **Checks.**
   * An independent check of Lemma D, Theorems K_S and LS_S, and the case analysis is needed.
   * An expert should confirm that the class is new.

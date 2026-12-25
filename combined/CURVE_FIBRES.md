@@ -1,0 +1,486 @@
+# Non-products with curve fibres: K-adic Kronecker charts and the transfer of Theorem PC
+
+This note carries the curve-product theory of `PRODUCTS_CURVE.md` (Theorem PC) over to general
+V with dim π₁(V) = n − 1, i.e. curve fibres (e = 1 in the notation of `GENERAL_V.md`). It
+addresses the open item of `GENERAL_V.md` §4 ("the transfer is not complete") and item (e) of
+the ROADMAP's chart-completeness list.
+
+**Status.**
+* **The new phenomenon.** When the fibre equations have coefficients of different y-degrees,
+  the limit fibre T₁(ξ₀) of Theorem GK at a real direction ξ₀ can be empty or degenerate. The
+  right object is the **K-adic tropical curve** T(ζ₀) of the fibre over y = Kζ₀, ζ₀ = 2πiξ₀: a
+  connected, balanced, 1-dimensional polyhedral complex that need not be a fan. T₁(ξ₀) is its
+  initial degeneration at the point 0. For a product X × W, T(ζ₀) = Trop(W) is a fan with vertex 0.
+* **Theorem GKK (K-adic Kronecker chart) [P], new.** Theorem GK with the limit fibre replaced
+  by the initial degeneration of the fibre at a point a of T(ζ₀) with ℓ·a = 0. The points have
+  e^y ~ K^a·t, so they sit at the logarithmic scale.
+* **Corollary EK (edge chart) [P], new.** If the hyperplane ℓ_ℝ^⊥ crosses an edge of T(ζ₀)
+  transversally at an interior point, then **every** lattice point p near Kξ₀ carries an
+  exponential point. There is no Kronecker condition and no coincidence condition, even when ℓ
+  is a rational direction. This has no product analogue: for products ℓ_ℝ^⊥ meets the fan
+  Trop(W) only at its vertex.
+* **Lemma X (crossing) [P].** ℓ_ℝ^⊥ always meets T(ζ₀), either transversally inside an edge or at
+  a vertex where ℓ_ℝ changes sign. This replaces Lemma H's sign argument.
+* **Theorem KC (smooth real directions) [P].** At a smooth real direction of real type, V has
+  exponential points if ℓ_ℝ is irrational, or if it is rational and either the crossing is
+  transverse or a coincidence holds on a vertex curve.
+* **Theorem E_V (no smooth real zeros: dim Z_ℝ(Φ_d) ≤ n − 2) [P].** Lemma D(b) together with
+  `FIBRE_FAN.md`'s Theorem KGER, without Theorem W and without "almost every linear position".
+* **Corollary K_SV and Proposition E⁺_V (multiple real factors) [P].** The singular Kronecker
+  chart and Theorem E⁺ transfer. For E⁺_V the proof is a reduction to Theorem E⁺, and the one new
+  point (the steepest edge does not see the logarithmic drift of the fibre) is checked.
+* **Theorem PC_V (assembly) [P].** Under (CI) and a K-adic schön condition (TR), every V with
+  curve fibres has exponential points, outside one residual case (R). In (R), Φ_d's only real
+  factors with an (n − 1)-dimensional real zero set are rational linear forms, and every
+  crossing is at vertices whose curves omit the coincidence value. For products, (R) is exactly
+  where Theorems LS⁺ and LS_S were needed. Its non-product version (a K-adic log-scale chart
+  along edges inside q^⊥) is open.
+* **Numerics** (`num/curve_fibres_check.py`, output `.out`, §8). There are two examples whose
+  limit fibre T₁(ξ₀) is empty, so Theorem GK is blind. One has an irrational direction, the
+  other a rational direction with an omitted coincidence value. For **every** lattice point
+  tested (612 runs, K up to 10⁸) the exponential point is where Corollary EK puts it. The
+  deviation decays as predicted: like K^{−1/√3} in the chart whose gap is 1/√3, and like 1/K up
+  to logarithmic factors in the other two.
+* **Not claimed.** Zariski density for these charts; the residual case (R); V failing (CI) or
+  (TR). Nothing here is machine-checked, and it needs an independent check.
+
+---
+
+## 1. Setting and the K-adic tropical curve
+
+* **(CI), e = 1.** V = Z(Φ − x, G₂, …, G_n) ⊆ ℂⁿ × (ℂ^×)ⁿ is irreducible of dimension n.
+  * Φ ∈ ℂ[y] has degree d ≥ 1, with Φ − x irreducible. If d = 1, X is assumed additively free.
+  * G_j = Σ_{α∈A_j} c_{j,α}(y)s^α ∈ ℂ[y, s^{±1}], with D_{j,α} := deg c_{j,α} and c⁰_{j,α} the
+    top-degree form of c_{j,α}.
+  * By `BOUNDARY_EAC.md` Proposition C2, (CI) is not a restriction for existence. Here it is
+    simply assumed.
+* **Real directions.** Write Φ = Σ_k Φ_k by degree and C_X = Z(Φ_d). For a real zero ξ₀ of Φ_d
+  put ζ₀ := 2πiξ₀, ℓ := ∇Φ_d(ξ₀) and c := Φ_{d−1}(ξ₀), minus x when d = 1. Euler gives ℓ·ξ₀ = 0.
+  Call ℓ of **real type** if ℓ = λℓ_ℝ with λ ∈ ℂ^× and ℓ_ℝ ∈ ℝⁿ.
+* **The K-adic fibre.** Let 𝕂 be the field of Puiseux series in K^{−1}, with val(K) = −1; it is
+  algebraically closed with residue field ℂ. For ζ ∈ ℂⁿ let 𝒱_ζ ⊆ (𝕂^×)ⁿ be the curve cut out by
+  G_j^{(ζ)}(s) := Σ_α c⁰_{j,α}(ζ)K^{D_{j,α}}s^α, j = 2, …, n.
+  * Each coefficient of the fibre over y = Kζ + Z, with Z = O(log K), has the same leading term
+    K^{D_{j,α}}c⁰_{j,α}(ζ). So 𝒱_ζ records the order of growth of the fibres near the direction ζ.
+  * For a product X × W, G_j does not involve y and 𝒱_ζ = W for every ζ.
+* **T(ζ).** For an irreducible component 𝒞 of 𝒱_ζ, Trop(𝒞) ⊆ ℝⁿ is the closure of
+  {−val(s) : s ∈ 𝒞(𝕂)}. So a ∈ Trop(𝒞) means "points with s ~ K^a".
+* **K-adic initial forms** (`FIBRE_FAN.md` §1). For a ∈ ℝⁿ put
+  M_j(a) := max_α (D_{j,α} + ⟨a, α⟩) and
+  L_j^{(a)}(ζ, t) := Σ_{α : D_{j,α}+⟨a,α⟩ = M_j(a)} c⁰_{j,α}(ζ)t^α.
+  * These are the terms of G_j(Kζ, K^a t) of highest order in K, and the initial forms of the
+    G_j^{(ζ)} at a.
+  * Put Γ_a(ζ) := {t ∈ (ℂ^×)ⁿ : L_j^{(a)}(ζ, t) = 0 for all j}. The initial degeneration in_a(𝒞) is
+    contained in Γ_a(ζ).
+  * For a = 0, Γ₀(ζ₀) is the limit fibre T₁(ξ₀) of `GENERAL_V.md` §1, cut out by the top y-degree
+    parts G_j^top(ζ₀, ·).
+
+**Standard facts** (Maclagan–Sturmfels, *Introduction to tropical geometry*, Ch. 3: the
+Fundamental Theorem 3.2.3 and the Structure Theorem 3.3.5). Let 𝒞 be an irreducible curve in
+(𝕂^×)ⁿ.
+* (F1) Trop(𝒞) is a connected, balanced, 1-dimensional rational polyhedral complex. Its vertices
+  have rational coordinates, and its edges have rational directions.
+* (F2) For a ∈ Trop(𝒞), in_a(𝒞) is non-empty, and Trop(in_a 𝒞) = star_a Trop(𝒞). So the punctures
+  of the curve in_a(𝒞) ⊆ (ℂ^×)ⁿ point in the directions of the edges of Trop(𝒞) at a.
+* (F3) If a lies in the relative interior of an edge with primitive direction w, then
+  Trop(in_a 𝒞) = ℝw.
+  * For m ⊥ w, s^m then has no zeros or poles at the punctures of any component of in_a(𝒞), so
+    it is constant on each component.
+  * Hence in_a(𝒞) is a finite union of **w-orbits** {t₀λ^w : λ ∈ ℂ^×}.
+* (F4) The unbounded edges of Trop(𝒞) correspond to the punctures P of 𝒞 (the points of its
+  smooth completion over 𝕂 outside the torus). With multiplicities, their directions sum to 0.
+  * They span ℝⁿ iff 𝒞 is **free**: not contained in a coset of a proper subtorus.
+  * If they all lay in m^⊥ for an integral m ≠ 0, then s^m would be a unit on the complete
+    curve, hence constant.
+
+> **(TR) K-adic regularity at ζ.** (i) c⁰_{j,α}(ζ) ≠ 0 for all j ≥ 2 and α ∈ A_j. (ii) 𝒱_ζ has
+> a free irreducible component 𝒞 = 𝒞_ζ. (iii) For every a ∈ Trop(𝒞), the differentials of
+> L_j^{(a)}(ζ, ·), j = 2, …, n, are linearly independent at every point of in_a(𝒞).
+
+* (iii) is a schön condition: all initial degenerations of 𝒞 are smooth and cut out transversally
+  by the initial forms of the given generators. There are only finitely many distinct initial
+  degenerations.
+* For a product it says that W is smooth, transversally cut out, and transversal to the boundary
+  of a tropical compactification. That is the "regular end" hypothesis of Theorem E_m.
+* (TR) is expected at generic ζ of a component of C_X whenever it holds at one point. This note
+  only uses it at generic points, in the sense made precise in each statement.
+* Along an unbounded edge, (iii) gives an isolated solution of KGER's K-adic initial system.
+  This is the tropical regularity condition TRI of `FIBRE_FAN.md` §4 at that ray.
+
+## 2. Theorem GKK: the K-adic Kronecker chart
+
+> **Theorem GKK.** Assume (CI) with e = 1. Let ξ₀ be a real zero of Φ_d with ℓ ≠ 0, and assume
+> (i) of (TR) at ζ₀ = 2πiξ₀. Let a ∈ ℝⁿ with **ℓ·a = 0**. Suppose there are t₀ ∈ Γ_a(ζ₀), a
+> logarithm L₀ of t₀ (e^{L₀} = t₀), and g* ∈ H := closure of ℓ·ℤⁿ in ℂ, such that:
+>   (a) the differentials of L_j^{(a)}(ζ₀, ·), j ≥ 2, are linearly independent at t₀, so Γ_a is
+>       a smooth curve near t₀;
+>   (b) ℓ·dlog does not vanish on the tangent line T_{t₀}Γ_a;
+>   (c) ℓ·L₀ + c + 2πig* = 0.
+>
+> Then V has infinitely many exponential points y = 2πip + a·log K + log t. Here p ∈ ℤⁿ,
+> K := p·ξ₀/|ξ₀|², |p − Kξ₀| is bounded, and log t → L₀. Every interval [K, K + T(ε)] with K large
+> contains such a point with |log t − L₀| < ε.
+>
+> (b) may be weakened to (b′): t₀ is an isolated zero of the limit system N(·; g*) below.
+
+*Proof.* This is the proof of Theorem GK (`GENERAL_V.md` §2) with one change: s = K^a t
+replaces s = τ.
+1. **Expansion.**
+   * Write p = Kξ₀ + δ with δ ⊥ ξ₀. Then y = Kζ₀ + Z, with Z := 2πiδ + a·log K + log t and
+     |Z| ≤ C(1 + |δ| + log K).
+   * *X-equation.* Use Φ_d(ζ₀) = 0, ∇Φ_d(ζ₀) = (2πi)^{d−1}ℓ and D^kΦ_k′(Kζ₀) = O(K^{k′−k}). Then
+     (Φ(y) − x)/(2πiK)^{d−1} = ℓ·Z + c + O((1 + |Z|)^d/K).
+     Since ℓ·a = 0, ℓ·Z = 2πiℓ·δ + ℓ·log t. The a·log K term drops out.
+   * *Fibre equations.* By (i), c_{j,α}(Kζ₀ + Z) = K^{D_{j,α}}(c⁰_{j,α}(ζ₀) + O((1 + |Z|)^{D_{j,α}}/K)).
+     Hence
+     K^{−M_j(a)}G_j(y, K^a t) = L_j^{(a)}(ζ₀, t) + O(K^{−η}) + O((1 + |Z|)^D/K),
+     where η > 0 is the least positive gap M_j(a) − D_{j,α} − ⟨a, α⟩, and D := max D_{j,α}.
+   * Both hold uniformly for t in a compact neighbourhood of t₀ and |δ| ≤ r.
+2. **The limit system.** N(t; g) := (ℓ·log t + c + 2πig, L^{(a)}(ζ₀, t)) is a square system
+   in t, with the branch of log near L₀.
+   * By (c), N(t₀; g*) = 0.
+   * Its Jacobian has rows ℓ·diag(t)^{−1} and ∂_tL^{(a)}. By (a) the second block has rank n − 1,
+     with kernel T_{t₀}Γ_a. By (b) the first row is non-zero on that kernel. So the Jacobian is
+     invertible.
+3. **Kronecker.** ℓ·δ = ℓ·p ∈ ℓ·ℤⁿ ⊆ H, by Euler. Step 3 of Theorem GK (`KRONECKER.md` §2, step 2)
+   gives, for every ε, a radius r(ε) and a length T(ε): every interval [K, K + T(ε)] contains
+   p·ξ₀/|ξ₀|² for some p with |δ| ≤ r(ε) and |ℓ·δ − g*| < ε.
+4. **Rouché.**
+   * The normalised system N_K(t) := ((Φ(y) − x)/(2πiK)^{d−1}, (K^{−M_j(a)}G_j(y, K^a t))_j)
+     equals N(t; ℓ·δ) + O(K^{−η} + (log K)^{max(d,D)}/K), uniformly near t₀.
+   * By step 2 and the inverse function theorem, N(·; g) has a non-degenerate zero within O(ε)
+     of t₀ for |g − g*| < ε. Rouché's theorem in n variables then gives a zero of N_K.
+   * Under (b′), the local degree of N(·; g*) at t₀ is positive, and the same argument applies.
+5. **Conclusion.** e^y = K^a t, so y is an exponential point of V. Distinct p give distinct
+   points, since Im y = 2πp + O(1). ∎
+
+*Remarks.*
+* **a = 0** is Theorem GK at e = 1, with Γ₀(ζ₀) = T₁(ξ₀).
+* **Why ℓ·a = 0.** The X-equation sees the logarithmic shift a·log K only through ℓ·a·log K.
+  With ℓ·a ≠ 0 nothing balances it at bounded t. For real type, ℓ·a = 0 is the single real
+  condition ℓ_ℝ·a = 0: a must lie on the hyperplane ℓ_ℝ^⊥ through the origin.
+* **Sizes.** The points have Re y = a·log K + O(1) and Im y = 2πKξ₀ + O(1). Coordinates with
+  a_i < 0 tend to 0 like K^{a_i}, and those with a_i > 0 grow like K^{a_i}.
+
+## 3. Edge charts and vertex charts
+
+> **Corollary EK (edge chart).** In the setting of Theorem GKK, suppose Γ_a(ζ₀) contains a
+> w-orbit O = {t₀λ^w} (w ∈ ℤⁿ primitive), with (a) at every point of O, and **ℓ·w ≠ 0**.
+> Then for every r > 0 there is K₁ such that every p ∈ ℤⁿ with K := p·ξ₀/|ξ₀|² ≥ K₁ and
+> |δ| ≤ r, δ := p − Kξ₀, carries an exponential point
+> y = 2πip + a·log K + L₀ + w·log λ + o(1), with
+> log λ = −(ℓ·L₀ + c + 2πiℓ·δ)/(ℓ·w).
+
+*Proof.*
+* On O, T_tO is spanned by (w_it_i)_i, and ℓ·dlog of it is ℓ·w ≠ 0. So (b) holds.
+* ℓ·log(t₀λ^w) = ℓ·L₀ + (ℓ·w)log λ takes every complex value. So for each g, the limit system
+  N(·; g) has the zero t(g) = t₀λ(g)^w, with log λ(g) = −(ℓ·L₀ + c + 2πig)/(ℓ·w). By (a) along
+  O, the zero is non-degenerate.
+* For |δ| ≤ r, g = ℓ·δ ranges over a compact set, so the zeros t(g) and the inverse Jacobians are
+  uniformly bounded. Step 4 of Theorem GKK then applies to every such p, with no Kronecker
+  step. ∎
+
+*Remarks.*
+* The exponential points of an edge chart are indexed by **all** lattice points of a cylinder
+  around ℝ₊ξ₀. Kronecker charts use only a relatively dense but thin subset (step 3), and need
+  (c).
+* At a point a in the relative interior of an edge of Trop(𝒞) with direction w, Γ_a contains
+  in_a(𝒞), a union of w-orbits (F3). (TR)(iii) gives (a) along them.
+
+> **Corollary VK (vertex chart).** In the setting of Theorem GKK, let Γ be an irreducible
+> component of in_a(𝒞) along which (a) holds, and suppose Γ has a puncture of direction w with
+> ℓ·w ≠ 0.
+>   (1) If ℓ·ℤⁿ is not discrete, (a)–(c) hold at some point of Γ.
+>   (2) If ℓ = μq with q ∈ ℤⁿ primitive and μ ∈ ℂ^×, then (a), (b′), (c) hold at a point of Γ
+>       iff s^q takes the value e^{−c/μ} on Γ.
+
+*Proof.*
+* **Lemma H holds for Γ.** `KRONECKER.md` Lemma H uses freeness of W only to have some puncture
+  with ℓ·v_P ≠ 0. Its other input, Σ_P ℓ·v_P = 0, holds for every irreducible curve. So for every
+  real line Λ ⊂ ℂ, h(Γ̃) ∩ Λ is non-empty and relatively open in Λ, where h := ℓ·log t on the
+  universal cover of Γ's normalisation.
+* **(1)** A non-discrete closed subgroup H of ℂ contains a line λℝ. Take Λ := −c − 2πiλℝ. The
+  admissible values h(Γ̃) ∩ Λ form a relatively open set, and h has only countably many critical
+  values. So some admissible point is non-critical, which gives (b), and (a) holds there by
+  hypothesis.
+* **(2)** Here H = μℤ and h = μ·log s^q, so (c) says s^q(t₀) = e^{−c/μ}. Since Γ has a puncture
+  with q·w ≠ 0, s^q is non-constant on Γ. So each such t₀ is isolated in its h-fibre, which is
+  (b′) at a smooth point of Γ. ∎
+
+## 4. Lemma X: where ℓ_ℝ^⊥ meets the K-adic curve
+
+> **Lemma X.** Let 𝒞 ⊆ (𝕂^×)ⁿ be an irreducible free curve, and r ∈ ℝⁿ ∖ {0}. Then
+> r^⊥ ∩ Trop(𝒞) ≠ ∅. Moreover at least one of the following holds:
+>   (α) **transverse crossing:** r^⊥ contains a point a in the relative interior of an edge of
+>       Trop(𝒞) whose direction w has r·w ≠ 0;
+>   (β) **crossing vertex:** r^⊥ contains a vertex a of Trop(𝒞) with outgoing edge directions
+>       w₊, w₋ such that r·w₊ > 0 > r·w₋.
+>
+> In case (β), some irreducible component of in_a(𝒞) has a puncture of direction w with r·w ≠ 0.
+
+*Proof.*
+* **A zero exists.** By (F4) the directions u_P of the unbounded edges span ℝⁿ and satisfy
+  Σ m_Pu_P = 0. So r·u_P takes both signs. Hence φ(a) := r·a is unbounded above and below on
+  Trop(𝒞), which is connected by (F1). So φ vanishes somewhere on it.
+* **The trichotomy.** Let Z := φ^{−1}(0) ∩ Trop(𝒞), and suppose (α) fails. Then Z consists of
+  vertices and of whole edges inside r^⊥.
+  * Let Z₀ be a connected component of Z. If no vertex of Z₀ had an edge leaving r^⊥, Z₀ would
+    be open and closed in Trop(𝒞), hence all of it. That is impossible, since φ is unbounded.
+  * At a vertex a of Z₀ with an edge leaving r^⊥, the balancing condition Σ_e m_e w_e = 0 over
+    the outgoing edges gives Σ_e m_e (r·w_e) = 0. The edges inside r^⊥ contribute 0, and some
+    edge contributes non-zero. So both signs occur, which is (β).
+* **The last claim.** By (F2), the punctures of the components of in_a(𝒞) point along the edges
+  of Trop(𝒞) at a, and every edge arises this way. ∎
+
+For a product, Trop(𝒞) = Trop(W) is a fan with its only vertex at 0. Then r^⊥ meets it at 0 and
+along the rays inside r^⊥. So for products only (β) occurs, at a = 0 with in_0 = W. That is
+`KRONECKER.md`'s setting, and Lemma H's sign argument is the balancing step above.
+
+## 5. Smooth real directions: Theorem KC
+
+> **Theorem KC.** Assume (CI) with e = 1. Let ξ₀ be a real zero of Φ_d with ℓ = λℓ_ℝ of real
+> type, and assume (TR) at ζ₀ = 2πiξ₀. Then V has infinitely many exponential points if any of
+> the following holds:
+>   (1) ℓ_ℝ^⊥ crosses Trop(𝒞_{ζ₀}) transversally (case (α) of Lemma X). The points then lie over
+>       every lattice point of a cylinder around ℝ₊ξ₀;
+>   (2) ℓ_ℝ ∉ ℝ·ℚⁿ;
+>   (3) ℓ_ℝ = q ∈ ℤⁿ primitive (scaling absorbed into λ), and at some crossing vertex a,
+>       s^q takes the value e^{−c/λ} on a component of in_a(𝒞) on which s^q is non-constant.
+
+*Proof.* Every point a ∈ ℓ_ℝ^⊥ has ℓ·a = λℓ_ℝ·a = 0, so Theorem GKK applies at the points of
+Lemma X. In case (α), Corollary EK applies, using (F3) and (TR)(iii); note ℓ·w = λℓ_ℝ·w ≠ 0.
+* In (2), Lemma X gives (α) or (β). Case (α) is handled above. In case (β), Corollary VK(1)
+  applies to the component given by Lemma X, since ℓ·ℤⁿ = λ·ℓ_ℝℤⁿ is dense in λℝ.
+* In (3), Corollary VK(2) applies. ∎
+
+**Where ξ₀ comes from.** Suppose dim Z_ℝ(Φ_d) = n − 1. Lemma D(a) of `PRODUCTS_CURVE.md` concerns
+Φ_d alone, so it applies verbatim: Φ_d = S^mT with S real, and the real zeros ξ₀ of S with
+∇S(ξ₀) ≠ 0 ≠ T(ξ₀) form an open set 𝒰, Zariski dense in Z(S).
+* For m = 1, ℓ = T(ξ₀)∇S(ξ₀) is of real type, with ℓ_ℝ = ∇S(ξ₀).
+* If (TR) holds on an open dense subset 𝒰′ ⊆ 𝒰, then:
+  * when S is not a real multiple of a rational linear form, Lemma K(i) of `PRODUCTS_CURVE.md`
+    gives ξ₀ ∈ 𝒰′ with ∇S(ξ₀) irrational, so (2) applies. The irrational set is comeagre in 𝒰;
+  * when S = q·y, every ξ₀ ∈ 𝒰′ has ℓ_ℝ ∝ q, and (1) or (3) must be checked.
+
+*Why the transverse case is common.* The vertices of T(ζ₀) sit at rational points determined by
+the degrees D_{j,α}. For generic ζ₀ they are locally constant, because the coefficients c⁰(ζ₀)
+are units. As ξ₀ moves in 𝒰, the hyperplane ℓ_ℝ^⊥ turns with the Gauss map of Z(S).
+* So a vertex a ≠ 0 lies on ℓ_ℝ^⊥ only for special ξ₀, unless ∂_aS vanishes on Z(S).
+* For generic ξ₀ the crossings are therefore transverse edge points, plus the vertex 0 if 0 is a
+  vertex of T(ζ₀). In the second case the curve there is T₁(ξ₀), and Theorem GK applies as before.
+* When the fibre coefficients have different y-degrees, T(ζ₀) is typically not a fan, and
+  transverse crossings occur. The examples of §8 have T₁(ξ₀) = ∅ and only transverse crossings.
+
+## 6. No smooth real zeros: Theorem E_V
+
+> **Theorem E_V.** Assume (CI) with e = 1, and dim Z_ℝ(Φ_d) ≤ n − 2. Let R be an irreducible
+> factor of Φ_d and v ∈ ℤⁿ primitive with ∂_vR ≢ 0. Assume TRI (`FIBRE_FAN.md` §4) along
+> σ = ℝ₊v on the component Z(R) of C_X. Then V has infinitely many exponential points.
+
+*Proof.*
+1. **Contacts from Lemma D(b).** The set Z_ℝ(Φ_d) + ℝv has dimension ≤ n − 1, hence empty
+   interior.
+   * Take p ∈ ℝⁿ outside it, generic. Then r_p(τ) := R(p + vτ) is non-constant, since
+     ∂_vR ≢ 0, and its roots are non-real and simple.
+   * Simplicity holds because the discriminant in τ is not identically 0: otherwise
+     Z(R) ∩ Z(∂_vR) would have dimension n − 1, so R | ∂_vR, which is impossible.
+   * For a root τ₀ put ζ := i·sgn(Im τ₀)(p + vτ₀). Then R(ζ) = 0, Re ζ = −|Im τ₀|·v, and
+     ∂_vR(ζ) ≠ 0.
+2. **These contacts are Zariski dense in Z(R).** They form the set
+   M := Z(R) ∩ (ℝ₋v + iℝⁿ) near ζ.
+   * Since ℂv ⊆ ℝv + iℝⁿ and ∂_vR(ζ) ≠ 0, the intersection is transversal, so M is a real
+     manifold of dimension (2n − 2) + (n + 1) − 2n = n − 1.
+   * T_ζM is totally real. If w and iw both lie in ℝv + iℝⁿ, then w ∈ ℂv, and
+     T_ζZ(R) ∩ ℂv = 0.
+   * So M is a maximal totally real submanifold of Z(R)_reg. A polynomial vanishing on M
+     vanishes on Z(R).
+   * Hence M ⊄ B_σ, and we may take ζ ∈ M ∖ B_σ.
+3. **KGER.** Write ζ = vω₀ + 2πiθ with ω₀ = −|Im τ₀| < 0 and θ = Im ζ/2π.
+   * Put ς := sgn(Im τ₀) and f_p(τ) := Φ_d(p + vτ). As in Lemma D(b),
+     Φ_d(ζ + (ω − ω₀)v) = (iς)^d f_p(τ₀ − iς(ω − ω₀)). This is a non-zero polynomial in ω,
+     since f_p(0) = Φ_d(p) ≠ 0. So ω₀ is an isolated (possibly multiple) root of the X-part.
+   * Every ζ′ ∈ M near ζ arises in the same way from some p′ near p + ℝv, and
+     p′ ∉ Z_ℝ(Φ_d) + ℝv, since that condition is open and invariant under ℝv. So this holds at
+     the ζ chosen in step 2.
+   * TRI gives an isolated solution t₀ of the K-adic fibre system L^{(v′)}(ζ, ·) = 0, with the
+     c⁰_{j,α}(ζ) non-zero.
+   * The system of KGER(ii) is block triangular, so (ω₀, t₀) is isolated. Theorem KGER applies. ∎
+
+*Remarks.*
+* This is Theorem G_V of `FIBRE_FAN.md` at e = 1, for a fixed V. Theorem W and "almost every A"
+  are not needed: Lemma D(b) supplies the contact directly. The hypothesis C_X ∩ iℝⁿ = {0} of
+  G_V and of Corollary D′_gen (`GENERAL_V.md` §4) is weakened to dim Z_ℝ(Φ_d) ≤ n − 2.
+* **Choosing v.** Suppose (TR) holds at generic ζ ∈ Z(R). Then TRI holds along every unbounded
+  edge of Trop(𝒞_ζ), up to the sign convention s = u^vτ^E for the end u → 0. By (F4) these
+  directions span ℝⁿ. So some v among them has ∂_vR ≢ 0; otherwise R would be invariant under
+  all translations. Both signs ±v are available, since C_X = −C_X.
+* **d = 1.** For d = 1 and ℓ not of real type, Z_ℝ(Φ₁) has dimension n − 2, and Theorem E_V
+  applies. If ℓ is of real type and irrational, Theorem KC(2) applies. If ℓ is of real type and
+  rational, X is not additively free. So **for d = 1 no input from Gallinaro is needed**.
+  * The same holds for products. Theorem E (`PROP_D.md`) has no degree restriction. Theorem K
+    (`KRONECKER.md`) is stated for d ≥ 2, but for d = 1 its expansion step is exact once x is
+    absorbed into the constant (c := Φ₀ − x), so Corollary K1 covers irrational real type. Hence
+    Theorem PC also holds for d = 1 and additively free X without Gallinaro's theorem.
+
+## 7. Multiple real factors, and the assembly
+
+Let S be a real factor of Φ_d with dim Z_ℝ(S) = n − 1 and multiplicity m ≥ 2. Write
+Φ_{d−m+i} = S^iT_i under condition (c) of `PRODUCTS_CURVE.md`, and put
+g(w) := Σ_{i=0}^{m} T_i(ξ₀)w^i and ℓ′ := ∇S(ξ₀) ∈ ℝⁿ.
+
+> **Corollary K_SV (singular K-adic Kronecker chart).** Assume (c), ξ₀ ∈ 𝒰 and (TR) at
+> 2πiξ₀. Then V has infinitely many exponential points if ℓ′^⊥ crosses Trop(𝒞) transversally,
+> or ℓ′ ∉ ℝ·ℚⁿ, or S = q·y and some s^q takes a value e^{w*} (g(w*) = 0) on a component of
+> in_a(𝒞), at a crossing vertex a, on which s^q is non-constant.
+
+*Proof.*
+* Step 1 of Theorem K_S (`PRODUCTS_CURVE.md` §2) gives
+  (Φ(y) − x)/(2πiK)^{d−m} = g(ℓ′·Z) + O((1 + |Z|)^{m+1}/K),
+  now with Z = 2πiδ + a·log K + log t and |Z| = O(log K).
+* With ℓ′·a = 0, the limit system is (g(2πiℓ′·δ + ℓ′·log t), L^{(a)}(ζ₀, t)). Theorem GKK's
+  proof applies with ℓ·log t + c + 2πig replaced by g(ℓ′·log t + 2πig). A multiple root of g
+  gives an isolated zero of positive multiplicity, so (b′) applies.
+* Lemma X with r = ℓ′, Corollary EK (h′ = ℓ′·log t takes every value on a transverse orbit) and
+  Corollary VK (Lemma H, or a coincidence) then finish the proof, as in Theorem KC. ∎
+
+> **Proposition E⁺_V.** Assume S^{m−j} ∤ Φ_{d−j} for some 1 ≤ j < m, so θ* > 0 in the notation
+> of Theorem E⁺ (`CHART_COMPLETENESS.md` §2.5). Assume (TR) at 2πiξ̂ for ξ̂ in a non-empty open
+> subset 𝒪 ⊆ 𝒰, symmetric under ξ̂ ↦ −ξ̂. Then V has infinitely many exponential points y with
+> Re y = −2π|p|^{θ*}(Im σ + o(1))·v + O(log |p|). Here −v is the direction of an unbounded edge
+> of Trop(𝒞_{2πiξ̂}) with ∂_vS(ξ̂) ≠ 0.
+
+*Proof.* This is the proof of Theorem E⁺, with the end of W at a puncture replaced by the end of
+the K-adic fibre along the unbounded edge −v. Two points need checking.
+* **The end of the fibre.**
+  * Write s = u^vτ^E. Let a′ be the τ-coordinates of the base vertex of the edge, and put
+    τ = K^{a′}τ̂.
+  * On the E⁺ scale, y = Kζ̂ + O(K^{θ*}) with ζ̂ = 2πiξ̂, and |u| = e^{−2π Im t} ≤ e^{−cK^{θ*}}.
+    The normalised fibre equations are therefore
+    L̂(ζ̂, τ̂) + O(K^{−η} + K^{θ*−1} + e^{−cK^{θ*}}·K^{C}),
+    where L̂ is KGER's K-adic initial system along the edge.
+  * By (TR)(iii), L̂(ζ̂, ·) has a non-degenerate zero τ̂₀(ξ̂), continuous in ξ̂ ∈ 𝒪. So
+    y = 2πi(p + vt) + α, with α = E(a′·log K + log τ̂) = O(log K).
+  * The difference from E⁺ is that α grows like log K instead of being bounded.
+* **The steepest edge does not see α.**
+  * In F(z) = Φ(2πiz + α), the α-dependent part of B_j is Σ_{i≥1}(1/i!)D^iΦ_{d−j+i}[α^i].
+  * Put o(j′) := ord_SΦ_{d−j′}. The term with i ≥ 1 contributes to c_{j,a} only for
+    a ≥ o(j − i) − i. Its slope 1 − j/(m − a) is then below the slope of the point (j − i, o(j − i))
+    when o(j − i) < m − (j − i), because i(m − o) > (j − i)i.
+  * It is at most 0 when o(j − i) ≥ m − (j − i).
+  * So every α-term lies strictly below the steepest edge. The edge polynomial E_ξ̂ is that of
+    Theorem E⁺, and the α-terms contribute O(|p|^{−η}(log |p|)^C).
+* **The rest.** Rouché in (σ, τ̂) applies to the joint system. Its limit (E_ξ̂(σ), L̂(ζ̂, τ̂)) is
+  block diagonal with an isolated zero (σ₀, τ̂₀). The choice of σ₀ with Im σ₀ > 0 (E⁺ step 3)
+  uses ξ̂ ↦ −ξ̂.
+  * Here c⁰_{j,α}(−ζ) = (−1)^{D_{j,α}}c⁰_{j,α}(ζ) gives
+    L^{(a)}(−ζ, t) = (−1)^{M_j}L^{(a)}(ζ, e^{−iπa}t).
+  * So T(−ζ) = T(ζ), with translated initial degenerations, and (TR) and the edge −v persist. ∎
+
+> **Theorem PC_V (curve fibres, assembly).** Assume (CI) with e = 1, X = {Φ = x} with Φ − x
+> irreducible of degree d ≥ 1 (additively free if d = 1). Assume (TR) at generic points of each
+> component of Z(Φ_d)_red: on a dense open subset of the real points used, and at generic points
+> in Case II. Then V has infinitely many exponential points, except possibly in the residual
+> case:
+>
+> **(R)** dim Z_ℝ(Φ_d) = n − 1, and every real factor S of Φ_d with dim Z_ℝ(S) = n − 1 is a
+> real multiple of a rational linear form q·y, has m = 1 or satisfies (c), and has the
+> following property at generic ξ₀ ∈ q^⊥:
+> * q^⊥ meets Trop(𝒞_{2πiξ₀}) only at vertices and along edges inside q^⊥;
+> * at every crossing vertex a, s^q omits every value e^{w*} (g_{ξ₀}(w*) = 0) on every component
+>   of in_a(𝒞) on which it is non-constant.
+
+*Proof.* Lemma D concerns Φ_d alone.
+* **Case II** (dim Z_ℝ(Φ_d) ≤ n − 2): Theorem E_V, with v chosen as in its remark.
+* **Case I:** take S, m, T from Lemma D(a).
+  * m = 1: Theorem KC.
+  * m ≥ 2 and (c) fails: Proposition E⁺_V. By (F4) some unbounded edge has ∂_vS(ξ̂) ≠ 0.
+  * m ≥ 2 and (c) holds: Corollary K_SV.
+* What is not covered is exactly (R). ∎
+
+*Remarks.*
+* **Products.** For X × W, (R) holds iff S = q·y and s^q omits the coincidence values on W. This
+  is the case where `PRODUCTS_CURVE.md` needs Theorems LS⁺ and LS_S, together with Lemma K(ii)
+  when the roots of g vary.
+  * Lemma K(ii) does not transfer: for a non-product the omitted values of s^q on in_a(𝒞_{2πiξ₀})
+    move with ξ₀, as the roots of g do.
+* **(R) occurs for non-products.** Twist a product by y: V := {(s₁, s₂/y₂, s₃/y₃) ∈ W₀}. Then
+  T(ζ₀) = Trop(W₀) + (0, 1, 1). For q = e₁ the vertex (0, 1, 1) lies on q^⊥. If s₁ omits the
+  coincidence value on W₀, this is (R).
+  * The twist (s₁/y₂, s₂/y₂, s₃/y₃) moves the vertex off q^⊥ and creates a transverse crossing.
+    That is Example B of §8.
+* **What (R) needs.** The product proofs (LS⁺, LS_S) move along a ray inside q^⊥ towards the
+  puncture where s^q tends to the omitted value, at a logarithmic rate.
+  * The non-product analogue moves along the edges of Trop(𝒞) inside q^⊥, starting at a crossing
+    vertex. Along such an edge, in_a(𝒞) consists of orbits on which s^q is constant, and the
+    deviation of s^q is governed by terms below the initial forms.
+  * The bookkeeping is a two-scale Newton polygon, as in LS_S, but with the K-adic structure of
+    the fibre along the edge. It is not done here.
+
+## 8. Numerical check (`num/curve_fibres_check.py`, output `num/curve_fibres_check.out`)
+
+Both examples have n = 3 and d = 2, and neither is a product. In both the top-degree limit fibre
+T₁(ξ₀) is empty, so Theorem GK says nothing.
+
+**Procedure.** For each K₀ ∈ {10², …, 10⁶, 10⁸}, take a box of lattice points p around K₀ξ₀
+(27 in Example A, 75 in Example B). Put K := p·ξ₀/|ξ₀|² and δ := p − Kξ₀.
+* Form the prediction y_pred = 2πip + a·log K + log t of Corollary EK, with t on the initial
+  orbit fixed by ℓ·(2πiδ + log t) + c = 0.
+* Run Newton on the full system (Φ(y) − x, G₂(y, e^y), G₃(y, e^y)) from y_pred, with rows scaled
+  by their natural sizes, at 60 digits.
+
+**Example A (irrational direction).**
+* Φ = y₁² + y₂² − y₃² + φ·y + c₀ − x, G₂ = s₂ − y₂s₁ − 1, G₃ = s₃ − y₃s₁ − 1, and
+  ξ₀ = (1, √2, √3), so ℓ = 2(1, √2, −√3).
+* T(ζ₀) has the vertex (−1, 0, 0) and the rays (1,1,1), (−1,0,0), (0,−1,0), (0,0,−1).
+* ℓ^⊥ crosses it transversally twice:
+  * at a = (−1, 0, −1/√3) on the ray (0, 0, −1) (chart 1). The orbit is
+    t = (−1/ζ₃, 1 − ζ₂/ζ₃, λ⁻¹), with gap η = 1/√3;
+  * at a = (−1, 0, 0) + κ₁(1, 1, 1), κ₁ = 1/(1 + √2 − √3) (chart 2). The orbit is
+    t = λ(1, ζ₂, ζ₃).
+* **Result.** All 162 runs (two charts, six values of K₀, 27 points each) converge, with
+  relative residuals ≤ 5·10⁻⁴⁶.
+  * Chart 1: K^{1/√3}·|y* − y_pred| decreases to 0.44 (0.88 at K = 10², 0.44 at K = 10⁸).
+  * Chart 2: K|y* − y_pred| stays between 50 and 76, consistent with the O((log K)²/K) bound.
+    K|y* − y_pred|/(log K)² decreases from 2.4 to 0.22.
+  * The offsets |δ| range up to 2.1, and every lattice point in the box carries a point.
+
+**Example B (rational direction, omitted coincidence value).**
+* W₀ := {(e^{−κ}(1 + t)/t, t, 1 + bt + t²)} is a free curve on which s₁ omits e^{−κ}.
+* V := {(y, s) : (s₁/y₂, s₂/y₂, s₃/y₃) ∈ W₀} and Φ = (y₁ + κ)(y₂ + βy₃) + c₀ − x, with β ∉ ℝ.
+  Explicitly:
+  * G₂ = s₁s₂ − e^{−κ}y₂(y₂ + s₂);
+  * G₃ = y₂²s₃ − y₃(y₂² + by₂s₂ + s₂²).
+* S = y₁ and q = e₁. The coincidence value e^{−c/λ} is e^{−κ} for every ξ₀ ∈ q^⊥. So for the
+  product X × W₀, Corollary K2 fails at every ξ₀, and Theorem LS⁺ is needed.
+* For V, T(ζ₀) = Trop(W₀) + (1, 1, 1), and q^⊥ crosses the ray (−1, 0, 0) at a = (0, 1, 1). The
+  predicted points are y₁ = −κ, s₂ ≈ −y₂ and s₃ ≈ (2 − b)y₃.
+* We used ξ₀ = (0, 2, 3), with p₁ ∈ {−1, 0, 1} and (p₂, p₃) in a 5 × 5 box.
+* **Result.** All 450 runs converge, with relative residuals ≤ 10⁻⁴⁵.
+  * K|y* − y_pred| grows slowly, from 1.6 to 2.6, consistent with an O(log K/K) error.
+  * K|y₁* + κ| = 0.0431 is constant, which is the O(1/K) correction from Φ.
+
+**What the check does and does not show.** It confirms the edge mechanism: there is a solution
+over every lattice point, at the K-adic position, with the predicted error rates, in two cases
+where the limit fibre is empty. It does not test vertex charts other than a = 0, which are
+covered by `num/general_kronecker_check.py` for Theorem GK. It does not test Proposition E⁺_V or
+Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger_check.py`).
+
+## 9. What this settles, and what is left
+
+* **Settled at paper level.** Existence for V with curve fibres under (CI) and (TR), outside (R).
+  * Lemma D still organises the cases, because it concerns X alone.
+  * What changes is the role of the fibre. The single curve W becomes the K-adic tropical curve
+    of the fibre together with its initial degenerations.
+  * The proofs of Theorems K, K_S and E⁺ transfer, with Lemma X in place of Lemma H's sign
+    argument.
+* **Left for curve fibres.**
+  * The residual case (R): a K-adic log-scale chart along edges of Trop(𝒞) inside q^⊥.
+  * Degenerate K-adic data: (TR) failing at generic points, for example non-free 𝒞, non-schön
+    initial degenerations, or a coefficient c⁰_{j,α} vanishing identically on a component of
+    C_X.
+  * Zariski density. The method of `DENSITY_CURVE.md` (Lemmas RR and A) needs a ray of lattice
+    points with rational direction and a Zariski-dense ray curve, now with K-adic weights.
+    Theorem ZI (`DENSITY_IRRATIONAL.md`) covers irrational directions at non-degenerate charts;
+    the edge charts are non-degenerate, but Theorem ZI is stated for a = 0.
+* **For the conjecture.** Curve fibres (e = 1) are one stratum of A7. The strata e ≥ 2 outside the
+  real-part regime, and density, remain open. Nothing here proves Zilber's conjecture.
