@@ -81,6 +81,7 @@ The originating session is marked [proof] or [disproof]; this session's addition
 | Map of the open EAC region: n ≥ 3, 2 ≤ dim π₁ ≤ n − 1, not L × W | literature | `disproof_side/REPORT.md` §2 |
 | Eight counterexample constructions, each failing at an *end* | N + P | `ATTEMPTS.md` Rounds 5–6 |
 | **Theorem E / D′** [new]: {Φ = x} × W, with W any curve and Φ satisfying (⋆) (e.g. Φ_d(iξ) ≠ 0 on ℝⁿ ∖ 0), has infinitely many exponential points for every x | P (complete), N | `combined/PROP_D.md` |
+| **Theorem Z_m, Corollary G_Z** [new, after the review]: the exponential points of Theorem E_m are Zariski dense when X is free and the top forms are generically reduced, for every dim W. So Theorem G gives Zariski-dense exponential points | P (needs an independent check), N | `combined/DENSITY_EM.md`, `num/density_check.py` |
 
 ## 3. Cross-checks: the two sessions see the same mechanism
 
@@ -469,7 +470,7 @@ In order of what would unlock the most:
    * Theorem Z_E for higher-dimensional W (Theorem E_m), which should go through the same way.
      *Review (REVIEW.md #A7):* the general density statement, Proposition Z of
      `END_ROUCHE_GENERAL.md` §4, is proved only for m = 0, so this is genuinely open for
-     dim W ≥ 2;
+     dim W ≥ 2. *Since then:* done for products, for free X (`DENSITY_EM.md` Theorem Z_m);
    * **Conjecture RI** (`LOW_PROJECTION.md` §5), which is the whole difficulty of the range
      2 ≤ dim π₁(V) ≤ n/2 for complex X.
      * Weak form proved for dim π₁ = 2, in every n (`RI_DIM2.md`).

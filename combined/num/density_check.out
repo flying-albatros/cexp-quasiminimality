@@ -1,0 +1,31 @@
+[1] case=face: exponential points along the ray of angle 265 degrees
+    k=(0, -1)   Re omega0=  -3.41  |u2|=3.5e-02  |w - w~|=1.3e-01  residual=3e-49  r = s1/s2^2 = 0.760260-0.162571j
+    k=(0, -2)   Re omega0=  -6.82  |u2|=1.1e-03  |w - w~|=3.8e-03  residual=1e-48  r = s1/s2^2 = 0.742846-0.154488j
+    k=(0, -3)   Re omega0= -10.23  |u2|=3.6e-05  |w - w~|=1.2e-04  residual=1e-48  r = s1/s2^2 = 0.737721-0.151850j
+    k=(0, -4)   Re omega0= -13.63  |u2|=1.2e-06  |w - w~|=4.1e-06  residual=3e-48  r = s1/s2^2 = 0.735205-0.150428j
+    k=(0, -5)   Re omega0= -17.04  |u2|=3.9e-08  |w - w~|=1.4e-07  residual=7e-48  r = s1/s2^2 = 0.733715-0.149546j
+    k=(-1, -6)  Re omega0= -20.54  |u2|=1.1e-09  |w - w~|=3.6e-09  residual=7e-48  r = s1/s2^2 = 0.727611-0.118742j
+    k=(-1, -8)  Re omega0= -27.42  |u2|=1.2e-12  |w - w~|=3.8e-12  residual=2e-47  r = s1/s2^2 = 0.727553-0.125145j
+[1] case=control: exponential points along the ray of angle 265 degrees
+    k=(0, -1)   Re omega0=  -3.41  |u2|=3.7e-02  |w - w~|=1.4e-01  residual=2e-49  r = s1/s2^2 = 0.367657-0.292631j
+    k=(0, -2)   Re omega0=  -6.82  |u2|=1.1e-03  |w - w~|=4.0e-03  residual=5e-49  r = s1/s2^2 = 0.367657-0.292631j
+    k=(0, -3)   Re omega0= -10.23  |u2|=3.7e-05  |w - w~|=1.3e-04  residual=2e-48  r = s1/s2^2 = 0.367657-0.292631j
+    k=(0, -4)   Re omega0= -13.63  |u2|=1.2e-06  |w - w~|=4.3e-06  residual=1e-48  r = s1/s2^2 = 0.367657-0.292631j
+    k=(0, -5)   Re omega0= -17.04  |u2|=4.1e-08  |w - w~|=1.4e-07  residual=2e-48  r = s1/s2^2 = 0.367657-0.292631j
+    k=(-1, -6)  Re omega0= -20.54  |u2|=1.2e-09  |w - w~|=3.7e-09  residual=1e-47  r = s1/s2^2 = 0.367657-0.292631j
+    k=(-1, -8)  Re omega0= -27.42  |u2|=1.2e-12  |w - w~|=3.9e-12  residual=2e-47  r = s1/s2^2 = 0.367657-0.292631j
+[2] case=face at 50 digits: 76 exponential points
+    y-degree <= 1, r-degree <= 1: 10 columns, rank 10  [if no relation: 10; if r constant: 5]  smallest kept sv 1.7e-07, largest dropped sv none
+    y-degree <= 2, r-degree <= 1: 30 columns, rank 26  [if no relation: 26; if r constant: 13]  smallest kept sv 3.6e-14, largest dropped sv 1.4e-48
+    y-degree <= 1, r-degree <= 2: 15 columns, rank 15  [if no relation: 15; if r constant: 5]  smallest kept sv 2.4e-11, largest dropped sv none
+    y-degree <= 2, r-degree <= 2: 45 columns, rank 39  [if no relation: 39; if r constant: 13]  smallest kept sv 6.6e-21, largest dropped sv 1.5e-48
+    y-degree <= 3, r-degree <= 1: 70 columns, rank 50  [if no relation: 50; if r constant: 25]  smallest kept sv 1.5e-21, largest dropped sv 1.8e-48
+[2] case=control at 50 digits: 76 exponential points
+    y-degree <= 1, r-degree <= 1: 10 columns, rank  4  [if no relation: 8; if r constant: 4]  smallest kept sv 8.0e-02, largest dropped sv 9.0e-50
+    y-degree <= 2, r-degree <= 1: 30 columns, rank  9  [if no relation: 18; if r constant: 9]  smallest kept sv 5.5e-04, largest dropped sv 3.3e-48
+    y-degree <= 1, r-degree <= 2: 15 columns, rank  4  [if no relation: 12; if r constant: 4]  smallest kept sv 9.8e-02, largest dropped sv 1.1e-49
+    y-degree <= 2, r-degree <= 2: 45 columns, rank  9  [if no relation: 27; if r constant: 9]  smallest kept sv 6.8e-04, largest dropped sv 4.1e-48
+    y-degree <= 3, r-degree <= 1: 70 columns, rank 16  [if no relation: 32; if r constant: 16]  smallest kept sv 3.5e-06, largest dropped sv 5.5e-48
+[2] case=face at 90 digits: 76 exponential points
+    y-degree <= 2, r-degree <= 2: 45 columns, rank 39  [if no relation: 39; if r constant: 13]  smallest kept sv 6.6e-21, largest dropped sv 1.7e-89
+    y-degree <= 3, r-degree <= 1: 70 columns, rank 50  [if no relation: 50; if r constant: 25]  smallest kept sv 1.5e-21, largest dropped sv 1.6e-89

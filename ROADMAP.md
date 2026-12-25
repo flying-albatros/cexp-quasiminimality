@@ -27,9 +27,11 @@ an outside specialist.
     has been repaired, and the sweep needed one extra argument (REVIEW.md #A1–#A2).
   * The repaired proof does not use dim X ≤ n/2. So weak RI (Theorem W) is now [P] in every
     codimension (#A3), and Theorem G applies to every dim X with C_X ∩ iℝⁿ = {0}.
-  * Zariski density is proved only for products with a curve (Theorem Z_E). The general density
-    argument, Proposition Z of `END_ROUCHE_GENERAL.md`, is valid only in the case σ = 0 (#A7).
-    So density for dim W ≥ 2 is open.
+  * Zariski density: the general argument, Proposition Z of `END_ROUCHE_GENERAL.md`, is valid
+    only in the case σ = 0 (#A7). *New since the review:* Theorem Z_m (`combined/DENSITY_EM.md`)
+    proves density at every end of Theorem E_m when X is free, for every dim W. So Theorem G now
+    gives Zariski-dense exponential points (Corollary G_Z). This needs an independent check.
+    Density for non-products is still open.
   * Products with a curve are settled outside explicit residual cases (§5).
 * **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
   *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
@@ -213,6 +215,17 @@ exponential points (Lemma O). That refutes EAC, though not by itself quasiminima
 Then ω₀ = a and θ = Im ζ₀/2π satisfy Theorem E, at an end that is regular because W is
 schön. ∎
 
+**With density: Corollary G_Z [P]** (new since the review; `combined/DENSITY_EM.md`). Suppose
+also that Z(Φ_top) is generically reduced. Then for a.e. A, and every x for which
+{y : Φ(A⁻¹y) = x} is irreducible and free, the exponential points are **Zariski dense**.
+* *Proof idea.* First move the isolated contact to a simple root (Lemma 8 there). Then suppose
+  a polynomial vanishes at all the exponential points of the end.
+* Either one term of its expansion in the end coordinates dominates. Then an algebraic function
+  is exponentially small at the lattice points of a cone, which is impossible.
+* Or several terms tie. Then a frequency-separation lemma and the functional
+  Lindemann–Weierstrass theorem produce a rational affine relation on X, which freeness excludes
+  (Theorem Z_m).
+
 ### 4.4 Weak RI for every fan ~~[P*]~~ [P]
 
 > **Theorem W.** Let 1 ≤ k ≤ ~~n/2~~ n − 1. Every fan F ⊆ ℝⁿ of codimension k is good.
@@ -356,8 +369,10 @@ independent check by a specialist is still advisable.
       parameter can lie in it (§6).
     * A version of Theorem E for such contacts would settle products {Φ = x} × W with W schön in
       this regime, for every Φ.
-  * *Missing: Zariski density* when dim W ≥ 2. Theorem G gives infinitely many exponential
-    points, not Zariski-dense ones (§6; review, #A7).
+  * ~~*Missing: Zariski density* when dim W ≥ 2. Theorem G gives infinitely many exponential
+    points, not Zariski-dense ones (§6; review, #A7).~~ *Done after the review [P]:* Theorem
+    Z_m and Corollary G_Z (`DENSITY_EM.md`) give Zariski density whenever Theorem E_m applies
+    and X is free.
 * **Products with dim X > n/2.**
   * *Done:*
     * dim X = n − 1: Re(C) meets every line (Theorem RB), so Re(C) = ℝⁿ and every fan is met.
@@ -368,7 +383,7 @@ independent check by a specialist is still advisable.
       this range too. It needs an independent check.
   * ~~*Missing:* general fans with n/2 < k ≤ n − 2. The sweep may extend, but its exceptional-set
     count must be redone for 2k > n.~~
-  * *Missing:* degenerate contact and Zariski density, as for dim X ≤ n/2.
+  * *Missing:* degenerate contact, as for dim X ≤ n/2. Density: Corollary G_Z.
 * **Non-products.**
   * *Missing:* Lemma O and RI for the *fibre fan*, the tropical variety of the fibres V_y over
     generic y ∈ X, together with the strata where it jumps.
@@ -428,6 +443,16 @@ to the non-constant function h. ∎
     directions fill a set of dimension ≤ n − m − 1, too small for its counting argument. So for
     dim W ≥ 2 density is open, not just unwritten. A count of limit directions alone does not
     suffice. The natural candidate is the exponential closeness used in Theorem Z_E.
+  * *New, `combined/DENSITY_EM.md` [P]:* Theorem Z_m carries out the Z_E argument at ends of
+    every dimension m.
+    * When one term dominates (one vertex of the Newton polyhedron of the vanishing polynomial),
+      the argument is Z_E's.
+    * When terms tie, a frequency-separation lemma and the functional Lindemann–Weierstrass
+      theorem reduce non-density to a rational affine relation on X, which freeness excludes.
+    * For products, density is therefore no longer a separate obstacle: at a K-generic parameter
+      it holds wherever E_m applies.
+    * Still open: density for non-products (GER), in the imaginary regime with dim W ≥ 2, and
+      for non-reduced top forms.
 * **Transfer to Bays–Kirby [P].**
   * At a K-generic parameter, every Zariski-open condition above holds as soon as it holds on
     the generic fibre. These are: regularity of the end, isolatedness of the root, and the
@@ -464,7 +489,7 @@ the others are new mathematics.
 | A5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | [C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem |
 | A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V | [C]. Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter |
 | A7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G (B2, B7). Rotundity should supply non-degeneracy in some chart |
-| A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves (Theorem Z_E). [C] for dim W ≥ 2. *Review, REVIEW.md #A7:* the proof of Proposition Z, the general density claim, fails for ends of dimension m ≥ 1, so this is open, not just unwritten. Extend Theorem Z_E to E_m, using the exponential closeness of the points to an algebraic family rather than a count of limit directions. *Raised in priority by the review:* without it, Theorem G gives existence but not the density that Bays–Kirby need |
+| A8 | **Density for dim W ≥ 2** | Generic Γ-closedness needs density, not only existence | [P] for curves (Theorem Z_E). [C] for dim W ≥ 2. *Review, REVIEW.md #A7:* the proof of Proposition Z, the general density claim, fails for ends of dimension m ≥ 1, so this is open, not just unwritten. Extend Theorem Z_E to E_m, using the exponential closeness of the points to an algebraic family rather than a count of limit directions. *Raised in priority by the review:* without it, Theorem G gives existence but not the density that Bays–Kirby need. **Done for products after the review, [P]:** Theorem Z_m (`combined/DENSITY_EM.md`), when X is free and the top forms are generically reduced. *Left:* an independent check; non-products (GER), where the approximants are exponential-algebraic; the imaginary regime with dim W ≥ 2; non-reduced top forms |
 | A9 | **Assembly** | Quasiminimality | Every free rotund V at a K-generic parameter lies in one regime. A3–A8 give dense exponential points in each (A3 is now [P]), and Bays–Kirby Thm 11.6 concludes |
 
 ### 7.2 Route B: no escape
@@ -499,6 +524,9 @@ the others are new mathematics.
    * Route A has more open items, A4–A8, but each extends a mechanism that already works.
      *Review:* A8 (density for dim W ≥ 2) moves up. It is now known to be open rather than
      unwritten (#A7), and without it Theorem G gives existence but not density.
+     *Since then:* done for products (Theorem Z_m, `DENSITY_EM.md`). For products, the remaining
+     route-A problems now concern existence only: degenerate contact (A4) and the real loci
+     (A6).
    * Route B's core, B6–B7, is a single hard problem: speed control on degenerate strata for
      N ≥ 3.
 3. **One investment serves both routes:** the asymptotic charts at infinity. They are Lemma G_N
@@ -515,6 +543,10 @@ the others are new mathematics.
   Theorem W, now [P] in every codimension, excludes a non-good fan. But Theorem G gives
   infinitely many exponential points, not dense ones, and density is proved only when W is a
   curve (A8). The struck-out sentence forgot density.
+* *Update after the review.* Theorem Z_m (`DENSITY_EM.md`) gives density wherever Theorem E_m
+  applies with X free. So such a product V (with X free) would need one of the following at
+  every contact: a degenerate contact, an end that is not regular (W not schön), or a
+  non-reduced cone at infinity.
 
 ## 8. Route B: no escape (WACP)
 
@@ -613,6 +645,7 @@ of log, or an injection ℂ² → ℂ.
 | Lemma J, Theorem MA | `combined/RI_HIGHER.md` |
 | Lemmas N and Cyl | `combined/RI_NONCI.md` |
 | Lemma W⇒I, Theorem G, Proposition C, Lemma T, Theorem SW and Corollary W (= Theorem W here) | `combined/GOOD_FANS.md` |
+| Theorem Z_m and Corollary G_Z (Zariski density at ends of every dimension; Theorem G with density) | `combined/DENSITY_EM.md` |
 | Bridge, Reduction Lemma | `combined/BRIDGE.md`, `lean/Combined/` |
 | WACP | `proof_side/` (`N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md`, `PINNING.md`, `NGEQ3.md`) |
 | Fragments, refutation attempts | `proof_side/PROOF_ATTEMPT.md`, `disproof_side/` |

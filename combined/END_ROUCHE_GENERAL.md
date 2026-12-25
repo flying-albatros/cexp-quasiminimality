@@ -16,7 +16,8 @@
   * GER, E_m and the transfer description of §5 were re-derived and are correct. That includes
     the sign convention: σ is a cone of the toric fan, the end is u → 0, and Re y → −relint σ
     is the amoeba side.
-  * Proposition Z is proved only for m = 0 (#A7).
+  * Proposition Z is proved only for m = 0 (#A7). *Since then:* for products, density at ends
+    of every dimension is proved by Theorem Z_m (`DENSITY_EM.md`), for free X.
   * The "geometric criterion" remark of §3(c) was false for m ≥ 2 and has been replaced (#A6).
   * Proposition T is restated (#A7).
 
@@ -162,7 +163,10 @@ unproved, status [C].*
 * For m = 0 (σ = 0) the limit set is {([2πiθ], τ₀(θ))}, and the argument works as written.
 * For products with a curve (m = 1), Zariski density is proved by a different argument, which
   uses that the end coordinate is exponentially small (`KRONECKER.md` Theorem Z_E).
-* For m ≥ 2 the analogous argument is open (`ROADMAP.md` §7, A8).
+* ~~For m ≥ 2 the analogous argument is open (`ROADMAP.md` §7, A8).~~ *Done after the review
+  for products, for every m:* `DENSITY_EM.md` Theorem Z_m, under the hypotheses of Theorem E_m
+  plus freeness of X and generic reducedness of the top forms. For non-products (GER) density
+  remains open.
 
 ## 5. Transfer to Bays–Kirby's setting
 
@@ -195,7 +199,8 @@ The criterion of GER splits into two kinds of conditions:
 >   Outside P₀ the leading system can degenerate.
 > * The Zariski-density clause rests on Proposition Z, which is proved only for m = 0 (above).
 >   So for m = 1 it is unproved in general. For products X × W with W a curve it holds by
->   `KRONECKER.md` Theorem Z_E.
+>   `KRONECKER.md` Theorem Z_E. For products with ends of any dimension it holds by
+>   `DENSITY_EM.md` Theorem Z_m, for free X.
 
 So in Bays–Kirby's reduction, the End–Rouché method leaves exactly two residual classes:
 1. **Degenerate families**: at the generic fibre, every regular end has a leading system without

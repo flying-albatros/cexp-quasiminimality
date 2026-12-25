@@ -285,6 +285,11 @@ small, so the solutions are exponentially close to an *algebraic* family.
 The same argument should apply to Theorem E_m (`END_ROUCHE_GENERAL.md`), whose end coordinates
 are also exponentially small. I have not written it out.
 
+*Done after the review:* `DENSITY_EM.md`, Theorem Z_m. The argument applies as stated when one
+term of the expansion dominates. When several terms tie, which can happen once m ≥ 2, density
+needs X to be free. Freeness suffices, by a frequency-separation lemma and the functional
+Lindemann–Weierstrass theorem.
+
 > **Theorem P′ (Zariski density for products with a curve).** Let n ≥ 2, d ≥ 2, X = {Φ = x}
 > irreducible, and W a free curve. The exponential points of X × W are Zariski dense unless
 > (A) holds, or the following weakening (B₀) of (B) holds: in (B), drop the condition that s^q

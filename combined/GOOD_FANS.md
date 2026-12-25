@@ -27,6 +27,8 @@ numerical checks.
   * Then for a.e. real linear change of the additive coordinates, X × W has infinitely many
     exponential points, for every x.
   * The exceptional top forms lie in a relatively closed semialgebraic set with empty interior.
+  * *Added after the review:* with Zariski density, for free X and generically reduced top
+    forms (`DENSITY_EM.md` Corollary G_Z).
 * **Proposition C (proved).** Good implies current-good. So the hypersurface-section theorems of
   `RI_NONCI.md` need only a *good* base fan.
 * **Theorem P♭ (proved).** Let Σ′ be good, and Δ any polytope such that no maximal cone of Σ′
@@ -147,6 +149,10 @@ h_Δ ≥ ⟨m, ·⟩, with equality exactly on L_Δ.
 * **(b).**
   * The good set is open (§2) and semialgebraic.
   * U is GL_n(ℝ)-stable, and by Lemma W⇒I each orbit meets the bad set in a null set. ∎
+
+*With Zariski density (added after the review):* `DENSITY_EM.md` Corollary G_Z. If C is
+generically reduced, then for a.e. A, and every x for which {y : Φ(A⁻¹y) = x} is irreducible and
+free, the exponential points in (a) are Zariski dense.
 
 **What Theorem G does not give.**
 * **Bays–Kirby genericity.** A field-generic parameter can lie on a real semialgebraic set of
