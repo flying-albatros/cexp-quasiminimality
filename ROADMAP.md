@@ -373,6 +373,13 @@ independent check by a specialist is still advisable.
       parameter can lie in it (§6).
     * A version of Theorem E for such contacts would settle products {Φ = x} × W with W schön in
       this regime, for every Φ.
+    * *New after the review (`combined/FACE_KRONECKER.md`) [P]:* such a version for contacts on
+      lower faces.
+      * **Theorem FK.** A contact on a face τ of codimension r, non-degenerate at next order,
+        reduces to a Kronecker problem on the r-dimensional boundary variety W̄ ∩ O_τ.
+      * **Corollary FK′.** The dense case (k ≥ r + 1, contact set not tangent to a rational
+        hyperplane) always has solutions once a log-map on W̄ ∩ O_τ is étale somewhere.
+      * *Left:* rational contact sets, faces of codimension ≥ k, non-isolated contacts.
   * ~~*Missing: Zariski density* when dim W ≥ 2. Theorem G gives infinitely many exponential
     points, not Zariski-dense ones (§6; review, #A7).~~ *Done after the review [P]:* Theorem
     Z_m and Corollary G_Z (`DENSITY_EM.md`) give Zariski density whenever Theorem E_m applies
@@ -501,7 +508,7 @@ the others are new mathematics.
 | A1 | **Check Lemma T** and its sheetwise use (§4.4). *Verification* | Weak RI for every fan with k ≤ n/2, hence Theorem G for every schön W | ~~[P*]. A local computation plus a dimension count. The cheapest high-value item~~ **Done once in review** (REVIEW.md #A1–#A2). The incidence count was wrong and has been repaired. The sheet currents needed a grouping argument at the exceptional sets. Now [P]. *Left:* an independent specialist check of `GOOD_FANS.md` §5b–5c |
 | A2 | **Referee the engine**: Theorem E/GER, Lemma W⇒I, Proposition C. *Verification* | The existence mechanism of route A | [P]. Short proofs: Rouché, transversality, finite maps. **Checked in review** (REVIEW.md §2–3): correct, with small fixes (#A4, #A5, #E4, #E5). A side remark, the "geometric criterion", was false and has been struck (#A6). Proposition Z was downgraded (#A7; see A8) |
 | A3 | **Weak RI for n/2 < k ≤ n − 2** | Products in the real-part regime with dim X > n/2 | ~~[C]. Redo the exceptional-set count of Lemma T for 2k > n.~~ **[P], found in review** (REVIEW.md #A3): the repaired count does not use 2k ≤ n, so the sweep covers 2 ≤ k ≤ n − 2. Also done for k = n − 1 (Theorem RB) and generic complete intersections (Theorem MA). *Left:* an independent check, together with A1 |
-| A4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G |
+| A4 | **Degenerate contact** | Products in the real-part regime, for every X | [C]. At a lower face τ the leading system is overdetermined, and next-order terms decide. Mirrors the corner charts of Lemma G. **Partly done after the review, [P]** (`combined/FACE_KRONECKER.md`). At next order, a contact on a face of codimension r is a Kronecker problem on the boundary variety W̄ ∩ O_τ (Theorem FK). Its dense case, k ≥ r + 1 with an irrational contact set, always has solutions (Corollary FK′). *Left:* rational contact sets (the analogue of K2 and (B₀)); faces of codimension ≥ k; non-isolated contacts; non-products (K-adic charts) |
 | A5 | **Fibre fans** for non-products | Non-products in the real-part regime, the generic case for dim π₁ ≤ n/2 | ~~[C]. Lemma O and RI for the fibre fan. The sweep should adapt, since the coupled leading system is again a tropical intersection problem~~ **Existence done after the review, [P]** (`combined/FIBRE_FAN.md`). The fibre fan is Trop of the generic fibre, and Theorem W applies to it as it stands. The mechanism needs K-adic boundary coordinates (Theorem KGER). Theorem G_V gives exponential points for a.e. A, assuming (CI) and TRI. *Left:* density for non-products (face case: Lindemann–Weierstrass with logarithms); Lemma O for the fibre fan; dropping (CI); TRI failures (these belong with A7) |
 | A6 | **Uniform Kronecker lemma** | The imaginary regime and the real loci for general V | [C]. Mixed real/complex L, non-transverse cases, the isolatedness condition of GK3, and the rational residues, where the multiplicative half of rotundity must enter |
 | A7 | **Chart completeness** | Degenerate families | [C]. The existence counterpart of Lemma G (B2, B7). Rotundity should supply non-degeneracy in some chart |
@@ -663,6 +670,7 @@ of log, or an injection ℂ² → ℂ.
 | Lemma W⇒I, Theorem G, Proposition C, Lemma T, Theorem SW and Corollary W (= Theorem W here) | `combined/GOOD_FANS.md` |
 | Theorem Z_m and Corollary G_Z (Zariski density at ends of every dimension; Theorem G with density) | `combined/DENSITY_EM.md` |
 | Non-products in the real-part regime: Theorem KGER (K-adic End–Rouché), Theorem G_V | `combined/FIBRE_FAN.md` |
+| Degenerate contact on lower faces: Theorem FK, Corollary FK′ (dense case) | `combined/FACE_KRONECKER.md` |
 | Bridge, Reduction Lemma | `combined/BRIDGE.md`, `lean/Combined/` |
 | WACP | `proof_side/` (`N2_WACP.md`, `BADPOINT.md`, `LEMMA_G.md`, `PINNING.md`, `NGEQ3.md`) |
 | Fragments, refutation attempts | `proof_side/PROOF_ATTEMPT.md`, `disproof_side/` |
