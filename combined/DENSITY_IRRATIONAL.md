@@ -18,8 +18,12 @@
   typical source of coincidences. If the real directions at infinity form a family of real type
   along which the coincidence data are not rigid, the points are again Zariski dense. It uses
   Lemma AX of `BOUNDARY_EAC.md` §8.3.
-* **What is left of density (A8)** (§5): resonant directions outside Theorem Z_GK, non-products
-  in the real-part regime (K-adic charts), and degenerate charts.
+* **Theorem ZR [P], new.** Resonant directions. Density holds whenever the complexified
+  accumulation set is Zariski dense in the limit problem. Ax's theorem gives an explicit
+  criterion (Proposition ZR′), and when it fails the limit data lie in a proper weakly special
+  section ("aligned resonance").
+* **What is left of density (A8)** (§6): aligned resonances, non-products in the real-part regime
+  (K-adic charts), and degenerate charts.
 * Nothing here is machine-checked. It needs an independent check.
 
 ## 1. The mechanism in one paragraph
@@ -209,27 +213,126 @@ irreducible component of 𝔅 of dimension n − 1, and P ⊆ ℙ(C_X) its image
   Theorem Z_GK1 (`GENERAL_V.md` §3.1) to fibres of every dimension and to V without (CI).
 * (H4) fails exactly for **rigid** coincidences (`BOUNDARY_EAC.md` §8.3).
 
-## 5. What is left of density (A8)
+## 5. Resonant directions: Theorem ZR
 
-1. **Resonant directions outside Theorem Z_GK.**
-   * These are isolated contact rays or real directions satisfying rational relations, and
-     resonant families that are not of real type.
-   * For maximal-cone contacts of products, Theorem Z_m handles resonance through freeness of X.
-   * In general the natural tool is Ax's theorem. If Im ζ₀ satisfies the relations Q·Im ζ₀ = 0,
-     the exponential points accumulate on the analytic set {Ψ₀ ∈ compact torus, (Ψ₀)^Q = 1}.
-     Its Zariski closure is all of A × Γ unless a ℚ-combination of the relations is constant on
-     A × Γ, which is a rational relation of the limit data. Making this precise is the next step.
+Now let Im ζ₀ satisfy rational relations. The same proof works, with the compact torus replaced
+by the closure of the twist flow, as long as Ax's theorem makes that closure's complexification
+"big enough".
+
+**Set-up.**
+* Write v := Im ζ₀ in the basis (V_τ | E_τ). In the GK case v = 2πξ₀.
+* Let R := {q ∈ ℚⁿ : q·v = 0}, of dimension ρ, and choose Q ∈ ℤ^{ρ×n} whose rows are a basis of
+  the saturated lattice R ∩ ℤⁿ.
+* Let K be the closure of {e^{iTv} : T > 0} in (S¹)ⁿ. It is the connected compact subtorus with
+  Lie algebra R^⊥, of dimension n − ρ. Its complexification is K^ℂ = {w ∈ (ℂ^×)ⁿ : w^Q = 1}.
+* **The limit problem at level ℂⁿ** is V_lim := A × B, of dimension n, with:
+  * A := A_X(ζ₀) = {η : Lη + c = 0};
+  * B := Γ in the GK case, and B := in_τ(Γ) = {ũ^{V_τ}γ^{E_τ}} in the FK and E_m cases.
+* δ(η, s̃) := s̃e^{−η}. Let V_lim° be the set where δ is a local biholomorphism, which by (N) is
+  dense and Zariski open (Proposition C1).
+* **FK bookkeeping.** In the FK case put ũ := u·e^{−Re ω₀/ε}, the normalised coordinate along τ.
+  * At an exponential point, ũ = φ(ε)e^{a(η)} and γ = e^{2πiθ₀/ε}e^{b(η)}(1 + o(1)). Hence
+    δ(η, s̃) → e^{iv/ε}, so the limit data lie on δ^{−1}(K).
+  * The coefficients of Step 3 combine into g_i(η, s̃) := Σ_{j∈J₀} ũ^j f_{j,i}(η, γ).
+  * In the GK case put g_i := f_i.
+
+> **Theorem ZR.** At a chart with (N), suppose δ^{−1}(K) ∩ V_lim° ≠ ∅ and:
+> **(ZR)** at some point of δ^{−1}(K) ∩ V_lim°, the germ of δ^{−1}(K^ℂ) is Zariski dense in
+> V_lim.
+> Then the exponential points of V are Zariski dense in V. For ρ = 0, (ZR) is automatic, and
+> this is Theorem ZI.
+
+*Proof.*
+1. **Accumulation.** As in Step 2 of Theorem ZI. The flow e^{iv/ε} is dense in K, and the
+   inverse function theorem applies to the perturbed δ. So every point of δ^{−1}(K) ∩ V_lim° is a
+   limit of the data of exponential points of V.
+2. **Algebraicity.**
+   * The coefficients f_i and f_{j,i} are algebraic functions on V_lim near the chart. They are
+     Taylor coefficients in ε of implicit functions of polynomial systems, and G is algebraic.
+   * Hence each g_i is algebraic.
+3. **Induction.**
+   * As in Step 4 of Theorem ZI, g_i vanishes on δ^{−1}(K) near the base point.
+   * δ is a local biholomorphism, and K is maximal totally real in K^ℂ. So δ^{−1}(K) is a
+     maximal totally real submanifold of the complex manifold δ^{−1}(K^ℂ), both of dimension
+     n − ρ, and g_i vanishes on the germ of δ^{−1}(K^ℂ).
+   * Let P(x, T) be the minimal polynomial of g_i. Then P(x, 0) vanishes on that germ, which is
+     Zariski dense by (ZR). So P(x, 0) ≡ 0, and g_i ≡ 0.
+   * In the FK case, g_i is a Laurent polynomial in ũ, which is free on in_τ(Γ). So every
+     f_{j,i} with j ∈ J₀ vanishes.
+   * The rest is the induction of Theorem ZI. ∎
+
+**When does (ZR) hold?**
+* Near a point of δ^{−1}(K), the set δ^{−1}(K^ℂ) is {(η, s̃) ∈ V_lim : Qη = Log(s̃^Q)} for a branch
+  Log.
+* Let Π := (Qη, s̃^Q): V_lim → ℂ^ρ × (ℂ^×)^ρ. Let A_Q := Q(A), an affine space of dimension ρ_A,
+  and let W_Q be the closure of the image of B under s̃ ↦ s̃^Q, of dimension d.
+* Let 𝒢 be the image under Π of the germ. It is a germ of {(z, w) ∈ A_Q × W_Q : w = e^z}.
+
+> **Proposition ZR′ (Ax–Schanuel criterion).** (ZR) holds if the coordinates of z = Qη are
+> ℚ-linearly independent modulo constants on 𝒢. This is so in particular when:
+> * (i) span_ℂ(R) ∩ (row space of L) = 0, so that A_Q = ℂ^ρ; and
+> * (ii) for no q ∈ R ∩ ℤⁿ ∖ {0} is the character s̃^q constant on B.
+
+*Proof.*
+* **dim 𝒢 = ρ_A + d − ρ.**
+  * Locally, the fibres of Π on the germ are full local fibres
+    {η ∈ A : Qη = z} × {s̃ ∈ B : s̃^Q = w}: every such point satisfies Qη = Log(s̃^Q).
+  * These fibres have dimension (dim A − ρ_A) + (dim B − d) generically.
+  * The germ has dimension n − ρ, and dim A + dim B = n. Subtracting gives the claim.
+* **Ax's theorem** (Ann. Math. 93 (1971), Thm 3). Apply it on 𝒢, where z is an immersion
+  because 𝒢 lies in the graph of exp. It gives tr.deg_ℂ ℂ(z, e^z)|_𝒢 ≥ ρ + dim 𝒢 = ρ_A + d. Since
+  Zcl(𝒢) ⊆ A_Q × W_Q, which has dimension ρ_A + d, we get Zcl(𝒢) = A_Q × W_Q.
+* **Fibre argument.**
+  * The Zariski closure Y of the germ contains, over each point of 𝒢, an open piece of a fibre
+    of Π, of the generic dimension.
+  * By Chevalley, the base points over which Y has fibres of that dimension form a constructible
+    set. It contains the Zariski-dense set 𝒢, so it contains a dense open subset.
+  * So dim Y ≥ n, and Y = V_lim.
+* **Under (i) and (ii).** By (i), 𝒢 is the graph of Log over a germ of W_Q. A relation
+  Σr_iz_i = const on 𝒢 would make w^r constant on W_Q, so s̃^{rQ} would be constant on B. (ii)
+  excludes this. ∎
+
+**Remarks.**
+* *Relations that hold on all of V_lim impose nothing.* Suppose q ∈ R has q·η constant on A and
+  s̃^q constant on B. Then (s̃e^{−η})^q is constant on V_lim, and it equals 1 at the base point.
+  So q can be dropped from R. Assume this has been done.
+* *When (ZR) fails.* Then some q = rQ ∈ R has Σr_iz_i = q·η constant on 𝒢, but not on all of
+  A_Q × W_Q. The germ, and with it the leading-order limit data of the exponential points, lies
+  in the **proper** weakly special section {q·η = c, s̃^q = e^c} of V_lim. Call this an
+  **aligned resonance**.
+  * The leading-order method cannot decide density there. Such a chart is degenerate for density
+    and belongs with the degenerate charts of A7 (`CHART_COMPLETENESS.md`).
+* *Rational real directions.* If ξ₀ ∈ ℚⁿ, then the row space of L lies in ξ₀^⊥ = span_ℂ(R), so
+  (i) always fails. There A_Q = {Mz + c = 0}, where L = MQ. Then 𝒢 is the germ of exponential
+  points of the *quotient* boundary problem {Mz + c = 0} × W_Q, and (ZR) is Ax-independence for
+  that problem.
+* *Products with a curve (Theorem Z_K, case (ii)): (ZR) fails at a single direction.*
+  * There ℓ = μq and ξ₀ ∈ q^⊥ is generic, so ρ = 1 and R = ℚq. Then A_Q = {q·η = −c/μ} is a
+    point, 𝒢 is a point, and the limit data lie in A × {s ∈ W : s^q = e^{−c/μ}}. That is an
+    aligned resonance.
+  * This is why Theorem Z_K (and Theorem Z_GK, §4) must move ξ₀ along q^⊥ and use the variation
+    of c/μ (Lemma AX).
+* *Isolated highly resonant directions.* If ξ₀ is rational and Γ maps generically finitely to
+  (ℂ^×)ⁿ/exp(ℂξ₀), then 𝒢 is a point and (ZR) fails. The twists are then periodic, so a single
+  such direction cannot give density. It must come from a family of directions (Theorem Z_GK) or
+  from another chart.
+
+## 6. What is left of density (A8)
+
+1. **Aligned resonances**, where (ZR) fails (§5). The leading-order limit data then lie in a
+   proper weakly special section of the limit problem, which is a degenerate chart for density.
+   ~~Resonant directions outside Theorem Z_GK~~ are otherwise settled by Theorem ZR.
 2. **Non-products in the real-part regime** (Theorem KGER of `FIBRE_FAN.md`). The K-adic charts
    carry log K terms, so the expansion in Step 3 is in ε and log ε. The method should extend,
    but this is not done.
-3. **Degenerate charts** (A7). Density there is part of chart completeness.
+3. **Degenerate charts** (A7). Density there is part of chart completeness. This includes the new
+   log-scale charts of `CHART_COMPLETENESS.md`, whose density is not proved.
 
-At a K-generic parameter, (N) transfers from the generic fibre, and (I) holds at a generic member
-of any positive-dimensional family of contacts or directions not contained in a rational
-hyperplane. So **in route A, density now fails only where existence is degenerate (A7), at
-resonant isolated or rational directions (item 1), or for non-products (item 2).**
+At a K-generic parameter, (N) transfers from the generic fibre. So **in route A, density at a
+non-degenerate chart now fails only for aligned resonances (item 1), or for non-products
+(item 2).**
 
-## 6. Checks
+## 7. Checks
 
 * **Step 2, the accumulation on Σ.** `num/general_kronecker_check.py` exercises this.
   * In Example B (complex quadrics, n = 5, e = 2, real rank of L equal to 4), Σ projects onto the
