@@ -1140,8 +1140,8 @@ non-products with surface fibres.
          exponentially small u. Left: ramified branches, where (U) fails.
        * *Since then [P]:* Proposition Z_CYL′ (`num/zcyl2_check.py`). At a ramified branch,
          terms of intermediate size such as 𝔪^{1/2} appear. Their real parts separate by growth,
-         more slowly than γ₀; their imaginary parts are slow phases, unfolded on windows of
-         length about 1/θ′ in the rational case (Lemma UF). Left: ramified end-type rays with
+         more slowly than γ₀; their imaginary parts are slow phases, which separate the k on
+         windows of length 1/θ′ as distinct frequencies do. Left: ramified end-type rays with
          Re γ₀ ≠ 0, which are degenerate E_m contacts.
      * *The non-product half is done [P]* (`ASSEMBLY_E2.md` §4): Theorem M2_V, with Definition
        G₂V (the charts of `SURFACE_FIBRES.md` by component type) and the residue §4.2.

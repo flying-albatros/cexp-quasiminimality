@@ -295,8 +295,8 @@ point is that e^{y_R} along a lifted ray is e^{γ₀𝔪} times a tame factor, a
 
 *Since then (Proposition Z_CYL′): ramified branches.* Without (U) the branch picks up terms of
 intermediate size, such as 𝔪^{1/2}. Their real parts separate the k by growth, as γ₀ does, only
-more slowly. Their imaginary parts are slow phases, and in the rational case they are unfolded on
-windows of Lemma UF (§4d).
+more slowly. Their imaginary parts are slow phases. On windows of the local wavelength these
+separate the k too, as distinct frequencies do.
 
 > **Proposition Z_CYL′ (ramified branches) [P].** In the setting of Proposition Z_CYL, drop (U).
 > Suppose that along 𝒞′ the branch of X has the form
@@ -320,20 +320,22 @@ of A_k(𝔪).
 3. **Re γ₀ = 0, Re P ≡ 0, c₀ := γ₀/2πi irrational.** Then P = iθ with θ real and θ′ → 0. The
    factors e^{ikθ} are slow phases, and step 5 applies as it stands.
 4. **Re γ₀ = 0, Re P ≡ 0, c₀ rational.** On a residue class 𝔪 ≡ 𝔪₀ (mod b), as in step 6,
-   H(𝔪) := Σ_k A_k(𝔪)ζ^ke^{ikθ(𝔪)} vanishes at the integers of (G2). H is G along the curve
-   𝒟̃ := {(y(𝔪), s′(𝔪), ζe^{iθ(𝔪)+τ(𝔪)})}.
-   * **Windows.** Let w(𝔪₀) := 1/max(1, sup_{[𝔪₀, 2𝔪₀]} |θ′|), so w(𝔪₀) → ∞ and w(𝔪₀) ≤ 𝔪₀
-     for large 𝔪₀. On [𝔪₀, 𝔪₀ + w(𝔪₀)], θ moves by at most 1, and the slow phases 𝔪^{i Im a}
-     of τ by o(1). The window holds about w(𝔪₀)/b integers of the class.
-   * With e^{iθ} and the slow phases unfolded as parameters, the windows form a definable family:
-     θ is a finite sum of real powers and logarithms, and the rest is as in Lemma RR_K. By Lemma
-     UF, H vanishes on every large window, hence on the half-line, and G vanishes on 𝒟̃.
-   * On 𝒟̃, y_n − log s_n = γ₀𝔪 + iθ + τ − (log ζ + iθ + τ) = 2πic₀𝔪 − log ζ. So 𝒟̃ is a ray
-     curve with the rational direction ω̂ = (ω′, c₀), as in step 6. The (ND) argument there uses
-     only this and Ax's theorem on the lifted curve 𝒟_X, so it applies verbatim, and
-     G ∈ I(X × W).
+   H(𝔪) := Σ_k A_k(𝔪)ζ^ke^{ikθ(𝔪)} vanishes at the integers of (G2). Now the slow phase itself
+   separates the k, on windows of the local wavelength.
+   * **Windows.** Put w := 1/|θ′(𝔪₀)|, so w → ∞ and w = o(𝔪₀). For t ∈ [0, 1],
+     θ(𝔪₀ + tw) = θ(𝔪₀) ± t + o(1), because θ″w² → 0. The amplitudes vary on the window only by
+     o(1) times the size of their terms, because log 𝔪 moves by O(w/𝔪₀). The window holds about
+     w/b integers of the class, and their values of t become dense in [0, 1].
+   * So the trigonometric polynomial Σ_k A_k(𝔪₀)ζ^ke^{ikθ(𝔪₀)}e^{±ikt} is o(N) on a dense
+     subset of [0, 1], where N is the size of the terms of the A_k. The functions e^{ikt} are
+     linearly independent on [0, 1], so every A_k(𝔪₀) is o(N), for every large 𝔪₀.
+   * That is what the induction in the proof of Lemma AP uses, term by term. So every A_k ≡ 0,
+     every G_k ∈ I(X × W′), and G ∈ I(X × W). No modified ray curve is needed.
+   * The argument uses only that H is small at the integers of the class, so it applies when H
+     is exponentially small instead of 0.
 5. **(iii).** As step 8 of Proposition Z_CYL, with the case distinction of steps 2–4 for the
-   leading coefficients c_k(y(𝔪))e^{kP}e^{kτ}e^{2πikc₀𝔪}. ∎
+   leading coefficients c_k(y(𝔪))e^{kP}e^{kτ}e^{2πikc₀𝔪}, which are only exponentially small.
+   Steps 1–4 use smallness only. ∎
 
 *Remarks.*
 * **What is still not covered.** (ii) at a ramified point. There e_n is tangent to C_X, so
@@ -344,7 +346,8 @@ of A_k(𝔪).
     is 2 : 1, and over the direction of the ray the cone of X has the double point y₃² = 0.
   * *The ray.* On the type (c1) ray, y₃ = i√(2π𝔪) + O(𝔪^{−1/2}) (√𝔪 times the error converges, to
     0.1753). So γ₀ = 0, P = i√(2π𝔪) is purely imaginary, |s₃| → 1, and arg s₃/√(2π𝔪) → 1. This
-    is the case of step 4, with windows of length about √𝔪.
+    is the case of step 4, with windows of length about √𝔪, on which the phase moves by about
+    √(π/2) per √𝔪 integers.
   * *Rank test.* At 120 digits, the 28 monomials of degree ≤ 2 in (y, s) have rank 19 at 60 points
     of this one ray (𝔪 = 10, 12, …, 128), as at random points of X × W. The cut on the ray is
     1.4·10⁻²⁹ | 3.1·10⁻¹²¹.
