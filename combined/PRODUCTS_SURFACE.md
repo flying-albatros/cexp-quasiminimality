@@ -91,8 +91,9 @@
   Proposition Z_LS₂ covers case (α) and the real corner charts. Propositions Z_LS₂c and Z_LS₂β
   cover the spiralling corner charts and the drifting sheets of case (β), through Lemma UF:
   uniform finiteness of zeros over a definable family of windows of bounded log-length, with the
-  rotating phase as a parameter. `num/zls2_check.py` and `num/zls2c_check.py` run rank tests on
-  one ray or one window.
+  rotating phase as a parameter. At irrational ξ₀, Proposition Z_LS₂ι runs the same arguments
+  on segments along rational approximations of ξ₀, in cases (α) and (β). `num/zls2_check.py`,
+  `num/zls2c_check.py` and `num/zls2i_check.py` run rank tests on one ray, window or segment.
 * **(E) failing with dim R ≥ 2 (§2d) [P], new.** Lemma D2: the cone is then invariant under R_ℂ,
   and X′ = π(X) is ℂ^{n−r} or a hypersurface. Proposition D2_B: in the hypersurface case the problem
   is two curve products, with density. Theorem RO₂, the R-orbit chart: the contacts
@@ -2117,7 +2118,9 @@ p₁ + 𝔪ω. The "What is left" list below asked for two things.
     definable, and Lemma RR_K does not apply.~~ *Since then:* Proposition Z_LS₂c below. The
     windows of the ray curve are definable once the rotating phase is a parameter (Lemma UF), and
     a spiral lies on no Puiseux branch.
-  * *Irrational ξ₀.* There are no rays.
+  * *Irrational ξ₀.* There are no rays. *Since then:* segments along rational approximations
+    replace them in cases (α) and (β) (Proposition Z_LS₂ι below); the real corner charts there
+    remain.
   * *Degenerate data.* (ρ) failing in case (α), and t rational with (ρ_c) failing.
 * **Numerics** (`num/zls2_check.py`, output `num/zls2_check.out`).
   * *The example.* n = 4, real type, ξ₀ = e₂, q = e₁ and r = (0, 0, √2, −1), so s = 1 and
@@ -2314,12 +2317,90 @@ contains an interval, and G∘Γ_c is real-analytic on I_c. ∎
   * So no quadric vanishes on the points of one spiralling ray, or of one window of one drifting
     sheet, unless it vanishes on X × W.
 
+**Irrational ξ₀: segments (Proposition Z_LS₂ι).** At an irrational ξ₀ there are no rays of
+sheets. But a rational direction ω close to that of ξ₀ gives segments p₀ + jω that stay in the
+chart for many steps, and Lemma UF applies to them as to windows.
+
+> **Proposition Z_LS₂ι (irrational ξ₀) [P].** Assume the setting of §3 with w* omitted, X
+> irreducible and free, W free, and ξ₀ irrational.
+> * **(β)** In case (β) of Theorem LS₂, with its hypotheses and (D-free), the exponential points
+>   of X × W are Zariski dense in X × W.
+> * **(α)** In case (α) of Theorem LS₂, with its hypotheses, the same holds under three
+>   conditions:
+>   * **(Seg)** L₂′ does not vanish on the identity component V_ξ of the closure of the image of
+>     q^⊥ ∩ ℤⁿ in q^⊥/ℝξ₀. (V_ξ is all of q^⊥/ℝξ₀ when ξ₀ lies in no proper rational subspace of
+>     q^⊥, by Kronecker's theorem.)
+>   * **(ν₁)** N₁′ has positive degree in L along the chart family.
+>   * **(D-free⁺)** the only functions s^μ(χ/w* − 1)^m, with (μ, m) ∈ ℤⁿ × ℤ and μ·v_ρ + mk = 0,
+>     that are constant on D are the powers of χ.
+
+*Proof.* For p in the hyperplane q·p = −j₀ put K(p) := p·ξ₀/|ξ₀|² and δ(p) := p − K(p)ξ₀. Let ω̄
+be the image of ω ∈ q^⊥ ∩ ℤⁿ in q^⊥/ℝξ₀. Along a segment p₀ + jω, K grows by ω·ξ₀/|ξ₀|² per
+step and δ moves by ω̄ per step.
+1. **The chart family.** For real p in the region of the chart, the proof of Theorem LS₂ solves
+   the equations near the prediction. The solution Ψ(p) = (y(p), s(p)), with y − log s = 2πip, is
+   real-analytic and, as in Lemma RR_K, definable. At lattice p it is an exponential point. So
+   the curves t ↦ Ψ(p₀ + tω), over real (p₀, ω), form a definable family. By Lemma UF, G
+   vanishes on the curve of every segment with more than B lattice points in the chart.
+2. **(β): long segments with a fixed offset.** By Dirichlet's theorem there are ω ∈ q^⊥ ∩ ℤⁿ,
+   |ω| → ∞, with ω·ξ₀ > 0 and |ω̄| ≤ C|ω|^{−1/(n−2)}.
+   * Put K₀ := |ω|^{1+1/(2n−4)}, and take J ≍ K₀/|ω| = |ω|^{1/(2n−4)} steps, so that K grows from
+     K₀ by a fixed factor e^c. The offset moves by J|ω̄| ≲ |ω|^{−1/(2n−4)} → 0.
+   * Step 3 of Theorem LS₂ supplies a lattice point p₀ with K(p₀) ≈ K₀ at which |r_K| is at most
+     the covering radius of G. For c small, r_K stays in the disc of the disc hypothesis along the
+     segment, so the whole segment is in the chart.
+   * Such a segment is a window of Proposition Z_LS₂β, up to an offset drift o(1). Steps 2–6 of
+     that proof apply verbatim, with (D-free).
+3. **(α): transverse segments.** By (Seg) fix ē ∈ V_ξ with L₂′·ē ≠ 0. For small η > 0 choose ω
+   with |ω̄ − ηē| < η², and J := ⌊ε′/η⌋ steps. Start at a lattice point p₀ given by the Kronecker
+   step of Theorem LS₂(α), with K(p₀) ≥ J²|ω|. Then along the segment K changes by a factor
+   1 + O(1/J), while δ moves by ε′ē + O(ε′η).
+   * Row 2 moves h_D(γ) by −2πiε′L₂′·ē + o(1): γ traces an arc of length ≍ ε′.
+   * Row 1 gives L = k^{−1}log(−N₁′(Z)/(2πiKκ(γ))) + o(1). By (ν₁), and since K and Z change
+     only by factors 1 + o(1) and O(1), ΔL = −k^{−1}Δ log κ(γ) + o(1).
+   * If (ND) fails on all these segments, Lemma RK gives μ with μ̂ := μ/|μ| nearly orthogonal to
+     q and s^μ constant along the segment. With the two items above this reads:
+     Ψ̃_μ̂(γ) := μ̂·log h(0, γ) − (μ̂·v_ρ/k)·log κ(γ) is constant along the arc, up to o(1).
+   * Let η → 0. Along a subsequence μ̂ → μ̂_∞ ⊥ q and the arcs converge to a non-degenerate arc.
+     So Ψ̃_{μ̂_∞} is constant on that arc, hence on D̃°.
+   * Ψ̃_{μ̂_∞} is the complex linear form ℓ := (μ̂_∞, −μ̂_∞·v_ρ/k) applied to log D̂, where
+     D̂ := (h(0, γ), κ(γ)). Rescaling u by f maps (h, κ) to (hf^{−v_ρ}, κf^{−k}), and ℓ vanishes
+     on (v_ρ, k). So ℓ is a form on the Lie algebra of the quotient torus T̂ of (ℂ^×)^{n+1} by the
+     rescalings, and D̂ is a curve in T̂. The characters of T̂ restrict on D̂ to the functions of
+     (D-free⁺).
+   * By (D-free⁺), D̂ lies in no coset of a proper subtorus of the coset {χ = w*} of T̂. By Ax's
+     theorem, as in step 6 of Proposition Z_LS₂β, the only complex forms on Lie T̂ constant on
+     log D̂ are the multiples of (q, 0). So μ̂_∞ ∥ q, which is false. ∎
+
+*Remarks.*
+* **What the two cases use.** In (β) the growth of K moves γ, through the term λL of row 2, as
+  in a window. In (α) row 2 has no such term, so the motion must come from the offset, and the
+  coincidence function enters through κ. That is why (α) needs the stronger (D-free⁺).
+* **n = 4.** At an irrational ξ₀ ∦ v_ρ, case (α) forces real type: L₂′ vanishes on ξ₀ and v_ρ,
+  so modulo q it is a multiple of a real form. So for n = 4 outside real type the irrational case
+  is (β), and Proposition Z_LS₂ι(β) covers it under (D-free).
+* **Not covered:** the real corner charts (case (γ), Theorem LS₂c with ζ real) at irrational ξ₀.
+  There the points converge to a corner, and along a segment only the rates of u₁ and u₂ move.
+* **Numerics** (`num/zls2i_check.py`, output `num/zls2i_check.out`).
+  * *The example.* n = 4, ξ₀ = (0, 1, √2, √3), q = e₁, case (β) outside real type, with W and
+    the coincidence curve as in `num/ls2_check.py`.
+  * *The segment.* ω = (0, 326491, 461728, 565499) approximates the direction of ξ₀ to 2·10⁻⁴.
+    Along 60 sheets p₀ + jω, from K = 1.2·10⁶, K grows by a factor 17, the offset moves by 0.013,
+    and h_D(g) moves by 0.95. The X-equations hold to 10⁻⁵¹ relative to K, and e^y lies on W to
+    10⁻⁵³.
+  * *Rank test.* At 140 digits the 45 monomials of degree ≤ 2 in (y, s) have rank 42 at the 60
+    points of the segment, as at random points of X × W. The cut is 1.8·10⁻⁸⁴ | 1.1·10⁻¹³⁶.
+  * A first try with K growing only by a factor 1.5 gave a cut at the noise floor of 140 digits.
+    The points of a short segment lie too close together to certify the rank at that precision.
+
 **What is left of density at the boundary charts** (ROADMAP M2 step 4).
 * **s = 1 with a rank-one rational kernel.** This is every s = 1 case when n = 4: the points of
   Theorems LS₂(α), (β) and LS₂c. *Since then:* Proposition Z_LS₂ above gives density on rays at
   rational ξ₀, in case (α) under (ρ), and at real corner charts when t ∉ ℚ or under (ρ_c).
   Propositions Z_LS₂c and Z_LS₂β add the corner charts with ζ ∉ ℝ and case (β) under (D-free),
-  at rational ξ₀. What follows is the original analysis; it still applies at irrational ξ₀.
+  at rational ξ₀. At irrational ξ₀, Proposition Z_LS₂ι uses segments along rational
+  approximations: case (β) under (D-free), and case (α) under (Seg), (ν₁) and (D-free⁺). What
+  follows is the original analysis; it still applies to the real corner charts at irrational ξ₀.
   * Only rays of sheets are available, at log scale in u.
   * A ray curve projects to a curve in W. So a two-variable form of Lemma RR is needed, together
     with a relation-lattice condition of the kind (OP3) of `CURVE_FIBRES.md` §7i.
@@ -2465,5 +2546,7 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   rational kernel has rank one (all s = 1 points for n = 4), where only rays of sheets are
   available, and for LS₂c planes, whose sheets spiral. *Since then (§4d):* at rational ξ₀, rays
   give density in case (α) under (ρ), at real corner charts with t ∉ ℚ or (ρ_c), at corner charts
-  with ζ ∉ ℝ, and in case (β) under (D-free) (Propositions Z_LS₂, Z_LS₂c and Z_LS₂β). Open:
-  irrational ξ₀, and those conditions when they fail.
+  with ζ ∉ ℝ, and in case (β) under (D-free) (Propositions Z_LS₂, Z_LS₂c and Z_LS₂β). At
+  irrational ξ₀, segments along rational approximations do the same in cases (α) and (β)
+  (Proposition Z_LS₂ι). Open: the real corner charts at irrational ξ₀, and the conditions when
+  they fail.

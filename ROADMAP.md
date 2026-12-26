@@ -58,7 +58,8 @@ an outside specialist.
     log-scale and boundary charts. *Since then:* non-schön W is Lemma NS. Density at the boundary
     charts is Theorem Z_BC₂ and Proposition Z_RO₂, and on rays of the s = 1 log-scale charts it
     is Proposition Z_LS₂, with Propositions Z_LS₂c and Z_LS₂β for spiralling corners and
-    drifting sheets. What is left is listed in `combined/ASSEMBLY_E2.md` §3.
+    drifting sheets, and Proposition Z_LS₂ι for segments at irrational ξ₀. What is left is listed
+    in `combined/ASSEMBLY_E2.md` §3.
   * *New since the review:* non-products in the real-part regime have exponential points for
     a.e. linear position too (Theorem G_V, `combined/FIBRE_FAN.md`). This needs K-adic boundary
     coordinates (Theorem KGER), the complete-intersection hypothesis (CI) and a regularity
@@ -835,8 +836,9 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
   * Rouché charts at initial components of multiplicity ≥ 2 (`CURVE_FIBRES.md` §7f);
   * E⁺-type charts whose edge polynomial has only multiple roots (simple roots are done:
     `CURVE_FIBRES.md` §7i, Theorem Z_E⁺ and Corollary Z_E⁺′), LS₂-type points at s = 1 with a
-    rank-one rational kernel at irrational ξ₀ (s = 2 boundary charts, RO₂ points, and rays at
-    rational ξ₀ by Propositions Z_LS₂, Z_LS₂c and Z_LS₂β are done, the last under (D-free):
+    rank-one rational kernel at the real corner charts at irrational ξ₀ (s = 2 boundary charts,
+    RO₂ points, rays at rational ξ₀ by Propositions Z_LS₂, Z_LS₂c and Z_LS₂β, and segments at
+    irrational ξ₀ by Proposition Z_LS₂ι are done, up to conditions such as (D-free):
     `PRODUCTS_SURFACE.md` §4d), and FK_V points outside (I) and (ZR) (Theorem ZI_FK,
     `FACE_KRONECKER.md` §6, covers those);
   * non-reduced top forms, apart from E⁺₂ points under (NT) (Corollary Z⁺₂,
@@ -1064,6 +1066,11 @@ non-products with surface fibres.
            freeness: a constant character on a ray curve comes with a second one) keeps the
            character away from q.
          * Left: irrational ξ₀, and (ρ), (ρ_c) or (D-free) failing.
+         * *Since then [P]* (`num/zls2i_check.py`): Proposition Z_LS₂ι. At irrational ξ₀,
+           segments p₀ + jω along rational approximations ω of ξ₀ stay in the chart for many
+           steps. In case (β), segments over which K grows and the offset hardly moves act as
+           windows. In case (α), transverse segments move γ through the offset, under (Seg), (ν₁)
+           and (D-free⁺). Left: the real corner charts at irrational ξ₀.
      * *Existence when (ν) fails:* Theorem LS₂⁺ (`PRODUCTS_SURFACE.md` §4a). The balance moves to
        the first non-vanishing coefficient ν_{j₀} of the expansion along the exact chart family,
        under (u-dom). `num/cc_check.py` (3) checks a depth-2 corner chart to K = 10³⁰.
