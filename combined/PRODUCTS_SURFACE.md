@@ -29,6 +29,12 @@
       condition do not all have the same crossing line, so for n = 4 one of them is invertible.
       So for n = 4 a real point off real type gives no E_m chart only if r vanishes on a ray and
       (q-deg) holds.
+    * *Since then:* **Lemma E₂τ [P]**. Lemma E₂ claimed Re ω ≡ 0 to all orders whenever
+      dim R = 2, but that needs C real near ξ₀ (corrected). At an isolated real point where a
+      non-real component is tangent to its conjugate, the second order puts Re ω on the ray of the
+      imaginary part ν_I of the second fundamental form, and a degree argument finds a cone. So
+      for n = 4 every smooth real point of a component that is not real near it gives E_m charts,
+      up to second-order degeneracies. `num/e2tau_check.py` checks it.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -455,7 +461,10 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
 > many exponential points.
 > * If R = 0, the hypothesis always holds.
 > * If R = ℝr, it is the **sign condition (r·v₁)(r·v₂) < 0**.
-> * If dim R = 2 (the real type below), it never holds. In fact Re ω ≡ 0 near ξ₀ to all orders.
+> * If dim R = 2 (the real type below), it never holds. If moreover C is real near ξ₀ (type (T1)
+>   below), Re ω ≡ 0 near ξ₀ to all orders. *Correction:* the first version claimed this from
+>   dim R = 2 alone. At an isolated real point of a non-real component whose tangent plane is
+>   real, the second order can decide (Lemma E₂τ below).
 >
 > **Euler's constraint.** Lξ₀ = 0 puts the row space inside the complexification of the real space
 > ξ₀^⊥. So dim R ≥ 5 − n. For n = 4 the row space always contains a real line, and R = 0 is the
@@ -476,9 +485,11 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
    * Isolated solutions persist, so θ := ξ₀ + εη may be taken rational (`END_ROUCHE_GENERAL.md`,
      proof of Theorem GER).
    * Theorem E_m, which is GER for products, then gives exponential points with |y| ≍ K.
-5. **Real type.** If dim R = 2, then up to GL₂(ℂ) both L and C are real near ξ₀. The real
-   implicit function theorem gives a purely imaginary solution ω = iτ, with τ real. By
-   uniqueness it is ω(η), so Re ω ≡ 0. ∎
+5. **Real type.** Suppose C is real near ξ₀, so that dim R = 2 at all nearby real points. Then
+   up to GL₂(ℂ) both L and the local equations of C are real near ξ₀. The real implicit function
+   theorem gives a purely imaginary solution ω = iτ, with τ real. By uniqueness it is ω(η), so
+   Re ω ≡ 0. (dim R(ξ₀) = 2 at the point alone gives L real, not C, so it gives only the first
+   order.) ∎
 
 > **Theorem E₂ (the imaginary regime away from real type).** Let W be schön, and let ξ₀ be a
 > smooth real point of C with dim R(ξ₀) ≤ 1.
@@ -646,7 +657,8 @@ alone, up to the factor 1/(r·v). So it has opposite signs on the two sides of v
   * The log-scale charts of Theorem LS₂(α), (β), with (ν), Θ and (u-dom), are needed at such ξ₀
     only under (q-deg).
   * Real type, where case (γ) lives, is not affected: there dim R = 2, and Re ω ≡ 0 to all orders
-    (Lemma E₂).
+    when C is real near ξ₀ (Lemma E₂). At an isolated real point with dim R = 2, Lemma E₂τ below
+    applies instead.
 * **Products of curves.** Let W = C₁ × C₂ and r = (0, r″), so that r vanishes on the plane P of
   the rays of C₁. Every 2-cone then has a ray in P, and Theorem E₂(b) is blind.
   * If ξ₀ ∉ P, then P maps isomorphically onto r^⊥/ℝξ₀. If C₁ has rays on three different lines,
@@ -708,6 +720,85 @@ ray.
   near ±v₀, so step 3 does not apply.
 * No numerical check: the argument is tropical.
 
+**A real tangent plane at an isolated real point (Lemma E₂τ).** For n = 4, dim R(ξ₀) = 2 says
+only that T := T_{ξ₀}C is real. A component that is not real can have a real tangent plane at an
+isolated real point, where it is tangent to its conjugate. There Lemma E₂ is blind at first
+order, but C is not real near ξ₀, and the second order decides.
+
+> **Lemma E₂τ (a real tangent plane) [P].** Let n = 4, let W be schön, and let ξ₀ be a smooth
+> real point of C with dim R(ξ₀) = 2.
+> * Choose A ∈ GL₂(ℂ) such that L := ∇G(ξ₀) is real, where G := A·F. Then
+>   T_ℝ := ker_ℝ L = span(ξ₀, p) for some p ∈ ℝ⁴.
+> * Let π_T: ℝ⁴ → ℝ⁴/T_ℝ be the projection, and let ν_I ∈ ℝ⁴/T_ℝ be the class with
+>   Lν_I = Im ∇²G(ξ₀)(p, p).
+>
+> Then:
+> * **(a)** ν_I is well defined up to a positive factor. It is 0 when C is real near ξ₀. In
+>   general ν_I = 0 iff the curve ℙ(C) and its conjugate have the same 2-jet at [ξ₀].
+> * **(b)** Let σ = cone(v₁, v₂) be a maximal cone with span σ ∩ T_ℝ = 0.
+>   * If ν_I ∈ −relint π_T(σ), then σ carries isolated contacts ζ near the direction 2πiξ₀ with
+>     −Re ζ ∈ relint σ. If ν_I ∈ relint π_T(σ), the same holds near −2πiξ₀.
+>   * In both cases X × W has infinitely many exponential points (Theorem E_m), Zariski dense
+>     when Theorem Z_m applies.
+>   * If ν_I ∉ −π_T(σ), there are no such contacts on σ near 2πiξ₀; if ν_I ∉ π_T(σ), none near
+>     −2πiξ₀.
+> * **(c)** Suppose ν_I ≠ 0, ν_I lies on π_T of no ray, and some maximal cone has
+>   span σ ∩ T_ℝ = 0 (for instance when no ray lies in T_ℝ, by Lemma EI). Then some cone
+>   satisfies (b).
+>
+> The same holds on a component C′ through ξ₀ (type (S′)), with its own equations, as in Lemma
+> E₂′.
+
+*Proof.*
+1. **First order.** G̃(ζ) := 2πi·G(ζ/2πi) are local equations of the cone C at 2πiξ₀, with
+   ∇G̃(2πiξ₀) = L. Since L is real, LV_σ is invertible iff span σ ∩ T_ℝ = 0. Then for real θ
+   near ξ₀, G̃(Vω + 2πiθ) = 0 has a unique root ω(θ) near 0, isolated and analytic in θ. Its
+   first-order part −2πiMη, with η := θ − ξ₀ and M := (LV)^{−1}L real, is purely imaginary.
+2. **Second order.** G̃(2πiξ₀ + h) = Lh + H(h, h)/4πi + O(|h|³), with H := ∇²G(ξ₀).
+   * Put h = Vω + 2πiη. Its first-order part is h₁ = 2πiPη, where P := I − VM is the real
+     projection onto T_ℝ along span σ. The second-order part of ω is −(LV)^{−1}H(h₁, h₁)/4πi.
+   * Write Pη = αp + βξ₀. Euler's identity kills the ξ₀-part of H on T, so
+     H(h₁, h₁) = −4π²α²H(p, p).
+   * Hence **Re ω = πα²(LV)^{−1}Im H(p, p) + O(|η|³)**. Here (LV)^{−1}Im H(p, p) is the vector of
+     coordinates of ν_I in the basis π_T(v₁), π_T(v₂).
+3. **(b)** Adding multiples of v₁, v₂ to θ changes only Im ω, and scaling θ scales ω.
+   * So the signs of Re ω depend on one coordinate τ of θ − ξ₀, transverse to span(σ) + ℝξ₀.
+     Along it α = cτ with c ≠ 0, since Pu ∈ ℝξ₀ only for u ∈ span σ + ℝξ₀.
+   * So Re ω = πc²τ²·(coordinates of ν_I) + O(τ³), for τ of either sign. This lies in the open
+     negative orthant for small τ ≠ 0 iff ν_I ∈ −relint π_T(σ), and has a positive coordinate
+     iff ν_I ∉ −π_T(σ).
+   * Near −2πiξ₀ the contacts are the −ζ, so the sign flips. Theorems E_m and Z_m apply as in
+     Lemma E₂.
+4. **(c)** Push Trop(W) forward by π_T, with weights m_σ|det(π_T|span σ)|.
+   * Crossing a wall π_T(ρ), the weighted count changes by the determinant of π_T(v_ρ) with the
+     image of the balancing vector at ρ. That vector lies in ℝv_ρ, so the change is 0.
+   * So the pushforward is ℝ² with a constant degree. The degree is positive, because some cone
+     has det ≠ 0.
+   * Hence ±ν_I, which avoid the images of the rays, lie in relint π_T(σ) for cones with
+     det ≠ 0. Then (b) applies to one of them, with the sign that fits.
+5. **(a)** A change B ∈ GL₂(ℝ) multiplies L and H by B, so ν_I does not change, and p ↦ cp
+   scales it by c².
+   * If C is real near ξ₀, G can be taken real, so H(p, p) is real.
+   * In general −L^{−1}H(p, p) is the second fundamental form II(p, p) ∈ ℂ⁴/T of C on the real
+     tangent vector p. That of the conjugate cone is its conjugate. So ν_I = 0 iff the two agree,
+     that is, iff the two curves, which share the tangent line ℙ(T), have the same 2-jet.
+6. **(S′).** As in step 7 of Lemma E₂ρ. ∎
+
+* **Where it applies.** For n = 4, a component C′ that is not real has dim R′(ξ₀) = 2 exactly
+  where ℙ(C′) is tangent to its conjugate, at isolated points. Lemma E₂τ gives E_m charts there,
+  with density by Theorem Z_m and without Gallinaro's theorem. The exceptions are ν_I = 0, ν_I on
+  π_T of a ray, or every cone meeting T_ℝ.
+* **Rational vectors.** Nothing uses irrationality, so this holds for s ≥ 1 too. At such points
+  the coincidence charts of §§3–4b, BC₂ included, are needed only in those exceptional cases.
+* **Summary for n = 4.** At a smooth real point of a component that is not real near it, E_m
+  charts exist except under second-order degeneracies:
+  * (q-deg), when dim R = 1 (Lemmas E₂ρ and E₂X);
+  * ν_I = 0, or ν_I on π_T of a ray, or every cone meeting T_ℝ, when dim R = 2 (Lemma E₂τ).
+  The other charts of §§3–4b are needed only at components that are real near their real points
+  (T1), and in those degenerate cases.
+* `num/e2tau_check.py` (§5) checks the law at all nine cones of a product of lines, the degree,
+  and the points at the five good cones, with a control.
+
 **What this leaves of the imaginary regime.**
 * Theorem E₂ needs only a smooth real point whose row space is not real. So the charts of §§3–4b
   are needed only in two situations:
@@ -717,6 +808,9 @@ ray.
     cone of Trop(W) has r ≥ 0 or r ≤ 0 on it. This includes rational r = q when the coincidence
     ray of Lemma B and its neighbours (all in q^⊥, Lemma C) carry every sign change.
     *Since then:* for n = 4, Lemma E₂ρ gives E_m charts in (T2) too, unless (q-deg).
+  * *Correction:* the list also needs **(T3) a real tangent plane at an isolated real point.**
+    dim R(ξ₀) = 2, but the component is not real near ξ₀. Corollary GG applies there [Gal], and
+    for n = 4 Lemma E₂τ gives E_m charts unless ν_I degenerates.
 * In real type with a rational coincidence of rank one, L₂′ is real modulo q. So G lies in a
   real line: **real type is exactly where case (γ) lives.** Cases (α) and (β) of Theorem LS₂
   occur only in (T2), and for n = 4 they are needed only under (q-deg) (Lemma E₂ρ).
@@ -915,7 +1009,8 @@ when every component of C has real points and all of them are singular points of
 
 ### 2c. Non-reduced real components (Theorem E⁺₂, Corollaries Z⁺₂ and KS₂)
 
-In real type a reduced component gives no end chart: Re ω ≡ 0 to all orders (Lemma E₂, step 5).
+In real type a reduced component gives no end chart: Re ω ≡ 0 to all orders when it is real near
+ξ₀ (Lemma E₂, step 5; at isolated real points with a real tangent plane, Lemma E₂τ in §2a).
 A component along which C is non-reduced behaves as a multiple real factor does for curves
 (Theorem E⁺, `CHART_COMPLETENESS.md` §2.5).
 * The lower-order terms of X push the point a distance K^{θ*} off the real locus.
@@ -3316,6 +3411,22 @@ step and δ moves by ω̄ per step.
 * **Control.** At the other cones, no contact of the branch with |θ − ξ₀| ≤ 0.01 has Re ω in
   the open orthant. Further out, where the cubic term takes over, two cones of (I) and one of
   (II) do get orthant contacts. The lemma makes no claim there.
+
+**Lemma E₂τ (`num/e2tau_check.py`, output `num/e2tau_check.out`).**
+* **Setting.** n = 4, F_k = (r_k·y)(m_k·y) + Q_k(y) with real r₁, r₂ and complex quadratic
+  forms Q_k with ξ₀ in their kernels, ξ₀ = (1, 2, 1, 1). So L(ξ₀) is real up to GL₂(ℂ), and
+  dim R = 2, but C is not real near ξ₀. W = C₁ × C₂ for two lines, as in the check of Lemma E₂ρ.
+  All nine cones project injectively to ℝ⁴/T_ℝ.
+* **The law.** At every cone, Re ω/τ² of the exact contacts at θ = ξ₀ ± 10⁻⁵u, averaged over the
+  sign, matches πα²(LV)^{−1}Im H(p, p) to 1.3·10⁻⁷ relative. The first order vanishes.
+* **The degree.** The |det|-weighted numbers of cones whose image contains −ν_I and +ν_I are both
+  5, as balancing of the pushforward requires. Two cones are good near ξ₀ and three near −ξ₀.
+* **The points.** At each of the five good cones, a rational θ gives an exact contact with
+  Re ω₀ in the open negative orthant. Newton's method gives exponential points for
+  K = 4.1·10⁴, …, 4.1·10⁸, with |w/K − ω₀| ≍ 1/K, residuals ≤ 3·10⁻⁵² relative to K², and e^y on W
+  to 3·10⁻⁵².
+* **Control.** At the other four cones, no contact of the branch with |τ| ≤ 0.01, near ξ₀ or
+  near −ξ₀, has Re ω in the open orthant.
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).

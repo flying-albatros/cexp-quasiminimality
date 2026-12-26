@@ -63,7 +63,9 @@ an explicit residue.
   * (F): no rational vector in the row space;
   * w*: the coincidence value of a rational coincidence (§3 of `PRODUCTS_SURFACE.md`; Proposition
     BR of `BOUNDARY_EAC.md`).
-* *Real type* at ξ₀ means dim R′ = 2.
+* *Real type* at ξ₀ means dim R′ = 2. This includes isolated real points of components that are
+  not real, where the tangent plane is real; there Lemma E₂τ (`PRODUCTS_SURFACE.md` §2a) also
+  applies for n = 4.
 * The *types* of a component:
   * **(N)** no real points other than 0;
   * **(S)** a real point that is a smooth point of C;
@@ -112,6 +114,11 @@ an explicit residue.
   * (q-deg): r kills the second fundamental form of C′ at ξ₀ (a flex of ℙ(C′), or r^⊥ ⊗ ℂ its
     osculating plane), or every ray in r^⊥ next to a ray off r^⊥ is a null direction of the form
     q of Lemma E₂ρ or lies on ℝξ₀.
+* **The real-type rows at an isolated real point**, where C′ is not real near ξ₀ but its tangent
+  plane is: for n = 4, Lemma E₂τ gives E_m charts with density by Theorem Z_m, whatever s and w*
+  are, and without Gallinaro. The exceptions are ν_I = 0 (a 2-jet shared with the conjugate),
+  ν_I on the image of a ray, and every cone meeting T_ℝ. So the real-type rows below are needed
+  for n = 4 only at components that are real near ξ₀, and in those cases.
 * In every row that asks for (ν), (ν⁺) with (u-dom) suffices for existence (Theorem LS₂⁺,
   `PRODUCTS_SURFACE.md` §4a). *Since then:* (ν⁺) alone suffices, except at corners with ζ ∉ ℝ
   (Proposition UD), and (ν⁺) holds at generic real points of real-type components for free X,
@@ -312,7 +319,9 @@ only if every component of C is bad. A component is bad only through one of thes
    (q-deg) holds, and every cone with the sign condition (at most two) has ξ₀ in its span.
 3. **Rational coincidences with omitted values.** *Since then:* for n = 4, at points that are not
    of real type (cases (α) and (β)), Lemma E₂ρ gives E_m charts with density unless (q-deg). So
-   there the sub-items below matter only inside item 2; in real type (case (γ), s = 2) they stand.
+   there the sub-items below matter only inside item 2. In real type (case (γ), s = 2) they
+   stand, except at isolated real points of non-real components, where Lemma E₂τ gives E_m
+   charts unless ν_I degenerates.
    * ~~(u-dom) failing~~ (*since then* Proposition UD, `PRODUCTS_SURFACE.md` §4a, except at
      corners with ζ ∉ ℝ), constant boundary data, or degenerate BC₂ data (existence). Failure of
      (ν) alone is Theorem LS₂⁺. ~~(ν⁺) failing~~: *since then* Lemma NC (`PRODUCTS_SURFACE.md` §4a)
@@ -372,8 +381,8 @@ over a curve in ℙ³. Several items of §3 shrink.
 |---|---|
 | 1. degenerate contacts (type N) | unchanged |
 | 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions. A ray where r vanishes, r rational or not, is bad only under (q-deg) (Lemma E₂ρ). If r vanishes on no ray, some cone with the sign condition is invertible (Lemma E₂X). So a non-real-type real point is bad only if r vanishes on a ray, (q-deg) holds, and every cone with the sign condition (at most two) has ξ₀ in its span |
-| 3. omitted rational coincidences | Off real type (cases (α), (β)) Lemma E₂ρ gives E_m charts with density unless (q-deg), so what follows matters there only inside item 2. (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
-| 4. coincidence values in B | off real type only inside item 2 (Theorem E₂(b), Lemma E₂ρ); for s = 1 only non-reduced fibres with h_F constant, where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing there (Proposition LSᵢ, Remark GG₁); for s = 2 positive-dimensional fibres of χ |
+| 3. omitted rational coincidences | Off real type (cases (α), (β)) Lemma E₂ρ gives E_m charts with density unless (q-deg), so what follows matters there only inside item 2. In real type it matters only at components that are real near ξ₀, or where ν_I degenerates (Lemma E₂τ at isolated real points). (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
+| 4. coincidence values in B | off real type only inside item 2 (Theorem E₂(b), Lemma E₂ρ); in real type only at components real near ξ₀, or where ν_I degenerates (Lemma E₂τ); for s = 1 only non-reduced fibres with h_F constant, where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing there (Proposition LSᵢ, Remark GG₁); for s = 2 positive-dimensional fibres of χ |
 | 5. (T) | unchanged |
 | 6. (M) | non-curvilinear components at any weight α ∈ (0, 1) with a simple initial root: Propositions UO and NP (for every n); weight 0 and the curvilinear items unchanged |
 | 7. D2 | r = 1 is always existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and has infinitely many points if e^{−b₀} ∈ W′ (Proposition D2₀⁺), up to its degenerate cases. Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. And not every component can be of this kind (Lemma G4) |

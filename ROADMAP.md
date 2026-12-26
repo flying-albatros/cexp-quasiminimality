@@ -967,6 +967,13 @@ them.*
      invertible. So for n = 4 a real point that is not of real type is bad only if r vanishes on
      a ray, (q-deg) holds, and the cones with the sign condition (at most two) have ξ₀ in their
      span. Items 3 and 4 of §3 then matter only in real type or inside that degenerate case.
+   * *Since then [P]:* Lemma E₂τ (`num/e2tau_check.py`). Lemma E₂'s claim that Re ω ≡ 0 to all
+     orders when dim R = 2 needs C real near ξ₀, and is corrected. At an isolated real point
+     where a non-real component is tangent to its conjugate, the second order puts Re ω along the
+     imaginary part ν_I of the second fundamental form, and the projected fan covers ℝ² by a
+     degree argument. So for n = 4 every smooth real point of a component that is not real near
+     it gives E_m charts with density, up to second-order degeneracies. The charts of §§3–4b,
+     and Gallinaro's theorem, are needed only at components real near their real points.
    * Unchanged for n = 4: degenerate contacts, (q-deg) and the singular sign-changing cones, (T),
      the curvilinear items of (M), the real-type items, and the lower cones of a log resolution.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
