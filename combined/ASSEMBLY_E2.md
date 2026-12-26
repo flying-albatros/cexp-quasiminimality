@@ -261,7 +261,9 @@ only if every component of C is bad. A component is bad only through one of thes
 1. **(N)** degenerate contacts: non-isolated, at non-regular ends, or face contacts without (b),
    (E) or (F)/w* ∉ B. This is (S1).
 2. **(S), (S′)** degenerate sign or invertibility data: L′V_σ singular at every admissible cone,
-   or r vanishing on a ray at every real point.
+   or r vanishing on a ray at every real point. For R′ = 0 the first can happen only if a ray of
+   Trop(W) lies in ker L′ (Lemma EI, `PRODUCTS_SURFACE.md` §2a). On a real-type component that
+   forces C′ + ℂv_ρ = C′, which is the setting of Theorem RO₂.
 3. **Rational coincidences with omitted values:**
    * (ν⁺) or (u-dom) failing, h_D constant, or degenerate BC₂ data (existence). Failure of (ν)
      alone is Theorem LS₂⁺;

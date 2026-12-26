@@ -310,6 +310,41 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
   * Since r·v_ρ ≠ 0 on every ray, the sign of r cannot pass along the chain through shared rays
     alone. So some cone of the chain has rays of opposite signs. ∎
 
+> **Lemma EI (an invertible cone) [P].** Let W be free, fix a fan structure on Trop(W), and let L
+> be a complex 2 × n matrix of rank 2. If L·V_σ is singular for every maximal cone σ, then some
+> ray of Trop(W) lies in ker L. More precisely, delete the rays in ker L from the graph whose
+> vertices are the rays and whose edges are the maximal cones. Then on each component of what
+> is left, L maps the rays into one complex line, and two components carry different lines.
+>
+> So in Theorem E₂(a) an invertible cone exists unless L(ξ₀)v_ρ = 0 for some ray ρ. Suppose this
+> happens for every ξ₀ in an open subset of the real points of a component C′ whose real points
+> are Zariski dense in it. Then C′ + ℂv_ρ = C′ for one ray ρ, and ζ_η := 2πiξ₀ + ηv_ρ are contacts
+> on ρ. That is the setting of Theorem RO₂ (§2d), which does not use (E).
+
+*Proof.*
+* The graph is connected, because Trop(W) is connected through codimension one (Cartwright–
+  Payne).
+* For a maximal cone σ = cone(v, v′) with Lv, Lv′ ≠ 0, singularity of (Lv | Lv′) means
+  Lv′ ∈ ℂLv. So the line ℂLv is constant along any path that avoids the rays in ker L.
+* The rays span ℝⁿ. Otherwise Trop(W) lies in a rational hyperplane m^⊥, and s^m has order 0
+  along every boundary curve of a tropical compactification. So s^m is constant, against
+  freeness.
+* Since L has rank 2 and ℂⁿ = ℝⁿ ⊗ ℂ, L(ℝⁿ) spans ℂ² over ℂ. If all rays not in ker L mapped into
+  one line ℓ, then L(ℝⁿ) ⊆ ℓ, which is impossible. This gives both statements.
+* **The consequence.** Finitely many rays occur, so by Baire one ray v_ρ has L(ξ)v_ρ = 0 on an
+  open set of real points. This says ∇F_k(ξ)·v_ρ = 0 for k = 1, 2, a polynomial condition. It
+  then holds on C′, so v_ρ is tangent to C′ at its smooth points, and C′ + ℂv_ρ = C′, as in
+  Lemma D2(b). ∎
+
+* For n = 4 there are no real points with R = 0. At a real point ξ₀ ∈ ker L(ξ₀) by Euler, and
+  for n = 4 a real kernel makes the four real rows Re L_i, Im L_i dependent, which is R ≠ 0. So
+  Lemma EI matters for n ≥ 5.
+* For non-products (Theorem E₂_V(a), `SURFACE_FIBRES.md` §3) the same proof works with the fibre
+  fan Σ when span Σ = ℝⁿ, by (Σ1) and (Σ2) there.
+* Lemma EI does not cover Theorem E₂(b). There one needs invertibility at a cone with the sign
+  condition. Singularity there means Lv₂ = cLv₁ with c = (r·v₂)/(r·v₁) < 0, which the argument
+  above does not exclude.
+
 **What this leaves of the imaginary regime.**
 * Theorem E₂ needs only a smooth real point whose row space is not real. So the charts of §§3–4b
   are needed only in two situations:
