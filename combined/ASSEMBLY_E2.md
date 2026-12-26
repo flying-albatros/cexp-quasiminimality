@@ -92,6 +92,7 @@ an explicit residue.
 | (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂), or a simple edge root and X free (Corollary Z⁺₂′) |
 | (M), curvilinear, (c) holds (for m = 2: θ* ≤ 0) | (E) and (F) or a non-exceptional value (Corollary KS₂) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary Z_KS₂) [Gal] |
 | (M), non-curvilinear: F₁, F₂ of the same order m ≥ 2 along C′ = Z(S₁, S₂), (TQ), c ≢ 0 | a simple root ω₀ of (#) with Im ω₀ off the image lines of the rays, and the normal projection proper on Trop(W) and injective on some cone (Theorem E⁺⁺₂, Lemma E⁺⁺₂, W schön) | (NT⁺⁺) (Corollary Z⁺⁺₂) |
+| (M), non-curvilinear: F₁, F₂ of orders 2 ≤ m₁ < m₂ along C′, (TQ), c₂ ≢ 0 | a simple root line λ₁ of Q₁ and a corner with N^{−1}Im(r₀λ₁) in the open positive quadrant (Proposition UO) | X free (as Corollary Z⁺⁺₂′) |
 | (S), (E) failing on an open set of real points of a real-type C′, r = 1 | always (Lemma CYL with Theorem PC) | a good ray of X′ × W′ along which the branch is unramified (U), with Theorem Z_m's hypotheses when the ray is end-type with Re γ₀ ≠ 0 (Proposition Z_CYL); or ramified with a log-Puiseux expansion, except at end-type rays with Re γ₀ ≠ 0 (Proposition Z_CYL′; automatic at rays of type (c1)) |
 | same, r ≥ 2, case B | (B2) (Proposition D2_B) | (B2) (Proposition D2_B) |
 | same, r ≥ 2, case A | a non-degenerate root of the RO₂ limit system, for instance by Lemma RO (Theorem RO₂) | rational ξ₀, (RO-D) and (RO-w) (Proposition Z_RO₂) |
@@ -234,7 +235,9 @@ chart, hence on V. ∎
     system (#) is square and homogeneous at the scale K^{1−1/m}, and Lemma E⁺⁺₂ finds the corner
     by the degree argument, so no sign condition is needed. Density is Corollary Z⁺⁺₂ under
     (NT⁺⁺).
-  * *Unequal orders*, (TQ) failing, or c ≡ 0 on C′: no chart. Residue.
+  * *Unequal orders*, (TQ) failing, or c ≡ 0 on C′: no chart. Residue. *Since then:* unequal
+    orders with (TQ) and c₂ ≢ 0 are Proposition UO (`PRODUCTS_SURFACE.md` §2e), at a simple root
+    line of the lower-order form, with density as in Corollary Z⁺⁺₂′ for free X.
 
 ### 2.5 (E) failing (D2)
 * Lemma D2: on a real-type component where (E) fails on an open set of real points, one rational
@@ -305,8 +308,9 @@ only if every component of C is bad. A component is bad only through one of thes
 4. **Coincidence values in B** that are attained but exceptional (Proposition BR).
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
    contacts at the last level.
-6. **(M)** non-curvilinear non-reduced components of unequal orders, or with (TQ) failing or
-   c ≡ 0 (equal orders with (TQ) and c ≢ 0 are Theorem E⁺⁺₂); non-real reduced normals; sign
+6. **(M)** non-curvilinear non-reduced components with (TQ) failing or c ≡ 0, or of unequal
+   orders at multiple root lines (equal orders with (TQ) and c ≢ 0 are Theorem E⁺⁺₂, unequal
+   orders at a simple root line with c₂ ≢ 0 are Proposition UO); non-real reduced normals; sign
    failures at every corner; the blind case with an omitted rational coincidence (a surface
    LS_S); density at KS₂ points at rigid coincidences ((H4) of Theorem Z_GK failing). (Density
    without (NT) or (NT⁺⁺) is Corollaries Z⁺₂′ and Z⁺⁺₂′ for free X, and at KS₂ points without (I)
@@ -337,7 +341,7 @@ over a curve in ℙ³. Several items of §3 shrink.
 | 3. omitted rational coincidences | (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
 | 4. coincidence values in B | unchanged |
 | 5. (T) | unchanged |
-| 6. (M) | unchanged |
+| 6. (M) | unequal orders at a simple root line: Proposition UO (for every n); the rest unchanged |
 | 7. D2 | r = 1 is always existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and has infinitely many points if e^{−b₀} ∈ W′ (Proposition D2₀⁺), up to its degenerate cases. Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. And not every component can be of this kind (Lemma G4) |
 | 8. contacts on lower cones of a log resolution | unchanged |
 

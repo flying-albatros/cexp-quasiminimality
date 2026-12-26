@@ -770,8 +770,8 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     smooth on their component, and Lemma TC handles points that are singular on it, through the
     tangent cone (`PRODUCTS_SURFACE.md` §2b). Curvilinear non-reduced real components are handled
     by Theorem E⁺₂ and Corollary KS₂ (§2c), and non-curvilinear ones of equal order by Theorem
-    E⁺⁺₂ (§2e). What is left is real-type data at first order, non-curvilinear non-reduced
-    components of unequal orders, and degenerate data.
+    E⁺⁺₂ (§2e), and those of unequal orders by Proposition UO (§2e), at a simple root line of the
+    lower-order form. What is left is real-type data at first order, and degenerate data.
   * In the real-part regime: degenerate contacts that Theorem FK and Corollary FG do not cover,
     such as non-isolated contacts and non-regular ends.
   * For products with a curve this never happens (Lemma D). In higher dimension the missing
@@ -816,8 +816,10 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     have the same order m along C′, with transversal leading forms: Theorem E⁺⁺₂. The balance is a
     square homogeneous system at the scale K^{1−1/m}, and the degree argument of Lemma X_e
     supplies the corner, so no sign condition is needed.
-  * Open: non-curvilinear components of unequal orders (a two-dimensional tropical balance), the
-    blind case with an omitted rational coincidence (a surface LS_S), and dim W ≥ 3.
+  * Open: ~~non-curvilinear components of unequal orders (a two-dimensional tropical balance)~~
+    (*since then* Proposition UO: the balance puts the displacement on a root line of the
+    lower-order form, and the higher-order form fixes its length), the blind case with an omitted
+    rational coincidence (a surface LS_S), and dim W ≥ 3.
 * **D5. Regularity hypotheses.** These are: schön W (regular ends), (TR°) and TRI for
   non-products, and (CI) for the K-adic charts.
   * *For products, schön is gone [P]* (Lemma NS, `combined/END_ROUCHE_GENERAL.md` §3(c)).
@@ -950,7 +952,8 @@ them.*
      and Propositions UD and D2₀⁺. Lemma G4: the two-scale planes of D2 cannot make up all of a
      generically reduced C. So if (E) fails at every component of real type, some component has
      r = 1 and Lemma CYL gives points. Unchanged for n = 4: degenerate contacts, sign data, (T),
-     (M), values in B, and the lower cones of a log resolution.
+     (M) apart from unequal orders (Proposition UO), values in B, and the lower cones of a log
+     resolution.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
@@ -967,10 +970,12 @@ them.*
    * *Done [P]:* ~~(ν⁺) failing (item 3)~~. Lemma NC (`PRODUCTS_SURFACE.md` §4a): on the
      coincidence branch q·y is constant at u = 0, so an identity to all orders puts a family of
      points of X of dimension n − 2 (or 2, for n = 4) into a rational hyperplane.
-3. **The higher-order items, by a K-adic Newton polygon in two variables.** Unequal orders in
-   E⁺⁺₂ (item 6), iterated tangent cones (item 5), and the higher-order cancellation of Theorem R
-   (M1 residue (N6)). The curve case is Theorem LS⁺. The new feature is a Newton polytope in
-   (u₁, u₂) with weights in 1/K.
+3. **The higher-order items, by a K-adic Newton polygon in two variables.** Iterated tangent
+   cones (item 5), and the higher-order cancellation of Theorem R (M1 residue (N6)). The curve
+   case is Theorem LS⁺. The new feature is a Newton polytope in (u₁, u₂) with weights in 1/K.
+   * *Done [P]:* ~~unequal orders in E⁺⁺₂ (item 6)~~. Proposition UO (`PRODUCTS_SURFACE.md` §2e,
+     `num/uo_check.py`): normalising each equation by its own scale makes the limit system
+     square, with a simple root on a root line of the lower-order form.
    * *Done [P]:* ~~Theorem LS₂⁺ without (u-dom) (item 3)~~. Proposition UD
      (`PRODUCTS_SURFACE.md` §4a): once the other row is solved, the coincidence row is a series
      in one variable, and its first Newton edge gives the balance. Left: corners with ζ ∉ ℝ.

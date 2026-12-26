@@ -1089,7 +1089,8 @@ B), which for curves needed the two-scale chart LS_S. For m ≥ 3 it also misses
 * Non-curvilinear components, where both F₁ and F₂ are singular along C′ (Jacobian of rank 0, for
   example F₁ = S₁^{m₁}T₁ and F₂ = S₂^{m₂}T₂). They need a Newton polygon in two normal variables.
   *Since then (§2e):* when both vanish to the same order m with transversal leading forms, Theorem
-  E⁺⁺₂ gives points with no sign condition. Unequal orders remain.
+  E⁺⁺₂ gives points with no sign condition. Unequal orders remain. *Since then:* Proposition UO
+  (§2e) at a simple root line of the lower-order leading form.
 * Curvilinear components whose reduced normal r is not real up to a scalar (possible only for
   non-real X). The proof goes through with Im(ωβ) in place of (Im ω)β, and the condition becomes
   one on the arguments of the edge roots. Not analysed.
@@ -1539,9 +1540,61 @@ Lemma X_e supplies the corner.
     (`SURFACE_FIBRES.md` §7a), since there is no composite Newton polygon.
   * Density uses the log-Puiseux approximants of Theorem Z_E⁺, as in Corollary Z⁺₂_V. Call these
     Proposition E⁺⁺₂_V and Corollary Z⁺⁺₂_V.
+**Unequal orders (Proposition UO).** Now let F₁ and F₂ lie in different powers of (S₁, S₂) along
+C′: F_i = Σ_{|a|=m_i} A_{i,a}S^a + O(S^{m_i+1}) near generic points, with 2 ≤ m₁ < m₂, leading
+forms Q₁(ξ; w) of degree m₁ and Q₂(ξ; w) of degree m₂, (TQ) as before, and c₂ ≢ 0 on C′.
+* At the scale |w| ≍ K^{1−1/m₂} of the second equation, the first one is too large unless w lies
+  near a root line of Q₁(ξ; ·). So the balance is: w along a root line of Q₁, with its length
+  fixed by the second equation.
+
+> **Proposition UO (unequal orders) [P].** In this setting let ξ̂₀ ∈ C′_ℝ be generic, λ₁ ∈ ℂ² ∖ 0
+> span a simple root line of Q₁(ξ̂₀; ·), and r₀ ∈ ℂ satisfy r₀^{m₂}Q₂(ξ̂₀; λ₁) = −c₂(ξ̂₀)/2πi. Let σ
+> be a maximal cone of Trop(W) along which W has a regular end, with N := N_σ(ξ̂₀) invertible and
+> N^{−1}Im(r₀λ₁) in the open positive quadrant. Put θ := 1 − 1/m₂. Then X × W has infinitely many
+> exponential points
+>
+>   y = 2πi(p + Vt) + log h(e^{2πit}),  t = τ₀(p) + K^θ(N^{−1}r₀λ₁ + o(1)),
+>
+> with p ∈ ℤⁿ in an open cone around ℝ₊ξ̂₀ and K := |ξ(p)|. Both end coordinates are at most
+> e^{−cK^θ}.
+
+*Proof.* As for Theorem E⁺⁺₂, with w = K^θW, except for the normalisation of the first equation.
+1. **Normalisation.** Divide Φ₁ − x₁ by (2πi)^{d₁}K^{d₁−m₁/m₂}, the size of its order-m₁ part,
+   and Φ₂ − x₂ by (2πi)^{d₂}K^{d₂−1}. Then
+   * E₁ = Q₁(ξ̂; W) + O(K^{−1/m₂}): the order-(m₁ + j) parts have relative size K^{−j/m₂}, the
+     next-order data c₁ relative size K^{m₁/m₂−1} ≤ K^{−1/m₂}, and the corrections of step 2 of
+     Theorem E⁺⁺₂ relative size K^{θ−1} = K^{−1/m₂};
+   * E₂ = Q₂(ξ̂; W) + c₂(ξ̂)/2πi + O(K^{−1/m₂}(log K)^C), exactly as in Theorem E⁺⁺₂ with m = m₂.
+2. **The limit system** Q₁(ξ̂₀; W) = 0, Q₂(ξ̂₀; W) = −c₂/2πi is square, and W₀ := r₀λ₁ is a simple
+   root of it. In the basis (λ₁, μ), with μ transverse, Euler's identity gives ∂_{λ₁}Q₁(W₀) = 0
+   and ∂_{λ₁}Q₂(W₀) = m₂Q₂(W₀)/r₀ ≠ 0, by (TQ). Simplicity of the root line gives ∂_μQ₁(W₀) ≠ 0.
+   So the Jacobian determinant is −∂_μQ₁(W₀)·m₂Q₂(W₀)/r₀ ≠ 0.
+3. **The end is reached and Rouché.** Im t = K^θN^{−1}Im W, with W near W₀, so both end
+   coordinates are at most e^{−cK^θ} and the u-terms are negligible. The normalised system
+   converges to the limit system uniformly near (ξ̂₀, W₀), and Rouché gives a zero for every p in
+   a smaller cone with K large, as in steps 4 and 5 of Theorem E⁺⁺₂. ∎
+
+* **The corner.** Lemma E⁺⁺₂ supplies σ when S_ξ̂₀ is proper on Trop(W), injective on some maximal
+  cone, and Im(r₀λ₁) lies off the image lines of the rays. For real X and a real root line λ₁,
+  −c₂/(2πiQ₂(λ₁)) is purely imaginary, so some choice of r₀ has Im r₀ ≠ 0, and Im(r₀λ₁) is a
+  non-zero multiple of λ₁.
+* **Density.** Corollary Z⁺⁺₂′ applies with θ = 1 − 1/m₂ and X free: the approximant
+  t° = τ₀ + K^θ(N^{−1}r₀λ₁ + …) is algebraic, with corrections in powers of K^{−1/m₂}, and the
+  real parts of the tied terms keep exponents below θ.
+* **Numerics** (`num/uo_check.py`, output `num/uo_check.out`).
+  * n = 4, C′ = {y₁ = y₂ = 0}, Q₁ = y₁² − 2y₂² (m₁ = 2) and Q₂ = y₁³ + y₂³ + y₁y₂² (m₂ = 3), with
+    generic lower-order terms. W is a generic plane in (ℂ^×)⁴ at its corner s₁ = s₂ = 0, where
+    N_σ = I.
+  * From the prediction (y₁, y₂) = 2πiK^{2/3}r₀λ₁, λ₁ = (√2, 1), Newton's method converges for
+    K = 10³, …, 10¹². The deviation |W − W₀| decays like K^{−1/3} (0.0173, 0.0080, 0.0037, …,
+    1.7·10⁻⁵). |s₁| falls from 10⁻⁸⁰ to 10^{−7.8·10⁷}, the X-equations hold to 10⁻⁴², and e^y lies
+    on W to 10⁻⁴⁸.
+
 * **What is left of the non-curvilinear case.**
-  * Unequal orders m₁ ≠ m₂: the two equations balance at different scales in the two normal
-    directions, which is a two-dimensional tropical intersection problem.
+  * ~~Unequal orders m₁ ≠ m₂: the two equations balance at different scales in the two normal
+    directions, which is a two-dimensional tropical intersection problem.~~ *Since then:*
+    Proposition UO, at a simple root line of the lower-order form. Left: c₂ ≡ 0, and multiple
+    root lines.
   * (TQ) failing.
   * c ≡ 0 on C′: a deeper balance, as condition (c) is for §2c.
   * Multiple roots, and roots with Im ω₀ on an image line.
