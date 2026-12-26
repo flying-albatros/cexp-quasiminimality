@@ -1310,8 +1310,9 @@ leave no freedom at all.
 > * (a) Every y ∈ X with y/|y| ∈ Θ and |y| large has y′ = −b(y/|y|) + O(1/|y|).
 > * (b) If e^{−b(ζ)} ∉ W′ for every ζ ∈ Θ, then X × W has no exponential points with y/|y| ∈ Θ
 >   and |y| large.
-> * (c) c̃ is constant along one R-orbit line 2πiξ₀ + ℂv exactly when b is constant on R_ℂ, say
->   b ≡ b₀. Then (b) applies to every such Θ, unless the single point e^{−b₀} lies on W′.
+> * (c) c̃ is constant along an R-orbit line 2πiξ₀ + ℂv exactly when b is constant on it. For
+>   r = 2 (so for n = 4) this means that b is constant on R_ℂ, say b ≡ b₀. Then (b) applies to
+>   every such Θ, unless the single point e^{−b₀} lies on W′.
 > * (d) If X is free and n = 4, then d₁d₂ ≥ 2. So if C is generically reduced, it has a component
 >   other than C′.
 
@@ -1326,8 +1327,8 @@ leave no freedom at all.
 * **(c).** On the orbit ζ_η = 2πiξ₀ + ηv the first-order system M(ζ_η)Z′ + c(ζ_η) = 0 of
   Theorem RO₂ reads Z′ = −b(ζ_η), while in the normalisation of Theorem RO₂ it reads
   M(2πiξ₀)Z′ + c̃(η) = 0 (up to the factors D). So c̃ is constant iff b is constant on the line.
-  b is a rational function on ℙ(R_ℂ) ≅ ℙ¹, and the line meets every direction except [v], so b is
-  then constant.
+  For r = 2, b is a rational function on ℙ(R_ℂ) ≅ ℙ¹, and the line meets every direction except
+  [v], so b is then constant.
 * **(d).** If d₁ = d₂ = 1, X is an affine plane parallel to R_ℂ, on which the rational forms
   y₁, y₂ are constant. So X free gives d₁d₂ ≥ 2, while C′ is a plane of degree 1. ∎
 
