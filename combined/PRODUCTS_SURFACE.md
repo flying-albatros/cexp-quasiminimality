@@ -2428,10 +2428,11 @@ contains an interval, and G∘Γ_c is real-analytic on I_c. ∎
      |Z| = O(log K).
    * Eliminating L, Ψ_μ̂(γ) := (μ̂ − (μ̂·v_ρ/λ)L₂′)·log h(0, γ) is constant along the arc that γ
      traces in U, up to an error that tends to 0 as |p₁| → ∞.
-5. **The limit.** The arcs lie in U, and their images under h_D have length bounded below, by
-   |λ|/k times the log-length of the window, up to o(1). Along a subsequence, μ̂ → μ̂_∞ with
-   μ̂_∞ ⊥ q, and the arcs converge to a non-degenerate arc Γ ⊂ U. So Ψ_{μ̂_∞} is constant on Γ,
-   hence on D̃°.
+5. **The limit.** The arcs lie in U, and their images under h_D have length bounded below.
+   Indeed Δh_D = −λΔL + o(1) along the window, and row 1 gives
+   ΔL = −k^{−1}(Δ log K + Δ log κ(γ)) + o(1), where |Δ log κ(γ)| ≤ C|Δh_D| on U. So
+   |Δh_D| ≥ c·Δ log K for a constant c > 0. Along a subsequence, μ̂ → μ̂_∞ with μ̂_∞ ⊥ q, and the
+   arcs converge to a non-degenerate arc Γ ⊂ U. So Ψ_{μ̂_∞} is constant on Γ, hence on D̃°.
 6. **Ax's theorem on D.** The complex linear form ℓ := μ̂_∞ − (μ̂_∞·v_ρ/λ)L₂′ vanishes on v_ρ, so
    it is a form on the Lie algebra of the orbit O_ρ, and it is constant on log D.
    * By (D-free), D lies in no coset of a proper subtorus of the coset {χ = w*} ∩ O_ρ. By Ax's
