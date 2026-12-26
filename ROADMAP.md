@@ -960,26 +960,28 @@ them.*
      generically reduced C. So if (E) fails at every component of real type, some component has
      r = 1 and Lemma CYL gives points. Since then: Propositions UO and NP and Corollary KS₂⁺ for
      (M), Proposition LSᵢ and Remark GG₁ for values in B.
-   * *Since then [P]:* Lemma E₂ρ (`PRODUCTS_SURFACE.md` §2a, `num/e2rho_check.py`). At a ray where
-     r vanishes, the second-order form q(v₀) := Im II_r(j(v₀), j(v₀)) of C at ξ₀ picks which
-     neighbouring cone gets E_m contacts, for rational r too. Lemma E₂X: if r vanishes on no
-     ray, the cones with the sign condition have two crossing lines, so for n = 4 one of them is
-     invertible. So for n = 4 a real point that is not of real type is bad only if r vanishes on
-     a ray, (q-deg) holds, and the cones with the sign condition (at most two) have ξ₀ in their
-     span. Items 3 and 4 of §3 then matter only in real type or inside that degenerate case.
-   * *Since then [P]:* Lemma E₂τ (`num/e2tau_check.py`). Lemma E₂'s claim that Re ω ≡ 0 to all
-     orders when dim R = 2 needs C real near ξ₀, and is corrected. At an isolated real point
-     where a non-real component is tangent to its conjugate, the second order puts Re ω along the
-     imaginary part ν_I of the second fundamental form, and the projected fan covers ℝ² by a
-     degree argument. So for n = 4 every smooth real point of a component that is not real near
-     it gives E_m charts with density, up to second-order degeneracies. The charts of §§3–4b,
-     and Gallinaro's theorem, are needed only at components real near their real points.
-   * *Since then [P]:* Lemma E₂β (`num/e2beta_check.py`): the same lemmas branch by branch at
-     real points singular on their component, and the first order at singular branches, whose
-     dilations are m sheets. So for n = 4 item 5 (T) is bad only through degenerate branch data.
-   * Unchanged for n = 4: degenerate contacts, (q-deg) and the singular sign-changing cones, the
-     second order at singular branches, the curvilinear items of (M), the real-type items, and
-     the lower cones of a log resolution.
+   * *Since then [P]: components that are not real* (`PRODUCTS_SURFACE.md` §§2a–2b). Four lemmas
+     settle them up to closed degeneracies, with E_m charts and density by Theorem Z_m, for any s
+     and w* and without Gallinaro.
+     * Lemma E₂X (two crossing lines): if r vanishes on no ray, some cone with the sign condition
+       is invertible.
+     * Lemma E₂ρ (`num/e2rho_check.py`): at a ray where r vanishes, the second-order form
+       q(v₀) := Im II_r(j(v₀), j(v₀)) picks the neighbouring cone; it covers rational r, so the
+       omitted rank-one coincidences off real type, where Lemma Q made E₂ blind.
+     * Lemma E₂τ (`num/e2tau_check.py`): where a non-real component is tangent to its conjugate,
+       the second order points along ν_I, and a degree argument finds the cone. With it, Lemma
+       E₂'s claim that Re ω ≡ 0 to all orders when dim R = 2 is corrected: it needs C real near
+       ξ₀.
+     * Lemma E₂β (`num/e2beta_check.py`): the same branch by branch at singular real points, and
+       the first order at singular branches, whose dilations are m sheets.
+   * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"): a component is bad only if it
+     is real with smooth real points (the real-type rows; Gallinaro only for s = 0), of type (N)
+     with degenerate contacts, of type (M) with degenerate data, or non-real with degenerate
+     first- and second-order data at every branch at each of its finitely many real directions.
+   * *Left for n = 4:* the degenerate contacts of type (N) (strong RI for the component); (q-deg)
+     with the singular sign-changing cones; ν_I degenerate; the second order at singular
+     branches; the real-type items (items 3, 4 and 7 there); the curvilinear items of (M); and the
+     lower cones of a log resolution.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
@@ -1032,6 +1034,15 @@ them.*
 it exhibits the degenerate configuration that a counterexample would have to realise. The
 simplifications above concern the imaginary regime; the real-part items of the list (degenerate
 contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
+* *Where it stands.* Components that are not real are now settled up to closed degeneracies of
+  their data at finitely many real directions (Lemmas E₂X, E₂ρ, E₂τ, E₂β). What carries the
+  test from here:
+  * the type (N) components with degenerate contacts, that is, the strong form of RI for one
+    component (§4.2);
+  * the real components with smooth real points, where every chart is of Kronecker or log-scale
+    type;
+  * the remaining higher-order degeneracies, for which a Newton–Puiseux treatment of the real
+    part of each branch would be the uniform tool.
 
 **In parallel: verification.** Independent checks, in order of how much rests on them:
 * Theorem W (A1, A3), GER and E_m (A2);
