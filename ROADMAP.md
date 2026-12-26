@@ -144,6 +144,19 @@ an outside specialist.
     * For e ≥ 2 it gives cell charts and Theorem KC_e; it also gives non-product face charts
       (Theorem FK_V, `FACE_KRONECKER.md` §6).
     * §7.0 has a table of the status of every class.
+  * *Milestones M1 and M2 assembled [P].* `combined/ASSEMBLY_E1.md` (Theorem M1) covers
+    dim π₁(V) ≥ n − 1. `combined/ASSEMBLY_E2.md` covers e = 2: Theorem M2_P for products with a
+    free surface and Theorem M2_V for non-products with surface fibres (from
+    `combined/SURFACE_FIBRES.md`).
+    * Each is a table of existence-good and density-good components of the cone C_X, with an
+      explicit residue of degenerate cases. No V is known to lie in a residue, and none is shown
+      to be empty.
+    * For almost every complex linear position of X, density holds for every fibre dimension
+      under (CI), a generically reduced cone and TRI* (Corollary Mg_V). Lemma ZR_V removes the
+      irrationality condition at non-product end charts off rational hyperplanes. So the old
+      statement "density for non-products is open" now holds only at aligned resonances and at
+      degenerate charts.
+    * The strata e ≥ 3 (M3) are open beyond generic linear position.
 * **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
   *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
   [P]. A specialist's check of `LEMMA_G.md` §4 is still advisable.
