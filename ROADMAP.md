@@ -1082,6 +1082,14 @@ non-products with surface fibres.
 
 **Milestone M3: general V.**
 * D1–D5 in every dimension.
+  * *Started [P]:* the end charts reached from smooth real points now exist for every
+    dim R ≤ e − 1 (Lemma E₂ with Lemma E_m(c), `combined/PRODUCTS_SURFACE.md` §2a). The Gordan
+    cone comes from a stable intersection of the fan with R^⊥, under (SI) and a general-position
+    condition (gen).
+  * Density for almost every complex linear position holds for every e (Corollary Mg_V,
+    `combined/SURFACE_FIBRES.md` §4).
+  * Real type (dim R = e) at smooth real points is Corollary GG [Gal], with (E) and (F) or a
+    non-exceptional coincidence. Omitted coincidences in codimension e ≥ 3 have no chart yet.
 * **Termination**: a measure of complexity that strictly decreases along every chain of refined
   charts, with rotundity forcing the chain to end at a good chart. Candidates for the measure
   are the dimension of the boundary variety, the multiplicity at a singular direction, and the

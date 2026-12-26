@@ -340,6 +340,9 @@ only the fact that the X-equations involve y alone.
   * Lemma E₂ helps when R contains further real vectors, and the e rays of a cone σ positively
     span R* after projection. That needs e ≥ dim R + 1, so it can help only for fibres of
     dimension e ≥ 2, with R = ℝq ⊕ (more) and e ≥ 3 if dim R = 2.
+  * *Since then:* such a cone exists under a stable-intersection condition and a
+    general-position condition (Lemma E_m(c), `PRODUCTS_SURFACE.md` §2a; with the fibre fan Σ for
+    non-products).
   * For e = 2 with R = ℝq and w* omitted, Lemma E₂ is blind. The log-scale charts of
     `PRODUCTS_SURFACE.md` §4 are the product version of what is needed then.
 * **Existence of a good σ.** For dim R = 1 with r vanishing on no ray of Trop(T₁(ξ₀)), the

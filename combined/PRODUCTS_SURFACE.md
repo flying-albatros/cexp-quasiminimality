@@ -337,8 +337,49 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
   vector of the row space is ≥ 0 on σ.
   * The existence argument of Theorem E₂(b) also works when dim R = 1, through codimension-one
     connectivity.
-  * For 2 ≤ dim R ≤ m − 1, one needs a maximal cone whose rays positively span R* after
-    projection. That needs a degree argument, which is not done here.
+  * ~~For 2 ≤ dim R ≤ m − 1, one needs a maximal cone whose rays positively span R* after
+    projection. That needs a degree argument, which is not done here.~~ *Since then:* Lemma E_m(c)
+    below, by a stable intersection.
+
+> **Lemma E_m(c) (a Gordan cone for 1 ≤ dim R ≤ m − 1) [P].** Let F := Trop(W), of pure dimension
+> m, and R ⊆ ℝⁿ a subspace of dimension ρ with 1 ≤ ρ ≤ m − 1. Put P := R^⊥, of dimension n − ρ.
+> Assume:
+> * **(SI)** the stable intersection F·P is non-zero;
+> * **(gen)** P meets the union of the cones of F of dimension < m in a set of dimension < m − ρ.
+>
+> Then some maximal cone σ of F satisfies Gordan's condition for R: no non-zero r ∈ R has
+> r·v ≥ 0 for all v ∈ σ. Moreover span σ + P = ℝⁿ.
+
+*Proof.*
+* **Gordan's condition as a crossing.** Let p: ℝⁿ → R* be restriction of linear forms, with
+  kernel P. For a simplicial cone σ, "no non-zero r ∈ R is ≥ 0 on σ" says that the closed convex
+  cone p(σ) has dual {0}, that is, p(σ) = R*.
+  * For simplicial σ this holds iff P meets relint σ and p(span σ) = R*. The second condition is
+    span σ + P = ℝⁿ.
+* **The stable intersection.** F·P is a balanced weighted fan of pure dimension m − ρ ≥ 1,
+  supported on F ∩ P. By (SI) its support is non-empty, so it has dimension m − ρ.
+  * By (gen), it is not contained in the cones of F of dimension < m. So it meets relint σ for
+    some maximal cone σ, at a point x where σ ∩ P has dimension m − ρ.
+  * Then dim(span σ ∩ P) = m − ρ, so dim(span σ + P) = m + (n − ρ) − (m − ρ) = n.
+* Both conditions of the first step hold for this σ. ∎
+
+* **ρ = 1.** P = r^⊥. (gen) says that r vanishes on no ray, as in Theorem E₂(b), and (SI) holds
+  because a balanced fan meets both sides of a hyperplane. So Lemma E_m(c) contains the existence
+  part of Theorem E₂(b).
+* **When (SI) holds.** For rational R it says that the characters s^r, r ∈ R ∩ ℤⁿ, are
+  algebraically independent on W. Indeed F·P is then the tropicalization of W ∩ g·T_P for generic
+  g, and this intersection is non-empty exactly when W → (ℂ^×)ⁿ/T_P is dominant.
+  * For real R the stable intersection is given by the fan displacement rule, with the
+    multiplicities w_σ·|det| of the real pushforward used in Lemma X₂ (`SURFACE_FIBRES.md` §5).
+  * (SI) is then a finite non-degeneracy condition on P. I do not claim that it follows from the
+    rational case by approximation.
+* **When (gen) fails.** P then meets a lower-dimensional cone in dimension ≥ m − ρ. That is the
+  higher-dimensional form of (T2), where every sign change passes through rays in r^⊥; Lemma Q
+  shows that it occurs at omitted rational coincidences.
+* **With Lemma E₂.** If moreover L(ξ₀)V_σ is invertible at the cone of Lemma E_m(c), Theorem E_m
+  applies near the direction ξ₀, and Theorem Z_m gives density (X free, C generically reduced
+  along the component). For non-products, replace Trop(W) by the fibre fan Σ and Theorem E_m by
+  Theorem KGER (`SURFACE_FIBRES.md` §3).
 * `num/e2_check.py` (§5) checks Lemma E₂ in two cases, with a control:
   * n = 5 with R = 0;
   * n = 4 with R = ℝr and the sign condition;
