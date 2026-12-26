@@ -174,13 +174,13 @@ limit problem.
 > **Corollary D′_gen.** Let e = 1 and C_X ∩ iℝⁿ = {0} (Φ_top has no real zeros). Let v ∈ ℤⁿ be
 > primitive, and suppose that for some θ ∈ ℝⁿ ∖ ℝv the leading system of
 > `END_ROUCHE_GENERAL.md` (Theorem GER, σ = ℝ₊v) has an isolated solution (ω₀, τ′₀). (The
-> condition θ ∉ ℝv costs nothing: isolated solutions persist when θ is perturbed.) Then the sign condition holds
-> automatically, and V has infinitely many exponential points.
+> condition θ ∉ ℝv costs nothing: isolated solutions persist when θ is perturbed.) Then the
+> sign condition holds automatically, and V has infinitely many exponential points.
 
 *Proof.* The first equation of the leading system is Φ_top(vω + 2πiθ) = 0, since Φ does not
 involve s. If Re ω₀ = 0, then ζ = vω₀ + 2πiθ = i(v·Im ω₀ + 2πθ) lies in iℝⁿ and is nonzero,
-since θ ∉ ℝv. It would then be a real direction at infinity of X, which is excluded. So ω₀ ∉ iℝ, and for m = 1 GER needs only that, by its symmetry
-(ω, θ) ↦ (−ω, −θ). ∎
+since θ ∉ ℝv. It would then be a real direction at infinity of X, which is excluded. So
+ω₀ ∉ iℝ, and for m = 1 GER needs only that, by its symmetry (ω, θ) ↦ (−ω, −θ). ∎
 
 This is the general-V form of Corollary D′ (`PROP_D.md`). Its remaining hypothesis concerns the
 τ′-part alone. For generic ζ ∈ C_X, the initial system of the fibre equations along v must have
@@ -382,8 +382,9 @@ Status by e = n − dim π₁(V):
   different y-degrees), Corollary GG has nothing to work with. The K-adic tropical variety of the
   fibre then gives cell charts (Theorem GKK_e). For real X, Theorem KC_e gives points over every
   lattice point near Kξ₀ wherever ker G crosses a maximal cell transversally, with no Kronecker
-  or coincidence condition (Lemma X_e gives the crossing under recession conditions). The amoeba problem of §5 is subsumed. Without real
-  directions at infinity (the real-part regime), see `FIBRE_FAN.md` and `FACE_KRONECKER.md`.
+  or coincidence condition (Lemma X_e gives the crossing under recession conditions). The
+  amoeba problem of §5 is subsumed. Without real directions at infinity (the real-part regime),
+  see `FIBRE_FAN.md` and `FACE_KRONECKER.md`.
 
 ## 7. Numerics (`num/general_kronecker_check.py`)
 
