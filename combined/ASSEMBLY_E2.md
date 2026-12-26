@@ -24,8 +24,8 @@ an explicit residue.
   a point with ℚ-independent coordinates, and density is Theorem ZI.
 * **The residue (§3).** It consists of the products all of whose components are bad. A component
   can be bad only through the listed failures. The most substantial are:
-  * density at s = 1 rational coincidences with a rank-one rational kernel (log-scale and corner
-    charts);
+  * density at s = 1 rational coincidences with a rank-one rational kernel, in case (β), at
+    spiralling corner charts and at irrational ξ₀ (rays at rational ξ₀ are Proposition Z_LS₂);
   * non-curvilinear non-reduced components;
   * (E) failing with first-order data constant along the R-orbits;
   * real-type data at the end of the tangent-cone iteration;
@@ -78,10 +78,10 @@ an explicit residue.
 | (S) or (S′), R′ = 0 | some maximal σ with L′V_σ invertible (Theorem E₂(a), Lemma E₂′) | always (Theorem Z_m) |
 | (S) or (S′), R′ = ℝr, r irrational | L′V_σ invertible at a cone with the sign condition, which exists when r vanishes on no ray (Theorem E₂(b), Lemma E₂′) | always (Theorem Z_m) |
 | (S), rational R′ = ℝq (s = 1, not real type), w* attained | (E) (Corollary GG) [Gal] | (ZR) (Theorem ZR) |
-| (S), as above, w* omitted | (E), (ν), h_D non-constant (Theorem LS₂(α) or (β)) | rank ker L ∩ ℤⁿ ≥ 2 with the analogue of (BC-ND) (Lemma PL, §4d) |
+| (S), as above, w* omitted | (E), (ν), h_D non-constant (Theorem LS₂(α) or (β)) | rank ker L ∩ ℤⁿ ≥ 2 with the analogue of (BC-ND) (Lemma PL, §4d); or ξ₀ rational, case (α) and (ρ) on one ray (Proposition Z_LS₂) |
 | (S), real type, s = 0 | (E) (Corollary GG) [Gal] | (I) at ξ₀ (Theorem ZI), or (ZR) |
 | (S), real type, s ≥ 1, w* attained | (E) (Corollary GG) [Gal] | (ZR) (Theorem ZR) |
-| (S), real type, s = 1, w* omitted | (E), (ν), h_D non-constant, W schön (Theorem GC, then LS₂c or LS₂(α)) | rank ker L ∩ ℤⁿ ≥ 2, with (BC-ND) (Lemma PL; LS₂c in case (γ)) |
+| (S), real type, s = 1, w* omitted | (E), (ν), h_D non-constant, W schön (Theorem GC, then LS₂c or LS₂(α)) | rank ker L ∩ ℤⁿ ≥ 2, with (BC-ND) (Lemma PL; LS₂c in case (γ)); or ξ₀ rational and, on one ray, t ∉ ℚ or (ρ_c) at LS₂c, or (ρ) at LS₂(α) (Proposition Z_LS₂) |
 | (S), real type, s = 2, w* omitted | the transversality conditions of Theorem BC₂ | a sheet plane through ξ₀ and (BC-ND) (Theorem Z_BC₂) |
 | (T) | a non-degenerate contact of the tangent-cone quotient Q₁ (Lemma TC), for instance for almost every linear position when Q₁ has no real points | always at the resulting E_m contact (Theorem Z_m) |
 | (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂) |
@@ -260,8 +260,10 @@ only if every component of C is bad. A component is bad only through one of thes
 3. **Rational coincidences with omitted values:**
    * (ν⁺) or (u-dom) failing, h_D constant, or degenerate BC₂ data (existence). Failure of (ν)
      alone is Theorem LS₂⁺;
-   * density at s = 1 when ker L ∩ ℤⁿ has rank one. This is every s = 1 case for n = 4. Only rays
-     of sheets are available there at log scale, and LS₂c planes spiral.
+   * density at s = 1 when ker L ∩ ℤⁿ has rank one, which is every s = 1 case for n = 4: in case
+     (β), where the sheets drift; at corner charts with complex ζ, which spiral; and at irrational
+     ξ₀. On rays at rational ξ₀, case (α) under (ρ) and the real corner charts with t ∉ ℚ (or
+     (ρ_c)) are Proposition Z_LS₂.
 4. **Coincidence values in B** that are attained but exceptional (Proposition BR).
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
    contacts at the last level.
@@ -402,4 +404,5 @@ a null set in the space of linear positions, for every V with (CI), a genericall
     density on components in rational hyperplanes. At end charts that is Proposition Z_q; at the
     Kronecker-type charts it is open.
 * **The residue items 3 and 7** are the first targets on the product side. They are density at
-  s = 1 log-scale points, and the two-scale core of D2.
+  s = 1 log-scale points in case (β) and at spiralling corners (rays at rational ξ₀ are done:
+  Proposition Z_LS₂), and the two-scale core of D2.

@@ -1,0 +1,22 @@
+================================================================================================
+ray of sheets (0, K, 1, -2); t = -zeta = sqrt 2 = 1.41421356237
+         K     ReL1/logK     ReL2/logK     ReL2/ReL1       resid    e^y in W
+       1e2   -0.62382648   -0.77968731     1.2498464    1.34e-85    1.98e-62
+       1e3   -0.68768509   -0.90568175     1.3170007   3.15e-103    1.98e-62
+       1e4   -0.72307878     -0.972032     1.3442961   6.22e-105    1.98e-62
+       1e6   -0.76665537    -1.0504375      1.370156   4.09e-106    1.98e-62
+       1e8   -0.79544929    -1.0996013     1.3823651   9.41e-108    1.98e-62
+      1e12   -0.83373948    -1.1621964     1.3939564   1.46e-111    1.98e-62
+      1e20   -0.87670249     -1.229711     1.4026549   1.55e-111    1.98e-62
+      1e30   -0.90526978    -1.2734891     1.4067509   3.49e-110    1.98e-62
+  Re L2/Re L1 approaches sqrt 2 = 1.41421356; the nearest rationals with small denominators
+  (7/5 = 1.4, 17/12 = 1.41667, 41/29 = 1.41379) are excluded by the leading-order formula.
+worst residual (X-equations, and e^y on W) = 1.98e-62
+================================================================================================
+degree <= 2: 45 monomials in (y1..y4, s1..s4)
+  random points of X x W: rank 40 of 45; singular values around the cut: 0.000305 | 3.64e-133
+  60 points of the ray K = 40..276: rank 40; singular values around the cut: 3.73e-58 | 1.95e-117
+  ray singular values: 7.7 0.057 0.00084 5.5e-5 2.3e-6 5.4e-8 4.3e-9 1.4e-10 1.1e-11 4.2e-13 2.3e-14 6.6e-16 4.6e-17 1.5e-18 8.5e-20 4.2e-21 2.9e-22 6.1e-24 3.4e-25 1.1e-26 4.7e-28 1.9e-29 5.6e-31 2.0e-32 1.1e-33 2.5e-35 6.1e-37 2.3e-38 7.7e-40 3.8e-41 1.2e-42 3.4e-44 9.1e-46 1.8e-47 3.5e-49 9.1e-51 1.0e-52 3.2e-54 1.4e-56 3.7e-58 1.9e-117 1.0e-119 2.2e-121 3.5e-141 1.8e-143
+================================================================================================
+One ray of sheets has the full rank of X x W in degree <= 2: no quadric vanishes on its
+points unless it vanishes on X x W (5 relations: Phi1, Phi2 and three quadrics of W).

@@ -819,9 +819,10 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
   * Rouché charts at initial components of multiplicity ≥ 2 (`CURVE_FIBRES.md` §7f);
   * E⁺-type charts whose edge polynomial has only multiple roots (simple roots are done:
     `CURVE_FIBRES.md` §7i, Theorem Z_E⁺ and Corollary Z_E⁺′), LS₂-type points at s = 1 with a
-    rank-one rational kernel (s = 2 boundary charts and RO₂ points are done: `PRODUCTS_SURFACE.md`
-    §4d), and FK_V points outside (I) and (ZR) (Theorem ZI_FK, `FACE_KRONECKER.md` §6, covers
-    those);
+    rank-one rational kernel in case (β), at spiralling corner charts and at irrational ξ₀ (s = 2
+    boundary charts, RO₂ points, and rays at rational ξ₀ by Proposition Z_LS₂ are done:
+    `PRODUCTS_SURFACE.md` §4d), and FK_V points outside (I) and (ZR) (Theorem ZI_FK,
+    `FACE_KRONECKER.md` §6, covers those);
   * non-reduced top forms, apart from E⁺₂ points under (NT) (Corollary Z⁺₂,
     `PRODUCTS_SURFACE.md` §2c).
 
@@ -1025,6 +1026,17 @@ non-products with surface fibres.
      * Left: s = 1 with a rank-one rational kernel (every s = 1 case for n = 4), where only rays are
        available at log scale; LS₂c planes spiral, so Lemma PL fails there, and the face case of
        Theorem Z_m is the natural tool.
+       * *Since then [P]* (§4d there, `num/zls2_check.py`): Lemma ND_P and Proposition Z_LS₂. At a
+         rational ξ₀ one ray suffices. The ray lemma is Lemma RR_K, whose o-minimal proof does
+         not see dim W.
+       * (ND) on the ray follows from a local criterion. A ray curve that runs into a boundary
+         point of W̄ without being a Puiseux branch there lies in no analytic curve germ, so no
+         character is constant on it.
+       * This holds in case (α) when N₂′ and N₁′ are not proportional along the chart, and at
+         real corner charts when t = −ζ is irrational (or under the analogue (ρ_c)). A rank test
+         on one ray gives full rank in degree 2.
+       * Still left: case (β) (drifting sheets), complex ζ (spiralling, not definable) and
+         irrational ξ₀.
      * *Existence when (ν) fails:* Theorem LS₂⁺ (`PRODUCTS_SURFACE.md` §4a). The balance moves to
        the first non-vanishing coefficient ν_{j₀} of the expansion along the exact chart family,
        under (u-dom). `num/cc_check.py` (3) checks a depth-2 corner chart to K = 10³⁰.

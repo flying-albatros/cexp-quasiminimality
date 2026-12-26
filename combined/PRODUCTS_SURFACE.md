@@ -1808,9 +1808,158 @@ of `num/s2_check.py`), at 110 digits.
   6·10⁻¹¹², below the noise floor. Its points converge to P too fast to certify rank 96 at this
   precision, so the test says nothing about a single ray.
 
+**Rays at s = 1: the Puiseux criterion (Lemma ND_P, Corollary RD₂, Proposition Z_LS₂).** At a
+rational ξ₀ with s = 1, the sheets along ker L(ξ₀) ∩ ℤⁿ ⊇ ℤω, ω := Nξ₀ primitive, form rays
+p₁ + 𝔪ω. The "What is left" list below asked for two things.
+* A two-variable form of Lemma RR. This is Lemma RR_K of `CURVE_FIBRES.md` §7e: its o-minimal
+  proof does not see the dimension of W.
+* A relation-lattice condition of the kind (OP3). It can be replaced by a local criterion at the
+  limit point of the ray curve. A curve that runs into a boundary point of W̄ without being a
+  Puiseux branch there lies in no analytic curve germ, so no character is constant on it.
+
+> **Lemma ND_P (the Puiseux criterion) [P].** Let W ⊆ (ℂ^×)ⁿ be a free irreducible surface and
+> P ∈ W̄ a boundary point of a tropical compactification at which W̄ is smooth. P is either a
+> point of a boundary curve D off the corners, with coordinates (u, γ) and D = {u = 0}, or a
+> regular corner, with coordinates (u₁, u₂). Let s: S → W be holomorphic on a sector S, with
+> s(𝔪) → P as 𝔪 → ∞ in S. Suppose:
+> * **(NP)** no analytic curve A in a neighbourhood of P contains s(𝔪) for all large 𝔪 ∈ S.
+>
+> Then no character s^μ with μ ∈ ℤⁿ ∖ 0 is constant along s(S). (NP) holds in each of these cases.
+> * **(a) Off the corners.** Along the curve, γ is not of the form λ(u^{1/N}) with λ a convergent
+>   power series, for any N and any branch of the root. This holds for instance if
+>   γ = P(u) + c·u^r(log u)^j(1 + o(1)), with P a polynomial in u^{1/N}, r ∈ ℚ, j ∈ ℤ ∖ {0} and
+>   c ≠ 0.
+> * **(b) At a corner.** Along the curve, log|u₂|/log|u₁| → θ, and either θ ∉ ℚ, or θ = a/b in
+>   lowest terms and b·log u₂ − a·log u₁ is not a constant plus a convergent power series in
+>   u₁^{1/N}.
+
+*Proof.*
+1. **A constant character gives an analytic curve.** Suppose s^μ ≡ c along s(S). Then c ≠ 0, ∞.
+   * *Off the corners.* Near P, s^μ = u^{μ·v_ρ}h(u, γ)^μ with h holomorphic and non-vanishing.
+     Since u → 0 along the curve while s^μ stays at c, μ·v_ρ = 0.
+     So the curve lies in A := {h^μ = c}.
+   * *At a corner.* s^μ = u₁^{m₁}u₂^{m₂}h^μ, with m_i := μ·v_i. If m₁, m₂ ≥ 0, not both zero, then
+     s^μ → 0; if both are ≤ 0, it tends to ∞. So either m₁ = m₂ = 0 and A := {h^μ = c}, or, say,
+     m₁ > 0 > m₂, and A := {u₁^{m₁}h^μ = c·u₂^{−m₂}}.
+   * In both cases A is analytic near P, and A is not a neighbourhood of P, since s^μ is
+     non-constant on W, which is free. So A is an analytic curve, against (NP).
+2. **(a).** Every germ of analytic curve at P is a finite union of irreducible germs: D itself
+   and branches γ = λ_i(u^{1/N}).
+   * The curve has u ≠ 0, so it avoids D.
+   * It is connected, and distinct branches meet only at P. So for large 𝔪 it would lie in one
+     branch, and γ = λ_i(u^{1/N}) along it.
+   * In the example, γ − P(u) would be ≍ u^r(log u)^j, while a Puiseux series minus a polynomial
+     in u^{1/N} is 0 or ≍ u^{r′} with r′ rational. A ratio u^{r−r′}(log u)^j with j ≠ 0 has no
+     non-zero finite limit.
+3. **(b).** An irreducible germ at the corner other than the axes is t ↦ (t^{N₁}φ₁(t), t^{N₂}φ₂(t))
+   with φ_i(0) ≠ 0. Along it, log|u₂|/log|u₁| → N₂/N₁ ∈ ℚ.
+   * If N₂/N₁ = a/b in lowest terms, then u₂^b/u₁^a = φ₂(t)^b/φ₁(t)^a.
+   * t is a convergent power series in u₁^{1/N₁}. So b·log u₂ − a·log u₁ is a constant plus a
+     convergent power series in u₁^{1/N₁}. ∎
+
+> **Corollary RD₂ (density from one ray) [P].** Let X be irreducible and W a free surface.
+> Suppose a chart gives, for every large integer 𝔪, an exponential point over the sheet
+> p₁ + 𝔪ω. Suppose these points are the values at integers of a ray curve
+> 𝒟 = {(y(𝔪), s(𝔪)) : 𝔪 ∈ S} ⊂ X × W, holomorphic in 𝔪 and definable in ℝ_{an,exp}, with
+> y − log s ∈ 2πi(p₁ + ℂω) on 𝒟. If s(𝔪) tends to a boundary point P with (NP), then the
+> exponential points of X × W are Zariski dense in X × W.
+
+*Proof.* Let G vanish at the exponential points.
+* The proof of Lemma RR_K applies: G∘𝒟 is definable on a real half-line and vanishes at every
+  large integer, so it vanishes on a half-line, hence on 𝒟.
+* By Lemma ND_P no character is constant on s(𝒟). In particular (ND) holds: no s^μ with
+  0 ≠ μ ∈ ω^⊥ is constant on 𝒟.
+* The proof of Lemma A_K applies: Ax's theorem makes 𝒟 Zariski dense in X × W. ∎
+
+> **Proposition Z_LS₂ (density on rays of s = 1 log-scale points) [P].** Assume the setting of §3
+> with w* omitted, X irreducible and W free, and let ξ₀ be rational, with ω := Nξ₀ ∈ ℤⁿ
+> primitive.
+> * **(a) Case (α).** Let p₁ be a sheet with q·p₁ = −j₀ such that h_D(γ∞) + 2πiL₂′·p₁ + c″ = 0 has
+>   a solution γ∞ with h_D′(γ∞) ≠ 0 and κ(γ∞) ≠ 0. Put Z₀ := 2πip₁ + log h(0, γ∞). Suppose:
+>   * **(ρ)** N₂′(Z₀ + v_ρL) is not a constant multiple of N₁′(Z₀ + v_ρL), as polynomials in L.
+>
+>   Then the exponential points of X × W are Zariski dense.
+> * **(b) Real corner charts.** In case (γ), at a regular corner with the sign condition
+>   (Theorem LS₂c), every sheet p₁ with q·p₁ = −j₀ gives a ray.
+>   * If t := −ζ = −(r·v_ρ)/(r·v_{ρ′}) is irrational, the exponential points of X × W are Zariski
+>     dense.
+>   * If t is rational, the same holds under **(ρ_c)**: N₂′/N₁′ is not constant along the chart
+>     family Z = 2πip₁ + v_ρL₁ + v_{ρ′}ℓ₂(L₁) + log h(0) of step 3 of Theorem LS₂c.
+
+*Proof.*
+1. **Ray curves.** Along p = p₁ + 𝔪ω, the offset δ = p − Kξ₀ = p₁ is fixed, with K := N𝔪. So the
+   chart equations depend on 𝔪 only through K and log K.
+   * The proofs of Theorems LS₂ and LS₂c solve them by Rouché in a polydisc around the prediction.
+     The same works for complex 𝔪 in a sector, and the solution is unique there, so it is
+     holomorphic in 𝔪.
+   * It is definable in ℝ_{an,exp}, as in Lemma RR_K. The equations are built from polynomials,
+     log, and the restricted analytic functions h and κ near P.
+   * In case (γ), Λ is real, so the prediction e^{L₁} ≍ K^{−1/Λ}(log K)^{1/Λ} does not rotate.
+   * On the ray curve, y − log s = 2πi(p₁ + 𝔪ω).
+2. **(a): the expansion along D.** Row 1 of §4 gives
+   1/(2πiK) = −κ(γ)u^k(1 + O(u))/N₁′(Z) + O(|Z|³/K²)/N₁′(Z).
+   * Substitute this into row 2, which in case (α) has no term in L at leading order. With
+     A := L₂′·∂_u log h(0, γ∞) and ρ := N₂′/N₁′, row 2 becomes
+     h_D′(γ∞)(γ − γ∞) = −Au + κ(γ∞)u^kρ(L) + O(u²(log u)^C + u^{k+1}(log u)^C).
+     The remainder collects |γ − γ∞|², u|γ − γ∞|, the u- and γ-dependence of N_i′(Z), and
+     |Z|³/K² ≍ u^{2k}/|L|.
+   * ρ(L) is a ratio of polynomials of degree ≤ 2 in L, non-constant by (ρ). So as |L| → ∞,
+     ρ = ρ₀ + ρ_jL^j(1 + o(1)) for some j ∈ ℤ ∖ {0} and ρ_j ≠ 0: j > 0 if deg N₂′ > deg N₁′,
+     and j < 0 otherwise.
+   * Solving by the implicit function theorem, γ = λ(u) + (κ(γ∞)ρ_j/h_D′(γ∞))·u^kL^j(1 + o(1)),
+     with λ analytic. The constant part ρ₀ is absorbed in λ. Truncating λ at order u^k gives the
+     form of Lemma ND_P(a), with r = k. Lemma ND_P(a) applies.
+3. **(b).** By the rates of Theorem LS₂c, Re L₂/Re L₁ → θ₂/θ₁ = t.
+   * If t ∉ ℚ, Lemma ND_P(b) applies.
+   * If t = a/b, step 2 of Theorem LS₂c gives b·log u₂ − a·log u₁ = b(L₂ + ζL₁). Its expansion is
+     a constant, plus terms analytic in (u₁, u₂), plus
+     −(b/λ′)κ̂e^{kL₁+k′L₂}ρ_c(L₁)(1 + o(1)).
+   * The last term is a monomial in (u₁, u₂) times the ratio ρ_c of N₂′ and N₁′ along the
+     family. Along the curve u₂ = c₀u₁^t(1 + o(1)). So, as in step 2, under (ρ_c) this term has a
+     part c·u₁^{k+k′t}L₁^j(1 + o(1)) with j ≠ 0 and c ≠ 0.
+   * The other terms are analytic in (u₁^{1/b}, b(L₂ + ζL₁)) and small. Solving for b(L₂ + ζL₁),
+     it is a constant plus a convergent power series in u₁^{1/b}, plus that part. This is not of
+     the form excluded in Lemma ND_P(b), which applies.
+4. Corollary RD₂. ∎
+
+*Remarks.*
+* **n = 4.**
+  * Outside real type (L₂′ not real modulo q), ker L ∩ ℝ⁴ = ℝξ₀, so a non-zero rational kernel
+    makes ξ₀ rational. In real type, ker L ∩ ℝ⁴ = T_{ξ₀}C′_ℝ is a plane, and the proposition
+    applies at the rational points of C′_ℝ, if there are any.
+  * At a rational ξ₀, case (α) needs ξ₀ ∥ v_ρ. Otherwise L₂′, which vanishes on ξ₀ and v_ρ, would
+    be rational modulo q, and s = 2.
+  * So for n = 4 the proposition covers the real corner charts with t irrational at rational real
+    points, which is the generic real case there, and case (α) when ξ₀ ∥ v_ρ.
+* **What it does not cover.**
+  * *Case (β).* The sheets drift (|δ_K| ≍ log K), so each sheet carries points only for K in a
+    window of bounded log-length. Uniform finiteness in ℝ_{an,exp} still makes G vanish on the
+    curve of one long window. But that curve does not run into a point of D: γ moves along an
+    arc. So Lemma ND_P does not apply, and (ND) there is not shown.
+  * *Complex ζ.* LS₂c points spiral along a ray (arg u₁ ≍ log K). The ray curve is not definable,
+    and Lemma RR_K does not apply.
+  * *Irrational ξ₀.* There are no rays.
+  * *Degenerate data.* (ρ) failing in case (α), and t rational with (ρ_c) failing.
+* **Numerics** (`num/zls2_check.py`, output `num/zls2_check.out`).
+  * *The example.* n = 4, real type, ξ₀ = e₂, q = e₁ and r = (0, 0, √2, −1), so s = 1 and
+    ker L ∩ ℤ⁴ = ℤe₂. W has a regular corner on the rays e₃ and e₄, so t = √2.
+  * *The ray.* On the ray of sheets (0, K, 1, −2), Newton from the LS₂c prediction finds the
+    exponential points for K = 10² … 10³⁰. Residuals are ≤ 10⁻⁵⁹, and Re L₂/Re L₁ rises from 1.25
+    to 1.407, towards √2.
+  * *Rank test.* At 140 digits, the 45 monomials of degree ≤ 2 in (y, s), evaluated at 60 points
+    of this one ray (K = 40, …, 276), have rank 40. Random points of X × W also give rank 40: the
+    five relations are Φ₁, Φ₂ and three quadrics of W. On the ray the 40th singular value is
+    3.7·10⁻⁵⁸ and the 41st is 1.9·10⁻¹¹⁷.
+  * So no quadric vanishes on the points of one ray unless it vanishes on X × W. The singular
+    values along a ray decay geometrically, as for any one-parameter analytic family, which is
+    why 140 digits are needed.
+
 **What is left of density at the boundary charts** (ROADMAP M2 step 4).
 * **s = 1 with a rank-one rational kernel.** This is every s = 1 case when n = 4: the points of
-  Theorems LS₂(α), (β) and LS₂c.
+  Theorems LS₂(α), (β) and LS₂c. *Since then:* Proposition Z_LS₂ above gives density on rays at
+  rational ξ₀, in case (α) under (ρ), and at real corner charts when t ∉ ℚ or under (ρ_c). What
+  follows is the original analysis; it still applies to case (β), to complex ζ and to irrational
+  ξ₀.
   * Only rays of sheets are available, at log scale in u.
   * A ray curve projects to a curve in W. So a two-variable form of Lemma RR is needed, together
     with a relation-lattice condition of the kind (OP3) of `CURVE_FIBRES.md` §7i.
