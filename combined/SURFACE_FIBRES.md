@@ -1,9 +1,11 @@
 # Non-products with surface fibres (M2 step 5)
 
 This note starts milestone M2 step 5 of ROADMAP §7.3: V satisfying (CI) with fibres of dimension
-e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`. Part 1, below, covers the
-charts that use only the fibre fan Σ: the real-part regime, and the end charts reached from smooth
-real points. Sections 2 and 4 hold for every fibre dimension e.
+e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
+* Part 1 (§§1–4) covers the charts that use only the fibre fan Σ: the real-part regime, and the
+  end charts reached from smooth real points. Sections 2 and 4 hold for every fibre dimension e.
+* Part 2 (§5) adds the K-adic Kronecker charts at smooth real points, through the K-adic tropical
+  surface of the fibre.
 
 **Status.**
 * **Lemma ZR_V [P], new (§2).** At a non-degenerate K-adic end chart (Theorem KGER) on a maximal
@@ -27,12 +29,24 @@ real points. Sections 2 and 4 hold for every fibre dimension e.
   * This is Corollary M2g of `ASSEMBLY_E2.md`, for non-products and every e.
   * Its Lemma RP fills a step that the proof of Corollary M2g took for granted: for almost every g,
     if gC has non-zero real points, it has real points at which it is smooth, with R = 0.
-* **Numerics** (§5). `num/e2v_check.py` checks Theorem E₂_V for n = 4, with R = ℝr and the sign
-  condition, at an end where GER's leading system has no solution in the torus. It also runs a
-  control cone without the sign condition.
-* **Not here** (§6): real type and rational rows at smooth real points, where the K-adic tropical
-  surface T(ζ₀) is needed; non-reduced real components; (E) failing (D2); the aligned resonance of
-  Lemma ZR_V(4); the assembled statement for non-products.
+* **Lemma X₂ and Theorem PS_V [P], new (§5, part 2).** Lemma X₂ compares two degrees of the
+  K-adic tropical surface T(ζ₀): that of its recession fan and that of its star at 0, the fan of
+  the limit fibre. When the first is larger, ker G crosses T(ζ₀) away from 0, and at a transverse
+  crossing a cell chart puts an exponential point over every lattice point near Kξ₀, with no
+  Kronecker or coincidence condition. Theorem PS_V collects the charts at a smooth real point:
+  * E₂_V when dim R ≤ 1, now including rational r. For a product, Lemma Q makes E₂ blind there
+    when the coincidence value is omitted; for a non-product it does not;
+  * cell charts and Corollary GG_K at K-adic crossings in real type;
+  * Corollary GG at a = 0.
+
+  Density holds there off rational hyperplanes (Lemma ZR_V, Theorem ZI_KK with (I)).
+* **Numerics** (§6). `num/e2v_check.py` checks Theorem E₂_V for n = 4, with R = ℝr and the sign
+  condition, at an end where GER's leading system has no solution in the torus. There r is
+  proportional to a rational vector. It also runs a control cone without the sign condition.
+* **Not here** (§7): omitted coincidence values where every crossing is at a non-transverse point,
+  for instance at a = 0 when all crossings are there; non-reduced real components; (E) failing
+  (D2); components in rational hyperplanes (Lemma ZR_V(4), and the rational real type of §5); the
+  assembled statement for non-products.
 * Nothing here is machine-checked, and it needs an independent check.
 
 ---
@@ -362,14 +376,143 @@ For g ∈ GL_n(ℂ) put V_g := {(gy, s) : (y, s) ∈ V}. As in step 1 of Theorem
   The non-generic positions are what the case analysis of M2 is about (`ASSEMBLY_E2.md` for
   products).
 
-## 5. Numerical check (`num/e2v_check.py`, output `num/e2v_check.out`)
+## 5. Smooth real points: K-adic crossings (Lemma X₂, Theorem PS_V)
+
+At a smooth real point ξ₀ of C, the exponential points near the direction ξ₀ come in two kinds.
+* *End charts reached from ξ₀* (§3) live at the exponential scale and see only Σ. They need
+  dim R(ξ₀) ≤ 1 and a cone of Σ with the sign condition.
+* *K-adic Kronecker charts* at ξ₀ itself live at the logarithmic scale: y = 2πip + a·log K + log t,
+  with La = 0 (`CURVE_FIBRES.md` §7b). They see the K-adic tropical surface T := T(ζ₀) of the
+  fibre over y = Kζ₀, ζ₀ = 2πiξ₀, and its initial degenerations in_a(𝒞).
+
+For a product, T = Trop(W) is a fan and the only crossing is a = 0. For a non-product, T is a
+balanced 2-dimensional polyhedral complex, and crossings away from 0 are typical.
+
+**Notation.**
+* 𝒞 is a component of the K-adic fibre 𝒱_{ζ₀} with T = Trop(𝒞), and (TR) is the condition of
+  `CURVE_FIBRES.md` §1 at ζ₀. Its part (ii) asks for 𝒞 free; with the lattice U of §7f (Lemma
+  X^U) in place of freeness, everything below holds as stated.
+* In real type, L = ΛG with Λ ∈ GL₂(ℂ) and G real of rank 2, and La = 0 iff Ga = 0 for real a.
+* A *crossing* is a point a ∈ T ∩ ker G. It is *transverse* if a lies in the relative interior of
+  a 2-cell whose direction space U has U ∩ ker G = 0.
+* At a transverse crossing, in_a(𝒞) is a finite union of T_U-orbits, and Corollary EK_e gives a
+  *cell chart*: an exponential point over every lattice point near Kξ₀.
+* If 0 ∈ T, its star star₀(T) is Trop(T₁(ξ₀)), the fan of the limit fibre of `GENERAL_V.md`.
+
+**Degrees.** For a balanced 2-dimensional complex F on which G is proper, the pushforward G_*[F]
+has constant density on ℝ²: the image of each 2-cell σ carries the weight w_σ·|det G|_σ|, and
+balancing at each 1-cell becomes equality of the densities on the two sides of its image. Call
+this density deg_G F. For rational G it is the degree of the character map s ↦ s^G, up to the
+index of G(ℤⁿ) in ℤ².
+
+> **Lemma X₂ (crossings away from the origin) [P].** Let 𝒞 ⊆ (𝕂^×)ⁿ be an irreducible surface,
+> T := Trop(𝒞), and G: ℝⁿ → ℝ² linear and onto. Assume:
+>   (i) rec(T) ∩ ker G = {0};
+>   (ii) some maximal cone of rec(T) has span ∩ ker G = {0};
+>   (i₀) if 0 ∈ T, then star₀(T) ∩ ker G = {0}.
+>
+> Put m := deg_G rec(T), and m₀ := deg_G star₀(T) if 0 ∈ T, m₀ := 0 otherwise. If m > m₀, then
+> ker G ∩ T contains a point a ≠ 0. If moreover ker G meets no cell of T of dimension ≤ 1 except
+> at 0, every such a is a transverse crossing.
+
+*Proof.*
+1. **Properness and constancy.** By (i), G is proper on T (`CURVE_FIBRES.md`, proof of Lemma
+   X_e), so deg_G T is defined. It equals deg_G rec(T): the rescalings λ^{−1}T converge to rec(T)
+   as weighted complexes as λ → ∞, G is proper on all of them uniformly, and the density is
+   computed at a fixed generic point. So deg_G T = m, and m > 0 by (ii), as in Lemma X_e.
+2. **Near 0.** Suppose G^{−1}(0) ∩ T ⊆ {0}.
+   * By properness, for x ∈ ℝ² near 0, all of G^{−1}(x) ∩ T lies in a small ball B around 0. If
+     0 ∉ T, it is empty; if 0 ∈ T, then T ∩ B = star₀(T) ∩ B.
+   * By (i₀), G is proper on star₀(T), and star₀(T) is a cone. So the density of G_*[T] near 0 is
+     deg_G star₀(T) = m₀ (or 0).
+   * Since the density is constant, m = m₀, which is excluded. So G^{−1}(0) ∩ T contains a ≠ 0.
+3. **Transversality.** Let a ≠ 0 lie in a cell σ′ of T, and suppose a is not a transverse
+   crossing.
+   * If dim σ′ ≤ 1, this is excluded by hypothesis. So σ′ is a 2-cell with direction space U, a
+     lies in its relative interior, and U ∩ ker G ≠ 0.
+   * Then K′ := ker G ∩ σ′ is convex, of positive dimension at a, and bounded by (i). So it meets
+     the relative boundary of σ′, a union of cells of dimension ≤ 1, at some point b.
+   * b ≠ 0: if 0 ∈ K′, the segment [0, a] ⊆ K′ would put non-zero points of star₀(T) in ker G,
+     against (i₀). So b is excluded by hypothesis. ∎
+
+*Remarks.*
+* **m₀ = 0** (the limit fibre T₁(ξ₀) is empty) is Lemma X_e. Lemma X₂ adds the case where
+  T₁(ξ₀) ≠ ∅, which is where Theorem GK and Corollary GG work. There, transverse crossings exist
+  besides a = 0 as soon as m > m₀.
+* **Meaning of m > m₀.** For rational G, a generic point c ∈ (ℂ^×)² has m preimages under
+  s ↦ s^G on 𝒞, counted over 𝕂, and m₀ of them have valuation 0, on T₁(ξ₀) = in₀(𝒞). So m > m₀
+  says that some solutions of s^G = c on the fibre over y ≈ Kζ₀ run off like K^a with a ≠ 0.
+* **Products** have m = m₀, since T = rec(T) = star₀(T) = Trop(W).
+* **Real ξ₀ in general position.** As ξ₀ moves on C′_ℝ, T(ζ₀) is locally constant and ker G(ξ₀)
+  turns with the Gauss map. A cell τ ∌ 0 of dimension ≤ 1 meets ker G(ξ₀) only on a nowhere
+  dense set of ξ₀, unless the Gauss map is degenerate relative to span(τ)
+  (`CURVE_FIBRES.md` §7b, remark after Corollary GG_K). Conditions (i), (ii) and (i₀) are open in
+  ξ₀.
+
+> **Theorem PS_V (smooth real points, non-products) [P].** Assume (CI) with e = 2, and let ξ₀ be
+> a real point of C ∩ C_reg on the component C′. Then V has infinitely many exponential points in
+> each of the following cases. The GG rows are conditional on Gallinaro's Theorem 8.8.
+>
+> | Case at ξ₀ | Chart | Conditions |
+> |---|---|---|
+> | R = 0 | Theorem E₂_V(a) | some maximal σ of Σ with LV_σ invertible; (TRI) along σ on C′ |
+> | R = ℝr, r real (rational or not) | Theorem E₂_V(b) | a maximal σ with (r·v₁)(r·v₂) < 0 and LV_σ invertible (it exists when r vanishes on no ray of Σ); (TRI) along σ on C′ |
+> | real type, a transverse crossing | cell chart (Corollary EK_e) | (TR) at ζ₀. By Lemma X₂, a transverse crossing exists when (i), (ii), (i₀) hold, m > m₀, and ker G meets no cell of dimension ≤ 1 except at 0 |
+> | real type, a non-transverse crossing a | Corollary GG_K | (E) on a 2-dimensional component of in_a(𝒞) with (a) at its generic points, and (F) or w* ∉ B |
+> | dim R ≤ 1, T₁(ξ₀) ≠ ∅ | Corollary GG at a = 0 | (E) on a component of T₁(ξ₀), and (F) or w* ∉ B |
+>
+> Density holds at the E₂_V charts under (TRI*) if C′ lies in no rational hyperplane (Lemma ZR_V).
+> At the cell and GG_K charts it holds by Theorem ZI_KK (for e ≥ 2, `CURVE_FIBRES.md` §7e) at
+> points satisfying (I), provided the chart and (TR) persist on an open subset of C′_ℝ. Such points
+> exist when C′ is of real type and lies in no rational hyperplane.
+
+*Proof.*
+* Each row is the cited result. For the GG rows, Theorem BG of `BOUNDARY_EAC.md` supplies the
+  Kronecker data, as in Corollary GG_K.
+* **The cell chart.** At a transverse crossing a, (TR)(iii) gives (a) of Theorem GKK_e along the
+  T_U-orbits of in_a(𝒞), and L|_{U⊗ℂ} = Λ·G|_U is invertible because U ∩ ker G = 0. Corollary
+  EK_e(1) applies.
+* **(I) in real type.** Let C′ be of real type, so that C′_ℝ has dimension n − 2 and is Zariski
+  dense in C′. The ξ ∈ C′_ℝ failing (I) lie on the hyperplanes q^⊥, q ∈ ℤⁿ ∖ 0. If one of them met
+  an open subset of C′_ℝ, it would contain C′. So the ξ with (I) are comeagre in C′_ℝ.
+* **Density.** A transverse crossing persists under small changes of ξ, and so do (E) and the
+  conditions of Lemma X₂. If (TR) holds on an open subset of C′_ℝ, the chart at ξ₀ persists to
+  nearby ξ, among which some satisfy (I); (I) implies (F). Theorem ZI_KK applies there. Σ ≠ ∅ at a
+  transverse cell by the remark in `CURVE_FIBRES.md` §7a, and at a GG_K chart by Theorem BG. ∎
+
+*Remarks.*
+* **What is new for non-products.**
+  * *Cell charts* need no Kronecker condition, no coincidence condition and not even (E). By Lemma
+    X₂ they exist away from 0 whenever the fibre over y ≈ Kζ₀ has solutions of s^G = c escaping
+    like K^a, a ≠ 0. For products there are none.
+  * *Rational rank one with Σ.* For a product, an omitted rank-one coincidence value forbids sign
+    changes of q on the 2-cones of Trop(W) (Lemma Q of `PRODUCTS_SURFACE.md`), so Theorem E₂(b) is
+    blind exactly there. For a non-product, Lemma Q concerns the limit fibre, while Theorem
+    E₂_V(b) uses Σ. So Theorem E₂_V(b) can apply with r = q rational whatever the coincidence
+    value does. The example of §6 is of that kind: r ∝ (0, 3, 10, −20).
+* **When all crossings are at 0.** If T is the fan Trop(T₁(ξ₀)), for instance when all
+  coefficients of each G_j have the same y-degree, then m = m₀ and the only crossing is a = 0. The
+  problem at ξ₀ is then the product problem with W := T₁(ξ₀), a surface that moves with ξ₀.
+  * If the coincidence value is attained (and non-exceptional), the last row applies.
+  * If it is omitted, one needs the log-scale charts of `PRODUCTS_SURFACE.md` §§4–4b with the
+    next-order fibre terms added: the e = 2 form of Theorem LS_V. That is not done here (§7).
+  * For a non-product, both w*(ξ) and T₁(ξ) move with ξ. So an omission along an open set of
+    real points is a closed condition on the data. For a product it means that w* is rigid.
+* **Rational real type.** If C′ lies in a rational hyperplane q^⊥, then q lies in the row space of
+  L at every point, every ξ ∈ C′_ℝ is resonant, and the leading-order data of the cell and GG_K
+  charts are aligned resonances. This is the case where Lemma PL, Theorem Z_BC₂ and the other
+  rational-direction arguments of `PRODUCTS_SURFACE.md` §4d were needed for products. For
+  non-products it is open.
+
+## 6. Numerical check (`num/e2v_check.py`, output `num/e2v_check.out`)
 
 **The example** (n = 4, e = 2).
 * X = {Φ₁ = x₁, Φ₂ = x₂}, with Φ_i = F_i + l_i·y, where:
   * F₁ = y₁(r·y) + Q₁(y₂, y₃, y₄) with r = (0, 0.3, 1, −2);
   * F₂ = y₁(a·y) + Q₂(y₂, y₃, y₄) with a = (0, 1, i, 0);
   * Q₁ and Q₂ are random complex quadratic forms.
-* ξ₀ = e₁ is a smooth real point of C, with R(ξ₀) = ℝr.
+* ξ₀ = e₁ is a smooth real point of C, with R(ξ₀) = ℝr. Here r ∝ (0, 3, 10, −20) is rational, so
+  this is the rational rank-one case s = 1 (see the remarks after Theorem PS_V).
 * The fibres are those of `FIBRE_FAN.md` §2:
   * G₃ = y₃s₁ + s₂ + a₃s₃ + a₄s₄ − 1;
   * G₄ = b₁s₁ + y₄s₂ + b₃s₃ + s₄ − 1.
@@ -404,18 +547,14 @@ For g ∈ GL_n(ℂ) put V_g := {(gy, s) : (y, s) ∈ V}. As in step 1 of Theorem
     −1.2·10⁻³. Lemma E₂ makes no claim beyond first order; this only shows that the first-order
     mechanism is absent.
 
-## 6. What is left for step 5
+## 7. What is left for step 5
 
-* **Real type and rational rows at smooth real points.** These need the K-adic surface T(ζ₀).
-  * Available (`CURVE_FIBRES.md` §7b):
-    * Corollary GG_K [Gal], at a crossing point a with (E), and (F) or w* ∉ B, on in_a(𝒞);
-    * Theorem KC_e, at transverse crossings, with no Kronecker or coincidence condition.
-  * Missing:
-    * a crossing lemma without the recession conditions of Lemma X_e;
-    * omitted coincidence values at non-transverse crossings. There the product charts LS₂, LS₂c
-      and BC₂ must be redone with the next-order fibre terms. This is the e = 2 form of Theorems
-      LS_V, KZ and R of `CURVE_FIBRES.md`;
-    * density at those charts.
+* **Smooth real points** (after §5). Missing:
+  * crossings when (i), (ii) or (i₀) of Lemma X₂ fail, or when m = m₀ and 0 is the only crossing;
+  * omitted coincidence values at non-transverse crossings. There the product charts LS₂, LS₂c
+    and BC₂ must be redone with the next-order fibre terms. This is the e = 2 form of Theorems
+    LS_V, KZ and R of `CURVE_FIBRES.md`;
+  * density at those charts, and on components in rational hyperplanes.
 * **Non-reduced real components.** Theorems E⁺₂ and KS₂ with Σ, as Proposition E⁺_V did for e = 1.
 * **D2 for non-products.** (E) failing on every initial degeneration.
 * **The aligned resonance of Lemma ZR_V(4).** This needs a non-product Theorem Z_m
