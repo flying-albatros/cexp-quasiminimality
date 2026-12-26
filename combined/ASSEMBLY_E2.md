@@ -31,6 +31,9 @@ fibres (M2 step 5) are not treated here.
 * **What this does not give.** It does not prove Zilber's conjecture. Non-products with e = 2, and
   all of e ≥ 3, are open (ROADMAP §7.3, M2 step 5 and M3). The residue is not known to be empty.
   Everything here is [P] and needs an independent check.
+* *Since then (`SURFACE_FIBRES.md`, M2 step 5, part 1).* For non-products: Lemma ZR_V (density at
+  end charts without (I), unless the component lies in a rational hyperplane), Theorem E₂_V, and
+  Corollary Mg_V (density for almost every linear position, every e).
 
 ## 1. Statement
 
@@ -116,7 +119,11 @@ chart, hence on V. ∎
 4. **n ≥ 5 with real points: Theorem E₂(a).**
    * For almost every g, g·C_reg meets ℝⁿ transversally, in real dimension 2(n − 2) − n = n − 4,
      and g·Sing C meets it in dimension ≤ 2(n − 3) − n = n − 6. So the generic real points of gC
-     are smooth points of gC.
+     are smooth points of gC, as soon as g·C_reg has real points at all.
+   * *Added in the check of `SURFACE_FIBRES.md` §4.* That g·C_reg has real points whenever gC
+     has non-zero ones, for almost every g, needs an argument: it is Lemma RP there (a
+     rank-one perturbation makes a nearby regular point real, so the exceptional set of g is
+     semialgebraic with empty interior). Lemma RP also makes the next item precise.
    * At a smooth real point the row space is a complex 2-plane in (ξ₀^⊥)_ℂ, by Euler. The planes
      that meet ℝⁿ have real codimension n − 4 ≥ 1 in the space of such planes, and varying g
      moves the row space through all of them. So for almost every g the real points with
@@ -258,5 +265,8 @@ free schön W.
   curve fibres (GKK, KC, E⁺_V, LS_V, Theorem R) have surface analogues: Theorem FK_V and Corollary
   GG_K exist; the rest of steps 1–4 must be redone with the fibre surface varying. That is where
   most of the remaining work for e = 2 lies.
+  * *Part 1 is `SURFACE_FIBRES.md`:* the real-part regime and the end charts reached from smooth
+    real points, with density (Lemma ZR_V, Theorem E₂_V, Lemmas E₂′_V and TC_V, Corollary Mg_V).
+    What is left is listed in its §6.
 * **The residue items 3 and 7** are the first targets on the product side. They are density at
   s = 1 log-scale points, and the two-scale core of D2.

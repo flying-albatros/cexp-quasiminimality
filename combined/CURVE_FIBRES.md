@@ -721,6 +721,9 @@ at irrational directions.
   q = v, and (I) fails at every contact, for every v. Here q·v = |v|² ≠ 0, as (2) predicts.
 * For products, the end charts of Theorem E_m are covered by Theorem Z_m, which needs no
   irrationality condition either.
+* *For e ≥ 2 (`SURFACE_FIBRES.md` §2, Lemma ZR_V).* The same holds at the end charts of every
+  fibre dimension, unless the component of C_X lies in a rational hyperplane. That exception
+  cannot occur for e = 1, but it can for e ≥ 2.
 
 **What is not covered.**
 * **Rational S = q·y.** Every ξ₀ ∈ q^⊥ is resonant, since q·ξ₀ = 0. The twist e^{−2πiξ₀/ε}

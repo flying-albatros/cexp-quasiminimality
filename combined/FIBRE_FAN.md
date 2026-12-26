@@ -173,8 +173,12 @@ the contact of step 2 is taken on C′, off the other components.
 
 ## 6. What remains open
 
-* **Zariski density for non-products.** The approximants of `DENSITY_EM.md` are no longer
-  algebraic. They involve (log K)·Ev and log t(ζ), i.e. logarithms of algebraic functions.
+* **Zariski density for non-products.** *Since then:* Theorem ZI_K (`DENSITY_IRRATIONAL.md` §5b)
+  gives density at non-degenerate end charts under (I), and Lemma ZR_V (`SURFACE_FIBRES.md` §2)
+  removes (I) unless the component of C_X lies in a rational hyperplane. What follows concerns
+  that last case, where a non-product Theorem Z_m would be needed. The approximants of
+  `DENSITY_EM.md` are no longer algebraic. They involve (log K)·Ev and log t(ζ), i.e. logarithms
+  of algebraic functions.
   * The vertex case of Theorem Z_m should survive. Along each line the functions are
     t^D(log t)^i·(analytic in t^{−1/N}), and such a function cannot be exponentially small at
     all large integers without vanishing. Vanishing on all lattice lines in all rational

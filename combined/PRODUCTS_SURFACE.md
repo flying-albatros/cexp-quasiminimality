@@ -377,7 +377,9 @@ when every component of C has real points and all of them are singular points of
    * Theorem Z_m gives density under its conditions (d) and (e). ∎
 
 * **Non-products.** The same argument works with Lemma E₂ for general V (`GENERAL_V.md` §5a), with
-  TRI at the contact in place of the regular end.
+  TRI at the contact in place of the regular end. This is written out in `SURFACE_FIBRES.md` §3
+  (Theorem E₂_V, Lemmas E₂′_V and TC_V), with the fibre fan Σ and Theorem KGER, and density by
+  Lemma ZR_V.
 * **Example.** Take n = 4, F₁ = y₁² + y₂² and F₂ = y₃² − y₄².
   * C is the union of the four planes {y₁ = ±iy₂, y₃ = ±y₄}. Its real points are the lines
     ℝ(0, 0, 1, ±1), and each lies on two of the planes.

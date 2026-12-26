@@ -1,0 +1,25 @@
+(1) The real point xi0 = e1.
+  F_top(xi0) = 0.0e+00;  rank L = 2;  dim_R R(xi0) = 1 (R = R r)
+
+(2) The end sigma = cone(e3, e3+e4), with the sign condition.
+  sigma: r.v = (+1.00, -1.00); det(LV) = 0.000+2.000j; |(r.V) Im M| = 0.0e+00 (the image of Im M is orthogonal to r.V)
+  eta = [0. 2. 0. 0.],  Im(M) eta = [-1. -1.]
+  N = 50, theta = [1.   0.02 0.   0.  ]; first-order omega = (-0.0628-0.0188j, -0.0628+0.0188j); root omega0 = (-0.0616-0.0169j, -0.0764+0.0188j)
+  continuation from omega = 0 at xi0: Re omega along the path, lam = 0.05: (-0.0031, -0.0032), 0.25: (-0.0156, -0.0165), 0.45: (-0.0280, -0.0308), 0.65: (-0.0403, -0.0463), 0.85: (-0.0525, -0.0630)
+  |F_top(zeta0)| = 1.8e-52;  Re zeta0 = (0.0000, 0.0000, -0.1381, -0.0764)
+  GER leading system: zeta3 tau1 = zeta4 tau2 = 0 has no torus solution (zeta3, zeta4 = -0.138+0.002j, -0.076+0.019j are non-zero).
+  K-adic leading system zeta3 t1 = 1, zeta4 t2 = 1: t0 = (-7.2419-0.1024j, -12.3350-3.0378j), |Jacobian| = 0.011 (non-degenerate: TRI*)
+
+(3) Exponential points from KGER, K = N k.
+  K=   100: residual 1e-47; |y/K - zeta0| = 5.11e-02 (K|y/K - zeta0|/log K = 1.110); tau/(K^v t0) = (1.65534-0.39489j, 1.53891-0.05907j); Re y = (    -2.09,     -1.63,     -9.45,     -5.03)
+  K=   200: residual 1e-47; |y/K - zeta0| = 2.93e-02 (K|y/K - zeta0|/log K = 1.105); tau/(K^v t0) = (1.25423-0.18848j, 1.21647-0.08651j); Re y = (    -3.08,     -2.56,    -23.18,    -12.72)
+  K=   400: residual 6e-47; |y/K - zeta0| = 1.63e-02 (K|y/K - zeta0|/log K = 1.091); tau/(K^v t0) = (1.11627-0.09778j, 1.09813-0.05955j); Re y = (    -3.90,     -3.35,    -50.82,    -28.11)
+  K=   800: residual 2e-46; |y/K - zeta0| = 9.03e-03 (K|y/K - zeta0|/log K = 1.080); tau/(K^v t0) = (1.05604-0.05316j, 1.04724-0.03718j); Re y = (    -4.65,     -4.10,   -106.08,    -58.79)
+  K=  1600: residual 2e-45; |y/K - zeta0| = 4.95e-03 (K|y/K - zeta0|/log K = 1.074); tau/(K^v t0) = (1.02760-0.02941j, 1.02334-0.02234j); Re y = (    -5.37,     -4.81,   -216.57,   -120.05)
+  K=  3200: residual 1e-44; |y/K - zeta0| = 2.70e-03 (K|y/K - zeta0|/log K = 1.071); tau/(K^v t0) = (1.01372-0.01632j, 1.01167-0.01309j); Re y = (    -6.08,     -5.52,   -437.50,   -242.46)
+  K=  6400: residual 2e-44; |y/K - zeta0| = 1.46e-03 (K|y/K - zeta0|/log K = 1.070); tau/(K^v t0) = (1.00684-0.00903j, 1.00587-0.00753j); Re y = (    -6.78,     -6.22,   -879.31,   -487.16)
+
+(4) Control: sigma' = cone(e2, e2+e3), no sign change of r.
+  sigma': r.v = (+0.30, +1.30); det(LV) = -1.000+0.300j; |(r.V) Im M| = 1.8e-17 (the image of Im M is orthogonal to r.V)
+  first order: max over 2000 random eta of min(-Re omega1, -Re omega2) = -5.75e-04 (<= 0: never in the open negative quadrant)
+  exact roots, |eta| = 0.01, 40 random directions: max of min(-Re omega1, -Re omega2) = -1.17e-03.  Lemma E2 makes no claim beyond first order; this only shows that the first-order mechanism is absent here.

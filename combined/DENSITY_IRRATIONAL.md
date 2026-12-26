@@ -389,6 +389,9 @@ contradicting j ∈ J. ∎
 
 * **Resonant ζ₀.** Theorem ZR's argument applies verbatim with this V_lim. Density holds under
   (ZR), and failures are aligned resonances.
+  * *Since then (`SURFACE_FIBRES.md` §2, Lemma ZR_V).* At generic points of the contact manifold,
+    (ZR) holds unless the component of C_X lies in a rational hyperplane. That holds for every
+    fibre dimension. For e = 1 it is Lemma ZR_E of `CURVE_FIBRES.md` §7a.
 * **What it gives.** Density for non-products at every non-degenerate K-adic chart at a maximal
   cone, with an irrational direction or with (ZR).
 

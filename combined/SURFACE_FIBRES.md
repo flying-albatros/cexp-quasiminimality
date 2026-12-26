@@ -1,0 +1,424 @@
+# Non-products with surface fibres (M2 step 5)
+
+This note starts milestone M2 step 5 of ROADMAP §7.3: V satisfying (CI) with fibres of dimension
+e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`. Part 1, below, covers the
+charts that use only the fibre fan Σ: the real-part regime, and the end charts reached from smooth
+real points. Sections 2 and 4 hold for every fibre dimension e.
+
+**Status.**
+* **Lemma ZR_V [P], new (§2).** At a non-degenerate K-adic end chart (Theorem KGER) on a maximal
+  cone of Σ, condition (ZR) holds at generic points of the contact manifold, unless the component
+  of C_X lies in a rational hyperplane. So density at end charts of non-products no longer needs
+  the irrationality condition (I) (Corollary Z_KV).
+  * This is the form of Lemma ZR_E (`CURVE_FIBRES.md` §7a, e = 1) for every e.
+  * The exception is new for e ≥ 2. It is an aligned resonance, and for products Theorem Z_m
+    covers it.
+* **Theorem E₂_V [P], new (§3).** Lemma E₂ for non-products, with the fibre fan Σ and Theorem
+  KGER. Pushing the direction off a smooth real point of C with dim R ≤ 1 gives exponential
+  points, and Lemma ZR_V gives density.
+  * It refines Lemma E₂ (general V) of `GENERAL_V.md` §5a. That lemma uses GER at the boundary of
+    the limit fibre T₁(ξ₀), which needs a solution of GER's leading system. Where that system has
+    none, KGER's weights still give points; the example of §5 is of that kind.
+  * Lemmas E₂′ and TC carry over (Lemmas E₂′_V and TC_V).
+* **Corollary Mg_V [P], new (§4).** Suppose V satisfies (CI) with fibres of any dimension e, C_X is
+  generically reduced of pure dimension n − e, and the fibre satisfies TRI* along the maximal cones
+  of Σ. Then for almost every g ∈ GL_n(ℂ) the exponential points of V_g := {(gy, s) : (y, s) ∈ V}
+  are Zariski dense.
+  * This is Corollary M2g of `ASSEMBLY_E2.md`, for non-products and every e.
+  * Its Lemma RP fills a step that the proof of Corollary M2g took for granted: for almost every g,
+    if gC has non-zero real points, it has real points at which it is smooth, with R = 0.
+* **Numerics** (§5). `num/e2v_check.py` checks Theorem E₂_V for n = 4, with R = ℝr and the sign
+  condition, at an end where GER's leading system has no solution in the torus. It also runs a
+  control cone without the sign condition.
+* **Not here** (§6): real type and rational rows at smooth real points, where the K-adic tropical
+  surface T(ζ₀) is needed; non-reduced real components; (E) failing (D2); the aligned resonance of
+  Lemma ZR_V(4); the assembled statement for non-products.
+* Nothing here is machine-checked, and it needs an independent check.
+
+---
+
+## 1. Setting
+
+* **(CI)** with fibres of dimension e ≥ 1 (`FIBRE_FAN.md` §1).
+  * V = Z(Φ₁ − x₁, …, Φ_e − x_e, G_{e+1}, …, G_n) ⊆ ℂⁿ × (ℂ^×)ⁿ is irreducible of dimension n.
+  * X := {Φ = x} is irreducible of dimension n − e.
+  * F_k := Φ_{k,top} has degree d_k, and C := C_X = Z(F₁, …, F_e) is assumed of pure dimension
+    n − e. A *component* is an irreducible component C′ of C.
+  * C_reg denotes the points of C at which DF has rank e. There C is smooth and reduced, and the
+    rows of L(ζ) := DF(ζ) span the conormal space. C_reg is dense in C when C is generically
+    reduced.
+  * From §3 on, e = 2.
+* **The fibre fan Σ** (`FIBRE_FAN.md` §1) is Trop(V_y) for generic y ∈ X, a balanced fan of
+  dimension e.
+  * It governs the exponential scale, Re y = K·Re ζ + O(log K) with Re ζ ≠ 0. There the fibre
+    coefficients grow only polynomially in K, so only Σ is seen.
+  * Fix a unimodular fan structure on Σ. For a maximal cone σ = cone(V), (V | E) is a ℤ-basis and
+    s = u^Vτ^E.
+* **End charts.** Theorem KGER (`FIBRE_FAN.md` §3) at ζ₀ = Vω₀ + 2πiθ, Re ω₀ < 0, with a K-adic
+  weight v and a zero t₀ of the K-adic initial system L^{(v)}(ζ₀, ·), gives exponential points
+  y_K = K(Vω_K + 2πiθ) + (log K)Ev + E log t_K whenever Kθ ∈ ℤⁿ.
+* **(TRI) and (TRI*) along σ on a component C′.**
+  * (TRI) is the condition of `FIBRE_FAN.md` §4, on the one component C′. There is a
+    ℂ^×-invariant Zariski-closed B_σ ⊊ C′, such that every ζ ∈ C′ ∖ B_σ has c⁰_{j,α}(ζ) ≠ 0 for
+    all j, α, and L^{(v)}(ζ, ·) = 0 has an isolated zero for some v.
+  * (TRI*) asks in addition that the zero be **non-degenerate** (invertible Jacobian), off a
+    closed B*_σ ⊊ C′. This is what (N_K) of `DENSITY_IRRATIONAL.md` §5b asks of the fibre.
+  * B*_σ is ℂ^×-invariant for the same reason as B_σ, because
+    L^{(v)}(λζ, t) = λ^{M_j}L^{(v)}(ζ, λ^{−v}t).
+  * For a product, (TRI*) says that W has a regular end along σ.
+* **Contacts.** A point ζ₀ ∈ C′ is a *regular contact on σ* if:
+  * Re ζ₀ ∈ −relint σ;
+  * ζ₀ ∈ C_reg, so that C = C′ near ζ₀;
+  * L(ζ₀)V is invertible.
+
+  It is *non-degenerate* if moreover ζ₀ ∉ B*_σ. Then (N_K) holds at ζ₀, and Theorem KGER applies
+  after θ is perturbed to a rational value.
+* **Two facts about Σ.**
+  * **(Σ1) Connectivity.** Σ is connected through codimension one.
+    * Over an algebraic closure 𝕃 of ℂ(X), the generic fibre may be reducible. Its components are
+      permuted transitively by Gal(𝕃/ℂ(X)).
+    * For τ ∈ Gal(𝕃/ℂ(X)), in_w(τf) = τ(in_w f) for the trivial valuation. So conjugate components
+      have the same tropicalization, and each has tropicalization Σ.
+    * Cartwright–Payne (*Connectivity of tropicalizations*, 2012) applies to one of them.
+  * **(Σ2) Signs.** Let U := span_ℝ Σ, a rational subspace. A component Y of the generic fibre
+    lies in a coset of the subtorus T_U and is free there. So a linear form r takes both strict
+    signs on Σ iff r ∉ U^⊥.
+    * For m ∈ U^⊥ ∩ ℤⁿ, Trop(Y) ⊆ m^⊥. Then s^m has neither zeros nor poles on the boundary of a
+      tropical compactification of Y, which is complete (Tevelev). So s^m is constant on Y.
+    * Suppose r ∉ U^⊥ and r ≥ 0 on Σ. Then the cone {m ∈ U* : m ≥ 0 on Σ} is rational polyhedral
+      and contains r|_U ≠ 0, so it contains a non-zero lattice point m.
+    * s^m then has order m·v_ρ ≥ 0 along every boundary divisor of the tropical compactification
+      of Y in its coset. So it is regular on a complete normal variety, hence constant.
+    * Then Trop(Y) ⊆ m^⊥ ∩ U ⊊ U, a contradiction.
+  * For a product, Σ = Trop(W), and U = ℝⁿ iff W is free.
+  * For a free non-product, U ≠ ℝⁿ can happen: the fibres may lie in cosets {s^m = f(y)} with f
+    non-constant on X. This is the e = 2 form of the case (NF) of `CURVE_FIBRES.md` §7f.
+* **The K-adic tropical surface** T(ζ) of `CURVE_FIBRES.md` §§1 and 7b governs the logarithmic
+  scale at real directions. Part 1 does not use it.
+
+## 2. Density at K-adic end charts without (I) (Lemma ZR_V)
+
+* For products, Theorem Z_m (`DENSITY_EM.md`) gives density at every E_m chart, by a vertex and
+  face argument on algebraic approximants.
+* For non-products the approximants involve log K and logarithms of algebraic functions. That
+  argument is then open (`FIBRE_FAN.md` §6).
+* Theorem ZI_K (`DENSITY_IRRATIONAL.md` §5b) gives density at a non-degenerate end chart under (I),
+  and its resonant form under (ZR).
+* For e = 1, Lemma ZR_E (`CURVE_FIBRES.md` §7a) shows that resonant contacts satisfy (ZR). Here is
+  the statement for every e.
+
+> **Lemma ZR_V (resonant end charts) [P].** Let ζ₀ ∈ C′ be a regular contact on σ = cone(V).
+> Let M be the set of ζ ∈ C′ in a small connected neighbourhood of ζ₀ with Re ζ ∈ span_ℝ V, and
+> put θ(ζ) := Im ζ/2π.
+>   (1) M is a totally real submanifold of C′ of real dimension n − e = dim_ℂ C′, and its points
+>       are regular contacts. A proper Zariski-closed subset of C′ meets M in a closed nowhere
+>       dense set. In particular, under (TRI*) the non-degenerate contacts are dense in M.
+>   (2) θ mod span_ℝ V is a local diffeomorphism from M to ℝⁿ/span_ℝ V. There is a saturated
+>       lattice Q ⊆ ℤⁿ such that, outside a meagre subset of M, the q ∈ ℤⁿ with q·θ(ζ) = 0 are
+>       exactly those of Q. The map q ↦ qV is injective on Q ⊗ ℝ, so ρ := rank Q ≤ e.
+>   (3) Suppose ζ₀ is non-degenerate and C′ lies in no rational hyperplane. Then at every ζ ∈ M
+>       outside a meagre subset, the end chart at ζ satisfies (I) if ρ = 0, and (ZR) if ρ ≥ 1.
+>       So the exponential points of V are Zariski dense in V.
+>   (4) Suppose C′ ⊆ {q·y = 0} for some q ∈ ℤⁿ ∖ 0. Then q ∈ Q and qV ≠ 0. Every end chart on M is
+>       an aligned resonance: its limit data lie in a proper section {s̃^q = e^{q·η}} of the limit
+>       problem.
+
+*Proof.*
+1. **(1)** Near ζ₀, C′ is a complex manifold, and ℂⁿ = T_ζC′ ⊕ span_ℂ V because L(ζ)V is
+   invertible.
+   * So ζ ↦ Re ζ mod span_ℝ V is a submersion at ζ₀. Indeed, write x ∈ ℝⁿ as w + Va with
+     w ∈ T_ζC′ and a ∈ ℂ^e; then Re w ≡ x. Hence dim_ℝ M = 2(n − e) − (n − e) = n − e.
+   * If w and iw lie in T_ζM, then Re w and Re(iw) = −Im w lie in span_ℝ V, so
+     w ∈ span_ℂ V ∩ T_ζC′ = 0. So M is totally real, and T_ζM spans T_ζC′ over ℂ.
+   * Let f be holomorphic on a connected open piece of C′ near ζ₀, and suppose it vanishes on an
+     open subset of M. Then all its complex derivatives vanish there, so f ≡ 0.
+   * A proper Zariski-closed subset of C′ lies, near ζ₀, in the zero set of a polynomial that does
+     not vanish identically on C′ (C′ is irreducible). So it meets M in a nowhere dense set.
+   * The conditions defining a regular contact are open, and hold at ζ₀.
+2. **(2)** Suppose w ∈ T_ζM has Im w ∈ span_ℝ V. Then w ∈ span_ℂ V ∩ T_ζC′ = 0. So the
+   differential of θ mod span V is injective, and both sides have dimension n − e.
+   * For q ∈ ℤⁿ ∖ 0, q·θ is real-analytic on the connected manifold M. So it vanishes
+     identically or on a closed nowhere dense set.
+   * Let Q be the set of q for which it vanishes identically. Q is a saturated lattice, and
+     θ(M) ⊆ Q^⊥. Outside the countably many nowhere dense sets of the other q, the relations are
+     exactly Q.
+   * The tangent spaces of θ(M) are complementary to span_ℝ V and lie in Q^⊥. So
+     Q^⊥ + span_ℝ V = ℝⁿ.
+   * A vector q ∈ Q ⊗ ℝ with qV = 0 annihilates both summands, so q = 0.
+3. **(3), the limit problem.** Non-degeneracy is an open condition, so the points of M near ζ₀
+   are non-degenerate. At such a ζ, the limit problem of Theorem ZI_K and of its resonant form is
+   V_lim = A × B, with δ(η, s̃) := s̃e^{−η} (`DENSITY_IRRATIONAL.md` §§5 and 5b). Here:
+   * A := {η : L(ζ)η + c = 0} is an affine space with direction space ker L(ζ);
+   * B := {ũ^V t(ζ)^E : ũ ∈ (ℂ^×)^e} is the orbit through the KGER zero.
+
+   Two facts about V_lim:
+   * δ is a local biholomorphism on all of V_lim, because ker L(ζ) ∩ span_ℂ V = 0.
+   * δ is onto (ℂ^×)ⁿ. Write y = Va + Eb. The coordinate b maps A isomorphically onto ℂ^{n−e},
+     again because ker L(ζ) ∩ span_ℂ V = 0. So t e^{−b(η)} takes every value, and ũ is free. Hence
+     δ^{−1}(K) ≠ ∅ for every compact subtorus K.
+4. **(3), the criterion.** Take ζ off the meagre set of (2), so that its relation lattice is Q.
+   If ρ = 0, (I) holds and Theorem ZI_K applies. If ρ ≥ 1, Proposition ZR′ gives (ZR) as soon as
+   no non-zero r ∈ ℚ^ρ makes r·Qη constant on the germ 𝒢 of that proposition.
+   * Π = (Qη, s̃^Q) maps A × B onto A_Q × W_Q, with A_Q := Q(A).
+   * On B, s̃^Q = ũ^{QV}·(constant), and QV has rank ρ by (2). So W_Q = (ℂ^×)^ρ, and Π is open
+     on A × B.
+   * So 𝒢 is the graph of exp over an open subset of A_Q.
+   * Hence r·Qη is constant on 𝒢 iff (rQ)·η is constant on an open subset of A, that is, iff rQ
+     lies in the row space of L(ζ).
+5. **(3), generic ζ.** For q ∈ ℤⁿ ∖ 0, let Z_q be the Zariski closure of
+   {ζ ∈ C′ ∩ C_reg : q ∈ row space of L(ζ)}.
+   * If Z_q = C′, then q annihilates T_ζC′ at every point of C′ ∩ C_reg. So q·y is constant on
+     the connected manifold C′_reg, hence 0, because C′ is a cone. That puts C′ in a rational
+     hyperplane, which is excluded.
+   * So each Z_q is proper, and it meets M in a nowhere dense set, by (1).
+   * Off the meagre union of these sets and of the set in (2), no non-zero rational vector lies
+     in the row space of L(ζ). So the criterion holds, and (ZR) holds.
+   * Density then follows from Theorem ZI_K under (I), and from its resonant form under (ZR):
+     Theorem ZR's argument with this V_lim, as in `DENSITY_IRRATIONAL.md` §5b.
+6. **(4)** q·ζ = 0 on M gives q·θ ≡ 0, so q ∈ Q, and qV ≠ 0 by (2).
+   * Since q·y vanishes on C′, q lies in the row space of L(ζ) for every ζ ∈ M. So q·η takes a
+     constant value c_q on A.
+   * At exponential points the twist lies in K ⊆ {w^q = 1}. So the limit data, which lie in
+     δ^{−1}(K), satisfy s̃^q = e^{q·η} = e^{c_q}.
+   * On B, s̃^q = ũ^{qV}·(t^E)^q is non-constant, because qV ≠ 0. So this is a proper section of
+     V_lim: an aligned resonance in the sense of `DENSITY_IRRATIONAL.md` §5. ∎
+
+> **Corollary Z_KV (density at end charts) [P].** If some component C′ of C has a non-degenerate
+> contact on a maximal cone of Σ, and C′ lies in no rational hyperplane, then the exponential
+> points of V are Zariski dense in V. This applies at the contacts of Theorems G_V and E₂_V and of
+> Lemmas E₂′_V and TC_V.
+
+*Remarks.*
+* **e = 1.** C′ = Z(R) is a hypersurface, and contacts lie on rays v. If C′ = q^⊥, (2) would give
+  q·v ≠ 0, while q·Re ζ = 0 with Re ζ ∈ ℝv. So a rational hyperplane has no regular contact, and
+  Lemma ZR_V reduces to Lemma ZR_E(3).
+* **Products.** Here v = 0, and B is the orbit through a regular end of W. Lemma ZR_V gives density
+  at E_m charts whose component lies in no rational hyperplane, by Ax's theorem and without the
+  face argument of Theorem Z_m.
+  * Theorem Z_m is stronger: it needs only X free, and it covers case (4) as well.
+  * If X is not free, X ⊆ {λ·y = c} puts every component in λ^⊥. So (3) never applies then,
+    consistently with the necessity of freeness in Theorem Z_m.
+* **Case (4) is genuinely new for e ≥ 2.** Take n = 4, F₁ = y₁y₄ and F₂ = y₁² + y₂² + y₃². Then
+  C′ := {y₄ = 0, y₁² + y₂² + y₃² = 0} is a component without real points, inside e₄^⊥.
+  * A contact on σ = cone(v₁, v₂) needs Re ζ₄ = 0. So e₄ must change sign on σ, and Re ζ lies on
+    the ray σ ∩ e₄^⊥.
+  * Every end chart on C′ is then an aligned resonance.
+  * For products Theorem Z_m covers it. For non-products, density there is the face case of a
+    non-product Theorem Z_m, which is open (`FIBRE_FAN.md` §6).
+
+## 3. End charts reached from smooth real points (Theorem E₂_V)
+
+* `GENERAL_V.md` §5a observes that the perturbation argument of Lemma E₂ uses only that the
+  X-equations involve y alone. It proves the general-V version with GER.
+  * There the fibre zero is a transversal zero, at ζ = 2πiξ₀, of GER's leading system. That is a
+    point of the boundary of the limit fibre T₁(ξ₀) over σ, and the weight is v = 0.
+  * When the fibre coefficients have different y-degrees, GER's leading system can have no
+    solution at an end where exponential points exist (`FIBRE_FAN.md` §2). The example of §5 is
+    of that kind.
+* The right objects are the fan Σ and Theorem KGER, applied at the perturbed contact rather than
+  at 2πiξ₀. At that contact the exponential scale sees only Σ, whatever T₁(ξ₀) is.
+
+**Notation** (as in `PRODUCTS_SURFACE.md` §2a, with Σ in place of Trop(W)).
+* ξ₀ is a real point of C ∩ C_reg, on the component C′, and L := L(ξ₀).
+* R := (row space of L) ∩ ℝⁿ.
+* σ = cone(v₁, v₂) is a maximal cone of the fixed unimodular structure on Σ, and V := (v₁ | v₂).
+
+> **Theorem E₂_V [P].** Assume (CI) with e = 2.
+> * **(a)** If R = 0, LV is invertible, and (TRI) holds along σ on C′, then V has infinitely many
+>   exponential points.
+> * **(b)** If R = ℝr and r·v_ρ ≠ 0 for every ray ρ of the fan structure, then some maximal cone σ
+>   satisfies (r·v₁)(r·v₂) < 0. If LV is invertible there and (TRI) holds along σ on C′, the same
+>   conclusion holds.
+>
+> If (TRI*) holds in place of (TRI), and C′ lies in no rational hyperplane, the exponential points
+> are Zariski dense in V.
+
+*Proof.*
+1. **Contacts.** Steps 1–3 of Lemma E₂ (`PRODUCTS_SURFACE.md` §2a) concern only F and σ.
+   * In (a), and in (b) at a cone with the sign condition, they give an open cone of directions η
+     with the following property: for small ε > 0, F(Vω + 2πi(ξ₀ + εη)) = 0 has an isolated root
+     ω(εη), and Re ω(εη) lies in the open negative quadrant.
+   * The contacts ζ(εη) := Vω(εη) + 2πi(ξ₀ + εη) are regular contacts on σ. Near any of them they
+     fill an open subset of the manifold M of Lemma ZR_V.
+2. **The end chart.** By Lemma ZR_V(1), B_σ meets M in a nowhere dense set. So does the union of
+   the other components and the non-reduced locus.
+   * Take a contact ζ₁ off these sets. KGER's system (ii) at ζ₁ is block triangular, as in step 5
+     of Theorem G_V.
+     * The X-part involves ω alone and has the isolated root ω₁.
+     * The fibre part has an isolated zero by (TRI).
+   * Perturb θ to a rational value; isolated zeros persist. Theorem KGER gives the points.
+3. **(b): a cone with the sign condition.**
+   * By (Σ2), r takes both signs on Σ. Indeed r ∉ U^⊥, since r·v_ρ ≠ 0 for every ray.
+   * By (Σ1), a chain of maximal cones, consecutive ones sharing a ray, joins a cone with a
+     positive ray to a cone with a negative ray.
+   * The sign of r cannot change across a shared ray. So some cone of the chain has rays of
+     opposite signs.
+4. **Density.** Under (TRI*), ζ₁ can be chosen non-degenerate, and Lemma ZR_V(3) applies. ∎
+
+*Remarks.*
+* **The ray condition and LV.** If r ∈ R ∖ 0 vanished on a maximal cone σ, then LV would be
+  singular there. Indeed r = aᵀL for some a ∈ ℂ² ∖ 0, so rV = aᵀLV. In particular, if r ∈ U^⊥,
+  then LV is singular at every maximal cone and Theorem E₂_V is empty.
+* **Higher e.** Part (a) and its proof hold verbatim for every e, with Gordan's alternative in
+  ℝ^e. Lemma E₂ with R = 0 needs no sign condition. §4 uses this.
+* **Products.** For X × W, Theorem E₂_V is Theorem E₂ of `PRODUCTS_SURFACE.md`, with (TRI) the
+  regular end.
+
+> **Lemmas E₂′_V and TC_V [P].** Lemmas E₂′ and TC of `PRODUCTS_SURFACE.md` §2b hold for
+> non-products with these replacements:
+> * Σ in place of Trop(W);
+> * Theorem KGER, with (TRI) along σ on C′, in place of Theorem E_m at a regular end;
+> * Lemma ZR_V, under (TRI*) and for C′ in no rational hyperplane, in place of Theorem Z_m.
+>
+> In Lemma TC the fan is π_*Σ, and ξ₀ must lie in the span of no cone of Σ.
+
+*Proof.* Both proofs build a contact of C′ on a maximal cone σ from C′ and the fan alone. Lemma
+E₂′ uses local equations of C′, and Lemma TC uses its tangent cone and the flat deformation to
+it.
+* The contact is regular: it lies on C′ off the other components, C′ is smooth there, and it is
+  isolated in C′ ∩ (ζ + span_ℂ σ), which is the invertibility of L′V.
+* So the contact manifold M of Lemma ZR_V is defined around it. A generic point of M avoids B_σ
+  (resp. B*_σ), the other components and the non-reduced locus, by Lemma ZR_V(1).
+* The end chart there is Theorem KGER, as in step 2 of Theorem E₂_V. ∎
+
+## 4. Almost every linear position (Corollary Mg_V)
+
+For g ∈ GL_n(ℂ) put V_g := {(gy, s) : (y, s) ∈ V}. As in step 1 of Theorem G_V:
+* V_g satisfies (CI), with Φ∘g⁻¹ and G(g⁻¹y, s);
+* its fibre over gy is V_y, so its fibre fan is Σ;
+* its cone is gC, and its bad sets are g·B_σ and g·B*_σ.
+
+> **Lemma RP (real points of a generic linear image) [P].** Let C ⊆ ℂⁿ be a cone of pure dimension
+> n − e, generically reduced, with C_reg as in §1. Then for almost every g ∈ GL_n(ℂ):
+> * if n ≤ 2e, gC ∩ ℝⁿ = {0};
+> * if gC ∩ ℝⁿ ≠ {0}, some real point of gC lies in g·C_reg and has R = 0 there, where R is the
+>   real part of the row space of the Jacobian of gC.
+
+*Proof.*
+1. **n ≤ 2e.** Let I := {(g, [ξ]) ∈ GL_n(ℂ) × ℝP^{n−1} : g⁻¹ξ ∈ C}.
+   * For fixed [ξ], the map g ↦ g⁻¹ξ is a submersion, and C has complex codimension e. So the
+     condition has real codimension 2e in g.
+   * So dim_ℝ I = 2n² − 2e + n − 1. This is < 2n² when n ≤ 2e, and then the projection of I to
+     GL_n(ℂ) has measure zero.
+2. **Real points that are regular.** Put G_all := {g : gC ∩ ℝⁿ ≠ {0}} and
+   G_reg := {g : g·C_reg ∩ ℝⁿ ≠ ∅}. Both are semialgebraic.
+   * Let g₀ ∈ G_all, with g₀c₀ real for some c₀ ∈ C ∖ 0. Take c ∈ C_reg near c₀ and put
+     h := −i·Im(g₀c)·c*/(c*c), a rank-one matrix of size O(|c − c₀|).
+   * Then (g₀ + h)c = Re(g₀c) is real and non-zero, so g₀ + h ∈ G_reg.
+   * So G_all ∖ G_reg has empty interior. Being semialgebraic, it is a null set.
+3. **R = 0.** Let G₀ be the set of g for which some real point of g·C_reg has R = 0. It is
+   semialgebraic. Let g₀ ∈ G_reg, with real point ξ = g₀c and c ∈ C_reg.
+   * For g with gc = ξ, the conormal space of gC at ξ is g^{−T}N*_cC. This is an e-plane in the
+     forms vanishing at ξ, because N*_cC vanishes at c by Euler.
+   * The maps g ↦ g^{−T}, restricted to {g : gc = ξ}, induce all isomorphisms between the spaces
+     of forms vanishing at c and at ξ. Near g₀ this is an open map.
+   * If n ≥ 2e + 1, the e-planes of (ξ^⊥)_ℂ that meet ℝⁿ have positive real codimension n − 2e.
+     So arbitrarily small changes of g₀, fixing gc = ξ, give R = 0 at ξ.
+   * So G_reg ∖ G₀ has empty interior when n ≥ 2e + 1, and it is a null set.
+   * For n ≤ 2e, step 1 makes G_all itself null. ∎
+
+> **Corollary Mg_V (density for almost every linear position) [P].** Let V satisfy (CI) with
+> fibres of dimension e, 1 ≤ e ≤ n − 1, and C generically reduced of pure dimension n − e. Fix a
+> unimodular fan structure on Σ, and assume (TRI*) along each of its maximal cones on each
+> component of C. Then for almost every g ∈ GL_n(ℂ), the exponential points of V_g are Zariski
+> dense in V_g.
+
+*Proof.*
+1. **Cosets.** Write GL_n(ℂ) as the union of the cosets GL_n(ℝ)·g.
+   * The two properties of Lemma RP are constant on each coset. For real A, A maps the real points
+     of gC onto those of AgC, and the real parts of the row spaces onto each other by A^{−T}.
+   * By Fubini over this fibration, it suffices to show that for almost every coset, almost every
+     element is good.
+   * By Lemma RP, almost every coset either has no real points, or has a real point of g·C_reg
+     with R = 0.
+2. **Cosets without real points.**
+   * Corollary W′ and Lemma W⇒I (`GOOD_FANS.md`) give, for almost every A ∈ GL_n(ℝ), an isolated
+     contact of AgC on a maximal cone of the fixed structure, on some component AgC′.
+   * Step 3 of Theorem G_V, with B*_σ in place of B_σ, moves it to a non-degenerate contact. The
+     critical points of AgC → ℂⁿ/span_ℂ σ that step 3 removes are exactly where L·V is singular.
+3. **Cosets with real points** (so n ≥ 2e + 1). Let ξ be a real point of g·C_reg with R = 0.
+   * L_{Ag}(Aξ)V_σ = L_g(ξ)A⁻¹V_σ. Since L_g(ξ) has complex rank e, it is invertible on some real
+     e-frame. So for almost every A, every maximal σ has L_{Ag}(Aξ)V_σ invertible.
+   * Theorem E₂_V(a), in fibre dimension e (remark "Higher e"), gives regular contacts on σ near
+     the direction Aξ. By Lemma ZR_V(1), a generic one is non-degenerate.
+4. **No rational hyperplane.** Let C′ be a component and q ∈ ℤⁿ ∖ 0.
+   * The set of A ∈ GL_n(ℝ) with AgC′ ⊆ q^⊥ is {A : Aᵀq ∈ P}, where P is the space of linear forms
+     vanishing on gC′.
+   * P ≠ ℂⁿ, so P ∩ ℝⁿ is a proper subspace of ℝⁿ, and the condition defines a null set of A.
+   * There are countably many q.
+5. **Density.** In steps 2 and 3, Lemma ZR_V(3) applies at the non-degenerate contact, for almost
+   every A. ∎
+
+*Remarks.*
+* **Products.** For X × W, (TRI*) along every maximal cone says that W has regular ends there, as
+  for W schön. Corollary Mg_V then gives density for almost every linear position of X, for every
+  e. For e = 2 this is Corollary M2g of `ASSEMBLY_E2.md`. Lemma RP supplies the step "the generic
+  real points of gC are smooth points of gC with R = 0" that its proof took for granted.
+* **e = 1.** R(ξ) = 0 says that ∇F(ξ) is not a complex multiple of a real vector. Corollary Mg_V
+  is then a generic-position form of the e = 1 results of `CURVE_FIBRES.md`. Corollary M1g of
+  `ASSEMBLY_E1.md` is stronger there: it asks only for a suitable factor of Φ_d and (TR).
+* **What it does not give.** A Bays–Kirby family at a K-generic parameter need not be in generic
+  linear position. X may be defined over ℝ, or a component of C may lie in a rational hyperplane.
+  The non-generic positions are what the case analysis of M2 is about (`ASSEMBLY_E2.md` for
+  products).
+
+## 5. Numerical check (`num/e2v_check.py`, output `num/e2v_check.out`)
+
+**The example** (n = 4, e = 2).
+* X = {Φ₁ = x₁, Φ₂ = x₂}, with Φ_i = F_i + l_i·y, where:
+  * F₁ = y₁(r·y) + Q₁(y₂, y₃, y₄) with r = (0, 0.3, 1, −2);
+  * F₂ = y₁(a·y) + Q₂(y₂, y₃, y₄) with a = (0, 1, i, 0);
+  * Q₁ and Q₂ are random complex quadratic forms.
+* ξ₀ = e₁ is a smooth real point of C, with R(ξ₀) = ℝr.
+* The fibres are those of `FIBRE_FAN.md` §2:
+  * G₃ = y₃s₁ + s₂ + a₃s₃ + a₄s₄ − 1;
+  * G₄ = b₁s₁ + y₄s₂ + b₃s₃ + s₄ − 1.
+
+  The fibre over y is an affine plane, and Σ is the Bergman fan with flag cones
+  cone(e_i, e_i + e_j).
+* **The end** σ = cone(e₃, e₃ + e₄) has (r·v₁)(r·v₂) = −1 < 0.
+  * GER's leading system there is ζ₃τ₁ = ζ₄τ₂ = 0, with no solution in the torus. So Lemma E₂ of
+    `GENERAL_V.md` §5a does not apply.
+  * The K-adic system with v = (−1, −1) is ζ₃t₁ = 1, ζ₄t₂ = 1, which is non-degenerate.
+
+**Results.**
+* dim_ℝ R(ξ₀) = 1. The image of Im M, with M = (LV)^{−1}L, is orthogonal to (r·v₁, r·v₂) to
+  machine precision.
+* For η with Im(M)η = (−1, −1), put θ = ξ₀ + 0.01η = (1, 1/50, 0, 0).
+  * The root ω₀ = (−0.0616 − 0.0169i, −0.0764 + 0.0188i) continues the root ω = 0 at ξ₀ along the
+    segment.
+  * Re ω stays in the open negative quadrant along the whole path. The first-order prediction is
+    (−0.0628 ∓ 0.0188i).
+* For K = 100, 200, …, 6400 (K ∈ 50ℤ), Newton's method from the KGER prediction
+  y = Kζ₀ + (log K)Ev + E log t₀ converges to an exponential point of V.
+  * Residuals are ≤ 10⁻⁴⁴.
+  * K·|y/K − ζ₀|/log K = 1.110, 1.105, 1.091, 1.080, 1.074, 1.071, 1.070, so |y/K − ζ₀| decays like
+    log K/K.
+  * τ/(K^v t₀) → 1: its distance from 1 falls from 0.70 to 0.011.
+  * Re(y₁, y₂) ≈ −log K + log|t₀|, so s₁ and s₂ are of size 1/K. Re(y₃, y₄) ≈ K·Re(ζ₃, ζ₄), down
+    to (−879, −487).
+* **Control.** At σ′ = cone(e₂, e₂ + e₃), r·v₁′ = 0.3 and r·v₂′ = 1.3 have the same sign.
+  * (r·V′)·Im M′ = 0 to 2·10⁻¹⁷. So the first-order Re ω never lies in the open negative quadrant:
+    over 2000 random η, the largest value of min(−Re ω₁, −Re ω₂) is −6·10⁻⁴.
+  * The exact roots at |η| = 0.01 in 40 random directions behave the same way, with largest value
+    −1.2·10⁻³. Lemma E₂ makes no claim beyond first order; this only shows that the first-order
+    mechanism is absent.
+
+## 6. What is left for step 5
+
+* **Real type and rational rows at smooth real points.** These need the K-adic surface T(ζ₀).
+  * Available (`CURVE_FIBRES.md` §7b):
+    * Corollary GG_K [Gal], at a crossing point a with (E), and (F) or w* ∉ B, on in_a(𝒞);
+    * Theorem KC_e, at transverse crossings, with no Kronecker or coincidence condition.
+  * Missing:
+    * a crossing lemma without the recession conditions of Lemma X_e;
+    * omitted coincidence values at non-transverse crossings. There the product charts LS₂, LS₂c
+      and BC₂ must be redone with the next-order fibre terms. This is the e = 2 form of Theorems
+      LS_V, KZ and R of `CURVE_FIBRES.md`;
+    * density at those charts.
+* **Non-reduced real components.** Theorems E⁺₂ and KS₂ with Σ, as Proposition E⁺_V did for e = 1.
+* **D2 for non-products.** (E) failing on every initial degeneration.
+* **The aligned resonance of Lemma ZR_V(4).** This needs a non-product Theorem Z_m
+  (`FIBRE_FAN.md` §6).
+* **Assembly.** A Theorem M2_V with a table of good components, as `ASSEMBLY_E2.md` has for
+  products.

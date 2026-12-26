@@ -347,6 +347,9 @@ only the fact that the X-equations involve y alone.
   uses Tevelev completeness, freeness, and Cartwright–Payne connectivity.
 * **Status.** [P]. The proof is the product proof with one extra block of the Jacobian. It has no
   numerical check of its own; `num/e2_check.py` checks the product case.
+* *Since then (`SURFACE_FIBRES.md` §3, Theorem E₂_V).* The lemma also holds with the fibre fan Σ
+  and Theorem KGER at the perturbed contact, under TRI there. This covers ends where GER's leading
+  system at 2πiξ₀ has no solution. `num/e2v_check.py` checks an example of that kind.
 
 ## 6. What this means for the Bays–Kirby route
 
