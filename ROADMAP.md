@@ -795,10 +795,11 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
 * **D3. Rational coincidences with omitted values.**
   * Log-scale charts exist for curves (LS⁺, LS_S), for surfaces (LS₂, LS₂c, BC₂) and for curve
     fibres (KZ, LS_V).
-  * Open: boundary varieties of dimension ≥ 3, degenerate BC₂, constant boundary data and (u-dom)
-    failing at the surface charts, and what is left of (R) for curve fibres after Theorem R
-    (`CURVE_FIBRES.md` §7h). (ν⁺) failing is excluded for free X by Lemma NC of
-    `PRODUCTS_SURFACE.md` §4a, except at isolated points.
+  * Open: boundary varieties of dimension ≥ 3, degenerate BC₂, constant boundary data at the
+    surface charts, and what is left of (R) for curve fibres after Theorem R (`CURVE_FIBRES.md`
+    §7h). At the surface charts (ν⁺) failing is excluded for free X by Lemma NC of
+    `PRODUCTS_SURFACE.md` §4a, except at isolated points, and (u-dom) is not needed
+    (Proposition UD there), except at corners with ζ ∉ ℝ.
     * Constant boundary data is Lemma HD of `PRODUCTS_SURFACE.md` §4. Theorem LS₂(β) is corrected
       there to need Θ = κe^{−kh_D/λ} non-constant; where Θ is constant the chart can be empty
       (Example HD). For n = 4 the only configurations left are chains of coincidence cosets.
@@ -962,9 +963,12 @@ them.*
      coincidence branch q·y is constant at u = 0, so an identity to all orders puts a family of
      points of X of dimension n − 2 (or 2, for n = 4) into a rational hyperplane.
 3. **The higher-order items, by a K-adic Newton polygon in two variables.** Unequal orders in
-   E⁺⁺₂ (item 6), Theorem LS₂⁺ without (u-dom) (item 3), iterated tangent cones (item 5), and the
-   higher-order cancellation of Theorem R (M1 residue (N6)). The curve case is Theorem LS⁺. The
-   new feature is a Newton polytope in (u₁, u₂) with weights in 1/K.
+   E⁺⁺₂ (item 6), iterated tangent cones (item 5), and the higher-order cancellation of Theorem R
+   (M1 residue (N6)). The curve case is Theorem LS⁺. The new feature is a Newton polytope in
+   (u₁, u₂) with weights in 1/K.
+   * *Done [P]:* ~~Theorem LS₂⁺ without (u-dom) (item 3)~~. Proposition UD
+     (`PRODUCTS_SURFACE.md` §4a): once the other row is solved, the coincidence row is a series
+     in one variable, and its first Newton edge gives the balance. Left: corners with ζ ∉ ℝ.
 4. **Non-products without (ED)** (`ASSEMBLY_E2.md` §4.2): the e = 2 form of LS_V and Theorem R,
    along the coincidence curve 𝒞 ∩ {s^q = w*(1 + ϖ/K)} suggested in `SURFACE_FIBRES.md` §6, and
    the D2 charts through Theorem FK_V.

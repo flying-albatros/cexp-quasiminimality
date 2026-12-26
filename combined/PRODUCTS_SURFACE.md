@@ -2009,7 +2009,8 @@ corner to exist. A polyhedral density argument then covers every real r.
     HD(a)): it needs rank R_D ≥ 3, so it never occurs for n = 4 with D in its orbit O_ρ.
 * **What is left of case (γ).** Failure of (ν), non-schön W, and h_D constant (by Lemma HD(a),
   only for n ≥ 5 or for D not embedded in O_ρ). *Since then:*
-  failure of (ν) is Theorem LS₂⁺ below, under (ν⁺) and (u-dom). Non-schön W is Lemma NS
+  failure of (ν) is Theorem LS₂⁺ below, under (ν⁺), and (u-dom) is dropped by Proposition UD
+  there. Non-schön W is Lemma NS
   (`END_ROUCHE_GENERAL.md` §3(c)). On an snc compactification W̃, the toric blow-ups at a corner
   in the proof of Lemma Q are weighted blow-ups of the crossing point. The resolution of
   indeterminacy in step 2 of Theorem GC is unchanged. So Lemma Q and Theorem GC hold with the
@@ -2056,8 +2057,56 @@ remainder O(K^{−j₀−1}(log K)^C).
 * With these estimates the leading-order equations, the Rouché steps and the slowly varying
   parameters are those of the original proofs, with K^{j₀} in place of K. ∎
 
-* **Without (u-dom)** the u-terms enter the balance, and a Newton polygon in u with K-adic
-  weights is needed, as in Theorem LS⁺ for curves (`CHART_COMPLETENESS.md`). Not done.
+* ~~**Without (u-dom)** the u-terms enter the balance, and a Newton polygon in u with K-adic
+  weights is needed, as in Theorem LS⁺ for curves (`CHART_COMPLETENESS.md`). Not done.~~ *Since
+  then:* Proposition UD below does this at a coincidence curve, and at a corner with ζ real.
+
+> **Proposition UD (the balance without (u-dom)) [P].** In Theorem LS₂⁺, (u-dom) can be dropped
+> at a coincidence curve, in cases (α) and (β), and at an LS₂c corner with ζ real.
+> * Solve the non-coincidence row for γ (at a corner, for L₂), keeping all u-terms, and substitute
+>   the solution into the coincidence row. Write t := −ζ at a corner. The row becomes
+>     R = Σ c_{m,j}(L)·u^m·K^{−j}, respectively R = Σ c_{m,j}(L)·u₁^{m₁+tm₂}·K^{−j},
+>   with exponents E := m, respectively E := m₁ + tm₂. The terms with j = 0 have E ≥ E* := k
+>   (respectively k + tk′), and the one with E = E* is κu^k (respectively κ̂u₁^{k+tk′}). The terms
+>   with E = 0 are the ν_j(L)K^{−j} of Theorem LS₂⁺.
+> * Put a* := min{j/(E* − E) : c_{m,j} ≢ 0, j ≥ 1, E < E*}. The set is not empty, by (ν⁺).
+>
+> Then X × W has infinitely many exponential points, with |u| (respectively |u₁|) equal to
+> K^{−a*}(log K)^{O(1)}. Under (u-dom), a* = j₀/E*, which is the balance of Theorem LS₂⁺.
+
+*Proof.*
+1. **The reduced row.** The non-coincidence row has u-terms of size O(|u|) and K-terms of size
+   O((log K)^C/K). It is solved by the implicit function theorem, for γ near γ₀ (h_D′(γ₀) ≠ 0,
+   with κ normalised to 1 in case (β)) or for L₂ (λ′ ≠ 0). The solution is holomorphic in
+   (u, 1/K), and depends on L polynomially at each order in 1/K in case (α), holomorphically in
+   case (β), and through u₂ = e^{L₂} at a corner.
+   * Substituting gives R. Its K⁰-part is log(χ/w*) on the solution, κu^k(1 + O(u)) or
+     κ̂u₁^ku₂^{k′}(1 + O(u)). So no term with j = 0 lies below E*, and κ and κ̂ do not vanish
+     (Lemma HD, Lemma C).
+2. **The first edge.** For |u| = K^{−a}, a term has size K^{−(aE + j)} up to powers of log K. For
+   a < a* the term at E* dominates alone. At a = a* it ties with the terms on the first edge of
+   the lower convex hull of the points (E, j).
+   * Scale u = K^{−a*}U (respectively u₁). The tied terms form the edge function
+     ℰ(U) := κU^{E*} + Σ_edge c_{m,j}(L*)U^E, with L* := −a* log K. It has at least two terms.
+   * At a coincidence curve ℰ is a polynomial, which has non-zero roots. At a corner it is an
+     exponential polynomial in log U with real frequencies E, which has zeros in a strip, as in
+     Theorem LS₂c.
+   * When the edge terms carry different powers of log K, a second polygon in those powers picks
+     the terms that dominate after a further scaling u = K^{−a*}(log K)^bU. Its first edge again
+     has at least two terms.
+3. **Rouché.** As in step 6 of Theorem LS, on circles of relative radius ϱ about a root u⁰ in
+   the variable u (in log u₁ at a corner). The terms off the edge are smaller by a power of K or
+   of log K, and L varies by O(ϱ) on the circles, so it moves the coefficients slowly. In case (β)
+   the drifting sheets are chosen, as in step 3 of Theorem LS₂, for the predicted L*. ∎
+
+* **(u-dom) failing** is the case where the first edge ends at a term with E > 0, a u-term. For
+  instance, at a coincidence curve with k ≥ 2 and ν₁ ≡ 0, a non-zero coefficient of u/K gives
+  a* = 1/(k − 1) < j₀/k, so |u| ≍ K^{−1/(k−1)}.
+* **With Lemma NC**, the conditions (ν), (ν⁺) and (u-dom) leave the existence residue for free
+  X at generic real points of real-type components, and for n = 4 off the special directions.
+  Left: corners with ζ ∉ ℝ without (u-dom). There the exponents m₁ − ζm₂ are complex, and the
+  dominant balance is a tropical problem in the complex log u₁.
+* No numerical check was made for Proposition UD.
 * ~~**(ν⁺) failing** means that the coincidence holds to all orders in 1/K along the chart family.
   This is a structural degeneracy of the data, not analysed.~~ *Since then:* Lemma NC below. For
   free X it cannot happen on an open set of real points of a real-type component, and for n = 4
@@ -2107,8 +2156,8 @@ remainder O(K^{−j₀−1}(log K)^C).
   contradiction at a single point. The exceptional directions of (b) are special: ξ₀ on a ray
   (then ξ₀ is rational), or on the line of v_ρ − ζv_ρ′ (then ζ is real and ξ₀ lies in a cone of
   Trop(W)), or, in case (β), on the line of v_ρ − (λ/h_D′)·∂_γ log h(0, γ) for every γ (then D lies
-  in a coset whose Lie algebra contains ξ₀ modulo v_ρ). (u-dom) remains: for k ≥ 2 it needs
-  j₀ = 1.
+  in a coset whose Lie algebra contains ξ₀ modulo v_ρ). (u-dom) is not needed either, by
+  Proposition UD above, except at corners with ζ ∉ ℝ.
 * **The idea.** On the coincidence branch q·y is constant at u = 0, so an identity to all orders
   puts a whole family of points of X in a rational hyperplane. This is the rigid mechanism of
   ROADMAP §7.3, step 2: an exact identity on a family, then a dimension count.
@@ -2966,7 +3015,8 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   * ~~or failure of Lemma H_e's conditions~~ (not needed: Corollary GG covers s = 0 with (E));
   * or a degenerate BC₂;
   * or the degenerate cases of (γ): failure of (ν) (*since then* Theorem LS₂⁺, under (ν⁺) and
-    (u-dom); and (ν⁺) cannot fail on an open set of real points of a free X, Lemma NC),
+    (u-dom); (u-dom) is dropped by Proposition UD, and (ν⁺) cannot fail on an open set of real
+    points of a free X, Lemma NC),
     ~~non-schön W~~ (*since then* Lemma NS), h_D constant (*since then* Lemma HD: in case (α)
     only for n ≥ 5 or D not embedded in O_ρ; in case (β) the condition is that
     Θ := κe^{−kh_D/λ} be constant, which needs (D-free) to fail, and for n = 4 a flat star of
@@ -2981,7 +3031,8 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
     [κ] constant on D (this includes unequal orders k₁ ≠ k₂); and N^♮ ≡ 0;
   * w* ∈ B ∖ (omitted values), where the fibre problem degenerates;
   * failure of (ν), where the cancellation argument of Theorem LS⁺ should apply. *Since then:*
-    Theorem LS₂⁺ (§4a), under (ν⁺) and (u-dom).
+    Theorem LS₂⁺ (§4a), under (ν⁺) and (u-dom); *since then* without (u-dom) (Proposition UD),
+    and (ν⁺) holds at generic real points of a free X (Lemma NC).
 * **(S2b), (S2c)** (E) failing at every smooth real point, and real points that are all
   singular: surface versions of the singular charts of `PRODUCTS_CURVE.md`. *(S2b) with r = 1 is
   settled* (Lemmas EF and CYL with Theorem PC): W is then T_R-invariant, and X × W reduces to a

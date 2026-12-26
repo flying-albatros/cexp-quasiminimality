@@ -100,7 +100,9 @@ an explicit residue.
 * (I), (ZR) and (N) are those of `DENSITY_IRRATIONAL.md`.
 * (ν), h_D, (BC-ND), (NT), (B2), (RO-D) and (RO-w) are those of `PRODUCTS_SURFACE.md`.
 * In every row that asks for (ν), (ν⁺) with (u-dom) suffices for existence (Theorem LS₂⁺,
-  `PRODUCTS_SURFACE.md` §4a).
+  `PRODUCTS_SURFACE.md` §4a). *Since then:* (ν⁺) alone suffices, except at corners with ζ ∉ ℝ
+  (Proposition UD), and (ν⁺) holds at generic real points of real-type components for free X,
+  and for n = 4 off special directions (Lemma NC).
 
 > **Theorem M2_P [P].** Let V = X × W be free and rotund, with W a free irreducible surface and
 > X ⊆ ℂⁿ an irreducible complete intersection of dimension n − 2.
@@ -281,8 +283,9 @@ only if every component of C is bad. A component is bad only through one of thes
    forces C′ + ℂv_ρ = C′, which is the setting of Theorem RO₂. For R′ = ℝr it happens at a
    sign-changing cone σ iff span σ ∩ r^⊥ ⊆ ker L′; for n = 4 that means ξ₀ ∈ span σ.
 3. **Rational coincidences with omitted values:**
-   * (u-dom) failing, constant boundary data, or degenerate BC₂ data (existence). Failure of (ν)
-     alone is Theorem LS₂⁺. ~~(ν⁺) failing~~: *since then* Lemma NC (`PRODUCTS_SURFACE.md` §4a)
+   * ~~(u-dom) failing~~ (*since then* Proposition UD, `PRODUCTS_SURFACE.md` §4a, except at
+     corners with ζ ∉ ℝ), constant boundary data, or degenerate BC₂ data (existence). Failure of
+     (ν) alone is Theorem LS₂⁺. ~~(ν⁺) failing~~: *since then* Lemma NC (`PRODUCTS_SURFACE.md` §4a)
      shows that for free X it fails at no point of an open set of real points of a real-type
      component, and for n = 4 at no point off a few special directions. Constant boundary
      data means h_D constant in case (α) and Θ := κe^{−kh_D/λ} constant in case (β)
