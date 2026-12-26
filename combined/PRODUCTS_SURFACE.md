@@ -73,6 +73,13 @@
   modulo the real line; with Theorem W in the quotient it gives contacts for almost every linear
   position when that cone has no other real points. `num/e2c_check.py` checks one example of each,
   with a control.
+* **(E) failing with dim R ≥ 2 (§2d) [P], new.** Lemma D2: the cone is then invariant under R_ℂ,
+  and X′ = π(X) is ℂ^{n−r} or a hypersurface. Proposition D2_B: in the hypersurface case the problem
+  is two curve products, with density. Theorem RO₂, the R-orbit chart: the contacts
+  2πiξ₀ + ηv (v a ray of Trop(W) in R) lie on C, and taking η as an unknown makes the degenerate
+  limit system square. The points run into the end along v with |u| = e^{K Re η}. Lemma RO gives a
+  root from balancing at the ray when the first-order data vary affinely along the orbit.
+  `num/ro2_check.py` checks an n = 4 example with K to 10⁴, with a control.
 * **Non-reduced real components (§2c) [P], new.** Theorem E⁺₂ is Theorem E⁺ at a corner of
   Trop(W), for a cone C that is curvilinear of multiplicity m ≥ 2 along a real component. Under
   one sign condition, on the normal r of the reduced equation, the lower-order terms push the
@@ -162,8 +169,12 @@ exponentially along a ray. It is not claimed.
 
 So (S2b) is settled for existence when r = 1. For r ≥ 2, W is a surface inside [π]^{−1}(W′) (of
 dimension r + 1 ≥ 3). The quotient X′ = π(X) is then all of ℂ^{n−r} or overdetermined, and a
-two-scale chart (quotient first, then the fibre condition at next order) would be needed. That
-case is open.
+two-scale chart (quotient first, then the fibre condition at next order) would be needed. ~~That
+case is open.~~ *Since then (§2d):* when X′ is a hypersurface, the problem splits into two curve
+products (Proposition D2_B, with density). Otherwise C contains the complex R-orbits of its real
+points, and Theorem RO₂ gives a chart at a ray of Trop(W) in R, with the contact moving along the
+orbit. Lemma RO supplies its root when the first-order data vary affinely along the orbit. What is
+left is described at the end of §2d.
 
 ## 2. Theorem PS₀: what the existing charts give
 
@@ -728,6 +739,217 @@ B), which for curves needed the two-scale chart LS_S. For m ≥ 3 it also misses
 * Density without (NT), and density at KS₂ points, which is density at GG-type points (Theorems ZI
   and ZR where they apply).
 
+### 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂)
+
+Lemma EF says that when (E) fails at a smooth real point ξ₀, W is fibred by curves in cosets of a
+subtorus T_R with R ⊆ ker L(ξ₀) rational. For r := dim R = 1, Lemma CYL settles existence. Here
+r ≥ 2. Two mechanisms appear.
+* When X itself sees only the quotient in one of its equations, the problem splits into two curve
+  products (Proposition D2_B).
+* Otherwise the cone C contains the complex R-orbits of its real points. These give a family of
+  contacts on a ray of Trop(W) inside R. Letting the contact move along the orbit supplies the
+  parameter that the degenerate Kronecker problem lacks (Theorem RO₂).
+
+Notation: π: ℂⁿ → ℂⁿ/R_ℂ ≅ ℂ^{n−r} and [π] are the quotient maps, as in Lemma CYL. After a
+unimodular change of coordinates, R = 0 ⊕ ℚ^r, y = (y′, z) and s = (s′, s_R).
+
+> **Lemma D2 (structure) [P].** Let C′ be an irreducible component of C whose real points are
+> Zariski dense in it. Suppose (E) fails at the smooth real points of C′ in a non-empty open
+> subset of C′_ℝ. Then there is a rational R ⊆ ℚⁿ of dimension r ≥ 1 with these properties.
+> * (a) W is fibred by curves in cosets of T_R. That is, W′ := [π](W) is a free curve in
+>   (ℂ^×)^{n−r}, and for generic w′ ∈ W′ each component of W_{w′} := {s_R : (w′, s_R) ∈ W} is a
+>   curve that lies in no coset of a proper subtorus of T_R.
+> * (b) C′ + R_ℂ = C′.
+> * (c) If X × W is rotund, then X′ := closure of π(X) is either all of ℂ^{n−r} (case A) or a
+>   hypersurface (case B).
+
+*Proof.*
+* By Lemma EF, each such ξ₀ has a rational R(ξ₀) ⊆ ker L(ξ₀) along whose cosets W is fibred.
+  Countably many R occur, so by Baire one R serves an open set U of real points. Take R minimal
+  among the subspaces that serve U.
+* **(a)** The fibres of [π]|_W are the integral curves of the line field T log W ∩ R_ℂ. By the Ax
+  argument of Lemma EF and minimality of R, a generic one lies in no coset of a proper subtorus of
+  T_R. If W′ lay in a coset of a proper subtorus, so would W.
+* **(b)** L(ξ)v = 0 for v ∈ R and ξ ∈ U. This is a polynomial condition on ξ, and U is Zariski
+  dense in C′, so it holds on all of C′. Hence every v ∈ R_ℂ is tangent to C′ at every smooth
+  point, and translation by R_ℂ preserves C′.
+* **(c)** Rotundity for M = π gives dim X′ + dim W′ ≥ n − r, so dim X′ ≥ n − r − 1. ∎
+
+* For n = 4 and r = 2, (b) forces C′ = R_ℂ, a rational plane: this is the rigid case of §4b, now
+  with (E) failing. For n ≥ 5, C′ = π^{−1}(π(C′)) is a cylinder over a cone of dimension
+  n − 2 − r in the quotient.
+* In case B the ideal of X contains a non-zero polynomial in y′ alone.
+* r ≤ n − 2, because R ⊆ ker L(ξ₀) and L(ξ₀) has rank 2.
+
+> **Proposition D2_B (case B: two curve products) [P].** Let X and W be free, with X × W rotund.
+> Suppose W is fibred by curves in cosets of T_R as in Lemma D2(a), with 2 ≤ r ≤ n − 2, and X′ is
+> a hypersurface. Suppose also:
+> * (B2) for y′ in a dense open subset of X′, every component of X_{y′} := {z : (y′, z) ∈ X} is a
+>   hypersurface in ℂ^r of degree ≥ 2.
+>
+> Then the exponential points of X × W are Zariski dense in X × W.
+
+*Proof.*
+1. **The quotient.** Let 𝒢 ⊆ X′ × W′ be the product of the dense open set of (B2) with the set of
+   generic w′ of Lemma D2(a). X′ × W′ is a hypersurface times a curve in dimension n − r ≥ 2.
+   * X′ is irreducible and additively free, since X is free; W′ is free.
+   * A hypersurface times a free curve is rotund.
+   * So Theorem PC (`PRODUCTS_CURVE.md`) and Theorem PCZ (`DENSITY_CURVE.md`) apply: the
+     exponential points of X′ × W′ are Zariski dense in it, hence so are those in 𝒢.
+2. **The fibres.** The fibre of X × W → X′ × W′ over (y′, w′) is X_{y′} × W_{w′}. A point
+   (y′, z) ∈ X with y′ an exponential point of X′ × W′ is an exponential point of X × W iff
+   e^z ∈ W_{e^{y′}}, that is, iff z is an exponential point of X_{y′} × W_{e^{y′}}. Over a point
+   of 𝒢, Theorems PC and PCZ, applied to each pair of components, make these Zariski dense in the
+   fibre.
+3. **Density.** Let Z ⊆ X × W be closed and contain every exponential point. By steps 1–2, Z
+   contains the fibres over a Zariski-dense set of base points. The base points whose fibre lies
+   in Z form a constructible set, by Chevalley's theorem applied to the complement. So that set
+   contains a dense open subset of X′ × W′, and Z contains a dense open subset of the irreducible
+   X × W. Hence Z = X × W. ∎
+
+* (B2) fails when generic fibres of X have hyperplane components. Theorem PC still applies to a
+  hyperplane fibre {μ·z = c} with μ ∉ ℝ·ℚ^r, but the rational μ occur on a countable union of
+  closed sets, which the countable set of exponential points of X′ × W′ might fill. Not pursued.
+* Existence needs only one base point in 𝒢.
+
+**The R-orbit chart.** Now drop case B. Let ρ be a ray of Trop(W) with primitive vector v := v_ρ,
+and D_ρ ⊆ W̄ its boundary curve in a tropical compactification.
+* Near a point of D_ρ that is not a corner, with W regular there, W = {s = u^v g(u, w)}: u = 0 on
+  D_ρ, w is a coordinate on D_ρ, g is holomorphic and g(0, ·) lifts D_ρ to the torus. Write D_ρ° for
+  D_ρ minus its corners and D̃_ρ° for its universal cover.
+* Let C′ be a component of C with C′ + ℂv = C′, and ξ₀ ∈ C′_ℝ a smooth point of C. (By Lemma D2(b)
+  this holds for every v ∈ R.) Put L := L(ξ₀) and, for η ∈ ℂ, ζ_η := 2πiξ₀ + ηv ∈ C′. These are
+  contacts on the ray: Re ζ_η = (Re η)v.
+* Since C′ is invariant under ℂv, T_{ζ_η}C′ = T_{2πiξ₀}C′. So where ζ_η is a smooth point of C,
+  L(ζ_η) = A(η)D·L with A(η) ∈ GL₂(ℂ) polynomial in η and D := diag((2πi)^{d_k−1}).
+* Put c(ζ) := (Φ_{k,d_k−1}(ζ))_k and c̃(η) := (A(η)D)^{−1}c(ζ_η). This is a rational function of η,
+  regular where ζ_η is a smooth point of C, with c̃(0) = c(ξ₀). It records how the first-order data
+  of X change along the R-orbit.
+* Since Lv = 0, h_ρ(w) := L log g(0, w) is a well-defined holomorphic map D̃_ρ° → ℂ²: rescaling u
+  changes log g(0, w) by a multiple of v.
+* Let H be the closure of Lℤⁿ in ℂ². The **limit system** is G(w, η; g) := h_ρ(w) + c̃(η) + 2πig,
+  for g ∈ H: two equations in the two unknowns (w, η).
+
+> **Theorem RO₂ (the R-orbit chart) [P].** In this setting, suppose there are w₀ ∈ D̃_ρ°, η₀ with
+> Re η₀ < 0 and ζ_{η₀} a smooth point of C, and g* ∈ H with G(w₀, η₀; g*) = 0. Suppose also that
+> the Jacobian (h_ρ′(w₀) | c̃′(η₀)) is invertible. Then X × W has infinitely many exponential points
+> y = 2πip + Kηv + log g(e^{Kη}, w), with p ∈ ℤⁿ, |p − Kξ₀| bounded, and (w, η) arbitrarily close
+> to (w₀, η₀) for K large. In particular u = e^{Kη} has |u| ≤ e^{K Re η₀/2}: the points run into
+> the end of W along ρ at an exponential rate, in the direction ζ_{η₀}.
+
+*Proof.*
+1. **Expansion along the contact family.** Since F_k(ζ_η) = 0, for Z bounded
+   Φ_k(Kζ_η + Z) − x_k = K^{d_k−1}[∇F_k(ζ_η)·Z + c_k(ζ_η)] + O(K^{d_k−2}(1 + |Z|²)),
+   uniformly for η in compact sets. After multiplying by (A(η)D)^{−1}, the normalised system is
+   LZ + c̃(η) + O((1 + |Z|²)/K).
+2. **Points near D_ρ.** Put y := 2πip + Kηv + log g(u, w) with u := e^{Kη}. Then e^y = u^v g(u, w)
+   lies in W. Write p = Kξ₀ + δ, so y = Kζ_η + Z with Z = 2πiδ + log g(u, w).
+   * Lv = 0, and Lξ₀ = 0 by Euler, so LZ = 2πiLp + h_ρ(w) + O(|u|).
+   * Moving p by a multiple of v changes Kη by a multiple of 2πi, and moving it along ξ₀ changes K.
+     So only the part of δ transverse to these directions enters, and it is bounded.
+   * The normalised equations are G(w, η; Lp) + O((1 + |δ|²)/K) + O(|u|) = 0. The u-term is
+     holomorphic in (w, η), and its η-derivative is O(K|u|), still exponentially small.
+3. **Kronecker.** As in step 3 of Theorem GK: for every ε > 0 there is r(ε) such that for every
+   large K some p has |δ| ≤ r(ε) and |Lp − g*| < ε. When H is discrete, take Lp = g* exactly.
+4. **Rouché.** By the inverse function theorem, G(·, ·; g) has a zero (w(g), η(g)) near (w₀, η₀)
+   for |g − g*| < ε, with Re η(g) < Re η₀/2. The full system differs from G(·, ·; Lp) by
+   O((1 + r(ε)²)/K) + O(e^{K Re η₀/2}) on a fixed polydisc around that zero. Rouché in two
+   variables gives a zero (w_K, η_K) for all large K.
+5. **Distinct points.** y determines e^y, hence (u, w) near D_ρ, hence p modulo ℤv. ∎
+
+* Theorem RO₂ does not use (E). It applies wherever C contains the complex line through a real
+  point in the direction of a ray of Trop(W).
+* The ζ_η are face contacts on ρ, but condition (b) of `FACE_KRONECKER.md` fails for them:
+  L(ζ_η)v = 0, so ζ_η is not isolated in C ∩ (ζ_η + ℂv). Theorem RO₂ removes this degeneracy by
+  taking η as an unknown. The constant c̃(η) of the limit system moves along the R-orbit until
+  h_ρ(D̃_ρ°) + c̃(η) meets −2πiH.
+
+> **Lemma RO (the limit system has a root) [P].** Let L be real. Suppose the vectors Lv_{ρ′}, over
+> the corner points of D_ρ (where it meets the boundary curves D_{ρ′}), span ℝ². Suppose
+> c̃(η) = c̃₀ + aη is affine, with a ∉ ℝ².
+> * (a) If Lℤⁿ is dense in ℝ², the limit system has a root with Re η₀ < 0 and invertible Jacobian.
+> * (b) If X is real and Lℤⁿ is a lattice, the limit system has a root with Re η₀ < 0. It is
+>   non-degenerate unless every such root lies at one of the finitely many zeros of h_ρ′ ∧ α on
+>   the curve γ of the proof.
+>
+> For real X, c̃(η) = P(η/2πi) with P a rational map with real coefficients. So a = b₁/2πi with
+> b₁ ∈ ℝ², and the hypothesis on a holds as soon as c̃ is affine and non-constant, as in the
+> example below. In the setting of Lemma D2 the spanning condition holds whenever D_ρ dominates
+> W′: the corner points of D_ρ map onto the punctures of W′, whose valuation vectors span
+> ℝ^{n−r} because W′ is free, and L = L′∘π with L′ onto ℝ².
+
+*Proof.*
+* **Tentacles.** At a corner point, on D_{ρ′}, let u′ be a coordinate on D_ρ vanishing there.
+  * Since the corner is regular, h_ρ = (log u′)Lv_{ρ′} + (holomorphic in u′).
+  * So the amoeba 𝒜 := Re h_ρ(D̃_ρ°) = L log|g(0, D_ρ°)| ⊆ ℝ² contains points tending to infinity
+    in the direction −Lv_{ρ′}, within bounded distance of a ray.
+  * Going once around the corner adds 2πiLv_{ρ′} to h_ρ.
+* **Balancing.** D_ρ is a curve in the torus orbit O_ρ, so its valuation vectors at the corner
+  points, the v_{ρ′} modulo v, sum to 0. Since Lv = 0, Σ Lv_{ρ′} = 0. With the spanning hypothesis,
+  every non-zero linear form on ℝ² takes both signs on the Lv_{ρ′}. Since 𝒜 is connected, it
+  meets every line.
+* **The real part.** A root needs Re(h_ρ(w) + c̃(η)) = 0 with Re η < 0, that is,
+  Re h_ρ(w) ∈ ℬ := −Re c̃₀ + {−Re(aη) : Re η < 0}.
+  * If Re a and Im a are independent, ℬ is an open half-plane.
+  * Otherwise a = λα with α ∈ ℝ² and λ ∉ ℝ. Then Re(λη) takes every real value on {Re η < 0},
+    so ℬ is the line −Re c̃₀ + ℝα. For real X this is the case a = iα with α = −b₁/2π.
+  * In both cases ℬ contains a line, so 𝒜 meets ℬ.
+* **(a)** Take w₀ with Re h_ρ(w₀) ∈ ℬ, then η₀ with Re η₀ < 0 and Re(h_ρ(w₀) + c̃(η₀)) = 0, and put
+  g* := −Im(h_ρ(w₀) + c̃(η₀))/2π ∈ ℝ² = H.
+  * The Jacobian is (h_ρ′(w₀) | a). Suppose h_ρ′ ∈ ℂa on the set of admissible w₀, which is an
+    open set or a real curve. Then h_ρ′ ∈ ℂa everywhere, by analyticity.
+  * At each corner point the residue Lv_{ρ′} of h_ρ′ would then lie in ℂa ∩ ℝ². That is 0 or a
+    line, against spanning. So some admissible w₀ has invertible Jacobian.
+* **(b)** Here a = iα with α = −b₁/2π ∈ ℝ² ∖ 0. For η = −s + it the root conditions read
+  Re h_ρ(w) = −Re c̃₀ + tα,  2πg = −Im h_ρ(w) − Im c̃₀ + sα,  with s > 0.
+  * Let λ be a non-zero linear form vanishing on α. The first condition is f(w) = λ₀ for
+    f := λ∘Re h_ρ and λ₀ := −λ(Re c̃₀); it then fixes t.
+  * f is single-valued and harmonic on D_ρ°, with f = λ(Lv_{ρ′})log|u′| + O(1) at the corner
+    points. By balancing it tends to +∞ at some corner points and to −∞ at others.
+  * So γ := {f = λ₀} is compact, and it bounds the region {f > λ₀}. It is therefore homologous
+    in D_ρ° to the sum of small loops around the corner points in {f > λ₀}.
+  * Along γ, Im h_ρ changes by c₁ := 2πΣ Lv_{ρ′} over those corner points, and λ(c₁) < 0. So some
+    component γ₁ of γ has a change c₁′ with λ(c₁′) ≠ 0.
+  * Put Λ := Lℤⁿ, a lattice containing every Lv_{ρ′}. On the universal cover, the values of
+    x := −Im h_ρ − Im c̃₀ along the lifts of γ₁ form a proper curve in ℝ², invariant under
+    translation by c₁′ ∈ 2πΛ.
+  * Since λ(c₁′) ≠ 0, this curve meets every line parallel to α. So the region swept from it in
+    the direction +α contains a translate of a half-plane, hence a point 2πg with g ∈ Λ. Then
+    2πg − sα lies on the curve for some s > 0, and that point is a root.
+  * The Jacobian (h_ρ′ | iα) is singular exactly at the zeros of h_ρ′ ∧ α. These are isolated:
+    h_ρ′ ∧ α ≢ 0 by the argument of (a), and near the corner points with Lv_{ρ′} ∦ α it has a
+    pole. ∎
+
+*What Lemma RO does not cover.* Non-affine c̃, which is the general case once d_k ≥ 3, where ℬ can
+be a thin region around a line. Then the existence of a root is a hypothesis. Also constant c̃,
+where the first-order data of X do not change along the R-orbit. Then the limit system is
+overdetermined, and the next order would need lattice approximations of precision 1/K.
+
+**Numerical check** (`num/ro2_check.py`, output `num/ro2_check.out`).
+* Take n = 4, R = span(e₃, e₄) and real X: Φ₁ = y₁(y₄ + 0.5y₁) + l₁·y + c₁,
+  Φ₂ = y₂(y₄ − 0.7y₂) + l₂·y + c₂. Take W = {s₂ = 1 + s₁, s₄ = a + bs₃}.
+  * C contains R_ℂ, and L(e₄) = (e₁*; e₂*) is rational (s = 2).
+  * L dlog = (dlog s₁, dlog s₂) has rank 1 on W, so (E) fails at every real point of R_ℂ. The
+    script checks det = 0 at random points.
+  * The ray e₃ of Trop(W) lies in R, and c̃(η) = (l₁₄, l₂₄) + η(l₁₃, l₂₃)/2πi is affine.
+* (a) The script finds 9 roots of the limit system with Re η₀ < 0. For three of them and
+  K = 10 … 10⁴ it finds the exponential points.
+  * K·|(y₁, η) − (y₁⁰, η₀)| converges (to 61.24, 30.41 and 182.31): the rate is 1/K.
+  * Residuals are ≤ 10⁻³⁸, and e^y lies on W to 10⁻⁴⁶.
+  * |u| = e^{K Re η} falls to 10⁻⁵⁷¹⁴³¹.
+* (b) Control: with l₁₃ = l₂₃ = 0, c̃ is constant, and the limit system has no root. Its real part
+  log|1 + e^{−l₁₄}| + l₂₄ = 1.026 does not depend on p₂ and is not 0.
+
+**What is left of D2 for surfaces** (ROADMAP M2 step 3).
+* Case A with c̃ constant along every ray of R with a horizontal boundary curve. This is the
+  genuinely two-scale case: the quotient condition must hold to precision 1/K.
+* Non-affine c̃ (degrees ≥ 3) without a root of the limit system; rays of R whose boundary curves
+  are vertical, or the absence of rays in R.
+* Hyperplane fibres in case B, and components C′ with small real locus, where Lemma D2(b) is not
+  available.
+* Density at RO₂ points. The approximants involve log g(0, w) along D_ρ, which is not algebraic, so
+  the vertex argument of Theorem Z_m does not apply as it stands.
+
 ## 3. Omitted coincidence values
 
 Let ξ₀ be a smooth real point of C with (E) for L := L(ξ₀) on W. Suppose the row space of L meets
@@ -1251,6 +1473,9 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   singular: surface versions of the singular charts of `PRODUCTS_CURVE.md`. *(S2b) with r = 1 is
   settled* (Lemmas EF and CYL with Theorem PC): W is then T_R-invariant, and X × W reduces to a
   curve product. (S2b) with r ≥ 2 and (S2c) are open.
+  * *Since then (§2d):* (S2b) with r ≥ 2 is reduced to case A of Lemma D2 with first-order data
+    constant along the R-orbits (or non-affine without a root), plus degenerate data: Proposition
+    D2_B settles case B, and Theorem RO₂ with Lemma RO gives charts in case A.
   * *Since then (§2b):* (S2c) is reduced, by Corollary W′, Lemma E₂′ and Lemma TC, to three
     kinds of data. They are non-reduced real components; real points whose iterated tangent cones
     end in complexified real subspaces; and degenerate sign or invertibility data.
