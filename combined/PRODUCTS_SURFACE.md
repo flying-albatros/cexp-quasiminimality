@@ -20,6 +20,11 @@
     * So the Kronecker and log-scale charts below are needed only in **real type**, where C is
       defined over ℝ near a full-dimensional real locus, and in a rank-one case where every sign
       change of r passes through rays in r^⊥.
+    * *Since then:* **Lemma E₂ρ [P]** treats a ray where r vanishes, for n = 4. A second-order
+      invariant q(v₀) of C at ξ₀ decides which of the two cones next to the ray gets E_m
+      contacts, and by balancing one of them does when q(v₀) ≠ 0. It holds for rational r too.
+      So for n = 4 an omitted rank-one coincidence off real type needs the log-scale charts only
+      under a degeneracy (q-deg). `num/e2rho_check.py` checks it.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -538,6 +543,118 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
     C′ + ℂw_σ = C′, the contacts 2πiξ₀ + ηw_σ fill a line, as in Theorem RO₂ but inside a 2-cone.
     An R-orbit chart at a 2-cone is not written out.
 
+**A ray where r vanishes (Lemma E₂ρ).** At σ = cone(v₀, v) with r·v₀ = 0 and r·v ≠ 0, Gordan's
+condition fails, since r ≥ 0 or r ≤ 0 on σ. To first order Re ω moves on the axis of v₀, and the
+coordinate along v is decided at second order. That second-order term turns out to depend on v₀
+alone, up to the factor 1/(r·v). So it has opposite signs on the two sides of v₀.
+
+> **Lemma E₂ρ (a ray where r vanishes) [P].** Let n = 4, let W be schön, and let ξ₀ be a smooth
+> real point of C with R(ξ₀) = ℝr, r rational or not. Put T := ker L(ξ₀), the tangent space of
+> C at ξ₀.
+> * The real-part map Re: T → ℝ⁴ has kernel iℝξ₀ and image r^⊥. For x ∈ r^⊥ choose j(x) ∈ T
+>   with Re j(x) = x.
+> * Let G be a local equation of C at ξ₀ with ∇G(ξ₀) = r, for instance G = a₁F₁ + a₂F₂ when
+>   r = a₁L₁ + a₂L₂. Put **q(x) := Im ∇²G(ξ₀)(j(x), j(x))**.
+>
+> Then:
+> * **(a)** q is a well-defined quadratic form on r^⊥, with ξ₀ in its kernel. Either q ≡ 0, or
+>   q is indefinite on r^⊥/ℝξ₀ ≅ ℝ², with two null lines.
+>   * q ≡ 0 iff r annihilates the second fundamental form of C at ξ₀. That is, either [ξ₀] is a
+>     flex of the curve ℙ(C) ⊆ ℙ³, or the complexification of r^⊥ is its osculating plane there.
+> * **(b)** Let ρ₀ be a ray with r·v₀ = 0 and v₀ ∉ ℝξ₀, and σ = cone(v₀, v) a maximal cone with
+>   r·v ≠ 0.
+>   * If q(v₀)(r·v) > 0, then in every conic neighbourhood of 2πiξ₀, σ carries isolated
+>     contacts ζ with −Re ζ ∈ relint σ. So X × W has infinitely many exponential points (Theorem
+>     E_m), Zariski dense when Theorem Z_m applies.
+>   * If q(v₀)(r·v) < 0, no contact on σ in some conic neighbourhood of 2πiξ₀ has
+>     −Re ζ ∈ relint σ.
+> * **(c)** If r vanishes on some ray, then some ray v₀ with r·v₀ = 0 lies in maximal cones
+>   cone(v₀, v₊) and cone(v₀, v₋) with r·v₊ > 0 > r·v₋. So (b) gives exponential points at one of
+>   them as soon as q(v₀) ≠ 0 and v₀ ∉ ℝξ₀.
+>
+> The same holds on a component C′ through ξ₀ at which C may be singular (type (S′)), with the
+> equations of C′, as in Lemma E₂′.
+
+*Proof.*
+1. **The real-part map.** For n = 4 and dim R = 1 the real kernel of L(ξ₀) is ℝξ₀ (Theorem
+   E₂(b), criterion). Since T is complex, T ∩ iℝ⁴ = iℝξ₀, which is the kernel of Re on T. The
+   image has dimension 4 − 1 = 3. It lies in r^⊥, since r·Re h = Re(r·h) = 0 for h ∈ T. So it is
+   r^⊥, and j(x) is unique up to iℝξ₀.
+2. **(a)** Put II := ∇²G(ξ₀) restricted to T × T.
+   * II does not depend on G. Another equation with gradient r at ξ₀ is G + c₁F₁ + c₂F₂ with
+     c_k(ξ₀) = 0, since L₁ and L₂ are independent. The extra terms vanish on T × T at ξ₀.
+   * Euler's identity ∇²F_k(ξ₀)ξ₀ = (d_k − 1)∇F_k(ξ₀) puts ξ₀ in the kernel of II. So the choice
+     of j(x) does not matter, and II(h, h) = μφ(h)², where φ is a linear form on T with kernel
+     ℂξ₀ and μ ∈ ℂ.
+   * x ↦ φ(j(x)) is an ℝ-linear isomorphism r^⊥/ℝξ₀ → ℂ: its kernel is the set of x with
+     j(x) ∈ ℂξ₀, which is ℝξ₀. So q(x) = Im(μz²) with z = φ(j(x)).
+   * If μ = 0, q ≡ 0. Otherwise q = |μ||z|²sin(arg μ + 2 arg z), which is indefinite with the two
+     null lines arg z ≡ −(arg μ)/2 mod π/2.
+   * The second fundamental form of C at ξ₀ is II_C(h, h) = φ(h)²ν for one ν ∈ ℂ⁴/T, since ξ₀ is
+     in its kernel. Differentiating G twice along a curve in C gives II = −⟨r, II_C⟩, so
+     μ = −⟨r, ν⟩. Here ν = 0 exactly at a flex of ℙ(C), and otherwise T + ℂν is the osculating
+     plane. So μ = 0 iff ν = 0 or r^⊥ ⊗ ℂ ⊇ T + ℂν, and the two spaces then coincide.
+3. **The contact branch at σ.** L(ξ₀)V_σ is invertible.
+   * If L(αv₀ + βv) = 0, then applying r, which lies in the row space, gives β(r·v) = 0. So β = 0,
+     and αv₀ lies in the real kernel ℝξ₀, which forces α = 0.
+   * By the implicit function theorem, for real θ near ξ₀ the equation F(w₀v₀ + wv + 2πiθ) = 0
+     has a unique root ω(θ) = (w₀, w)(θ) near 0. It is isolated and analytic in θ. Every contact
+     on σ near 2πiξ₀ is of this form.
+   * By step 2 of Lemma E₂, S^⊥ = ℝ(0, r·v), so S = ℝ(1, 0). Thus Re w vanishes to first order,
+     and Re w₀ = λ(θ − ξ₀) + O(|θ − ξ₀|²) with λ a non-zero linear form.
+4. **The second order.** G̃(ζ) := 2πi·G(ζ/2πi) is a local equation of the cone C at 2πiξ₀, with
+   ∇G̃(2πiξ₀) = r and ∇²G̃(2πiξ₀) = ∇²G(ξ₀)/2πi.
+   * Put ζ = 2πiξ₀ + h with h = w₀v₀ + wv + 2πi(θ − ξ₀). Then
+     0 = r·h + ∇²G(ξ₀)(h, h)/4πi + O(|h|³), and r·h = (r·v)w + 2πi r·(θ − ξ₀).
+   * Real parts give (r·v)Re w = −Im ∇²G(ξ₀)(h, h)/4π + O(|h|³).
+   * The linear part h₁ of h solves the linearised equation, so h₁ ∈ T. Its real part is a₁v₀,
+     where a₁ is the linear part of Re w₀. So h₁ − a₁j(v₀) ∈ T ∩ iℝ⁴ = iℝξ₀, which II ignores.
+   * Hence **(r·v)Re w = −q(v₀)(Re w₀)²/4π + O(|θ − ξ₀|³).**
+5. **(b)** Take θ = ξ₀ + εη with λ(η) < 0, and let ε → 0⁺.
+   * Then Re w₀ ≍ −ε, and (r·v)Re w = −q(v₀)λ(η)²ε²/4π + O(ε³). If q(v₀)(r·v) > 0, Re ω lies in
+     the open negative orthant for small ε.
+   * Theorem E_m accepts any real θ and an isolated root, so it gives the points. Theorem Z_m
+     gives density under its conditions.
+   * Conversely, adding multiples of v₀ and v to θ changes only Im ω, and θ ↦ cθ (c > 0) scales
+     ω. So the signs of Re ω depend on one real coordinate τ of θ − ξ₀, transverse to
+     span(v₀, v, ξ₀), and |Re w₀| ≍ |τ| because λ vanishes on that span and not on the
+     transverse direction. If q(v₀)(r·v) < 0, Re w₀ and Re w are therefore never both negative
+     for small τ ≠ 0.
+6. **(c)** Not all rays lie in r^⊥, because they span ℝ⁴ (freeness, as in Lemma EI). The graph of
+   rays and maximal cones is connected (Cartwright–Payne). So some maximal cone joins a ray v₀ in
+   r^⊥ to a ray outside it.
+   * Balancing at ρ₀ gives Σ_{σ∋ρ₀} m_σu_σ ∈ ℝv₀, with u_σ ∈ σ the lattice generators modulo v₀.
+   * Applying r gives Σ m_σ(r·u_σ) = 0, and r·u_σ has the sign of r·v_σ. One term is non-zero,
+     so both signs occur.
+7. **(S′).** On C′ use its own equations g, as in step 1 of Lemma E₂′. The contacts of (b) with
+   Re ω in the open orthant form an open subset of the totally real M_σ, so step 2 of Lemma E₂′
+   moves them off the other components of C. ∎
+
+* **(q-deg).** Suppose r vanishes on some ray. By (c), Lemma E₂ρ gives nothing at ξ₀ exactly
+  when q ≡ 0, or every ray v₀ ⊆ r^⊥ with a neighbour off r^⊥ has q(v₀) = 0 or v₀ ∈ ℝξ₀. Call
+  this (q-deg). These are closed conditions on (C, ξ₀, Trop(W)).
+* **Rational r.** Nothing in the proof uses irrationality, nor does Theorem E₂(b).
+  * Suppose w* is omitted. Lemma Q forbids strict sign changes of q on 2-cones, so the rays in q^⊥
+    carry every sign change, and (c) supplies the ray.
+  * So at a smooth real point that is not of real type, an omitted rank-one coincidence gives E_m
+    charts, with density by Theorem Z_m, unless (q-deg). The points run into a corner, with
+    χ → 0 or ∞, not to the coincidence curve.
+  * The log-scale charts of Theorem LS₂(α), (β), with (ν), Θ and (u-dom), are needed at such ξ₀
+    only under (q-deg).
+  * Real type, where case (γ) lives, is not affected: there dim R = 2, and Re ω ≡ 0 to all orders
+    (Lemma E₂).
+* **Products of curves.** Let W = C₁ × C₂ and r = (0, r″), so that r vanishes on the plane P of
+  the rays of C₁. Every 2-cone then has a ray in P, and Theorem E₂(b) is blind.
+  * If ξ₀ ∉ P, then P maps isomorphically onto r^⊥/ℝξ₀. If C₁ has rays on three different lines,
+    as a line {s₂ = a + bs₁} does, two null lines cannot contain them all. So (q-deg) means
+    q ≡ 0.
+* **When q(v₀) = 0 but q ≢ 0.** The third-order term depends on v, not on v₀ alone. Not done.
+* **n ≥ 5.** There dim R = 1 is not generic. The same computation works with j(x) defined modulo
+  i·ker_ℝ L(ξ₀), which is now larger, so q also depends on the choice. Not written out.
+* `num/e2rho_check.py` (§5) checks the second-order law at every cone of two such products, one
+  with irrational r and one with an omitted rational coincidence. It also computes the points,
+  and runs a control.
+
 **What this leaves of the imaginary regime.**
 * Theorem E₂ needs only a smooth real point whose row space is not real. So the charts of §§3–4b
   are needed only in two situations:
@@ -546,9 +663,10 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
   * **(T2) A rank-one real part with every sign change through r^⊥.** R = ℝr, but every maximal
     cone of Trop(W) has r ≥ 0 or r ≤ 0 on it. This includes rational r = q when the coincidence
     ray of Lemma B and its neighbours (all in q^⊥, Lemma C) carry every sign change.
+    *Since then:* for n = 4, Lemma E₂ρ gives E_m charts in (T2) too, unless (q-deg).
 * In real type with a rational coincidence of rank one, L₂′ is real modulo q. So G lies in a
   real line: **real type is exactly where case (γ) lives.** Cases (α) and (β) of Theorem LS₂
-  occur only in (T2).
+  occur only in (T2), and for n = 4 they are needed only under (q-deg) (Lemma E₂ρ).
 * With no rational coincidence, real type is a Kronecker problem: the real part asks that
   −Re c lie in the image of the amoeba of W under the real map L, which is GENERAL_V's Lemma
   H_e.
@@ -2438,6 +2556,12 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 > | real type, s = 2, w* attained | Corollary GG | (E) |
 > | real type, s = 2, w* omitted | Theorem BC₂ | its transversality conditions |
 
+*Since then (Lemma E₂ρ, §2a):* for n = 4, at a point with R = ℝr, rational or not, where r
+vanishes on some ray, E_m charts with density exist unless (q-deg). This adds a chart to the
+rows with r not rational, and to the two non-real rational rows. With w* omitted it replaces
+LS₂(α), (β) off (q-deg); with w* attained it needs no Gallinaro theorem. Theorem E₂(b) also holds
+for rational r, when r vanishes on no ray.
+
 *Proof.*
 * By Lemma E₂, Euler's identity and the definitions, R(ξ₀) has dimension 0, 1 or 2.
 * If dim R = 1, R is rational or not. If R = ℝ² (up to GL₂(ℂ), L real), s = dim(row space ∩ ℚⁿ)
@@ -2448,7 +2572,8 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
     whether or not that row space is real. So Lemma H_e (GK3) is not needed;
   * the rest are §§2a, 4, 4a and 4b here.
 * In the rational rank-one non-real case with w* omitted, Lemma Q shows E₂ is blind (q never
-  changes sign on a 2-cone). Since L₂′ is then non-real modulo q, G spans ℂ over ℝ.
+  changes sign on a 2-cone). *Since then:* only at first order; for n = 4, Lemma E₂ρ uses the
+  rays in q^⊥ at second order. Since L₂′ is then non-real modulo q, G spans ℂ over ℝ.
   * Theorem LS₂(α)'s Kronecker condition holds, because h_D(D̃) contains half-planes (Lemma H on
     D).
   * Theorem LS₂(β)'s disc hypothesis holds on such a half-plane, where h_D is injective. Here h_D
@@ -3117,6 +3242,28 @@ step and δ moves by ω̄ per step.
 * **(c) Control, n = 4, σ = cone(e₁, e₂).** This violates the sign condition. No direction η, out
   of 360 on a circle, puts Im(M)η in the negative orthant.
 
+**Lemma E₂ρ (`num/e2rho_check.py`, output `num/e2rho_check.out`).**
+* **Setting.** n = 4, F₁ = (r·y)(m·y) + Q₁(y) and F₂ = (ℓ·y)(m′·y) + Q₂(y), with ξ₀ in the
+  kernels of Q₁, Q₂ and r·ξ₀ = ℓ·ξ₀ = 0. W = C₁ × C₂ for two lines C_i ⊆ (ℂ^×)², so Trop(W)
+  has the nine cones cone(v₀, v), with v₀ a ray of C₁ and v a ray of C₂. r vanishes on the rays
+  of C₁, so no cone has a strict sign change, and Theorem E₂(b) is blind.
+  * (I) r = (0, 0, 1, −√2) and ξ₀ = (1, 2, √2, 1).
+  * (II) r = q = (0, 0, 1, −1), ξ₀ = (1, 2, 1, 1) and C₂ = {s₄ = 1 + s₃}. So χ = s₃/(1 + s₃)
+    omits w* = 1, and the linear terms of X make 1 the coincidence value: this is Lemma Q's
+    setting.
+* **The law.** q is indefinite on r^⊥/ℝξ₀ in both. At every cone with r·v ≠ 0 (nine in (I), six
+  in (II)), b/a² of the exact contacts at θ = ξ₀ ± 10⁻⁵u, averaged over the sign, matches
+  −q(v₀)/(4π r·v) to 3·10⁻⁶ relative or better.
+* **The points.** At each good cone (four in (I), three in (II)) a rational θ near ξ₀ gives an
+  exact contact with Re ω₀ in the open negative orthant.
+  * Newton's method then gives exponential points for K = 4.1·10⁴, …, 4.1·10⁸, with
+    |w/K − ω₀| ≍ 1/K.
+  * Residuals are ≤ 3·10⁻⁵² relative to K², and e^y lies on W to 2·10⁻⁵². In (II), |χ| → 0 or ∞
+    at the points.
+* **Control.** At the other cones, no contact of the branch with |θ − ξ₀| ≤ 0.01 has Re ω in
+  the open orthant. Further out, where the cubic term takes over, two cones of (I) and one of
+  (II) do get orthant contacts. The lemma makes no claim there.
+
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
 * **The three surfaces**, in each of which χ = (s₁, s₂) omits w*:
@@ -3152,7 +3299,10 @@ step and δ moves by ω̄ per step.
 and in the rank-one case (T2). Of the items below, (S2a), (S2b) and (S2c) are therefore needed
 only at real points of those two kinds. The degenerate cases of Theorem E₂ are also left:
 * L(ξ₀)V_σ singular at every cone with the sign condition;
-* r vanishing on a ray;
+* ~~r vanishing on a ray~~ *since then (Lemma E₂ρ, §2a), for n = 4:* only under (q-deg). That is,
+  r kills the second fundamental form at ξ₀, or every ray in r^⊥ next to a ray off r^⊥ is a null
+  direction of q or lies on ℝξ₀. This also covers (T2), so for n = 4 the charts of §§3–4b
+  are needed off real type only under (q-deg) or with L(ξ₀)V_σ singular;
 * ~~W not schön~~ *since then:* Lemma NS (`END_ROUCHE_GENERAL.md` §3(c)) gives regular ends at
   the cones of a log resolution, which cover Trop(W). What is left is a contact direction forced
   onto a lower-dimensional cone of the resolution.

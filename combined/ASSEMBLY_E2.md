@@ -81,7 +81,7 @@ an explicit residue.
 |---|---|---|
 | (N) | a contact on a maximal cone, isolated, at a regular end (Theorem E_m, via Corollary W′); or a face contact with (b), (E) on Γ_τ, and (F) or w* ∉ B (Corollary FG) [Gal] | E_m contact: always (Theorem Z_m, X free). FG contact: (I) or (ZR) (Theorems ZI, ZR) |
 | (S) or (S′), R′ = 0 | some maximal σ with L′V_σ invertible (Theorem E₂(a), Lemma E₂′) | always (Theorem Z_m) |
-| (S) or (S′), R′ = ℝr, r irrational | L′V_σ invertible at a cone with the sign condition, which exists when r vanishes on no ray (Theorem E₂(b), Lemma E₂′) | always (Theorem Z_m) |
+| (S) or (S′), R′ = ℝr, r irrational (rational r: see below the table) | L′V_σ invertible at a cone with the sign condition, which exists when r vanishes on no ray (Theorem E₂(b), Lemma E₂′); or, for n = 4, r vanishing on a ray and (q-deg) failing (Lemma E₂ρ) | always (Theorem Z_m) |
 | (S), rational R′ = ℝq (s = 1, not real type), w* attained | (E) (Corollary GG); without Gallinaro when the remaining row is non-constant on a component of the fibre over w* where χ is submersive (Remark GG₁ of `BOUNDARY_EAC.md`) | (ZR) (Theorem ZR) |
 | (S), as above, w* omitted | (E), (ν), h_D non-constant, in (β) after normalising κ ≡ 1, that is, Θ non-constant (Theorem LS₂(α) or (β); Lemma HD) | rank ker L ∩ ℤⁿ ≥ 2 with the analogue of (BC-ND) (Lemma PL, §4d); or ξ₀ rational, case (α) and (ρ) on one ray (Proposition Z_LS₂); or ξ₀ rational, case (β) and (D-free), X free (Proposition Z_LS₂β); or ξ₀ rational at an LS₂c corner with ζ ∉ ℝ (Proposition Z_LS₂c); or ξ₀ irrational, X free, case (β) with (D-free) or case (α) with (Seg), (ν₁), (D-free⁺) (Proposition Z_LS₂ι) |
 | (S), real type, s = 0 | (E) (Corollary GG) [Gal] | (I) at ξ₀ (Theorem ZI), or (ZR) |
@@ -102,6 +102,16 @@ an explicit residue.
 * (b), (E), (F), B and the face charts are those of `FACE_KRONECKER.md` and `BOUNDARY_EAC.md`.
 * (I), (ZR) and (N) are those of `DENSITY_IRRATIONAL.md`.
 * (ν), h_D, (BC-ND), (NT), (B2), (RO-D) and (RO-w) are those of `PRODUCTS_SURFACE.md`.
+* **The row R′ = ℝr also holds for rational r**, at every non-real-type point (s = 1). Neither
+  Theorem E₂(b) nor Lemma E₂ρ (`PRODUCTS_SURFACE.md` §2a) uses irrationality, and both give E_m
+  charts with density by Theorem Z_m, whatever w* is.
+  * With w* omitted only the E₂ρ alternative can apply, since Lemma Q forbids strict sign changes.
+    Then the rays in q^⊥ carry every sign change. So for n = 4 the LS₂(α), (β) row is needed
+    only under (q-deg), or with L′V_σ singular at every cone with the sign condition.
+  * With w* attained, this gives a chart without Gallinaro's theorem.
+  * (q-deg): r kills the second fundamental form of C′ at ξ₀ (a flex of ℙ(C′), or r^⊥ ⊗ ℂ its
+    osculating plane), or every ray in r^⊥ next to a ray off r^⊥ is a null direction of the form
+    q of Lemma E₂ρ or lies on ℝξ₀.
 * In every row that asks for (ν), (ν⁺) with (u-dom) suffices for existence (Theorem LS₂⁺,
   `PRODUCTS_SURFACE.md` §4a). *Since then:* (ν⁺) alone suffices, except at corners with ζ ∉ ℝ
   (Proposition UD), and (ν⁺) holds at generic real points of real-type components for free X,
@@ -207,6 +217,8 @@ chart, hence on V. ∎
   * Rows E₂(a), E₂(b): E_m charts, density by Z_m.
   * Rows GG: Kronecker charts [Gal], density by ZI under (I) and ZR under (ZR).
   * Row LS₂(α)/(β), (T2) case: density only through Lemma PL, when ker L ∩ ℤⁿ has rank ≥ 2.
+    *Since then:* for n = 4, off (q-deg), Lemma E₂ρ gives E_m charts at the same points, with
+    density by Theorem Z_m.
   * Row GC, case (γ): Theorem GC gives a good corner (LS₂c) or case (α). Density only through
     Lemma PL with a rank-2 rational kernel.
   * Row BC₂: density by Theorem Z_BC₂.
@@ -276,7 +288,9 @@ chart, hence on V. ∎
   simple roots with (I). Multiple roots of g stay in the residue.
 * **Consistency: the rational rank-one rows.** With R = ℝq rational and w* omitted, Lemma Q says
   that q changes sign on no 2-cone, so Theorem E₂(b) is blind there. Theorem PS therefore sends
-  this case to LS₂, as the table does. With w* attained, Corollary GG applies.
+  this case to LS₂, as the table does. With w* attained, Corollary GG applies. *Since then:* the
+  blindness is only at first order. For n = 4, Lemma E₂ρ finds E_m contacts at the cones next to
+  the rays in q^⊥, unless (q-deg).
 * **Consistency: types (S′) and (T) need C generically reduced along C′.** Otherwise the component
   is of type (M). Theorem Z_m's (d) is used only there.
 
@@ -291,7 +305,13 @@ only if every component of C is bad. A component is bad only through one of thes
    Trop(W) lies in ker L′ (Lemma EI, `PRODUCTS_SURFACE.md` §2a). On a real-type component that
    forces C′ + ℂv_ρ = C′, which is the setting of Theorem RO₂. For R′ = ℝr it happens at a
    sign-changing cone σ iff span σ ∩ r^⊥ ⊆ ker L′; for n = 4 that means ξ₀ ∈ span σ.
-3. **Rational coincidences with omitted values:**
+   *Since then:* for n = 4 a ray where r vanishes is bad only under (q-deg) (Lemma E₂ρ,
+   `PRODUCTS_SURFACE.md` §2a), for rational r too. So for n = 4 item 2 says: at every real point
+   not of real type, every cone with the sign condition has ξ₀ in its span, and (q-deg) holds
+   if r vanishes on a ray.
+3. **Rational coincidences with omitted values.** *Since then:* for n = 4, at points that are not
+   of real type (cases (α) and (β)), Lemma E₂ρ gives E_m charts with density unless (q-deg). So
+   there the sub-items below matter only inside item 2; in real type (case (γ), s = 2) they stand.
    * ~~(u-dom) failing~~ (*since then* Proposition UD, `PRODUCTS_SURFACE.md` §4a, except at
      corners with ζ ∉ ℝ), constant boundary data, or degenerate BC₂ data (existence). Failure of
      (ν) alone is Theorem LS₂⁺. ~~(ν⁺) failing~~: *since then* Lemma NC (`PRODUCTS_SURFACE.md` §4a)
@@ -311,12 +331,14 @@ only if every component of C is bad. A component is bad only through one of thes
      Z_LS₂β under (D-free) (`PRODUCTS_SURFACE.md` §4d, Lemmas UF and RK). At irrational ξ₀,
      segments along rational approximations give cases (α) and (β) (Proposition Z_LS₂ι, under
      (Seg), (ν₁), (D-free⁺) in case (α)). Left: these conditions failing.
-4. **Coincidence values in B** that are attained but exceptional (Proposition BR). *Since
-   then:* for s = 1 only fibres over w* that are non-reduced along every component, and there
-   Proposition LSᵢ (`PRODUCTS_SURFACE.md` §4) gives the chart when h_F is non-constant and (ν⁺)
-   holds; h_F constant forces F into a coset (of a 1-dimensional subtorus, for n = 4). For s = 2
-   only positive-dimensional fibres of χ in W are left. Reduced components with h_F
-   non-constant are covered by Corollary GG without Gallinaro (Remark GG₁).
+4. **Coincidence values in B** that are attained but exceptional (Proposition BR). At points
+   not of real type, Theorem E₂(b) and, for n = 4, Lemma E₂ρ give charts whatever w* is, so
+   there this item matters only inside item 2. *Since then:* for s = 1 only fibres over w*
+   that are non-reduced along every component, and there Proposition LSᵢ
+   (`PRODUCTS_SURFACE.md` §4) gives the chart when h_F is non-constant and (ν⁺) holds; h_F
+   constant forces F into a coset (of a 1-dimensional subtorus, for n = 4). For s = 2 only
+   positive-dimensional fibres of χ in W are left. Reduced components with h_F non-constant are
+   covered by Corollary GG without Gallinaro (Remark GG₁).
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
    contacts at the last level.
 6. **(M)** non-curvilinear non-reduced components whose weighted initial systems have no simple
@@ -348,9 +370,9 @@ over a curve in ℙ³. Several items of §3 shrink.
 | Item of §3 | For n = 4 |
 |---|---|
 | 1. degenerate contacts (type N) | unchanged |
-| 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions |
-| 3. omitted rational coincidences | (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
-| 4. coincidence values in B | for s = 1 only non-reduced fibres with h_F constant, where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing there (Proposition LSᵢ, Remark GG₁); for s = 2 positive-dimensional fibres of χ |
+| 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions. A ray where r vanishes, r rational or not, is bad only under (q-deg) (Lemma E₂ρ). So a non-real-type real point is bad only if every cone with the sign condition has ξ₀ in its span, and (q-deg) holds when r vanishes on a ray |
+| 3. omitted rational coincidences | Off real type (cases (α), (β)) Lemma E₂ρ gives E_m charts with density unless (q-deg), so what follows matters there only inside item 2. (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
+| 4. coincidence values in B | off real type only inside item 2 (Theorem E₂(b), Lemma E₂ρ); for s = 1 only non-reduced fibres with h_F constant, where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing there (Proposition LSᵢ, Remark GG₁); for s = 2 positive-dimensional fibres of χ |
 | 5. (T) | unchanged |
 | 6. (M) | non-curvilinear components at any weight α ∈ (0, 1) with a simple initial root: Propositions UO and NP (for every n); weight 0 and the curvilinear items unchanged |
 | 7. D2 | r = 1 is always existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and has infinitely many points if e^{−b₀} ∈ W′ (Proposition D2₀⁺), up to its degenerate cases. Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. And not every component can be of this kind (Lemma G4) |

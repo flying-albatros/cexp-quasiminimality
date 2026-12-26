@@ -49,7 +49,8 @@ an outside specialist.
     smooth real point of C gives a chart, under non-degeneracy conditions listed in one table
     (Theorem PS). The key steps are:
     * Theorem E₂: off real type, pushing the direction off a real point gives an end chart, by
-      Gordan's alternative and connectivity of Trop(W);
+      Gordan's alternative and connectivity of Trop(W). Where r vanishes on a ray, Lemma E₂ρ
+      decides at second order, for n = 4 and for rational r too;
     * Theorem GC: in real type, a good corner always exists, so there is no D·D < 0 obstruction;
     * Theorem BC₂: two rational characters.
 
@@ -805,6 +806,10 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     * Constant boundary data is Lemma HD of `PRODUCTS_SURFACE.md` §4. Theorem LS₂(β) is corrected
       there to need Θ = κe^{−kh_D/λ} non-constant; where Θ is constant the chart can be empty
       (Example HD). For n = 4 the only configurations left are chains of coincidence cosets.
+    * *Since then (Lemma E₂ρ, `PRODUCTS_SURFACE.md` §2a):* for n = 4, off real type, an omitted
+      rank-one coincidence also has E_m charts, at the cones next to the rays in q^⊥. A
+      second-order form q of C at ξ₀ picks the cone, with density by Theorem Z_m. So there the
+      log-scale charts, and the chains of cosets, matter only under the degeneracy (q-deg).
     * What is left of (R) is the higher-order cancellation, where the first-order balance vanishes
       at a lattice point, and one omitted-value coincidence. It matters only when C_X has no good
       end-type component (Corollary E_V′).
@@ -954,9 +959,15 @@ them.*
      and Propositions UD and D2₀⁺. Lemma G4: the two-scale planes of D2 cannot make up all of a
      generically reduced C. So if (E) fails at every component of real type, some component has
      r = 1 and Lemma CYL gives points. Since then: Propositions UO and NP and Corollary KS₂⁺ for
-     (M), Proposition LSᵢ and Remark GG₁ for values in B. Unchanged for n = 4: degenerate
-     contacts, sign data, (T), the curvilinear items of (M), and the lower cones of a log
-     resolution.
+     (M), Proposition LSᵢ and Remark GG₁ for values in B.
+   * *Since then [P]:* Lemma E₂ρ (`PRODUCTS_SURFACE.md` §2a, `num/e2rho_check.py`). At a ray where
+     r vanishes, the second-order form q(v₀) := Im II_r(j(v₀), j(v₀)) of C at ξ₀ picks which
+     neighbouring cone gets E_m contacts, for rational r too. So for n = 4 a real point that is
+     not of real type is bad only through degenerate sign data: every cone with the sign
+     condition has ξ₀ in its span, and (q-deg) holds if r vanishes on a ray. Items 3 and 4 of
+     §3 then matter only in real type or inside that degenerate case.
+   * Unchanged for n = 4: degenerate contacts, (q-deg) and the singular sign-changing cones, (T),
+     the curvilinear items of (M), the real-type items, and the lower cones of a log resolution.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
@@ -968,8 +979,8 @@ them.*
    variables decides, or the component is empty. Together with step 1 this would give an
    induction on n.
    * Items: the two-scale core for n ≥ 5 (`ASSEMBLY_E2.md` §3, item 7); constant boundary data,
-     that is, the chains of coincidence cosets of Lemma HD (item 3); and rigid coincidences at
-     KS₂ points (item 6).
+     that is, the chains of coincidence cosets of Lemma HD (item 3; for n = 4 only under (q-deg),
+     by Lemma E₂ρ); and rigid coincidences at KS₂ points (item 6).
    * *Done [P]:* ~~(ν⁺) failing (item 3)~~. Lemma NC (`PRODUCTS_SURFACE.md` §4a): on the
      coincidence branch q·y is constant at u = 0, so an identity to all orders puts a family of
      points of X of dimension n − 2 (or 2, for n = 4) into a rational hyperplane.
