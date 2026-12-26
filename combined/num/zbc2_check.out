@@ -1,0 +1,17 @@
+========================================================================================================
+degree <= 2: 45 monomials in (y, s); 75 points per family; noise floor 1e-80
+  (ref) random points of X x W       rank  33 of  45   sv[r-1] = 0.00976   sv[r] = 3.6e-98   gap 10^95.4
+  (plane) sheets (p3, 2 p3 + delta)  rank  33 of  45   sv[r-1] = 1.33e-18   sv[r] = 5.08e-98   gap 10^79.4
+  plane: sv[32] = 1.33e-18 (above the noise floor), sv[33] = 5.08e-98 (at it)
+  ray:   sv[32] = 2.06e-46, sv[33] = 1.72e-103
+  -> rank(plane) = rank(ref) = 33
+========================================================================================================
+degree <= 3: 165 monomials in (y, s); 195 points per family; noise floor 1e-80
+  (ref) random points of X x W       rank  96 of 165   sv[r-1] = 0.00103   sv[r] = 3.78e-97   gap 10^93.4
+  (plane) sheets (p3, 2 p3 + delta)  rank  96 of 165   sv[r-1] = 1.3e-39   sv[r] = 8.25e-98   gap 10^58.2
+  plane: sv[95] = 1.3e-39 (above the noise floor), sv[96] = 8.25e-98 (at it)
+  ray:   sv[95] = 6.05e-112, sv[96] = 6.04e-112
+  -> rank(plane) = rank(ref) = 96
+========================================================================================================
+No polynomial of degree <= 3 vanishes on the exponential points of the plane family unless it
+vanishes on X x W, as Theorem Z_BC2 predicts (Lemma PL: a plane of sheets plus Ax's theorem).

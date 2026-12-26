@@ -73,6 +73,14 @@
   modulo the real line; with Theorem W in the quotient it gives contacts for almost every linear
   position when that cone has no other real points. `num/e2c_check.py` checks one example of each,
   with a control.
+* **Density at the boundary charts (§4d) [P], new.** For surfaces a ray of sheets projects to a
+  curve in W, which may lie in a coset. Lemma PL replaces the ray by a lattice plane of sheets: an
+  o-minimal count shows that a polynomial vanishing at the points vanishes on an analytic surface
+  whose W-projection is open, and Ax's theorem makes that surface Zariski dense. Theorem Z_BC₂
+  applies this to the s = 2 boundary charts. Proposition Z_RO₂ proves density at RO₂ points by a
+  vertex argument at exponentially small |u|, with Ax's theorem on the boundary curve.
+  `num/zbc2_check.py` runs a rank test on the rigid example. Open: s = 1 with a rank-one rational
+  kernel.
 * **(E) failing with dim R ≥ 2 (§2d) [P], new.** Lemma D2: the cone is then invariant under R_ℂ,
   and X′ = π(X) is ℂ^{n−r} or a hypersurface. Proposition D2_B: in the hypersurface case the problem
   is two curve products, with density. Theorem RO₂, the R-orbit chart: the contacts
@@ -1372,11 +1380,188 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
   has real points: a component without real points is handled as in the real-part regime.
 * (b) The non-degeneracy conditions in the table, together with the hypothesis that W is schön.
 * (c) Zariski density. It is known for E_m points under Theorem Z_m's conditions, and is open for
-  the log-scale and boundary charts (§6).
+  the log-scale and boundary charts (§6). *Since then (§4d):* known at the s = 2 boundary charts
+  (Theorem Z_BC₂) and at RO₂ points (Proposition Z_RO₂); open for s = 1 with a rank-one rational
+  kernel.
 
 None of the conditions in (b) is known to fail on a whole Zariski-open set of data. Each is a
 proper closed condition on the data, or concerns special geometry such as constant boundary data.
 But a free rotund V can satisfy one identically, so they are real gaps, not formalities.
+
+## 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂)
+
+For curves one ray of lattice points was enough (`DENSITY_CURVE.md`, Lemmas RR and A): the ray
+curve projects onto the free curve W, and Ax's theorem makes it Zariski dense. For a surface W a
+ray curve projects to a curve in W. That curve can lie in a coset of a subtorus, which is the
+problem (ND) of `CURVE_FIBRES.md` §7e. Here are two ways around it.
+* A **lattice plane of sheets** gives an analytic surface whose W-projection is open in W
+  (Lemma PL). This needs a two-dimensional family of sheets along which the chart persists. That
+  is available at the s = 2 boundary charts (Theorem Z_BC₂).
+* When the points approach the boundary **exponentially fast**, as at RO₂ points, a vertex
+  argument reduces to the boundary curve, where Ax's theorem applies (Proposition Z_RO₂).
+
+**Setting.**
+* X ⊆ ℂⁿ is irreducible of dimension n − 2, and W ⊆ (ℂ^×)ⁿ is a free irreducible surface.
+* P ∈ W̄ is a point of a tropical compactification at which W̄ is smooth, with local coordinates
+  x = (x₁, x₂) and s = x₁^{v₁}x₂^{v₂}h(x). Here v_i ∈ ℤⁿ, with v_i = 0 when {x_i = 0} is not a
+  boundary curve, and h is holomorphic and non-vanishing.
+* On a product S of sectors (in the x_i with v_i ≠ 0) and discs, fix branches Log x_i, and put
+  Y(p, x) := 2πip + Σ v_i Log x_i + log h(x). For p ∈ ℤⁿ and x ∈ S, Y(p, x) is a logarithm of s(x).
+* A **lattice plane** is p₁ + ℤω₁ + ℤω₂, with ω₁, ω₂ ∈ ℤⁿ independent. Write
+  p(𝔪) := p₁ + 𝔪₁ω₁ + 𝔪₂ω₂ for 𝔪 ∈ ℂ².
+
+> **Lemma PL (density from a lattice plane) [P].** Suppose:
+> * **(PL1)** there are a connected open U ⊆ S and a holomorphic map 𝔪: U → ℂ², definable in
+>   ℝ_{an,exp} (as a map of real and imaginary parts), with Y(p(𝔪(x)), x) ∈ X for every x ∈ U;
+> * **(PL2)** there is M ⊆ 𝔪(U) ∩ ℤ² with #(M ∩ [−T, T]²)/T → ∞ along a sequence T → ∞;
+> * **(PL3)** dlog(T_sW) ∩ span_ℂ(ω₁, ω₂) = 0 for generic s ∈ W.
+>
+> For x ∈ U with 𝔪(x) ∈ M, Y(p(𝔪(x)), x) is an exponential point of X × W. Every polynomial
+> G ∈ ℂ[y, s^{±1}] that vanishes at all of them vanishes on X × W. So the exponential points are
+> Zariski dense in X × W.
+
+*Proof.*
+1. **The function on the plane surface.** Put Ψ(x) := G(Y(p(𝔪(x)), x), s(x)). It is holomorphic and
+   definable on U, and it vanishes at every x with 𝔪(x) ∈ M.
+2. **Counting.** Suppose Ψ ≢ 0. Then Z := Ψ^{−1}(0) is a definable complex curve in U.
+   * 𝔪(Z) ⊆ ℂ² is definable, and it is a finite union of points and of images of complex curves.
+   * A complex curve cannot contain a non-empty open subset of the totally real plane ℝ², because
+     its tangent lines are complex. So A := 𝔪(Z) ∩ ℝ² is a definable set of dimension ≤ 1.
+   * By cell decomposition, A is a finite union of points, vertical segments and graphs of
+     continuous functions over intervals. Each of these meets [−T, T]² ∩ ℤ² in at most 2T + 1
+     points, so #(A ∩ [−T, T]² ∩ ℤ²) = O(T).
+   * But A ⊇ M, against (PL2). So Ψ ≡ 0.
+3. **Ax.** Let 𝒮 := {(Y(p(𝔪(x)), x), s(x)) : x ∈ U} ⊆ X × W. Then G vanishes on 𝒮.
+   * Let μ₁, …, μ_{n−2} be a ℤ-basis of {ω₁, ω₂}^⊥ ∩ ℤⁿ. On 𝒮, μ_j·y = 2πiμ_j·p₁ + μ_j·log s(x).
+   * Put f_j := μ_j·log s − (its value at a base point x₀). These are ℚ-linearly independent
+     modulo constants: a relation would make a character s^μ, μ ≠ 0, constant on the open set
+     s(U) ⊆ W, against freeness.
+   * The differential of x ↦ (f_j(x))_j is (μ_j·dlog s)_j on T_sW. Its kernel is
+     {ξ : dlog s(ξ) ∈ span_ℂ(ω₁, ω₂)}, which is 0 by (PL3). So it has rank 2.
+   * Ax's theorem (*On Schanuel's conjectures*, Thm 3, with the rank term) gives
+     tr.deg ℂ(f_j, e^{f_j}) ≥ (n − 2) + 2 = n.
+   * The f_j are affine in y, and the e^{f_j} are characters in s, restricted to 𝒮. So the
+     Zariski closure of 𝒮 has dimension ≥ n, and it is X × W. ∎
+
+* Freeness of X is not used. Freeness of W enters only in step 3.
+* (PL3) follows from (E) when ω₁, ω₂ ∈ ker L(ξ₀). (E) says dlog(T_sW) ∩ ker L(ξ₀) = 0 at generic s.
+* (PL2) holds when the chart gives a point for every sheet within distance r of the ray
+  ℝ_{>0}ξ₀ once |p| ≥ K₀(r), for every r. Then the count is at least of order r·T for T ≥ T₀(r).
+* What fails for a single ray is the counting. A definable curve can contain a whole ray of
+  lattice points.
+
+> **Theorem Z_BC₂ (density at the s = 2 boundary charts) [P].** Let X be irreducible and W free.
+> Let p₁ + ℤω₁ + ℤω₂ be a lattice plane inside the sheet lattice Λ with ξ₀ in the real span of
+> ω₁, ω₂. For n = 4 take Λ itself; for n ≥ 5 such a plane exists when ξ₀ is rational, for
+> instance in the rigid case after moving ξ₀ to a rational point of Π. Assume the hypotheses of
+> Theorem BC₂ (§4b) for every sheet of this plane. Suppose also:
+> * **(BC-ND)** at the points of Theorem BC₂ the 2 × 2 Jacobian of the chart equations with
+>   respect to (𝔪₁, 𝔪₂) is invertible.
+>
+> Then the exponential points of X × W are Zariski dense in X × W.
+
+*Proof.* We check (PL1)–(PL3) and apply Lemma PL.
+* **(PL3).** ω₁, ω₂ lie in ker L(ξ₀) = (q₁, q₂)^⊥, and Theorem BC₂ assumes (E).
+* **(PL2).** Theorem BC₂ gives a point for every sheet with |p − Kξ₀| ≤ r once K ≥ K₀(r). Since ξ₀
+  lies in the span of the plane, these sheets fill strips of width ≍ r around a ray in the plane.
+* **(PL1).** The chart points x(𝔪) approach P, or (0, γ₁) in case (b), at the rate of a power of
+  K times a power of log K. In case (a), x − P = Df(P)^{−1}t + O(|t|²) with t = −(2πiK)^{−1}N^♮.
+  * Cover the possible arguments of the coordinates x_i with v_i ≠ 0 by finitely many sectors,
+    and keep one that carries a part of M of superlinear growth. Fix the branches Log x_i there.
+  * The chart equations are polynomial in 𝔪 and analytic in (x, Log x). Let U be the definable
+    set of x in that region at which they have exactly one root 𝔪 in the ball of radius ϱ around
+    the leading-order prediction 𝔪⁰(x).
+  * On U that root is a definable holomorphic function, by (BC-ND) and the implicit function
+    theorem, and U contains the chart points, by the uniqueness in the Rouché polydiscs. Pass to
+    the connected component of U carrying a superlinear part of M. ∎
+
+* **The rigid example.** In the example of §4b and `num/s2_check.py`, take p(𝔪) = (0, 0, 𝔪₁, 𝔪₂).
+  * The equations Φ_i(Y(p(𝔪), x)) = x_i are then affine in 𝔪, with matrix
+    2πi(f₁A_{i3} + f₂B_{i3}, f₁A_{i4} + f₂B_{i4})_i, where f = (log s₁ + c₀₁, log s₂ + c₀₂).
+  * Its determinant is a quadratic form in f, non-zero for f ≠ 0 off two lines. So 𝔪(x) is an
+    explicit rational function of (log s(x)), and (PL1) and (BC-ND) hold at once.
+  * (E) is ad − bc ≠ 0, and W is free for the coefficients used.
+* **s = 1 with a larger rational kernel.** The same proof applies when ker L(ξ₀) ∩ ℤⁿ has rank
+  ≥ 2, with the analogue of (BC-ND), to Theorem LS₂(α) and to Theorem LS₂c in case (γ).
+  * A plane in ker L leaves the Kronecker constant 2πiL₂′·δ unchanged, so the points do not
+    spiral.
+  * In case (γ) ζ is real, so arg u₂ = −ζ arg u₁ + O(1) stays bounded. For complex ζ, LS₂c points
+    spiral already along a ray.
+  * This needs n ≥ 5: for n = 4 a rank-2 rational kernel makes the row space rational.
+
+> **Proposition Z_RO₂ (density at RO₂ points) [P].** Assume the hypotheses of Theorem RO₂ (§2d),
+> with ξ₀ rational, ω := Nξ₀ ∈ ℤⁿ primitive, ω and v independent, X irreducible and W free.
+> Suppose:
+> * **(RO-D)** no non-zero μ ∈ ℤⁿ with μ·ω = μ·v = 0 makes s^μ constant on D_ρ;
+> * **(RO-w)** along a ray p₁ + ℤ_{>0}ω with Lp₁ close to g*, the truncated solution w°(K)
+>   defined below is not constant.
+>
+> Then the exponential points of X × W are Zariski dense in X × W.
+
+*Proof.*
+1. **The ray.** Lω = 0, so Lp = Lp₁ along the ray. For Lp₁ close enough to g*, or equal to it
+   when H is discrete, Theorem RO₂ gives a point for every large K, with (w(K), η(K)) near
+   (w₀, η₀) and u(K) = e^{Kη(K)}.
+2. **Truncated approximants.** Replace g(u, w) by g(0, w). The normalised truncated system is
+   G(w, η; Lp₁) + Σ_{j≥1}K^{−j}N_j(w, η) = 0, a polynomial in 1/K. The implicit function theorem
+   gives a solution (w°, η°)(K) analytic in 1/K near 0.
+   * y°(K) := 2πi(p₁ + Kω) + Kη°(K)v + log g(0, w°(K)) lies in X exactly.
+   * As in step 3 of Theorem Z_E⁺ (`CURVE_FIBRES.md` §7i), |(w, η)(K) − (w°, η°)(K)| ≤ e^{cK Re η₀}
+     for some c > 0, since the dropped terms are O(|u|K^C).
+3. **Vertex.** Use characters as coordinates near (0, w₀): u := s^{μ₀} with μ₀·v = 1, and
+   w := s^{μ₁} with μ₁·v = 0 and μ₁ non-constant on D_ρ near w₀. Then s is an algebraic function of
+   (u, w) on W, and G(y, s) = Σ_{a≥a_min} u^aG_a(y, w). Each G_a is polynomial in y and algebraic
+   over ℂ(D_ρ), being a Taylor coefficient in u of an algebraic function, with Cauchy bounds.
+   * Let a₀ be the least a with G_a ≢ 0 on X × D_ρ. If there is none, G vanishes on X × W near
+     D_ρ, hence on X × W.
+   * At the exponential points the terms with a > a₀ are smaller by e^{cK Re η₀}. So
+     |G_{a₀}(y°(K), w°(K))| ≤ C K^C e^{c′K Re η₀} at every large integer K.
+   * But G_{a₀}(y°(K), w°(K)) = K^D φ(1/K) with φ analytic at 0. An analytic germ that is
+     exponentially small at the points 1/K vanishes. So G_{a₀}(y°(K), w°(K)) ≡ 0.
+4. **Ax on the boundary curve.** Let Γ° := {(y°(K), g(0, w°(K)))} ⊆ X × O_ρ, a non-constant
+   holomorphic curve by (RO-w). Take a ℤ-basis μ₁, …, μ_{n−2} of {ω, v}^⊥ ∩ ℤⁿ.
+   * On Γ°, μ_j·y° = 2πiμ_j·p₁ + μ_j·log g(0, w°(K)). The characters s^{μ_j} descend to O_ρ.
+   * A ℚ-linear relation among the μ_j·log g(0, w°) modulo constants would make a character
+     constant along w°(K), hence on D_ρ, which (RO-D) excludes.
+   * Ax's theorem gives tr.deg ≥ (n − 2) + 1 = n − 1 = dim(X × D_ρ). So Γ° is Zariski dense in
+     the irreducible X × D_ρ.
+   * G_{a₀} is algebraic and vanishes on the Zariski-dense curve Γ°. So the constant term of its
+     minimal polynomial over the function field of X × D_ρ vanishes on Γ°, hence identically, and
+     G_{a₀} ≡ 0 on X × D_ρ. This contradicts the choice of a₀. ∎
+
+* The density lives at exponentially small |u|, so no numerical rank test can see it. In
+  `num/ro2_check.py` |u| ≤ 10⁻²⁸⁷.
+* (RO-D) holds in the example of §2d. There D_ρ = {(w, 1 + w, a)} in O_ρ, and the characters in
+  {e₃, e₄}^⊥ restrict to w^{μ₁}(1 + w)^{μ₂}. (RO-w) holds there too: K times the deviation from
+  the limit converges to a non-zero constant.
+
+**Numerical check** (`num/zbc2_check.py`, output `num/zbc2_check.out`). The rigid example (kind P
+of `num/s2_check.py`), at 110 digits.
+* *Method.* The script evaluates all monomials of degree ≤ D in the eight coordinates (y, s) at
+  three sets of points, and compares the numerical ranks.
+  * Random points of X × W give the rank of the degree-≤ D part of the coordinate ring: 33 of 45
+    for D = 2, and 96 of 165 for D = 3.
+  * The plane family uses the exponential points over the sheets (p₃, 2p₃ + δ), with |δ| ≤ 3 or 4
+    and p₃ ≥ 6.
+  * The ray family uses the single sheet δ = 0.
+* *Plane family.* It has rank 33 and 96, with singular values 1.3·10⁻¹⁸ and 1.3·10⁻³⁹ just above
+  the cut, and ≤ 10⁻⁹⁷ just below it. So no polynomial of degree ≤ 3 vanishes on these points
+  unless it vanishes on X × W.
+* *Ray family.* It reaches rank 33 for D = 2. For D = 3 its singular value at position 96 is
+  6·10⁻¹¹², below the noise floor. Its points converge to P too fast to certify rank 96 at this
+  precision, so the test says nothing about a single ray.
+
+**What is left of density at the boundary charts** (ROADMAP M2 step 4).
+* **s = 1 with a rank-one rational kernel.** This is every s = 1 case when n = 4: the points of
+  Theorems LS₂(α), (β) and LS₂c.
+  * Only rays of sheets are available, at log scale in u.
+  * A ray curve projects to a curve in W. So a two-variable form of Lemma RR is needed, together
+    with a relation-lattice condition of the kind (OP3) of `CURVE_FIBRES.md` §7i.
+  * For LS₂c, planes of sheets do exist (no Kronecker condition), but the sheets in a plane spiral:
+    arg u₂ grows linearly with r·δ. Lemma PL then fails for lack of definability. The face case of
+    Theorem Z_m (`DENSITY_EM.md` §5), with its frequency separation, is the natural tool.
+* RO₂ points at irrational ξ₀, where there are no rays; and the hypotheses (BC-ND), (RO-D) and
+  (RO-w) when they fail.
 
 ## 5. Numerical check (`num/ls2_check.py`, output `num/ls2_check.out`)
 
@@ -1488,4 +1673,8 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   condition of E_m. They need a topological input of the kind Theorem W gives in the real-part
   regime. That input is open in the imaginary regime. Corollary BC is a first instance: D·D ≥ 0
   suffices for (CC).
-* **Density.** Open for LS₂ points, as for LS points (aligned resonance).
+* **Density.** Open for LS₂ points, as for LS points (aligned resonance). *Since then (§4d):*
+  proved at the s = 2 boundary charts through a lattice plane of sheets (Lemma PL, Theorem Z_BC₂),
+  and at RO₂ points through the boundary curve (Proposition Z_RO₂). Open for s = 1 when the
+  rational kernel has rank one (all s = 1 points for n = 4), where only rays of sheets are
+  available, and for LS₂c planes, whose sheets spiral.

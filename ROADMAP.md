@@ -724,7 +724,7 @@ the case where X has real directions at infinity.
 | e = 0 (π₁ dominant) | [lit] Brownawell–Masser | [lit] Brownawell–Masser | [lit] Aslanyan–Kirby–Mantova, Thm 5.1 |
 | Products X × W, W a free curve | [P] Theorem E at a puncture (Lemma D(b), Corollary D′) | [P] Theorem PC, every degree (`PRODUCTS_CURVE.md`) | [P] Theorem PCZ (`DENSITY_CURVE.md`) |
 | Non-products with curve fibres (e = 1) | [P] Corollary E_V′ at every end-type component of C_X, under TRI and ¬(NF), in either regime (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7h); no schön condition (Theorem TR°) and no (CI) at non-degenerate charts (Theorem CI_K) | [P] at every density-good component of C_X (Theorem M1, `ASSEMBLY_E1.md`): end type with no irrationality condition (Lemma ZR_E), real type irrational (Corollary ZC), E⁺-type factors at simple edge roots (Theorem Z_E⁺), rational hyperplanes under (OP3) and (Q) (Corollary DR) |
-| Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro); in both regimes at every component of C_X without real points (Corollary W′) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`). At real points singular in C: Lemmas E₂′ and TC (§2b); at curvilinear non-reduced real components, Theorem E⁺₂ under one sign condition at a corner, or Corollary KS₂ in the blind case (Gallinaro) (§2c); with (E) failing and dim R ≥ 2, Proposition D2_B or Theorem RO₂ (§2d) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR); Corollary Z⁺₂ at E⁺₂ points under (NT); Proposition D2_B in its case. Open at the LS₂, LS₂c, BC₂ and RO₂ points |
+| Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro); in both regimes at every component of C_X without real points (Corollary W′) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`). At real points singular in C: Lemmas E₂′ and TC (§2b); at curvilinear non-reduced real components, Theorem E⁺₂ under one sign condition at a corner, or Corollary KS₂ in the blind case (Gallinaro) (§2c); with (E) failing and dim R ≥ 2, Proposition D2_B or Theorem RO₂ (§2d) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR); Corollary Z⁺₂ at E⁺₂ points under (NT); Proposition D2_B in its case; Theorem Z_BC₂ at the s = 2 boundary charts and Proposition Z_RO₂ at RO₂ points (`PRODUCTS_SURFACE.md` §4d). Open at the s = 1 log-scale and corner points (LS₂, LS₂c) when the rational kernel has rank one |
 | Products, dim W ≥ 3 | [P] as for surfaces | [P] Corollary GG at smooth real points with (E), and with (F) or a non-exceptional coincidence (Gallinaro); end charts of type E₂ away from real type | [P] Z_m, ZI and ZR, as for surfaces |
 | Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces; in both regimes at every component of C_X without real points (Corollary W′) | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e); Corollary GG_K at the other crossings (Gallinaro) | [P] Theorems ZI_K and ZI_KK at irrational directions; Theorem ZI_FK at FK_V points under (I) or (ZR) (`FACE_KRONECKER.md` §6) |
 
@@ -798,8 +798,10 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     failures, and the LS_V′ (iii)/(iv) charts;
   * Rouché charts at initial components of multiplicity ≥ 2 (`CURVE_FIBRES.md` §7f);
   * E⁺-type charts whose edge polynomial has only multiple roots (simple roots are done:
-    `CURVE_FIBRES.md` §7i, Theorem Z_E⁺ and Corollary Z_E⁺′), LS₂-type points, and FK_V points
-    outside (I) and (ZR) (Theorem ZI_FK, `FACE_KRONECKER.md` §6, covers those);
+    `CURVE_FIBRES.md` §7i, Theorem Z_E⁺ and Corollary Z_E⁺′), LS₂-type points at s = 1 with a
+    rank-one rational kernel (s = 2 boundary charts and RO₂ points are done: `PRODUCTS_SURFACE.md`
+    §4d), and FK_V points outside (I) and (ZR) (Theorem ZI_FK, `FACE_KRONECKER.md` §6, covers
+    those);
   * non-reduced top forms, apart from E⁺₂ points under (NT) (Corollary Z⁺₂,
     `PRODUCTS_SURFACE.md` §2c).
 
@@ -972,7 +974,19 @@ non-products with surface fibres.
      * Left: first-order data constant along the orbits, where the quotient condition must hold to
        precision 1/K; non-affine data without a root; density at RO₂ points.
   4. **Density at LS₂, LS₂c and BC₂ points.** These are aligned resonances, as LS points were for
-     curves.
+     curves. *Done [P] at s = 2 and at RO₂ points* (`PRODUCTS_SURFACE.md` §4d,
+     `num/zbc2_check.py`).
+     * For surfaces a ray of sheets projects to a curve in W, which may lie in a coset (the (ND)
+       problem of curve fibres).
+     * Lemma PL: a lattice plane of sheets instead. An o-minimal count of lattice points on a
+       definable curve, then Ax's theorem on an analytic surface with open W-projection.
+     * Theorem Z_BC₂: the s = 2 boundary charts, where the sheet lattice contains a plane through
+       ξ₀. A rank test on the rigid example gives full rank in degrees 2 and 3.
+     * Proposition Z_RO₂: RO₂ points, by a vertex argument at exponentially small |u| and Ax's
+       theorem on the boundary curve.
+     * Left: s = 1 with a rank-one rational kernel (every s = 1 case for n = 4), where only rays are
+       available at log scale; LS₂c planes spiral, so Lemma PL fails there, and the face case of
+       Theorem Z_m is the natural tool.
   5. **Non-products with surface fibres:** the K-adic versions of steps 1–4, from the cell charts
      of `CURVE_FIBRES.md` §7b, Theorem FK_V and Corollary GG_K.
   6. **State the assembled theorem** for e = 2 and check its case analysis end to end.
