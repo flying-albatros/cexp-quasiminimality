@@ -1,10 +1,12 @@
-# EAC with density for products with a free surface: the assembled theorem
+# EAC with density for surface fibres (e = 2): the assembled theorems
 
-This note assembles the product half of milestone M2 of ROADMAP §7.3: V = X × W with W a free
-surface, so that e := n − dim π₁(V) = 2. It states what is proved at paper level, and it checks
-the case analysis branch by branch. Every branch is matched either with a theorem whose
-hypotheses are verified there, or with an item of an explicit residue. Non-products with surface
-fibres (M2 step 5) are not treated here.
+This note assembles milestone M2 of ROADMAP §7.3, e := n − dim π₁(V) = 2.
+* §§1–3: products V = X × W with W a free surface.
+* §4: non-products with surface fibres (M2 step 5, from `SURFACE_FIBRES.md`).
+
+It states what is proved at paper level, and it checks the case analysis branch by branch. Every
+branch is matched either with a theorem whose hypotheses are verified there, or with an item of
+an explicit residue.
 
 **Status.**
 * **Theorem M2_P [P].** Let X × W be free and rotund, with W a free surface and X an irreducible
@@ -28,12 +30,17 @@ fibres (M2 step 5) are not treated here.
   * (E) failing with first-order data constant along the R-orbits;
   * real-type data at the end of the tangent-cone iteration;
   * degenerate contacts in the real-part regime, and non-schön W.
-* **What this does not give.** It does not prove Zilber's conjecture. Non-products with e = 2, and
-  all of e ≥ 3, are open (ROADMAP §7.3, M2 step 5 and M3). The residue is not known to be empty.
-  Everything here is [P] and needs an independent check.
-* *Since then (`SURFACE_FIBRES.md`, M2 step 5, part 1).* For non-products: Lemma ZR_V (density at
-  end charts without (I), unless the component lies in a rational hyperplane), Theorem E₂_V, and
-  Corollary Mg_V (density for almost every linear position, every e).
+* **Theorem M2_V [P] (§4), non-products.** The same form, with Definition G₂V: the charts of
+  `SURFACE_FIBRES.md` by component type, and a residue (§4.2).
+  * The non-product rows add cell charts at transverse K-adic crossings, which need no Kronecker,
+    coincidence or (E) condition.
+  * They add Theorem E₂_V for rational r, which Lemma Q does not obstruct for a non-product.
+  * They lose density on components in rational hyperplanes, where a non-product Theorem Z_m is
+    missing, and at the log-scale charts.
+  * Corollary Mg_V gives density for almost every linear position, every e.
+* **What this does not give.** It does not prove Zilber's conjecture. The strata e ≥ 3 are open
+  (ROADMAP §7.3, M3), and for e = 2 both residues (§§3, 4.2) are non-empty as lists. They are not
+  known to contain any V. Everything here is [P] and needs an independent check.
 
 ## 1. Statement
 
@@ -259,14 +266,120 @@ I know no product in the residue, and I do not show that it is empty. By Corolla
 null set in the space of linear positions, for every X₀ with a generically reduced cone and every
 free schön W.
 
-## 4. Where to go next
+## 4. Non-products with surface fibres (Theorem M2_V)
+
+The charts are those of `SURFACE_FIBRES.md`. Notation as there: Σ is the fibre fan, T(ζ₀) the
+K-adic tropical surface at a real direction, T₁(ξ₀) the limit fibre, m and m₀ the degrees of
+Lemma X₂, and (TRI), (TRI*), (TR), (ED) and (ν_V) the conditions of its §§1, 5 and 6.
+* The component types (N), (S), (S′), (T) and (M) are those of §1, defined from C alone.
+* Every row is attached to one component and asks for conditions at generic points of it. Since
+  existence and density are global conclusions, one good component suffices, as for products.
+
+**Definition G₂V (good components of a non-product).**
+
+| Type, data | EG if (chart) | DG if (density) |
+|---|---|---|
+| (N) | a regular contact on a maximal cone σ of Σ with (TRI) along σ (Theorem KGER, through Corollary W′); or a face contact with the conditions of Theorem FK_V or Corollary FG_K [Gal] | KGER contact: (TRI*), and C′ in no rational hyperplane (Lemma ZR_V). Face contact: (I) or (ZR) (Theorem ZI_FK) |
+| (S) or (S′), R = 0 | a maximal σ with L′V_σ invertible and (TRI) along σ (Theorem E₂_V(a), Lemma E₂′_V) | (TRI*), and C′ in no rational hyperplane (Lemma ZR_V) |
+| (S) or (S′), R = ℝr, r rational or not | a maximal σ with the sign condition, L′V_σ invertible and (TRI) (Theorem E₂_V(b), Lemma E₂′_V) | as in the row above |
+| (S), real type, a transverse K-adic crossing (for instance m > m₀ with the conditions of Lemma X₂, or T₁(ξ₀) = ∅) | (TR) at ζ₀ (cell chart, Corollary EK_e) | (TR) on an open set of real points, and C′ in no rational hyperplane (Theorem ZI_KK at a point with (I)) |
+| (S), a K-adic crossing a with La = 0, transverse or not (a = 0 when T₁(ξ₀) ≠ ∅) | (E) on a 2-dimensional component of in_a(𝒞), and (F) or w* ∉ B (Corollaries GG_K, GG) [Gal] | (I) at ξ₀ (Theorem ZI_KK), or (ZR) |
+| (S), (ED), coincidence value omitted on T₁(ξ₀) | the conditions of the product row, with W := T₁(ξ₀) and (ν_V) for (ν) (Theorem CC_ED: LS₂(α), LS₂(β), GC with LS₂c, BC₂) | not claimed |
+| (T) | a non-degenerate contact of the tangent-cone quotient with π_*Σ, and (TRI) (Lemma TC_V) | (TRI*), and C′ in no rational hyperplane (Lemma ZR_V) |
+| (M), curvilinear, θ* > 0 | some corner σ with the sign condition, N(ξ̂) invertible and (TRI*) at real points (Proposition E⁺₂_V) | a simple edge root and (NT) (Corollary Z⁺₂_V) |
+| (M), curvilinear, (c) (for m = 2: θ* ≤ 0) | a transverse crossing of ker(∇S; ∇F₂) with T(ζ₀) and (TR) (Corollary KS₂_V(1)); or the conditions of Corollary KS₂_V(2) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary KS₂_V) |
+| (S), (E) failing at every non-transverse crossing, no transverse crossing | not claimed (§7b of `SURFACE_FIBRES.md`) | not claimed |
+
+> **Theorem M2_V [P].** Let V ⊆ ℂⁿ × (ℂ^×)ⁿ be free, rotund and irreducible, satisfying (CI) with
+> fibres of dimension 2, and not a product.
+> * (1) If some component of C is existence-good in the sense of Definition G₂V, V has infinitely
+>   many exponential points.
+> * (2) If some component of C is density-good, the exponential points of V are Zariski dense in
+>   V.
+>
+> Rows marked [Gal] are conditional on Gallinaro's Theorem 8.8.
+
+*Proof.* Each row is the cited result of `SURFACE_FIBRES.md`, of `FIBRE_FAN.md` or of
+`CURVE_FIBRES.md` §7b; §4.1 checks the hypotheses. Density at one chart suffices, as for Theorem
+M2_P. ∎
+
+* **Generic position.** Corollary Mg_V gives density for almost every complex linear position of
+  the additive coordinates, for every e, under (CI), a generically reduced cone and (TRI*). In
+  the language of Definition G₂V, almost every linear position makes some component DG through the
+  first two rows.
+
+### 4.1 The case analysis, checked
+
+* **(N).** Corollary W′ gives a contact of the component with Σ, by Theorem W (Σ is balanced of
+  dimension 2, and C′ has none but trivial real points).
+  * At a regular contact on a maximal cone with (TRI), Theorem KGER applies: the X-part has the
+    isolated root, and the fibre part an isolated zero.
+  * Lemma ZR_V(1) shows that a generic point of the contact manifold avoids the bad sets. So
+    (TRI) and (TRI*) are needed only on a dense set of the component, as stated.
+  * Face contacts are Theorem FK_V and Corollary FG_K. Their density is Theorem ZI_FK.
+  * Left: degenerate contacts (non-isolated, or on faces without FK_V's conditions), and (TRI)
+    failing on the whole contact manifold.
+* **(S), (S′), R ≤ 1.** Theorem E₂_V and Lemma E₂′_V use only C′ and Σ, then KGER at a generic
+  contact.
+  * Rational r is allowed. For a product, Lemma Q makes this row empty when the coincidence value
+    of r is omitted; for a non-product it does not, since Σ is not the fan of the limit fibre.
+  * The density condition "C′ in no rational hyperplane" is the hypothesis of Lemma ZR_V(3). If
+    C′ ⊆ q^⊥, every end chart on C′ is an aligned resonance (Lemma ZR_V(4)).
+* **(S), real type.** The crossings of ker G with T(ζ₀) are the points a with Ga = 0.
+  * Lemma X₂ gives one away from 0 when m > m₀, under (i), (ii) and (i₀). At generic ξ₀ it is
+    transverse, unless the Gauss map of C′_ℝ is degenerate relative to a cell of T(ζ₀).
+  * At a transverse crossing the cell chart needs nothing beyond (TR).
+  * At a non-transverse one, the limit problem is ker L × in_a(𝒞), and Corollary GG_K applies
+    under (E) and (F) or w* ∉ B.
+  * (I) holds at points of a dense subset of C′_ℝ when C′ lies in no rational hyperplane. So the
+    density column of these rows reduces, off rational hyperplanes, to the persistence of the
+    chart on an open set.
+* **(S), omitted coincidences.** Under (ED) the K-adic structure at ξ₀ is that of the product with
+  W := T₁(ξ₀). Theorem CC_ED transfers the product rows, with the coupling in (ν_V).
+  * Without (ED) the K-adic surface may change at the scale of the chart. Then either m > m₀, and
+    the cell-chart row applies, or the case is in the residue.
+* **(T).** Lemma TC_V: the tangent-cone quotient and its contacts with π_*Σ are data of C′ and Σ.
+* **(M), curvilinear.** The dichotomy θ* > 0 / θ* ≤ 0 for m = 2 is Lemma E⁺₂(d), which concerns X
+  alone.
+  * Proposition E⁺₂_V and Corollary KS₂_V cover the two cases, each with its own conditions.
+  * The blind case gains cell charts at transverse crossings, with no Gallinaro theorem.
+* **(M), non-curvilinear**, and **D2** with only non-transverse crossings: no chart (residue).
+
+### 4.2 The residue for non-products
+
+A non-product V as in Theorem M2_V can fail to be covered only if every component of C is bad. A
+component is bad only through one of these failures.
+1. **(N)** degenerate contacts, or (TRI) failing on the whole contact manifold; face contacts
+   without the conditions of FK_V or FG_K.
+2. **(S), (S′)** degenerate sign or invertibility data, as for products (item 2 of §3), or (TRI)
+   failing along every admissible cone.
+3. **(S), real type** with no transverse crossing, because (i), (ii) or (i₀) of Lemma X₂ fail or
+   m = m₀, and at every non-transverse crossing:
+   * (E) fails (D2 for non-products); or
+   * the coincidence value is in B; or
+   * it is omitted and (ED) fails, or (ν_V) fails or the product's conditions fail.
+4. **(T)** as for products (item 5 of §3).
+5. **(M)** non-curvilinear components; (TRI*) failing at the real points; the product's
+   failures (item 6 of §3) with Σ for Trop(W); density without (NT) or at multiple roots.
+6. **Density** on components that lie in rational hyperplanes (aligned resonances of Lemma
+   ZR_V(4) and of the rational real type), and at the log-scale charts of Theorem CC_ED.
+7. **(TR) or (TRI) failing** at the generic points used, or a non-schön limit fibre where Theorem
+   CC_ED is needed.
+
+I know no non-product in the residue, and I do not show that it is empty. By Corollary Mg_V it is
+a null set in the space of linear positions, for every V with (CI), a generically reduced cone and
+(TRI*).
+
+## 5. Where to go next
 
 * **Non-products with surface fibres** (M2 step 5). The K-adic charts of `CURVE_FIBRES.md` for
   curve fibres (GKK, KC, E⁺_V, LS_V, Theorem R) have surface analogues: Theorem FK_V and Corollary
   GG_K exist; the rest of steps 1–4 must be redone with the fibre surface varying. That is where
   most of the remaining work for e = 2 lies.
-  * *Part 1 is `SURFACE_FIBRES.md`:* the real-part regime and the end charts reached from smooth
-    real points, with density (Lemma ZR_V, Theorem E₂_V, Lemmas E₂′_V and TC_V, Corollary Mg_V).
-    What is left is listed in its §6.
+  * *Done in `SURFACE_FIBRES.md`, parts 1–4, and assembled in §4 above (Theorem M2_V).* What is
+    left is §4.2 and `SURFACE_FIBRES.md` §9.
+  * The main targets for non-products are omitted coincidences without (ED), through the
+    coincidence curve (the heuristic after Theorem CC_ED), the D2 charts through Theorem FK_V, and
+    density on components in rational hyperplanes, which needs a non-product Theorem Z_m.
 * **The residue items 3 and 7** are the first targets on the product side. They are density at
   s = 1 log-scale points, and the two-scale core of D2.

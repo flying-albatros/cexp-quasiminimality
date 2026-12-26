@@ -938,6 +938,9 @@ non-products with surface fibres.
     exponential points of X × W are Zariski dense (real-part regime for n ≤ 4, Theorem E₂(a) for
     n ≥ 5 with real points). Corollary M2g_ℝ does the same for real X with a real-type component,
     through GG and ZI [Gal].
+  * *Since then, for non-products (`combined/SURFACE_FIBRES.md`, `ASSEMBLY_E2.md` §4):* Theorem
+    M2_V, the same kind of statement with a table and a residue, and Corollary Mg_V (density for
+    almost every complex linear position, every e).
 * *To do, in order:*
   1. **Real points singular in C (the D1 core).** After Corollary W′ and Theorem PS, D1 needs
      every component of C to have real points, all of them singular points of C.
@@ -1032,15 +1035,20 @@ non-products with surface fibres.
        * For D2 only the structure lemma transfers, at the level of the limit fibre.
      * Left: omitted coincidences at non-transverse crossings without (ED) (the e = 2 form of
        LS_V and Theorem R), the D2 charts (D2_B, and RO₂ through FK_V), components in rational
-       hyperplanes (Lemma ZR_V(4), rational real type), density at the log-scale charts, and the
-       assembly.
+       hyperplanes (Lemma ZR_V(4), rational real type), and density at the log-scale charts. The
+       assembly is step 6.
   6. **State the assembled theorem** for e = 2 and check its case analysis end to end. *Done [P]
      for products* (`combined/ASSEMBLY_E2.md`: Theorem M2_P, Corollaries M2g and M2g_ℝ, §3 the
      residue).
      * The check found two density gaps. KS₂ points are now covered by Corollary Z_KS₂ (ZI with
        the KS₂ limit system, at simple roots with (I)). r = 1 in D2 stays in the residue: Lemma
        CYL transfers existence only.
-     * The non-product half waits for step 5.
+     * *The non-product half is done [P]* (`ASSEMBLY_E2.md` §4): Theorem M2_V, with Definition
+       G₂V (the charts of `SURFACE_FIBRES.md` by component type) and the residue §4.2.
+       * Compared with products, it gains cell charts at transverse K-adic crossings and Theorem
+         E₂_V for rational r.
+       * It loses density on components in rational hyperplanes and at the log-scale charts.
+       * It leaves omitted coincidences without (ED) and the D2 charts open.
 
 **Milestone M3: general V.**
 * D1–D5 in every dimension.
