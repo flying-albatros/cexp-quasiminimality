@@ -41,8 +41,9 @@
       reducedness. `num/e2beta_check.py` checks it at an A₂ cusp.
     * *Since then:* **Lemma W₄ [P]** (§2f), in the real-part regime: a contact on a ray is pushed
       into a neighbouring maximal cone, at first order or, at a fold of the real-part map, at
-      second order, as in Lemma E₂ρ. Corollary W₄′ reduces the degenerate real-part contacts of a
-      component without real points to tangencies with the fold locus. `num/w4_check.py`.
+      second order, as in Lemma E₂ρ. Corollary W₄′: a component without real points is bad only
+      if Trop(W) meets Re(C′) only on rays, at degenerate fold points, apart from non-isolated
+      cases. `num/w4_check.py`.
     * *Since then:* **Lemma E₂κ [P]** (§2b): a singular branch with a real tangent line is decided
       by its first Puiseux term off the tangent plane, read with the 2m-th roots of unity. This
       applies to real branches too. So a real component with an ordinary real cusp gets E_m
@@ -441,8 +442,8 @@ left is described at the end of §2d.
   * non-regular ends;
   * ray contacts where (E) fails on Γ_ρ, or where w* ∈ B.
   * *Since then, for n = 4 (§2f):* Lemma W₄ pushes a ray contact into a maximal cone, at first
-    order or at a fold, and Corollary W₄′ reduces (S1) to tangencies of Trop(W) to the fold
-    locus of Re on C′ with degenerate data, and to ruling and hyperplane cases.
+    order or at a fold. Corollary W₄′ reduces (S1) to Trop(W) meeting Re(C′) only on rays, at
+    degenerate fold points, and to ruling and hyperplane cases.
 * **(S2) Imaginary regime.** No smooth real point satisfies (E) together with (F) or w* ∉ B, and
   (by Corollary W′) every component of C has real points, or the contacts at the components
   without real points are degenerate as in (S1). This includes:
@@ -2146,43 +2147,47 @@ instead be pushed into a neighbouring maximal cone, where Theorem E_m needs none
 > schön, and let C′ be a component of C without real points, along which C is generically
 > reduced. Then C′ gives exponential points of X × W, Zariski dense by Theorem Z_m, unless every
 > contact ζ ∈ C′ (with Re ζ ∈ −Trop(W) ∖ 0) is degenerate in one of these ways:
-> * dim R(ζ) = 2;
-> * Re ζ on a ray ρ₀, dim R(ζ) = 1, and κ(ζ) = 0 or every neighbour of v₀ lies in R(ζ)^⊥;
-> * Re ζ in −relint σ for a maximal cone σ, dim R(ζ) = 1, and span σ ⊆ R(ζ)^⊥;
-> * the contacts near ζ are not isolated for a structural reason: C′ lies in a hyperplane
->   containing span_ℂ σ, or they lie on a ruling of C′ inside span_ℂ σ.
+> * Re ζ lies on a ray ρ₀, and either dim R(ζ) = 2, or dim R(ζ) = 1 with κ(ζ) = 0 or with every
+>   neighbour of v₀ in R(ζ)^⊥;
+> * the contact is not isolated: C′ lies in a hyperplane containing span_ℂ σ and ζ, or ζ lies
+>   on a ruling of C′ inside span_ℂ σ.
 >
-> Theorem W supplies at least one contact.
+> Theorem W supplies at least one contact. So C′ is bad only if Trop(W) meets Re(C′) in the
+> relative interior of no maximal cone, apart from the non-isolated cases, and every contact on a
+> ray has degenerate fold data.
 
-*Proof.* Let ζ be a contact, and let R_σ := {ζ′ ∈ C′ : T_{ζ′}C′ ∩ span_ℂ σ ≠ 0}. If C′ lies in no
-hyperplane containing span_ℂ σ, the projection C′ → ℂ⁴/span_ℂ σ is generically finite, and R_σ
-is a finite union of rulings. A surface of contacts at σ then contains isolated ones, unless it
-is a ruling inside span_ℂ σ.
-* **Re ζ in −relint σ.** If R(ζ) = 0, Re is a local diffeomorphism at ζ, and the contacts near ζ
-  form the surface Re^{−1}(−relint σ). If dim R(ζ) = 1 and span σ ⊄ R(ζ)^⊥, the contacts near ζ
-  still form a surface: Re maps T_ζC′ onto R(ζ)^⊥ with a 1-dimensional kernel, so the preimage
-  of the line span σ ∩ R(ζ)^⊥ is 2-dimensional, and the intersection is transversal. Their real
-  parts stay in relint σ.
-* **Re ζ on a ray.** If R(ζ) = 0, the contacts near ζ in a neighbouring cone again form a
-  surface, by the local diffeomorphism. If dim R(ζ) = 1 with κ ≠ 0 and a neighbour off R(ζ)^⊥,
-  Lemma W₄(b) applies when u ∉ ℝv₀. Without that condition, use the fold normal form.
-  * Write tangent vectors as h = h′ + isu, with h′ in a real complement of iℝu in T_ζC′. As in
-    step 4 of Lemma W₄, n₀·Re(ζ + h + O(h²)) is a quadratic in s with leading coefficient κ/2,
-    up to terms in h′ and O(|h|³).
-  * So near Re ζ the image is the side sign(κ)·(n₀·y − ψ(y′)) ≥ 0 of a hypersurface tangent to
-    n₀^⊥, with ψ quadratic. Points −av₀ − bv with small b > 0 and κ(n₀·v) < 0 lie strictly
-    inside it, and their preimages near ζ give a surface of contacts.
-* In each case the first paragraph gives isolated contacts, with Re ω in the open negative
-  orthant, and Theorems E_m and Z_m apply. ∎
+*Proof.*
+* **Re ζ in −relint σ.** Then ζ = V_σω₀ + 2πiθ₀ with Re ω₀ in the open negative orthant, a root
+  of F(V_σω + 2πiθ₀) = 0. It is isolated unless C′ ∩ (span_ℂ σ + 2πiθ₀) contains a curve
+  through ζ.
+  * The cone over such a curve is C′.
+  * So if θ₀ ∉ span σ, C′ lies in the hyperplane span_ℂ σ + ℂθ₀. Otherwise the curve lies in
+    C′ ∩ span_ℂ σ, a union of rulings.
+  * Theorem E_m needs only an isolated root, of any multiplicity, and Theorem Z_m applies as for
+    any E_m contact.
+* **Re ζ on a ray.** If R(ζ) = 0, Re is a local diffeomorphism at ζ. So contacts near ζ have real
+  parts filling a neighbourhood of Re ζ in Trop(W), including points of −relint σ for the
+  neighbouring cones. The first case applies to them.
+  * If dim R(ζ) = 1 with κ ≠ 0 and a neighbour off R(ζ)^⊥, use the fold normal form. Write
+    tangent vectors as h = h′ + isu, with h′ in a real complement of iℝu in T_ζC′.
+  * As in step 4 of Lemma W₄, n₀·Re(ζ + h + O(h²)) is a quadratic in s with leading coefficient
+    κ/2, up to terms in h′ and O(|h|³). So near Re ζ the image of Re is the side
+    sign(κ)·(n₀·y − ψ(y′)) ≥ 0 of a hypersurface tangent to n₀^⊥, with ψ quadratic.
+  * Points −av₀ − bv with small b > 0 and κ(n₀·v) < 0 lie strictly inside. Their preimages near ζ
+    are contacts in −relint cone(v₀, v), and the first case applies again. ∎
 
 * **The geometric picture.** Re(C′) is the union of the real planes Re(ℂζ), ζ ∈ C′. It is a closed
-  cone, usually with interior. Where Trop(W) enters the interior, contacts are non-degenerate
-  up to the structural cases. The degenerate cases are tangencies of Trop(W) to the fold
-  locus, the boundary of Re(C′), with degenerate data there.
+  cone, usually with interior. Corollary W₄′ says that a bad component of type (N) has
+  Re(C′) ∩ Trop(W) inside the rays, up to the non-isolated cases. The rays touch Re(C′) at
+  degenerate fold points, from outside.
 * **What it changes.** Item 1 of the `ASSEMBLY_E2.md` residue, for n = 4, no longer contains
   ray contacts where (E) fails on Γ_ρ or w* ∈ B. Those are pushed into a maximal cone. What is
-  left are the four kinds of degenerate contact above: tangencies of Trop(W) to the fold locus
-  with degenerate data, and the ruling and hyperplane cases.
+  left: Trop(W) meets Re(C′) only on rays, at fold points with κ = 0, with a star tangent to the
+  fold, or with a real tangent plane; and the non-isolated cases, which the next remarks reduce
+  further.
+* *Correction.* The first version of this corollary also listed contacts in a maximal cone at
+  which the cone is tangent to the fold locus, or the tangent plane is real. Those are isolated
+  roots, which is all Theorem E_m needs.
 * **Rulings in span_ℂ σ.** If C′ ⊇ ℂζ₁ with ζ₁ ∈ span_ℂ σ, the whole ruling consists of
   contacts at σ, and the root is not isolated. This is the R-orbit situation of Theorem RO₂,
   inside a 2-cone and along the cone's own ruling, and that chart is not written out. But such
@@ -3789,8 +3794,8 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
     Θ := κe^{−kh_D/λ} be constant, which needs (D-free) to fail, and for n = 4 a flat star of
     v_ρ).
 * **(S1)** The degenerate real-part contacts listed in §2. *Since then, for n = 4:* only the
-  degenerate contacts of Corollary W₄′ (§2f), tangencies of Trop(W) to the fold locus of Re on C′
-  with degenerate data, and the ruling and hyperplane cases.
+  degenerate contacts of Corollary W₄′ (§2f): Trop(W) meeting Re(C′) only on rays, at degenerate
+  fold points, and the ruling and hyperplane cases.
 * **(S2a)** Rational coincidences that remain open:
   * ~~case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
     (possible only if D·D < 0, Corollary BC)~~ *settled by Theorem GC*, up to its degenerate
