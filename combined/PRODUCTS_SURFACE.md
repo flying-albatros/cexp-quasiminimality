@@ -2184,8 +2184,18 @@ is a ruling inside span_ℂ σ.
   left are the four kinds of degenerate contact above: tangencies of Trop(W) to the fold locus
   with degenerate data, and the ruling and hyperplane cases.
 * **Rulings in span_ℂ σ.** If C′ ⊇ ℂζ₁ with ζ₁ ∈ span_ℂ σ, the whole ruling consists of
-  contacts. The root is then not isolated: this is the R-orbit situation of Theorem RO₂, inside
-  a 2-cone and along the cone's own ruling. That chart is not written out.
+  contacts at σ, and the root is not isolated. This is the R-orbit situation of Theorem RO₂,
+  inside a 2-cone and along the cone's own ruling, and that chart is not written out. But such
+  a ruling is not an obstruction by itself.
+  * Re(ℂζ₁) = span σ contains both rays of σ, so the ruling has contacts λζ₁ on them.
+    R(λζ₁) = R(ζ₁), since L(λζ) is L(ζ) up to row scalings.
+  * At those points Lemma W₄ applies, with the other neighbouring cones σ′. Their contacts near
+    λζ₁ do not lie on rulings inside span_ℂ σ′. Such rulings would accumulate at ℂζ₁ ⊆
+    span_ℂ σ ∩ span_ℂ σ′ = ℂv_ρ, and ζ₁ would be a multiple of a real vector.
+  * So the ruling case is degenerate only if, at both rays of σ, the star is flat (the other cone
+    lies in span σ) or the fold data are degenerate.
+* **A hyperplane.** If C′ lies in a hyperplane H, only the cones with span_ℂ σ ⊆ H are blocked.
+  These are the cones in the real plane H ∩ ℝ⁴ if H is not real, and in H ∩ ℝ⁴ if it is.
 * `num/w4_check.py` (§5) checks Lemma W₄ at a fold, with a control.
 
 ## 3. Omitted coincidence values
