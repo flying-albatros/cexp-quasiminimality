@@ -22,7 +22,9 @@ an outside specialist.
 **Bottom line.**
 * Zilber's conjecture is still **open**.
 * **Route A (existence).** One large class is settled on paper: products X × W with W schön, in
-  the "real-part regime", for almost every linear position of X (Theorem G, §4).
+  the "real-part regime", for almost every linear position of X (Theorem G, §4). *Since then:*
+  schön can be dropped (Lemma NS, `combined/END_ROUCHE_GENERAL.md` §3(c)): a log resolution has
+  regular ends at the cones of its boundary complex, which cover Trop(W).
   * *Review:* the newest step, Lemma T, has now been checked. Its incidence count was wrong and
     has been repaired, and the sweep needed one extra argument (REVIEW.md #A1–#A2).
   * The repaired proof does not use dim X ≤ n/2. So weak RI (Theorem W) is now [P] in every
@@ -53,7 +55,9 @@ an outside specialist.
 
     Still open for surfaces: no smooth real point (degenerate real-part contacts, or all real
     points singular), the listed non-degeneracy conditions, non-schön W, and density at the
-    log-scale and boundary charts.
+    log-scale and boundary charts. *Since then:* non-schön W is Lemma NS. Density at the boundary
+    charts is Theorem Z_BC₂ and Proposition Z_RO₂, and on rays of the s = 1 log-scale charts it
+    is Proposition Z_LS₂. What is left is listed in `combined/ASSEMBLY_E2.md` §3.
   * *New since the review:* non-products in the real-part regime have exponential points for
     a.e. linear position too (Theorem G_V, `combined/FIBRE_FAN.md`). This needs K-adic boundary
     coordinates (Theorem KGER), the complete-intersection hypothesis (CI) and a regularity
