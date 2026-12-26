@@ -391,6 +391,26 @@ over a curve in ℙ³. Several items of §3 shrink.
 | 7. D2 | r = 1 is always existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and has infinitely many points if e^{−b₀} ∈ W′ (Proposition D2₀⁺), up to its degenerate cases. Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. And not every component can be of this kind (Lemma G4) |
 | 8. contacts on lower cones of a log resolution | unchanged |
 
+**Where n = 4 stands after Lemmas E₂X, E₂ρ, E₂τ and E₂β** (`PRODUCTS_SURFACE.md` §§2a–2b). Let C′
+be a component of C along which C is generically reduced; otherwise it is of type (M), item 6.
+* **No real points.** C′ is of type (N). Theorem W gives contacts, and C′ is bad only through
+  items 1 and 8.
+* **C′ not real** (C′ ≠ C̄′). Its real points are finitely many directions, and at each of them
+  the branches of ℙ(C′) are not real. Each branch gives E_m charts with density by Theorem Z_m,
+  for any s and w* and without Gallinaro, unless its data degenerate:
+  * at first order, r_B vanishes on a ray, or the tangent line is real;
+  * then, for a smooth branch, (q-deg) or a degenerate ν_I;
+  * for a singular branch, the second order is not done.
+* **C′ real, with smooth real points.** The real-type rows apply: Corollary GG [Gal] for s = 0,
+  and otherwise the charts of items 3, 4 and 7, with Remark GG₁, Theorem GC and Theorem BC₂.
+* **C′ real, with only isolated real points.** These are singular on C′. The branches there come
+  in conjugate pairs, and the second bullet applies.
+
+So for n = 4, a component that is not real with smooth real points is bad only through closed
+conditions on its first- and second-order data at finitely many real directions, or through
+degenerate contacts (types N and M). Gallinaro's theorem is needed only at real components with
+s = 0.
+
 > **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X free, W free, and C
 > generically reduced. Then the components of C are not all D2 components with r = 2. So if (E)
 > fails on an open set of real points at every component, and every component is of real type,
