@@ -350,7 +350,10 @@ only if every component of C is bad. A component is bad only through one of thes
    positive-dimensional fibres of χ in W are left. Reduced components with h_F non-constant are
    covered by Corollary GG without Gallinaro (Remark GG₁).
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
-   contacts at the last level.
+   contacts at the last level. *Since then, for n = 4:* Lemma E₂β (`PRODUCTS_SURFACE.md` §2b)
+   runs Lemmas E₂X, E₂ρ and E₂τ on each branch of ℙ(C′) at a real point, and the first order on
+   singular branches too. So a type (T) component is bad only if every branch at every real point
+   has degenerate first-order data, and, for smooth branches, degenerate second-order data.
 6. **(M)** non-curvilinear non-reduced components whose weighted initial systems have no simple
    root at any weight α ∈ [0, 1), or with weight 0 and (E) or (F)/w* ∉ B failing (Theorem E⁺⁺₂,
    Propositions UO and NP and Corollary KS₂⁺ cover the rest); non-real reduced normals; sign
@@ -383,7 +386,7 @@ over a curve in ℙ³. Several items of §3 shrink.
 | 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions. A ray where r vanishes, r rational or not, is bad only under (q-deg) (Lemma E₂ρ). If r vanishes on no ray, some cone with the sign condition is invertible (Lemma E₂X). So a non-real-type real point is bad only if r vanishes on a ray, (q-deg) holds, and every cone with the sign condition (at most two) has ξ₀ in its span |
 | 3. omitted rational coincidences | Off real type (cases (α), (β)) Lemma E₂ρ gives E_m charts with density unless (q-deg), so what follows matters there only inside item 2. In real type it matters only at components that are real near ξ₀, or where ν_I degenerates (Lemma E₂τ at isolated real points). (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
 | 4. coincidence values in B | off real type only inside item 2 (Theorem E₂(b), Lemma E₂ρ); in real type only at components real near ξ₀, or where ν_I degenerates (Lemma E₂τ); for s = 1 only non-reduced fibres with h_F constant, where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing there (Proposition LSᵢ, Remark GG₁); for s = 2 positive-dimensional fibres of χ |
-| 5. (T) | unchanged |
+| 5. (T) | every branch at a real point is non-real; Lemma E₂β gives charts unless every branch has degenerate first-order data (r_B vanishing on a ray, or a real tangent line) and, if smooth, degenerate second-order data. Second order on singular branches not done |
 | 6. (M) | non-curvilinear components at any weight α ∈ (0, 1) with a simple initial root: Propositions UO and NP (for every n); weight 0 and the curvilinear items unchanged |
 | 7. D2 | r = 1 is always existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and has infinitely many points if e^{−b₀} ∈ W′ (Proposition D2₀⁺), up to its degenerate cases. Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. And not every component can be of this kind (Lemma G4) |
 | 8. contacts on lower cones of a log resolution | unchanged |

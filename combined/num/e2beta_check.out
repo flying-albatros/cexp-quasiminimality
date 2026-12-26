@@ -1,0 +1,52 @@
+====================================================================================================
+1. The singular point
+  |grad F1(xi0)| = 2.61e-61   |grad F2(xi0)| = 1.73925   |F(xi0)| = 6.05e-123
+  tangent direction tau of the cusp (mod xi0); singular values of (xi0, Re tau, Im tau): ['2.646', '1.454', '0.9746'] -> the branch is not real
+  cubic coefficient c of the cusp u^2 + c v^3: (-0.984476 - 0.00430248j) (non-zero: an A_2 cusp)
+  r_B = ['-1.0', '0.235862', '0.00551724', '0.522759']
+====================================================================================================
+2. Cones with the sign condition for r_B and xi0 not in their span
+  cone(e1    ,e3    ): r_B.v = (-1.0, 0.005517)  sign condition
+  cone(e1    ,e4    ): r_B.v = (-1.0, 0.5228)  sign condition
+  cone(e1    ,-e3-e4): r_B.v = (-1.0, -0.5283)  
+  cone(e2    ,e3    ): r_B.v = (0.2359, 0.005517)  
+  cone(e2    ,e4    ): r_B.v = (0.2359, 0.5228)  
+  cone(e2    ,-e3-e4): r_B.v = (0.2359, -0.5283)  sign condition
+  cone(-e1-e2,e3    ): r_B.v = (0.7641, 0.005517)  
+  cone(-e1-e2,e4    ): r_B.v = (0.7641, 0.5228)  
+  cone(-e1-e2,-e3-e4): r_B.v = (0.7641, -0.5283)  sign condition
+====================================================================================================
+3. Contacts on the cusp near 2 pi i xi0, and exponential points
+  balanced cones used: [('e1', 'e4'), ('e2', '-e3-e4'), ('-e1-e2', '-e3-e4')]
+  cone(e1, e4): first-order contact of T_B: Re omega_1 = (-2.73263, -5.22734)
+           eps       Re omega (sheet 1) / eps       Re omega (sheet 2) / eps split/eps^1.5
+     0.0009766      -2.684313      -5.360418       -2.778293      -5.095034       8.4942
+     0.0001221      -2.715856      -5.274316        -2.74908      -5.180453       8.4974
+      1.526e-5       -2.72674      -5.243935       -2.738487      -5.210748       8.4978
+      1.907e-6      -2.730555      -5.233203       -2.734708      -5.221469       8.4979
+      2.384e-7        -2.7319      -5.229409       -2.733368      -5.225261       8.4979
+    contact at rational theta (2^-16): omega0 = ((-0.0026223116 + 0.003814164j), (-0.0052366446 + 0.0011756287j)), Re omega0 < 0: True
+                K  |w/K-om0|   res/K^2  W defect
+          6553600   0.000947   9.0e-60   3.1e-54
+         65536000   0.000232   1.7e-61   2.3e-53
+        655360000    3.84e-5   1.4e-56   8.3e-53
+       6553600000    4.33e-6   5.7e-55   2.9e-51
+      65536000000     4.4e-7   4.1e-60   1.1e-50
+  cone(e2, -e3-e4): first-order contact of T_B: Re omega_1 = (-2.78513, -1.24349)
+           eps       Re omega (sheet 1) / eps       Re omega (sheet 2) / eps split/eps^1.5
+     0.0009766      -2.745126      -1.296977       -2.824246      -1.189113       3.7837
+     0.0001221      -2.771083       -1.26251       -2.799069      -1.224362       3.7851
+      1.526e-5      -2.780177      -1.250229       -2.790072      -1.236741       3.7853
+      1.907e-6      -2.783382      -1.245876        -2.78688      -1.241107       3.7853
+      2.384e-7      -2.784513      -1.244335        -2.78575      -1.242649       3.7853
+    contact at rational theta (2^-16): omega0 = ((-0.0026570262 + 0.012189122j), (-0.001255041 - 0.00070910195j)), Re omega0 < 0: True
+                K  |w/K-om0|   res/K^2  W defect
+          6553600    0.00155   1.0e-59   1.6e-54
+         65536000   0.000453   3.5e-57   9.3e-54
+        655360000   0.000114   5.7e-60   5.9e-53
+       6553600000    1.94e-5   1.8e-53   1.8e-51
+      65536000000    2.21e-6   1.6e-53   6.4e-51
+====================================================================================================
+The tangent cone at xi0 is a double plane, so Lemma TC as stated does not apply; the two
+sheets of the cusp each carry a contact near eps*omega_1 (split ~ eps^1.5), with Re omega in
+the open negative orthant, and Theorem E_m gives the points.

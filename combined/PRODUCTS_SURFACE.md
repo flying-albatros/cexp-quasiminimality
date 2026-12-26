@@ -35,6 +35,10 @@
       imaginary part ν_I of the second fundamental form, and a degree argument finds a cone. So
       for n = 4 every smooth real point of a component that is not real near it gives E_m charts,
       up to second-order degeneracies. `num/e2tau_check.py` checks it.
+    * *Since then:* **Lemma E₂β [P]** (§2b) applies these lemmas branch by branch at real points
+      singular on their component. At a singular branch the first order goes through, since the
+      dilations are m sheets C¹-close to the tangent plane; so for n = 4 Lemma TC needs no
+      reducedness. `num/e2beta_check.py` checks it at an A₂ cusp.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -999,6 +1003,67 @@ when every component of C has real points and all of them are singular points of
 * **Higher-dimensional W.** Both lemmas hold for dim W = m with σ m-dimensional, as Lemma E₂ does;
   Lemma TC then uses Theorem W in codimension n − m − 1.
 
+**Branches (Lemma E₂β).** For n = 4, ℙ(C′) is a curve, and at a real point [ξ₀] it has finitely
+many analytic branches. The lemmas of §2a are local computations on a smooth cone germ, so they
+apply branch by branch. A singular branch still gives the first order, through its tangent plane.
+
+> **Lemma E₂β (branches at a real point) [P].** Let n = 4, let W be schön, and let ξ₀ ≠ 0 be a
+> real point of a component C′ along which C is generically reduced. Let B be a branch of the
+> curve ℙ(C′) at [ξ₀] with B ≠ B̄; if C′ is not real, every branch is of this kind.
+> * Let S be the cone over B, and T_B its tangent plane at ξ₀, spanned by ξ₀ and the tangent line
+>   of B. Let L_B be a 2 × 4 matrix with kernel T_B, and R_B := (row space of L_B) ∩ ℝ⁴.
+>
+> Then:
+> * **(a) First order.** Suppose R_B = ℝr_B and r_B vanishes on no ray. Then some cone σ with
+>   the sign condition for r_B has ξ₀ ∉ span σ, and S carries isolated contacts of C near the
+>   direction 2πiξ₀ with −Re ζ ∈ relint σ. So X × W has infinitely many exponential points,
+>   Zariski dense when Theorem Z_m applies. B may be singular.
+> * **(b) Second order.** If B is smooth, Lemmas E₂ρ and E₂τ hold with the local equations of the
+>   smooth cone germ S in place of those of C.
+>
+> So Lemma E₂′, for C′ smooth at ξ₀, extends to every branch. For n = 4, Lemma TC holds without
+> its reducedness hypothesis.
+
+*Proof.*
+1. **Contacts on S are isolated contacts of C.** A contact with −Re ζ ∈ relint σ has
+   Re ζ ∉ ℝξ₀, so it lies in S ∖ ℂξ₀.
+   * Near ξ₀ that set consists of smooth points of C′ off the other branches. Where
+     T_ζS ∩ span_ℂ σ = 0, the root of F(Vω + 2πiθ) = 0 at ζ is isolated, since C is reduced at
+     generic such ζ.
+   * The good contacts form an open subset of the totally real M_σ ∩ S, which is Zariski dense
+     in C′. So, as in step 2 of Lemma E₂′, they avoid the other components and the non-reduced
+     locus, and Theorems E_m and Z_m apply.
+2. **(b)** If B is smooth, S is a smooth surface germ at ξ₀, invariant under scaling, with local
+   equations g and dg(ξ₀) = L_B.
+   * For G = A·g, G̃(ζ) := 2πi·G(ζ/2πi) vanishes on S near 2πiξ₀.
+   * The second fundamental form of S at ξ₀ kills ξ₀. For a curve c in S through ξ₀ the surface
+     (λ, s) ↦ λc(s) lies in S, and its mixed derivative c′(0) is tangent.
+   * These are the only properties of F that the proofs of Lemmas E₂, E₂ρ and E₂τ use; Euler's
+     identity served for the second. Near 2πiξ₀, T_ζS is close to T_B, so the transversality
+     of step 1 holds.
+3. **(a)** If B is smooth, this is Theorem E₂(b) for S, with Lemma E₂X for r_B, and step 1.
+   Otherwise take a Puiseux parametrisation [ξ₀ + φ(t)] of B, with φ(t) = t^mτ + O(t^{m+1}) and
+   τ ∉ ℂξ₀.
+   * Steps 1–4 of Lemma E₂ for T_B, with Lemma E₂X, give θ = ξ₀ + εη and a point
+     h₁ = aξ₀ + bτ ∈ T_B of span_ℂ σ + 2πiη, with Re h₁ ∈ −relint σ and T_B ∩ span_ℂ σ = 0.
+     Since ξ₀ ∉ span σ, b ≠ 0.
+   * The dilations ε^{−1}(S − 2πiξ₀) near h₁ are m sheets, given by the m roots
+     t ≈ (εb/2πi)^{1/m}. Each is a graph over T_B, C¹-close to it on compact sets with b ≠ 0,
+     since the terms of φ beyond t^mτ contribute O(ε^{1/m}).
+   * So step 3 of Lemma TC runs on each sheet. The transversal intersection with
+     span_ℂ σ + 2πiη persists, with real part in −relint σ, and step 1 applies. ∎
+
+* **Type (T) for n = 4.** At a component whose real points are all singular on it, every branch
+  at every real point has B ≠ B̄: a real branch would carry smooth real points nearby. So such a
+  component is existence-good unless, at every real point, every branch has degenerate data:
+  * R_B = ℝr_B with r_B vanishing on a ray, and (q-deg) for (S, r_B) if B is smooth;
+  * or dim R_B = 2 (a real tangent line), and ν_I degenerate if B is smooth;
+  * or B singular with either of these first-order degeneracies.
+* **Not done.** The second order on a singular branch. There the next Puiseux term decides, and
+  the m roots of unity give m candidate directions.
+* `num/e2beta_check.py` (§5) checks (a) at an A₂ cusp with a non-real tangent line, where the
+  tangent cone is a double plane, so Lemma TC as stated does not apply.
+
 **What is left of D1 for surfaces** (ROADMAP M2 step 1(c)).
 * Components whose real points all lead, through the iteration, to complexified real subspaces:
   real-type data at first order, without being of real type.
@@ -1006,6 +1071,9 @@ when every component of C has real points and all of them are singular points of
   admissible cone, ξ₀ in the span of a cone of Trop(W), and degenerate contacts at the last level of
   the iteration, for X not in general position.
 * Non-reduced real components: §2c.
+* *Since then, for n = 4:* Lemmas E₂X, E₂ρ and E₂τ (§2a) and Lemma E₂β treat the first two
+  items branch by branch, up to second-order degeneracies and the second order on singular
+  branches.
 
 ### 2c. Non-reduced real components (Theorem E⁺₂, Corollaries Z⁺₂ and KS₂)
 
@@ -3427,6 +3495,20 @@ step and δ moves by ω̄ per step.
   to 3·10⁻⁵².
 * **Control.** At the other four cones, no contact of the branch with |τ| ≤ 0.01, near ξ₀ or
   near −ξ₀, has Re ω in the open orthant.
+
+**Lemma E₂β (`num/e2beta_check.py`, output `num/e2beta_check.out`).**
+* **Setting.** n = 4, ξ₀ = (1, 2, 1, 1), F₁ = (a·y)² + (ℓ·y)(b·y) and F₂ = (ℓ·y)(m·y) + Q₂(y),
+  with a, b, ℓ ⊥ ξ₀ complex and ξ₀ in the kernel of Q₂. So ∇F₁(ξ₀) = 0, and ℙ(C) has an A₂ cusp
+  at [ξ₀] (cubic coefficient −0.98 − 0.004i) with a non-real tangent line. The tangent cone of C
+  there is a double plane. W = C₁ × C₂ as in §5's other checks.
+* **First order.** Four cones satisfy the sign condition for r_B with ξ₀ ∉ span σ. Two of the
+  three whose first-order data are balanced are used.
+* **The sheets.** At θ = ξ₀ + εη, ε = 2⁻¹⁰, …, 2⁻²², the exact contacts near εω₁ are two, one per
+  sheet. Both have Re ω/ε → Re ω₁ in the open negative orthant, and they split like ε^{3/2}: the
+  ratio settles at 8.4979 and 3.7853.
+* **The points.** From the contact at ε = 2⁻¹⁰, with θ rounded to 2⁻¹⁶, Newton's method gives
+  exponential points for K = 6.6·10⁶, …, 6.6·10¹⁰. |w/K − ω₀| falls to 4·10⁻⁷ and 2·10⁻⁶, like
+  1/K at the end. Residuals are ≤ 2·10⁻⁵³ relative to K², and e^y lies on W to 10⁻⁵⁰.
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).

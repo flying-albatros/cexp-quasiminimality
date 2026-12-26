@@ -974,8 +974,12 @@ them.*
      degree argument. So for n = 4 every smooth real point of a component that is not real near
      it gives E_m charts with density, up to second-order degeneracies. The charts of §§3–4b,
      and Gallinaro's theorem, are needed only at components real near their real points.
-   * Unchanged for n = 4: degenerate contacts, (q-deg) and the singular sign-changing cones, (T),
-     the curvilinear items of (M), the real-type items, and the lower cones of a log resolution.
+   * *Since then [P]:* Lemma E₂β (`num/e2beta_check.py`): the same lemmas branch by branch at
+     real points singular on their component, and the first order at singular branches, whose
+     dilations are m sheets. So for n = 4 item 5 (T) is bad only through degenerate branch data.
+   * Unchanged for n = 4: degenerate contacts, (q-deg) and the singular sign-changing cones, the
+     second order at singular branches, the curvilinear items of (M), the real-type items, and
+     the lower cones of a log resolution.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
