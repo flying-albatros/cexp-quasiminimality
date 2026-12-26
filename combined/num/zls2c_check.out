@@ -1,0 +1,49 @@
+====================================================================================================
+Part A: spiralling corner chart, r3 = (1.2 + 0.8j), zeta = -r3 = (-1.2 - 0.8j), Lambda = 1
+one ray of sheets (0, K, 1, -2)
+       K   ReL1/logK   ReL2/ReL1       Im L2   |5L2-6L1|  law residual      resid   e^y in W
+     1e2   -0.625516     2.55394     17.2149     93.4202         0.227  6.22e-103  9.25e-100
+     1e3    -0.69882     2.07144     16.1692     86.1501        0.0343  6.54e-104  5.79e-100
+     1e4   -0.735613     1.85709      14.989     78.9626       0.00497  1.54e-104   3.85e-98
+     1e6   -0.778273     1.64521     12.3117     64.4634       9.61e-5  4.19e-106   2.86e-95
+     1e8   -0.805459     1.53663      9.3552     50.1724       1.64e-6  1.27e-108   1.26e-93
+    1e12   -0.841227     1.42497     2.98174     27.9537      3.73e-10   3.6e-111   2.58e-89
+    1e20   -0.881517      1.3338    -10.5956     65.4209       1.1e-17   6.4e-111   1.24e-81
+    1e30    -0.90856     1.28819    -28.1735     150.742      2.61e-27  2.91e-109   2.85e-71
+  Re L2/Re L1 -> 6/5, a rational limit (slowly: the corrections are O(log log K/log K)).
+  But 5 L2 - 6 L1 = (5 r3 - 6) L1 + 5B/e + O(u) = 4i L1 + const + O(u) diverges (law residual):
+  the points spiral (arg u2 = Im L2 -> -oo), and lie on no Puiseux branch through the corner,
+  on which 5 log u2 - 6 log u1 would converge.
+worst residual (X-equations, and e^y on W) = 2.85e-71
+====================================================================================================
+Part A, rank test in degree <= 2: 45 monomials in (y1..y4, s1..s4)
+  random points of X x W: rank 40 of 45; around the cut: 0.000226 | 5.1e-131
+  spiralling ray K = 40..276 (60 points): rank 40; around the cut: 1.65e-61 | 7.78e-142
+====================================================================================================
+Part B: the case (beta) example of ls2_check.py (k = 1), one fixed sheet (p3, p4) = (1, -1)
+  zeta at the corner g = -cc: l3/(3 l4) = (0.0170316 - 0.36983j) (Re > 0: the winding recedes slowly)
+       K     ReL/logK      |cc + g|       Im eta turns round -cc    resid/K   e^y in W
+     1e3    -0.648758      0.036557     0.393628      -0.062648    5.9e-70   1.13e-69
+     1e4      -0.7069      0.033812   -0.3709495       0.059038   1.44e-55   1.73e-67
+     1e5    -0.741885       0.03171     -1.14169        0.18171    1.9e-56    2.5e-66
+     1e6    -0.766262      0.030088    -1.909997        0.30399    2.3e-57   2.12e-65
+     1e8    -0.800009      0.028367    -3.434165        0.54656   5.11e-70   1.21e-63
+    1e10    -0.823121       0.02862    -4.974558        0.79173   3.75e-70   2.79e-61
+    1e12    -0.840096      0.029792    -6.564542         1.0448   8.34e-70   1.44e-59
+    1e16    -0.864491      0.030943    -9.771391         1.5552   1.35e-70   1.87e-55
+    1e20    -0.881724      0.035809    -13.00435         2.0697   2.75e-69   4.21e-51
+    1e25    -0.897338      0.040062    -17.07687         2.7179   1.67e-69   1.83e-46
+    1e30    -0.908868      0.047613    -21.24455         3.3812   2.48e-69   1.51e-42
+  The sheet carries a solution for every K >= 10^3, not only in its window: g winds round
+  the corner g = -cc of D (Im eta = Im log(cc + g) decreases linearly in log K), while u -> 0
+  at the log-scale rate. At integer K these are exponential points (last column).
+====================================================================================================
+Part B, rank tests on the one sheet (1, -1), degree <= 2
+  random points of X x W: rank 42 of 45; around the cut: 0.000319 | 2.08e-127
+  window K = 1000..17789 (60 points): rank 42; around the cut: 2.36e-62 | 1.88e-141
+  random points of X x W: rank 42 of 45; around the cut: 0.000319 | 2.08e-127
+  far beyond the window, K = 100000000..1778970085 (60 points): rank 42; around the cut: 1.53e-90 | 2.77e-141
+====================================================================================================
+One spiralling ray, and one drifting sheet followed far beyond its window, each have the
+full rank of X x W in degree <= 2: no quadric vanishes on their points unless it vanishes
+on X x W.

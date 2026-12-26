@@ -86,7 +86,13 @@
   applies this to the s = 2 boundary charts. Proposition Z_RO₂ proves density at RO₂ points by a
   vertex argument at exponentially small |u|, with Ax's theorem on the boundary curve.
   `num/zbc2_check.py` runs a rank test on the rigid example. Open: s = 1 with a rank-one rational
-  kernel.
+  kernel. *Since then:* at rational ξ₀ this is done on rays, except where one of the conditions
+  (ρ), (ρ_c) or (D-free) below fails.
+  Proposition Z_LS₂ covers case (α) and the real corner charts. Propositions Z_LS₂c and Z_LS₂β
+  cover the spiralling corner charts and the drifting sheets of case (β), through Lemma UF:
+  uniform finiteness of zeros over a definable family of windows of bounded log-length, with the
+  rotating phase as a parameter. `num/zls2_check.py` and `num/zls2c_check.py` run rank tests on
+  one ray or one window.
 * **(E) failing with dim R ≥ 2 (§2d) [P], new.** Lemma D2: the cone is then invariant under R_ℂ,
   and X′ = π(X) is ℂ^{n−r} or a hypersurface. Proposition D2_B: in the hypersurface case the problem
   is two curve products, with density. Theorem RO₂, the R-orbit chart: the contacts
@@ -2101,12 +2107,16 @@ p₁ + 𝔪ω. The "What is left" list below asked for two things.
   * So for n = 4 the proposition covers the real corner charts with t irrational at rational real
     points, which is the generic real case there, and case (α) when ξ₀ ∥ v_ρ.
 * **What it does not cover.**
-  * *Case (β).* The sheets drift (|δ_K| ≍ log K), so each sheet carries points only for K in a
+  * ~~*Case (β).* The sheets drift (|δ_K| ≍ log K), so each sheet carries points only for K in a
     window of bounded log-length. Uniform finiteness in ℝ_{an,exp} still makes G vanish on the
     curve of one long window. But that curve does not run into a point of D: γ moves along an
-    arc. So Lemma ND_P does not apply, and (ND) there is not shown.
-  * *Complex ζ.* LS₂c points spiral along a ray (arg u₁ ≍ log K). The ray curve is not definable,
-    and Lemma RR_K does not apply.
+    arc. So Lemma ND_P does not apply, and (ND) there is not shown.~~ *Since then:*
+    Proposition Z_LS₂β below, under (D-free). The windows further and further out turn the exact
+    identity of a constant character into an identity on D.
+  * ~~*Complex ζ.* LS₂c points spiral along a ray (arg u₁ ≍ log K). The ray curve is not
+    definable, and Lemma RR_K does not apply.~~ *Since then:* Proposition Z_LS₂c below. The
+    windows of the ray curve are definable once the rotating phase is a parameter (Lemma UF), and
+    a spiral lies on no Puiseux branch.
   * *Irrational ξ₀.* There are no rays.
   * *Degenerate data.* (ρ) failing in case (α), and t rational with (ρ_c) failing.
 * **Numerics** (`num/zls2_check.py`, output `num/zls2_check.out`).
@@ -2119,21 +2129,197 @@ p₁ + 𝔪ω. The "What is left" list below asked for two things.
     of this one ray (K = 40, …, 276), have rank 40. Random points of X × W also give rank 40: the
     five relations are Φ₁, Φ₂ and three quadrics of W. On the ray the 40th singular value is
     3.7·10⁻⁵⁸ and the 41st is 8.0·10⁻¹⁴².
+  * So no quadric vanishes on the points of one ray unless it vanishes on X × W. The singular
+    values along a ray decay geometrically, as for any one-parameter analytic family, which is
+    why 140 digits are needed.
   * *A precision fix.* The first version of the script kept 2πi and the coincidence value at the
     60 digits of the first table. That put e^y off W by about K·10⁻⁶¹, so at 140 digits the W
     relations held only to about 10⁻⁵⁸, and the 41st singular value was 1.9·10⁻¹¹⁷. With the
     constants recomputed at the working precision the relations hold to 10⁻¹³⁸. The rank (40) and
     the 40th singular value are unchanged.
-  * So no quadric vanishes on the points of one ray unless it vanishes on X × W. The singular
-    values along a ray decay geometrically, as for any one-parameter analytic family, which is
-    why 140 digits are needed.
+
+**Windows: spiralling corners and drifting sheets (Lemmas UF and RK, Propositions Z_LS₂c and
+Z_LS₂β).** Two of the gaps left by Proposition Z_LS₂ at a rational ξ₀ have the same cause. Lemma
+RR_K needs the ray curve to be definable on a half-line. A spiralling ray is definable only on
+pieces of bounded log-length, once its phase is taken as a parameter, and a drifting sheet
+carries points only on such a piece. A bound on the number of zeros that is uniform over a
+definable family of such pieces replaces the half-line.
+
+> **Lemma UF (windows) [P].** Let 𝒫 ⊆ ℝ^a, and for c ∈ 𝒫 let I_c ⊂ ℝ be an interval and
+> Γ_c: I_c → ℂ^N real-analytic. Suppose that {(c, t) : c ∈ 𝒫, t ∈ I_c} and the real and imaginary
+> parts of (c, t) ↦ Γ_c(t) are definable in ℝ_{an,exp}. Then for every polynomial G there is B
+> such that: if G∘Γ_c vanishes at more than B points of I_c, it vanishes on I_c.
+
+*Proof.* The set {(c, t) : t ∈ I_c, G(Γ_c(t)) = 0} is definable. By cell decomposition there is
+a B such that each of its fibres over 𝒫 is a union of at most B points and open intervals (van
+den Dries, *Tame topology and o-minimal structures*, Ch. 3). A fibre with more than B points
+contains an interval, and G∘Γ_c is real-analytic on I_c. ∎
+
+* **Unfolded phases.** Suppose Γ(K) = Γ̃(K, e^{iψ(K)}) for K ≥ K₁, where Γ̃ is definable on
+  [K₁, ∞) × S¹ and ψ is a definable real function with |ψ(K₀τ) − ψ(K₀)| ≤ C for τ ∈ [1, 2]. For
+  instance ψ = β log K + O(log log K) with β ≠ 0, for which e^{iψ} is not definable.
+  * On the window [K₀, 2K₀] put Γ_{K₀,φ}(τ) := Γ̃(K₀τ, φ·e^{i(ψ(K₀τ)−ψ(K₀))}) for τ ∈ [1, 2]
+    and (K₀, φ) ∈ [K₁, ∞) × S¹.
+  * This family is definable, since sin and cos are evaluated only on [−C, C]. The windows of Γ
+    are its members with φ = e^{iψ(K₀)}.
+* **Corollary UF (rays) [P].** Let Γ be the ray curve of a ray p₁ + 𝔪ω, with K = N𝔪, holomorphic
+  in 𝔪 on a sector and of the form above. If G vanishes at its exponential points at all large
+  integers 𝔪, then G vanishes on Γ.
+  * A window [K₀, 2K₀] with K₀ > N(B + 1) contains more than B of those integers. So G∘Γ vanishes
+    on every such window, hence on the sector.
+  * This replaces Lemma RR_K where the ray curve has a phase rotating like log K. Faster phases
+    e^{iβK^α} with 0 < α < 1 need windows of length K^{1−α} instead.
+
+> **Lemma RK (rank of the relation lattice) [P].** Let X ⊆ ℂⁿ be irreducible and free of
+> dimension n − 2, and W ⊆ (ℂ^×)ⁿ a free irreducible surface. Let 𝒟 ⊂ X × W be an analytic curve
+> germ with y − log s ∈ 2πi(p₁ + ℂω), where ω ∈ ℤⁿ ∖ 0, and with s non-constant on 𝒟. Put
+> M := {μ ∈ ω^⊥ ∩ ℤⁿ : s^μ is constant on 𝒟}. If M = 0, 𝒟 is Zariski dense in X × W. Otherwise
+> M has rank at least 2.
+
+*Proof.*
+* M is saturated: if s^{jμ} is constant, s^μ takes finitely many values, so it is constant. Let
+  k := rank M. If k = n − 1 ≥ 2 there is nothing to show, so let k ≤ n − 2.
+* Extend a basis μ₁, …, μ_k of M to a basis μ₁, …, μ_{n−1} of ω^⊥ ∩ ℤⁿ. On 𝒟,
+  e^{μ_j·y} = s^{μ_j}e^{2πiμ_j·p₁}. The n − 1 − k functions μ_j·y with j > k are ℚ-linearly
+  independent modulo constants. So Ax's theorem gives
+  tr.deg ℂ(μ_j·y, s^{μ_j})_{j>k} ≥ n − k.
+* These functions are regular on X × W, so the Zariski closure of 𝒟 has dimension ≥ n − k. For
+  k = 0 that is dim(X × W), and 𝒟 is Zariski dense.
+* For k ≥ 1 the closure lies in X_M × W_M. Here X_M ⊂ X is cut out by the k rational linear
+  forms μ_j·y (j ≤ k), which are constant on 𝒟, and W_M ⊂ W by the characters s^{μ_j}.
+  Freeness of X and of W makes both proper: dim X_M ≤ n − 3 and dim W_M ≤ 1. So n − k ≤ n − 2,
+  that is, k ≥ 2. ∎
+
+* So (ND) can fail on a ray curve only through two independent characters at once. The
+  y-projection of the curve then lies in X ∩ A for a rational affine subspace A of codimension k,
+  with excess dimension at least 1.
+
+> **Proposition Z_LS₂c (spiralling corner rays) [P].** Assume the setting of §3 with w* omitted,
+> X irreducible and W free, and let ξ₀ be rational with ω := Nξ₀ ∈ ℤⁿ primitive. Let P_c be a
+> regular corner of D at which Theorem LS₂c applies, and suppose ζ ∉ ℝ. Then the exponential
+> points of X × W are Zariski dense in X × W.
+
+*Proof.*
+1. **The ray curve.** Fix a sheet p₁ with q·p₁ = −j₀, and the branch m of step 4 of Theorem LS₂c.
+   As in step 1 of Proposition Z_LS₂, the solutions along p₁ + 𝔪ω, with K = N𝔪, form a ray
+   curve 𝒟, holomorphic in 𝔪 on a sector, with y − log s ∈ 2πi(p₁ + ℂω) on 𝒟.
+2. **Unfolding.** Let L⁰ = (L₁⁰, L₂⁰) be the prediction of steps 2–4 of Theorem LS₂c, with
+   L₂⁰ := −ζL₁⁰ − B/λ′, and write L = L⁰ + ℓ, so that ℓ = o(1) on 𝒟.
+   * L⁰ is definable in ℝ_{an,exp} as a function of K: L₁⁰ solves a fixed-point equation built
+     from log K and the logarithm of a polynomial in L₁⁰ whose argument converges.
+   * The arguments of u₁⁰ = e^{L₁⁰} and u₂⁰ = e^{L₂⁰} grow like log K. But the balance of row 1
+     involves only u₁^ku₂^{k′} = e^{kL₁+k′L₂}, and Im(kL₁⁰ + k′L₂⁰) = Im(ΛL₁⁰) − k′ Im(B/λ′)
+     converges. So one angle carries the rotation: ψ := Im L₂⁰ if k′ = 0, and ψ := Im L₁⁰/k′ if
+     k′ ≥ 1. Then (arg u₁⁰, arg u₂⁰) = (Θ/k, ψ), respectively (k′ψ, (Θ − kk′ψ)/k′), with
+     Θ := Im(kL₁⁰ + k′L₂⁰).
+   * Replace e^{iψ} by a free φ ∈ S¹ in u₁ and u₂. Then φ cancels in u₁^ku₂^{k′}, and enters only
+     the O(|u|) corrections. So the Rouché argument of Theorem LS₂c is uniform in φ, and gives a
+     unique solution ℓ(K, φ) near 0.
+   * As in Lemma RR_K, ℓ(K, φ) is definable on [K₁, ∞) × S¹. The equations are built from
+     polynomials in (K, log K, L), real powers of K, and restricted analytic functions: h and κ̂
+     near P_c, and exp, sin and cos on bounded sets.
+   * 𝒟 is its restriction to φ = e^{iψ(K)}, and ψ(K₀τ) − ψ(K₀) is bounded for τ ∈ [1, 2].
+3. **G vanishes on 𝒟**, by Corollary UF.
+4. **(NP).** Along 𝒟, Re L₁ and Re L₂ tend to −∞, by (CC), and L₂ = −ζL₁ + O(1).
+   * For integers a and b ≥ 1, bL₂ − aL₁ = −(bζ + a)L₁ + O(1), and bζ + a ≠ 0 because ζ ∉ ℝ.
+   * So b·log u₂ − a·log u₁ is unbounded along 𝒟, and it is not a constant plus a convergent
+     power series in u₁^{1/N}. Lemma ND_P(b) applies, whether or not the limit of
+     log|u₂|/log|u₁| is rational.
+5. Lemma ND_P gives (ND), and Lemma A_K makes 𝒟 Zariski dense, as in Corollary RD₂. ∎
+
+* 𝒟 is still not definable on a half-line, since arg u₂ (or arg u₁) grows like log K. Only its
+  windows are, after unfolding.
+* No condition of the kind (ρ_c) is needed: a spiral lies on no Puiseux branch.
+
+> **Proposition Z_LS₂β (drifting sheets) [P].** Assume the setting of §3 with w* omitted, X
+> irreducible and free, W free, and ξ₀ rational with ω := Nξ₀ ∈ ℤⁿ primitive. Assume case (β) of
+> Theorem LS₂ with its hypotheses, and:
+> * **(D-free)** the only characters s^μ with μ ∈ v_ρ^⊥ ∩ ℤⁿ that are constant on D are the
+>   powers of χ.
+>
+> Then the exponential points of X × W are Zariski dense in X × W.
+
+*Proof.*
+1. **Windows.** Along a ray of sheets p₁ + 𝔪ω with q·p₁ = −j₀, the offset δ = p₁ is fixed, with
+   K = N𝔪. Step 3 of Theorem LS₂ gives points there for the K at which r_K, which moves along a
+   line at speed |λ|/k in log K, lies in the disc where h_D is inverted.
+   * These K form a window. For the sheets that the drift uses, its log-length is bounded below,
+     so for |p₁| large it contains arbitrarily many integer multiples of N.
+   * On the window, γ stays in a fixed compact subset U of D̃° and u does not rotate. So, as in
+     Lemma RR_K, the window curves 𝒟_{p₁}, taken over real p₁ in the hyperplane q·p = −j₀, form
+     a definable family, holomorphic in 𝔪. On each, y − log s ∈ 2πi(p₁ + ℂω).
+   * By Lemma UF, G vanishes on 𝒟_{p₁} for every lattice sheet p₁ that the drift uses, once
+     |p₁| is large.
+2. If (ND) holds on one 𝒟_{p₁}, Lemma A_K ends the proof. Otherwise, for every such p₁, the
+   lattice M_{p₁} of Lemma RK (for the curve 𝒟_{p₁}) is non-zero, so it has rank at least 2.
+3. **A character almost orthogonal to q.** span_ℝ M_{p₁} has dimension at least 2, so it
+   contains a unit vector e ⊥ q, and the directions of its lattice vectors are dense in its unit
+   sphere. Choose μ_{p₁} ∈ M_{p₁} with |μ̂ − e| < 1/|p₁|, where μ̂ := μ_{p₁}/|μ_{p₁}|.
+4. **The identity along a window.** Write s = u^{v_ρ}h(u, γ) near D, with continuous branches.
+   * s^{μ_{p₁}} is constant on 𝒟_{p₁}, so (μ̂·v_ρ)L + μ̂·log h(u, γ) is constant along the window.
+   * Row 2 of §4 reads λL + h_D(γ) = −c″ − 2πiL₂′·p₁ + O(u) + O(|Z|²/K) there, with
+     |Z| = O(log K).
+   * Eliminating L, Ψ_μ̂(γ) := (μ̂ − (μ̂·v_ρ/λ)L₂′)·log h(0, γ) is constant along the arc that γ
+     traces in U, up to an error that tends to 0 as |p₁| → ∞.
+5. **The limit.** The arcs lie in U, and their images under h_D have length bounded below, by
+   |λ|/k times the log-length of the window, up to o(1). Along a subsequence, μ̂ → μ̂_∞ with
+   μ̂_∞ ⊥ q, and the arcs converge to a non-degenerate arc Γ ⊂ U. So Ψ_{μ̂_∞} is constant on Γ,
+   hence on D̃°.
+6. **Ax's theorem on D.** The complex linear form ℓ := μ̂_∞ − (μ̂_∞·v_ρ/λ)L₂′ vanishes on v_ρ, so
+   it is a form on the Lie algebra of the orbit O_ρ, and it is constant on log D.
+   * By (D-free), D lies in no coset of a proper subtorus of the coset {χ = w*} ∩ O_ρ. By Ax's
+     theorem the coordinates of log D in that coset are algebraically independent over ℂ. So
+     the only complex forms constant on log D are the multiples of q, and ℓ = cq.
+   * If μ̂_∞·v_ρ ≠ 0, then L₂′ ≡ (λ/(μ̂_∞·v_ρ))·μ̂_∞ modulo ℂq: on q^⊥, L₂′ is a complex multiple
+     of a real form. Then G = L₂′(q^⊥ ∩ ℤⁿ) lies in a real line, which contradicts the
+     cocompactness of G in case (β).
+   * If μ̂_∞·v_ρ = 0, then μ̂_∞ = cq. But μ̂_∞ is a unit vector orthogonal to q. ∎
+
+*Remarks.*
+* **Why the limit is needed.** One window is a piece of curve of bounded log-length, and it does
+  not run into a point of W̄: γ moves along an arc of D. So Lemma ND_P says nothing about one
+  window. The drift supplies windows ever further out, along which the exact identity of step 4
+  becomes an identity on D. Lemma RK keeps the characters away from the direction of q, where
+  the limit would say nothing.
+* **(D-free)** fails only if D lies in a coset of a subtorus of codimension 2 in O_ρ. For n = 4
+  that means that D is itself a coset of a 1-dimensional subtorus.
+* **Sheets beyond their windows.** The window curve of a sheet continues analytically in K. In
+  the example below the continuation exists up to K = 10³⁰, and its point of D winds round a
+  corner of D. So there the sheet carries exponential points far beyond its window, which
+  Theorem LS₂(β) does not claim. The proof does not use this.
+* **A good corner when D·D > 0.** Applying L₂′ to the balancing identity of Corollary BC gives
+  Σ_j m_jλ′_j = −(D·D)λ, with λ′_j := L₂′·v_{ρ_j} over the corners. If D·D > 0, some corner has
+  Re(λ′_j/λ) < 0, that is, Re ζ_j < 0. If moreover χ ≢ w* on the curve through that corner
+  (k′ = 0), then Λ = k and (CC) holds there. So Theorem LS₂c applies there under (ν), with every
+  sheet and no disc hypothesis, and Proposition Z_LS₂c or Z_LS₂(b) gives density.
+* **Numerics** (`num/zls2c_check.py`, output `num/zls2c_check.out`).
+  * *Spiral (Part A).* The example of `num/zls2_check.py`, with r = (0, 0, 1.2 + 0.8i, −1).
+    * So ζ = −1.2 − 0.8i, Λ = 1, and (CC) holds. On the ray of sheets (0, K, 1, −2) the points
+      exist for K = 10² … 10³⁰. The normalised X-equations hold to 10⁻¹⁰², and e^y lies on W
+      to 3·10⁻⁷¹.
+    * Re L₂/Re L₁ tends (slowly) to the rational number 6/5. But 5L₂ − 6L₁ = 4iL₁ + const + O(u),
+      with the O(u) term 3·10⁻²⁷ at K = 10³⁰. So it diverges, and arg u₂ = Im L₂ tends to −∞.
+    * At 140 digits, the 45 monomials of degree ≤ 2 in (y, s) have rank 40 at 60 points of this
+      one ray (K = 40, …, 276), as at random points of X × W. The cut is 1.7·10⁻⁶¹ | 7.8·10⁻¹⁴².
+  * *Drifting sheet (Part B).* The case (β) example of `num/ls2_check.py`, k = 1, sheet
+    (p₃, p₄) = (1, −1). Theorem LS₂(β) uses this sheet for K in a window near 10³ … 10⁵.
+    * Continued by Newton in small steps of log K, the solution exists for every K up to 10³⁰,
+      with log|u|/log K → −1. Its point g of D winds round the corner g = −cc, 3.4 times by
+      K = 10³⁰, with |cc + g| between 0.028 and 0.048. At that corner ζ = l₃/(3l₄) has real
+      part 0.017 > 0, so the winding slowly recedes from it.
+    * At integer K these are exponential points, to 10⁻⁴² at K = 10³⁰.
+    * Rank tests at 140 digits, degree ≤ 2: 60 points of the window (K = 1000, …, 17789) and 60
+      points far beyond it (K ≈ 10⁸ … 1.8·10⁹) both have rank 42, as random points of X × W
+      do. The cuts are 2.4·10⁻⁶² | 1.9·10⁻¹⁴¹ and 1.5·10⁻⁹⁰ | 2.8·10⁻¹⁴¹.
+  * So no quadric vanishes on the points of one spiralling ray, or of one window of one drifting
+    sheet, unless it vanishes on X × W.
 
 **What is left of density at the boundary charts** (ROADMAP M2 step 4).
 * **s = 1 with a rank-one rational kernel.** This is every s = 1 case when n = 4: the points of
   Theorems LS₂(α), (β) and LS₂c. *Since then:* Proposition Z_LS₂ above gives density on rays at
-  rational ξ₀, in case (α) under (ρ), and at real corner charts when t ∉ ℚ or under (ρ_c). What
-  follows is the original analysis; it still applies to case (β), to complex ζ and to irrational
-  ξ₀.
+  rational ξ₀, in case (α) under (ρ), and at real corner charts when t ∉ ℚ or under (ρ_c).
+  Propositions Z_LS₂c and Z_LS₂β add the corner charts with ζ ∉ ℝ and case (β) under (D-free),
+  at rational ξ₀. What follows is the original analysis; it still applies at irrational ξ₀.
   * Only rays of sheets are available, at log scale in u.
   * A ray curve projects to a curve in W. So a two-variable form of Lemma RR is needed, together
     with a relation-lattice condition of the kind (OP3) of `CURVE_FIBRES.md` §7i.
@@ -2277,4 +2463,7 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   proved at the s = 2 boundary charts through a lattice plane of sheets (Lemma PL, Theorem Z_BC₂),
   and at RO₂ points through the boundary curve (Proposition Z_RO₂). Open for s = 1 when the
   rational kernel has rank one (all s = 1 points for n = 4), where only rays of sheets are
-  available, and for LS₂c planes, whose sheets spiral.
+  available, and for LS₂c planes, whose sheets spiral. *Since then (§4d):* at rational ξ₀, rays
+  give density in case (α) under (ρ), at real corner charts with t ∉ ℚ or (ρ_c), at corner charts
+  with ζ ∉ ℝ, and in case (β) under (D-free) (Propositions Z_LS₂, Z_LS₂c and Z_LS₂β). Open:
+  irrational ξ₀, and those conditions when they fail.
