@@ -755,9 +755,12 @@ the case where X has real directions at infinity.
   * Open in general: families in which these conditions fail identically.
 * **D6. Density at degenerate charts.** This covers:
   * aligned resonances (the failures of Theorem ZR) in rank ≥ 2;
-  * K-adic rays failing (ND);
+  * K-adic rays failing (ND). For free V, `CURVE_FIBRES.md` §7i (Theorem ND) reduces this to a
+    genericity condition (OP3) on lattices of relations and one non-vanishing (Q). Left: their
+    failures, and the LS_V′ (iii)/(iv) charts;
   * Rouché charts at initial components of multiplicity ≥ 2 (`CURVE_FIBRES.md` §7f);
-  * E⁺_V points, LS₂-type points and FK_V points;
+  * E⁺_V points (which need a log-polynomial version of the products' ray lemma, `CURVE_FIBRES.md`
+    §7i), LS₂-type points and FK_V points;
   * non-reduced top forms.
 
 ### 7.1 Route A: the steps
@@ -830,7 +833,21 @@ it would be a new EAC theorem by itself.
      * *Left:* the higher-order cancellation (the first-order balance vanishes at the lattice
        point, for instance 𝔩_lin = 0 and S₁ = 𝔩₀). Its next order needs the polynomial structure
        of the target at that order.
-  4. **Density** at E⁺_V points and along rays failing (ND).
+  4. **Density at E⁺_V points and along rays failing (ND).** *Done along rays, under two stated
+     conditions [P]; open at E⁺_V points* (`CURVE_FIBRES.md` §7i).
+     * Theorem ND: for free V, (ND) holds on a Zariski-dense set of rays of every offset-periodic
+       chart (EK at rational linear factors, KZ′, LS_V (i)/(ii), KC_q).
+     * It needs (OP3), that the lattice of relations is generically constant in the offset, and
+       (Q), that s^q varies along the rays (S₁ ≠ 0 suffices).
+     * The proof: Ax's theorem bounds each ray curve's closure below, the offsets fill the
+       relations' values, and freeness forbids the resulting coset.
+     * *Left:*
+       * failures of (OP3) (countably many rational coincidences) and of (Q) (a weakly special
+         degeneracy);
+       * the LS_V′ (iii)/(iv) charts;
+       * E⁺_V points. Their rays carry a rotating phase, so Lemma RR_K does not apply. The
+         products' resultant proof (L = log u as an independent variable) needs a log-polynomial
+         version for non-products, which is not written.
   5. **State the assembled theorem** (EAC with density for dim π₁(V) ≥ n − 1 at K-generic
      parameters) and check its case analysis end to end.
 

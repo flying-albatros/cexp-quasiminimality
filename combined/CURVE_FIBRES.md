@@ -96,7 +96,15 @@ the ROADMAP's chart-completeness list.
 * **Density along rays (§7e) [P].** At rational directions, a K-adic ray lemma (Lemma RR_K, by
   o-minimality of ℝ_{an,exp}) and Ax's theorem (Lemma A_K) give density whenever some ray
   satisfies a non-degeneracy condition (ND). Theorem ZI_KK extends to e ≥ 2.
-* **Not claimed.** Density at rays failing (ND) and at E⁺_V points; the degenerate leftovers of
+* **Density without (ND) (§7i) [P], new.**
+  * Theorem ND: for free V, (ND) holds on a Zariski-dense set of rays of every offset-periodic
+    chart, under a genericity condition (OP3) on the lattices of relations and one first-order
+    non-vanishing (Q). The proof uses Ax's theorem, a dimension count and freeness.
+  * This gives density at the aligned resonances (Corollary DR).
+  * Density at E⁺_V points is reduced to a log-polynomial version of the products' ray lemma,
+    which is not proved.
+* **Not claimed.** Density where (OP3) or (Q) fails, at the charts of LS_V′ (iii)/(iv), and at E⁺_V
+  points; the degenerate leftovers of
   (R°); V failing (TR°) for every admissible system, or in case (NF) (§7f); Rouché charts and
   multiple roots for V failing (CI′) (§7g); density at initial components of multiplicity ≥ 2. Nothing here is machine-checked, and it needs an
   independent check.
@@ -970,8 +978,9 @@ convergent expansion Σ C_{ρ,b}𝔪^ρ(log 𝔪)^b, whose leading term would do
   O(log K/K) from the y-dependence of the fibre, and the X-equation's 1/K term.
 * For example, at a rational factor S = q·y one has q ∈ r^⊥ ∩ a^⊥, and
   s^q = e^{w*}e^{σ_X}(1 + …) with σ_X ≍ S₁/K. So s^q is non-constant as soon as S₁ ≠ 0.
-* So (ND) is a finite list of non-vanishing conditions on first-order coefficients, which holds
-  for generic data. I do not prove it in general.
+* As stated, (ND) is a condition on every ray and every μ. §7i (Theorem ND) derives it, on a
+  Zariski-dense set of rays and for free V, from two conditions: the genericity condition (OP3)
+  and the single non-vanishing (Q) (S₁ ≠ 0 suffices).
 * The products' Lemma A needed only freeness of W, because there s(𝔪) runs along W itself.
 
 **What this gives.** Together with Corollary ZC, density holds for curve fibres in the following
@@ -1592,6 +1601,159 @@ y′ is determined by λ through a contraction.
   is a contraction. Theorem R is a path argument on Trop(𝒞) ∩ q^⊥ that uses deg div F̄ = 0 on the
   vertex curves.
 
+## 7i. Density without (ND), and at E⁺_V points
+
+Corollary RD_K (§7e) gives density along a ray that satisfies (ND), an infinite list of
+conditions. Here (ND) is derived, on a Zariski-dense set of rays, for every free V and every chart
+whose leading position depends on the offset only through a residue class. These are all the
+charts at the aligned resonances (rational linear factors S = q·y). Two conditions remain: a
+genericity condition (OP3) on the lattices of relations, and one first-order non-vanishing (Q).
+For E⁺_V points the same argument would apply, given a version of the ray lemma that §7i
+describes but does not prove.
+
+**Rays and offsets.**
+* Let r ∈ ℤⁿ be primitive. The *offset* of a lattice point p is its class p₁ ∈ ℤⁿ/ℤr. Offsets
+  form a lattice in the transversal space T := ℝⁿ/ℝr, which is Zariski dense in T ⊗ ℂ.
+* A *residue class* C is a coset of a sublattice of finite index in ℤⁿ/ℤr.
+* For a lattice point p₁ + 𝔪r, write s = K^a t along the chart, as in §7e. Let 𝒟_{p₁} ⊆ V be
+  the K-adic ray curve, so y − log s ∈ 2πi(p₁ + ℂr) on 𝒟_{p₁}.
+* Let Λ(p₁) be the lattice of μ ∈ r^⊥ ∩ ℤⁿ with s^μ constant on 𝒟_{p₁}, and ρ(p₁) its rank. It is
+  saturated, since 𝒟_{p₁} is connected. So (ND) on 𝒟_{p₁} means Λ(p₁) = 0.
+* If μ ∈ Λ(p₁), then μ·a = 0 (otherwise K^{μ·a} varies), and μ·y = 2πiμ·p₁ + log s^μ is constant on
+  𝒟_{p₁}.
+
+**Offset-periodic charts.** A chart at the rational direction r is *offset-periodic* if:
+* **(OP1)** It produces a K-adic ray curve 𝒟_{p₁} for every offset p₁ in some residue class C.
+  This holds when the chart covers every lattice point with |δ| ≤ r for every r, once K ≥ K₁(r).
+* **(OP2)** Along 𝒟_{p₁}, log t has a convergent expansion in the scales of the chart (powers of
+  K^{−1/N}, log K and log log K), with these properties:
+  * its leading term log t_∞ depends affinely on p₁, and t_∞^μ depends only on C for μ ∈ r^⊥;
+  * its other coefficients are algebraic functions of p₁ on C.
+* These hold for:
+  * Corollary EK and K_SV at a rational linear factor S = q·y. Here ℓ ∝ q, so t_∞ = t₀λ(ℓ·δ)^w
+    with λ ∝ e^{−2πi(q·p₁)/(q·w)}. It depends on q·p₁ modulo q·w, and log t_∞ is affine in q·p₁.
+  * Theorem KZ′, where t_∞ = t_z.
+  * Theorem LS_V cases (i) and (ii), and Lemma KC_q with A = B = 0, where the leading value of Λ̂
+    is a constant.
+* In each case the higher coefficients come from solving the scaled system order by order (or,
+  for KZ′, from the roots of the edge polynomial). The data are polynomial in
+  Z = 2πiδ + a·log K + log t, because the coefficients c_{j,α}(Kζ₀ + Z) and the X-equation are.
+  So the coefficients are algebraic in p₁.
+* They do not hold for cases (iii) and (iv) of Theorem LS_V′. There the leading position e^{u_j}
+  or (−c_E/C(δ′))^{1/k} moves continuously with the offset.
+
+* Let Λ_gen be the lattice of μ ∈ r^⊥ ∩ a^⊥ ∩ ℤⁿ that annihilate every non-leading coefficient
+  of log t identically in p₁. Let Λ₁ ⊇ Λ_gen be the lattice cut out by the coefficients that do
+  not depend on p₁. Then Λ_gen ⊆ Λ(p₁) ⊆ Λ₁ for every p₁.
+* Two further conditions are used.
+  * **(OP3)** Λ(p₁) is the same lattice Λ for all p₁ in a Zariski-dense subset P′ ⊆ C. This holds
+    when Λ₁ = Λ_gen, and then Λ = Λ_gen.
+  * **(Q)** For a rational linear factor S = q·y: s^q is non-constant on 𝒟_{p₁} for p₁ ∈ P′. Since
+    s^q = e^{q·y} = e^{w* + σ_X} on the chart, this says that σ_X is not identically 0 along the
+    ray. It holds as soon as S₁ ≠ 0, the first-order coefficient of Theorem LS_V. (For E⁺_V rays,
+    (Q) would not be needed; see the paragraph on E⁺_V points below.)
+
+> **Theorem ND (non-degeneracy of rays) [P].** Let V be free and irreducible, with curve fibres.
+> Let an offset-periodic chart at a rational direction r be given on a residue class C, and assume
+> (OP3) and (Q). Then Λ = 0: (ND) holds on 𝒟_{p₁} for every p₁ ∈ P′.
+
+*Proof.*
+1. **The constants.** For μ ∈ Λ, the constant value of s^μ on 𝒟_{p₁} is c_μ := t_∞^μ, which by
+   (OP2) depends only on C.
+   * μ·y is constant on 𝒟_{p₁}, with value c′_μ(p₁) := 2πiμ·p₁ + μ·log t_∞.
+   * log t_∞ depends on p₁ only through q·p₁. For Corollary EK this is the dependence through
+     λ(ℓ·δ); for KZ′ and LS_V it is the branch of log s_q that absorbs q·p₁.
+   * So c′ is affine in p₁, with linear part μ ↦ 2πi(μ − φ(μ)q) for a linear form φ with
+     φ(q) = 1.
+2. **q ∉ Λ ⊗ ℚ.** By (Q), q ∉ Λ, and Λ is saturated.
+3. **Ax.** Fix k with r_k ≠ 0. On 𝒟_{p₁}, f_j := r_k y_j − r_j y_k (j ≠ k) equals r_k log s_j −
+   r_j log s_k plus a constant.
+   * The ℚ-relations among the f_j modulo constants are exactly the μ ∈ Λ. So, modulo constants,
+     the f_j span a space of dimension n − 1 − ρ, where ρ := rank Λ.
+   * Ax's theorem (*On Schanuel's conjectures*, Thm 3) gives tr.deg ℂ(f_j, e^{f_j}) ≥ n − ρ. So
+     the Zariski closure Z_{p₁} of 𝒟_{p₁} has dimension ≥ n − ρ.
+   * Z_{p₁} lies in {s^μ = c_μ, μ·y = c′_μ(p₁) : μ ∈ Λ}.
+4. **Dimension count.** Suppose ρ ≥ 1, and let μ₁, …, μ_ρ be a basis of Λ.
+   * By steps 1–2 the affine map p₁ ↦ (c′_{μ_i}(p₁))_i has a linear part onto ℂ^ρ. So the points
+     c′(p₁), p₁ ∈ P′, are Zariski dense in ℂ^ρ.
+   * Let Z̄ be the Zariski closure of ⋃_{p₁∈P′} Z_{p₁}. Choose a component Z̄₀ whose members Z_{p₁}
+     have Zariski-dense values c′(p₁). This is possible because a finite union of non-dense sets is
+     not dense.
+   * Consider Π := (μ_i·y)_i on Z̄₀. Its image is Zariski dense in ℂ^ρ. By upper semicontinuity of
+     fibre dimension, every fibre has dimension ≥ n − ρ, since the dense family Z_{p₁} lies in
+     fibres. So dim Z̄₀ ≥ n, and Z̄₀ = V.
+   * But Z̄₀ ⊆ {s^{μ_i} = c_{μ_i}}. So V lies in a coset of a proper subtorus, against freeness.
+     Hence ρ = 0. ∎
+
+*When (Q) or (OP3) fails.*
+* **(Q) fails** when σ_X vanishes identically along the rays. Then the ray curves lie in
+  V ∩ {q·y = w*, s^q = e^{w*}}, and the dimension count of step 4 shows that this intersection has
+  a component of dimension n − 1, while the expected dimension is n − 2.
+  * This is a weakly special degeneracy: the exponential condition for the q-coordinate holds
+    identically on a hypersurface of V.
+  * The chart's points then lie in that component, and density has to come from other charts.
+* **(OP3) fails** only if Λ₁ ≠ Λ_gen and almost every offset has a multiplicative relation of its
+  own: a non-zero μ ∈ Λ₁, not in Λ_gen, that annihilates the offset-dependent coefficients at that
+  offset.
+  * For each μ the offsets where this happens form a proper algebraic subset, so failure needs a
+    countable family of rational coincidences among the expansion coefficients.
+  * I do not know an example, and I do not prove (OP3) in general.
+
+> **Corollary DR (density at the aligned resonances) [P].** Let V be free and irreducible with
+> curve fibres. If some rational direction carries an offset-periodic chart satisfying (OP3) and
+> (Q), the exponential points of V are Zariski dense in V. In particular this holds:
+> * at every rational direction ξ₀ ∈ q^⊥ of a rational linear factor S = q·y where Corollary EK
+>   or K_SV, Theorem KZ′, Theorem LS_V (i)/(ii) or Lemma KC_q (A = B = 0) applies;
+> * hence in the residual case (R), under (OP3) and (Q), except at directions where only charts
+>   of types (iii) and (iv) of Theorem LS_V′ occur.
+
+*Proof.* Theorem ND gives a ray with (ND). Lemma RR_K puts G on its ray curve, and Lemma A_K makes
+that curve Zariski dense. (Corollary RD_K.) ∎
+
+**E⁺_V points: what is missing.**
+* The points of Proposition E⁺_V lie over every lattice point of an open cone Γ′ (as in step 4 of
+  Theorem E⁺, `CHART_COMPLETENESS.md` §2.5). Along a ray p₁ + 𝔪ω in Γ′, the end coordinate is
+  u = e^{2πit}, with t = t₀(p) + K^{θ*}σ.
+  * Its modulus tends to 0 like e^{−cK^{θ*}}.
+  * Its phase e^{2πi Re t} rotates, because Re t grows linearly in 𝔪.
+  * So, as a function of real 𝔪, the ray curve is not definable in ℝ_{an,exp}, and Lemma RR_K does
+    not apply.
+* Parametrising by u does not cure this by itself. The logarithm L_𝔪 = 2πit_𝔪 of u_𝔪 that the
+  exponential points use changes branch with 𝔪. So these points do not lie on one curve
+  u ↦ (y(u), s(u)) with a fixed branch of log u.
+* For products, Lemma RR of `DENSITY_CURVE.md` treats L = log u as an independent variable. It uses
+  that the X-equation is polynomial in (𝔪, L), with coefficients meromorphic in u, and eliminates 𝔪
+  by a resultant.
+* For a non-product, the fibre's end coordinate τ enters y through E·log τ ≈ E(a′·log K + log τ̂).
+  So the system is polynomial in 𝔪, L and log 𝔪, with coefficients analytic in u.
+* A version of Lemma RR for such log-polynomial systems would give density at E⁺_V points by the
+  argument of Theorem ND. There (Q) is not needed: for μ ∈ ω^⊥ ∩ v^⊥, μ·y = 2πiμ·p₁ + const on the
+  ray, so c′_μ has linear part 2πiμ. This version is not written here.
+
+*Remarks.*
+* **Why freeness enters.** Theorem ND is the non-product replacement for the freeness of W in
+  Lemma A of `DENSITY_CURVE.md`.
+  * For a product, the s-projection of a ray curve runs along the free curve W, so (ND) is
+    automatic.
+  * For a non-product, each ray curve runs along varying fibres, and only the whole family of
+    rays sees that V is free.
+* **What changed at the aligned resonances.** RD_K needed (ND), an infinite list of conditions
+  (one for each ray and each μ), and §7a flagged the rational linear factors as an aligned
+  resonance. Corollary DR reduces this to (Q), a single first-order non-vanishing (S₁ ≠ 0 suffices),
+  and (OP3), a genericity condition on lattices.
+* **What §7i leaves.**
+  * Charts of types (iii) and (iv) of Theorem LS_V′, where the leading position moves with the
+    offset, so (OP2) fails.
+  * The weakly special degeneracy where (Q) fails, and failures of (OP3).
+  * Density at E⁺_V points. It needs the log-polynomial version of Lemma RR described above,
+    together with the analogue of (OP3).
+  * Density at Rouché charts of multiplicity ≥ 2 and at the non-degenerate charts of §7g is
+    covered only where those sections say so.
+* **Status.** [P]. Theorem ND uses Ax's theorem, a dimension count with upper semicontinuity of
+  fibre dimension, and freeness. (OP3) and (Q) are hypotheses, with their failure modes described
+  above. No new numerical check: the input of step 2 (σ_X non-constant along the rays, so s^q varies) is visible in
+  Example B, where K|y₁ + κ| stays at 0.0431.
+
 ## 8. Numerical checks
 
 Scripts in `num/`, each with its `.out`: `curve_fibres_check.py` (Examples A, B: edge charts),
@@ -1824,9 +1986,14 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
     the skeleton (§7f, remark after Theorem TR°).
   * For V failing (CI′): Rouché charts and charts at multiple roots, where the sheets of the
     window must be assigned to components (§7g).
-  * Zariski density where every ray fails (ND), and at E⁺_V points.
+  * Zariski density.
     * Irrational directions are done (Theorem ZI_KK, Corollary ZC).
-    * Rational directions are done for rays satisfying (ND) (Corollary RD_K, §7e).
+    * Rational directions are done for rays satisfying (ND) (Corollary RD_K, §7e). By Theorem ND
+      (§7i), for free V, (ND) holds on most rays of every offset-periodic chart under (OP3) and
+      (Q). So the aligned resonances are done under these conditions (Corollary DR).
+    * Left: failures of (OP3) or of (Q) (a weakly special degeneracy); the charts of LS_V′
+      (iii)/(iv), whose leading position moves with the offset; and E⁺_V points, which need a
+      log-polynomial version of the products' ray lemma (§7i).
 * **Fibres of dimension e ≥ 2.** See §7b: Theorem KC_e covers transverse crossings for real X.
   Left there: non-transverse crossings away from 0, the failure of Lemma X_e's recession
   conditions (i) and (ii), and complex X outside the dense case of Corollary EK_e(2).
