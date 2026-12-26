@@ -246,7 +246,9 @@ chart, hence on V. ∎
 * r ≥ 2, case A: Theorem RO₂ at a ray of Trop(W) in R with a horizontal boundary curve. Lemma RO
   gives the root when c̃ is affine with a ∉ ℝ², and Proposition Z_RO₂ gives density at rational
   ξ₀.
-* Left: c̃ constant along the orbits, non-affine c̃ without a root, vertical boundary curves,
+* Left: c̃ constant along the orbits (for C′ = R_ℂ, as for n = 4, Lemma D2₀ and Proposition D2₀⁺
+  settle existence: no points if e^{−b₀} ∉ W′, infinitely many if e^{−b₀} ∈ W′, up to degenerate
+  cases), non-affine c̃ without a root, vertical boundary curves,
   hyperplane fibres in case B, and r = 1 density at ramified end-type rays with Re γ₀ ≠ 0
   (degenerate E_m contacts).
 
@@ -310,7 +312,8 @@ only if every component of C is bad. A component is bad only through one of thes
    ramified without a log-Puiseux expansion (Propositions Z_CYL and Z_CYL′ cover the rest); and
    for r ≥ 2: c̃ constant along the R-orbits (the two-scale core; when C′ = R_ℂ, as for all
    n = 4, Lemma D2₀ shows that C′ then carries no exponential points unless e^{−b₀} ∈ W′, so the
-   other components of C must give them),
+   other components of C must give them; and if e^{−b₀} ∈ W′, Proposition D2₀⁺ gives infinitely
+   many, away from its degenerate cases; so for n = 4 only those cases are left),
    non-affine c̃ without a root, vertical boundary curves, hyperplane fibres.
 8. ~~**W not schön**, wherever a row uses regular ends~~. *Since then (Lemma NS):* only E_m-type
    contacts whose direction is forced onto a lower-dimensional cone of a log resolution of W.

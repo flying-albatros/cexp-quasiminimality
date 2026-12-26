@@ -788,7 +788,9 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     orbit.
   * Open: first-order data constant along the orbits (the genuinely two-scale case), non-affine
     data without a root, and dim W ≥ 3. When C′ = R_ℂ, as for all n = 4, Lemma D2₀ shows that a
-    component with constant data has no exponential points unless e^{−b₀} ∈ W′. Density at RO₂
+    component with constant data has no exponential points unless e^{−b₀} ∈ W′, and then
+    Proposition D2₀⁺ gives infinitely many, through an exponential polynomial along a complex
+    curve of X. Density at RO₂
     points is Proposition Z_RO₂; for r = 1 it is Propositions Z_CYL and Z_CYL′.
 * **D3. Rational coincidences with omitted values.**
   * Log-scale charts exist for curves (LS⁺, LS_S), for surfaces (LS₂, LS₂c, BC₂) and for curve
@@ -938,7 +940,8 @@ them.*
    C_X has a good chart.
    * *First test: products with n = 4.* There the imaginary-regime residue is smallest. Case (α)
      of Lemma HD never occurs; D2 components with dim R ≥ 2 are rational planes (Lemma D2), where
-     Lemma D2₀ applies; and constant boundary data need flat stars of Trop(W).
+     Lemma D2₀ and Proposition D2₀⁺ settle the two-scale core; (ν⁺) holds off special directions
+     (Lemma NC); and constant boundary data need flat stars of Trop(W).
    * Run through `ASSEMBLY_E2.md` §3 for n = 4. Either show that a free rotund X × W cannot be bad
      at every component, or write one down that is: that would be the first candidate shape of a
      counterexample.

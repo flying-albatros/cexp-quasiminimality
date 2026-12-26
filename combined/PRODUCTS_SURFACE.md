@@ -1338,17 +1338,76 @@ leave no freedom at all.
   finitely many directions where C′ meets other components or C is singular, C′ carries no
   exponential points at all, unless e^{−b₀} ∈ W′. A V in this part of the residue has its points
   near the other components of C, which exist when C is generically reduced.
-* **If e^{−b₀} ∈ W′.** The quotient condition then holds at order 0. At order 1/K, the term
+* ~~**If e^{−b₀} ∈ W′.** The quotient condition then holds at order 0. At order 1/K, the term
   −b₁(ζ)/K of y′ must be tangent to log W′ at −b₀, which fixes finitely many directions ζ for
   generic data. In such a direction the fibre condition is a curve problem in a fixed direction,
-  which generically has no solutions either. Not pursued.
+  which generically has no solutions either. Not pursued.~~ *Correction:* this looked only at
+  real directions ζ. The tangency condition defines a complex curve Σ of points, asymptotic to a
+  complex line, and on Σ the fibre condition is an exponential polynomial in one complex
+  variable, which has infinitely many zeros (Proposition D2₀⁺ below).
+
+> **Proposition D2₀⁺ (the two-scale core when e^{−b₀} ∈ W′) [P].** In the setting of Lemma D2₀
+> with b ≡ b₀, suppose w′₀ := e^{−b₀} lies on W′. Assume:
+> * W′ is smooth at w′₀. Let n be a non-zero linear form on ℂ² that vanishes on the tangent line
+>   of log W′ at −b₀.
+> * On X near C′, y′ = −b₀ + β₁(z) + O(|z|^{−2}), with β₁ homogeneous of degree −1 (the next term
+>   in the proof of Lemma D2₀(a)). The function ⟨n, β₁⟩ on R_ℂ has a simple zero direction ζ₁, and
+>   [ζ₁] is a direction at which C is smooth and equal to C′.
+> * Near w′₀, W = {(s′, s_R) : s′ ∈ W′, G(s′, s_R) = 0}, with G holomorphic in s′ and a Laurent
+>   polynomial in s_R. The numbers λ·ζ₁, for λ in the support of G(w′₀, ·), are not all equal.
+>   This holds when the fibre over w′₀ is a free curve.
+>
+> Then X × W has infinitely many exponential points y, with y′ → −b₀ and y/|y| tending to a
+> direction in the complex line ℂζ₁.
+
+*Proof.*
+1. **The curve Σ.** Let ψ be a local equation of log W′ at −b₀ with dψ = n, and complete ζ₁ to a
+   basis ζ₁, ζ₂ of R_ℂ. On z = wζ₁ + tζ₂, homogeneity gives
+   ψ(y′) = w^{−2}(At + B + O((1 + |t|²)/|w|)), with A := ∂_{ζ₂}⟨n, β₁⟩(ζ₁) ≠ 0, since the zero is
+   simple, and B a constant (from the next term of y′ and the curvature of log W′).
+   * By the implicit function theorem, ψ = 0 has a solution t(w) = t₀ + O(1/|w|), t₀ := −B/A,
+     holomorphic for |w| ≥ R.
+   * So the points y(w) := (y′(z(w)), z(w)) of X, with z(w) := wζ₁ + t(w)ζ₂, satisfy
+     e^{y′(w)} ∈ W′, and e^{y′(w)} → w′₀.
+2. **The fibre condition.** F(w) := G(e^{y′(w)}, e^{z(w)}) = Σ_λ c_λ(w)e^{λ·z(w)}, with
+   c_λ(w) = c_λ⁰ + O(1/|w|) and λ·z(w) = μ_λw + t₀λ·ζ₂ + O(1/|w|), where μ_λ := λ·ζ₁. So, term by
+   term, F agrees with F₀(w) := Σ_λ a_λe^{μ_λw}, a_λ := c_λ⁰e^{t₀λ·ζ₂}, up to factors 1 + O(1/|w|).
+3. **Zeros.** Let μ_a ≠ μ_b span an edge of the convex hull of the μ_λ.
+   * Along the half-line in the w-plane on which Re(μ_aw) = Re(μ_bw) and this edge is extremal,
+     the other terms are exponentially smaller:
+     F₀ = a_ae^{μ_aw}(1 + (a_b/a_a)e^{(μ_b−μ_a)w} + O(e^{−c|w|})).
+   * The bracket has the simple zeros w_j = (log(−a_a/a_b) + 2πij)/(μ_b − μ_a) on that half-line,
+     and it is bounded below on the circles |w − w_j| = ρ. Rouché then gives a zero of F in each
+     such disc, for |j| large with the sign that moves w_j along the half-line.
+   * If further μ_λ lie on the edge, the bracket is a polynomial with at least two terms in
+     e^{(μ_b−μ_a)w/N}, which has non-zero roots, and the same argument applies.
+4. **Conclusion.** At a zero, y(w) ∈ X, e^{y′} ∈ W′ and G(e^{y′}, e^z) = 0, so e^y ∈ W. The zeros
+   are distinct and tend to infinity in a fixed direction of the w-plane. ∎
+
+* **The dichotomy for n = 4.** With Lemma D2₀(b): when C′ = R_ℂ and c̃ is constant, C′ carries no
+  exponential points if e^{−b₀} ∉ W′, and infinitely many if e^{−b₀} ∈ W′, under the conditions
+  above. So for n = 4 the two-scale core is closed for existence. Density is not claimed.
+* **Where the points are.** y/|y| tends to a complex, in general non-real, direction of C′, and
+  Re z grows linearly along a ray of the tropical curve of the fibre. So these points run into a
+  boundary curve of W over a ray in R, as at RO₂ points, but with the limit system degenerate: the
+  freedom comes from the 1/K term of y′.
+* **Numerics** (`num/d2core_check.py`, output `num/d2core_check.out`).
+  * n = 4, X = {y₁(y₃ + αy₄) = a₁, y₂(y₄ + γy₃) = a₂} and W = {s₁ + s₂ = c, s₁ + s₃ + s₄ = 0}, with
+    complex α, γ, a₂. So C′ = {y₁ = y₂ = 0}, b ≡ 0, and e^{−b₀} = (1, 1) ∈ W′ iff c = 2.
+  * For c = 2 the curve Σ has t(w) converging to t₀: it moves by 1.3·10⁻⁵ from |w| = 50 to
+    |w| = 5000. From w_j, Newton's method finds an exponential point for every j = −5, …, −640.
+    The equations hold to 7·10⁻³⁹ or better, and |y′| and the distance from the prediction both
+    decay like 1/|j|.
+  * Control, c = 2.1: e^{−b₀} ∉ W′, and Newton's method from the same starting points finds
+    nothing, as Lemma D2₀(b) predicts.
 
 **What is left of D2 for surfaces** (ROADMAP M2 step 3).
 * Case A with c̃ constant along every ray of R with a horizontal boundary curve. This is the
   genuinely two-scale case: the quotient condition must hold to precision 1/K. *Since then:* when
   C′ = R_ℂ (all of n = 4), Lemma D2₀ shows that such a component carries no exponential points,
-  unless e^{−b₀} ∈ W′. What is left is n ≥ 5 with π(C′) ≠ 0, where the quotient has Kronecker
-  freedom, and the special case e^{−b₀} ∈ W′.
+  unless e^{−b₀} ∈ W′, and then Proposition D2₀⁺ gives infinitely many. What is left is n ≥ 5
+  with π(C′) ≠ 0, where the quotient has Kronecker freedom, and the degenerate cases of
+  Proposition D2₀⁺ (no simple zero direction, a singular point of W′).
 * Non-affine c̃ (degrees ≥ 3) without a root of the limit system; rays of R whose boundary curves
   are vertical, or the absence of rays in R.
 * Hyperplane fibres in case B, and components C′ with small real locus, where Lemma D2(b) is not
