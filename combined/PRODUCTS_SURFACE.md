@@ -1299,9 +1299,53 @@ overdetermined, and the next order would need lattice approximations of precisio
 * (b) Control: with l₁₃ = l₂₃ = 0, c̃ is constant, and the limit system has no root. Its real part
   log|1 + e^{−l₁₄}| + l₂₄ = 1.026 does not depend on p₂ and is not 0.
 
+**The two-scale core when C′ = R_ℂ (Lemma D2₀).** For n = 4, Lemma D2(b) forces C′ = R_ℂ. Then
+the quotient coordinates of X near C′ are pinned to a fixed point, and constant first-order data
+leave no freedom at all.
+
+> **Lemma D2₀ [P].** In the setting of Lemma D2, suppose C′ = R_ℂ. Write y = (y′, z) with
+> y′ := π(y) ∈ ℂ², let M(ζ) be the 2 × 2 matrix of y′-derivatives of the top forms at ζ ∈ R_ℂ, and
+> c(ζ) := (Φ_{k,d_k−1}(ζ))_k. Let Θ be a compact set of directions in R_ℂ at which C is smooth
+> and equal to C′, and put b(ζ) := M(ζ)^{−1}c(ζ), homogeneous of degree 0.
+> * (a) Every y ∈ X with y/|y| ∈ Θ and |y| large has y′ = −b(y/|y|) + O(1/|y|).
+> * (b) If e^{−b(ζ)} ∉ W′ for every ζ ∈ Θ, then X × W has no exponential points with y/|y| ∈ Θ
+>   and |y| large.
+> * (c) c̃ is constant along one R-orbit line 2πiξ₀ + ℂv exactly when b is constant on R_ℂ, say
+>   b ≡ b₀. Then (b) applies to every such Θ, unless the single point e^{−b₀} lies on W′.
+> * (d) If X is free and n = 4, then d₁d₂ ≥ 2. So if C is generically reduced, it has a component
+>   other than C′.
+
+*Proof.*
+* **(a).** Since y/|y| ∈ Θ ⊂ {y′ = 0}, |y′| = o(|y|). The top forms vanish on R_ℂ, so Taylor
+  expansion in y′ gives Φ_k(y′, z) = c_k(z) + ∇_{y′}Φ_k(0, z)·y′ + O(|y′|²|z|^{d_k−2}), where
+  c_k(z) := Φ_k(0, z) has degree ≤ d_k − 1 and ∇_{y′}Φ_k(0, z) = M_k(z) + O(|z|^{d_k−2}). M(ζ) is
+  invertible on Θ, because C = C′ is smooth there and its tangent space is R_ℂ. Solving the two
+  equations for y′ gives y′ = −M(z)^{−1}(c(z) − x) + O(|y′|²/|z|) + O(|y′|/|z|), hence the claim.
+* **(b).** At an exponential point e^{y′} ∈ W′. By (a) this puts e^{−b(ζ)} within O(1/|y|) of W′
+  for some ζ ∈ Θ. W′ is closed in (ℂ^×)² and Θ is compact, so that distance is bounded below.
+* **(c).** On the orbit ζ_η = 2πiξ₀ + ηv the first-order system M(ζ_η)Z′ + c(ζ_η) = 0 of
+  Theorem RO₂ reads Z′ = −b(ζ_η), while in the normalisation of Theorem RO₂ it reads
+  M(2πiξ₀)Z′ + c̃(η) = 0 (up to the factors D). So c̃ is constant iff b is constant on the line.
+  b is a rational function on ℙ(R_ℂ) ≅ ℙ¹, and the line meets every direction except [v], so b is
+  then constant.
+* **(d).** If d₁ = d₂ = 1, X is an affine plane parallel to R_ℂ, on which the rational forms
+  y₁, y₂ are constant. So X free gives d₁d₂ ≥ 2, while C′ is a plane of degree 1. ∎
+
+* **What this says.** When C′ = R_ℂ, the two-scale core is not a missing chart. Away from the
+  finitely many directions where C′ meets other components or C is singular, C′ carries no
+  exponential points at all, unless e^{−b₀} ∈ W′. A V in this part of the residue has its points
+  near the other components of C, which exist when C is generically reduced.
+* **If e^{−b₀} ∈ W′.** The quotient condition then holds at order 0. At order 1/K, the term
+  −b₁(ζ)/K of y′ must be tangent to log W′ at −b₀, which fixes finitely many directions ζ for
+  generic data. In such a direction the fibre condition is a curve problem in a fixed direction,
+  which generically has no solutions either. Not pursued.
+
 **What is left of D2 for surfaces** (ROADMAP M2 step 3).
 * Case A with c̃ constant along every ray of R with a horizontal boundary curve. This is the
-  genuinely two-scale case: the quotient condition must hold to precision 1/K.
+  genuinely two-scale case: the quotient condition must hold to precision 1/K. *Since then:* when
+  C′ = R_ℂ (all of n = 4), Lemma D2₀ shows that such a component carries no exponential points,
+  unless e^{−b₀} ∈ W′. What is left is n ≥ 5 with π(C′) ≠ 0, where the quotient has Kronecker
+  freedom, and the special case e^{−b₀} ∈ W′.
 * Non-affine c̃ (degrees ≥ 3) without a root of the limit system; rays of R whose boundary curves
   are vertical, or the absence of rays in R.
 * Hyperplane fibres in case B, and components C′ with small real locus, where Lemma D2(b) is not

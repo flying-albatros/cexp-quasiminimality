@@ -1038,6 +1038,10 @@ non-products with surface fibres.
        first-order data vary affinely along the orbit (dense or lattice Kronecker data).
      * Left: first-order data constant along the orbits, where the quotient condition must hold to
        precision 1/K; non-affine data without a root; density at RO₂ points.
+     * *Since then [P]:* Lemma D2₀. When C′ = R_ℂ (forced for n = 4), X pins the quotient
+       coordinates to −b(ζ) + O(1/K) near C′. With constant first-order data b ≡ b₀, the
+       component carries no exponential points at all unless e^{−b₀} ∈ W′: the two-scale core
+       is then a missing component, not a missing chart. Left: n ≥ 5 with π(C′) ≠ 0.
   4. **Density at LS₂, LS₂c and BC₂ points.** These are aligned resonances, as LS points were for
      curves. *Done [P] at s = 2 and at RO₂ points* (`PRODUCTS_SURFACE.md` §4d,
      `num/zbc2_check.py`).

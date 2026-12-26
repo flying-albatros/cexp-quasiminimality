@@ -299,7 +299,9 @@ only if every component of C is bad. A component is bad only through one of thes
    or at multiple roots of g it is Corollary Z_KS₂′, by limit sets.)
 7. **D2** r = 1 density when every good ray is end-type with Re γ₀ ≠ 0 at a ramified point, or
    ramified without a log-Puiseux expansion (Propositions Z_CYL and Z_CYL′ cover the rest); and
-   for r ≥ 2: c̃ constant along the R-orbits (the two-scale core),
+   for r ≥ 2: c̃ constant along the R-orbits (the two-scale core; when C′ = R_ℂ, as for all
+   n = 4, Lemma D2₀ shows that C′ then carries no exponential points unless e^{−b₀} ∈ W′, so the
+   other components of C must give them),
    non-affine c̃ without a root, vertical boundary curves, hyperplane fibres.
 8. ~~**W not schön**, wherever a row uses regular ends~~. *Since then (Lemma NS):* only E_m-type
    contacts whose direction is forced onto a lower-dimensional cone of a log resolution of W.
