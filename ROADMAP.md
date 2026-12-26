@@ -946,6 +946,11 @@ them.*
    * Run through `ASSEMBLY_E2.md` §3 for n = 4. Either show that a free rotund X × W cannot be bad
      at every component, or write one down that is: that would be the first candidate shape of a
      counterexample.
+   * *Started [P]* (`ASSEMBLY_E2.md` §3a): the n = 4 table of what is left, after Lemmas NC and HD
+     and Propositions UD and D2₀⁺. Lemma G4: the two-scale planes of D2 cannot make up all of a
+     generically reduced C. So if (E) fails at every component of real type, some component has
+     r = 1 and Lemma CYL gives points. Unchanged for n = 4: degenerate contacts, sign data, (T),
+     (M), values in B, and the lower cones of a log resolution.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of

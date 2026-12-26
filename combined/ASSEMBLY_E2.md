@@ -325,6 +325,48 @@ I know no product in the residue, and I do not show that it is empty. By Corolla
 null set in the space of linear positions, for every X₀ with a generically reduced cone and every
 free schön W. By Lemma NS this holds for every free surface W, schön or not.
 
+### 3a. The residue for n = 4
+
+This is the first test of ROADMAP §7.3, step 1. For n = 4, X is a surface in ℂ⁴ and C is a cone
+over a curve in ℙ³. Several items of §3 shrink.
+
+| Item of §3 | For n = 4 |
+|---|---|
+| 1. degenerate contacts (type N) | unchanged |
+| 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions |
+| 3. omitted rational coincidences | (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
+| 4. coincidence values in B | unchanged |
+| 5. (T) | unchanged |
+| 6. (M) | unchanged |
+| 7. D2 | r = 1 is always existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and has infinitely many points if e^{−b₀} ∈ W′ (Proposition D2₀⁺), up to its degenerate cases. Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. And not every component can be of this kind (Lemma G4) |
+| 8. contacts on lower cones of a log resolution | unchanged |
+
+> **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X free, W free, and C
+> generically reduced. Then the components of C are not all D2 components with r = 2. So if (E)
+> fails on an open set of real points at every component, and every component is of real type,
+> some component has r = 1, and Lemma CYL gives infinitely many exponential points.
+
+*Proof.* Suppose every component C_i is a D2 component with r = 2, so C_i = (R_i)_ℂ for a rational
+plane R_i, minimal as in Lemma D2, and W is fibred by free curves in T_{R_i}-cosets. At a generic
+point p of W let ℓ_i(p) be the dlog-tangent line of the fibre through p, so ℓ_i(p) ⊆ (R_i)_ℂ.
+* *One plane.* If all R_i are equal, C = (R_1)_ℂ, so d₁d₂ = deg C = 1. Then X is an affine plane
+  parallel to (R_1)_ℂ, which lies in a rational hyperplane: X is not free (Lemma D2₀(d)).
+* *Two planes meeting in a line.* If R_i ∩ R_j = ℚv, either ℓ_i = ℓ_j generically, and this line
+  lies in ℂv, so the fibres are cosets of T_v, against minimality; or dlog T_pW = ℓ_i + ℓ_j lies
+  in (R_i + R_j)_ℂ for generic p, and W lies in a coset of the proper subtorus T_{R_i+R_j}.
+* *Two transverse planes.* If R_i ∩ R_j = 0, the two fibrations exhibit W as the product W′ × W″
+  of two free curves, up to an isogeny adapted to R_i ⊕ R_j.
+  * For such a W, (E) fails at a plane R_ℂ only for R = R_i or R = R_j. Indeed dlog T_pW is the
+    sum of the tangent lines of W′ and W″, which span the two factors as p moves. So L must kill
+    one factor for L∘dlog to have rank ≤ 1.
+  * So C = (R_i)_ℂ ∪ (R_j)_ℂ, and d₁d₂ = 2. One equation of X is then linear, so C lies in a
+    hyperplane. But (R_i)_ℂ + (R_j)_ℂ = ℂ⁴.
+* In every case there is a contradiction. The second statement follows, since for n = 4 a D2
+  component has r ∈ {1, 2}. ∎
+
+* So for n = 4 the empty components of Lemma D2₀ never make up all of a generically reduced C.
+  Whether the other kinds of bad component can fill C is the rest of the test.
+
 ## 4. Non-products with surface fibres (Theorem M2_V)
 
 The charts are those of `SURFACE_FIBRES.md`. Notation as there: Σ is the fibre fan, T(ζ₀) the
