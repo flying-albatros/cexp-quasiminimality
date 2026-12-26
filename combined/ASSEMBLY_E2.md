@@ -15,7 +15,9 @@ an explicit residue.
   (Definition G₂, §1). The rows marked [Gal] use Gallinaro's Theorem 8.8, as Corollary GG does.
 * **Corollary M2g [P] (almost every linear position).** Let W be free and schön, and X₀ free, with
   a generically reduced cone. For almost every g ∈ GL_n(ℂ), the exponential points of (gX₀) × W
-  are Zariski dense.
+  are Zariski dense. *Since then:* schön can be dropped (Lemma NS, `END_ROUCHE_GENERAL.md`
+  §3(c)), since for almost every g the contact directions avoid the lower-dimensional cones of a
+  log resolution of W.
   * For n ≤ 4, gC has no real points for almost every g, and this is Corollary G_Z.
   * For n ≥ 5 the real points of gC are not negligible. There Theorem E₂(a) supplies E_m charts
     at smooth real points, and Theorem Z_m gives density.
@@ -82,7 +84,7 @@ an explicit residue.
 | (S), as above, w* omitted | (E), (ν), h_D non-constant (Theorem LS₂(α) or (β)) | rank ker L ∩ ℤⁿ ≥ 2 with the analogue of (BC-ND) (Lemma PL, §4d); or ξ₀ rational, case (α) and (ρ) on one ray (Proposition Z_LS₂) |
 | (S), real type, s = 0 | (E) (Corollary GG) [Gal] | (I) at ξ₀ (Theorem ZI), or (ZR) |
 | (S), real type, s ≥ 1, w* attained | (E) (Corollary GG) [Gal] | (ZR) (Theorem ZR) |
-| (S), real type, s = 1, w* omitted | (E), (ν), h_D non-constant, W schön (Theorem GC, then LS₂c or LS₂(α)) | rank ker L ∩ ℤⁿ ≥ 2, with (BC-ND) (Lemma PL; LS₂c in case (γ)); or ξ₀ rational and, on one ray, t ∉ ℚ or (ρ_c) at LS₂c, or (ρ) at LS₂(α) (Proposition Z_LS₂) |
+| (S), real type, s = 1, w* omitted | (E), (ν), h_D non-constant (Theorem GC, then LS₂c or LS₂(α); for non-schön W on an snc compactification, Lemma NS) | rank ker L ∩ ℤⁿ ≥ 2, with (BC-ND) (Lemma PL; LS₂c in case (γ)); or ξ₀ rational and, on one ray, t ∉ ℚ or (ρ_c) at LS₂c, or (ρ) at LS₂(α) (Proposition Z_LS₂) |
 | (S), real type, s = 2, w* omitted | the transversality conditions of Theorem BC₂ | a sheet plane through ξ₀ and (BC-ND) (Theorem Z_BC₂) |
 | (T) | a non-degenerate contact of the tangent-cone quotient Q₁ (Lemma TC), for instance for almost every linear position when Q₁ has no real points | always at the resulting E_m contact (Theorem Z_m) |
 | (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂) |
