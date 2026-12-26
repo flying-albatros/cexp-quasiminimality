@@ -40,8 +40,15 @@ the ROADMAP's chart-completeness list.
   * Theorem LS_V (§7d) [P] gives skeleton charts, where the y-dependence of the fibre enters at
     the same order as the X-equation as a coupling term. It is checked numerically, including the
     coupling.
-  * What is left of (R): zeros at kinks with value < 1 that are not K-adically simple, and the
-    cancellation cases of LS_V.
+  * **Theorem R (§7h) [P] closes (R) at the first order.**
+    * Every zero at a kink of value < 1 gives points (Theorem KZ′, with no simplicity
+      condition).
+    * The cancellation cases of LS_V are solved; for A = 0, B ≠ 0 this is an exponential-linear
+      balance.
+    * Kinks at value exactly 1 are handled.
+    * Left: the case where the first-order balance cancels at a lattice point, and one
+      omitted-value coincidence.
+    * Examples H and I check the two new mechanisms numerically.
   * For products, (R) is exactly where Theorems LS⁺ and LS_S were needed. Theorems KZ and LS_V
     are their non-product versions.
 * **Theorem TR° (§7f) [P], new: the schön condition is removed.** (TR) is weakened to (TR°).
@@ -812,14 +819,15 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
     an unbounded E, where the value of s^q at the puncture of 𝒞 differs from e^{w*} at some order
     K^{−ν₁}.
   * The kink value is ν(z), so Theorem KZ applies when it is < 1.
-* **What (R) now needs.** Call (R″) the part of (R) in which every zero of s^q − e^{w*} on
-  𝒞(𝕂), for every root w*, has ν ≥ 1 or is not K-adically simple, or no zero exists. At a zero
-  sitting at a kink of val(f), K-adic simplicity holds with ν equal to the kink value. Zeros of
-  higher order are covered since the k ≥ 2 case of step 3.
-  * There the points come from *skeleton charts*: points of the edges inside q^⊥ at which
-    val(f) = 1, where f balances the 1/K term of the X-equation.
-  * At that order the y-dependence of the fibre enters as a coupling term, which the product
-    proofs of LS⁺ and LS_S did not have to face. This is Theorem LS_V (§7d).
+* **Superseded by §7h.** Theorem KZ′ drops K-adic simplicity and the condition on ν: every zero
+  at a kink of value < 1 gives points over every lattice point.
+  * *Corrected:* an earlier version of this remark said that K-adic simplicity holds
+    automatically at a zero sitting at a kink. That is true only when the reduction of f has a
+    simple zero there. Example H of §8 is a counterexample: a double zero of the reduction splits
+    into two zeros with ν = 1.
+  * Where val f = 1 is reached inside an edge, the points come from *skeleton charts*. There the
+    y-dependence of the fibre enters as a coupling term. This is Theorem LS_V (§7d), with its
+    cancellation cases in §7h.
 * **Status.** [P]. The proof is a contraction argument (k = 1) or a degree argument (k ≥ 2), with
   the estimates stated. Example D of §8 checks the case k = 1 numerically, including the K^{ν−1}
   rate.
@@ -893,12 +901,13 @@ y-dependence of the fibre, which enters at the same order 1/K as the X-equation.
   increases from 0 along E with slope k ≥ 1. Either val f reaches 1 before the first kink, and
   Theorem LS_V applies under (i) or (ii), or the first kink has value < 1. At a kink f has a
   zero, and Theorem KZ applies if that zero is simple and K-adically simple.
-* **What remains of (R).**
-  * Zeros at kinks with value < 1 that are not K-adically simple.
-  * The cancellation case of LS_V: A = 0 with 𝔩_lin ≠ 0 or S₁ = 𝔩₀. As in step 4 of Theorem
-    LS_S, generic δ′ should avoid it; when it holds for all δ′, the next order K^{−2} decides.
-  * A kink at value exactly 1, which gives a binomial edge polynomial. It is solvable in general
-    but not written.
+* **What remains of (R).** §7h settles the three gaps left here.
+  * Zeros at kinks with value < 1 that are not K-adically simple: Theorem KZ′.
+  * The cancellation cases of LS_V: Theorem LS_V′. The case A = 0, B ≠ 0 gives an
+    exponential-linear balance (Lemma EL); A = B = 0 with C(δ′) ≠ 0 gives k roots.
+  * Kinks at value exactly 1: Lemma KC_q.
+  * What is left after Theorem R is the higher-order cancellation (E1) and the omitted-value
+    coincidence (E2).
 * **Status.** [P]. The proof is a transcription of LS⁺/LS_S with the coupling term; its new
   ingredient, the form of 𝔩, is checked numerically in Example E of §8.
 
@@ -1229,7 +1238,7 @@ isomorphism on T_{t₀}Γ_red.
   harmless: then S(y) = K^{deg S−2}(−Φ_{d−2}(ζ₀)/T(ζ₀) + o(1)) on X, and the same repair works one
   order lower.)
 * Density at components with m_Γ ≥ 2, and Corollary ZC(3) when the TRI zero is degenerate.
-* (TR)(iii) at the chart point of Theorems KZ and LS_V. This is part of the residue of (R).
+* (TR)(iii) at the chart point of Theorems KZ and LS_V, and along the paths of Theorem R (§7h).
 * **Status.** [P]. The new ingredients are standard: multivariable Rouché with local degrees, the
   associativity formula for Cohen–Macaulay rings, and Lemma X^U, which is the proof of Lemma X
   inside T_U. The double-orbit mechanism is checked numerically in Example F of §8.
@@ -1405,13 +1414,193 @@ on.
   the lifting theorem and convergent Puiseux series to put points of V in the windows. Example G
   checks the ownership numerically.
 
+## 7h. Closing the residual case (R) at the first order
+
+Theorems KZ and LS_V left three gaps in (R): zeros at kinks with value < 1 that are not
+K-adically simple; the cancellation cases of LS_V; and a kink at value exactly 1. One principle
+covers all three. Follow val f upwards along q^⊥ from a crossing vertex until it reaches the size
+of the target, and solve the equation that appears there.
+
+**The target.** As in step 1 of Theorem KZ, Φ(y) = x iff y₁ = w* + σ_X(y). So the exponential
+condition for the q-coordinate reads
+  f(λ) = 𝒯,  𝒯 := e^{σ_X(y)} − 1 − (f_y − f)(λ),
+where λ is the position on the fibre (an orbit coordinate Λ, or a local coordinate at a zero), and
+y′ is determined by λ through a contraction.
+* By step 2 of Theorem KZ and (S2) of Theorem LS_V, |𝒯| ≤ (log K)^C/K on every chart.
+* Along a skeleton chart, K𝒯 = −A·log K − B·log Λ̂ − C(δ′) + o(1). Here B := 𝔩_lin(w),
+  C(δ′) := 𝔩_lin(2πiδ′ + log t₀) + 𝔩₀ − S₁, and A, 𝔩, S₁ are as in Theorem LS_V. This is the
+  balance equation of LS_V, step 2: c_EΛ̂^{−k} = K𝒯 + o(1).
+
+> **Theorem KZ′ (zero charts at any zero) [P].** In the setting of Theorem KZ, drop K-adic
+> simplicity and the condition ν(z) < 1.
+> * Let f have a zero z reducing to t_z ∈ in_{a_z}(𝒞), with (TR)(iii) at (a_z, t_z), and a local
+>   coordinate λ as there.
+> * Let v(a_z) be the value of val f at a_z, the kink value: the least valuation of the Taylor
+>   coefficients c_m of f at z, which is that of the supremum of f on the residue disc of t_z.
+> * Suppose |𝒯| ≤ (log K)^C K^{−r₀} on the chart (r₀ = 1 always works), and **v(a_z) < r₀**.
+> * Let the first edge of the lower convex hull of {(0, r₀)} ∪ {(m, val c_m) : m ≥ 1} end at
+>   (m₁, val c_{m₁}), and let −s₁ < 0 be its slope.
+>
+> Then every lattice point p with |p − Kξ₀| ≤ r carries m₁ exponential points, counted with
+> multiplicity, with |λ − λ_z| < K^{−s} for every s < s₁ and K large.
+
+*Proof.*
+1. **The first edge descends.** Some val c_m equals v(a_z) < r₀, so s₁ > 0. Fix s strictly
+   between s₁ and max(s₂, 0), where −s₂ is the slope of the next edge (s₂ := 0 if there is none).
+2. **Dominance on the circle |λ − λ_z| = K^{−s}.**
+   * By convexity, every m ≠ m₁ with c_m ≠ 0 has val c_m + sm > val c_{m₁} + sm₁ + ε for some
+     ε > 0: points before m₁ lie on or above the first edge, and points after it lie above the
+     second.
+   * For the tail m > M, Cauchy's estimate on a fixed complex disc gives |c_m| ≤ Cρ₀^{−m}, since f
+     is bounded there. So Σ_{m≠m₁}|c_m||λ − λ_z|^m = o(|c_{m₁}|K^{−sm₁}).
+   * The point (m₁, val c_{m₁}) lies on the line of slope −s₁ through (0, r₀), hence strictly
+     below the line of slope −s, so val c_{m₁} + sm₁ < r₀. Therefore |𝒯| ≤ (log K)^C K^{−r₀} is
+     also o(|c_{m₁}|K^{−sm₁}).
+   * Hence on the circle, f − 𝒯 = c_{m₁}(λ − λ_z)^{m₁}(1 + o(1)), uniformly in y′.
+3. **Joint Rouché.** On {|λ − λ_z| < K^{−s}} × {|y′ − y′₀| < ρ}, compare (λ, y′) ↦ (f − 𝒯, y′ − Θ′)
+   with (c_{m₁}(λ − λ_z)^{m₁}, y′ − y′₀). The comparison map has local degree m₁. Multivariable
+   Rouché gives m₁ solutions, as in the k ≥ 2 case of Theorem KZ, step 3. Step 4 of Theorem KZ turns
+   them into exponential points. ∎
+
+*Remarks.*
+* For a K-adically simple zero of order k with ν(z) < 1, the first edge ends at (k, ν(z)), so
+  m₁ = k and s₁ = (1 − ν)/k. This is Theorem KZ.
+* A zero that is not K-adically simple lies in a cluster. The reduction of K^{v(a_z)}f has a
+  multiple zero there, which splits at higher order. The m₁ points surround the whole cluster.
+* In Example H (§8), two simple zeros with ν = 1, at distance ≍ K^{−1/2}, form a cluster at a kink
+  of value 1/2. Theorem KZ applies to neither of them. The cluster carries two points at distance
+  ≍ K^{−1/4}, centred at its midpoint.
+* The condition is now on the kink value, not on the zero: **every zero at a kink of value < 1
+  gives points over every lattice point.**
+
+> **Lemma EL (exponential-polynomial balance).** Let c ∈ ℂ^×, k ≥ 1, and let P be a polynomial of
+> degree d ≥ 1 whose coefficients range over a compact set on which the leading coefficient stays
+> away from 0. Then there is J such that for every integer j with |j| ≥ J the equation
+> c·e^{−ku} = P(u) has a simple solution
+>   u_j = −2πij/k − (1/k)·log(P(−2πij/k)/c) + O(log|j|/|j|),
+> which depends analytically on the coefficients of P.
+
+*Proof.*
+* Put u = −2πij/k + v. The equation becomes v = Θ_j(v) := −(1/k)·log(P(−2πij/k + v)/c), with
+  the principal branch.
+* Use a branch of log that is continuous on the disc |v| ≤ C log|j|; another branch only shifts j.
+  For C > d/k, Θ_j maps this disc into itself, and Θ_j′ = −P′/(kP) = O(1/|j|). So Θ_j is a
+  contraction, with a unique fixed point.
+* The solution is simple: the derivative of ce^{−ku} − P(u) there is −kP(u_j) − P′(u_j) ≠ 0, since
+  |P′| = o(|P|) for large |u|.
+* Analytic dependence follows from the implicit function theorem. ∎
+
+> **Theorem LS_V′ (the cancellation cases of LS_V) [P].** In the setting of Theorem LS_V:
+>   (iii) If A = 0 and B ≠ 0, every lattice point p with |δ| ≤ r carries exponential points with
+>         log Λ̂ → u_j(δ′), one for each large |j|. Here u_j(δ′) is the solution of Lemma EL for
+>         c_E e^{−ku} = −Bu − C(δ′).
+>   (iv) If A = B = 0 and C(δ′) ≠ 0, the lattice point p carries k points, with
+>        c_EΛ̂^{−k} → −C(δ′).
+>        * If 𝔩_lin does not vanish on the directions of δ′, this holds for every lattice point
+>          outside the ε-neighbourhood of the affine set {C = 0}.
+>        * If 𝔩_lin vanishes there, C is a constant, and this is case (ii) of LS_V.
+>   (v) If A = B = 0 and C(δ′) = 0, the first-order balance cancels at p: 𝒯 = o(1/K).
+
+*Proof.*
+* **(iii)** Put u := log Λ̂ on the universal cover.
+  * By (S1), (S2) and the list of errors in step 3 of Theorem LS_V, the equation reads
+    c_E e^{−ku} + Bu + C(δ′) + o(1) = 0, uniformly for u in compact sets. The log K term is
+    absent since A = 0.
+  * Lemma EL gives, for fixed large |j|, a simple zero u_j(δ′) of the limit, uniformly for δ′ in a
+    compact set.
+  * Rouché on a small circle around it, together with the contraction for y′, gives the point, as
+    in steps 5–7 of Theorem LS_S.
+* **(iv)** As case (ii) of Theorem LS_V, with the constant C(δ′) ≠ 0.
+* **(v)** This is the definition. ∎
+
+> **Lemma KC_q (kink chart at value 1) [P].** Let a_k ∈ Trop(𝒞) ∩ q^⊥ be a point where val f = 1,
+> with (TR)(iii) at a_k. Let Γ_k be the orbit or vertex curve there, on which s^q ≡ e^{w*} at
+> leading order, and let F̄ be the reduction of Kf on Γ_k, a non-constant rational function.
+>   (1) If A ≠ 0, or if A = 0 and B ≠ 0, the solutions lie on an edge entering a_k with val f
+>       increasing. There f is a single monomial, and case (i) of Theorem LS_V, resp. (iii) of
+>       Theorem LS_V′, applies.
+>   (2) If A = B = 0, the lattice point p carries a point whenever −C(δ′) is not an **omitted
+>       value** of F̄ on Γ_k, that is, a value taken only at punctures. There are finitely many
+>       omitted values.
+
+*Proof.*
+* **(2)** The balance equation is F̄(t) = −C(δ′) + o(1) on Γ_k. If −C(δ′) is not omitted, it is
+  taken at a point of Γ_k, with some local degree ≥ 1. Rouché there and the contraction for y′
+  give the point. The omitted values are the values of F̄ at the finitely many punctures.
+* **(1)** If A ≠ 0, then |K𝒯| ≍ log K, so |F̄| must be large. That happens near a puncture of Γ_k
+  at which F̄ has a pole, that is, on an incoming edge, at a scale (log K)^{−1/k} away from a_k.
+  There f is a single monomial, and the proof of case (i) of LS_V applies.
+* If A = 0 and B ≠ 0, the zeros of F̄ − K𝒯 with large |log Λ̂| lie where one monomial of F̄
+  dominates. On the incoming side Lemma EL applies to that monomial. ∎
+
+> **Theorem R (the residual case at the first order) [P].** Assume (R) at ξ₀, with m = 1, or (c)
+> and simple roots w*. Let a₀ be a crossing vertex. Assume (TR)(iii) along the part of
+> Trop(𝒞) ∩ q^⊥ that is reached from a₀ along paths on which val f increases. Then every lattice
+> point p with |δ| ≤ r carries an exponential point, except possibly when
+>   (E1) val f first reaches 1 inside an edge, and the first-order balance cancels there at p
+>        (case (v) of Theorem LS_V′), or
+>   (E2) val f first reaches 1 at a kink or vertex a_k where A = B = 0 and −C(δ′) is an omitted
+>        value of F̄ (for instance C(δ′) = 0 while F̄ has no zeros in the torus).
+> If 𝔩_lin does not vanish on the directions of δ′, the exceptions (E1) and (E2) concern only the
+> lattice points in a small neighbourhood of finitely many affine sets of δ′. Otherwise they are
+> coincidences between constants of the data.
+
+*Proof.*
+* **The start.** By the last claim of Lemma X, some component Γ of in_{a₀}(𝒞) has a puncture of
+  direction w with q·w ≠ 0, so s^q is non-constant on Γ.
+  * By (R), s^q omits e^{w*} on Γ, so e^{w*} = s^q(P) at a puncture P of Γ whose direction w′
+    has q·w′ = 0.
+  * So val f increases from 0 along the edge of direction w′, which lies in q^⊥, with slope
+    ord_P(f|_Γ) ≥ 1.
+* **Continuation.** Let a₁ be the far end of an edge along which val f increases. Let Γ₁ be the
+  curve entered there, on which s^q ≡ e^{w*} at leading order, let v₁ := val f(a₁), and let F̄₁
+  be the reduction of K^{v₁}f on Γ₁.
+  * F̄₁ has no poles in the torus, because f is regular there. Its order at the puncture of the
+    incoming edge is negative, because val f decreases backwards.
+  * Since div F̄₁ has degree 0 on the completion of Γ₁, either F̄₁ has zeros in the torus (zeros
+    of f at the kink a₁, with kink value v₁), or another puncture has positive order.
+  * In the second case val f increases along another edge. That edge lies in q^⊥, since s^q is
+    constant on Γ₁ and so has no zeros or poles at its punctures.
+* **Termination.** val f strictly increases along the path, so no point repeats. Trop(𝒞) is a
+  finite graph, so the path ends, either at a kink where f has zeros or along an unbounded edge
+  on which val f → ∞.
+* **The three cases.** Let a_* be the first point of the path with val f = 1.
+  * If the path meets zeros of f at a kink of value < 1 before a_*, Theorem KZ′ applies with r₀ = 1.
+  * Otherwise, if a_* lies inside an edge, f is a single monomial there. Theorem LS_V (cases (i),
+    (ii)) or Theorem LS_V′ (cases (iii), (iv)) applies, except in case (v): that is (E1).
+  * Otherwise a_* is a kink or a vertex where the path turns, and Lemma KC_q applies, except in
+    case (E2). When F̄ has zeros in the torus, C(δ′) = 0 is no exception: the point lies near a zero
+    of F̄. ∎
+
+*Remarks.*
+* **What Theorem R removes.** Theorem KZ needed K-adic simplicity and ν < 1, and LS_V needed A ≠ 0,
+  or 𝔩_lin = 0 with S₁ ≠ 𝔩₀. Theorem R needs neither. It also handles kinks at value exactly 1,
+  which §7d left unwritten.
+* **The higher-order cancellation (E1).**
+  * If the first-order balance cancels at p, the target has some order r₀ > 1, and the same path
+    argument runs at level r₀. Theorem KZ′ already allows any r₀.
+  * The skeleton balance at level r₀ is c_EΛ̂^{−k} = K^{r₀}𝒯 + o(1). It is solvable by the same
+    case analysis (log K scaling, Lemma EL, or k roots), provided the leading part of K^{r₀}𝒯 is a
+    non-zero polynomial in (log K, log Λ̂). At level 1 this is (S2).
+  * At higher levels I expect it, because the y-dependence of the coefficients is polynomial in Z.
+    It is not proved here, and neither is the absence of a flat target (one that vanishes to all
+    orders).
+* **Numerics.** Example H checks Theorem KZ′ at a cluster of two simple zeros with ν = 1. Example I
+  checks case (iii) of Theorem LS_V′: it is Example E with the direction moved so that A = 0 and
+  B = −γ/3 ≠ 0.
+* **Status.** [P]. Theorem KZ′ is a Newton polygon with Rouché on an intermediate circle. Lemma EL
+  is a contraction. Theorem R is a path argument on Trop(𝒞) ∩ q^⊥ that uses deg div F̄ = 0 on the
+  vertex curves.
+
 ## 8. Numerical checks
 
 Scripts in `num/`, each with its `.out`: `curve_fibres_check.py` (Examples A, B: edge charts),
 `kadic_cell_check.py` (Example C: cell charts, e = 2), `kz_check.py` (Example D: zero chart),
 `lsv_check.py` (Example E: skeleton chart with coupling), `nonschon_check.py` (Example F:
-Rouché edge chart at a non-schön point, §7f), and `noncis_check.py` (Example G: ownership of
-chart points without (CI), §7g).
+Rouché edge chart at a non-schön point, §7f), `noncis_check.py` (Example G: ownership of
+chart points without (CI), §7g), `kzcluster_check.py` (Example H: zero chart at a non-simple
+cluster, §7h), and `lsvcancel_check.py` (Example I: the cancellation case A = 0, B ≠ 0 of LS_V,
+§7h).
 
 Both examples have n = 3 and d = 2, and neither is a product. In both the top-degree limit fibre
 T₁(ξ₀) is empty, so Theorem GK says nothing.
@@ -1568,6 +1757,40 @@ the mechanism only, so n = 2.
     K^{1−h*}·dev decreases from 3.3 to 0.6. This is consistent with an error O(K^{−(1−h*)} +
     log K/K).
 
+**Example H (non-simple zero cluster, Theorem KZ′; `num/kzcluster_check.py`, output `.out`).**
+* n = 2, q = e₁, ξ₀ = (0, 1). Φ = (y₁ − w*)y₂ + c₀ − x, so σ_X = (x − c₀)/y₂.
+* The fibre is s₁ = e^{w*}(1 + f) with f = (1/s₂)(1 − s₂²/y₂)² + β(1 − s₂²/y₂)/y₂.
+* Inside q^⊥, val f rises from the crossing vertex (0, 0) to the kink value 1/2 at a = (0, 1/2),
+  and falls again until (0, 2/3).
+  * Both vertex curves omit e^{w*}, so this is the residual case (R).
+  * At the kink the reduction of f has double zeros at λ := s₂/√y₂ = ±1. The β-term splits each
+    into two simple zeros at distance ≍ K^{−1/2}, each with ν = 1. So Theorem KZ applies to none of
+    them.
+* Theorem KZ′ (kink value 1/2 < 1; the Newton polygon has the points (0, 1), (1, 1), (2, 1/2),
+  so m₁ = 2) predicts two points per cluster, with ±4μ²/√y₂ = σ_X, so |μ| ≍ K^{−1/4}.
+* **Result.** For K = 10², …, 10¹⁰, Newton at 50 digits gives four distinct points for every K,
+  with relative residuals ≤ 10⁻⁴².
+  * K^{1/4}|μ| settles at 0.360, and K^{1/2}|μ − μ_pred| at 0.0997. So the relative error is
+    O(K^{−1/4}).
+  * The O(K^{−1/2}) correction equals half the cluster separation (0.1995·K^{−1/2}): the two points
+    are centred at the midpoint of the cluster.
+  * The points lie at 180 times the cluster size at K = 10⁸ (570 at 10¹⁰), far outside it.
+
+**Example I (cancellation case A = 0, B ≠ 0, Theorem LS_V′(iii); `num/lsvcancel_check.py`,
+output `.out`).**
+* This is Example E with ξ₀ = (0, 2, 3). Then r = 2/3, so the coupling coefficient
+  A = γ(2 − 3r)/ζ₂ vanishes, while B = −γ/3 ≠ 0.
+* With s₂ = K²e^u, the balance is ζ₂²e^{−u} − (γ/3)u + C(p) = 0, with
+  C(p) = γ[2πi(p₂ − (2/3)p₃) − (2/3)log(ζ₃/ζ₂²)] − S.
+* For each lattice point of a 5 × 5 box in (p₂, p₃) and the branches m = 1, 2, the script finds
+  the zero u_m of Lemma EL and refines it by the self-consistent leading-order balance. It then
+  runs Newton on the full system.
+* **Result.** All 250 runs converge, to distinct points, with relative residuals ≤ 10⁻⁴⁰.
+  * K·dev stays at 1.31 (m = 1) and 1.43 (m = 2).
+  * |log s₂ − 2 log K − u_m| decreases like 1/K up to a logarithmic factor, to 7·10⁻⁸ at K = 10⁸.
+  * log|s₂| − 2 log K stays at Re u_m. So s₂ ≍ K², with no log log K drift, unlike case A ≠ 0
+    (Example E, s₂ ≍ K²/log K).
+
 **What the check does and does not show.** It confirms the edge mechanism: there is a solution
 over every lattice point, at the K-adic position, with the predicted error rates, in two cases
 where the limit fibre is empty. It does not test vertex charts other than a = 0, which are
@@ -1585,9 +1808,12 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
   * The proofs of Theorems K, K_S and E⁺ transfer, with Lemma X in place of Lemma H's sign
     argument.
 * **Left for curve fibres.**
-  * What is left of (R) after Theorems KZ and LS_V (§7d): zeros at kinks with
-    value < 1 that are not K-adically simple, and the cancellation cases of LS_V (A = 0
-    with the coupling non-constant, or S₁ = 𝔩₀), where the next order decides.
+  * What is left of (R) after Theorem R (§7h): the higher-order cancellation (E1) and the
+    coincidence (E2).
+    * (E1) means that the first-order balance cancels at the lattice point, for instance when
+      𝔩_lin = 0 and S₁ = 𝔩₀. There the next order decides, and it needs the polynomial
+      structure of the target at that order.
+    * (E2) means that −C(δ′) is an omitted value of the kink function.
   * Degenerate K-adic data after §7f.
     * (iii°) failing for every admissible system: the coupled cases, where the initial
       degenerations of the fibre over X move along H.

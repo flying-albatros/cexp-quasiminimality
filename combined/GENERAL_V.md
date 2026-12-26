@@ -210,7 +210,8 @@ residual case.
 * Theorem PC_V assembles these under (CI) and a K-adic regularity condition, which §7f of that note
   weakens to (TR°), with no schön condition (Theorem TR°). The residual case (R) is a rational
   linear factor whose coincidence values are omitted at every crossing vertex. Theorems KZ and
-  LS_V (§§7c–7d there) cover most of it, and a small residue is left.
+  LS_V (§§7c–7d there) and Theorem R (§7h) close it at the first order. Left is a
+  higher-order cancellation.
 * Density holds at irrational directions (Theorem ZI_KK, Corollary ZC) and along rays satisfying
   (ND) (Corollary RD_K). Rays failing (ND) and E⁺_V points are open.
 

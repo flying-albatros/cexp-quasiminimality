@@ -1,0 +1,17 @@
+xi0 = (0, 2, 3): A-coefficient 2 - 3r = 0.0, B = -gamma/3 = (-0.3 - 0.13333j)
+        K  m   #p     max dev     max K*dev max |L2-2logK-u| log|s2|-2logK-Re u min|s2/s2p| (no c.) max relres
+    100.0  1   25      0.0133          1.33        0.03426      -0.0112..0.03             0.0238   6.72e-41
+    100.0  2   25      0.0144         1.445        0.04319   -0.00116..0.0398             0.0221   5.86e-41
+   1.0e+3  1   25     0.00131          1.31       0.003854  -0.00112..0.00301             0.0241    6.1e-48
+   1.0e+3  2   25     0.00143         1.428       0.004685 -0.000119..0.00401             0.0221   6.13e-48
+   1.0e+4  1   25    0.000131         1.308      0.0004351 -0.000112..0.000301             0.0241   6.96e-41
+   1.0e+4  2   25    0.000143         1.427      0.0005106  -1.2e-5..0.000401             0.0221   6.95e-41
+   1.0e+6  1   25     1.31e-6         1.307       5.503e-6  -1.12e-6..3.01e-6             0.0241   1.41e-50
+   1.0e+6  2   25     1.43e-6         1.427       6.122e-6   -1.2e-7..4.01e-6             0.0221   1.68e-50
+   1.0e+8  1   25     1.31e-8         1.307       6.778e-8  -1.12e-8..3.01e-8             0.0241   3.46e-46
+   1.0e+8  2   25     1.43e-8         1.427       7.292e-8   -1.2e-9..4.01e-8             0.0221   4.11e-46
+(dev: distance from the self-consistent leading-order balance; |L2 - 2 log K - u|: distance of
+ log s2 from the exponential-linear prediction 2 log K + u_m.  No log log K drift: log|s2| - 2 log K
+ stays at Re u_m, unlike case A != 0 of Example E.  |s2/s2p|: ratio to the product-style guess.)
+
+SUMMARY: every run converged, one point per lattice point and branch m, as Lemma EL predicts: True

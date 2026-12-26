@@ -727,8 +727,9 @@ the case where X has real directions at infinity.
 * **D3. Rational coincidences with omitted values.**
   * Log-scale charts exist for curves (LS⁺, LS_S), for surfaces (LS₂, LS₂c, BC₂) and for curve
     fibres (KZ, LS_V).
-  * Open: boundary varieties of dimension ≥ 3; the small residues (cancellation cases of LS_V,
-    zeros that are not K-adically simple, degenerate BC₂).
+  * Open: boundary varieties of dimension ≥ 3, degenerate BC₂, and what is left of (R) for curve
+    fibres after Theorem R (`CURVE_FIBRES.md` §7h). That is the higher-order cancellation, where
+    the first-order balance vanishes at a lattice point, and one omitted-value coincidence.
 * **D4. Singular directions.** Newton-polygon charts (E⁺, K_S, LS_S) exist for curves and curve
   fibres. For dim W ≥ 2 they are open.
 * **D5. Regularity hypotheses.** These are: schön W (regular ends), (TR°) and TRI for
@@ -817,8 +818,18 @@ it would be a new EAC theorem by itself.
        arranged for n = 2.
      * *Left:* Rouché charts and multiple roots for V failing (CI′). The sheets of the window
        must be assigned to components, which needs the annulus coordinate of the skeleton.
-  3. **Close the residue of (R)**: the cancellation cases of LS_V and zeros that are not
-     K-adically simple, by the next order of the Newton polygon.
+  3. **Close the residue of (R).** *Done at the first order [P]* (`CURVE_FIBRES.md` §7h,
+     Theorem R, checked numerically in Examples H and I).
+     * Every zero at a kink of value < 1 gives points (Theorem KZ′: a Newton polygon with the
+       target point, and Rouché on an intermediate circle; no simplicity condition).
+     * The cancellation cases of LS_V are solved. For A = 0, B ≠ 0 this is an exponential-linear
+       balance with infinitely many solutions (Lemma EL); for A = B = 0, C(δ′) ≠ 0 it gives k roots.
+     * Kinks at value exactly 1 are solved unless a constant is an omitted value.
+     * A path argument along q^⊥ (val f increases until it meets the target) shows that one of
+       these always applies.
+     * *Left:* the higher-order cancellation (the first-order balance vanishes at the lattice
+       point, for instance 𝔩_lin = 0 and S₁ = 𝔩₀). Its next order needs the polynomial structure
+       of the target at that order.
   4. **Density** at E⁺_V points and along rays failing (ND).
   5. **State the assembled theorem** (EAC with density for dim π₁(V) ≥ n − 1 at K-generic
      parameters) and check its case analysis end to end.
