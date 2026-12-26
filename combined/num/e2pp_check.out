@@ -1,0 +1,33 @@
+(1) Leading system Q_i(omega) = i c_i/(2 pi), c = (5.0077, 3.90814)
+  omega = ((-0.27806 - 0.27806j), (0.82862 + 0.82862j)), residual 1.8e-61, Im omega = (-0.2781, 0.8286): good quadrant corner(s): cone(-e1,e2)
+  omega = ((0.27806 + 0.27806j), (-0.82862 - 0.82862j)), residual 1.8e-61, Im omega = (0.2781, -0.8286): good quadrant corner(s): B=cone(e1,-e2)
+  omega = ((0.70711 + 0.70711j), (0.49497 + 0.49497j)), residual 1.9e-61, Im omega = (0.7071, 0.495): good quadrant corner(s): A=cone(e1,e2)
+  omega = ((-0.70711 - 0.70711j), (-0.49497 - 0.49497j)), residual 1.9e-61, Im omega = (-0.7071, -0.495): good quadrant corner(s): cone(-e1,-e2)
+  Each root has exactly one good quadrant corner: the projected fan covers R^2.
+
+(2) The chart at a good corner.
+  corner A=cone(e1,e2), omega0 = ((0.707107 + 0.707107j), (0.494975 + 0.494975j))
+         K    Im t1/sqrtK    Im t2/sqrtK   |t/sqrtK - t*|     -log|u1|      resid
+       1e2      0.7085854       0.494036          0.00435       44.522    6.4e-60
+       1e3      0.7075085      0.4947405          0.00148       140.58    9.2e-60
+       1e4      0.7072272      0.4949069          0.00048       444.36    1.7e-55
+       1e5      0.7071442      0.4949539         0.000153       1405.0    3.3e-60
+       1e6      0.7071186      0.4949682          4.84e-5       4443.0    2.8e-60
+       1e8       0.707108      0.4949741          4.85e-6      44429.0    3.3e-60
+  deviation ratio K = 1e2 -> 1e8: 0.00111 (K^{-1/2} predicts 1e-3)
+  corner B=cone(e1,-e2), omega0 = ((0.278056 + 0.278056j), (-0.82862 - 0.82862j))
+         K    Im t1/sqrtK    Im t2/sqrtK   |t/sqrtK - t*|     -log|u1|      resid
+       1e2       0.282565      0.8296092          0.00706       17.754    2.4e-60
+       1e3      0.2793925      0.8289402           0.0021       55.513    2.6e-60
+       1e4      0.2784698      0.8287219         0.000649       174.97    1.0e-52
+       1e5      0.2781861      0.8286522         0.000204       552.73    1.7e-60
+       1e6      0.2780972      0.8286301          6.43e-5       1747.3    3.0e-60
+       1e8      0.2780603      0.8286209          6.43e-6      17471.0    1.1e-60
+  deviation ratio K = 1e2 -> 1e8: 0.000911 (K^{-1/2} predicts 1e-3)
+
+(3) Control corner C=cone(e1,5e1+e2).
+  omega = ((-0.2781 - 0.2781j), (0.8286 + 0.8286j)): N^-1 Im omega = (-4.421, 0.8286)
+  omega = ((0.2781 + 0.2781j), (-0.8286 - 0.8286j)): N^-1 Im omega = (4.421, -0.8286)
+  omega = ((0.7071 + 0.7071j), (0.495 + 0.495j)): N^-1 Im omega = (-1.768, 0.495)
+  omega = ((-0.7071 - 0.7071j), (-0.495 - 0.495j)): N^-1 Im omega = (1.768, -0.495)
+  No root has N^-1 Im omega in the open positive quadrant: no chart at this corner.

@@ -90,13 +90,22 @@
   limit system square. The points run into the end along v with |u| = e^{K Re η}. Lemma RO gives a
   root from balancing at the ray when the first-order data vary affinely along the orbit.
   `num/ro2_check.py` checks an n = 4 example with K to 10⁴, with a control.
+* **Non-curvilinear multiple components (§2e) [P], new.** When both top forms vanish to the same
+  order m ≥ 2 along a real component C′ = Z(S₁, S₂), with transversal leading forms Q_i, Theorem
+  E⁺⁺₂ balances them against the next-order data.
+  * The balance is the square homogeneous system Q_i(ξ; ω) = −c_i/2πi, at the scale K^{1−1/m}.
+  * The corner is supplied by the degree argument of Lemma X_e: the normal projection of Trop(W)
+    covers ℝ² (Lemma E⁺⁺₂). So no sign condition is needed.
+  * Density follows under (NT⁺⁺) (Corollary Z⁺⁺₂), and the proofs transfer to non-products.
+  * `num/e2pp_check.py` checks an m = 2 example at two corners, with a control corner.
 * **Non-reduced real components (§2c) [P], new.** Theorem E⁺₂ is Theorem E⁺ at a corner of
   Trop(W), for a cone C that is curvilinear of multiplicity m ≥ 2 along a real component. Under
   one sign condition, on the normal r of the reduced equation, the lower-order terms push the
   point K^{θ*} into the end. Corollary Z⁺₂ gives density under a no-tie condition (NT), and
   Corollary KS₂ reduces the blind case (c) to the real-type Kronecker chart GG with a root of a
-  polynomial as the constant, and Corollary Z_KS₂ gives density there at simple roots with (I). For m = 2 every such component falls under one of the two. `num/e2plus_check.py`
-  checks an example with C a real quadric cone counted twice, with a control corner.
+  polynomial as the constant, and Corollary Z_KS₂ gives density there at simple roots with (I).
+  For m = 2 every such component falls under one of the two. `num/e2plus_check.py` checks an
+  example with C a real quadric cone counted twice, with a control corner.
 * **Literature.** For n = 3, X is a curve and dim π₁(V) = 1. That is the range of Mantova–Masser
   (without vertical projections). The new range is n ≥ 4, where 2 ≤ dim π₁(V) = n − 2 ≤ n − 1.
 * Nothing here is machine-checked, and it needs an independent check.
@@ -761,6 +770,8 @@ B), which for curves needed the two-scale chart LS_S. For m ≥ 3 it also misses
 **What is left of non-reduced real components** (ROADMAP M2 step 2).
 * Non-curvilinear components, where both F₁ and F₂ are singular along C′ (Jacobian of rank 0, for
   example F₁ = S₁^{m₁}T₁ and F₂ = S₂^{m₂}T₂). They need a Newton polygon in two normal variables.
+  *Since then (§2e):* when both vanish to the same order m with transversal leading forms, Theorem
+  E⁺⁺₂ gives points with no sign condition. Unequal orders remain.
 * Curvilinear components whose reduced normal r is not real up to a scalar (possible only for
   non-real X). The proof goes through with Im(ωβ) in place of (Im ω)β, and the condition becomes
   one on the arguments of the edge roots. Not analysed.
@@ -982,6 +993,131 @@ overdetermined, and the next order would need lattice approximations of precisio
 * Density at RO₂ points. The approximants involve log g(0, w) along D_ρ, which is not algebraic, so
   the vertex argument of Theorem Z_m does not apply as it stands.
 
+### 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂)
+
+In §2c one of the two equations is reduced along C′, and it confines the displacement to one real
+direction, the kernel of the reduced normal; a sign condition at a corner is then needed. When
+both top forms vanish to the same order m ≥ 2 along C′, the displacement has two free directions,
+the lower-order terms fix it as a root of a square homogeneous system, and the degree argument of
+Lemma X_e supplies the corner.
+
+**Setting (E⁺⁺₂1).**
+* C′ is an irreducible component of C whose real points are Zariski dense in it. Near its generic
+  points, C′ = Z(S₁, S₂) with S_k ∈ ℝ[y] homogeneous of degree δ_k, and ∇S₁, ∇S₂ independent.
+* For some m ≥ 2, F₁ and F₂ lie in the m-th power of the ideal (S₁, S₂) in the local ring at the
+  generic point of C′. Near generic points, F_i = Σ_{|a|=m} A_{i,a}S^a + O(S^{m+1}), with A_{i,a}
+  regular and homogeneous of degree d_i − Σ_k a_kδ_k.
+* **Leading forms.** For ξ ∈ C′ put Q_i(ξ; w) := Σ_{|a|=m} A_{i,a}(ξ)w^a, homogeneous of degree m
+  in w ∈ ℂ².
+* **(TQ)** At generic ξ ∈ C′, Q₁(ξ; ·) and Q₂(ξ; ·) have no common zero in ℂ² ∖ 0.
+  * Then C = C′ near ξ, with multiplicity m², and the Jacobian of (F₁, F₂) vanishes along C′.
+  * So C is not curvilinear along C′, and §2c does not apply.
+* **Next-order data.** c(ξ) := (Φ_{1,d₁−1}(ξ), Φ_{2,d₂−1}(ξ)) is not zero at generic ξ ∈ C′.
+
+**The leading system.** At ξ ∈ C′_ℝ,
+
+  (#)  Q_i(ξ; ω) = −c_i(ξ)/(2πi),  i = 1, 2.
+
+* By (TQ) the system has no zeros at infinity, so by Bézout it has m² roots counted with
+  multiplicity.
+* *Real X.* If the Φ_i are real, then Q_i and c_i are real at real ξ. Put ω = e^{iπ/2m}ω′.
+  * Since Q_i(e^{iπ/2m}ω′) = iQ_i(ω′), (#) becomes the real system Q_i(ξ; ω′) = c_i(ξ)/2π.
+  * A real root ω′ gives Im ω = sin(π/2m)·ω′, which is not zero.
+
+**The normal projection.**
+* S_ξ: ℝⁿ → ℝ², v ↦ (∇S₁(ξ)·v, ∇S₂(ξ)·v). Its kernel is T_ξC′_ℝ.
+* For a maximal cone σ = cone(v₁, v₂) of Trop(W) put N_σ(ξ) := S_ξV_σ, a real 2 × 2 matrix.
+
+> **Lemma E⁺⁺₂ (a corner exists) [P].** Let ξ ∈ C′_ℝ. Suppose S_ξ is proper on Trop(W), that is
+> Trop(W) ∩ T_ξC′_ℝ = {0}, and injective on the span of some maximal cone. Then S_ξ(Trop W) = ℝ².
+> So every ϑ ∈ ℝ² outside the finitely many lines spanned by the images of rays lies in
+> S_ξ(relint σ) for some maximal cone σ with N_σ(ξ) invertible.
+
+*Proof.* As in Lemma X_e of `CURVE_FIBRES.md` §7b: the pushforward (S_ξ)_*[Trop W] is a balanced
+2-dimensional weighted complex in ℝ², so it has constant density.
+* The density is positive near the image of a cone on which S_ξ is injective.
+* Hence every point of ℝ² off the images of the rays, and off the images of the cones on which
+  S_ξ is not injective (these are lines), lies in the interior of S_ξ(σ) for some maximal σ with
+  N_σ(ξ) invertible. ∎
+
+> **Theorem E⁺⁺₂ (a non-curvilinear multiple real component) [P].** Assume (E⁺⁺₂1), (TQ) and
+> c ≢ 0 on C′. Let ξ̂₀ ∈ C′_ℝ be generic, ω₀ a simple root of (#) at ξ̂₀, and σ a maximal cone of
+> Trop(W) along which W has a regular end, such that N := N_σ(ξ̂₀) is invertible and
+> **N^{−1}Im ω₀ lies in the open positive quadrant**, that is, Im ω₀ ∈ S_ξ̂₀(relint σ). Put
+> θ := 1 − 1/m. Then X × W has infinitely many exponential points
+>
+>   y = 2πi(p + Vt) + log h(e^{2πit}),  t = τ₀(p) + K^θ(N^{−1}ω₀ + o(1)),
+>
+> with p ∈ ℤⁿ in an open cone around ℝ₊ξ̂₀ and K := |ξ(p)|. Both end coordinates are at most
+> e^{−cK^θ}. Lattice points p and p′ give the same point only if p − p′ ∈ Vℤ².
+
+*Proof.*
+1. **Base points.** N is invertible, so span_ℝσ ∩ T_ξ̂₀C′_ℝ = 0. As in step 1 of Theorem E⁺₂, there
+   is an open cone Γ around ξ̂₀ and a real-analytic τ₀: Γ → ℝ², homogeneous of degree 1, with
+   ξ(p) := p + Vτ₀(p) ∈ C′_ℝ. Put ξ̂ := ξ(p)/K.
+2. **Expansion.** Write t = τ₀(p) + K^θN_σ(ξ̂)^{−1}ω and y = 2πi(ξ(p) + Vt′) + α, with
+   t′ := t − τ₀(p) and α := log h(u). Then w := S_ξ̂Vt′ = K^θω, and |t′| ≍ K^θ.
+   * Since S_k(ξ(p)) = 0: S_k(y) = (2πi)^{δ_k}K^{δ_k−1}(w_k + O(K^{2θ−1} + |α|)).
+   * A_{i,a}(y) = (2πiK)^{deg A_{i,a}}(A_{i,a}(ξ̂) + O(K^{θ−1})).
+   * Terms of order m + 1 in S contribute O(K^{d_i−m−1}|w|^{m+1}), and
+     Φ_{i,d_i−1}(y) = (2πiK)^{d_i−1}(c_i(ξ̂) + O(K^{θ−1})). Lower-degree parts are O(K^{d_i−2}).
+   * Since mθ = m − 1, dividing by (2πi)^{d_i}K^{d_i−1} gives
+     Q_i(ξ̂; ω) + c_i(ξ̂)/(2πi) + O(K^{−1/m}(log K)^C) + O(K^C|u|).
+3. **The end is reached.** For ω near ω₀, Im t = K^θN_σ(ξ̂)^{−1}Im ω, because τ₀ is real. For ξ̂
+   near ξ̂₀ this lies in K^θ times a compact subset of the open positive quadrant. So
+   |u_k| = e^{−2π Im t_k} ≤ e^{−cK^θ}, and the u-terms are negligible.
+4. **Rouché.** The normalised system converges to (#) uniformly for ξ̂ near ξ̂₀ and ω near ω₀.
+   Since ω₀ is simple, it has a zero ω_p near ω₀ for every p in a smaller cone with K large.
+5. **Distinct points.** As in step 5 of Theorem E⁺₂. ∎
+
+* **Where the sign condition went.** In §2c the reduced equation forces the displacement into the
+  real line ker(r·V), which must meet the open quadrant: a sign condition. Here (#) fixes the
+  displacement up to the finitely many roots, and the corner is found by Lemma E⁺⁺₂, whose only
+  input is properness.
+* **Corollary E⁺⁺₂′.** Let W be schön. Assume (E⁺⁺₂1), (TQ), c ≢ 0, and at a generic ξ̂₀ ∈ C′_ℝ:
+  * (#) has a simple root ω₀ with Im ω₀ outside the image lines of the rays;
+  * S_ξ̂₀ is proper on Trop(W) and injective on some maximal cone.
+
+  Then Lemma E⁺⁺₂ supplies σ, and X × W has infinitely many exponential points. For real X the
+  condition Im ω₀ ≠ 0 holds at every real root of the real system.
+
+> **Corollary Z⁺⁺₂ (density) [P].** Assume Theorem E⁺⁺₂ with X irreducible, and:
+> * **(NT⁺⁺)** for each d ∈ ℤ² ∖ 0, the function ξ ↦ d·N_σ(ξ)^{−1}Im ω₀(ξ) does not vanish
+>   identically on C′_ℝ near ξ̂₀, where ω₀(ξ) is the continuation of the root.
+>
+> Then the exponential points of X × W are Zariski dense in X × W.
+
+*Proof.* This is the proof of Corollary Z⁺₂.
+* *Approximants.* Delete the u-terms. The system Φ(2πi(p + Vt) + α₀) = x is polynomial in (p, t),
+  and its zero near the position of Theorem E⁺⁺₂ is simple. So it gives an algebraic approximant
+  t°(p), exponentially close to the true t(p).
+* *Immersion.* As in Corollary Z⁺₂.
+* *Directions.* At the exponential points, −log|u^j| = 2πK^θ j·N_σ(ξ̂)^{−1}Im ω₀(ξ̂) + o(K^θ). So
+  ā(ξ̂) := N_σ(ξ̂)^{−1}Im ω₀(ξ̂) plays the role of ā. By (NT⁺⁺), on an open subcone the minimising
+  face of the Newton polyhedron is a single vertex, with a uniform gap.
+* *The vertex case.* As in Corollary Z⁺₂. ∎
+
+* **Non-products.** Replace the regular end of W by the K-adic end of the fibre along σ, with
+  (TRI*) at the real points used, and Trop(W) by the fibre fan Σ in Lemma E⁺⁺₂.
+  * The fibre's drift α = O(log K) enters step 2 only through the error O(|α|K^{−θ}), because
+    θ ≥ 1/2. So the proof is unchanged, and simpler than that of Proposition E⁺₂_V
+    (`SURFACE_FIBRES.md` §7a), since there is no composite Newton polygon.
+  * Density uses the log-Puiseux approximants of Theorem Z_E⁺, as in Corollary Z⁺₂_V. Call these
+    Proposition E⁺⁺₂_V and Corollary Z⁺⁺₂_V.
+* **What is left of the non-curvilinear case.**
+  * Unequal orders m₁ ≠ m₂: the two equations balance at different scales in the two normal
+    directions, which is a two-dimensional tropical intersection problem.
+  * (TQ) failing.
+  * c ≡ 0 on C′: a deeper balance, as condition (c) is for §2c.
+  * Multiple roots, and roots with Im ω₀ on an image line.
+* **Example and check.** `num/e2pp_check.py` (§5) takes n = 4, C′ = {y₁ = y₂ = 0} and
+  F_i = Q_i(y₁, y₂), real quadratic forms (m = 2), at ξ̂ = e₃.
+  * The four roots of (#) have Im ω in the four open quadrants, one each. So each quadrant corner
+    cone(±e₁, ±e₂) works for exactly one root, as Lemma E⁺⁺₂ predicts.
+  * At two of these corners Newton's method from t = √K N^{−1}ω₀ converges, for K = 10² … 10⁸,
+    with residuals ≤ 10⁻⁵², |u₁| down to e^{−44429}, and deviation decaying like K^{−1/2}.
+  * At the control corner cone(e₁, 5e₁ + e₂), whose image is a thin sector, no root works.
+
 ## 3. Omitted coincidence values
 
 Let ξ₀ be a smooth real point of C with (E) for L := L(ξ₀) on W. Suppose the row space of L meets
@@ -1029,8 +1165,9 @@ D.
 > **Theorem LS₂.** Assume the setting of §3 with w* omitted, h_D non-constant, and the
 > non-degeneracy (ν) below.
 > * **(α)** Suppose L₂′·v_ρ = 0, and the Kronecker condition holds on D: there are γ₀ ∈ D̃ and
->   g in the closure of L₂′·{p ∈ ℤⁿ : q·p = −j₀}, a coset of G, with h_D(γ₀) + c″ + 2πig = 0. Then X × W has infinitely many exponential points with
->   e^y → D. They have bounded sheet offset δ and log|u| = −(1/k)log K + O(log log K).
+>   g in the closure of L₂′·{p ∈ ℤⁿ : q·p = −j₀}, a coset of G, with h_D(γ₀) + c″ + 2πig = 0.
+>   Then X × W has infinitely many exponential points with e^y → D. They have bounded sheet
+>   offset δ and log|u| = −(1/k)log K + O(log log K).
 > * **(β)** Suppose L₂′·v_ρ ≠ 0 and G is cocompact (G spans ℂ over ℝ). Suppose also that, if G is
 >   discrete, h_D is injective on an open subset of D̃ whose image contains a disc of radius
 >   larger than the covering radius of G. Then the same conclusion holds, with sheet offsets
@@ -1652,6 +1789,20 @@ of `num/s2_check.py`), at 110 digits.
     This is the size of the cross terms f·A(Z) with |Z| ≍ log K.
   * Residuals are ≤ 10⁻⁵³ relative to K.
 
+**Theorem E⁺⁺₂** (`num/e2pp_check.py`, output `num/e2pp_check.out`).
+* n = 4, C′ = {y₁ = y₂ = 0}, F_i = Q_i(y₁, y₂) with real quadratic forms without a common zero
+  (m = 2), Φ_i = F_i + l_i·y + k_i with l_{i,3} real. Lattice points p = (0, 0, K, 1), ξ̂ = e₃.
+* The leading system (#) has four simple roots ω = e^{iπ/4}ω′ with ω′ real. Their imaginary parts
+  lie in the four open quadrants, one each. So each quadrant corner cone(±e₁, ±e₂) is good for
+  exactly one root: the projected fan covers ℝ², as Lemma E⁺⁺₂ says.
+* At the corners cone(e₁, e₂) and cone(e₁, −e₂), Newton's method from t = √K N^{−1}ω₀ converges for
+  K = 10², …, 10⁸, with residuals ≤ 10⁻⁵².
+  * Im t/√K → N^{−1}Im ω₀; the deviation falls by 1.1·10⁻³ and 0.9·10⁻³ from K = 10² to 10⁸,
+    as K^{−1/2} predicts.
+  * −log|u₁| reaches 44429 and 17471.
+* At the control corner cone(e₁, 5e₁ + e₂), whose image is the sector of slopes in (0, 1/5), no
+  root has N^{−1}Im ω₀ in the open positive quadrant.
+
 ## 6. What is left for surfaces
 
 *After Theorem E₂ (§2a)*, the imaginary regime needs charts other than E_m only in real type (T1)
@@ -1692,6 +1843,8 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
     Corollary KS₂, with density at E⁺₂ points under (NT) (Corollary Z⁺₂). Left: non-curvilinear
     components, a non-real reduced normal, sign failures at every corner, the blind case with an
     omitted rational coincidence, and density without (NT) or at KS₂ points.
+  * *Since then (§2e):* non-curvilinear components of equal order with transversal leading forms
+    are Theorem E⁺⁺₂, with density under (NT⁺⁺).
 * **A global argument.** For curves, Lemma D showed that some chart always works. For surfaces
   there are two sign conditions: the corner condition (CC) of Theorem LS₂c and the orthant
   condition of E_m. They need a topological input of the kind Theorem W gives in the real-part

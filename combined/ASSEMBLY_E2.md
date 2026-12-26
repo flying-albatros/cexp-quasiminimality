@@ -85,6 +85,7 @@ an explicit residue.
 | (T) | a non-degenerate contact of the tangent-cone quotient Q₁ (Lemma TC), for instance for almost every linear position when Q₁ has no real points | always at the resulting E_m contact (Theorem Z_m) |
 | (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂) |
 | (M), curvilinear, (c) holds (for m = 2: θ* ≤ 0) | (E) and (F) or a non-exceptional value (Corollary KS₂) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary Z_KS₂) [Gal] |
+| (M), non-curvilinear: F₁, F₂ of the same order m ≥ 2 along C′ = Z(S₁, S₂), (TQ), c ≢ 0 | a simple root ω₀ of (#) with Im ω₀ off the image lines of the rays, and the normal projection proper on Trop(W) and injective on some cone (Theorem E⁺⁺₂, Lemma E⁺⁺₂, W schön) | (NT⁺⁺) (Corollary Z⁺⁺₂) |
 | (S), (E) failing on an open set of real points of a real-type C′, r = 1 | always (Lemma CYL with Theorem PC) | not claimed (remark after Lemma CYL) |
 | same, r ≥ 2, case B | (B2) (Proposition D2_B) | (B2) (Proposition D2_B) |
 | same, r ≥ 2, case A | a non-degenerate root of the RO₂ limit system, for instance by Lemma RO (Theorem RO₂) | rational ξ₀, (RO-D) and (RO-w) (Proposition Z_RO₂) |
@@ -212,7 +213,12 @@ chart, hence on V. ∎
     root w₀ of g. The KS₂ limit system is a smooth family over ε near A_{w₀}, so Theorem ZI
     applies with L := (g′(w₀)ℓ₁; ℓ₂).
   * For m = 2 the two cases are exhaustive (Lemma E⁺₂(d)).
-* **(M) non-curvilinear** (both F_i singular along C′): no chart. Residue.
+* **(M) non-curvilinear** (both F_i singular along C′).
+  * *Same order m with (TQ) and c ≢ 0:* Theorem E⁺⁺₂ (`PRODUCTS_SURFACE.md` §2e). The leading
+    system (#) is square and homogeneous at the scale K^{1−1/m}, and Lemma E⁺⁺₂ finds the corner
+    by the degree argument, so no sign condition is needed. Density is Corollary Z⁺⁺₂ under
+    (NT⁺⁺).
+  * *Unequal orders*, (TQ) failing, or c ≡ 0 on C′: no chart. Residue.
 
 ### 2.5 (E) failing (D2)
 * Lemma D2: on a real-type component where (E) fails on an open set of real points, one rational
@@ -255,9 +261,11 @@ only if every component of C is bad. A component is bad only through one of thes
 4. **Coincidence values in B** that are attained but exceptional (Proposition BR).
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
    contacts at the last level.
-6. **(M)** non-curvilinear non-reduced components; non-real reduced normals; sign failures at
-   every corner; the blind case with an omitted rational coincidence (a surface LS_S); density
-   without (NT), and at KS₂ points without (I) or at multiple roots of g.
+6. **(M)** non-curvilinear non-reduced components of unequal orders, or with (TQ) failing or
+   c ≡ 0 (equal orders with (TQ) and c ≢ 0 are Theorem E⁺⁺₂); non-real reduced normals; sign
+   failures at every corner; the blind case with an omitted rational coincidence (a surface
+   LS_S); density without (NT) or (NT⁺⁺), and at KS₂ points without (I) or at multiple roots of
+   g.
 7. **D2** r = 1 density; and for r ≥ 2: c̃ constant along the R-orbits (the two-scale core),
    non-affine c̃ without a root, vertical boundary curves, hyperplane fibres.
 8. **W not schön**, wherever a row uses regular ends.
@@ -288,6 +296,7 @@ Lemma X₂, and (TRI), (TRI*), (TR), (ED) and (ν_V) the conditions of its §§1
 | (T) | a non-degenerate contact of the tangent-cone quotient with π_*Σ, and (TRI) (Lemma TC_V) | (TRI*), and C′ in no rational hyperplane (Lemma ZR_V) |
 | (M), curvilinear, θ* > 0 | some corner σ with the sign condition, N(ξ̂) invertible and (TRI*) at real points (Proposition E⁺₂_V) | a simple edge root and (NT) (Corollary Z⁺₂_V) |
 | (M), curvilinear, (c) (for m = 2: θ* ≤ 0) | a transverse crossing of ker(∇S; ∇F₂) with T(ζ₀) and (TR) (Corollary KS₂_V(1)); or the conditions of Corollary KS₂_V(2) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary KS₂_V) |
+| (M), non-curvilinear, same order m, (TQ), c ≢ 0 | as for products, with Σ for Trop(W) and (TRI*) at the real points used (Proposition E⁺⁺₂_V, `PRODUCTS_SURFACE.md` §2e) | (NT⁺⁺) (Corollary Z⁺⁺₂_V) |
 | (S), (E) failing at every non-transverse crossing, no transverse crossing | not claimed (§7b of `SURFACE_FIBRES.md`) | not claimed |
 
 > **Theorem M2_V [P].** Let V ⊆ ℂⁿ × (ℂ^×)ⁿ be free, rotund and irreducible, satisfying (CI) with
@@ -343,7 +352,10 @@ M2_P. ∎
   alone.
   * Proposition E⁺₂_V and Corollary KS₂_V cover the two cases, each with its own conditions.
   * The blind case gains cell charts at transverse crossings, with no Gallinaro theorem.
-* **(M), non-curvilinear**, and **D2** with only non-transverse crossings: no chart (residue).
+* **(M), non-curvilinear** of equal order: Proposition E⁺⁺₂_V. The drift α = O(log K) enters only
+  the error O(|α|K^{−θ}), with θ = 1 − 1/m ≥ 1/2.
+* **(M), non-curvilinear** otherwise, and **D2** with only non-transverse crossings: no chart
+  (residue).
 
 ### 4.2 The residue for non-products
 
@@ -359,8 +371,8 @@ component is bad only through one of these failures.
    * the coincidence value is in B; or
    * it is omitted and (ED) fails, or (ν_V) fails or the product's conditions fail.
 4. **(T)** as for products (item 5 of §3).
-5. **(M)** non-curvilinear components; (TRI*) failing at the real points; the product's
-   failures (item 6 of §3) with Σ for Trop(W); density without (NT) or at multiple roots.
+5. **(M)** (TRI*) failing at the real points; the product's failures (item 6 of §3) with Σ for
+   Trop(W); density without (NT) or (NT⁺⁺), or at multiple roots.
 6. **Density** on components that lie in rational hyperplanes (aligned resonances of Lemma
    ZR_V(4) and of the rational real type), and at the log-scale charts of Theorem CC_ED.
 7. **(TR) or (TRI) failing** at the generic points used, or a non-schön limit fibre where Theorem

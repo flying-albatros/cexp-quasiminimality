@@ -737,8 +737,9 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
   * For surfaces even singular real points mostly give charts. Lemma E₂′ handles points that are
     smooth on their component, and Lemma TC handles points that are singular on it, through the
     tangent cone (`PRODUCTS_SURFACE.md` §2b). Curvilinear non-reduced real components are handled
-    by Theorem E⁺₂ and Corollary KS₂ (§2c). What is left is real-type data at first order,
-    non-curvilinear non-reduced components, and degenerate data.
+    by Theorem E⁺₂ and Corollary KS₂ (§2c), and non-curvilinear ones of equal order by Theorem
+    E⁺⁺₂ (§2e). What is left is real-type data at first order, non-curvilinear non-reduced
+    components of unequal orders, and degenerate data.
   * In the real-part regime: degenerate contacts that Theorem FK and Corollary FG do not cover,
     such as non-isolated contacts and non-regular ends.
   * For products with a curve this never happens (Lemma D). In higher dimension the missing
@@ -768,8 +769,12 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     along which C is curvilinear: E⁺₂ at a corner under one sign condition, KS₂ in the blind case
     (c). For multiplicity 2 every such component falls under one of the two, each with its own
     non-degeneracy conditions.
-  * Open: non-curvilinear components (two normal variables), the blind case with an omitted
-    rational coincidence (a surface LS_S), and dim W ≥ 3.
+  * *Since then (`PRODUCTS_SURFACE.md` §2e):* non-curvilinear components where both top forms
+    have the same order m along C′, with transversal leading forms: Theorem E⁺⁺₂. The balance is a
+    square homogeneous system at the scale K^{1−1/m}, and the degree argument of Lemma X_e
+    supplies the corner, so no sign condition is needed.
+  * Open: non-curvilinear components of unequal orders (a two-dimensional tropical balance), the
+    blind case with an omitted rational coincidence (a surface LS_S), and dim W ≥ 3.
 * **D5. Regularity hypotheses.** These are: schön W (regular ends), (TR°) and TRI for
   non-products, and (CI) for the K-adic charts.
   * For curve fibres (CI) is gone at non-degenerate charts (`CURVE_FIBRES.md` §7g,
@@ -970,6 +975,15 @@ non-products with surface fibres.
      * Left: non-curvilinear components, a non-real reduced normal, sign failures at every corner,
        the blind case with an omitted rational coincidence, density without (NT) and at KS₂
        points.
+     * *Since then:* non-curvilinear components of equal order m with transversal leading forms
+       and c ≢ 0 are Theorem E⁺⁺₂ (`PRODUCTS_SURFACE.md` §2e, `num/e2pp_check.py`).
+       * The two top forms balance the next-order data in the square system Q_i(ξ; ω) = −c_i/2πi,
+         at the scale K^{1−1/m}.
+       * Any corner whose projected cone contains Im ω₀ works. One exists because the normal
+         projection of Trop(W) covers ℝ² (Lemma E⁺⁺₂).
+       * Density holds under (NT⁺⁺) (Corollary Z⁺⁺₂), and non-products are covered too
+         (Proposition E⁺⁺₂_V).
+       * Unequal orders remain.
   3. **(E) failing everywhere with dim R ≥ 2 (D2):** a two-scale chart: the quotient problem
      first, then the fibre condition at next order. *Done [P] except the two-scale core*
      (`PRODUCTS_SURFACE.md` §2d, `num/ro2_check.py`).
