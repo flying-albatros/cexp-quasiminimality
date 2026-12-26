@@ -724,7 +724,7 @@ the case where X has real directions at infinity.
 | e = 0 (π₁ dominant) | [lit] Brownawell–Masser | [lit] Brownawell–Masser | [lit] Aslanyan–Kirby–Mantova, Thm 5.1 |
 | Products X × W, W a free curve | [P] Theorem E at a puncture (Lemma D(b), Corollary D′) | [P] Theorem PC, every degree (`PRODUCTS_CURVE.md`) | [P] Theorem PCZ (`DENSITY_CURVE.md`) |
 | Non-products with curve fibres (e = 1) | [P] Corollary E_V′ at every end-type component of C_X, under TRI and ¬(NF), in either regime (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7h); no schön condition (Theorem TR°) and no (CI) at non-degenerate charts (Theorem CI_K) | [P] at every density-good component of C_X (Theorem M1, `ASSEMBLY_E1.md`): end type with no irrationality condition (Lemma ZR_E), real type irrational (Corollary ZC), E⁺-type factors at simple edge roots (Theorem Z_E⁺), rational hyperplanes under (OP3) and (Q) (Corollary DR) |
-| Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro); in both regimes at every component of C_X without real points (Corollary W′) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR). Open at the LS₂, LS₂c and BC₂ points |
+| Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro); in both regimes at every component of C_X without real points (Corollary W′) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`). At real points singular in C: Lemmas E₂′ and TC (§2b); at curvilinear non-reduced real components, Theorem E⁺₂ under one sign condition at a corner, or Corollary KS₂ in the blind case (Gallinaro) (§2c) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR); Corollary Z⁺₂ at E⁺₂ points under (NT). Open at the LS₂, LS₂c and BC₂ points |
 | Products, dim W ≥ 3 | [P] as for surfaces | [P] Corollary GG at smooth real points with (E), and with (F) or a non-exceptional coincidence (Gallinaro); end charts of type E₂ away from real type | [P] Z_m, ZI and ZR, as for surfaces |
 | Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces; in both regimes at every component of C_X without real points (Corollary W′) | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e); Corollary GG_K at the other crossings (Gallinaro) | [P] Theorems ZI_K and ZI_KK at irrational directions; Theorem ZI_FK at FK_V points under (I) or (ZR) (`FACE_KRONECKER.md` §6) |
 
@@ -736,8 +736,9 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     them carries contacts as in the real-part regime (Corollary W′, §4.4).
   * For surfaces even singular real points mostly give charts. Lemma E₂′ handles points that are
     smooth on their component, and Lemma TC handles points that are singular on it, through the
-    tangent cone (`PRODUCTS_SURFACE.md` §2b). What is left is real-type data at first order,
-    non-reduced real components, and degenerate data.
+    tangent cone (`PRODUCTS_SURFACE.md` §2b). Curvilinear non-reduced real components are handled
+    by Theorem E⁺₂ and Corollary KS₂ (§2c). What is left is real-type data at first order,
+    non-curvilinear non-reduced components, and degenerate data.
   * In the real-part regime: degenerate contacts that Theorem FK and Corollary FG do not cover,
     such as non-isolated contacts and non-regular ends.
   * For products with a curve this never happens (Lemma D). In higher dimension the missing
@@ -755,7 +756,13 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     the first-order balance vanishes at a lattice point, and one omitted-value coincidence. It
     matters only when C_X has no good end-type component (Corollary E_V′).
 * **D4. Singular directions.** Newton-polygon charts (E⁺, K_S, LS_S) exist for curves and curve
-  fibres. For dim W ≥ 2 they are open.
+  fibres.
+  * For surfaces, Theorem E⁺₂ and Corollary KS₂ (`PRODUCTS_SURFACE.md` §2c) cover real components
+    along which C is curvilinear: E⁺₂ at a corner under one sign condition, KS₂ in the blind case
+    (c). For multiplicity 2 every such component falls under one of the two, each with its own
+    non-degeneracy conditions.
+  * Open: non-curvilinear components (two normal variables), the blind case with an omitted
+    rational coincidence (a surface LS_S), and dim W ≥ 3.
 * **D5. Regularity hypotheses.** These are: schön W (regular ends), (TR°) and TRI for
   non-products, and (CI) for the K-adic charts.
   * For curve fibres (CI) is gone at non-degenerate charts (`CURVE_FIBRES.md` §7g,
@@ -786,7 +793,8 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
   * E⁺-type charts whose edge polynomial has only multiple roots (simple roots are done:
     `CURVE_FIBRES.md` §7i, Theorem Z_E⁺ and Corollary Z_E⁺′), LS₂-type points, and FK_V points
     outside (I) and (ZR) (Theorem ZI_FK, `FACE_KRONECKER.md` §6, covers those);
-  * non-reduced top forms.
+  * non-reduced top forms, apart from E⁺₂ points under (NT) (Corollary Z⁺₂,
+    `PRODUCTS_SURFACE.md` §2c).
 
 ### 7.1 Route A: the steps
 
@@ -933,6 +941,17 @@ non-products with surface fibres.
        position, also degenerate contacts at the last level of the iteration.
   2. **Non-reduced real components (D4):** surface versions of Theorems E⁺ and K_S, with a
      Newton polygon in the normal direction. Density by the truncation argument of Theorem Z_E⁺.
+     *Done [P] for curvilinear components* (`PRODUCTS_SURFACE.md` §2c, `num/e2plus_check.py`).
+     * Theorem E⁺₂: a Newton polygon along the curve cut out by the reduced equation in the plane
+       of the corner, with the parity of Theorem E⁺. It gives points at a corner whose cone
+       satisfies the sign condition for the reduced normal r.
+     * Corollary Z⁺₂: density under (NT), by the vertex case of Theorem Z_m with algebraic
+       truncated approximants.
+     * Corollary KS₂: the blind case is the real-type Kronecker chart GG, with a root of g as the
+       constant. For m = 2 every curvilinear component falls under one of the two.
+     * Left: non-curvilinear components, a non-real reduced normal, sign failures at every corner,
+       the blind case with an omitted rational coincidence, density without (NT) and at KS₂
+       points.
   3. **(E) failing everywhere with dim R ≥ 2 (D2):** a two-scale chart: the quotient problem
      first, then the fibre condition at next order.
   4. **Density at LS₂, LS₂c and BC₂ points.** These are aligned resonances, as LS points were for

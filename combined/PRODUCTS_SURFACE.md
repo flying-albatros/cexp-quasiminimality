@@ -73,6 +73,13 @@
   modulo the real line; with Theorem W in the quotient it gives contacts for almost every linear
   position when that cone has no other real points. `num/e2c_check.py` checks one example of each,
   with a control.
+* **Non-reduced real components (§2c) [P], new.** Theorem E⁺₂ is Theorem E⁺ at a corner of
+  Trop(W), for a cone C that is curvilinear of multiplicity m ≥ 2 along a real component. Under
+  one sign condition, on the normal r of the reduced equation, the lower-order terms push the
+  point K^{θ*} into the end. Corollary Z⁺₂ gives density under a no-tie condition (NT), and
+  Corollary KS₂ reduces the blind case (c) to the real-type Kronecker chart GG with a root of a
+  polynomial as the constant. For m = 2 every such component falls under one of the two. `num/e2plus_check.py`
+  checks an example with C a real quadric cone counted twice, with a control corner.
 * **Literature.** For n = 3, X is a curve and dim π₁(V) = 1. That is the range of Mantova–Masser
   (without vertical projections). The new range is n ≥ 4, where 2 ≤ dim π₁(V) = n − 2 ≤ n − 1.
 * Nothing here is machine-checked, and it needs an independent check.
@@ -192,7 +199,9 @@ case is open.
   without real points are degenerate as in (S1). This includes:
   * (S2a) rational coincidences with w* ∈ B, in particular omitted values (§3–§4 below);
   * (S2b) (E) failing at every smooth real point;
-  * (S2c) all real points of C singular, which needs surface versions of E⁺, K_S and LS_S.
+  * (S2c) all real points of C singular, which needs surface versions of E⁺, K_S and LS_S. *Since
+    then:* §2b for reduced components, and §2c (Theorem E⁺₂, Corollary KS₂) for curvilinear
+    non-reduced real components.
 
 **A remark on n = 3.** Here C is a finite union of lines.
 * At a real smooth point, the row space of L(ξ₀) is the complexification of ξ₀^⊥, so it is real.
@@ -426,7 +435,298 @@ when every component of C has real points and all of them are singular points of
 * Degenerate data: no cone with the sign condition (r vanishing on rays), L′V_σ singular at every
   admissible cone, ξ₀ in the span of a cone of Trop(W), and degenerate contacts at the last level of
   the iteration, for X not in general position.
-* Non-reduced real components, which are M2 step 2.
+* Non-reduced real components: §2c.
+
+### 2c. Non-reduced real components (Theorem E⁺₂, Corollaries Z⁺₂ and KS₂)
+
+In real type a reduced component gives no end chart: Re ω ≡ 0 to all orders (Lemma E₂, step 5).
+A component along which C is non-reduced behaves as a multiple real factor does for curves
+(Theorem E⁺, `CHART_COMPLETENESS.md` §2.5).
+* The lower-order terms of X push the point a distance K^{θ*} off the real locus.
+* The direction of the push is fixed by the reduced equation.
+* So one sign condition, on the normal of the reduced equation, gives an end chart at a corner of
+  Trop(W).
+
+When the lower-order terms are too divisible for that (condition (c)), the leading system at
+bounded distance is the real-type Kronecker system of a reduced component, with the root of a
+polynomial in place of the first constant (Corollary KS₂).
+
+**Setting.**
+* σ = cone(v₁, v₂) is a unimodular maximal cone of Trop(W) along which W has a regular end
+  (`DENSITY_EM.md` §1). Near the corner point, W = {s = u^V h(u)} with V = (v₁ | v₂), h holomorphic
+  on a polydisc and h(0) ∈ (ℂ^×)ⁿ.
+* Write u = e^{2πit} with t ∈ ℂ². The corner is approached when Im t → +∞ in both coordinates.
+* The exponential points near the corner are y = 2πi(p + Vt) + log h(e^{2πit}), with p ∈ ℤⁿ. The
+  lattice points p and p + Vm, m ∈ ℤ², give the same points.
+* Put α₀ := log h(0), ε := (2πi)^{−1} and f_i(z) := (2πi)^{−d_i}(Φ_i(2πiz + α₀) − x_i). Grouping by
+  powers of ε as in Theorem E⁺, f_i = Σ_j ε^jB_{i,j} with B_{i,j} homogeneous of degree d_i − j and
+  B_{i,0} = F_i.
+
+**Hypotheses.**
+* **(E⁺₂1)** F₁ = S^mT, where m ≥ 2, S ∈ ℝ[y] is irreducible over ℂ and S ∤ T. Also F₂ ∈ ℝ[y],
+  and C′ is an irreducible component of Z(S, F₂) whose real points are Zariski dense in it. Along
+  C′, T ≢ 0 and ∇S, ∇F₂ are generically independent.
+  * Then C is *curvilinear* of multiplicity m along C′: the Jacobian of (F₁, F₂) has rank 1 there,
+    with row space ℂ∇F₂.
+  * If instead F₁ = S^mT + GF₂, replace Φ₁ by Φ₁ − G̃Φ₂, with G̃ any polynomial whose top-degree
+    part is G. This changes the equations of X but not X.
+* **(E⁺₂2)** Some ξ̂ ∈ C′_ℝ is *transversal for σ*. That is:
+  * C′ is smooth at ξ̂, the vectors ∇S(ξ̂) and r(ξ̂) := ∇F₂(ξ̂) are independent, and T(ξ̂) ≠ 0;
+  * the 2 × 2 matrix N(ξ̂) with rows ∇S(ξ̂)·V and r(ξ̂)·V is invertible;
+  * the **sign condition (r(ξ̂)·v₁)(r(ξ̂)·v₂) < 0** holds.
+* The transversal points form an open subcone 𝒰_σ of C′_ℝ. It is invariant under ξ̂ ↦ −ξ̂, because
+  each condition is homogeneous.
+* Fix a linear form ℓ on ℝ² that is positive on the open positive quadrant. The sign condition
+  says exactly that the line ker(r(ξ̂)V) meets that quadrant. Let β(ξ̂) be its point with
+  ℓ(β) = 1, and put v_*(ξ̂) := Vβ(ξ̂) ∈ relint σ. Then r·v_* = 0, ∇S·v_* ≠ 0 (as N is invertible),
+  and β(−ξ̂) = β(ξ̂).
+* This v_* is the direction of Theorem LS₂c, and the sign condition is the same as there.
+
+**The composite Newton polygon.**
+* Fix b ∈ ℝ² ∖ 0 with ℓ(b) = 0; then r(ξ̂)·Vb ≠ 0 on 𝒰_σ. For ξ ∈ 𝒰_σ write K := |ξ| and
+  ξ̂ := ξ/K, and solve f₂(ξ + V(λβ + μb)) = 0 for μ.
+  * After rescaling, f_i(Kz) = K^{d_i}Σ_j (ε/K)^jB_{i,j}(z).
+  * The implicit function theorem at (λ/K, μ/K, ε/K) = (0, 0, 0) gives a unique solution
+    μ = μ_ξ(λ) with |μ| ≤ c₀K, for |λ| ≤ c₀K, uniformly for ξ̂ in compact subsets of 𝒰_σ.
+  * The leading curve (ε = 0) is tangent to β at λ = 0, because r·v_* = 0. So
+    μ_ξ(λ) = O(1 + |λ|²/K).
+* Put φ_ξ(λ) := f₁(ξ + V(λβ + μ_ξ(λ)b)). It is K^{d₁} times a convergent series in λ/K and ε/K:
+  φ_ξ(λ) = Σ_{j,a ≥ 0} ε^j c̃_{j,a}(ξ)λ^a, with c̃_{j,a} homogeneous of degree d₁ − j − a.
+  * The c̃_{j,a} are Taylor coefficients of an implicit function, so they are rational functions
+    on C′, regular on 𝒰_σ. "c̃_{j,a} ≢ 0 on C′" below refers to this.
+  * **Parity.** B_{i,j}(−z) = (−1)^{d_i−j}B_{i,j}(z) gives f_i(−z; ε) = (−1)^{d_i}f_i(z; −ε). Since
+    β(−ξ̂) = β(ξ̂), this gives μ_{−ξ}(λ; ε) = −μ_ξ(−λ; −ε) and
+    φ_{−ξ}(λ; ε) = (−1)^{d₁}φ_ξ(−λ; −ε). Hence c̃_{j,a}(−ξ) = (−1)^{d₁−j−a}c̃_{j,a}(ξ), which is the
+    parity of the coefficients c_{j,a} of Theorem E⁺.
+  * **The leading row.** On the leading curve, F₁ = S^mT and S has a simple zero at λ = 0, with
+    derivative ∇S·v_*. So c̃_{0,a} = 0 for a < m, and c̃_{0,m} = (∇S·v_*)^mT ≠ 0 on 𝒰_σ.
+* θ*, the steepest edge, a*, and the **edge polynomial** E_ξ̂(ω) := Σ_{(j,a) on the edge}
+  ε^jc̃_{j,a}(ξ̂)ω^a are then defined from the c̃_{j,a} exactly as in Theorem E⁺.
+
+> **Lemma E⁺₂ (when the chart sees the lower-order terms) [P].** Let k ∈ {0, 1, …, ∞} be the
+> order of vanishing along C′ of Φ_{1,d₁−1} restricted to Z(F₂), which is smooth at the generic
+> point of C′. Near a generic point of C′ write Φ_{1,d₁−1}|_{Z(F₂)} = U·S^k + O(S^{k+1}), so that
+> U ≢ 0 on C′ when k < ∞.
+> * (a) If S^{m−j} | Φ_{1,d₁−j} for 1 ≤ j ≤ m − 1 (condition (c) for Φ₁), then θ* ≤ 0.
+> * (b) If k ≤ m − 2, then θ* ≥ 1 − 1/(m − k) > 0.
+> * (c) If 2k < m, the edge is binomial, θ* = (m − 1 − k)/(m − k), and its non-zero roots are the
+>   solutions of ω^{m−k} = −U(ξ̂) / (2πi·T(ξ̂)(∇S(ξ̂)·v_*)^{m−k}).
+> * (d) For m = 2, θ* > 0 iff Φ_{1,d₁−1} ≢ 0 on C′ (k = 0). Before the normalisation of (E⁺₂1),
+>   with F₁ = S²T + GF₂, the condition reads Φ_{1,d₁−1} − GΦ_{2,d₂−1} ≢ 0 on C′; θ* does not
+>   depend on the choice of equations, because φ_ξ is f₁ restricted to the solution curve of
+>   f₂ = 0.
+
+*Proof.*
+* **The ε-row.** Expand the curve as μ = μ⁰ + εμ¹ + O(ε²). The ε-coefficient of φ_ξ is
+  B_{1,1}(ξ + Vs⁰) + ∇F₁(ξ + Vs⁰)·Vμ¹b, where s⁰ := λβ + μ⁰b parametrises the leading curve.
+  * On the leading curve S = O(λ). So ∇F₁ = mS^{m−1}T∇S + S^m∇T = O(λ^{m−1}).
+  * B_{1,1} = Φ_{1,d₁−1} + DF₁(z)[α₀] ≡ Φ_{1,d₁−1} modulo S^{m−1}.
+  * So for a < m − 1, c̃_{1,a} is the a-th Taylor coefficient in λ of Φ_{1,d₁−1} along the leading
+    curve. That curve lies in Z(F₂) and crosses C′ transversally there, because S has a simple
+    zero on it. So at generic ξ̂ its first non-zero coefficient is c̃_{1,k} = U(∇S·v_*)^k.
+  * This gives (b).
+* **(c)** is the explicit case of Theorem E⁺.
+  * Points (j, a) with j ≥ 2 have slope 1 − j/(m − a) ≤ 1 − 2/m, which is < 1 − 1/(m − k) exactly
+    when 2k < m.
+  * Points (1, a) with k < a < m have smaller slope than (1, k).
+  * The edge equation c̃_{0,m}ω^m + εc̃_{1,k}ω^k = 0 is the stated one.
+* **(a)** By the induction in the proof of Lemma E, (c) gives S^{m−j} | B_{1,j} for every j < m.
+  * Restricted to the full curve, S has a simple zero at some λ₀ = Σ_{j≥1}ε^jK^{1−j}λ_j. Each
+    power of λ₀ carries at least the same power of ε.
+  * So every term ε^jK^{…}λ^a of ε^jB_{1,j} restricted to the curve has a ≥ m − j, or is
+    obtained from such a term by trading powers of λ for powers of ε.
+  * Hence every point (j, a) with j ≥ 1 and a < m satisfies a ≥ m − j, that is,
+    1 − j/(m − a) ≤ 0.
+* **(d)** For m = 2 only the point (1, 0) can give θ* > 0. Without the normalisation, the
+  computation of the ε-row at λ = 0 gives c̃_{1,0}(ξ) = B_{1,1}(ξ) − G(ξ)B_{2,1}(ξ).
+  * Indeed ∇F₁(ξ) = G(ξ)r(ξ) on C′, and r·Vμ¹(0)b = −B_{2,1}(ξ) by the ε-row of the curve.
+  * With B_{1,1} = Φ_{1,d₁−1} + G r·α₀ and B_{2,1} = Φ_{2,d₂−1} + r·α₀ on C′, this is
+    Φ_{1,d₁−1} − GΦ_{2,d₂−1}. ∎
+
+> **Theorem E⁺₂ (a multiple real factor at a corner) [P].** Assume (E⁺₂1), (E⁺₂2) and θ* > 0.
+> Then X × W has infinitely many exponential points y with e^y tending to the corner point of σ.
+> Along them:
+> * y = 2πi(p + Vt) + log h(e^{2πit}) with p ∈ ℤⁿ and t = τ₀(p) + λβ(ξ̂) + μb;
+> * τ₀(p) ∈ ℝ², and ξ := p + Vτ₀(p) is a transversal point of C′_ℝ, with K := |ξ| and
+>   ξ̂ := ξ/K;
+> * λ = K^{θ*}(ω + o(1)), where ω is a root of E_ξ̂ with Im ω > 0, and μ = O(1 + K^{2θ*−1});
+> * so Im t = K^{θ*}(Im ω)β(ξ̂) + o(K^{θ*}), and both coordinates of u are at most e^{−cK^{θ*}}.
+>
+> There is such a point over every lattice point of an open cone Γ′ ⊂ ℝⁿ, once |p| is large.
+> Lattice points p, p′ give the same point only if p − p′ ∈ Vℤ², and Γ′ meets infinitely many
+> classes.
+
+*Proof.*
+1. **Base points.** N(ξ̂) is invertible, so span_ℝσ is transversal to C′_ℝ at ξ̂. The implicit
+   function theorem gives an open cone Γ around ξ̂ and a real-analytic τ₀: Γ → ℝ², homogeneous of
+   degree 1, with ξ(p) := p + Vτ₀(p) ∈ C′_ℝ transversal. The map p ↦ ξ(p) is the projection along
+   span_ℝσ, a submersion onto an open piece of C′_ℝ.
+2. **The Newton polygon.** By the parity of the c̃_{j,a} and β(−ξ̂) = β(ξ̂), steps 2 and 3 of the
+   proof of Theorem E⁺ apply verbatim, with |p| replaced by K and the c_{j,a} by the c̃_{j,a}.
+   The series φ_ξ is infinite, but its terms off the edge are dominated by a convergent geometric
+   series, so the error is still O(K^{E*−η}).
+   * Only the finitely many c̃_{j,a} with j < m and a ≤ m enter θ* and the edge, since θ* > 0
+     forces j < m − a on the edge. Let 𝒰₀ ⊂ 𝒰_σ be the open dense symmetric set where each of
+     them that is ≢ 0 on C′ is non-zero.
+   * Uniformly for ξ̂ in compact subsets of 𝒰₀ and |ω| ≤ M,
+     K^{−E*}φ_ξ(K^{θ*}ω) = E_ξ̂(ω) + O(K^{−η}), with E* := d₁ − m(1 − θ*) and some η > 0.
+   * There are ξ̂₀ ∈ 𝒰₀ (the first choice or its negative) and a root ω₀ of E_ξ̂₀ with
+     Im ω₀ > 0, a circle 𝒞 around ω₀ of radius < Im ω₀/2 on which E_ξ̂ has no zero, and a compact
+     neighbourhood 𝒦 of ξ̂₀ on which E_ξ̂ has a zero inside 𝒞.
+3. **The end is reached.** For ω inside 𝒞 and λ = K^{θ*}ω:
+   * Im λ ≥ (Im ω₀/2)K^{θ*};
+   * μ = O(1 + K^{2θ*−1}) = o(K^{θ*}), since θ* < 1;
+   * β lies in the open positive quadrant, and τ₀ is real.
+   So Im t ≥ c₁K^{θ*} in both coordinates, and |u_i| ≤ e^{−2πc₁K^{θ*}}.
+4. **Rouché.** Let Γ′ := {p ∈ Γ : ξ(p)/|ξ(p)| ∈ int 𝒦}, and take p ∈ Γ′ ∩ ℤⁿ.
+   * The equations of an exponential point are f_i(ξ + V(λβ + μb)) + R_i = 0, i = 1, 2. Here R_i
+     comes from replacing α₀ by log h(u); it is holomorphic in (λ, μ), with R_i = O(K^{d_i}|u|).
+   * Solve the second equation for μ by the implicit function theorem: μ = μ_ξ(λ) + O(K^C|u|).
+   * Substituting into the first gives K^{−E*}G_p(K^{θ*}ω) = E_ξ̂(ω) + O(K^{−η}) on and inside 𝒞.
+   * Rouché gives a zero ω_p inside 𝒞 for all large K.
+5. **Distinct points.** As in Theorem E⁺, step 5. y determines e^y, hence u (the corner chart is
+   injective), hence t modulo ℤ², hence p modulo Vℤ². ∎
+
+*Where the sign condition comes from.* The second equation forces r·Vs = O(1 + K^{2θ*−1}), so the
+displacement s = t − τ₀ is K^{θ*}ωβ plus lower order. Its imaginary part points into the end iff
+β lies in an open quadrant, which is the sign condition. In the reduced real case there is no
+displacement at all at leading order (Lemma E₂, step 5); here the multiplicity m ≥ 2 leaves one
+free direction, the kernel of the reduced normal r.
+
+> **Corollary E⁺₂′ (a good corner).** Let W be free and schön, and assume (E⁺₂1) and θ* > 0.
+> Suppose ∂_{v_ρ}F₂ ≢ 0 on C′ for every ray ρ of Trop(W). Then for generic ξ̂ ∈ C′_ℝ some maximal
+> cone σ satisfies the sign condition for r(ξ̂). If N(ξ̂) is invertible at such a σ, Theorem E⁺₂
+> applies.
+
+*Proof.* For ξ̂ off the proper closed subsets {∂_{v_ρ}F₂ = 0} of C′, r(ξ̂) vanishes on no ray.
+The proof of Theorem E₂(b), with r := r(ξ̂), gives a maximal cone with rays of opposite signs. ∎
+
+> **Corollary Z⁺₂ (density at E⁺₂ points) [P].** Assume the hypotheses of Theorem E⁺₂, with X
+> irreducible and ω₀ a simple root of E_ξ̂₀ (automatic when 2k < m). Assume also:
+> * **(NT)** no non-zero w ∈ ℤv₁ + ℤv₂ has ∂_wF₂ ≡ 0 on C′.
+>
+> Then the exponential points of X × W are Zariski dense in X × W. Freeness of X is not used.
+
+*Proof.* We follow `DENSITY_EM.md` §§2–4 (Theorem Z_m), with these changes.
+* **Approximants (Lemma 1 there).** Delete the u-terms: let t°(p) solve Φ(2πi(p + Vt) + α₀) = x
+  near the position of Theorem E⁺₂.
+  * This is a polynomial system in (p, t).
+  * Its zero is simple: ∂f₂/∂μ ≍ K^{d₂−1}r·Vb ≠ 0, and the restricted first equation has
+    derivative ≍ K^{E*−θ*}E′_ξ̂(ω₀) ≠ 0 in λ.
+  * So t° extends holomorphically to a complex neighbourhood of the lattice points of Γ′, with
+    t°(p + Vm) = t°(p) − m. It is algebraic over ℂ(p), because its graph is an open subset of a
+    component of {(p, t) : Φ(2πi(p + Vt) + α₀) = x} that is étale over the p-space along it.
+* **Exponential closeness (Lemma 2 there).** At p ∈ Γ′ ∩ ℤⁿ the two systems differ by
+  O(K^C|u|), and the normalised Jacobian has a polynomially bounded inverse. So
+  |t(p) − t°(p)| ≤ e^{−cK^{θ*}}.
+* **Immersion (Lemma 3 there).** y°(p) := 2πi(p + Vt°(p)) + α₀ has differential
+  2πi(δp + V·dt°(δp)), which vanishes only for δp ∈ span_ℂ σ. So y° induces an immersion of an
+  open subset of ℂⁿ/span_ℂσ ≅ ℂ^{n−2} into X. Since X is irreducible, a polynomial that vanishes on
+  its image vanishes on X.
+* **Directions (§3 there).** Expand f(y, u^Vh(u)) = Σ_j f_j(y)u^j near the corner. At the
+  exponential points −log|u^j| = 2πj·Im t = 2πK^{θ*}(Im ω₀ + o(1))·j·β(ξ̂) + o(K^{θ*}). So
+  β(ξ̂) plays the role of ā.
+  * For d ∈ ℤ² ∖ 0, d·β(ξ̂) is proportional to ∂_wF₂(ξ̂) with w := d₁v₂ − d₂v₁, because
+    β ∝ (r·v₂, −r·v₁).
+  * By (NT), and because C′_ℝ is Zariski dense in C′, d·β ≠ 0 for ξ̂ in an open dense subset of
+    𝒰_σ, for each of the finitely many differences d of vertices of 𝒩.
+  * So on an open subcone the minimising face of 𝒩 is a single vertex j₀, with a uniform gap.
+* **The vertex case (§4 there).** c_{j₀} := f_{j₀}∘y° is algebraic, and
+  |c_{j₀}(p)| ≤ C|p|^De^{−cK^{θ*}} at the lattice points of that subcone.
+  * If c_{j₀} ≢ 0, the constant term a₀ of its minimal polynomial over ℂ[p] is a non-zero
+    polynomial, and |a₀(p)| ≤ poly(|p|)·|c_{j₀}(p)| there.
+  * But the top-degree form of a₀ is non-zero on an open subcone, where |a₀(p)| ≥ c|p|^{deg a₀}.
+  * So c_{j₀} ≡ 0, and f_{j₀} vanishes on X by the immersion step. This contradicts
+    j₀ ∈ supp_X. ∎
+
+*Without (NT).* (NT) fails only if ∂_wF₂ ≡ 0 on C′ for a lattice vector w ∈ span σ. Then β(ξ̂) has
+a constant rational direction, and the terms of f on an edge of 𝒩 can tie.
+* If μ stays bounded along the chart, for instance when θ* ≤ 1/2 or F₂ is linear, the tied terms
+  have phases linear in p up to Puiseux corrections. The face case of Theorem Z_m (§5 there) should
+  then apply with series in K^{−1/N} in place of series in 1/K, and give density when X is free.
+  This is not written out.
+* If μ grows like K^{2θ*−1}, its growth separates the tied terms or leaves phases with fractional
+  powers of K. Not analysed.
+
+> **Corollary KS₂ (the blind case) [P, conditional on Gallinaro's Theorem 8.8 as Corollary GG
+> is].** Assume (E⁺₂1) and condition (c) for Φ₁: S^{m−j} | Φ_{1,d₁−j} for 1 ≤ j ≤ m − 1.
+> * Write Φ_{1,d₁−m+i} = S^iT_i (0 ≤ i ≤ m).
+> * Let ξ₀ ∈ C′_ℝ be a smooth point of C′ with T(ξ₀) ≠ 0 and ∇S(ξ₀), ∇F₂(ξ₀) independent.
+> * Put L := (∇S(ξ₀); ∇F₂(ξ₀)) and g(w) := Σ_i T_i(ξ₀)w^i, and let w₀ be a root of g.
+> * Suppose (E) holds for L on W. Suppose also that (F) holds for L (in real type: Lℤⁿ is dense
+>   in ℝ²), or that the coincidence value which Proposition BR attaches to the constant
+>   c := (−w₀, Φ_{2,d₂−1}(ξ₀)) lies outside its exceptional set B.
+>
+> Then X × W has infinitely many exponential points y = 2πip + log s, with |p − Kξ₀| bounded.
+>
+> For m = 2, condition (c) can be replaced by θ* ≤ 0, with the quadratic g of the last step of the
+> proof. So, by Lemma E⁺₂(d), every curvilinear real component of multiplicity 2 falls under
+> Theorem E⁺₂ (θ* > 0) or Corollary KS₂ (θ* ≤ 0), each with its own conditions.
+
+*Proof.*
+* **Expansion.** Put p = Kξ₀ + δ and Z := 2πiδ + log s.
+  * Step 1 of Theorem K_S (`PRODUCTS_CURVE.md` §2) gives
+    (2πiK)^{−(d₁−m)}(Φ₁(2πiKξ₀ + Z) − x₁) = g(∇S(ξ₀)·Z) + O(1/K).
+  * Since F₂(ξ₀) = 0, step 1 of Theorem GK (`GENERAL_V.md`) gives
+    (2πiK)^{−(d₂−1)}(Φ₂(2πiKξ₀ + Z) − x₂) = ∇F₂(ξ₀)·Z + Φ_{2,d₂−1}(ξ₀) + O(1/K).
+  * Here ∇S(ξ₀)·δ = ∇S(ξ₀)·p, and likewise for ∇F₂, by Euler. So only Lp enters, as in
+    Theorem GK.
+* **The limit system.** Near a root w₀ of multiplicity μ, g(ℓ₁·Z) = (ℓ₁·Z − w₀)^μ × unit, with
+  ℓ₁ := ∇S(ξ₀). So the limit system is the linear system LZ + c = 0 of Theorem GK, with the first
+  row raised to the power μ. Its zeros are isolated exactly when those of the linear system are.
+* **The rest.** Steps 2–4 of Theorem GK, with multivariable Rouché when μ ≥ 2 (condition (b′) of
+  `GENERAL_V.md` §5), and the use of Gallinaro's theorem and Proposition BR in Corollary GG, then
+  go through unchanged. In real type, (F) for L means that Lℤⁿ is dense (GK3).
+* **m = 2 without (c).** Write F₁ = S²T + GF₂ and replace Φ₁ by Φ′ := Φ₁ − G̃Φ₂.
+  * By Lemma E⁺₂(d), θ* ≤ 0 means that Φ′_{d₁−1} vanishes on C′ near ξ₀. So
+    ∇Φ′_{d₁−1}(ξ₀) = A∇S(ξ₀) + B∇F₂(ξ₀) for some A, B ∈ ℂ, and the K^{d₁} and K^{d₁−1}
+    coefficients of the expansion vanish.
+  * The K^{d₁−2} coefficient is T(ξ₀)(ℓ₁·Z)² + Aℓ₁·Z + Bℓ₂·Z + Φ′_{d₁−2}(ξ₀), with
+    ℓ₂ := ∇F₂(ξ₀). It equals g(ℓ₁·Z) + B(ℓ₂·Z + Φ_{2,d₂−1}(ξ₀)), where
+    g(w) := T(ξ₀)w² + Aw + Φ′_{d₁−2}(ξ₀) − BΦ_{2,d₂−1}(ξ₀).
+  * This triangular change of equations does not change the limit system's zeros or their
+    multiplicities. ∎
+
+*What KS₂ does not reach.* The rational cases with an omitted value (s ≥ 1, coincidence value in
+B), which for curves needed the two-scale chart LS_S. For m ≥ 3 it also misses the data with
+θ* ≤ 0 for which no choice of polynomial equations satisfies (c).
+
+**Example and numerical check** (`num/e2plus_check.py`, output `num/e2plus_check.out`).
+* Take n = 4 and Φ₁ = (y₁ − √2y₂)² + y₃ + 0.3y₄ + c₁, Φ₂ = y₃y₄ − y₁² + l₂·y + c₂, with real X.
+  * Here S = y₁ − √2y₂, m = 2, F₂ = y₃y₄ − y₁², and C is the real quadric cone
+    C′ = {S = 0, y₃y₄ = 2y₂²} counted twice.
+  * C has no smooth point, and C′ has real points and is of real type. So none of Theorem PS,
+    Corollary W′ and Lemma E₂′ applies.
+  * Here k = 0, so θ* = 1/2, and the edge is binomial with ω² = iU(ξ̂)/(2π(∇S·v_*)²), where
+    U = y₃ + 0.3y₄.
+* W has a regular corner along σ = cone(e₁, e₃). There r(ξ)·V = (−2ξ₁, ξ₄), so the sign condition
+  holds where ξ₁ξ₄ > 0.
+* (a) The script uses the scale K := k₂ (so |ξ| = √8·K) and lattice points with ξ/K → (√2, 1, 2, 1),
+  for K = 10² … 10⁸, and finds an exponential point over each.
+  * The S-normal displacement s₁ = ∇S·Vs = (∇S·v_*)λ satisfies s₁² ≈ iU(ξ)/2π, so
+    Im t₁/√K → Im√(2.3i/2π) = 0.427818. The script finds 0.427845 at K = 10⁸, a difference of the
+    size of the O(1) correction.
+  * Im t₂/√K → (2ξ₁/ξ₄)·0.427818 = 1.21003; the script finds 1.21016 at K = 10⁸.
+  * Residuals are ≤ 10⁻⁴², and |u| falls to 10⁻¹¹⁶⁷⁵.
+  * The truncated approximants agree with the points to within |u|, or to the solver tolerance
+    once |u| is below it.
+* (b) Control: the corner cone(−e₁, e₄), where (r·v₁)(r·v₂) = (2ξ₁)ξ₃ > 0.
+  * The script solves the truncated system there near both E⁺ positions.
+  * Each solution has Im t ≈ (∓0.428, ±0.605)√K, so one coordinate of u blows up and the end of
+    that corner is never reached.
+
+**What is left of non-reduced real components** (ROADMAP M2 step 2).
+* Non-curvilinear components, where both F₁ and F₂ are singular along C′ (Jacobian of rank 0, for
+  example F₁ = S₁^{m₁}T₁ and F₂ = S₂^{m₂}T₂). They need a Newton polygon in two normal variables.
+* Curvilinear components whose reduced normal r is not real up to a scalar (possible only for
+  non-real X). The proof goes through with Im(ωβ) in place of (Im ω)β, and the condition becomes
+  one on the arguments of the edge roots. Not analysed.
+* Theorem E⁺₂ with the sign condition failing at every corner for every ξ̂ (r vanishing on a ray
+  along C′), or N(ξ̂) singular at every admissible corner.
+* The blind case with an omitted rational coincidence (a surface LS_S), and m ≥ 3 with θ* ≤ 0 but
+  (c) failing for every choice of equations.
+* Density without (NT), and density at KS₂ points, which is density at GG-type points (Theorems ZI
+  and ZR where they apply).
 
 ## 3. Omitted coincidence values
 
@@ -954,6 +1254,10 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   * *Since then (§2b):* (S2c) is reduced, by Corollary W′, Lemma E₂′ and Lemma TC, to three
     kinds of data. They are non-reduced real components; real points whose iterated tangent cones
     end in complexified real subspaces; and degenerate sign or invertibility data.
+  * *Since then (§2c):* curvilinear non-reduced real components are handled by Theorem E⁺₂ and
+    Corollary KS₂, with density at E⁺₂ points under (NT) (Corollary Z⁺₂). Left: non-curvilinear
+    components, a non-real reduced normal, sign failures at every corner, the blind case with an
+    omitted rational coincidence, and density without (NT) or at KS₂ points.
 * **A global argument.** For curves, Lemma D showed that some chart always works. For surfaces
   there are two sign conditions: the corner condition (CC) of Theorem LS₂c and the orthant
   condition of E_m. They need a topological input of the kind Theorem W gives in the real-part

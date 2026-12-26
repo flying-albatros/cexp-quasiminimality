@@ -1,0 +1,32 @@
+============================================================================================================
+(a) the corner cone(e1, e3) satisfies the sign condition: points over every lattice point
+  k                                  K        Im t1/sqrtK        Im t2/sqrtK     |u|max     |t - t°|      resid   dev/K^.5
+  (0, 100, 0, 100)               100.0        0.455268456        1.322960517   3.77e-13     2.16e-13    4.2e-47      0.126
+  (3, 101, -2, 102)              101.0       0.4533551793        1.304221314   3.69e-13     2.09e-13    3.3e-47      0.123
+  (0, 1000, 0, 1000)            1.0e+3       0.4364472526        1.245488026   2.18e-38     1.19e-38    1.4e-54     0.0388
+  (3, 1001, -2, 1002)           1.0e+3       0.4362779687          1.2437538   2.16e-38     1.17e-38    9.5e-54     0.0388
+  (0, 10000, 0, 10000)          1.0e+4       0.4305410309        1.221225565  3.28e-118          0.0    6.1e-52     0.0122
+  (3, 10001, -2, 10002)         1.0e+4       0.4305248614        1.221057333  3.27e-118     4.86e-63    2.7e-51     0.0122
+  (0, 100000, 0, 100000)        1.0e+5       0.4286784617        1.213581913  1.23e-370     5.69e-47    3.0e-43    0.00385
+  (3, 100001, -2, 100002)       1.0e+5       0.4286768693        1.213565261  1.23e-370     5.69e-47    3.0e-43    0.00385
+  (0, 1000000, 0, 1000000)      1.0e+6        0.428089997        1.211167811 7.05e-1169     7.58e-53    2.0e-45    0.00122
+  (3, 1000001, -2, 1000002)     1.0e+6       0.4280898386        1.211166151 7.05e-1169     2.29e-53    3.1e-46    0.00122
+  (0, 10000000, 0, 10000000)    1.0e+7       0.4279039618        1.210404712 3.85e-3693     1.64e-56    5.6e-46   0.000384
+  (3, 10000001, -2, 10000002)    1.0e+7        0.427903946        1.210404547 3.85e-3693     3.51e-56    7.4e-46   0.000384
+  (0, 100000000, 0, 100000000)    1.0e+8       0.4278451377        1.210163431 1.46e-11675     2.66e-58    1.8e-43   0.000121
+  (3, 100000001, -2, 100000002)    1.0e+8       0.4278451361        1.210163414 1.46e-11675     3.28e-58    1.7e-43   0.000121
+  Im t1/sqrt(K) -> Im sigma, the binomial root:  last ratio 0.42784513613  vs predicted 0.427817932306
+============================================================================================================
+(b) control: the corner cone(-e1, e4), where (r2.v1)(r2.v2) = (2 xi1)(xi3) > 0.
+    Solve the truncated system (u = 0) at that corner near both E+ positions; a point of the
+    end would need Im t in the open positive quadrant.
+  K =     1000, root Im sigma = +0.4278: solution Im t = (-0.4304, +0.6141) * sqrt(K), resid 2.9e-53  -> mixed signs
+  K =     1000, root Im sigma = -0.4278: solution Im t = (+0.4253, -0.5959) * sqrt(K), resid 1.6e-54  -> mixed signs
+  K =  1000000, root Im sigma = +0.4278: solution Im t = (-0.4279, +0.6053) * sqrt(K), resid 1.5e-47  -> mixed signs
+  K =  1000000, root Im sigma = -0.4278: solution Im t = (+0.4277, -0.6047) * sqrt(K), resid 1.3e-47  -> mixed signs
+============================================================================================================
+(a): every lattice point tested carries an exponential point at the corner, with Im t ~ K^(1/2)
+     in both coordinates and |t - t°| of the size of |u| (exponentially small).
+(b): against the sign condition both solutions of the truncated system leave the quadrant:
+     one coordinate of Im t goes to -infinity like K^(1/2), so |u| blows up and the end
+     parametrisation of this corner is never reached.
