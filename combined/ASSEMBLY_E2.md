@@ -408,7 +408,7 @@ over a curve in ℙ³. Several items of §3 shrink.
 | 5. (T) | every branch at a real point is non-real; Lemma E₂β gives charts unless every branch has degenerate first-order data (r_B vanishing on a ray, or a real tangent line) and, if smooth, degenerate second-order data. Second order on singular branches not done |
 | 6. (M) | non-curvilinear components at any weight α ∈ (0, 1) with a simple initial root: Propositions UO and NP (for every n); weight 0 and the curvilinear items unchanged |
 | 7. D2 | r = 1 is always existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and has infinitely many points if e^{−b₀} ∈ W′ (Proposition D2₀⁺), up to its degenerate cases. Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. And not every component can be of this kind (Lemma G4) |
-| 8. contacts on lower cones of a log resolution | unchanged |
+| 8. contacts on lower cones of a log resolution | at components without real points, part of item 1: Proposition W₆ allows touching at any finitely many rays, resolution rays included, and Corollary W₆′ holds for every free W (`PRODUCTS_SURFACE.md` §2h); elsewhere unchanged |
 
 **Where n = 4 stands after Lemmas E₂X, E₂ρ, E₂τ and E₂β** (`PRODUCTS_SURFACE.md` §§2a–2b). Let C′
 be a component of C along which C is generically reduced; otherwise it is of type (M), item 6.

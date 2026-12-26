@@ -2355,23 +2355,29 @@ Re(ζ + h + φ(h)) = Re ζ + a + Re(ℓ(h)²c) + O(|h|³).
 
 > **Proposition W₆ (touching only at rays) [P].** Let n = 4, let C′ be a component of C without
 > real points, and let F ⊆ ℝ⁴ be a balanced 2-dimensional fan with positive weights, connected
-> through codimension one (for instance Trop(W) with W irreducible). Suppose Re(C′) meets the
-> relative interior of no maximal cone of F. Then Re(C′) ∩ F ∖ 0 is a non-empty union of rays of
-> F, and over one of them Re|_{C′} has a point that is not a fold: a singular point of C′, or a
-> smooth point ζ with dim R(ζ) = 2, or with dim R(ζ) = 1 and κ(ζ) = 0.
+> through codimension one (for instance Trop(W) with W irreducible). Suppose Re(C′) ∩ F ∖ 0 lies
+> in finitely many rays: rays of F, or rays inside its cones, such as those of the boundary
+> complex of a log resolution (Lemma NS). Then Re(C′) ∩ F ∖ 0 is a non-empty union of such
+> rays, and over one of them Re|_{C′} has a point that is not a fold: a singular point of C′, or
+> a smooth point ζ with dim R(ζ) = 2, or with dim R(ζ) = 1 and κ(ζ) = 0.
+>
+> In particular this holds if Re(C′) meets the relative interior of no maximal cone of F.
 
 *Proof.* Put Γ := F ∩ S³ and K := Re(C′) ∩ S³, which is closed since Re is proper on C′.
 1. **The touching points.** By Theorem A of `RI_DIM2.md`, K ∩ Γ ≠ ∅. By hypothesis it consists
-   of vertices p₁, …, p_k of Γ, the unit vectors of some rays.
+   of finitely many points p₁, …, p_k of Γ, the unit vectors of some rays. Each is a vertex of
+   Γ or an interior point of an edge.
 2. **Suppose every point of C′ over the p_i is a fold.** Folds are isolated in their fibres, so
    the fibres are finite. For small δ, K ∩ B(p_i, δ) is then the union of the local images of the
    finitely many folds over p_i. By Lemma F each has a locally convex complement, so
-   U_i := B(p_i, δ) ∖ K is convex. The arcs of Γ at p_i lie in U_i ∪ {p_i}.
+   U_i := B(p_i, δ) ∖ K is convex. For small δ, Γ ∩ B(p_i, δ) consists of arcs from p_i, which
+   lie in U_i ∪ {p_i}.
 3. **Pushing the cycle off K.** Let c_P be the cycle of Lemma B of `RI_DIM2.md` for an oriented
-   plane P. In each B(p_i, δ), replace the star of p_i by the geodesic segments from a point
-   p′_i ∈ U_i to the points where its arcs leave the ball, with the same weights and
-   orientations. The segments lie in U_i.
-   * The result c′_P is a cycle, since its boundary at p′_i is that of c_P at p_i, which is 0.
+   plane P. In each B(p_i, δ), replace these arcs by the geodesic segments from a point
+   p′_i ∈ U_i to the points where they leave the ball, with the same weights and orientations.
+   The segments lie in U_i.
+   * The result c′_P is a cycle, since its boundary at p′_i is that of c_P at p_i, which is 0
+     (by Lemma B there at a vertex, and trivially inside an edge).
    * It is supported off K, and c′_P − c_P bounds a chain inside the balls.
 4. **A plane missing the balls.** Choose ζ ∈ C′ with p_i ∉ P_ζ for all i. This is possible.
    * Otherwise p_i ∈ P_ζ for an open set of rulings, for some i. The points λζ with
@@ -2397,22 +2403,27 @@ Re(ζ + h + φ(h)) = Re ζ + a + Re(ℓ(h)²c) + O(|h|³).
    step 5.
 7. **The kinds of points.** So some point over some p_i is not a fold. It is not a regular point
    (dim R = 0), since by Lemma W₆(i) its image would contain a neighbourhood of p_i, and with it
-   points of the arcs at p_i. So it is singular on C′, or has dim R = 2, or dim R = 1 and κ = 0. ∎
+   points of Γ off the given rays. So it is singular on C′, or has dim R = 2, or dim R = 1 and
+   κ = 0. ∎
 
-> **Corollary W₆′ (what is left of type (N), n = 4) [P].** Let n = 4, let W be free and schön, and
-> let C′ be a component of C without real points, along which C is generically reduced. Then C′
+> **Corollary W₆′ (what is left of type (N), n = 4) [P].** Let n = 4, let W be free, and let C′
+> be a component of C without real points, along which C is generically reduced. If W is not
+> schön, fix a log resolution as in Lemma NS, and call its rays σ_i the resolution rays. Then C′
 > gives exponential points of X × W, Zariski dense by Theorem Z_m, unless:
-> * every maximal cone σ whose relative interior meets Re(C′) is blocked: C′ lies in a
->   hyperplane containing span_ℂ σ, or every contact at σ lies on a ruling of C′ inside
->   span_ℂ σ; or
-> * Re(C′) ∩ Trop(W) ∖ 0 is a union of rays, and over one of them C′ has a singular point, or a
->   smooth point ζ with dim R(ζ) = 1, κ(ζ) = 0 and no cubic term, or with dim R(ζ) = 2 and c zero
->   or a complex multiple of a real vector.
+> * every maximal cone σ of Trop(W) whose relative interior meets Re(C′) off the resolution rays
+>   is blocked: C′ lies in a hyperplane containing span_ℂ σ, or all those contacts lie on
+>   rulings of C′ inside span_ℂ σ; or
+> * Re(C′) ∩ Trop(W) ∖ 0 lies in finitely many rays (of Trop(W), or resolution rays), and over one
+>   of them C′ has a singular point, or a smooth point ζ with dim R(ζ) = 1, κ(ζ) = 0 and no cubic
+>   term, or with dim R(ζ) = 2 and c zero or a complex multiple of a real vector.
 
-*Proof.* If Re(C′) meets relint σ at a cone that is not blocked, Corollary W₄′ gives an isolated
-contact. If it meets no relint σ, Proposition W₆ gives a point over a touching ray that is not a
-fold. By Lemma W₆ it is not of types (i)–(iii): a neighbourhood of a point on a ray contains
-points of the relative interiors of the cones at that ray. ∎
+*Proof.* A contact in relint σ off the resolution rays lies in the relative interior of a
+2-dimensional cone σ_I of the resolution, which has regular ends (Lemma NS(c), (d)), with
+span σ_I = span σ. If σ is not blocked, one such contact is isolated, by the proof of Corollary
+W₄′, and Theorem E_m applies. If no σ has such contacts, Re(C′) ∩ Trop(W) ∖ 0 lies in the rays
+of Trop(W) and the resolution rays, and Proposition W₆ gives a point over one of them that is
+not a fold. By Lemma W₆ it is not of types (i)–(iii), since a neighbourhood of a point on a ray
+contains points of Trop(W) off these finitely many rays. ∎
 
 * **Compared with Corollary W₄′.** No longer obstructions: a cusp over a ray (κ = 0 with a cubic
   term), a star tangent to the fold, a real tangent plane with c not real, and several folds
@@ -2422,6 +2433,8 @@ points of the relative interiors of the cones at that ray. ∎
   complement of Re(C′) is locally convex at every boundary point, its condition (LC). Proposition
   W₆ needs local information only at the touching rays. Elsewhere Theorem A's torsion argument
   replaces the convexity of the complement components.
+* **Non-schön W.** So for components without real points, item 8 of the `ASSEMBLY_E2.md` residue
+  (contacts forced onto lower cones of a log resolution) is part of the second bullet.
 * **Size of what is left.** Over a given ray, C′ has finitely many contacts, and each item of the
   second bullet adds at least two equations at one of them.
 * `num/w6_check.py` (§5) checks Lemma W₆(iii), with the real-c case and a fold as controls.

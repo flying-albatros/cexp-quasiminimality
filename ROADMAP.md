@@ -1006,12 +1006,12 @@ them.*
      with degenerate first- and second-order data at every branch at each of its finitely many
      real directions. A real component with an ordinary real cusp is good (Lemma E₂κ).
    * *Left for n = 4:* the degenerate contacts of type (N), now only the blocked cones and the
-     degenerate points over a touching ray of Corollary W₆′; (q-deg)
-     with the singular sign-changing cones; ν_I degenerate; the zero-ray case at singular
+     degenerate points over a touching ray of Corollary W₆′, which also covers non-schön W there;
+     (q-deg) with the singular sign-changing cones; ν_I degenerate; the zero-ray case at singular
      branches, and m | j₁ with c̄_{j₁} real in Lemma E₂κ; the real-type items (items 3, 4 and 7
      there) at real components without such cusps, without crossings as in Lemma E₂χ, and with
      only degenerate non-real contacts; the curvilinear items of (M); and the lower cones of a
-     log resolution.
+     log resolution at components with real points.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
