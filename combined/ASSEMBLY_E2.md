@@ -279,10 +279,13 @@ only if every component of C is bad. A component is bad only through one of thes
    forces C′ + ℂv_ρ = C′, which is the setting of Theorem RO₂. For R′ = ℝr it happens at a
    sign-changing cone σ iff span σ ∩ r^⊥ ⊆ ker L′; for n = 4 that means ξ₀ ∈ span σ.
 3. **Rational coincidences with omitted values:**
-   * (ν⁺) or (u-dom) failing, constant boundary data, or degenerate BC₂ data (existence).
-     Failure of (ν) alone is Theorem LS₂⁺. Constant boundary data means h_D constant in case (α)
-     and Θ := κe^{−kh_D/λ} constant in case (β) (`PRODUCTS_SURFACE.md` §4, Lemma HD; the first
-     version of Theorem LS₂(β) wrongly asked only for h_D non-constant, see Example HD there).
+   * (u-dom) failing, constant boundary data, or degenerate BC₂ data (existence). Failure of (ν)
+     alone is Theorem LS₂⁺. ~~(ν⁺) failing~~: *since then* Lemma NC (`PRODUCTS_SURFACE.md` §4a)
+     shows that for free X it fails at no point of an open set of real points of a real-type
+     component, and for n = 4 at no point off a few special directions. Constant boundary
+     data means h_D constant in case (α) and Θ := κe^{−kh_D/λ} constant in case (β)
+     (`PRODUCTS_SURFACE.md` §4, Lemma HD; the first version of Theorem LS₂(β) wrongly asked only
+     for h_D non-constant, see Example HD there).
      By Lemma HD, case (α) needs n ≥ 5 or D not embedded in O_ρ, and case (β) needs (D-free) to
      fail; for n = 4 and schön W, a neighbouring coincidence curve takes over unless all of them
      have Θ constant, and then they form a chain of cosets whose rays sweep a half-plane of

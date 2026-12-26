@@ -1999,8 +1999,60 @@ remainder O(K^{−j₀−1}(log K)^C).
 
 * **Without (u-dom)** the u-terms enter the balance, and a Newton polygon in u with K-adic
   weights is needed, as in Theorem LS⁺ for curves (`CHART_COMPLETENESS.md`). Not done.
-* **(ν⁺) failing** means that the coincidence holds to all orders in 1/K along the chart family.
-  This is a structural degeneracy of the data, not analysed.
+* ~~**(ν⁺) failing** means that the coincidence holds to all orders in 1/K along the chart family.
+  This is a structural degeneracy of the data, not analysed.~~ *Since then:* Lemma NC below. For
+  free X it cannot happen on an open set of real points of a real-type component, and for n = 4
+  it does not happen at all outside a few special directions.
+
+> **Lemma NC (a coincidence does not hold to all orders) [P].** In the setting of Theorem LS₂⁺,
+> suppose (ν⁺) fails at ξ₀: every ν_j vanishes identically on the chart family through some
+> offset δ. Put c₀ := log w* − 2πij₀ = −c_M.
+> * **(a)** The chart family, with its u-terms deleted, lies in X ∩ {q·y = c₀}. For BC₂ it lies in
+>   X ∩ {q₁·y = −c₁, q₂·y = −c₂}, with c₁, c₂ the constants of the rows of §4b.
+> * **(b)** If n = 4 and the family has rank 2, then X ⊆ {q·y = c₀} (for BC₂, X ⊆ {q₁·y = −c₁}),
+>   so X is not free.
+> * **(c)** Let C′ be of real type, and suppose (ν⁺) fails at every ξ in a non-empty open subset of
+>   C′_ℝ. Then X ⊆ {q·y = c₀} (for BC₂, X ⊆ {q₁·y = −c₁}), for any n, so X is not free.
+>
+> The family has rank 2 unless ξ₀ lies on the complex line of its L-direction: ℂv_ρ in case (α)
+> and at a BC₂ point of a curve, ℂ(v_ρ − ζv_ρ′) at an LS₂c corner, and, in case (β),
+> ℂ(v_ρ − (λ/h_D′(γ))·∂_γ log h(0, γ)) for every γ. At a BC₂ corner the rank is at least 2.
+
+*Proof.*
+1. **The family lies in X.** Write y = 2πi(Kξ₀ + δ) + V·L + log h(x), with x on the boundary (u
+   deleted) and x = x(K, L) solving the rows other than the coincidence rows, as in the
+   expansion above.
+   * On this family q·Z + c_M = 0 exactly: q·ξ₀ = 0 by Euler, q·V = 0 by Lemmas B, C and P,
+     q·log h(x) = log w* on the boundary, and q·δ = −j₀ on the coincidence branch.
+   * So the coincidence row reduces to Σ_j (2πiK)^{−j}ν_j(L), which vanishes. The other rows
+     vanish by construction. Since the row reduction A is invertible, Φ₁ = x₁ and Φ₂ = x₂: y ∈ X.
+   * The same computation gives q·y = 2πiq·(Kξ₀ + δ) + q·log h(x) = c₀.
+   * The construction is holomorphic in K near the real half-line, so the family extends to
+     complex K, and its image Y is a complex-analytic subset of X ∩ {q·y = c₀}.
+2. **(b).** X is free, so X ∩ {q·y = c₀} is a proper subvariety of the irreducible surface X,
+   of dimension at most 1. But Y has dimension 2 where the family has rank 2. So X ⊆ {q·y = c₀}.
+3. **(c).** The identities ν_j ≡ 0 are analytic in (ξ, δ). By Baire one offset δ serves an open
+   subset of C′_ℝ. Replace Kξ by ζ ∈ C′: the chart data are holomorphic in ζ and homogeneous of
+   degree 0, and an identity on the totally real C′_ℝ, of maximal dimension, extends to a complex
+   neighbourhood of it in C′.
+   * c₀ = −c_M does not depend on ξ, since w* is omitted for every ξ there.
+   * ∂_ζ y = 2πi·id + O(1/|ζ|) on T_ζC′, because x depends on ζ only through degree-0 data.
+     So the union of the families has dimension at least n − 2 = dim X, and lies in
+     X ∩ {q·y = c₀}. Hence X ⊆ {q·y = c₀}.
+4. **The rank.** ∂_K y = 2πiξ₀ + O(1/K). In case (α) and at a BC₂ point of a curve,
+   ∂_L y = v_ρ + O(1/K), since row 2 sees L only through N₂/K. In case (β), row 2 gives
+   ∂_Lγ = −λ/h_D′ + O(1/K). At an LS₂c corner it gives ∂L₂/∂L₁ = −ζ + O(1/K). ∎
+
+* **What is left.** (ν⁺) failing at isolated real points is harmless: nearby points have it, and
+  Theorem LS₂⁺ applies there under (u-dom). For non-real C′ with n ≥ 5 the lemma gives no
+  contradiction at a single point. The exceptional directions of (b) are special: ξ₀ on a ray
+  (then ξ₀ is rational), or on the line of v_ρ − ζv_ρ′ (then ζ is real and ξ₀ lies in a cone of
+  Trop(W)), or, in case (β), on the line of v_ρ − (λ/h_D′)·∂_γ log h(0, γ) for every γ (then D lies
+  in a coset whose Lie algebra contains ξ₀ modulo v_ρ). (u-dom) remains: for k ≥ 2 it needs
+  j₀ = 1.
+* **The idea.** On the coincidence branch q·y is constant at u = 0, so an identity to all orders
+  puts a whole family of points of X in a rational hyperplane. This is the rigid mechanism of
+  ROADMAP §7.3, step 2: an exact identity on a family, then a dimension count.
 * **Non-products.** The same expansion along the exact chart family, with the fibre W(ζ₀ + Z/K, 1/K)
   of Theorem CC_ED (`SURFACE_FIBRES.md` §6), replaces (ν_V) by the corresponding (ν_V⁺).
 * **Example and check.** `num/cc_check.py`, part (3), has a corner chart (k = 1, k′ = 0,
@@ -2855,8 +2907,9 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   * ~~or failure of Lemma H_e's conditions~~ (not needed: Corollary GG covers s = 0 with (E));
   * or a degenerate BC₂;
   * or the degenerate cases of (γ): failure of (ν) (*since then* Theorem LS₂⁺, under (ν⁺) and
-    (u-dom)), ~~non-schön W~~ (*since then* Lemma NS), h_D constant (*since then* Lemma HD: in
-    case (α) only for n ≥ 5 or D not embedded in O_ρ; in case (β) the condition is that
+    (u-dom); and (ν⁺) cannot fail on an open set of real points of a free X, Lemma NC),
+    ~~non-schön W~~ (*since then* Lemma NS), h_D constant (*since then* Lemma HD: in case (α)
+    only for n ≥ 5 or D not embedded in O_ρ; in case (β) the condition is that
     Θ := κe^{−kh_D/λ} be constant, which needs (D-free) to fail, and for n = 4 a flat star of
     v_ρ).
 * **(S1)** The degenerate real-part contacts listed in §2.

@@ -793,9 +793,10 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
 * **D3. Rational coincidences with omitted values.**
   * Log-scale charts exist for curves (LS⁺, LS_S), for surfaces (LS₂, LS₂c, BC₂) and for curve
     fibres (KZ, LS_V).
-  * Open: boundary varieties of dimension ≥ 3, degenerate BC₂, constant boundary data and (ν⁺)
+  * Open: boundary varieties of dimension ≥ 3, degenerate BC₂, constant boundary data and (u-dom)
     failing at the surface charts, and what is left of (R) for curve fibres after Theorem R
-    (`CURVE_FIBRES.md` §7h).
+    (`CURVE_FIBRES.md` §7h). (ν⁺) failing is excluded for free X by Lemma NC of
+    `PRODUCTS_SURFACE.md` §4a, except at isolated points.
     * Constant boundary data is Lemma HD of `PRODUCTS_SURFACE.md` §4. Theorem LS₂(β) is corrected
       there to need Θ = κe^{−kh_D/λ} non-constant; where Θ is constant the chart can be empty
       (Example HD). For n = 4 the only configurations left are chains of coincidence cosets.
@@ -952,8 +953,11 @@ them.*
    variables decides, or the component is empty. Together with step 1 this would give an
    induction on n.
    * Items: the two-scale core for n ≥ 5 (`ASSEMBLY_E2.md` §3, item 7); constant boundary data,
-     that is, the chains of coincidence cosets of Lemma HD (item 3); (ν⁺) failing (item 3); and
-     rigid coincidences at KS₂ points (item 6).
+     that is, the chains of coincidence cosets of Lemma HD (item 3); and rigid coincidences at
+     KS₂ points (item 6).
+   * *Done [P]:* ~~(ν⁺) failing (item 3)~~. Lemma NC (`PRODUCTS_SURFACE.md` §4a): on the
+     coincidence branch q·y is constant at u = 0, so an identity to all orders puts a family of
+     points of X of dimension n − 2 (or 2, for n = 4) into a rational hyperplane.
 3. **The higher-order items, by a K-adic Newton polygon in two variables.** Unequal orders in
    E⁺⁺₂ (item 6), Theorem LS₂⁺ without (u-dom) (item 3), iterated tangent cones (item 5), and the
    higher-order cancellation of Theorem R (M1 residue (N6)). The curve case is Theorem LS⁺. The
