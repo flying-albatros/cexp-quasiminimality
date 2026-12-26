@@ -1110,7 +1110,14 @@ non-products with surface fibres.
      residue).
      * The check found two density gaps. KS₂ points are now covered by Corollary Z_KS₂ (ZI with
        the KS₂ limit system, at simple roots with (I)). r = 1 in D2 stays in the residue: Lemma
-       CYL transfers existence only.
+       CYL transfers existence only. *Since then [P]:* Proposition Z_CYL
+       (`combined/PRODUCTS_SURFACE.md` §1) gives density there. A good ray of X′ × W′ lifts to X
+       along an unramified branch (U), with e^{y_R} = e^{γ₀𝔪}·(tame).
+       * Growth separates the terms when Re γ₀ ≠ 0, and frequencies do when γ₀/2πi is
+         irrational.
+       * For a rational slope, a modified ray curve with a rational direction is Zariski dense
+         by Ax's theorem and freeness of X and W′.
+       * Left: end-type rays with Re γ₀ = 0.
      * *The non-product half is done [P]* (`ASSEMBLY_E2.md` §4): Theorem M2_V, with Definition
        G₂V (the charts of `SURFACE_FIBRES.md` by component type) and the residue §4.2.
        * Compared with products, it gains cell charts at transverse K-adic crossings and Theorem

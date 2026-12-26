@@ -169,6 +169,108 @@ function of y′. Density in X × W would need these to be independent of the qu
 is plausible by an Ax-type argument, but Lemma RR does not apply directly, because e^{y_R} grows
 exponentially along a ray. It is not claimed.
 
+*Since then (Proposition Z_CYL).* Density does hold, under one unramifiedness condition. The
+point is that e^{y_R} along a lifted ray is e^{γ₀𝔪} times a tame factor, and the three cases for
+γ₀ are each handled by a standard tool.
+
+> **Proposition Z_CYL (density for r = 1) [P].** In Lemma CYL with r = 1, choose coordinates with
+> R = ℚe_n, so that y = (y′, y_n), s = (s′, s_n) and W = W′ × ℂ^×. Let X be irreducible and free.
+> Let 𝒞′ be a good ray curve of X′ × W′ (`DENSITY_CURVE.md` §1, Proposition GR), along which
+> y′ = 𝔪ζ′ + o(𝔪). Assume:
+> * **(U)** the point of the cone C_X over the direction ζ′ is unramified for the projection
+>   C_X → C_{X′}.
+>
+> Along 𝒞′, X then has a branch y_n = g(y′) = γ₀𝔪 + τ(𝔪), with γ₀ := g₁(ζ′) and τ = o(𝔪).
+> * **(i)** If the ray is of type (c) of Proposition GR, the exponential points of X × W are Zariski
+>   dense.
+> * **(ii)** If it is of type (a) or (b) and Re γ₀ ≠ 0, the same holds whenever Theorem Z_m applies
+>   to the resulting E_m contact of X × W at the cone cone(v_P, −sgn(Re γ₀)e_n).
+
+*Proof.*
+1. **The lift.** By (U) and the implicit function theorem, the X-equations have, near the ray
+   and for y′ large, a solution y_n = g(y′) with g = g₁ + g₀ + g₋₁ + ⋯, g_j homogeneous of
+   degree j.
+   * So y_n(𝔪) := g(y′(𝔪)) = γ₀𝔪 + τ(𝔪), where τ = ∇g₁(ζ′)·(y′ − 𝔪ζ′) + g₀(ζ′) + o(1) has the
+     same kind of expansion as the ray curve.
+   * At the integers 𝔪 of (G2), y(𝔪) := (y′(𝔪), y_n(𝔪)) ∈ X, and (y(𝔪), e^{y(𝔪)}) is an
+     exponential point of X × W (Lemma CYL).
+2. **The lifted curve is Zariski dense in X × W′.** 𝒟_X := {(y(𝔪), s′(𝔪))} maps onto 𝒞′, which is
+   Zariski dense in X′ × W′ by Lemma A. X × W′ → X′ × W′ is generically finite and X × W′ is
+   irreducible, so the closure of 𝒟_X has dimension n − 1 and is X × W′.
+3. **The expansion.** Write G = Σ_k G_k(y, s′)s_n^k, a finite sum. At the integers of (G2),
+   Σ_k A_k(𝔪)e^{kγ₀𝔪} = 0, with A_k(𝔪) := G_k(y(𝔪), s′(𝔪))e^{kτ(𝔪)}.
+   * In case (i), s′(𝔪) is tame. In type (c1), s′ tends to a point of W′ at rate 1/𝔪; in type
+     (c2), log|u| ≍ −log 𝔪.
+   * τ = c·log u + (convergent series), with c := ∇g₁(ζ′)·v_P. So e^{kτ} is the complex power
+     u^{kc} times a convergent series.
+   * So each A_k is a finite sum of terms 𝔪^a(log 𝔪)^b·φ(𝔪), with a ∈ ℂ and φ a convergent series
+     in 𝔪^{−1/N} and log 𝔪/𝔪 tending to a constant. A_k ≡ 0 iff G_k vanishes on 𝒟_X, that is, iff
+     G_k ∈ I(X × W′), by step 2.
+   * **Lemma AP.** Let H be such a finite sum. Suppose H(𝔪) = o(𝔪^{−A}) for every A, at all large
+     integers of an arithmetic progression. Then all coefficients of H vanish.
+     * Let A₀ be the largest Re a and B₀ the largest b among the terms with Re a = A₀. Then
+       H = 𝔪^{A₀}(log 𝔪)^{B₀}(S(log 𝔪) + o(1)), with S(t) = Σ_j c_je^{iγ_jt} almost periodic.
+     * The numbers log 𝔪 along the progression have gaps tending to 0. If S ≢ 0, they eventually
+       meet each interval of a relatively dense family on which |S| ≥ c > 0. So S ≡ 0, the c_j
+       vanish, and one inducts on the terms.
+4. **(i), Re γ₀ ≠ 0.** Suppose some A_k ≢ 0. If Re γ₀ > 0, take the largest such k; otherwise the
+   smallest.
+   * Its term dominates the others by a factor e^{|Re γ₀|𝔪}/poly(𝔪). So A_k is exponentially
+     small at the integers of (G2).
+   * By Lemma AP, A_k ≡ 0, so G_k ∈ I(X × W′). Inducting on the number of k, G ∈ I(X × W).
+5. **(i), γ₀ = 2πic₀ with c₀ ∈ ℝ ∖ ℚ.** The frequencies kc₀ are distinct modulo 1.
+   * Apply Lemma 5 of `DENSITY_EM.md`, with amplitudes as in step 3. The slow phases 𝔪^{i Im a}
+     vary slowly against the fast ones e^{2πikc₀𝔪}, so the mean-square argument still separates
+     the k. With Lemma AP it gives A_k ≡ 0 for every k.
+   * So every G_k ∈ I(X × W′), and G ∈ I(X × W).
+6. **(i), c₀ = a/b ∈ ℚ.** Fix a residue class 𝔪 ≡ 𝔪₀ (mod b) containing infinitely many integers
+   of (G2), and put ζ := e^{2πic₀𝔪₀}.
+   * Then H(𝔪) := Σ_k A_k(𝔪)ζ^k vanishes at those integers, and has the form of step 3. By
+     Lemma AP, H ≡ 0.
+   * If c ∉ ℚ, the powers u^{kc} already separate the k in H, because (k − k′)c differs from
+     the rational exponents that G_k and G_{k′} contribute. Then every A_k ≡ 0 and G ∈ I(X × W)
+     directly. The rest of this step is needed when c ∈ ℚ.
+   * So G vanishes on 𝒟̃ := {(y(𝔪), s′(𝔪), ζe^{τ(𝔪)})} ⊂ X × W. On 𝒟̃,
+     y − log s ∈ 2πi(p̂ + ℂω̂) with ω̂ := (ω′, c₀) ∈ ℚⁿ. So 𝒟̃ is a ray curve with a rational
+     direction.
+   * **(ND) on 𝒟̃.** Let μ = (μ′, μ_n) ∈ ω̂^⊥ ∩ ℤⁿ with s^μ constant on 𝒟̃.
+     * If μ_n = 0, then s′^{μ′} is constant on an open piece of W′, so μ′ = 0 because W′ is free.
+     * If μ_n ≠ 0, then μ_nτ = −μ′·log s′ + const along 𝒟̃. Eliminating 𝔪 through
+       y′ − log s′ = 2πi(p₁′ + 𝔪ω′), this says that ℓ(y) = ν·log s′ + const along 𝒟_X. Here ℓ is a
+       rational linear form with y_n-coefficient μ_n ≠ 0, and ν is a rational vector.
+     * Apply Ax's theorem to 𝒟_X with the n − 2 functions μ_j′·y′ (μ_j′ a basis of ω′^⊥ ∩ ℤ^{n−1}),
+       whose exponentials are monomials in s′ times constants, together with Nℓ(y). If these
+       are ℚ-linearly independent modulo constants, then tr.deg ≥ (n − 1) + 1 = n. That exceeds
+       dim(X × W′) = n − 1, which is impossible.
+     * Otherwise a rational linear form with a non-zero y_n-coefficient is constant on 𝒟_X,
+       hence on X by step 2, against freeness.
+   * So (ND) holds. By the proof of Lemma A_K, 𝒟̃ is Zariski dense in X × W, and G ∈ I(X × W).
+7. **(ii).** For a ray of type (a) or (b), u = e^{L} with L ≍ 𝔪. So the points are
+   y ≈ 𝔪(v_Pω₀ + 2πiθ′, γ₀) with Re ω₀ < 0, and they run into W = W′ × ℂ^× along
+   cone(v_P, −sgn(Re γ₀)e_n). There W has the regular corner s = u^{v_P}s_n^{e_n}h(u). This is an
+   E_m contact of X × W, and Theorem Z_m applies under its hypotheses. ∎
+
+*Remarks.*
+* **What it does not cover.** Rays of type (a) or (b) with Re γ₀ = 0. There u is exponentially
+  small and s_n only rotates, so one needs the vertex argument in u combined with steps 5–6. That
+  is not written out. Also ramified points in (U), where τ has fractional powers of 𝔪 and the
+  phases need Weyl equidistribution.
+* **Why the rational case works.** A rational slope c₀ makes the T_R-phase periodic on the
+  lattice. Absorbing it into a rational ray direction ω̂ turns the oscillating ray curve into a
+  tame one. Ax's theorem on the lifted curve then uses freeness of X and of W′, in the form of
+  the dimension count n > n − 1.
+* **Numerics** (`num/zcyl_check.py`, output `num/zcyl_check.out`).
+  * *The example.* n = 3, X′ = {y₁(y₁ + y₂) + ay₂ + b = 0}, W′ = {s₂ = 1 + s₁} and W = W′ × ℂ^×.
+    The lift is y₃ = y₂/2 + y₁/2 + d/y₂, so c₀ = 1/2 is rational.
+  * *The ray.* On the type (c1) ray y₂ = log(1 + s₁) + 2πi𝔪, s₃ = e^{y₃} alternates in sign with
+    𝔪 while |s₃| converges.
+  * *Free X (d = 0.4).* At 120 digits, the 28 monomials of degree ≤ 2 have rank 19 both at 60
+    points of this one ray and at random points of X × W. The cut on the ray is
+    2.3·10⁻⁴⁴ | 1.9·10⁻¹²¹.
+  * *Control (d = 0).* X lies in the rational plane y₃ = (y₁ + y₂)/2, and every exponential point
+    satisfies s₃² = s₁s₂ (to 5·10⁻¹²⁰). The ray rank is then 13, one less than the 14 of random
+    points of X × W.
+
 > **Lemma EF (when (E) fails).** Let ξ₀ be a smooth real point of C, and suppose (E) fails for
 > L := L(ξ₀) on W, that is, L∘dlog has rank ≤ 1 on W. Then W is fibred by curves lying in cosets
 > of a subtorus T_R with R ⊆ ker L rational and r = dim R ≥ 1. If r = 1, W is T_R-invariant, and

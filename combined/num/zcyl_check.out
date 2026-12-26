@@ -1,0 +1,23 @@
+============================================================================================
+ray y2 = log(1 + s1) + 2 pi i m; c0 = 1/2 (rational slope), e = 1/2
+       m                       s3           |s3|        resid
+      20 (0.84881694 - 0.1155929j)   0.8566515721    3.91e-118
+      21 (-0.8489944 + 0.11552711j)   0.8568185413    6.98e-118
+      22 (0.84915579 - 0.11546717j)   0.8569703778    1.05e-117
+      23 (-0.8493032 + 0.11541232j)   0.8571090495    5.32e-118
+     100 (0.85180701 - 0.11446622j)   0.8594636062    2.65e-116
+     101 (-0.85181443 + 0.11446338j)   0.8594705847    2.14e-116
+  s3 changes sign with the parity of m, as e^{2 pi i c0 m} = (-1)^m; |s3| converges.
+============================================================================================
+free X (d = 0.4): 28 monomials of degree <= 2
+  random points of X x W: rank 19; around the cut: 0.00691 | 2.37e-121
+  60 ray points (m = 20..118 even, 21..39 odd): rank 19; around the cut: 2.29e-44 | 1.88e-121
+  worst residual of the ray points: 3.77e-116
+============================================================================================
+control, X not free (d = 0): 28 monomials of degree <= 2
+  random points of X x W: rank 14; around the cut: 0.0952 | 2.89e-121
+  60 ray points (m = 20..118 even, 21..39 odd): rank 13; around the cut: 9.05e-28 | 5.22e-121
+  worst residual of the ray points: 3.32e-116
+  control relation s3^2 - s1 s2 at a ray point: 4.65e-120
+============================================================================================
+Free X: one ray already has the full degree-2 rank of X x W. Non-free X: one relation more.
