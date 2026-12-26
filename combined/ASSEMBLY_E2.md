@@ -94,6 +94,7 @@ an explicit residue.
 | (M), non-curvilinear: F₁, F₂ of the same order m ≥ 2 along C′ = Z(S₁, S₂), (TQ), c ≢ 0 | a simple root ω₀ of (#) with Im ω₀ off the image lines of the rays, and the normal projection proper on Trop(W) and injective on some cone (Theorem E⁺⁺₂, Lemma E⁺⁺₂, W schön) | (NT⁺⁺) (Corollary Z⁺⁺₂) |
 | (M), non-curvilinear: F₁, F₂ of orders 2 ≤ m₁ < m₂ along C′, (TQ), c₂ ≢ 0 | a simple root line λ₁ of Q₁ and a corner with N^{−1}Im(r₀λ₁) in the open positive quadrant (Proposition UO) | X free (as Corollary Z⁺⁺₂′) |
 | (M), non-curvilinear, any orders (also c ≡ 0, or (TQ) failing) | a weight α ∈ (0, 1) whose initial system has a simple root W₀ ≠ 0, and a corner with N^{−1}Im W₀ in the open positive quadrant (Proposition NP) | X free (as Corollary Z⁺⁺₂′) |
+| (M), non-curvilinear, weight 0 | a simple root w₀ of the weight-0 system G, (E) for L = ∇S(ξ₀), and (F) or a non-exceptional value (Corollary KS₂⁺) [Gal] | as Corollaries Z_KS₂ and Z_KS₂′ [Gal] |
 | (S), (E) failing on an open set of real points of a real-type C′, r = 1 | always (Lemma CYL with Theorem PC) | a good ray of X′ × W′ along which the branch is unramified (U), with Theorem Z_m's hypotheses when the ray is end-type with Re γ₀ ≠ 0 (Proposition Z_CYL); or ramified with a log-Puiseux expansion, except at end-type rays with Re γ₀ ≠ 0 (Proposition Z_CYL′; automatic at rays of type (c1)) |
 | same, r ≥ 2, case B | (B2) (Proposition D2_B) | (B2) (Proposition D2_B) |
 | same, r ≥ 2, case A | a non-degenerate root of the RO₂ limit system, for instance by Lemma RO (Theorem RO₂) | rational ξ₀, (RO-D) and (RO-w) (Proposition Z_RO₂) |
@@ -240,8 +241,9 @@ chart, hence on V. ∎
     orders with (TQ) and c₂ ≢ 0 are Proposition UO (`PRODUCTS_SURFACE.md` §2e), at a simple root
     line of the lower-order form, with density as in Corollary Z⁺⁺₂′ for free X. More generally,
     Proposition NP covers every weight α ∈ (0, 1) whose initial system has a simple non-zero root,
-    which includes c ≡ 0 for m ≥ 3 and (TQ) failing. Left: weight 0 (bounded normal
-    displacement) and initial systems without a simple non-zero root.
+    which includes c ≡ 0 for m ≥ 3 and (TQ) failing, and Corollary KS₂⁺ [Gal] covers weight 0
+    (bounded normal displacement), as Corollary KS₂ does for curvilinear components. Left:
+    leading forms with no simple initial root at any weight.
 
 ### 2.5 (E) failing (D2)
 * Lemma D2: on a real-type component where (E) fails on an open set of real points, one rational
@@ -313,8 +315,8 @@ only if every component of C is bad. A component is bad only through one of thes
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
    contacts at the last level.
 6. **(M)** non-curvilinear non-reduced components whose weighted initial systems have no simple
-   non-zero root at any weight α ∈ (0, 1), or whose balance has weight 0 (Theorem E⁺⁺₂,
-   Proposition UO and Proposition NP cover the rest); non-real reduced normals; sign
+   root at any weight α ∈ [0, 1), or with weight 0 and (E) or (F)/w* ∉ B failing (Theorem E⁺⁺₂,
+   Propositions UO and NP and Corollary KS₂⁺ cover the rest); non-real reduced normals; sign
    failures at every corner; the blind case with an omitted rational coincidence (a surface
    LS_S); density at KS₂ points at rigid coincidences ((H4) of Theorem Z_GK failing). (Density
    without (NT) or (NT⁺⁺) is Corollaries Z⁺₂′ and Z⁺⁺₂′ for free X, and at KS₂ points without (I)

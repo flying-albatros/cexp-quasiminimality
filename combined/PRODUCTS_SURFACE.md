@@ -1621,10 +1621,10 @@ E⁺⁺₂ apply unchanged. ∎
 * **(TQ) failing.** (TQ) was used only to describe C near ξ̂. Theorem E⁺⁺₂ holds whenever (#) has
   a simple root. If Q₂ = gQ₁, replace Φ₂ by Φ₂ − gΦ₁, whose order along C′ is larger. That is
   the setting of Proposition UO or of this proposition.
-* **What is not covered.** Balances of weight α = 0, where the normal displacement stays bounded,
-  for instance m = 2 with c ≡ 0, and order 1 for Φ_{i,d_i−1}. These would be a Kronecker chart in
-  the normal coordinates, as Corollary KS₂ is for curvilinear components. Also initial systems
-  without a simple non-zero root.
+* **What is not covered.** ~~Balances of weight α = 0, where the normal displacement stays
+  bounded, for instance m = 2 with c ≡ 0, and order 1 for Φ_{i,d_i−1}. These would be a Kronecker
+  chart in the normal coordinates, as Corollary KS₂ is for curvilinear components.~~ *Since then:*
+  Corollary KS₂⁺ below. Left: initial systems without a simple non-zero root at any weight.
 * **Density.** Corollary Z⁺⁺₂′ applies with θ = α for X free. The approximant is algebraic, with
   corrections in powers of K^{−ε}, and the tied terms keep exponents below α.
 * **Numerics** (`num/np_check.py`, output `num/np_check.out`).
@@ -1635,6 +1635,28 @@ E⁺⁺₂ apply unchanged. ∎
     |W − W₀| decays like K^{−1/2} (1.8·10⁻³, 1.8·10⁻⁴, …, 1.8·10⁻⁸), and |s₁| = 10^{−1.0·10⁷} at
     K = 10¹⁴.
 
+> **Corollary KS₂⁺ (weight 0 at a non-curvilinear component) [P, conditional on Gallinaro's
+> Theorem 8.8 as Corollary GG is].** In the setting of Proposition NP, let G_i(ξ; w) := I_i(0; ξ, w)
+> be the sum of the parts of Φ_i that maximise j − o_{i,j}. Let ξ₀ ∈ C′_ℝ be generic, put
+> L := (∇S₁(ξ₀); ∇S₂(ξ₀)), and let w₀ ∈ ℂ² be a simple root of G(ξ₀; ·). Suppose (E) holds for L
+> on W, and (F) holds for L (in real type: Lℤⁿ is dense in ℝ²), or the coincidence value that
+> Proposition BR attaches to the constant c := −2πiw₀ lies outside its exceptional set B. Then
+> X × W has infinitely many exponential points y = 2πip + log s, with |p − Kξ₀| bounded.
+
+*Proof.* As Corollary KS₂. For bounded Z, each part satisfies
+Φ_{i,j}(2πiKξ₀ + Z) = (2πiK)^{j−o_{i,j}}(Q_{i,j}(ξ₀; LZ/2πi) + O(1/K)), up to the constants of
+Proposition NP, since S(2πiKξ₀ + Z) = (2πiK)^{δ−1}(∇S(ξ₀)·Z + O(|Z|²/K)). The parts that do not
+maximise j − o_{i,j} are smaller by a factor 1/K. So the normalised system is
+G(ξ₀; LZ/2πi) + O(1/K), and near the simple root its limit is the linear Kronecker system
+LZ + c = 0 of Theorem GK. Steps 2–4 of Theorem GK and Corollary GG then apply. ∎
+
+* **Positive and zero weights together.** The roots of G at infinity are the directions in which
+  the displacement can grow, and those are the balances of positive weight. So a non-curvilinear
+  component gives a chart unless no weight α ∈ [0, 1) has a simple initial root: a degenerate
+  condition on the leading forms. At weight 0 the chart also needs (E) for L and (F) or w* ∉ B.
+* **Density** at KS₂⁺ points follows as in Corollaries Z_KS₂ and Z_KS₂′, with G in place of g,
+  since those proofs use only that the KS₂ limit system is a smooth family near a simple root.
+
 * **What is left of the non-curvilinear case.**
   * ~~Unequal orders m₁ ≠ m₂: the two equations balance at different scales in the two normal
     directions, which is a two-dimensional tropical intersection problem.~~ *Since then:*
@@ -1642,8 +1664,8 @@ E⁺⁺₂ apply unchanged. ∎
     root lines.
   * ~~(TQ) failing.~~ *Since then:* not needed when (#) has a simple root; see Proposition NP.
   * ~~c ≡ 0 on C′: a deeper balance, as condition (c) is for §2c.~~ *Since then:* Proposition NP
-    when a weight α > 0 gives a square initial system with a simple non-zero root. Left: weight
-    0, a Kronecker chart in the normal coordinates.
+    when a weight α > 0 gives a square initial system with a simple non-zero root, and Corollary
+    KS₂⁺ at weight 0 [Gal].
   * Multiple roots, and roots with Im ω₀ on an image line.
 * **Example and check.** `num/e2pp_check.py` (§5) takes n = 4, C′ = {y₁ = y₂ = 0} and
   F_i = Q_i(y₁, y₂), real quadratic forms (m = 2), at ξ̂ = e₃.
