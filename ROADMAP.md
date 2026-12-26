@@ -770,8 +770,9 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     smooth on their component, and Lemma TC handles points that are singular on it, through the
     tangent cone (`PRODUCTS_SURFACE.md` §2b). Curvilinear non-reduced real components are handled
     by Theorem E⁺₂ and Corollary KS₂ (§2c), and non-curvilinear ones of equal order by Theorem
-    E⁺⁺₂ (§2e), and those of unequal orders by Proposition UO (§2e), at a simple root line of the
-    lower-order form. What is left is real-type data at first order, and degenerate data.
+    E⁺⁺₂ (§2e), those of unequal orders by Proposition UO, and in general Proposition NP covers any
+    weight α ∈ (0, 1) whose initial system has a simple non-zero root (§2e). What is left is
+    real-type data at first order, weight-0 balances, and degenerate data.
   * In the real-part regime: degenerate contacts that Theorem FK and Corollary FG do not cover,
     such as non-isolated contacts and non-regular ends.
   * For products with a curve this never happens (Lemma D). In higher dimension the missing
@@ -975,7 +976,9 @@ them.*
    case is Theorem LS⁺. The new feature is a Newton polytope in (u₁, u₂) with weights in 1/K.
    * *Done [P]:* ~~unequal orders in E⁺⁺₂ (item 6)~~. Proposition UO (`PRODUCTS_SURFACE.md` §2e,
      `num/uo_check.py`): normalising each equation by its own scale makes the limit system
-     square, with a simple root on a root line of the lower-order form.
+     square, with a simple root on a root line of the lower-order form. Proposition NP
+     (`num/np_check.py`): any weight of the normal displacement whose initial system has a simple
+     non-zero root, which covers c ≡ 0 for m ≥ 3 and (TQ) failing. Left: weight 0.
    * *Done [P]:* ~~Theorem LS₂⁺ without (u-dom) (item 3)~~. Proposition UD
      (`PRODUCTS_SURFACE.md` §4a): once the other row is solved, the coincidence row is a series
      in one variable, and its first Newton edge gives the balance. Left: corners with ζ ∉ ℝ.

@@ -1590,13 +1590,60 @@ forms Q₁(ξ; w) of degree m₁ and Q₂(ξ; w) of degree m₂, (TQ) as before,
     1.7·10⁻⁵). |s₁| falls from 10⁻⁸⁰ to 10^{−7.8·10⁷}, the X-equations hold to 10⁻⁴², and e^y lies
     on W to 10⁻⁴⁸.
 
+**Weighted initial systems (Proposition NP).** Theorem E⁺⁺₂ and Proposition UO are two cases of one
+mechanism: give the normal displacement the weight α, keep in each equation the parts that
+dominate, and solve the resulting square system.
+* For each i and each homogeneous part Φ_{i,j}, let o_{i,j} be its order along C′ (∞ if it
+  vanishes) and Q_{i,j}(ξ; w) its leading form, homogeneous of degree o_{i,j} in w.
+* With S(y) = (2πi)^δK^{δ−1}w as in Theorem E⁺⁺₂ and w = K^αW, the part Φ_{i,j} has size
+  K^{j−(1−α)o_{i,j}}. Put e_i(α) := max_j (j − (1 − α)o_{i,j}) and
+  I_i(α; ξ, W) := Σ (2πi)^{j−d_i}Q_{i,j}(ξ; W), over the j at which the maximum is attained.
+
+> **Proposition NP (weighted initial systems) [P].** Let C′ be a component of C whose real points
+> are Zariski dense, with local equations S₁, S₂ as in (E⁺⁺₂1). Suppose that for some α ∈ (0, 1)
+> the system I₁(α; ξ̂₀, W) = I₂(α; ξ̂₀, W) = 0 has a simple root W₀ ≠ 0 at a generic ξ̂₀ ∈ C′_ℝ.
+> Let σ be a maximal cone of Trop(W) with a regular end, N := N_σ(ξ̂₀) invertible and N^{−1}Im W₀
+> in the open positive quadrant. Then X × W has infinitely many exponential points with
+> t = τ₀(p) + K^α(N^{−1}W₀ + o(1)), and end coordinates at most e^{−cK^α}. The same holds after
+> replacing Φ₂ by Φ₂ − gΦ₁, or Φ₁ by Φ₁ − gΦ₂, for a polynomial g, which does not change X.
+
+*Proof.* Divide Φ_i − x_i by (2πi)^{d_i}K^{e_i(α)}. The parts at which e_i(α) is attained give
+I_i(α; ξ̂, W). Every other part is smaller by a fixed power of K, since there are finitely many.
+So are the higher-order terms of each part in S (relative size K^{α−1}) and the corrections of
+step 2 of Theorem E⁺⁺₂. Since W₀ is simple, it continues to ξ̂ near ξ̂₀, and steps 3–5 of Theorem
+E⁺⁺₂ apply unchanged. ∎
+
+* **The cases.** Theorem E⁺⁺₂ is α = 1 − 1/m with I_i = Q_i + c_i/2πi. Proposition UO is
+  α = 1 − 1/m₂, where I₁ = Q₁ alone and I₂ = Q₂ + c₂/2πi.
+* **c ≡ 0.** Let both orders be m, and let Φ_{i,d_i−1} have order 1 along C′, with linear leading
+  forms B_i. For m ≥ 3 the first tie is at α = 1 − 1/(m − 1), where I_i = Q_i + B_i/2πi. This
+  square system has m² roots, one of them W = 0, and generically m² − 1 non-zero simple ones.
+* **(TQ) failing.** (TQ) was used only to describe C near ξ̂. Theorem E⁺⁺₂ holds whenever (#) has
+  a simple root. If Q₂ = gQ₁, replace Φ₂ by Φ₂ − gΦ₁, whose order along C′ is larger. That is
+  the setting of Proposition UO or of this proposition.
+* **What is not covered.** Balances of weight α = 0, where the normal displacement stays bounded,
+  for instance m = 2 with c ≡ 0, and order 1 for Φ_{i,d_i−1}. These would be a Kronecker chart in
+  the normal coordinates, as Corollary KS₂ is for curvilinear components. Also initial systems
+  without a simple non-zero root.
+* **Density.** Corollary Z⁺⁺₂′ applies with θ = α for X free. The approximant is algebraic, with
+  corrections in powers of K^{−ε}, and the tied terms keep exponents below α.
+* **Numerics** (`num/np_check.py`, output `num/np_check.out`).
+  * n = 4 and C′ = {y₁ = y₂ = 0}, with cubic forms Q_i and Φ_{i,2} = B_i(y₁, y₂)L_i(y₃, y₄), so
+    m = 3 and c ≡ 0. W is the generic plane of `num/uo_check.py`, at its corner s₁ = s₂ = 0.
+  * The initial system at α = 1/2 has 8 non-zero roots, two with Im W₀ in the open quadrant.
+    From the prediction (y₁, y₂) = 2πiK^{1/2}W₀, Newton's method converges for K = 10⁴, …, 10¹⁴.
+    |W − W₀| decays like K^{−1/2} (1.8·10⁻³, 1.8·10⁻⁴, …, 1.8·10⁻⁸), and |s₁| = 10^{−1.0·10⁷} at
+    K = 10¹⁴.
+
 * **What is left of the non-curvilinear case.**
   * ~~Unequal orders m₁ ≠ m₂: the two equations balance at different scales in the two normal
     directions, which is a two-dimensional tropical intersection problem.~~ *Since then:*
     Proposition UO, at a simple root line of the lower-order form. Left: c₂ ≡ 0, and multiple
     root lines.
-  * (TQ) failing.
-  * c ≡ 0 on C′: a deeper balance, as condition (c) is for §2c.
+  * ~~(TQ) failing.~~ *Since then:* not needed when (#) has a simple root; see Proposition NP.
+  * ~~c ≡ 0 on C′: a deeper balance, as condition (c) is for §2c.~~ *Since then:* Proposition NP
+    when a weight α > 0 gives a square initial system with a simple non-zero root. Left: weight
+    0, a Kronecker chart in the normal coordinates.
   * Multiple roots, and roots with Im ω₀ on an image line.
 * **Example and check.** `num/e2pp_check.py` (§5) takes n = 4, C′ = {y₁ = y₂ = 0} and
   F_i = Q_i(y₁, y₂), real quadratic forms (m = 2), at ξ̂ = e₃.
