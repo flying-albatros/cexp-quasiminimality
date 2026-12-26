@@ -54,7 +54,18 @@ the ROADMAP's chart-completeness list.
   * Freeness becomes non-orthogonality to the lattice of the curve (Lemma X^U). What is left is
     the case (NF), where the relevant factor of Φ_d is invariant under that lattice, and the
     *coupled* cases, where no admissible system satisfies (iii°).
-* **Numerics** (§8; six examples, five scripts). For the edge charts there are two examples whose
+* **Theorem CI_K (§7g) [P], new: (CI) is removed.** V can be any irreducible variety with curve
+  fibres.
+  * The combinatorics uses V's own K-adic curve, the fibre of V over a branch of X.
+  * The equations are generic combinations of generators of I(V). They cut out V together with
+    other components.
+  * Proposition C2_K shows that the chart points belong to V at non-degenerate charts. Near such a
+    chart the zero set is one connected manifold, and V has a point in it.
+  * Under (CI′) (no other component dominates X), this holds at every chart; (CI′) can be
+    arranged for n = 2.
+  * Example G checks that the chart points of a non-complete-intersection example split between
+    V and a residual component as predicted.
+* **Numerics** (§8; seven examples, six scripts). For the edge charts there are two examples whose
   limit fibre T₁(ξ₀) is empty, so Theorem GK is blind. One has an irrational direction, the
   other a rational direction with an omitted coincidence value. For **every** lattice point
   tested (612 runs, K up to 10⁸) the exponential point is where Corollary EK puts it. The
@@ -79,8 +90,8 @@ the ROADMAP's chart-completeness list.
   o-minimality of ℝ_{an,exp}) and Ax's theorem (Lemma A_K) give density whenever some ray
   satisfies a non-degeneracy condition (ND). Theorem ZI_KK extends to e ≥ 2.
 * **Not claimed.** Density at rays failing (ND) and at E⁺_V points; the degenerate leftovers of
-  (R°); V failing (CI), or (TR°) for every admissible system, or in case (NF) (§7f); density at
-  initial components of multiplicity ≥ 2. Nothing here is machine-checked, and it needs an
+  (R°); V failing (TR°) for every admissible system, or in case (NF) (§7f); Rouché charts and
+  multiple roots for V failing (CI′) (§7g); density at initial components of multiplicity ≥ 2. Nothing here is machine-checked, and it needs an
   independent check.
 
 ---
@@ -91,8 +102,9 @@ the ROADMAP's chart-completeness list.
   * Φ ∈ ℂ[y] has degree d ≥ 1, with Φ − x irreducible. If d = 1, X is assumed additively free.
   * G_j = Σ_{α∈A_j} c_{j,α}(y)s^α ∈ ℂ[y, s^{±1}], with D_{j,α} := deg c_{j,α} and c⁰_{j,α} the
     top-degree form of c_{j,α}.
-  * By `BOUNDARY_EAC.md` Proposition C2, (CI) is not a restriction for existence. Here it is
-    simply assumed.
+  * §7g removes (CI) for the K-adic charts (Proposition C2_K, Theorem CI_K): at non-degenerate
+    chart points, and everywhere under the weaker condition (CI′). Proposition C2 of
+    `BOUNDARY_EAC.md` did the same for Theorem GK.
 * **Real directions.** Write Φ = Σ_k Φ_k by degree and C_X = Z(Φ_d). For a real zero ξ₀ of Φ_d
   put ζ₀ := 2πiξ₀, ℓ := ∇Φ_d(ξ₀) and c := Φ_{d−1}(ξ₀), minus x when d = 1. Euler gives ℓ·ξ₀ = 0.
   Call ℓ of **real type** if ℓ = λℓ_ℝ with λ ∈ ℂ^× and ℓ_ℝ ∈ ℝⁿ.
@@ -1222,12 +1234,184 @@ isomorphism on T_{t₀}Γ_red.
   associativity formula for Cohen–Macaulay rings, and Lemma X^U, which is the proof of Lemma X
   inside T_U. The double-orbit mechanism is checked numerically in Example F of §8.
 
+## 7g. Removing the complete-intersection hypothesis
+
+Condition (CI) asks that V = Z(Φ − x, G₂, …, G_n) be irreducible. An arbitrary irreducible V
+with curve fibres is only an irreducible component of such a zero set Z. The charts are local, so
+they produce exponential points of Z, and the question is which component of Z these points lie
+on.
+* Near a transversal chart point, the part of Z at the K-adic position is one connected manifold.
+  So all of its points lie on one component.
+* That component is V as soon as V has a single point there.
+* This is the K-adic version of Proposition C2 of `BOUNDARY_EAC.md` §8.2, with windows in
+  K-adic coordinates in place of a closure in ℙⁿ × (ℂ^×)ⁿ.
+
+**Setting.**
+* V ⊆ ℂⁿ × (ℂ^×)ⁿ is irreducible of dimension n, and X := closure of π₁(V) = {Φ = x} is a
+  hypersurface, with Φ − x irreducible of degree d (X additively free if d = 1).
+* Choose G₂, …, G_n ∈ I(V) such that V is an irreducible component of
+  Z := Z(Φ − x, G₂, …, G_n). Generic combinations of generators of I(V) do this (`BOUNDARY_EAC.md`
+  §8.2). (CI) is the case Z = V.
+* Admissible systems F (§7f) are taken for Z, that is, F = AG + B·(Φ − x) with det A as there.
+  The solutions of (Φ − x, F) that the charts produce lie on Z.
+
+**V's own K-adic curves.**
+* Let ζ₀ be a smooth point of C_X, so ℓ ≠ 0, and let Z₀ ∈ ℂⁿ satisfy ℓ·Z₀ + c = 0.
+  * The normalised X-equation (Φ(Kζ₀ + Z) − x)/(2πiK)^{d−1} is a polynomial in (K^{−1}, Z) of the
+    form ℓ·Z + c + O(K^{−1}).
+  * Write Z = Z′ + ωv with ℓ·v ≠ 0. The holomorphic implicit function theorem solves the equation
+    for ω near Z₀, as a convergent power series in K^{−1}.
+  * This gives a branch γ(K) = Kζ₀ + Z₀ + O(1/K) of X.
+* Let 𝒱_γ ⊆ (𝕂^×)ⁿ be the **fibre of V over γ**: the curve cut out by the elements of I(V) at
+  y = γ(K), over the field of convergent Puiseux series in K^{−1}, which is algebraically closed.
+  * For generic Z₀ it is a curve. As Z₀ varies, γ sweeps out an open subset of X near infinity
+    in the direction ζ₀, so γ meets the locus where the fibres of V → X jump in finitely many
+    points.
+  * Its tropicalisation and initial degenerations involve no choice of equations.
+* If an admissible F satisfies (i) at ζ₀, then in_a(𝒱_γ) ⊆ Γ^F_a(ζ₀) for every a.
+  * F_j vanishes on V.
+  * The coefficients of F_j at y = γ(K) have leading terms K^D f⁰_{j,α}(ζ₀), so the initial form
+    of F_j(γ(K), ·) at a is L_j^{F,(a)}(ζ₀, ·), and it lies in the initial ideal of 𝒱_γ.
+
+> **Proposition C2_K (ownership of K-adic chart points) [P].** Let F be admissible for Z, with
+> (i) at a smooth point ζ₀ of C_X. Let a ∈ ℝⁿ, let t₀ ∈ Γ^F_a(ζ₀) be a point where (a) holds (the
+> L_j^{F,(a)}(ζ₀, ·) have independent differentials there), and fix R > 0. Fix v with ℓ·v ≠ 0 and
+> a complement W of ℂv, and write y − Kζ₀ = Z′ + ωv with Z′ ∈ W. For ρ > 0 and K ≥ 2, let the
+> **window** N_K be the set of (y, s) ∈ Z with |Z′| < R·log K, |ω| < R′·log K and
+> |K^{−a}s − t₀| < ρ. Here R′ is so large that the X-equation forces |ω| < R′·log K/2 whenever
+> |Z′| < R·log K.
+>   (1) For small ρ and K ≥ K₁, N_K is a connected complex manifold of dimension n. The
+>       irreducible components of Z that contain N_K are the same for all K ≥ K₁.
+>   (2) If V has a point in some N_K with K ≥ K₁, then N_K ⊆ V for all K ≥ K₁. This holds if
+>       t₀ ∈ in_a(𝒱_γ) for a branch γ as above, and a is rational or lies in the relative interior
+>       of an edge of Trop(𝒱_γ).
+>   (3) In that case the exponential points that the charts of §§2–7f produce near (ζ₀, a, t₀)
+>       lie on V.
+
+*Proof.*
+* **(1)** Use the coordinates (Z, t) := (y − Kζ₀, K^{−a}s).
+  * The equations of N_K normalise to (ℓ·Z + c, L^{F,(a)}(ζ₀, t)) + E_K. By (i), E_K and its
+    first derivatives are O((log K)^C/K + K^{−η}) on the window, as in step 1 of Theorem GKK.
+  * The limit system has rank n at every point of {ℓ·Z + c = 0} × (Γ_a near t₀), since ℓ ≠ 0
+    and (a) holds.
+  * Write Z = Z′ + ωv as in the statement, and t = (t_∥, t_⊥) with t_∥ a coordinate on Γ_a near
+    t₀. The implicit function theorem, uniform on the window, makes N_K the graph of a map
+    (Z′, t_∥) ↦ (ω, t_⊥) over {|Z′| < R·log K} × (a disc). By the choice of R′, the condition on
+    ω does not cut the graph. So N_K is a connected n-dimensional manifold.
+  * N_K is irreducible as an analytic space, so it lies in some component of Z.
+  * Let 0 ≤ θ ≤ 1. Replacing K by K + θ shifts (Z′, ω) by −θζ₀ (decomposed along W ⊕ ℂv) and
+    multiplies t by (K/(K + θ))^a = 1 + O(1/K). So N_K ∩ N_{K+θ} contains the points of N_K with
+    |Z′| < R·log K − |ζ₀| and |t − t₀| < ρ/2, and it is a non-empty open subset of both.
+  * A component that contains N_{K+θ} therefore contains an open subset of N_K, hence all of N_K,
+    and conversely. So the components containing N_K do not depend on K.
+* **(2)**
+  * Each N_K is open in Z, so V ∩ N_K is open in V. If it is non-empty, every component Z₀ ⊇ N_K
+    contains a non-empty open subset of the irreducible V. So V ⊆ Z₀, and V = Z₀ because V is a
+    component. By (1), N_K ⊆ V for all K ≥ K₁.
+  * *Rational a.* The lifting part of the Fundamental Theorem (Maclagan–Sturmfels, Thm 3.2.3)
+    gives s(K) ∈ 𝒱_γ with −val s = a and leading coefficient t₀. It is a convergent Puiseux
+    series, so (γ(K), s(K)) ∈ V for large real K. It lies in N_K, since γ(K) − Kζ₀ = O(1).
+  * *a in the relative interior of an edge E with direction w.* Let σ ∋ a be the open cell of E
+    on which the L^{F,(a″)} are the same system. Then in_{a″}(𝒱_γ) is the same union of w-orbits
+    for all a″ ∈ σ. Pick a rational a′ ∈ σ, and put κ′ := (a′ − a)/w.
+    * Use a long window: let t := K^{−a}s range over a tube around the piece
+      {t₀λ^w : |log|λ|| ≤ |κ′|·log K + 1} of the orbit.
+    * The point K^a t₀λ^w equals K^{a″}t₀(λK^{−κ})^w at the scale a″ = a + κw, where
+      |λK^{−κ}| ≈ 1. At that scale the normalised system is close to the same limit, so the long
+      window is again a connected n-manifold.
+    * It contains points of V at the rational scale a′ (by the rational case) and the window at
+      (a, t₀). So V owns the window at (a, t₀).
+* **(3)** The points of the charts have y − Kζ₀ = O(log K) and K^{−a}s near the chart point, so
+  they lie in the windows once R is large.
+  * When the chart point moves along a compact piece of an orbit (Corollary EK), finitely many
+    windows cover it.
+  * They have the same owner, by (1) applied to overlapping windows along the orbit. ∎
+
+> **Theorem CI_K (curve fibres without (CI)) [P].** Let V be an irreducible variety of dimension
+> n whose projection X = {Φ = x} is a hypersurface (additively free if d = 1). Let Z and an
+> admissible F be as above. In every statement of §§2–7f, let 𝒞 be an irreducible component of
+> 𝒱_γ for a generic branch γ, and assume (TR°) for F with this 𝒞.
+>   (1) The results of §§2–7f hold for V at every chart point where the full limit system is
+>       non-degenerate.
+>       * For the charts at smooth points of C_X (GKK, EK, VK, KC and the charts of Theorem PC_V)
+>         this means (a) at t₀. It holds on a dense open subset of every component Γ of Γ_a with
+>         m_Γ = 1.
+>       * For K_SV, KZ and LS_V it also needs a simple root w* of g, and (TR)(iii) at the chart
+>         for KZ and LS_V.
+>       * For Proposition E⁺_V it needs a simple root σ₀ of the edge polynomial and a
+>         non-degenerate zero of L̂. For Theorem E_V it needs a simple X-root ω₀ and a
+>         non-degenerate zero of the KGER system.
+>   (2) Under **(CI′)** — V is the only component of Z that dominates X — they hold for V at every
+>       chart point over generic ζ₀, with no non-degeneracy condition.
+>   (3) Density (Theorem ZI_KK, Corollary ZC, Lemmas RR_K and A_K, Corollary RD_K) holds for V at
+>       the same chart points.
+
+*Proof.*
+* **The charts are local.** Their proofs use only the equations (Φ − x, F) near the chart point,
+  together with (i) and (iii°) for F. They never use that Z is irreducible. So they produce
+  exponential points of Z.
+* **Combinatorics on V's curve.** Lemma X (or X^U), Lemma H in Corollary VK, the vertex curves
+  and their punctures, and the omitted values in Lemma K_V are applied to 𝒞 ⊆ 𝒱_γ. Its initial
+  degenerations lie in Γ^F_a(ζ₀), so the limit systems are those of F.
+* **Ownership, (1).** At a chart point (ζ₀, a, t₀) with t₀ ∈ in_a(𝒞) and (a), Proposition C2_K
+  puts the points on V.
+  * The other charts use the same argument with their own windows:
+    * at an end, coordinates (Z, u, τ̂) with u in a small disc around 0, and the KGER root or the
+      E⁺ edge polynomial as the X-part (Theorem E_V, Proposition E⁺_V);
+    * the sheet |ℓ′·Z − w*| < ρ′ (K_SV);
+    * the graph over λ near λ_z (KZ), or over the orbit coordinate along E (LS_V).
+  * In each case the non-degeneracy listed in (1) makes the window a connected n-manifold.
+  * V has points in it along a branch of X with the same asymptotics. For E⁺_V and K_SV these are
+    the Newton-polygon branches of X.
+* **(2)** A component of Z that does not dominate X lies over a proper subvariety Y ⊊ X.
+  * The cone at infinity of Y has dimension ≤ n − 2, so for ζ₀ outside it, that component has no
+    points at K-adic positions over ζ₀.
+  * The real directions ξ₀ and contacts ζ used by the charts range over sets of real dimension
+    n − 1 that are Zariski dense in a component of C_X (𝒰 in Theorem KC, M in Theorem E_V). So
+    generic choices avoid these cones.
+  * Then every point of Z at the chart lies on V, and no window argument is needed.
+* **(3)** The families of points used for density (the parametrisation in Theorem ZI_KK, and the
+  K-adic ray curve) lie in the windows, hence in V. So the step "V is irreducible, so F ∈ I(V)"
+  applies. ∎
+
+*Remarks.*
+* **e ≥ 2.** When X = Z(Φ₁, …, Φ_e) near the chart, for example when X is a complete
+  intersection, the same argument applies to the cell charts of §7b (GKK_e, EK_e, KC_e, GG_K).
+  The windows are taken around transversal points of e-dimensional components, with L of rank e.
+* **When (CI′) holds.**
+  * For n = 2 it holds for a suitable G₂. The generic fibre is a curve in a 2-dimensional torus,
+    and its ideal is principal; take for G₂ a generator with denominators cleared. The other
+    components of Z then lie over the zeros of the denominators, which do not dominate X.
+  * Generic combinations of generators can fail here: restricted to the generic fibre,
+    Σλ_m f_m = (Σλ_m h_m)·g, with an extra factor.
+  * For n ≥ 3, (CI′) asks that the generic fibre be cut out, set-theoretically, by n − 1
+    elements of I(V). This can fail, as in Example G. Whether every curve in affine 3-space over
+    a field of characteristic 0 is a set-theoretic complete intersection is a well-known open
+    question. Where (CI′) fails, Theorem CI_K(1) needs non-degeneracy at the chart.
+* **Example G (§8).**
+  * The fibres are a twisted (3, 4, 5)-curve, whose ideal needs three generators. Two of them cut
+    out Z = V ∪ R, where R = {s₁ = s₂ = y₂} dominates X.
+  * At a transverse crossing shared by V's curve and R's, the edge charts of the square system
+    give four orbits owned by V and one owned by R.
+  * The numerics confirm the split: the solutions on V's orbits satisfy the third generator, and
+    those on R's orbit lie on R. Applying the K-adic theory to Z without Proposition C2_K would
+    count R's points as points of V.
+
+**What §7g leaves.**
+* Rouché charts (m_Γ ≥ 2) and charts at multiple roots, for V failing (CI′). There the window has
+  several sheets, and other dominating components of Z may own some of them. Assigning the sheets
+  needs the annulus coordinate of the skeleton (§7f), as does density at such charts.
+* **Status.** [P]. The proof is that of Proposition C2 with windows in K-adic coordinates, plus
+  the lifting theorem and convergent Puiseux series to put points of V in the windows. Example G
+  checks the ownership numerically.
+
 ## 8. Numerical checks
 
 Scripts in `num/`, each with its `.out`: `curve_fibres_check.py` (Examples A, B: edge charts),
 `kadic_cell_check.py` (Example C: cell charts, e = 2), `kz_check.py` (Example D: zero chart),
-`lsv_check.py` (Example E: skeleton chart with coupling), and `nonschon_check.py` (Example F:
-Rouché edge chart at a non-schön point, §7f).
+`lsv_check.py` (Example E: skeleton chart with coupling), `nonschon_check.py` (Example F:
+Rouché edge chart at a non-schön point, §7f), and `noncis_check.py` (Example G: ownership of
+chart points without (CI), §7g).
 
 Both examples have n = 3 and d = 2, and neither is a product. In both the top-degree limit fibre
 T₁(ξ₀) is empty, so Theorem GK says nothing.
@@ -1355,6 +1539,35 @@ the mechanism only, so n = 2.
   * The 27 lattice points fall into 15 classes modulo w, and there are exactly 30 distinct
     points, two per class. Lattice points that differ by a multiple of w carry the same points.
 
+**Example G (ownership without (CI), Proposition C2_K; `num/noncis_check.py`, output `.out`).**
+* n = 3, Φ = S + φ·y + c₀ with S = y₁² + y₂² − y₃², and ξ₀ = (−1, √2, √3), so
+  ℓ = (−2, 2√2, −2√3).
+* The fibre condition is that w := (s₁/y₂, s₂/y₂, s₃/y₃) lies on W := {(1 + μ³, 1 + μ⁴, 1 + μ⁵)}.
+  * With x := w − 1, I(W) is generated by the three 2 × 2 minors g₁ = x₂² − x₁x₃,
+    g₂ = x₁³ − x₂x₃ and g₃ = x₃² − x₁²x₂, and no two of them suffice.
+  * The square system (Φ, g₁, g₂) cuts out Z = V ∪ R, where R = {s₁ = s₂ = y₂} dominates X. So
+    (CI) and (CI′) both fail.
+* V's curve is (1, 1, 1) + Trop(W). The rays of Trop(W) are (3, 4, 5), (−1, 0, −1), (−1, 0, 0)
+  (two), (0, −1, 0) (four) and (0, 0, −1) (four). R's curve is the line (1, 1, h).
+* ℓ^⊥ crosses V's ray (1, 1, 1) + κ(0, 0, −1) and R's line at the same point a = (1, 1, h*), with
+  h* = −(ℓ₁ + ℓ₂)/ℓ₃ ≈ 0.239.
+  * There x₃ → −1, and the initial system of (g₁, g₂) is (x₂² + x₁, x₁³ + x₂), in the
+    coordinates (x₁, x₂) = (t₁/ζ₂ − 1, t₂/ζ₂ − 1). The orbit coordinate is t₃.
+  * Its zeros in the torus are four V-orbits (x₂⁵ = 1, x₂ ≠ 1, x₁ = −x₂²) and one R-orbit
+    (x₁ = x₂ = 0). All are transversal, with Jacobian determinants −5 and 1.
+  * The fifth root x₂ = 1 has t₁ = 0. It is the double puncture μ = −1 of W.
+* For K₀ = 10², 10³, 10⁴, 10⁶, 10⁸, each of the 27 lattice points round(K₀ξ₀) + {−1, 0, 1}³ and
+  each of the five orbits, the script runs Newton at 50 digits on the square system (Φ, g₁, g₂),
+  starting from the prediction of Corollary EK.
+* **Result.** All 675 runs converge, with residuals ≤ 10⁻³⁵.
+  * On the four V-orbits the solutions satisfy the third generator, |g₃| ≤ 2·10⁻³⁸. So they lie
+    on V.
+  * On the R-orbit they satisfy x₁ = x₂ = 0 up to 10⁻⁴², that is s₁ = s₂ = y₂, and |g₃| ≈ 1.
+    So they lie on R and not on V.
+  * The deviation from the prediction decreases from 0.1 at K = 10² to 5·10⁻⁷ at K = 10⁸, and
+    K^{1−h*}·dev decreases from 3.3 to 0.6. This is consistent with an error O(K^{−(1−h*)} +
+    log K/K).
+
 **What the check does and does not show.** It confirms the edge mechanism: there is a solution
 over every lattice point, at the K-adic position, with the predicted error rates, in two cases
 where the limit fibre is empty. It does not test vertex charts other than a = 0, which are
@@ -1363,8 +1576,9 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
 
 ## 9. What this settles, and what is left
 
-* **Settled at paper level.** Existence for V with curve fibres under (CI) and (TR°) for some
-  admissible system (§7f), outside (R°) and (NF).
+* **Settled at paper level.** Existence for V with curve fibres under (TR°) for some admissible
+  system (§7f), outside (R°) and (NF). (CI) is not needed (§7g), except at Rouché charts and
+  multiple roots when (CI′) fails.
   * Lemma D still organises the cases, because it concerns X alone.
   * What changes is the role of the fibre. The single curve W becomes the K-adic tropical curve
     of the fibre together with its initial degenerations.
@@ -1382,6 +1596,8 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
       coefficients vanishing on a component of C_X are handled by Theorem TR°.
   * Density at initial components of multiplicity ≥ 2, which needs the annulus coordinate of
     the skeleton (§7f, remark after Theorem TR°).
+  * For V failing (CI′): Rouché charts and charts at multiple roots, where the sheets of the
+    window must be assigned to components (§7g).
   * Zariski density where every ray fails (ND), and at E⁺_V points.
     * Irrational directions are done (Theorem ZI_KK, Corollary ZC).
     * Rational directions are done for rays satisfying (ND) (Corollary RD_K, §7e).
@@ -1390,7 +1606,8 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
   conditions (i) and (ii), and complex X outside the dense case of Corollary EK_e(2).
 * **Transfer to Bays–Kirby's setting** (as in `GENERAL_V.md` §6 and `END_ROUCHE_GENERAL.md` §5).
   Bays–Kirby need exponential points at K-generic parameters α of K-definable families V_α.
-  * The hypotheses used here are Zariski-open or constructible in (α, ξ₀): (CI); (TR°) for an
+  * The hypotheses used here are Zariski-open or constructible in (α, ξ₀): (CI′) where it is
+    used (§7g); (TR°) for an
     admissible system depending polynomially on α (the combinatorial type of the K-adic tropical
     variety is constant on a dense open set of parameters, and the lattice U, the dimension of
     Γ_a along in_a(𝒞) and the non-vanishing of det A are constructible there); the non-vanishing conditions (S1), (NC), the A of LS_V, and ν < 1 with K-adic

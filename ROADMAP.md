@@ -135,10 +135,12 @@ an outside specialist.
   * *Non-products with curve fibres, and K-adic charts (`combined/CURVE_FIBRES.md`) [P].* When
     the fibre coefficients have different y-degrees, the limit fibre is replaced by a K-adic
     tropical curve or variety of the fibre.
-    * This gives existence for curve fibres under (CI) and (TR°), outside a small residue
+    * This gives existence for curve fibres under (TR°), outside a small residue
       (Theorem PC_V), with density at irrational directions and along rays satisfying (ND).
     * (TR°) is the weak form from §7f of that note: no schön condition, admissible systems of
       equations, and non-orthogonality in place of freeness (Theorem TR°).
+    * (CI) is not needed (§7g, Theorem CI_K). It survives only at Rouché charts and multiple
+      roots, and only when another component of the zero set also dominates X.
     * For e ≥ 2 it gives cell charts and Theorem KC_e; it also gives non-product face charts
       (Theorem FK_V, `FACE_KRONECKER.md` §6).
     * §7.0 has a table of the status of every class.
@@ -704,7 +706,7 @@ the case where X has real directions at infinity.
 |---|---|---|---|
 | e = 0 (π₁ dominant) | [lit] Brownawell–Masser | [lit] Brownawell–Masser | [lit] |
 | Products X × W, W a free curve | [P] Theorem E at a puncture (Lemma D(b), Corollary D′) | [P] Theorem PC, every degree (`PRODUCTS_CURVE.md`) | [P] Theorem PCZ (`DENSITY_CURVE.md`) |
-| Non-products with curve fibres (e = 1) | [P] Theorem E_V, under (CI) and TRI (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (CI) and (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7f); no schön condition (Theorem TR°) | [P] at irrational directions (Theorem ZI_KK, Corollary ZC), and along rays satisfying (ND) (Corollary RD_K) |
+| Non-products with curve fibres (e = 1) | [P] Theorem E_V, under (CI) and TRI (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7g); no schön condition (Theorem TR°) and no (CI) at non-degenerate charts (Theorem CI_K) | [P] at irrational directions (Theorem ZI_KK, Corollary ZC), and along rays satisfying (ND) (Corollary RD_K) |
 | Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR). Open at the LS₂, LS₂c and BC₂ points |
 | Products, dim W ≥ 3 | [P] as for surfaces | [P] Corollary GG at smooth real points with (E), and with (F) or a non-exceptional coincidence (Gallinaro); end charts of type E₂ away from real type | [P] Z_m, ZI and ZR, as for surfaces |
 | Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e); Corollary GG_K at the other crossings (Gallinaro) | [P] Theorems ZI_K and ZI_KK at irrational directions. Not written at FK_V points |
@@ -731,6 +733,10 @@ the case where X has real directions at infinity.
   fibres. For dim W ≥ 2 they are open.
 * **D5. Regularity hypotheses.** These are: schön W (regular ends), (TR°) and TRI for
   non-products, and (CI) for the K-adic charts.
+  * For curve fibres (CI) is gone at non-degenerate charts (`CURVE_FIBRES.md` §7g,
+    Proposition C2_K and Theorem CI_K). Near such a chart the zero set is one connected manifold,
+    and V owns it as soon as V has a point in it. Under (CI′), which can be arranged for n = 2,
+    it is gone everywhere.
   * At K-generic parameters they are Zariski-open, so each holds as soon as it holds for one
     member of the family.
   * For curve fibres the schön condition is gone (`CURVE_FIBRES.md` §7f, Theorem TR°).
@@ -742,7 +748,9 @@ the case where X has real directions at infinity.
     * the case (NF), where the relevant factor of Φ_d is invariant under the lattice of the
       fibre curve;
     * coefficients whose leading term on X still depends on the point of the X-limit
-      hyperplane after all cancellations (also a coupled case).
+      hyperplane after all cancellations (also a coupled case);
+    * Rouché charts and multiple roots for V failing (CI′), where the sheets of a window must be
+      assigned to components.
   * Open in general: families in which these conditions fail identically.
 * **D6. Density at degenerate charts.** This covers:
   * aligned resonances (the failures of Theorem ZR) in rank ≥ 2;
@@ -784,8 +792,8 @@ the case where X has real directions at infinity.
 **Milestone M1: everything with dim π₁(V) ≥ n − 1 (e ≤ 1).** This is the closest to complete.
 For n ≥ 3 the class lies outside Brownawell–Masser, Mantova–Masser and Gallinaro, so finishing
 it would be a new EAC theorem by itself.
-* *Done [P]:* products (Theorems PC and PCZ); non-products under (CI) and (TR°) (Theorems PC_V
-  and TR°), with density at irrational directions and along rays with (ND).
+* *Done [P]:* products (Theorems PC and PCZ); non-products under (TR°) (Theorems PC_V, TR° and
+  CI_K), with density at irrational directions and along rays with (ND).
 * *To do, in order:*
   1. **Remove (TR) for curve fibres.** *Done for the schön condition [P]* (`CURVE_FIBRES.md`
      §7f, Theorem TR°, checked numerically in Example F).
@@ -799,7 +807,16 @@ it would be a new EAC theorem by itself.
        * the case (NF);
        * density at initial components of multiplicity ≥ 2, where the annulus coordinate of the
          skeleton is needed.
-  2. **Remove (CI) for the K-adic charts**, as Proposition C2 did for Theorem GK.
+  2. **Remove (CI) for the K-adic charts.** *Done at non-degenerate charts [P]*
+     (`CURVE_FIBRES.md` §7g, Proposition C2_K and Theorem CI_K, checked numerically in Example G).
+     * The combinatorics uses V's own K-adic curve, the fibre of V over a branch of X.
+     * The equations are generic combinations of generators of I(V).
+     * Near a non-degenerate chart, the zero set is one connected manifold, so it lies on V as
+       soon as V has one point there.
+     * Under (CI′) (no other component dominates X) this holds at every chart, and (CI′) can be
+       arranged for n = 2.
+     * *Left:* Rouché charts and multiple roots for V failing (CI′). The sheets of the window
+       must be assigned to components, which needs the annulus coordinate of the skeleton.
   3. **Close the residue of (R)**: the cancellation cases of LS_V and zeros that are not
      K-adically simple, by the next order of the Newton polygon.
   4. **Density** at E⁺_V points and along rays failing (ND).
@@ -838,8 +855,9 @@ Lemma G_N on route B and chart completeness on route A.
 * By the results above, such a V, at a K-generic parameter, would have to be degenerate in the
   sense of D1–D6 at every direction and contact at infinity:
   * a product with a free curve cannot be such a V (Theorems PC and PCZ);
-  * a non-product with curve fibres can be only through a failure of (CI), (TR°) or (ND), in
-    the case (NF), or in the small residue of (R);
+  * a non-product with curve fibres can be only through a failure of (TR°) or (ND), in the
+    case (NF), in the small residue of (R), or at charts that are all degenerate while (CI′)
+    fails;
   * a product in the real-part regime with X free can be only with a degenerate contact, a
     non-regular end (W not schön) or a non-reduced cone at infinity at every contact, because
     Theorem Z_m gives density wherever Theorem E_m applies (REVIEW.md #A8).
