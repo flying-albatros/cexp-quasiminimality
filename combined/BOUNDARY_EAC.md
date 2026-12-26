@@ -287,6 +287,24 @@ Theorem FK. ∎
   points as soon as some real direction at infinity ξ₀ satisfies (CI), (a) and (E), together
   with (F) or w* ∉ B.
 
+> **Remark GG₁ (when Gallinaro's theorem is not needed) [P].** Suppose r − s = 1, for example
+> s = 1 for a surface (r = 2). Then Proposition BR(c), and with it Corollaries FG and GG, use
+> Theorem BG only on a curve: a component F of the fibre over w* on which χ is a submersion at
+> some point. On F the condition h(γ̃₀) ∈ −2πiH becomes h₂(γ̃₀) ∈ −2πi(g₀ + H‴), with h₂ the
+> restriction to F of the remaining row and H‴ := the closure of Λ‴(Q′ ∩ ℤ^N) ⊆ ℂ. If h₂ is
+> non-constant on F, Lemma H of `KRONECKER.md` gives such a point, with dh₂ ≠ 0 and away from any
+> finite set:
+> * H‴ dense: any point with dh₂ ≠ 0;
+> * H‴ a lattice of rank 2: h₂(F̃) contains a half-plane, which meets every coset;
+> * H‴ in a real line: Lemma H for lines.
+>
+> Lemma H assumes the curve free only to have a puncture with a_P ≠ 0, and non-constancy of h₂
+> gives that: if all a_P vanished, ℓ would annihilate the divisors of the coordinates on F̄, so
+> h₂ would be constant (the residue argument of Lemma HD in `PRODUCTS_SURFACE.md` §4). Then
+> dh(γ̃₀) is invertible, since dχ(γ₀) ≠ 0 is transverse to F. So in these cases Corollary GG
+> holds without Gallinaro's theorem. For s = r no equation is left (Proposition BR(c)), so for
+> surfaces only the rows with s = 0 use it.
+
 ### 6.3 What is left of A4 and A6
 
 1. **Non-rotund boundary data: (E) fails** on every component of the boundary variety Γ_τ, or of

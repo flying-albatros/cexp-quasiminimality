@@ -2397,7 +2397,8 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 > intersection of dimension n − 2, and W ⊆ (ℂ^×)ⁿ a free schön surface, with X × W rotund.
 > Suppose C = Z(F₁, F₂) has a smooth real point ξ₀. Then X × W has infinitely many exponential
 > points, provided the non-degeneracy conditions of the case into which ξ₀ falls hold. (The GG
-> rows are conditional on Gallinaro's Theorem 8.8, as everywhere in `BOUNDARY_EAC.md`.)
+> rows are conditional on Gallinaro's Theorem 8.8, as everywhere in `BOUNDARY_EAC.md`; *since
+> then*, by Remark GG₁ there, only those with s = 0 need it.)
 >
 > | Case at ξ₀ (R = real part of the row space of L(ξ₀)) | Chart | Conditions |
 > |---|---|---|
