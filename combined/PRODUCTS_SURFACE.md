@@ -167,7 +167,9 @@ case is open.
 >   and also (F) or w* ∉ B. This is Corollary GG; for products the limit fibre is W.
 >
 > Contacts as in (i) or (ii) always exist in the real-part regime (Theorem W, k = n − 2). For
-> almost every linear position of X, (i) holds when W is schön (Theorem G).
+> almost every linear position of X, (i) holds when W is schön (Theorem G). *Since then
+> (Corollary W′, ROADMAP §4.4):* both statements hold at every component of C without real
+> points, even when C has real points elsewhere.
 > Zariski density holds at (i) (Theorem Z_m) and at the charts of (ii) and (iii) under the
 > conditions of Theorems ZI and ZR.
 
@@ -178,8 +180,9 @@ case is open.
   * non-isolated contacts;
   * non-regular ends;
   * ray contacts where (E) fails on Γ_ρ, or where w* ∈ B.
-* **(S2) Imaginary regime.** No smooth real point satisfies (E) together with (F) or w* ∉ B.
-  This includes:
+* **(S2) Imaginary regime.** No smooth real point satisfies (E) together with (F) or w* ∉ B, and
+  (by Corollary W′) every component of C has real points, or the contacts at the components
+  without real points are degenerate as in (S1). This includes:
   * (S2a) rational coincidences with w* ∈ B, in particular omitted values (§3–§4 below);
   * (S2b) (E) failing at every smooth real point;
   * (S2c) all real points of C singular, which needs surface versions of E⁺, K_S and LS_S.
@@ -713,7 +716,8 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 **What Theorem PS does not cover.**
 * (a) No smooth real point at all: either the real-part regime (C ∩ ℝⁿ = {0}), handled by
   Theorem W and Theorem PS₀(i), (ii) up to degenerate contacts (S1); or real points that are all
-  singular (S2c).
+  singular (S2c). By Corollary W′ (ROADMAP §4.4), (S2c) matters only when every component of C
+  has real points: a component without real points is handled as in the real-part regime.
 * (b) The non-degeneracy conditions in the table, together with the hypothesis that W is schön.
 * (c) Zariski density. It is known for E_m points under Theorem Z_m's conditions, and is open for
   the log-scale and boundary charts (§6).

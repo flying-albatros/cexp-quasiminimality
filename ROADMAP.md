@@ -355,6 +355,22 @@ also that Z(Φ_top) is generically reduced. Then for a.e. A, and every x for whi
 > the repairs no step uses k ≤ n/2, so the range extends to k ≤ n − 2 (#A3). The range
 > n/2 < k ≤ n − 2 is new in review and, like the rest of the sweep, needs an independent check.
 
+**Corollary W′ (components without real points) [P], new.** Theorem W asks only that the cone
+have pure dimension k and no real points. So it applies to each irreducible component C′ of C_X
+with C′ ∩ ℝⁿ = {0}, even when other components of C_X have real points.
+* The contact charts are local at the contact. It can be taken at a generic point of C′, off the
+  other components. So at such a C′ everything proved in the real-part regime applies:
+  * Lemma W⇒I and Theorem G (almost every linear position);
+  * Theorems E_m and KGER at non-degenerate contacts;
+  * Theorems FK and FK_V and Corollary FG at face contacts;
+  * Theorems Z_m and ZI_K for density.
+* So the two regimes of §3 can be taken component by component. The imaginary-regime charts are
+  needed only when every component of C_X has real points.
+* For e = 1 more is true: a component whose real points have dimension ≤ n − 2 has contacts
+  (`CURVE_FIBRES.md`, Corollary E_V′, from Lemma D(b)). For e ≥ 2 the analogue for components
+  whose real locus is small but non-empty is open, because the maximum principle in the proof of
+  Theorem W fails at the real points, where Re ζ = 0.
+
 **Two reductions.**
 * Re(AC) = A·Re(C) for real A.
 * Re(C) is closed, since Re is proper on C.
@@ -708,15 +724,16 @@ the case where X has real directions at infinity.
 | e = 0 (π₁ dominant) | [lit] Brownawell–Masser | [lit] Brownawell–Masser | [lit] Aslanyan–Kirby–Mantova, Thm 5.1 |
 | Products X × W, W a free curve | [P] Theorem E at a puncture (Lemma D(b), Corollary D′) | [P] Theorem PC, every degree (`PRODUCTS_CURVE.md`) | [P] Theorem PCZ (`DENSITY_CURVE.md`) |
 | Non-products with curve fibres (e = 1) | [P] Corollary E_V′ at every end-type component of C_X, under TRI and ¬(NF), in either regime (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7h); no schön condition (Theorem TR°) and no (CI) at non-degenerate charts (Theorem CI_K) | [P] at every density-good component of C_X (Theorem M1, `ASSEMBLY_E1.md`): end type with no irrationality condition (Lemma ZR_E), real type irrational (Corollary ZC), E⁺-type factors at simple edge roots (Theorem Z_E⁺), rational hyperplanes under (OP3) and (Q) (Corollary DR) |
-| Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR). Open at the LS₂, LS₂c and BC₂ points |
+| Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro); in both regimes at every component of C_X without real points (Corollary W′) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR). Open at the LS₂, LS₂c and BC₂ points |
 | Products, dim W ≥ 3 | [P] as for surfaces | [P] Corollary GG at smooth real points with (E), and with (F) or a non-exceptional coincidence (Gallinaro); end charts of type E₂ away from real type | [P] Z_m, ZI and ZR, as for surfaces |
-| Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e); Corollary GG_K at the other crossings (Gallinaro) | [P] Theorems ZI_K and ZI_KK at irrational directions. Not written at FK_V points |
+| Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces; in both regimes at every component of C_X without real points (Corollary W′) | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e); Corollary GG_K at the other crossings (Gallinaro) | [P] Theorems ZI_K and ZI_KK at irrational directions. Not written at FK_V points |
 
 **What is not covered.** Each item is a degenerate chart in the sense of A7. For e ≤ 1 the list
 is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
 * **D1. No usable direction or contact at infinity.**
   * In the imaginary regime: every real point of C_X is singular, or no smooth real point has
-    good data.
+    good data. Moreover every component of C_X must have real points: a component without
+    them carries contacts as in the real-part regime (Corollary W′, §4.4).
   * In the real-part regime: degenerate contacts that Theorem FK and Corollary FG do not cover,
     such as non-isolated contacts and non-regular ends.
   * For products with a curve this never happens (Lemma D). In higher dimension the missing

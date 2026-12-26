@@ -147,6 +147,10 @@ perturbed to a rational value, because isolated zeros persist.
 
    So (ω₁, t₁) is isolated, and KGER gives infinitely many exponential points of V_A. ∎
 
+*Since then (Corollary W′, ROADMAP §4.4).* The hypothesis C_X ∩ iℝⁿ = {0} can be weakened to:
+some component C′ of C_X, generically reduced, has no real points. Theorem W applies to C′, and
+the contact of step 2 is taken on C′, off the other components.
+
 ## 5. Consequences
 
 * **The sign condition is free in the real-part regime.** By step 4, any contact in
