@@ -121,6 +121,10 @@ an outside specialist.
         D (Lemma B).
       * A log-scale chart at D (Theorem LS₂) covers cases (α) and (β). In (β) the lattice sheets
         drift like log K to absorb a logarithmic term; this is checked numerically to K = 10³⁰.
+        *Correction (later):* (β) needs the function Θ := κe^{−kh_D/λ} on D to be non-constant,
+        not just h_D in some coordinate. Lemma HD says when Θ is constant, and Example HD
+        (`combined/num/hd_check.py`) shows that the chart then has points only where an
+        arithmetic condition holds.
       * The new obstruction is case (γ), the real type (all of n = 3). There the balance needs a
         corner of D and a sign condition, the 2-dimensional analogue of E_m's orthant condition.
         **Surfaces are not settled.**

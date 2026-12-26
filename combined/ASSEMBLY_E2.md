@@ -83,10 +83,10 @@ an explicit residue.
 | (S) or (S′), R′ = 0 | some maximal σ with L′V_σ invertible (Theorem E₂(a), Lemma E₂′) | always (Theorem Z_m) |
 | (S) or (S′), R′ = ℝr, r irrational | L′V_σ invertible at a cone with the sign condition, which exists when r vanishes on no ray (Theorem E₂(b), Lemma E₂′) | always (Theorem Z_m) |
 | (S), rational R′ = ℝq (s = 1, not real type), w* attained | (E) (Corollary GG) [Gal] | (ZR) (Theorem ZR) |
-| (S), as above, w* omitted | (E), (ν), h_D non-constant (Theorem LS₂(α) or (β)) | rank ker L ∩ ℤⁿ ≥ 2 with the analogue of (BC-ND) (Lemma PL, §4d); or ξ₀ rational, case (α) and (ρ) on one ray (Proposition Z_LS₂); or ξ₀ rational, case (β) and (D-free), X free (Proposition Z_LS₂β); or ξ₀ rational at an LS₂c corner with ζ ∉ ℝ (Proposition Z_LS₂c); or ξ₀ irrational, X free, case (β) with (D-free) or case (α) with (Seg), (ν₁), (D-free⁺) (Proposition Z_LS₂ι) |
+| (S), as above, w* omitted | (E), (ν), h_D non-constant, in (β) after normalising κ ≡ 1, that is, Θ non-constant (Theorem LS₂(α) or (β); Lemma HD) | rank ker L ∩ ℤⁿ ≥ 2 with the analogue of (BC-ND) (Lemma PL, §4d); or ξ₀ rational, case (α) and (ρ) on one ray (Proposition Z_LS₂); or ξ₀ rational, case (β) and (D-free), X free (Proposition Z_LS₂β); or ξ₀ rational at an LS₂c corner with ζ ∉ ℝ (Proposition Z_LS₂c); or ξ₀ irrational, X free, case (β) with (D-free) or case (α) with (Seg), (ν₁), (D-free⁺) (Proposition Z_LS₂ι) |
 | (S), real type, s = 0 | (E) (Corollary GG) [Gal] | (I) at ξ₀ (Theorem ZI), or (ZR) |
 | (S), real type, s ≥ 1, w* attained | (E) (Corollary GG) [Gal] | (ZR) (Theorem ZR) |
-| (S), real type, s = 1, w* omitted | (E), (ν), h_D non-constant (Theorem GC, then LS₂c or LS₂(α); for non-schön W on an snc compactification, Lemma NS) | rank ker L ∩ ℤⁿ ≥ 2, with (BC-ND) (Lemma PL; LS₂c in case (γ)); or ξ₀ rational and, on one ray, t ∉ ℚ or (ρ_c) at LS₂c, or (ρ) at LS₂(α) (Proposition Z_LS₂) |
+| (S), real type, s = 1, w* omitted | (E), (ν), h_D non-constant, automatic for n = 4 and schön W by Lemma HD(a) (Theorem GC, then LS₂c or LS₂(α); for non-schön W on an snc compactification, Lemma NS) | rank ker L ∩ ℤⁿ ≥ 2, with (BC-ND) (Lemma PL; LS₂c in case (γ)); or ξ₀ rational and, on one ray, t ∉ ℚ or (ρ_c) at LS₂c, or (ρ) at LS₂(α) (Proposition Z_LS₂) |
 | (S), real type, s = 2, w* omitted | the transversality conditions of Theorem BC₂ | a sheet plane through ξ₀ and (BC-ND) (Theorem Z_BC₂) |
 | (T) | a non-degenerate contact of the tangent-cone quotient Q₁ (Lemma TC), for instance for almost every linear position when Q₁ has no real points | always at the resulting E_m contact (Theorem Z_m) |
 | (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂), or a simple edge root and X free (Corollary Z⁺₂′) |
@@ -279,8 +279,14 @@ only if every component of C is bad. A component is bad only through one of thes
    forces C′ + ℂv_ρ = C′, which is the setting of Theorem RO₂. For R′ = ℝr it happens at a
    sign-changing cone σ iff span σ ∩ r^⊥ ⊆ ker L′; for n = 4 that means ξ₀ ∈ span σ.
 3. **Rational coincidences with omitted values:**
-   * (ν⁺) or (u-dom) failing, h_D constant, or degenerate BC₂ data (existence). Failure of (ν)
-     alone is Theorem LS₂⁺;
+   * (ν⁺) or (u-dom) failing, constant boundary data, or degenerate BC₂ data (existence).
+     Failure of (ν) alone is Theorem LS₂⁺. Constant boundary data means h_D constant in case (α)
+     and Θ := κe^{−kh_D/λ} constant in case (β) (`PRODUCTS_SURFACE.md` §4, Lemma HD; the first
+     version of Theorem LS₂(β) wrongly asked only for h_D non-constant, see Example HD there).
+     By Lemma HD, case (α) needs n ≥ 5 or D not embedded in O_ρ, and case (β) needs (D-free) to
+     fail; for n = 4 and schön W, a neighbouring coincidence curve takes over unless all of them
+     have Θ constant, and then they form a chain of cosets whose rays sweep a half-plane of
+     Trop(W) (Lemmas HD and DD);
    * density at s = 1 when ker L ∩ ℤⁿ has rank one, which is every s = 1 case for n = 4, at the
      real corner charts at irrational ξ₀. At rational ξ₀ rays suffice: case (α) under (ρ) and the
      real corner charts with t ∉ ℚ (or (ρ_c)) are Proposition Z_LS₂; corner charts with complex

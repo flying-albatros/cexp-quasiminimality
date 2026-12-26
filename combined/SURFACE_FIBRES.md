@@ -778,6 +778,8 @@ s = 2, put N_V := (N_V,1, N_V,2) in the same way, with f = log(χ/w*) componentw
 > of `PRODUCTS_SURFACE.md` hold for V at ξ₀, with W in place of the product's W and with N_V in
 > place of N₁′ (resp. of N^♮). In particular:
 > * condition (ν) becomes **(ν_V)**: N_V ≢ 0 along the chart family;
+> * LS₂(β) is meant in its corrected form, with κ normalised to 1, so that its non-degeneracy is
+>   that Θ := κe^{−kh_D/λ} is non-constant (`PRODUCTS_SURFACE.md` §4, Lemma HD);
 > * Theorem GC holds verbatim, since it concerns only W and r.
 
 *Proof.* Each of the four proofs uses three things: the local form of W near the boundary point,

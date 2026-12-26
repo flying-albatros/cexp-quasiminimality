@@ -41,7 +41,9 @@
       r·v_* = 0.
     * No Kronecker condition is needed.
   * **Corollary BC.** By the balancing identity Σ m_j v_{ρ_j} = −(D·D)v_ρ, some corner satisfies
-    the sign condition whenever D·D ≥ 0 (for example, planes).
+    the sign condition whenever D·D ≥ 0. ~~(for example, planes)~~ *Correction:* a coincidence
+    curve always has D·D ≤ 0, with equality only when no other coincidence curve meets it
+    (Lemma DD), and a generic plane has no coincidence curves.
   * `num/corner_check.py` checks it for n = 3 and n = 4 to K = 10³⁰.
   * ~~What stays open is the case D·D < 0 with the sign condition failing at every corner. That is
     the 2-dimensional form of the orthant condition of Theorem E_m.~~ **Theorem GC [P], new:** some
@@ -1542,10 +1544,11 @@ D.
 >   g in the closure of L₂′·{p ∈ ℤⁿ : q·p = −j₀}, a coset of G, with h_D(γ₀) + c″ + 2πig = 0.
 >   Then X × W has infinitely many exponential points with e^y → D. They have bounded sheet
 >   offset δ and log|u| = −(1/k)log K + O(log log K).
-> * **(β)** Suppose L₂′·v_ρ ≠ 0 and G is cocompact (G spans ℂ over ℝ). Suppose also that, if G is
->   discrete, h_D is injective on an open subset of D̃ whose image contains a disc of radius
->   larger than the covering radius of G. Then the same conclusion holds, with sheet offsets
->   |δ| ≍ log K.
+> * **(β)** Suppose L₂′·v_ρ ≠ 0 and G is cocompact (G spans ℂ over ℝ). Normalise u so that κ ≡ 1
+>   on D̃, and read h_D in that coordinate (Lemma HD below: then h_D = −(λ/k)·log Θ with Θ
+>   independent of u). Suppose also that, if G is discrete, h_D is injective on an open subset
+>   of D̃ whose image contains a disc of radius larger than the covering radius of 2πiG. Then
+>   the same conclusion holds, with sheet offsets |δ| ≍ log K.
 >
 > **(ν)** On the chart family, the next-order term N₁′(Z) is not identically zero.
 > * In (α), as a function of (γ, L) along Z = 2πiδ + v_ρL + log h(0, γ).
@@ -1570,7 +1573,8 @@ D.
 3. **Case (β): drifting sheets.** Let L*_K be the predicted value of L from row 1.
    * By cocompactness there are lattice vectors δ_K, with q·(Kξ₀ + δ_K) = −j₀ and
      |δ_K| = O(log K), such that 2πiL₂′·δ_K = −(L₂′·v_ρ)L*_K − h_D(γ₀) − c″ + r_K.
-     * Here |r_K| is at most the covering radius of G. If G is dense, |r_K| is arbitrarily small.
+     * Here |r_K| is at most the covering radius of 2πiG. If G is dense, |r_K| is arbitrarily
+       small.
      * |δ_K| = O(log K) because two ℝ-independent elements of G give a lattice in ℂ, and a
        bounded set of further elements is ε-dense in a fundamental domain.
    * Row 2 then reads h_D(γ) − h_D(γ₀) + (L₂′·v_ρ)(L − L*_K) − r_K + o(1) = 0.
@@ -1581,10 +1585,157 @@ D.
      polynomial in quantities of size O(log K), non-zero by (ν).
    * Step 6 of Theorem LS applies. On its circles L varies by O(ϱ), so γ(L) and N₁′ vary
      slowly.
+   * Here the normalisation κ ≡ 1 is used. In another coordinate row 1 reads κ(γ(L))u^k, and on
+     a circle its winding is governed by d/dL[kL + log κ(γ(L))] = k − λ(log κ)′/h_D′, not by k.
+     That vanishes identically when Θ is constant (Lemma HD, Example HD).
    * L*_K depends on δ_K only through log N₁′, which changes by O(1/log K) when δ_K moves by
      O(1). So the choice of δ_K is consistent up to an error absorbed by γ.
 4. **Conclusion.** The zero (u_K, γ_K) gives the exponential point
    y_K = 2πi(Kξ₀ + δ_K) + v_ρ log u_K + log h(u_K, γ_K), with e^{y_K} → D. ∎
+
+**When the boundary data are constant (Lemma HD).** Theorem LS₂ needs a non-constant function on
+D̃: h_D in case (α), and in case (β) the function that the normalisation κ ≡ 1 makes of h_D.
+* *Correction.* The first version of (β) asked only that h_D be non-constant, in an arbitrary
+  transversal coordinate u. That is not enough. In case (β) the two rows can combine into one
+  condition on the sheet alone, and the chart then has points only where an arithmetic condition
+  holds (Example HD below).
+* The numerical check `num/ls2_check.py` has κ constant, so it is in the normalised form and is
+  unaffected. So are Propositions Z_LS₂β and Z_LS₂ι, which assume (D-free): by (c) below, (D-free)
+  implies the non-degeneracy.
+
+> **Lemma HD (constant boundary data) [P].** In the setting of Theorem LS₂:
+> * κ has no zeros on D°. In case (β), Θ := κ·e^{−kh_D/λ} on D̃ does not depend on the choice
+>   of u, and in the coordinate with κ ≡ 1, h_D = −(λ/k)·log Θ.
+> * Let R_D ⊆ v_ρ^⊥ ∩ ℤⁿ be the lattice of the μ with s^μ constant on D, and R̂_D ⊆ ℤⁿ × ℤ that
+>   of the (μ, m) with μ·v_ρ + mk = 0 such that s^μ(χ/w* − 1)^m restricts to a constant on D.
+>   So q ∈ R_D and (q, 0) ∈ R̂_D. At a corner P of D, on the boundary curve D_P over ρ_P, put
+>   λ_P := L₂′·v_{ρ_P}, and let k_P be the order of χ − w* along D_P (k_P = 0 unless χ ≡ w*
+>   on D_P).
+>
+> Then:
+> * **(a)** In case (α), h_D is constant iff λ_P = 0 at every corner, iff L₂′ ∈ ℂR_D. Then
+>   rank R_D ≥ 3.
+> * **(b)** In case (β), Θ is constant iff kλ_P = k_Pλ at every corner, iff
+>   (−kL₂′/λ, 1) ∈ ℂR̂_D. Then rank R_D ≥ 2.
+> * **(c)** So under (D-free) (Proposition Z_LS₂β) neither happens. If D embeds in the orbit O_ρ,
+>   as for schön W in its tropical compactification, and n = 4, then (a) never happens, and (b)
+>   happens only if D is a coset of a 1-dimensional subtorus of O_ρ, that is, only if the star
+>   of v_ρ in Trop(W) is a plane.
+> * **(d)** Let C′ be the component of C through ξ₀, with C′_ℝ Zariski dense in C′. Suppose that
+>   the case and the constancy of (a), respectively (b), hold at every ξ in a non-empty open
+>   subset of C′_ℝ. (D, q, w* and k do not depend on ξ.) Then C′ + V = C′, where V is the complex
+>   span of the rational space R^⊥, with R := R_D in case (a) and R := π(R̂_D) in case (b), π the
+>   projection to ℤⁿ. In case (a), v_ρ ∈ V. In case (b), v_ρ ∉ V; V ≠ 0 if D embeds in O_ρ; and
+>   for n = 4, C′ is the plane ℂξ₀ + V.
+
+*Proof.*
+* *κ has no zeros on D°.* Write χ − w* = w*u^k g(u, γ), so that g(0, γ) = κ(γ). If κ(γ₁) = 0 for
+  some γ₁ ∈ D°, then the zero set of g is a curve through (0, γ₁) other than D. Its points off D
+  lie in W, and χ = w* there, but w* is omitted.
+* *Θ does not depend on u.* Let u = ũf(γ) with f holomorphic and non-vanishing. Then
+  s = ũ^{v_ρ}·f^{v_ρ}h(ũf, γ), so h̃_D = h_D + λ log f, and κ̃ = κf^k. Hence
+  κ̃e^{−kh̃_D/λ} = κe^{−kh_D/λ}. The choice f := κ^{−1/k} on D̃ gives κ̃ ≡ 1 and h̃_D = −(λ/k)log Θ.
+* *Residues.* d log Θ, and dh_D in case (α), are meromorphic 1-forms on the complete curve D̄,
+  with at most simple poles, at the corners. Near a corner P take the coordinates (u₁, u₂) of
+  Lemma C. So u₁ is a transversal coordinate, γ := u₂ is a coordinate on D, κ = κ̂(0, γ)γ^{k_P},
+  and h_D = λ_P log γ + (holomorphic). So the residue at P is λ_P in case (α), and k_P − kλ_P/λ
+  in case (β).
+* *Constancy and the lattices.* In case (β), log Θ = ℓ̂·log ẑ along D. Here ℓ̂ := (−kL₂′/λ, 1),
+  and ẑ is the restriction to D of the functions s^μ(χ/w* − 1)^m with μ·v_ρ + mk = 0, a map from
+  D° to a torus of dimension n. This makes sense because ℓ̂·(v_ρ, k) = 0.
+  * If ℓ̂ ∈ ℂR̂_D, then log Θ is constant, so its residues vanish.
+  * If the residues vanish, then ℓ̂ annihilates the order vectors of ẑ at all corners. These
+    vectors are rational, so their annihilator is spanned by rational vectors (μ, m). For those,
+    ẑ^{(μ,m)} has no zeros or poles on D̄, so it is constant: (μ, m) ∈ R̂_D. Hence ℓ̂ ∈ ℂR̂_D.
+  * Case (α) is the same, with L₂′ in place of ℓ̂ and R_D in place of R̂_D. Here L₂′·v_ρ = 0.
+* *Ranks.*
+  * (a) If rank R_D ≤ 2, then R_D ⊗ ℚ ⊆ ℚq + ℚμ for some μ. So L₂′ ∈ ℂq + ℂμ, and the row space
+    ℂq + ℂL₂′ is rational: s = 2, a contradiction.
+  * (b) Suppose R_D ⊗ ℚ = ℚq. Two elements of R̂_D with m ≠ 0 have an integer combination with
+    m = 0, which lies in R_D. So R̂_D ⊗ ℚ is spanned by (q, 0) and one (μ₁, m₁). Then ℓ̂ ∈ ℂR̂_D
+    gives L₂′ ∈ ℂq + ℂμ₁, and again s = 2.
+* *(c).* (D-free) says R_D ⊗ ℚ = ℚq. If D ⊆ O_ρ ≅ (ℂ^×)^{n−1}, then D lies in a coset of the
+  subtorus of O_ρ cut out by R_D. That subtorus has dimension n − 1 − rank R_D, at least 1 since
+  D is a curve, so rank R_D ≤ n − 2.
+  * For n = 4 this excludes (a), and in (b) it forces rank R_D = 2: D is a coset of a
+    1-dimensional subtorus.
+  * Then in_{v_ρ}(W) = T_ρ·D is a coset of a 2-dimensional subtorus. Its tropicalization, the star
+    of v_ρ in Trop(W), is a plane.
+* *(d).* In case (a), L₂′(ξ) ∈ ℂR_D for ξ in the open set, so the conormal space
+  N_ξ := ℂq + ℂL₂′(ξ) lies in ℂR. In case (b), ℓ̂(ξ) ∈ ℂR̂_D gives L₂′(ξ) ∈ ℂπ(R̂_D), and
+  q ∈ π(R̂_D), so again N_ξ ⊆ ℂR.
+  * The condition N_ξ ⊆ ℂR is algebraic in ξ and holds on a Zariski-dense subset of C′, hence on
+    C′. So V ⊆ T_ξC′ at every smooth point of C′, and translation by V preserves C′, as in Lemma
+    D2(b).
+  * v_ρ ∈ V in case (a), because R_D ⊆ v_ρ^⊥. In case (b), v_ρ ∉ V, because L₂′(ξ) ∈ ℂR and
+    L₂′(ξ)·v_ρ = λ ≠ 0.
+  * If D embeds in O_ρ, the image of ẑ is a curve, since it maps onto D. So rank R̂_D ≤ n − 1, and
+    V ≠ 0.
+  * For n = 4, rank R = 2 would make N_ξ = ℂR rational (s = 2). So rank R = 3, and V is a line.
+    An irreducible cone of dimension 2 that is invariant under translation by a line V is the
+    plane ℂξ₀ + V. ∎
+
+*Remarks.*
+* **When the degeneracy matters.** If the constancy holds only on a proper analytic subset of
+  C′_ℝ, then nearby points ξ are non-degenerate, and Theorem LS₂ applies there whenever its other
+  hypotheses do. So by (d) the degeneracy matters only on cylinders C′ + V = C′ with V rational.
+  By (c), for n = 4 and schön W it also needs a flat star of v_ρ, and it never occurs in case (α).
+* **A neighbour takes over.** In case (b), let Θ be constant and D·D < 0. By Lemma DD (§4a) some
+  corner has k_P > 0. So D_P is a coincidence curve, with λ_P = k_Pλ/k ≠ 0: case (β) again, with
+  the same G. Theorem LS₂(β) applies at D_P when Θ is not constant there, as in Example HD.
+* **What is left** (n = 4, schön W): connected configurations of coincidence curves on all of
+  which Θ is constant, and with no other coincidence curve through their corners.
+  * Each such curve is a coset, by (c), so it has two corners. A closed cycle of them is
+    impossible: along it the orders k_i satisfy the recursion of the rays (Lemma DD and the
+    balancing identity of Corollary BC), so k_i = ℓ(v_i) for a linear form ℓ on the plane of the
+    rays, and ℓ cannot be positive on all rays of a complete planar fan.
+  * So it is a chain D₁, …, D_m. Its end corners lie on curves E₀, E_{m+1} with χ ≢ w* and, by
+    (b), λ = 0 there. Its rays v_{E₀}, v₁, …, v_m, v_{E_{m+1}} sweep a closed half-plane of a
+    rational plane Π ⊆ q^⊥ inside Trop(W), and L₂′ restricted to Π is a multiple of ℓ, which
+    vanishes on its boundary line.
+  * For n ≥ 5, also case (a) with rank R_D ≥ 3, and case (b) without a flat star.
+
+**Example HD (the gap is real).** Take n = 4, τ ∉ ℝ, β ≠ 1 and c₁′, c₂′ ≠ 0, and
+* X: Φ₁ = y₃y₂ + c₁′ and Φ₂ = (y₁ + y₂ − τy₄)(y₂ + βy₁) + c₂′;
+* W: s = (s₁, s₂, 1 + s₁s₂, 1 + s₁(1 + s₂)), with (s₁, s₂) ∈ (ℂ^×)² off the curves s₃ = 0 and
+  s₄ = 0.
+
+Then:
+* ξ₀ = (−1, 1, 0, 0) is a smooth point of C, with rows q = e₃ and L₂′ = (1, 1, 0, −τ), so s = 1.
+  χ = s₃ = 1 + s₁s₂ omits w* = 1 on W, and the coincidence branch is p₃ = 0.
+* At D = {s₁ = 0}, with u = s₁ and γ = s₂: κ = γ, h_D = log γ and λ = 1. So this is case (β),
+  with G = ℤ + τℤ a lattice. h_D maps D̃ onto ℂ injectively, and N₁′ = c₁′ + O(u), so (ν) holds.
+  All hypotheses of the first version of Theorem LS₂(β) hold. But Θ = γ·e^{−log γ} = 1.
+* **The chart at D has finitely many points when Re τ is badly approximable.** On the branch
+  p₃ = 0, row 2 gives s₁s₂ = e^{2πiτp₄}·s₄^τ·e^{−c₂′/(y₂+βy₁)}, and row 1 gives
+  log(1 + s₁s₂) = −c₁′/y₂. So every point of the chart with γ in a compact subset of D° satisfies
+    ω := −c₁′e^{−2πiτp₄}/y₂ = 1 + O(1/K), with K := |y₂|/2π.
+  * |ω| = 1 + O(1/K) forces K ≍ e^{2π Im(τ)p₄}, so p₄ → ∞ along any infinite set of points.
+  * arg ω = O(1/K), with arg y₂ = ±π/2 + O(1/K), forces 2πRe(τ)p₄ ≡ arg(−c₁′) ∓ π/2 modulo 2π, up
+    to O(1/K). Take arg(−c₁′) = π/2. Then ‖2Re(τ)p₄‖ = O(e^{−2π Im(τ)p₄}).
+  * For Re τ = √2, ‖2√2·p₄‖ ≥ c/p₄ with c > 0. So only finitely many p₄ occur, and each gives
+    boundedly many points. Theorem LS₂(β) as first stated claimed infinitely many.
+  * For Re τ = 0 the arithmetic condition holds for every p₄. The chart then has one point for
+    each p₄, at the scales K ≈ |c₁′|e^{2π Im(τ)p₄}/2π, a geometric sequence. So the points of a
+    chart with Θ constant are governed by the arithmetic of τ and c₁′, not by the drift.
+* **The corrected theorem applies at a neighbour.** The corner γ = 0 of D lies on D′ := {s₂ = 0},
+  which is also a coincidence curve: k_P = 1 = λ_P there, as (b) requires.
+  * With u′ = s₂ and γ′ = s₁: κ′ = γ′, λ′ = 1 and h_{D′} = log γ′ − τ log(1 + γ′). So
+    Θ′ = (1 + γ′)^τ is not constant, and the normalised h_{D′} is −τ log(1 + γ′).
+  * Around log(1 + γ′) = 3.2 + 3.1i it is injective on a disc whose image has radius about 7.2,
+    more than the covering radius 3.5 of 2πiG. So the disc hypothesis holds.
+* **Numerics** (`num/hd_check.py`, output `num/hd_check.out`), with β = 0.3, c₁′ = −0.7i and
+  c₂′ = 0.4 + 0.3i.
+  * *Part 1A*, τ = √2 + 0.8i, at D. For p₄ = 1, …, 14 the predicted points have
+    |ω − 1| between 0.09 and 22, while 1/K ≤ 0.06. Newton's method finds no chart point. (For
+    p₄ = 1 it converges to a point with |u| = 0.27, far from D.)
+  * On the curve {Φ₂ = 0}, with p₄ = 10 and K = 7.5·10²⁰, K·(row 1) equals
+    −0.0676 + 0.0544i at six points γ of a circle, constant to 6·10⁻²³. So row 1 does not see γ.
+  * *Part 1B*, τ = 0.8i, at D. Newton converges for every p₄ = 1, …, 14, at K from 17 to
+    4·10²⁹ in ratios e^{1.6π} ≈ 152, with |u| ≍ 1/K and residuals ≤ 2·10⁻⁷¹.
+  * *Part 2*, τ = √2 + 0.8i, at D′. The drifting sheets of Theorem LS₂(β) give a point for every
+    K = 10², …, 10³⁰. The X-equations hold to 7·10⁻⁷¹, e^y lies on W to 2·10⁻⁷⁰, and
+    log(|ũ|K) = −2.1946 = log(|c₁′|/2π), where ũ := u′γ′ is the normalised coordinate.
 
 **Case (γ): no solutions over compact parts of D.** Suppose G ⊆ ℝa is contained in a real line
 and L₂′·v_ρ ≠ 0. This happens for example when C is defined over ℝ and L is real, and for every
@@ -1691,13 +1842,35 @@ Put ζ := λ/λ′ and Λ := k − k′ζ.
 * Now apply r: Σ_j m_j(r·v_{ρ_j}) = −(D·D)(r·v_ρ). If D·D ≥ 0, the left side has the sign of
   −(r·v_ρ), or is 0. ∎
 
-* *Example.* For a generic plane W ⊆ (ℂ^×)³, W̄ = ℙ² and the boundary curves are four lines with
-  D·D = 1. So in case (γ) some corner always works.
+* ~~*Example.* For a generic plane W ⊆ (ℂ^×)³, W̄ = ℙ² and the boundary curves are four lines with
+  D·D = 1. So in case (γ) some corner always works.~~ *Correction:* a generic plane has no
+  coincidence curves at all. By Lemma Q below, a character that omits a value keeps one sign on
+  every 2-cone of Trop(W), and on the six 2-cones of a tropical plane that forces q = 0. In fact
+  D·D ≥ 0 means D·D = 0 for a coincidence curve (Lemma DD).
 * *When D·D < 0* (for example after blowing up corners) the sign condition can fail at every corner
   of D. ~~Then the chart family near ξ₀ gives nothing, and other ξ₀ or other components of C must
   take over.~~ It cannot fail at every corner of **every** coincidence curve: Theorem GC below.
 * ~~Deciding when some chart works is the remaining global question (§6).~~ For case (γ) this is
   now Theorem GC.
+
+> **Lemma DD (coincidence curves are not positive) [P].** Let W̄ be smooth and complete with snc
+> boundary, and suppose χ extends to a morphism W̄ → ℙ¹ (for schön W this is Lemma Q below).
+> Then every coincidence curve D satisfies
+>   k_D·(D·D) = −Σ_P k_P,
+> the sum over the corners P of D, where k_P is the order of χ − w* along the boundary curve
+> through P (0 if χ ≢ w* there). In particular D·D ≤ 0, with equality iff no other coincidence
+> curve meets D.
+
+*Proof.* t := χ/w* − 1 is a morphism W̄ → ℙ¹. It has no zeros or poles on W, since w* is omitted
+and χ is regular and non-vanishing there. So its zero divisor is Σ_E k_E·E over the coincidence
+curves E, and its polar divisor consists of boundary curves on which χ = ∞. These do not meet D,
+since t is a morphism. Restricting div(t) to D, where its degree is 0, gives
+k_D(D·D) + Σ_P k_P = 0, as the corners are transverse. ∎
+
+* With the balancing identity, Σ_P(kλ_P − k_Pλ) = 0: the residues of d log Θ in Lemma HD sum to
+  zero, as they must.
+* So Corollary BC applies to a coincidence curve only when D·D = 0. Then no corner of D lies on
+  another coincidence curve, and Σ_j m_j v_{ρ_j} = 0.
 
 **The global argument for case (γ).** Using the second character s^r for rational r forces a good
 corner to exist. A polyhedral density argument then covers every real r.
@@ -1763,7 +1936,7 @@ corner to exist. A polyhedral density argument then covers every real r.
 
 *Remarks.*
 * Corollary BC is the single-curve version of the same fact: when D·D ≥ 0 the good corner is
-  on D itself, and for every r.
+  on D itself, and for every r. (By Lemma DD, D·D ≥ 0 means D·D = 0.)
 * In the first alternative, case (α) at D in case (γ), the Kronecker condition of Theorem LS₂(α)
   holds as soon as r is not orthogonal to every corner ray of D. Indeed balancing gives
   Σ_j m_j(r·v_{ρ_j}) = −(D·D)(r·v_D) = 0, so the corner rays of D carry both signs of r.
@@ -1773,8 +1946,10 @@ corner to exist. A polyhedral density argument then covers every real r.
     around a corner with r·v ≠ 0. So the coset condition holds whether G is dense or discrete in
     its line.
   * If r is orthogonal to the whole star of D, then Re(h_D/a) is bounded and harmonic off the
-    corners, hence constant, and h_D is constant. This is a degenerate case.
-* **What is left of case (γ).** Failure of (ν), non-schön W, and h_D constant. *Since then:*
+    corners, hence constant, and h_D is constant. This is a degenerate case. *Since then* (Lemma
+    HD(a)): it needs rank R_D ≥ 3, so it never occurs for n = 4 with D in its orbit O_ρ.
+* **What is left of case (γ).** Failure of (ν), non-schön W, and h_D constant (by Lemma HD(a),
+  only for n ≥ 5 or for D not embedded in O_ρ). *Since then:*
   failure of (ν) is Theorem LS₂⁺ below, under (ν⁺) and (u-dom). Non-schön W is Lemma NS
   (`END_ROUCHE_GENERAL.md` §3(c)). On an snc compactification W̃, the toric blow-ups at a corner
   in the proof of Lemma Q are weighted blow-ups of the crossing point. The resolution of
@@ -1947,10 +2122,10 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 > | R = 0 (possible for n ≥ 5) | Theorem E₂(a): E_m near ξ₀ | some maximal σ with L(ξ₀)V_σ invertible |
 > | R = ℝr, r not rational | Theorem E₂(b) | r vanishes on no ray; L(ξ₀)V_σ invertible at a σ with the sign condition |
 > | R = ℝq, q rational (s = 1, non-real type): w* attained | Corollary GG | (E) |
-> | same, w* omitted | Theorem LS₂(α) or (β) at a coincidence curve | (E), (ν), h_D non-constant |
+> | same, w* omitted | Theorem LS₂(α) or (β) at a coincidence curve | (E), (ν), h_D non-constant (in (β) after normalising κ ≡ 1, that is, Θ non-constant: Lemma HD) |
 > | R real of dimension 2 (real type), s = 0 | Corollary GG (Gallinaro's theorem for ker L × W) | (E) |
 > | real type, s = 1, w* attained | Corollary GG | (E) |
-> | real type, s = 1, w* omitted (case γ) | Theorem GC, then LS₂c or LS₂(α) | (E), (ν), h_D non-constant |
+> | real type, s = 1, w* omitted (case γ) | Theorem GC, then LS₂c or LS₂(α) | (E), (ν), h_D non-constant (automatic for n = 4 and schön W, Lemma HD(a)) |
 > | real type, s = 2, w* attained | Corollary GG | (E) |
 > | real type, s = 2, w* omitted | Theorem BC₂ | its transversality conditions |
 
@@ -1967,7 +2142,9 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
   changes sign on a 2-cone). Since L₂′ is then non-real modulo q, G spans ℂ over ℝ.
   * Theorem LS₂(α)'s Kronecker condition holds, because h_D(D̃) contains half-planes (Lemma H on
     D).
-  * Theorem LS₂(β)'s disc hypothesis holds on such a half-plane, where h_D is injective. ∎
+  * Theorem LS₂(β)'s disc hypothesis holds on such a half-plane, where h_D is injective. Here h_D
+    is the normalised one, −(λ/k)log Θ. Its residues at the corners are −(λ/k)(k_P − kλ_P/λ),
+    not all zero when Θ is non-constant (Lemma HD(b)), and that is all Lemma H's argument uses. ∎
 
 **What Theorem PS does not cover.**
 * (a) No smooth real point at all: either the real-part regime (C ∩ ℝⁿ = {0}), handled by
@@ -2455,11 +2632,17 @@ contains an interval, and G∘Γ_c is real-analytic on I_c. ∎
   the example below the continuation exists up to K = 10³⁰, and its point of D winds round a
   corner of D. So there the sheet carries exponential points far beyond its window, which
   Theorem LS₂(β) does not claim. The proof does not use this.
-* **A good corner when D·D > 0.** Applying L₂′ to the balancing identity of Corollary BC gives
+* ~~**A good corner when D·D > 0.** Applying L₂′ to the balancing identity of Corollary BC gives
   Σ_j m_jλ′_j = −(D·D)λ, with λ′_j := L₂′·v_{ρ_j} over the corners. If D·D > 0, some corner has
   Re(λ′_j/λ) < 0, that is, Re ζ_j < 0. If moreover χ ≢ w* on the curve through that corner
-  (k′ = 0), then Λ = k and (CC) holds there. So Theorem LS₂c applies there under (ν), with every
-  sheet and no disc hypothesis, and Proposition Z_LS₂c or Z_LS₂(b) gives density.
+  (k′ = 0), then Λ = k and (CC) holds there.~~ *Correction:* by Lemma DD (§4a) a coincidence
+  curve has D·D ≤ 0, so this never applies. What survives is D·D = 0.
+  * Then no corner lies on another coincidence curve, so k′ = 0 and Λ = k at every corner, and
+    Σ_j m_jλ′_j = 0.
+  * So unless every λ′_j/λ is purely imaginary, some corner has Re(λ′_j/λ) < 0, that is,
+    Re ζ_j < 0, and (CC) holds there.
+  * Theorem LS₂c then applies there under (ν), with every sheet and no disc hypothesis, and
+    Proposition Z_LS₂c or Z_LS₂(b) gives density.
 * **Numerics** (`num/zls2c_check.py`, output `num/zls2c_check.out`).
   * *Spiral (Part A).* The example of `num/zls2_check.py`, with r = (0, 0, 1.2 + 0.8i, −1).
     * So ζ = −1.2 − 0.8i, Λ = 1, and (CC) holds. On the ray of sheets (0, K, 1, −2) the points
@@ -2672,7 +2855,10 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   * ~~or failure of Lemma H_e's conditions~~ (not needed: Corollary GG covers s = 0 with (E));
   * or a degenerate BC₂;
   * or the degenerate cases of (γ): failure of (ν) (*since then* Theorem LS₂⁺, under (ν⁺) and
-    (u-dom)), ~~non-schön W~~ (*since then* Lemma NS), h_D constant.
+    (u-dom)), ~~non-schön W~~ (*since then* Lemma NS), h_D constant (*since then* Lemma HD: in
+    case (α) only for n ≥ 5 or D not embedded in O_ρ; in case (β) the condition is that
+    Θ := κe^{−kh_D/λ} be constant, which needs (D-free) to fail, and for n = 4 a flat star of
+    v_ρ).
 * **(S1)** The degenerate real-part contacts listed in §2.
 * **(S2a)** Rational coincidences that remain open:
   * ~~case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
@@ -2704,7 +2890,8 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   there are two sign conditions: the corner condition (CC) of Theorem LS₂c and the orthant
   condition of E_m. They need a topological input of the kind Theorem W gives in the real-part
   regime. That input is open in the imaginary regime. Corollary BC is a first instance: D·D ≥ 0
-  suffices for (CC).
+  suffices for (CC). (By Lemma DD a coincidence curve has D·D ≤ 0, with equality only for an
+  isolated one.)
 * **Density.** Open for LS₂ points, as for LS points (aligned resonance). *Since then (§4d):*
   proved at the s = 2 boundary charts through a lattice plane of sheets (Lemma PL, Theorem Z_BC₂),
   and at RO₂ points through the boundary curve (Proposition Z_RO₂). Open for s = 1 when the
