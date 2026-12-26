@@ -525,5 +525,48 @@ remaining steps are unchanged, since |η| = O(log K). ∎
 **Status.** [P]. The proof combines the proofs of FK and KGER, both checked numerically
 (`fk_check.py`, `kger_check.py`), with the K-adic weight condition Λv′ = 0 of Theorem GKK. It
 has no numerical check of its own. It supplies existence at non-product face contacts, which
-`DENSITY_IRRATIONAL.md` §6 lists as missing. Density there would follow as in Theorem ZI_K,
-with the face phases of Theorem ZI; this is not written out.
+`DENSITY_IRRATIONAL.md` §6 lists as missing. Density there is Theorem ZI_FK below.
+
+**Density at non-product face charts.** Theorem ZI (`DENSITY_IRRATIONAL.md` §3) treats face
+contacts of products, and Theorem ZI_K (§5b there) treats the K-adic charts of non-products at
+maximal cones. Their proofs combine.
+
+> **Theorem ZI_FK (density at FK_V points) [P].** In the setting of Theorem FK_V, let Γ be an
+> r-dimensional component of Γ^{(v′)}. Assume that at generic points of Γ, the L_j^{(v′)} cut Γ out
+> transversally and dh is invertible on TΓ. Assume that the accumulation set
+> Σ := {(η, t) ∈ A × Γ : |e^{b(η)}t^{−1}| = 1} is non-empty. This holds under the hypotheses of
+> Theorem FK_V, or of Corollary FG_K. Then the exponential points of V are Zariski dense in V if
+> either (I) holds (Im ζ₀ has ℚ-linearly independent coordinates), or (ZR) holds for the limit
+> problem A × in_τ(Γ) (`DENSITY_IRRATIONAL.md` §5).
+
+*Proof.* This is the FK case of Theorem ZI, with four changes taken from Theorem ZI_K.
+* **Normalisation.** Since Λv′ = 0, LE_τv′ lies in the range of LV_τ. So there is
+  w₀ := E_τv′ − V_τ(LV_τ)⁺LE_τv′ with Lw₀ = 0, where (LV_τ)⁺ inverts LV_τ on its range. Write
+  y = ζ₀/ε + log(1/ε)·w₀ + η̃. The scaled X-equations are then Lη̃ + c + O(ε log²(1/ε)) = 0, as
+  in step 1 of Theorem ZI_K.
+* **The fibre near the stratum.** Write s = u^{V_τ}τ^{E_τ} with τ = ε^{−v′}t. The u-terms are
+  exponentially small, and the normalised boundary equations are
+  L^{(v′)}(ζ₀, t) + O(ε^{η′} + ε log(1/ε)), as in step 1 of Theorem FK_V. By transversality,
+  near a generic point of Γ the fibre is a graph t = T(ε, η̃, u, γ) over (u, γ), with γ ∈ Γ and
+  T → γ. T has a convergent expansion in powers ε^ρ(log ε)^b, as in Theorem ZI_KK.
+* **The exponential condition.** As in step 2 of Theorem ZI, the u-part is solved by a normalised
+  ũ = e^{a(η̃)}. The rest reads Ψ_ε(η̃, γ) := e^{b(η̃)}T(…)^{−1} = e^{−2πiθ_E/ε}.
+  * Ψ_ε → Ψ₀ := e^{b(η)}γ^{−1} in C¹.
+  * Ψ₀ is a local biholomorphism on A × Γ° because dh is invertible on TΓ (Proposition C1 of
+    `BOUNDARY_EAC.md`). So Σ is maximal totally real.
+  * The twist (e^{−2πiθ_E/ε}, φ(ε)), with φ(ε) := e^{i Im α₀/ε} the fast phases, is dense in the
+    compact torus by (I). Under (ZR) it is dense in the subtorus K of Theorem ZR.
+* **Expansion and phases.** F = Σ_j F̂_j(y, γ)u^j on V near the stratum.
+  * Along the normalisation, ε^D F̂_j has an expansion Σ ε^ρ(log ε)^b f_{j,ρ,b}(η̃, γ).
+  * The leading u-exponents form the face J₀ of Theorem ZI, step 3. The factors ε^{−j·a_w} carry
+    the slow phases of Theorem ZI_K, step 4.
+  * The induction of Theorem ZI, step 4, runs with the pairs (ρ, b) ordered as in Theorem ZI_K.
+    At each stage the coefficient is a Laurent polynomial in the fast phases times slow phases,
+    and it vanishes on the closure of the joint phase. So each f_{j,ρ,b} vanishes on Σ, hence
+    near the chart by total reality. Under (ZR), Theorem ZR's algebraicity step replaces total
+    reality. ∎
+
+* For products, v′ = 0 and Γ is a component of Γ_τ. Theorem ZI_FK is then the FK case of Theorem
+  ZI.
+* **Status.** [P]. It is a transcription of Theorems ZI and ZI_K, and it has no numerical check of
+  its own.

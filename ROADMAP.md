@@ -726,7 +726,7 @@ the case where X has real directions at infinity.
 | Non-products with curve fibres (e = 1) | [P] Corollary E_V′ at every end-type component of C_X, under TRI and ¬(NF), in either regime (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7h); no schön condition (Theorem TR°) and no (CI) at non-degenerate charts (Theorem CI_K) | [P] at every density-good component of C_X (Theorem M1, `ASSEMBLY_E1.md`): end type with no irrationality condition (Lemma ZR_E), real type irrational (Corollary ZC), E⁺-type factors at simple edge roots (Theorem Z_E⁺), rational hyperplanes under (OP3) and (Q) (Corollary DR) |
 | Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro); in both regimes at every component of C_X without real points (Corollary W′) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR). Open at the LS₂, LS₂c and BC₂ points |
 | Products, dim W ≥ 3 | [P] as for surfaces | [P] Corollary GG at smooth real points with (E), and with (F) or a non-exceptional coincidence (Gallinaro); end charts of type E₂ away from real type | [P] Z_m, ZI and ZR, as for surfaces |
-| Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces; in both regimes at every component of C_X without real points (Corollary W′) | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e); Corollary GG_K at the other crossings (Gallinaro) | [P] Theorems ZI_K and ZI_KK at irrational directions. Not written at FK_V points |
+| Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces; in both regimes at every component of C_X without real points (Corollary W′) | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e); Corollary GG_K at the other crossings (Gallinaro) | [P] Theorems ZI_K and ZI_KK at irrational directions; Theorem ZI_FK at FK_V points under (I) or (ZR) (`FACE_KRONECKER.md` §6) |
 
 **What is not covered.** Each item is a degenerate chart in the sense of A7. For e ≤ 1 the list
 is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
@@ -780,7 +780,8 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     failures, and the LS_V′ (iii)/(iv) charts;
   * Rouché charts at initial components of multiplicity ≥ 2 (`CURVE_FIBRES.md` §7f);
   * E⁺-type charts whose edge polynomial has only multiple roots (simple roots are done:
-    `CURVE_FIBRES.md` §7i, Theorem Z_E⁺ and Corollary Z_E⁺′), LS₂-type points and FK_V points;
+    `CURVE_FIBRES.md` §7i, Theorem Z_E⁺ and Corollary Z_E⁺′), LS₂-type points, and FK_V points
+    outside (I) and (ZR) (Theorem ZI_FK, `FACE_KRONECKER.md` §6, covers those);
   * non-reduced top forms.
 
 ### 7.1 Route A: the steps

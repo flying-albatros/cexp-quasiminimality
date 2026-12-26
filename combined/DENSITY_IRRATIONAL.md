@@ -402,7 +402,8 @@ contradicting j ∈ J. ∎
    but this is not done.~~ *Done at non-degenerate maximal-cone K-adic charts (Theorem ZI_K,
    §5b).* K-adic charts at lower faces have no existence theorem yet (non-product FK). They
    belong with A5/A7. *Since then:* Theorem FK_V (`FACE_KRONECKER.md` §6) [P] gives existence
-   at non-product face contacts, at a K-adic weight v′ with Λv′ = 0.
+   at non-product face contacts, at a K-adic weight v′ with Λv′ = 0, and Theorem ZI_FK there [P]
+   gives density under (I) or (ZR).
 3. **Degenerate charts** (A7). Density there is part of chart completeness. This includes the new
    log-scale charts of `CHART_COMPLETENESS.md`, whose density is not proved. *Done since, for
    products with a curve:* `DENSITY_CURVE.md`, Theorem PCZ. This covers the LS, LS_S and E⁺
