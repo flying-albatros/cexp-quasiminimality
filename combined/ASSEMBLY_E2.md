@@ -224,7 +224,8 @@ chart, hence on V. ∎
     case of Theorem Z_m with intermediate terms (Proposition Z_m′, `DENSITY_EM.md` §5).
   * The blind case: Corollary KS₂ [Gal]. Density is Corollary Z_KS₂, under (I) and at a simple
     root w₀ of g. The KS₂ limit system is a smooth family over ε near A_{w₀}, so Theorem ZI
-    applies with L := (g′(w₀)ℓ₁; ℓ₂).
+    applies with L := (g′(w₀)ℓ₁; ℓ₂). Without (I), or at multiple roots, Corollary Z_KS₂′ gives
+    density by the limit-set argument of Theorem Z_GK, unless the coincidence is rigid.
   * For m = 2 the two cases are exhaustive (Lemma E⁺₂(d)).
 * **(M) non-curvilinear** (both F_i singular along C′).
   * *Same order m with (TQ) and c ≢ 0:* Theorem E⁺⁺₂ (`PRODUCTS_SURFACE.md` §2e). The leading
@@ -293,8 +294,9 @@ only if every component of C is bad. A component is bad only through one of thes
 6. **(M)** non-curvilinear non-reduced components of unequal orders, or with (TQ) failing or
    c ≡ 0 (equal orders with (TQ) and c ≢ 0 are Theorem E⁺⁺₂); non-real reduced normals; sign
    failures at every corner; the blind case with an omitted rational coincidence (a surface
-   LS_S); density at KS₂ points without (I) or at multiple roots of g. (Density without (NT) or
-   (NT⁺⁺) is Corollaries Z⁺₂′ and Z⁺⁺₂′ for free X.)
+   LS_S); density at KS₂ points at rigid coincidences ((H4) of Theorem Z_GK failing). (Density
+   without (NT) or (NT⁺⁺) is Corollaries Z⁺₂′ and Z⁺⁺₂′ for free X, and at KS₂ points without (I)
+   or at multiple roots of g it is Corollary Z_KS₂′, by limit sets.)
 7. **D2** r = 1 density when every good ray is end-type with Re γ₀ ≠ 0 at a ramified point, or
    ramified without a log-Puiseux expansion (Propositions Z_CYL and Z_CYL′ cover the rest); and
    for r ≥ 2: c̃ constant along the R-orbits (the two-scale core),

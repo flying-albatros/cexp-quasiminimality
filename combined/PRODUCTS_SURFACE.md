@@ -1032,6 +1032,29 @@ the hypotheses of Proposition Z_m′ (`DENSITY_EM.md` §5), with θ := θ*.
 * **m = 2 without (c).** The same proof works with the quadratic g of the last step of the proof
   of Corollary KS₂. ∎
 
+> **Corollary Z_KS₂′ (density at KS₂ points by limit sets) [P, conditional on Gallinaro's Theorem
+> 8.8].** Assume the hypotheses of Corollary KS₂ at the generic points ξ of an open subset of
+> C′_ℝ (off countably many proper analytic subsets), for a root w₀(ξ) of g_ξ of any multiplicity
+> that depends continuously on ξ. Let s be the dimension of the space of rational vectors in the
+> row space of L(ξ) for generic ξ ∈ C′. Assume s = 0, or (H4) of Theorem Z_GK for the constants
+> c(ξ) = (−w₀(ξ), Φ_{2,d₂−1}(ξ)). Then the exponential points of X × W are Zariski dense in X × W.
+> Neither (I) nor simplicity of w₀ is needed.
+
+*Proof.* This is Theorem Z_GK (`DENSITY_IRRATIONAL.md` §4), with the KS₂ limit system in place of
+the GK one.
+* (H1) holds because X × W is a product: 𝔅′ = P × W with P := ℙ(C′). (H2) holds because C′ is of
+  real type, (H3) is (E) at generic ξ, and (H4) is assumed when s ≥ 1.
+* Step 2 of Theorem Z_GK makes each boundary solution a limit of exponential points, through
+  Theorem GK and Proposition C2. For KS₂ the proof of Corollary KS₂ does this. Its limit system is
+  still LZ + c = 0, with the first row raised to the power μ when w₀ has multiplicity μ, so
+  Theorem BG and Proposition BR give the boundary solutions as before.
+* Steps 3 and 4 only count dimensions: dim P + dim W = (n − 3) + 2 = n − 1. ∎
+
+* So the resonant directions, which Corollary Z_KS₂ excludes by (I), and the multiple roots of g
+  need no new chart: the limit-set argument sees only where the points accumulate.
+* (H4) fails exactly for rigid coincidences, as in Theorem Z_GK. For non-products, Corollary
+  KS₂_V transfers the same way, since Theorem Z_GK is stated for V.
+
 *What KS₂ does not reach.* The rational cases with an omitted value (s ≥ 1, coincidence value in
 B), which for curves needed the two-scale chart LS_S. For m ≥ 3 it also misses the data with
 θ* ≤ 0 for which no choice of polynomial equations satisfies (c).

@@ -1010,6 +1010,9 @@ non-products with surface fibres.
      * Left: non-curvilinear components, a non-real reduced normal, sign failures at every corner,
        the blind case with an omitted rational coincidence, density without (NT) and at KS₂
        points.
+     * *Since then [P]:* density at KS₂ points without (I) and at multiple roots of g
+       (Corollary Z_KS₂′): the limit-set argument of Theorem Z_GK, with the KS₂ limit system.
+       Left there: rigid coincidences.
      * *Since then [P]:* density without (NT) and (NT⁺⁺) for free X (Corollaries Z⁺₂′ and Z⁺⁺₂′).
        The tied terms carry intermediate terms such as K^{1/2}; their real parts separate by
        growth and their imaginary parts by Fejér's theorem (Lemma 5′), so the face case of
