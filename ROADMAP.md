@@ -734,6 +734,10 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
   * In the imaginary regime: every real point of C_X is singular, or no smooth real point has
     good data. Moreover every component of C_X must have real points: a component without
     them carries contacts as in the real-part regime (Corollary W′, §4.4).
+  * For surfaces even singular real points mostly give charts. Lemma E₂′ handles points that are
+    smooth on their component, and Lemma TC handles points that are singular on it, through the
+    tangent cone (`PRODUCTS_SURFACE.md` §2b). What is left is real-type data at first order,
+    non-reduced real components, and degenerate data.
   * In the real-part regime: degenerate contacts that Theorem FK and Corollary FG do not cover,
     such as non-isolated contacts and non-regular ends.
   * For products with a curve this never happens (Lemma D). In higher dimension the missing
@@ -916,12 +920,17 @@ non-products with surface fibres.
      every component of C to have real points, all of them singular points of C.
      * (a) Real points that are smooth on their own component: Theorem E₂ with the local
        equations of the component in place of those of C. This covers real X whose cone has
-       complex-conjugate components meeting along real points.
+       complex-conjugate components meeting along real points. *Done [P]* (`PRODUCTS_SURFACE.md`
+       §2b, Lemma E₂′, checked numerically in `num/e2c_check.py` (a), with a control).
      * (b) Real points singular on their own component: at such a point the tangent cone,
        modulo the real line through the point, is a cone to which Theorem W applies when that
-       line carries its only real points.
+       line carries its only real points. *Done [P]* (Lemma TC, `num/e2c_check.py` (b)).
+       * A non-degenerate contact of that cone gives one of C′, by deformation to the tangent
+         cone. It exists for almost every linear position of X.
+       * If the cone has other real points, the argument iterates.
      * (c) What is left: real-type data at first order (iterated tangent cones that end in a
-       complexified real subspace), and degenerate sign or invertibility data.
+       complexified real subspace), and degenerate sign or invertibility data. For X not in general
+       position, also degenerate contacts at the last level of the iteration.
   2. **Non-reduced real components (D4):** surface versions of Theorems E⁺ and K_S, with a
      Newton polygon in the normal direction. Density by the truncation argument of Theorem Z_E⁺.
   3. **(E) failing everywhere with dim R ≥ 2 (D2):** a two-scale chart: the quotient problem

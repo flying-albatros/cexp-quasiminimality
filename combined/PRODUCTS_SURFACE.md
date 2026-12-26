@@ -66,6 +66,13 @@
   non-degeneracy conditions listed in one table. What stays open
   for existence is: no smooth real point (the real-part regime's degenerate contacts, or all real
   points singular); those non-degeneracy conditions; and non-schön W.
+* **Real points singular in C (§2b) [P], new.** Lemma E₂′ runs Lemma E₂ with the local equations
+  of the component through a real point, so it works where C is singular but the component is
+  not. This covers real X whose cone has complex-conjugate components meeting along real points.
+  Lemma TC treats real points that are singular on their component, through the tangent cone
+  modulo the real line; with Theorem W in the quotient it gives contacts for almost every linear
+  position when that cone has no other real points. `num/e2c_check.py` checks one example of each,
+  with a control.
 * **Literature.** For n = 3, X is a curve and dim π₁(V) = 1. That is the range of Mantova–Masser
   (without vertical projections). The new range is n ≥ 4, where 2 ≤ dim π₁(V) = n − 2 ≤ n − 1.
 * Nothing here is machine-checked, and it needs an independent check.
@@ -297,6 +304,129 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
   * n = 5 with R = 0;
   * n = 4 with R = ℝr and the sign condition;
   * the control, n = 4 against the sign condition, where no direction works at first order.
+
+### 2b. Real points singular in C (Lemmas E₂′ and TC)
+
+After Corollary W′ (ROADMAP §4.4) and Theorem PS, the imaginary regime needs new charts only
+when every component of C has real points and all of them are singular points of C.
+* This happens for instance for real X whose cone has a pair of complex-conjugate components: a
+  real point of one of them lies on the other.
+* Two observations deal with most such points.
+  * Lemma E₂ uses only local equations of the component through the point.
+  * At a point that is singular on its component, the tangent cone can take the component's
+    place.
+
+> **Lemma E₂′ (Lemma E₂ on a component) [P].** Let C′ be an irreducible component of C, and
+> ξ₀ ≠ 0 a real point at which C′ is smooth; C itself may be singular there. Let L′ be a 2 × n
+> matrix whose rows span the conormal space of C′ at ξ₀, and put R′ := (row space of L′) ∩ ℝⁿ.
+> Let σ = cone(v₁, v₂) be a maximal cone of Trop(W), regular for W, with L′V_σ invertible.
+> Suppose no non-zero r ∈ R′ has r·v₁ ≥ 0 and r·v₂ ≥ 0. Then X × W has infinitely many
+> exponential points, at contacts on C′ near the direction ξ₀. They are Zariski dense when
+> Theorem Z_m applies there (X free, and C generically reduced along C′).
+> * If R′ = 0, the hypothesis is only that L′V_σ is invertible.
+> * If R′ = ℝr and r·v_ρ ≠ 0 for every ray ρ, some maximal cone satisfies the sign condition
+>   (r·v₁)(r·v₂) < 0, by the proof of Theorem E₂(b).
+
+*Proof.*
+1. **The component's equations.** Near 2πiξ₀, C′ = {g = 0} for two homogeneous elements
+   g = (g₁, g₂) of the ideal of C′ with independent differentials there, and we may take
+   L′ = Dg(ξ₀). Run steps 1–4 of Lemma E₂ with g in place of F. This gives θ := ξ₀ + εη and a
+   root ω(εη) of g(Vω + 2πiθ) = 0 with Re ω(εη) in the open negative orthant.
+2. **The contact avoids the other components.**
+   * For η in an open set and small ε > 0, the contacts ζ := Vω(εη) + 2πiθ fill an open piece of
+     M_σ := {ζ ∈ C′ : Re ζ ∈ span_ℝ σ}.
+   * Since L′V_σ is invertible, T_ζC′ ∩ span_ℂ σ = 0. So if w and iw both lie in T_ζM_σ, then
+     w ∈ span_ℂ σ, and w = 0. Thus M_σ is totally real, of real dimension n − 2 = dim_ℂ C′.
+   * A maximal totally real submanifold is Zariski dense in C′. So for generic η the contact
+     avoids the other components of C, the singular locus of C′, and the points where C is
+     non-reduced beyond its generic multiplicity along C′.
+3. **The leading system.** Near such a contact, C = C′ as sets.
+   * So F(Vω + 2πiθ) = 0 has the same root, isolated, and simple if C is reduced along C′.
+   * Theorem E_m (GER), which needs only an isolated root, applies after θ is perturbed to a
+     rational value.
+   * Theorem Z_m gives density under its conditions (d) and (e). ∎
+
+* **Non-products.** The same argument works with Lemma E₂ for general V (`GENERAL_V.md` §5a), with
+  TRI at the contact in place of the regular end.
+* **Example.** Take n = 4, F₁ = y₁² + y₂² and F₂ = y₃² − y₄².
+  * C is the union of the four planes {y₁ = ±iy₂, y₃ = ±y₄}. Its real points are the lines
+    ℝ(0, 0, 1, ±1), and each lies on two of the planes.
+  * So C has no smooth real point, and every component has real points: neither Theorem PS nor
+    Corollary W′ applies.
+  * On C′ = {y₁ + iy₂ = 0, y₃ = y₄}, R′ = ℝ(e₃ − e₄). A cone with (r·v₁)(r·v₂) < 0 and L′V_σ
+    invertible gives points.
+  * `num/e2c_check.py` (a) checks this, for real X, together with a control cone that violates the
+    sign condition. On the control cone Re ω₁ = −Re ω₂ exactly.
+
+**Real points singular on their component.**
+* Let ξ₀ ≠ 0 be a real point of C′. Since C′ is a cone, its tangent cone at 2πiξ₀ contains the
+  line ℂξ₀ and is invariant under translation along it.
+* Write Q := TC_{2πiξ₀}(C′)/ℂξ₀ ⊆ ℂⁿ/ℂξ₀. It is a cone of pure dimension n − 3.
+* Let π: ℝⁿ → ℝⁿ/ℝξ₀ be the quotient map. Suppose ξ₀ lies in the span of no cone of Trop(W). Then
+  π_*Trop(W) is a balanced fan of dimension 2, that is, of codimension n − 3 = dim Q.
+
+> **Lemma TC (contacts from the tangent cone) [P].** In this setting, let Q₁ be a component of
+> Q_red along which Q is generically reduced. Suppose Q₁ has a **non-degenerate contact** with
+> π_*Trop(W): a point w̄ of Q₁, smooth on Q₁, off the other components of Q and with Q reduced
+> there, such that Re w̄ lies in the relative interior of π(σ) for a maximal cone σ of Trop(W)
+> and Q₁ meets w̄ + span_ℂ π(σ) transversally at w̄. Then C′ has a
+> non-degenerate contact near the direction ξ₀. If W has a regular end along σ, X × W has
+> infinitely many exponential points there, by Theorem E_m.
+> * Such a contact exists for almost every linear position of X as soon as Q₁ has no real
+>   points. This follows from Theorem W in ℂⁿ/ℂξ₀ (codimension n − 3) and Lemma W⇒I, applied to
+>   the linear maps that fix ξ₀; these induce every linear map of the quotient.
+
+*Proof.*
+1. **Lift.**
+   * Lifts of w̄ to TC := TC_{2πiξ₀}(C′) differ by ℂξ₀, and adding cξ₀ changes the real part by
+     Re(c)ξ₀.
+   * π is injective on span_ℝ σ, so exactly one real shift gives a lift w′ with
+     Re w′ ∈ relint σ.
+   * Transversality passes to TC: T_{w′}TC + span_ℂ σ = ℂⁿ, because T_{w′}TC ⊇ ℂξ₀ and
+     ξ₀ ∉ span_ℝ σ.
+2. **Deformation to the tangent cone.**
+   * The dilations C′_ε := ε^{−1}(C′ − 2πiξ₀) form a flat family over ε, whose fibre at ε = 0
+     is TC as a scheme (Fulton, *Intersection theory*, Ch. 5).
+   * Near w′ the special fibre is smooth and reduced. So the family is smooth there, and C′_ε is
+     C¹-close to TC near w′ for small ε.
+3. **Persistence.**
+   * A transversal intersection of TC with w′ + span_ℂ σ persists to C′_ε, and so does the open
+     condition Re w ∈ relint σ.
+   * So C′_ε has a point w_ε near w′ with Re w_ε ∈ relint σ, isolated in
+     C′_ε ∩ (w_ε + span_ℂ σ).
+   * Then ζ_ε := 2πiξ₀ + εw_ε ∈ C′ has Re ζ_ε = ε·Re w_ε ∈ relint σ, and it is isolated in
+     C′ ∩ (ζ_ε + span_ℂ σ). That is a non-degenerate contact.
+   * As in step 2 of Lemma E₂′, a generic choice puts it off the other components of C.
+4. Theorem E_m applies at ζ_ε, as in step 3 of Lemma E₂′. ∎
+
+* **Smooth points.** If C′ is smooth at ξ₀, then Q = T_{ξ₀}C′/ℂξ₀ is linear, and Lemma TC is
+  Lemma E₂′. The sign condition is then the explicit form of the contact.
+* **Iterating.** If Q₁ has real points, apply the same argument to Q₁ at one of them, in ℂⁿ/ℂξ₀
+  and with the fan π_*Trop(W).
+  * Each step removes one real direction and lowers the dimension by one.
+  * The process stops at a cone without real points, or at a complexified real subspace.
+  * In the first case Theorem W gives a contact, and Lemma TC, applied back up the chain, gives a
+    contact of C′.
+  * In the second case the data are of real type at first order, where Lemma E₂ shows that
+    Re ω ≡ 0 to first order.
+* **Example.** Take n = 5, F₁ = y₁² + y₂² + y₃² and F₂ = y₄y₅.
+  * The component C′ = {y₁² + y₂² + y₃² = 0, y₄ = 0} has real points only on the line ℝe₅, and it
+    is singular there.
+  * Its tangent cone at e₅ is C′ itself, and Q = {y₁² + y₂² + y₃² = 0, y₄ = 0} ⊆ ℂ⁴ has no real
+    points, with Re Q = {a₄ = 0}.
+  * So a maximal cone of Trop(W) on which a₄ changes sign gives a contact. By freeness such a cone
+    exists, by the argument of Theorem E₂(b).
+  * `num/e2c_check.py` (b) checks this.
+* **Higher-dimensional W.** Both lemmas hold for dim W = m with σ m-dimensional, as Lemma E₂ does;
+  Lemma TC then uses Theorem W in codimension n − m − 1.
+
+**What is left of D1 for surfaces** (ROADMAP M2 step 1(c)).
+* Components whose real points all lead, through the iteration, to complexified real subspaces:
+  real-type data at first order, without being of real type.
+* Degenerate data: no cone with the sign condition (r vanishing on rays), L′V_σ singular at every
+  admissible cone, ξ₀ in the span of a cone of Trop(W), and degenerate contacts at the last level of
+  the iteration, for X not in general position.
+* Non-reduced real components, which are M2 step 2.
 
 ## 3. Omitted coincidence values
 
@@ -821,6 +951,9 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   singular: surface versions of the singular charts of `PRODUCTS_CURVE.md`. *(S2b) with r = 1 is
   settled* (Lemmas EF and CYL with Theorem PC): W is then T_R-invariant, and X × W reduces to a
   curve product. (S2b) with r ≥ 2 and (S2c) are open.
+  * *Since then (§2b):* (S2c) is reduced, by Corollary W′, Lemma E₂′ and Lemma TC, to three
+    kinds of data. They are non-reduced real components; real points whose iterated tangent cones
+    end in complexified real subspaces; and degenerate sign or invertibility data.
 * **A global argument.** For curves, Lemma D showed that some chart always works. For surfaces
   there are two sign conditions: the corner condition (CC) of Theorem LS₂c and the orthant
   condition of E_m. They need a topological input of the kind Theorem W gives in the real-part
