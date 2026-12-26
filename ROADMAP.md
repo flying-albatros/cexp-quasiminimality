@@ -936,10 +936,11 @@ them.*
 1. **The global step for e = 2.** Show that if V is free and rotund with e = 2, some component of
    C_X has a good chart.
    * *First test: products with n = 4.* There the imaginary-regime residue is smallest. Case (α)
-     of Lemma HD never occurs, D2 components with dim R ≥ 2 are rational planes (Lemma D2), where
-     Lemma D2₀ applies, and constant boundary data need flat stars of Trop(W). Run through `ASSEMBLY_E2.md` §3 for n = 4. Either
-     show that a free rotund X × W cannot be bad at every component, or write one down that is:
-     that would be the first candidate shape of a counterexample.
+     of Lemma HD never occurs; D2 components with dim R ≥ 2 are rational planes (Lemma D2), where
+     Lemma D2₀ applies; and constant boundary data need flat stars of Trop(W).
+   * Run through `ASSEMBLY_E2.md` §3 for n = 4. Either show that a free rotund X × W cannot be bad
+     at every component, or write one down that is: that would be the first candidate shape of a
+     counterexample.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
