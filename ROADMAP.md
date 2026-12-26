@@ -974,14 +974,19 @@ them.*
        ξ₀.
      * Lemma E₂β (`num/e2beta_check.py`): the same branch by branch at singular real points, and
        the first order at singular branches, whose dilations are m sheets.
+     * Lemma E₂κ (`num/e2kappa_check.py`): a singular branch with a real tangent line, by its
+       first Puiseux term off the tangent plane and the 2m-th roots of unity. It applies to real
+       branches too, so real components with an ordinary real cusp also get E_m charts.
    * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"): a component is bad only if it
      is real with smooth real points (the real-type rows; Gallinaro only for s = 0), of type (N)
      with degenerate contacts, of type (M) with degenerate data, or non-real with degenerate
      first- and second-order data at every branch at each of its finitely many real directions.
+     A real component with an ordinary real cusp is good (Lemma E₂κ).
    * *Left for n = 4:* the degenerate contacts of type (N) (strong RI for the component); (q-deg)
-     with the singular sign-changing cones; ν_I degenerate; the second order at singular
-     branches; the real-type items (items 3, 4 and 7 there); the curvilinear items of (M); and the
-     lower cones of a log resolution.
+     with the singular sign-changing cones; ν_I degenerate; the zero-ray case at singular
+     branches, and m | j₁ with c̄_{j₁} real in Lemma E₂κ; the real-type items (items 3, 4 and 7
+     there) at real components without such cusps; the curvilinear items of (M); and the lower
+     cones of a log resolution.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of

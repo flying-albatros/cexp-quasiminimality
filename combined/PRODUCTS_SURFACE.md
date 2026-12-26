@@ -39,6 +39,10 @@
       singular on their component. At a singular branch the first order goes through, since the
       dilations are m sheets C¹-close to the tangent plane; so for n = 4 Lemma TC needs no
       reducedness. `num/e2beta_check.py` checks it at an A₂ cusp.
+    * *Since then:* **Lemma E₂κ [P]** (§2b): a singular branch with a real tangent line is decided
+      by its first Puiseux term off the tangent plane, read with the 2m-th roots of unity. This
+      applies to real branches too. So a real component with an ordinary real cusp gets E_m
+      charts there, without Gallinaro's theorem. `num/e2kappa_check.py` checks a real cusp.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -1060,9 +1064,72 @@ apply branch by branch. A singular branch still gives the first order, through i
   * or dim R_B = 2 (a real tangent line), and ν_I degenerate if B is smooth;
   * or B singular with either of these first-order degeneracies.
 * **Not done.** The second order on a singular branch. There the next Puiseux term decides, and
-  the m roots of unity give m candidate directions.
+  the m roots of unity give m candidate directions. *Since then:* Lemma E₂κ below does this
+  for a real tangent line. The zero-ray case at a singular branch is still open.
 * `num/e2beta_check.py` (§5) checks (a) at an A₂ cusp with a non-real tangent line, where the
   tangent cone is a double plane, so Lemma TC as stated does not apply.
+
+**A singular branch with a real tangent line (Lemma E₂κ).** Put t = ρ|s|^{1/m} with s real.
+For m ≥ 2 the root ρ can be non-real, and then even a real branch contributes. At a real cusp
+y² = x³, the side x < 0 consists of non-real points of the real curve, and they give contacts.
+
+> **Lemma E₂κ (a singular branch with a real tangent line) [P].** Let n = 4, let W be schön,
+> and let ξ₀ ≠ 0 be a real point of a component C′ along which C is generically reduced. Let B be
+> a branch of ℙ(C′) at [ξ₀], of multiplicity m ≥ 1, whose tangent line is real. B itself may be
+> real.
+> * Let T_ℝ := span_ℝ(ξ₀, τ) be the real tangent plane of the cone over B, and
+>   π_T: ℝ⁴ → ℝ⁴/T_ℝ the projection.
+> * Take a Puiseux parametrisation [ξ₀ + φ(t)] of B with φ(t) = t^mτ + Σ_{j>m} c_jt^j and τ
+>   real. Let c̄_j be the class of c_j in ℂ⁴/T_ℂ = (ℝ⁴/T_ℝ) ⊗ ℂ.
+> * Let j₁ be the least j > m with c̄_j ≠ 0. For each 2m-th root of unity ρ put
+>   d_ρ := Im(ρ^{j₁}c̄_{j₁}) ∈ ℝ⁴/T_ℝ.
+>
+> Then:
+> * **(a)** Let σ be a maximal cone with span σ ∩ T_ℝ = 0.
+>   * If d_ρ ∈ relint π_T(σ) for some ρ, then σ carries isolated contacts near the direction
+>     2πiξ₀ with −Re ζ ∈ relint σ. If −d_ρ ∈ relint π_T(σ), the same holds near −2πiξ₀.
+>   * Then X × W has infinitely many exponential points, Zariski dense when Theorem Z_m applies.
+> * **(b)** Suppose some d_ρ ≠ 0 lies on π_T of no ray, and some maximal cone has
+>   span σ ∩ T_ℝ = 0. Then some cone satisfies (a).
+> * **(c)** All d_ρ vanish only when m | j₁ and c̄_{j₁} is real. For a real branch, c̄_{j₁} is real
+>   and d_ρ = Im(ρ^{j₁})·c̄_{j₁}, which is non-zero for some ρ as soon as m ∤ j₁. For a real cusp
+>   y² = x³, m = 2, j₁ = 3 and d_{±i} = ∓c̄₃.
+
+*Proof.*
+1. **The contact condition.** Points of the cone S over B near 2πiξ₀ are
+   ζ = 2πi(1 + μ)(ξ₀ + φ(t)) with μ and t small. Then
+   −Re ζ/2π = (Im μ)ξ₀ + Im((1 + μ)φ(t)).
+   * Write ℝ⁴ = T_ℝ ⊕ span σ. The condition Re ζ ∈ span σ says that the T_ℝ-component vanishes.
+2. **Solving it.** Put t = ρ|s|^{1/m}(1 + δ) with ρ^{2m} = 1 and s := ρ^m|s| real, so that
+   t^m = s(1 + δ)^m.
+   * The ξ₀- and τ-components of the T_ℝ-part are Im μ + O(|s|^{(m+1)/m}) and
+     s(Im μ + m Im δ) + O(|s|^{(m+1)/m}).
+   * By the implicit function theorem they vanish for unique small Im μ = O(|s|^{(m+1)/m}) and
+     Im δ = O(|s|^{1/m}). Re μ (scaling) and Re δ (reparametrisation) stay free.
+3. **The leading term.** The span σ-component of −Re ζ/2π is Σ_{j>m} Im((1 + μ)c̄_jt^j). The terms
+   with j < j₁ vanish, since c̄_j = 0 there. The corrections from μ and δ are
+   O(|s|^{(j₁+1)/m}). So it equals |s|^{j₁/m}d_ρ + O(|s|^{(j₁+1)/m}).
+   * Hence Re ζ lies in −relint σ for small |s| iff d_ρ ∈ relint π_T(σ). Near −2πiξ₀ the
+     contacts are the −ζ, so the sign flips.
+4. **Isolated contacts.** For t ≠ 0, S is smooth at ζ, and T_ζS = span(ξ₀ + φ(t), φ′(t)) tends to
+   T_ℝ ⊗ ℂ, which meets span_ℂ σ only in 0. So the contacts are isolated, and step 1 of Lemma E₂β
+   applies.
+5. **(b)** As in step 4 of Lemma E₂τ: the pushforward of Trop(W) by π_T is ℝ² with a positive
+   degree, so d_ρ or −d_ρ, off the images of the rays, lies in relint π_T(σ) for a cone with
+   span σ ∩ T_ℝ = 0.
+6. **(c)** Im(ρ^jc̄) = 0 for all ρ iff ρ^jc̄ is real for all 2m-th roots ρ. That forces c̄ real and
+   ρ^j = ±1 for all ρ, that is, m | j. ∎
+
+* **m = 1.** For a smooth branch, j₁ = 2 unless [ξ₀] is a flex. Then d_{±1} = Im c̄₂ = −ν_I/2, since
+  II(τ, τ) = 2c̄₂. So (a) is Lemma E₂τ(b) on the branch.
+  * At a flex, j₁ ≥ 3, and for odd j₁ the two roots give d_{±1} = ±Im c̄_{j₁}. So Lemma E₂τ
+    extends to flexes, with both signs available.
+* **Real components.** Lemma E₂ step 5 (Re ω ≡ 0 to all orders) concerns smooth real points. A
+  real component with a real singular point, whose real branch has m ∤ j₁, gets E_m charts at
+  that point by (b), with density by Theorem Z_m and without Gallinaro's theorem. An ordinary
+  real cusp is the basic case. The contacts sit on the side of the cusp where the curve has no
+  real points.
+* `num/e2kappa_check.py` (§5) checks a real cusp of a real cone.
 
 **What is left of D1 for surfaces** (ROADMAP M2 step 1(c)).
 * Components whose real points all lead, through the iteration, to complexified real subspaces:
@@ -3509,6 +3576,23 @@ step and δ moves by ω̄ per step.
 * **The points.** From the contact at ε = 2⁻¹⁰, with θ rounded to 2⁻¹⁶, Newton's method gives
   exponential points for K = 6.6·10⁶, …, 6.6·10¹⁰. |w/K − ω₀| falls to 4·10⁻⁷ and 2·10⁻⁶, like
   1/K at the end. Residuals are ≤ 2·10⁻⁵³ relative to K², and e^y lies on W to 10⁻⁵⁰.
+
+**Lemma E₂κ (`num/e2kappa_check.py`, output `num/e2kappa_check.out`).**
+* **Setting.** As in the check of Lemma E₂β, with all coefficients real. So C is real, and ℙ(C) has
+  a real A₂ cusp at [ξ₀], with c = −0.149 < 0 in u² + cv³. Its real branch v = t² ≥ 0 carries the
+  smooth real points of C near ξ₀, where C is of real type.
+* **The real side.** At θ = ξ₀ + 10⁻⁴τ the contacts near 0 have Re ω = 0, to 10⁻⁴², at all nine
+  cones.
+* **The other side.** At θ = ξ₀ − hτ there are two contacts with opposite real parts, and
+  Re ω/h^{3/2} matches ±2π√(−c)(LV)^{−1}(0, 1)ᵀ to 3·10⁻⁶ at h = 10⁻⁶, at all nine cones. The next
+  term is O(h), since c̄₄ is real.
+* **The degree.** The |det|-weighted counts of cones whose image contains (0, 1) and −(0, 1) agree
+  (1.468 in these coordinates). Five cones are good.
+* **The points.** At each good cone, a rational θ near ξ₀ − 2⁻⁹τ gives an exact contact with
+  Re ω₀ in the open negative orthant.
+  * Newton's method gives exponential points for K = 1.6·10⁶, …, 1.6·10¹⁰, with
+    |w/K − ω₀| ≍ 1/K at the end.
+  * Residuals are ≤ 2·10⁻⁵⁶ relative to K², and e^y lies on W to 6·10⁻⁵¹.
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).

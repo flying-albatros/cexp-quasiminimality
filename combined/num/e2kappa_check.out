@@ -1,0 +1,59 @@
+====================================================================================================
+1. A real cusp of a real cone
+  all coefficients real; grad F1(xi0) = 0, |grad F2(xi0)| = 1.35
+  real tangent direction tau = ['-0.154083', '-1.38675', '0.793529', '2.13405'] ; cusp u^2 + c v^3 with c = -0.14911537 (< 0: the real branch is v = t^2 >= 0)
+====================================================================================================
+2.-3. Contacts near 2 pi i xi0 on both sides of the cusp
+  cone(e1    ,e3    ): real side max|Re w| =  3.6e-56 | Re w/h^1.5 at h=1e-6: (-1.4875, 0.231391) and (1.4875, -0.231391); predicted +-(1.4875, -0.231389) 
+  cone(e1    ,e4    ): real side max|Re w| =  8.4e-46 | Re w/h^1.5 at h=1e-6: (-1.57143, -0.440003) and (1.57143, 0.440003); predicted +-(1.57143, 0.439999) good
+  cone(e1    ,-e3-e4): real side max|Re w| =  3.7e-54 | Re w/h^1.5 at h=1e-6: (-1.39441, -0.488049) and (1.39441, 0.488049); predicted +-(1.39441, 0.488045) good
+  cone(e2    ,e3    ): real side max|Re w| =  7.0e-43 | Re w/h^1.5 at h=1e-6: (-3.67618, -1.10286) and (3.67618, 1.10286); predicted +-(-3.67618, -1.10285) good
+  cone(e2    ,e4    ): real side max|Re w| =  1.1e-45 | Re w/h^1.5 at h=1e-6: (-4.93146, 2.66299) and (4.93146, -2.66299); predicted +-(-4.93147, 2.66299) 
+  cone(e2    ,-e3-e4): real side max|Re w| =  3.9e-45 | Re w/h^1.5 at h=1e-6: (-2.78883, 1.88246) and (2.78883, -1.88246); predicted +-(-2.78883, 1.88246) 
+  cone(-e1-e2,e3    ): real side max|Re w| =  1.0e-46 | Re w/h^1.5 at h=1e-6: (-2.49846, 0.360886) and (2.49846, -0.360886); predicted +-(-2.49846, 0.360888) 
+  cone(-e1-e2,e4    ): real side max|Re w| =  1.2e-44 | Re w/h^1.5 at h=1e-6: (-2.30635, -0.599648) and (2.30635, 0.599648); predicted +-(-2.30635, -0.599651) good
+  cone(-e1-e2,-e3-e4): real side max|Re w| =  3.1e-48 | Re w/h^1.5 at h=1e-6: (-2.78883, -0.906364) and (2.78883, 0.906364); predicted +-(-2.78883, -0.906369) good
+  max relative deviation from the prediction at h = 1e-6 (the next term is O(h): c4 is real): 2.95e-6
+  good cones: [('e1', 'e4'), ('e1', '-e3-e4'), ('e2', 'e3'), ('-e1-e2', 'e4'), ('-e1-e2', '-e3-e4')]
+  |det|-weighted number of cones whose image contains (0,1): 1.468, -(0,1): 1.468
+====================================================================================================
+4. Exponential points at the good cones
+  cone(e1, e4): theta = xi0 - 2^-9 tau rounded to 2^-14; contact omega0 = ((-0.00013317686 - 1.0810231e-5j), (-3.7924032e-5 + 0.00023672675j))
+                K  |w/K-om0|   res/K^2  W defect
+          1638400   0.000605   1.1e-59   6.7e-55
+         16384000    0.00014   3.4e-57   6.4e-54
+        163840000    1.79e-5   8.0e-61   4.6e-53
+       1638400000     1.8e-6   9.1e-60   4.8e-52
+      16384000000     1.8e-7   2.7e-57   1.5e-51
+  cone(e1, -e3-e4): theta = xi0 - 2^-9 tau rounded to 2^-14; contact omega0 = ((-0.00012054226 - 0.00010621817j), (-4.2977821e-5 + 0.00026230284j))
+                K  |w/K-om0|   res/K^2  W defect
+          1638400   0.000534   4.3e-60   4.0e-55
+         16384000   0.000122   2.2e-58   6.4e-54
+        163840000    1.55e-5   4.8e-60   4.6e-53
+       1638400000    1.56e-6   3.8e-60   4.8e-52
+      16384000000    1.56e-7   3.4e-57   2.4e-51
+  cone(e2, e3): theta = xi0 - 2^-9 tau rounded to 2^-14; contact omega0 = ((-0.00031528002 + 0.00013633415j), (-9.4966452e-5 - 9.2242995e-5j))
+                K  |w/K-om0|   res/K^2  W defect
+          1638400    0.00141   1.4e-60   4.2e-55
+         16384000   0.000324   6.6e-58   1.5e-54
+        163840000    4.13e-5   3.5e-60   2.3e-53
+       1638400000    4.15e-6   1.4e-60   4.0e-52
+      16384000000    4.15e-7   1.1e-56   4.0e-51
+  cone(-e1-e2, e4): theta = xi0 - 2^-9 tau rounded to 2^-14; contact omega0 = ((-0.00019542959 + 1.7464719e-5j), (-5.0239415e-5 + 0.0002442915j))
+                K  |w/K-om0|   res/K^2  W defect
+          1638400   0.000886   8.8e-60   6.7e-55
+         16384000   0.000205   3.3e-57   5.9e-54
+        163840000    2.63e-5   1.5e-60   1.0e-52
+       1638400000    2.65e-6   1.9e-60   2.4e-52
+      16384000000    2.65e-7   8.0e-57   5.7e-51
+  cone(-e1-e2, -e3-e4): theta = xi0 - 2^-9 tau rounded to 2^-14; contact omega0 = ((-0.00024108623 + 0.00021243375j), (-7.7564836e-5 + 0.00036852006j))
+                K  |w/K-om0|   res/K^2  W defect
+          1638400    0.00107   3.4e-60   3.3e-55
+         16384000   0.000244   2.0e-58   4.6e-54
+        163840000     3.1e-5   1.3e-60   6.0e-53
+       1638400000    3.12e-6   2.4e-60   9.1e-52
+      16384000000    3.12e-7   7.2e-57   2.4e-51
+====================================================================================================
+C is real and of real type at the smooth real points of the cusp branch, where Re omega = 0;
+on the other side of the cusp the non-real points give contacts with Re omega ~ |s|^{3/2},
+and the cones whose image contains +-(0, 1) carry E_m exponential points.

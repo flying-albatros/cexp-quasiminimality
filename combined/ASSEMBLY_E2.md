@@ -354,6 +354,7 @@ only if every component of C is bad. A component is bad only through one of thes
    runs Lemmas E₂X, E₂ρ and E₂τ on each branch of ℙ(C′) at a real point, and the first order on
    singular branches too. So a type (T) component is bad only if every branch at every real point
    has degenerate first-order data, and, for smooth branches, degenerate second-order data.
+   Lemma E₂κ adds the second order for singular branches with a real tangent line.
 6. **(M)** non-curvilinear non-reduced components whose weighted initial systems have no simple
    root at any weight α ∈ [0, 1), or with weight 0 and (E) or (F)/w* ∉ B failing (Theorem E⁺⁺₂,
    Propositions UO and NP and Corollary KS₂⁺ cover the rest); non-real reduced normals; sign
@@ -403,6 +404,9 @@ be a component of C along which C is generically reduced; otherwise it is of typ
   * for a singular branch, the second order is not done.
 * **C′ real, with smooth real points.** The real-type rows apply: Corollary GG [Gal] for s = 0,
   and otherwise the charts of items 3, 4 and 7, with Remark GG₁, Theorem GC and Theorem BC₂.
+  *Since then:* if C′ also has a real singular point with a branch of multiplicity m whose first
+  Puiseux term off the tangent plane has exponent j₁ with m ∤ j₁, as at an ordinary real cusp,
+  Lemma E₂κ (`PRODUCTS_SURFACE.md` §2b) gives E_m charts there, without Gallinaro.
 * **C′ real, with only isolated real points.** These are singular on C′. The branches there come
   in conjugate pairs, and the second bullet applies.
 
