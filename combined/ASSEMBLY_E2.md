@@ -35,8 +35,9 @@ an explicit residue.
   * The non-product rows add cell charts at transverse K-adic crossings, which need no Kronecker,
     coincidence or (E) condition.
   * They add Theorem E₂_V for rational r, which Lemma Q does not obstruct for a non-product.
-  * They lose density on components in rational hyperplanes, where a non-product Theorem Z_m is
-    missing, and at the log-scale charts.
+  * They lose density at the Kronecker-type charts on components in rational hyperplanes, and at
+    the log-scale charts. At end charts, Proposition Z_q (`SURFACE_FIBRES.md` §2b) gives density
+    on rational hyperplanes too, for V free.
   * Corollary Mg_V gives density for almost every linear position, every e.
 * **What this does not give.** It does not prove Zilber's conjecture. The strata e ≥ 3 are open
   (ROADMAP §7.3, M3), and for e = 2 both residues (§§3, 4.2) are non-empty as lists. They are not
@@ -290,13 +291,13 @@ Lemma X₂, and (TRI), (TRI*), (TR), (ED) and (ν_V) the conditions of its §§1
 
 | Type, data | EG if (chart) | DG if (density) |
 |---|---|---|
-| (N) | a regular contact on a maximal cone σ of Σ with (TRI) along σ (Theorem KGER, through Corollary W′); or a face contact with the conditions of Theorem FK_V or Corollary FG_K [Gal] | KGER contact: (TRI*), and C′ in no rational hyperplane (Lemma ZR_V). Face contact: (I) or (ZR) (Theorem ZI_FK) |
-| (S) or (S′), R = 0 | a maximal σ with L′V_σ invertible and (TRI) along σ (Theorem E₂_V(a), Lemma E₂′_V) | (TRI*), and C′ in no rational hyperplane (Lemma ZR_V) |
+| (N) | a regular contact on a maximal cone σ of Σ with (TRI) along σ (Theorem KGER, through Corollary W′); or a face contact with the conditions of Theorem FK_V or Corollary FG_K [Gal] | KGER contact: (TRI*) (Corollary Z_KV′: Lemma ZR_V off rational hyperplanes, Proposition Z_q on them). Face contact: (I) or (ZR) (Theorem ZI_FK) |
+| (S) or (S′), R = 0 | a maximal σ with L′V_σ invertible and (TRI) along σ (Theorem E₂_V(a), Lemma E₂′_V) | (TRI*) (Corollary Z_KV′) |
 | (S) or (S′), R = ℝr, r rational or not | a maximal σ with the sign condition, L′V_σ invertible and (TRI) (Theorem E₂_V(b), Lemma E₂′_V) | as in the row above |
 | (S), real type, a transverse K-adic crossing (for instance m > m₀ with the conditions of Lemma X₂, or T₁(ξ₀) = ∅) | (TR) at ζ₀ (cell chart, Corollary EK_e) | (TR) on an open set of real points, and C′ in no rational hyperplane (Theorem ZI_KK at a point with (I)) |
 | (S), a K-adic crossing a with La = 0, transverse or not (a = 0 when T₁(ξ₀) ≠ ∅) | (E) on a 2-dimensional component of in_a(𝒞), and (F) or w* ∉ B (Corollaries GG_K, GG) [Gal] | (I) at ξ₀ (Theorem ZI_KK), or (ZR) |
 | (S), (ED), coincidence value omitted on T₁(ξ₀) | the conditions of the product row, with W := T₁(ξ₀) and (ν_V) for (ν) (Theorem CC_ED: LS₂(α), LS₂(β), GC with LS₂c, BC₂) | not claimed |
-| (T) | a non-degenerate contact of the tangent-cone quotient with π_*Σ, and (TRI) (Lemma TC_V) | (TRI*), and C′ in no rational hyperplane (Lemma ZR_V) |
+| (T) | a non-degenerate contact of the tangent-cone quotient with π_*Σ, and (TRI) (Lemma TC_V) | (TRI*) (Corollary Z_KV′) |
 | (M), curvilinear, θ* > 0 | some corner σ with the sign condition, N(ξ̂) invertible and (TRI*) at real points (Proposition E⁺₂_V) | a simple edge root and (NT) (Corollary Z⁺₂_V) |
 | (M), curvilinear, (c) (for m = 2: θ* ≤ 0) | a transverse crossing of ker(∇S; ∇F₂) with T(ζ₀) and (TR) (Corollary KS₂_V(1)); or the conditions of Corollary KS₂_V(2) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary KS₂_V) |
 | (M), non-curvilinear, same order m, (TQ), c ≢ 0 | as for products, with Σ for Trop(W) and (TRI*) at the real points used (Proposition E⁺⁺₂_V, `PRODUCTS_SURFACE.md` §2e) | (NT⁺⁺) (Corollary Z⁺⁺₂_V) |
@@ -335,8 +336,10 @@ M2_P. ∎
   contact.
   * Rational r is allowed. For a product, Lemma Q makes this row empty when the coincidence value
     of r is omitted; for a non-product it does not, since Σ is not the fan of the limit fibre.
-  * The density condition "C′ in no rational hyperplane" is the hypothesis of Lemma ZR_V(3). If
-    C′ ⊆ q^⊥, every end chart on C′ is an aligned resonance (Lemma ZR_V(4)).
+  * Density at the end charts needs only (TRI*). Lemma ZR_V(3) gives it off rational
+    hyperplanes. If C′ ⊆ q^⊥, every end chart on C′ is an aligned resonance (Lemma ZR_V(4)), and
+    Proposition Z_q gives density there: the tie between leading terms lies on one edge, in the
+    direction qV, and freeness excludes it.
 * **(S), real type.** The crossings of ker G with T(ζ₀) are the points a with Ga = 0.
   * Lemma X₂ gives one away from 0 when m > m₀, under (i), (ii) and (i₀). At generic ξ₀ it is
     transverse, unless the Gauss map of C′_ℝ is degenerate relative to a cell of T(ζ₀).
@@ -376,8 +379,9 @@ component is bad only through one of these failures.
 4. **(T)** as for products (item 5 of §3).
 5. **(M)** (TRI*) failing at the real points; the product's failures (item 6 of §3) with Σ for
    Trop(W); density without (NT) or (NT⁺⁺), or at multiple roots.
-6. **Density** on components that lie in rational hyperplanes (aligned resonances of Lemma
-   ZR_V(4) and of the rational real type), and at the log-scale charts of Theorem CC_ED.
+6. **Density** at the cell and GG_K charts on components in rational hyperplanes (the rational
+   real type), and at the log-scale charts of Theorem CC_ED. At end charts the aligned resonances
+   of Lemma ZR_V(4) are Proposition Z_q.
 7. **(TR) or (TRI) failing** at the generic points used, or a non-schön limit fibre where Theorem
    CC_ED is needed.
 
@@ -395,6 +399,7 @@ a null set in the space of linear positions, for every V with (CI), a genericall
     left is §4.2 and `SURFACE_FIBRES.md` §9.
   * The main targets for non-products are omitted coincidences without (ED), through the
     coincidence curve (the heuristic after Theorem CC_ED), the D2 charts through Theorem FK_V, and
-    density on components in rational hyperplanes, which needs a non-product Theorem Z_m.
+    density on components in rational hyperplanes. At end charts that is Proposition Z_q; at the
+    Kronecker-type charts it is open.
 * **The residue items 3 and 7** are the first targets on the product side. They are density at
   s = 1 log-scale points, and the two-scale core of D2.

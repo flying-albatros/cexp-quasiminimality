@@ -18,7 +18,17 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
   the irrationality condition (I) (Corollary Z_KV).
   * This is the form of Lemma ZR_E (`CURVE_FIBRES.md` §7a, e = 1) for every e.
   * The exception is new for e ≥ 2. It is an aligned resonance, and for products Theorem Z_m
-    covers it.
+    covers it. For non-products with e = 2 it is Proposition Z_q.
+* **Proposition Z_q and Corollary Z_KV′ [P], new (§2b).** For e = 2 the exception of Lemma ZR_V
+  goes away. On a component in a rational hyperplane q^⊥, a non-degenerate end chart still gives
+  Zariski-dense exponential points when V is free.
+  * The hyperplane fixes the direction of Re ω. So the leading terms can tie only along an edge in
+    the direction qV, where the oscillating factors are 1 on a sublattice.
+  * The tie is then a polynomial in e^{q·y/m₀} with coefficients algebraic on X. One-variable
+    Lindemann–Weierstrass and freeness exclude it.
+  * So for e = 2, every non-degenerate contact on a maximal cone of Σ gives density (Corollary
+    Z_KV′). For e ≥ 3 the same holds under a condition (OPEN) on the directions of Re ω.
+  * `num/zq_check.py` checks the chart structure on an example, with a non-free control.
 * **Theorem E₂_V [P], new (§3).** Lemma E₂ for non-products, with the fibre fan Σ and Theorem
   KGER. Pushing the direction off a smooth real point of C with dim R ≤ 1 gives exponential
   points, and Lemma ZR_V gives density.
@@ -67,8 +77,10 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
   * §7b records what transfers of D2: the structure lemma at the level of the limit fibre, but
     not the charts.
 * **Not here** (§9): omitted coincidence values at non-transverse crossings without (ED); the D2
-  charts for non-products; components in rational hyperplanes (Lemma ZR_V(4), and the rational
-  real type of §5); density at the log-scale charts; the assembled statement for non-products.
+  charts for non-products; density on components in rational hyperplanes at the Kronecker-type
+  charts (the rational real type of §5), and at end charts for e ≥ 3 without (OPEN); density at
+  the log-scale charts. The assembled statement for non-products is Theorem M2_V
+  (`ASSEMBLY_E2.md` §4).
 * Nothing here is machine-checked, and it needs an independent check.
 
 ---
@@ -137,7 +149,8 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
 * For products, Theorem Z_m (`DENSITY_EM.md`) gives density at every E_m chart, by a vertex and
   face argument on algebraic approximants.
 * For non-products the approximants involve log K and logarithms of algebraic functions. That
-  argument is then open (`FIBRE_FAN.md` §6).
+  argument is then open in general (`FIBRE_FAN.md` §6). §2b does the case that Lemma ZR_V below
+  leaves, for e = 2.
 * Theorem ZI_K (`DENSITY_IRRATIONAL.md` §5b) gives density at a non-degenerate end chart under (I),
   and its resonant form under (ZR).
 * For e = 1, Lemma ZR_E (`CURVE_FIBRES.md` §7a) shows that resonant contacts satisfy (ZR). Here is
@@ -239,8 +252,197 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
   * A contact on σ = cone(v₁, v₂) needs Re ζ₄ = 0. So e₄ must change sign on σ, and Re ζ lies on
     the ray σ ∩ e₄^⊥.
   * Every end chart on C′ is then an aligned resonance.
-  * For products Theorem Z_m covers it. For non-products, density there is the face case of a
-    non-product Theorem Z_m, which is open (`FIBRE_FAN.md` §6).
+  * For products Theorem Z_m covers it. For non-products it is Proposition Z_q (§2b), which needs
+    only freeness.
+
+## 2b. Components in rational hyperplanes (Proposition Z_q)
+
+Lemma ZR_V(4) leaves the end charts on a component C′ that lies in a rational hyperplane q^⊥.
+* For products, Theorem Z_m covers them. Its face case reduces a tie between leading terms to a
+  rational affine relation on X, by Lindemann–Weierstrass for algebraic functions
+  (`DENSITY_EM.md` §5).
+* For non-products the approximants contain the logarithm of the end value of the fibre, and that
+  step was open (`FIBRE_FAN.md` §6).
+* For e = 2 the hyperplane removes the difficulty itself.
+  * It fixes the direction of Re ω, so every tie lies on one edge, in the direction qV.
+  * Along that edge the oscillating factors are 1 at the points of a sublattice.
+  * The logarithm enters only through the end value γ of the fibre, which is algebraic.
+
+  What is left is a polynomial in e^{q·y/m₀} with coefficients algebraic on X, and freeness
+  excludes it.
+
+> **Proposition Z_q (end charts in a rational hyperplane) [P].** Assume (CI) with e = 2, and let V
+> be free and irreducible. Let C′ be a component of C with C′ ⊆ q^⊥ for some q ∈ ℤⁿ ∖ 0, and let
+> ζ₀ ∈ C′ be a non-degenerate regular contact on a maximal cone σ = cone(V) of Σ. Then the
+> exponential points of V are Zariski dense in V.
+
+> **Corollary Z_KV′ [P].** Let e = 2 and V free. If some component of C has a non-degenerate
+> contact on a maximal cone of Σ, the exponential points of V are Zariski dense in V.
+
+*Proof of the corollary.* Lemma ZR_V(3) applies if the component lies in no rational hyperplane,
+and Proposition Z_q if it does. ∎
+
+**Notation.**
+* As in Theorem KGER, s = u^Vτ^E with (V | E)⁻¹ = [V*; E*]. Ĝ_j(y, u, τ) is the j-th fibre
+  equation divided by its least power of u along σ, a polynomial in u.
+* As in `DENSITY_EM.md` §2, write θ₀ = Eκ̄₀ with κ̄₀ ∈ ℝ^{n−2}, which changes ω₀ by an imaginary
+  vector. Let ℓ be a linear form that is positive on a closed cone Γ′ ⊂ ℝ^{n−2} around κ̄₀.
+* For κ ∈ Γ′ put K := ℓ(κ) and θ := Eκ/K. The contact moves with θ: ζ(θ) := Vω₀(θ) + 2πiθ ∈ C′,
+  where ω₀(θ) is the root of F(Vω + 2πiθ) = 0 near ω₀. It is regular and non-degenerate for θ
+  near θ₀, since these conditions are open.
+* The test function is f ∈ ℂ[y, s^{±1}].
+
+*Proof.*
+1. **The end of V.**
+   * Let 𝒴 be the set of y = Kζ + Z with ζ in a small neighbourhood of ζ₀ in ℂⁿ, K in a sector
+     around ℝ_{>0} with |K| ≥ K₀, and |Z| ≤ C log|K|.
+   * By (TRI*), and as in the proof of Theorem KGER, the boundary system Ĝ(y, 0, τ) = 0 has, for
+     y ∈ 𝒴, a unique root γ(y) with K^{−v}γ(y) near t₀(ζ). Here t₀(ζ) is the zero of
+     L^{(v)}(ζ, ·) that continues t₀. That root is simple, so γ is holomorphic on 𝒴 and algebraic
+     over ℂ(y).
+   * For |u| < |y|^{−C₁}, the system Ĝ(y, u, τ) = 0 has a unique root τ = g(y, u) near γ(y). It
+     is holomorphic, with g(y, 0) = γ(y).
+   * Let X₀ be the connected component of X_reg ∩ 𝒴 that contains the approximants of step 2.
+     Then V_end := {(y, u^Vg(y, u)^E) : y ∈ X₀, 0 < |u_i| < |y|^{−C₁}} is an n-dimensional
+     complex manifold inside V, so it is open in V.
+2. **Points and approximants.**
+   * The KGER zero moves holomorphically with θ, so Theorem KGER holds uniformly for θ near θ₀.
+     With the Rouché argument of Lemma 2 of `DENSITY_EM.md`, every κ ∈ ℤ^{n−2} ∩ Γ′ with
+     ℓ(κ) ≥ R carries an exponential point y_κ ∈ X₀. It has |u_κ| ≤ e^{−cℓ(κ)}, where
+     u_κ := e^{V*y_κ}, and E*y_κ = log g(y_κ, u_κ) + 2πiκ.
+   * The truncated system Φ(y) = x, E*y = log γ(y) + 2πiκ has a solution ỹ(κ), holomorphic on a
+     connected open U ⊂ ℂ^{n−2} containing {κ ∈ Γ′ : ℓ(κ) ≥ R}. Here
+     log γ := v log K + log(K^{−v}γ), with principal branches. At lattice points,
+     |y_κ − ỹ(κ)| ≤ e^{−cℓ(κ)}.
+   * ỹ is an immersion. Differentiating, DΦ(ỹ)dỹ = 0 and (E* − ∇log γ(ỹ))dỹ = 2πi dκ, so dỹ = 0
+     forces dκ = 0. So ỹ maps open subsets of U onto open subsets of X, as in Lemma 3 of
+     `DENSITY_EM.md`.
+
+   **The expansion of ỹ.** Write ỹ = K(Vω° + 2πiθ) + (log K)Ev + E log t°, as in Theorem KGER.
+   * Normalised as there, the truncated system reads 𝔉(ω, t; θ, ϖ) = 0. Here
+     ϖ = (ϖ₁, ϖ₂, ϖ₃, …) := (K^{−1}, (log K)K^{−1}, K^{−δ₁}, …, K^{−δ_p}), where the δ_i are the
+     finitely many gaps of the K-adic weights.
+   * 𝔉 is holomorphic near (ω₀, t₀; θ₀, 0), with the ϖ_i as independent variables. At ϖ = 0 it is
+     the leading system of Theorem KGER. Its Jacobian there is block triangular, with the
+     invertible blocks L(ζ₀)V and ∂_tL^{(v)}(ζ₀, t₀).
+   * The implicit function theorem gives (ω°, t°)(θ, ϖ). The X-equations involve only ϖ₁ and ϖ₂,
+     and at ϖ₁ = ϖ₂ = 0 they read F(Vω + 2πiθ) = 0. So ω° − ω₀(θ) = ϖ₁A + ϖ₂B with A and B
+     holomorphic, and K(ω° − ω₀(θ)) = A + (log K)B.
+   * The coefficient of ϖ₂ in the X-equations, at first order, gives L(ζ(θ))(VB₀ + Ev) = 0. Here
+     B₀ is the value of B at ϖ₁ = ϖ₂ = 0.
+   * **q·ỹ.** C′ ⊆ q^⊥ and ζ(θ) ∈ C_reg, so q lies in the row space of L(ζ(θ)). Hence
+     q·(VB₀ + Ev) = 0 and q·ζ(θ) = 0, and
+
+       q·ỹ = qV·A + (log K)·qV(B − B₀) + qE·log t°,
+
+     where B − B₀ vanishes at ϖ₁ = ϖ₂ = 0. There is no term (log K)·(constant).
+3. **Expansion of f.** Let f vanish at every y_κ, and suppose f ∉ I(V).
+   * On V_end, f(y, u^Vg(y, u)^E) = Σ_{j∈𝒜} u^jf_j(y). Here 𝒜 lies in a finite union of
+     translates of ℕ², and each f_j is holomorphic on 𝒴 and algebraic over ℂ(y). By Cauchy's
+     estimate, |f_j(y)| ≤ C|y|^{C+C₁|j|}.
+   * supp := {j : f_j ≢ 0 on X₀} is non-empty, since otherwise f vanishes on V_end. Let
+     𝒩 := conv(supp) + ℝ²_{≥0}.
+4. **The direction (this is where e = 2 is used).** For real κ, ζ(θ) ∈ C′ ⊆ q^⊥, and the real
+   part of q·ζ(θ) = 0 is qV·Re ω₀(θ) = 0.
+   * qV ≠ 0 by Lemma ZR_V(4), and Re ω₀ < 0. So, for every θ, −Re ω₀(θ) is a positive multiple of
+     the one unit vector ā ∈ ℝ²_{>0} orthogonal to qV.
+   * Write qV = m₀d₀ with d₀ ∈ ℤ² primitive and m₀ ∈ ℤ_{>0}. The face Δ of 𝒩 on which ⟨·, ā⟩ is
+     least is a vertex or an edge parallel to d₀. Its lattice points are j₀ + kd₀, 0 ≤ k ≤ k₁,
+     for one of its endpoints j₀, with k₁ = 0 for a vertex.
+   * By compactness, ⟨j − j₀, ā⟩ ≥ δ₂ + c₃|j − j₀| for j ∈ supp ∖ Δ.
+5. **The main estimate.** Put w̃ := V*ỹ. Then Re w̃ = −K|Re ω₀(θ)|ā + O(log K).
+   * Divide f(y_κ, e^{y_κ}) = 0 by u_κ^{j₀}, as in `DENSITY_EM.md` §3. The terms off Δ add up to
+     O(K^Ce^{−c₀δ₂K}), with c₀ := min |Re ω₀|.
+   * Replacing y_κ by ỹ(κ) costs O(K^Ce^{−cK}), since |e^{⟨d₀, w̃⟩}| is bounded above and below
+     by powers of K (step 6). So
+
+       |Σ_{k=0}^{k₁} f_{j₀+kd₀}(ỹ(κ))e^{k⟨d₀, w̃(κ)⟩}| ≤ e^{−c₄ℓ(κ)}  for κ ∈ ℤ^{n−2} ∩ Γ′,
+       ℓ(κ) ≥ R′.
+6. **The oscillation is trivial on a sublattice.** Since ỹ = Vw̃ + E(log γ(ỹ) + 2πiκ),
+
+     m₀⟨d₀, w̃⟩ = qV·w̃ = q·ỹ − qE·log γ(ỹ) − 2πi(qE)·κ.
+
+   * Put h̃(κ) := (q·ỹ(κ) − qE·log γ(ỹ(κ)))/m₀, holomorphic on U, and
+     Λ := {κ ∈ ℤ^{n−2} : (qE)·κ ∈ m₀ℤ}, a sublattice of finite index. On Λ,
+     e^{⟨d₀, w̃(κ)⟩} = e^{h̃(κ)}.
+   * By step 2, with log γ(ỹ) = v log K + log t°,
+
+       m₀h̃ = qV·A + (log K)·(qV(B − B₀) − qE·v).
+
+     So e^{h̃} is K^{−(qE·v)/m₀} times a convergent series in ϖ whose coefficients are
+     polynomials in log K. The coefficient of a monomial has degree at most its degree in
+     (ϖ₁, ϖ₂).
+   * Put Π̃(κ) := Σ_k f_{j₀+kd₀}(ỹ(κ))e^{kh̃(κ)}, holomorphic on U. By step 5,
+     |Π̃(κ)| ≤ e^{−c₄ℓ(κ)} on Λ ∩ Γ′ ∩ {ℓ ≥ R′}.
+7. **Π̃ vanishes.** Fix a primitive e ∈ Λ ∩ int Γ′ and put κ = te.
+   * f_j(ỹ) is a polynomial in ỹ, in γ(ỹ)^{±1} = (K^vt°)^{±1}, and in the u-derivatives of g at
+     u = 0. Those are rational in (ỹ, γ), and their denominator is a power of
+     det ∂_τĜ(ỹ, 0, γ(ỹ)), which is a power of K times a unit, by (TRI*). With step 6, every
+     term of Π̃(te) is a rational power of t times a convergent series in ϖ with coefficients
+     polynomial in log t.
+   * So Π̃(te) = t^Dψ(x, log t) with x := t^{−1/N} and ψ(x, ℓ) = Σ_{a∈(1/N)ℕ} x^aP_a(ℓ). The P_a
+     are polynomials of degree ≤ C(a + 1), and the series converges absolutely for small x and
+     |ℓ| ≤ x^{−ε}.
+   * Π̃(te) is exponentially small at every large t ∈ ℕ, since te ∈ Λ. So ψ ≡ 0, by step 5 of
+     Theorem Z_E⁺ (`CURVE_FIBRES.md` §7i). Then Π̃ vanishes on a tail of the half-line
+     {te : ℓ(te) ≥ R}, hence on all of it by analyticity.
+   * These half-lines are dense in {κ ∈ Γ′ : ℓ(κ) ≥ R}. So Π̃ vanishes there, and on U by the
+     identity theorem.
+8. **Freeness.** Choose a connected open U₀ ⊆ U on which ỹ is injective, and put Y₀ := ỹ(U₀), an
+   open subset of X₀.
+   * On Y₀, log γ(y) := E*y − 2πiκ(y), with κ(y) the inverse of ỹ, is a branch of log γ. So
+     h̃(κ(y)) = (q·y − qE·log γ(y))/m₀ there, and step 7 reads
+
+       Σ_k b_k(y)e^{kq·y/m₀} = 0 on Y₀,  b_k := f_{j₀+kd₀}·e^{−k(qE)·log γ/m₀}.
+
+   * Each b_k is holomorphic on Y₀ and algebraic over ℂ(X), because γ is.
+   * V is free, so q·y is not constant on X. Lemma T below then gives b₀ = 0 on Y₀. So f_{j₀}
+     vanishes on Y₀, hence on X₀, against j₀ ∈ supp. ∎
+
+> **Lemma T (exponentials of regular functions) [P].** Let X be an irreducible variety, and let
+> h₁, …, h_N ∈ ℂ[X] with h_i − h_l non-constant for i ≠ l. Let Y₀ ⊆ X_reg be a connected open set,
+> and b₁, …, b_N holomorphic on Y₀ and algebraic over ℂ(X). If Σ_i b_ie^{h_i} = 0 on Y₀, then every
+> b_i vanishes.
+
+*Proof.* Drop the b_i that vanish identically, and suppose some remain.
+* Pick y₁ ∈ Y₀ where the remaining b_i are non-zero and no d(h_i − h_l) vanishes on T_{y₁}X. Each
+  condition fails only on a nowhere dense analytic subset of Y₀. For the second: otherwise h_i −
+  h_l would be constant on an open subset of X, hence on X.
+* Cut X by dim X − 1 general hyperplanes through y₁. A component Γ of the intersection is an
+  algebraic curve, smooth at y₁, whose tangent line there lies in no ker d(h_i − h_l). Let z be a
+  linear coordinate that is a local coordinate of Γ at y₁, and Ω ∋ y₁ a small disc in Γ.
+* On Ω the b_i and h_i are algebraic over ℂ(z), and each h_i − h_l is non-constant. Lemma 6 of
+  `DENSITY_EM.md` (functional Lindemann–Weierstrass) shows that the e^{h_i} are linearly
+  independent over the functions on Ω algebraic over ℂ(z). So every b_i vanishes on Ω, against
+  b_i(y₁) ≠ 0. ∎
+
+*Remarks.*
+* **Where e = 2 is used.** Only in step 4. For any e, the q ∈ ℤⁿ with C′ ⊆ q^⊥ form a lattice Q_C.
+  By Lemma ZR_V(2), q ↦ qV is injective on Q_C ⊗ ℝ, and its image is orthogonal to Re ω₀ ≠ 0. So
+  its rank ρ_C is at most e − 1.
+  * Suppose the directions of Re ω₀(θ) fill an open subset of L := (Q_CV)^⊥ as θ varies. Call this
+    (OPEN). It is automatic when ρ_C = e − 1.
+  * Then Δ is constant on an open cone of κ, and Δ − Δ ⊆ L^⊥ = span(Q_CV). So every lattice
+    difference in Δ is q_dV with q_d ∈ Q_C ⊗ ℚ, and steps 5–8 go through, with Lemma T for the
+    exponents q_d·y. Distinct q_d differ by a non-zero rational vector, which freeness keeps
+    non-constant on X.
+  * Without (OPEN), Δ can contain directions whose oscillating factors do not cancel at lattice
+    points. That is the general face case of `FIBRE_FAN.md` §6, still open for non-products.
+* **Products.** For X × W, γ is constant, and log γ drops out. The proof is then the face case of
+  Theorem Z_m for faces that come from a rational hyperplane, with Lemma T in place of the
+  parallel-lines argument. Theorem Z_m also handles faces that come from real hyperplanes. For
+  non-products with e = 2, those are the cases of Lemma ZR_V(3).
+* **What the proof uses.**
+  * One-variable Lindemann–Weierstrass along an algebraic curve in X, and the tameness of the
+    approximants along rays (the vertex case of `FIBRE_FAN.md` §6).
+  * Neither (I), nor genericity of the contact, nor Ax–Schanuel.
+  * The logarithms in the approximants enter only through log γ, and e^{log γ} = γ is algebraic.
+    So they end up in the coefficients b_k.
+* **Freeness is needed.** If X ⊆ {q·y = c}, every exponential point satisfies s^q = e^c. The
+  function f := s^q − e^c has supp ⊇ {0, qV}, its face Δ is the edge [0, qV], and its edge sum is
+  e^{q·y} − e^c, which vanishes on X.
+* **Numerics** (§8, `num/zq_check.py`): the example of the remark after Lemma ZR_V, with a fibre
+  that depends on y, and its non-free control.
 
 ## 3. End charts reached from smooth real points (Theorem E₂_V)
 
@@ -266,8 +468,8 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
 >   satisfies (r·v₁)(r·v₂) < 0. If LV is invertible there and (TRI) holds along σ on C′, the same
 >   conclusion holds.
 >
-> If (TRI*) holds in place of (TRI), and C′ lies in no rational hyperplane, the exponential points
-> are Zariski dense in V.
+> If (TRI*) holds in place of (TRI), and V is free, the exponential points are Zariski dense in
+> V.
 
 *Proof.*
 1. **Contacts.** Steps 1–3 of Lemma E₂ (`PRODUCTS_SURFACE.md` §2a) concern only F and σ.
@@ -289,7 +491,8 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
      positive ray to a cone with a negative ray.
    * The sign of r cannot change across a shared ray. So some cone of the chain has rays of
      opposite signs.
-4. **Density.** Under (TRI*), ζ₁ can be chosen non-degenerate, and Lemma ZR_V(3) applies. ∎
+4. **Density.** Under (TRI*), ζ₁ can be chosen non-degenerate. Then Corollary Z_KV′ applies:
+   Lemma ZR_V(3) if C′ lies in no rational hyperplane, and Proposition Z_q if it does. ∎
 
 *Remarks.*
 * **The ray condition and LV.** If r ∈ R ∖ 0 vanished on a maximal cone σ, then LV would be
@@ -304,7 +507,8 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
 > non-products with these replacements:
 > * Σ in place of Trop(W);
 > * Theorem KGER, with (TRI) along σ on C′, in place of Theorem E_m at a regular end;
-> * Lemma ZR_V, under (TRI*) and for C′ in no rational hyperplane, in place of Theorem Z_m.
+> * Corollary Z_KV′ (Lemma ZR_V and Proposition Z_q), under (TRI*) and for V free, in place of
+>   Theorem Z_m.
 >
 > In Lemma TC the fan is π_*Σ, and ξ₀ must lie in the span of no cone of Σ.
 
@@ -384,6 +588,9 @@ For g ∈ GL_n(ℂ) put V_g := {(gy, s) : (y, s) ∈ V}. As in step 1 of Theorem
    * There are countably many q.
 5. **Density.** In steps 2 and 3, Lemma ZR_V(3) applies at the non-degenerate contact, for almost
    every A. ∎
+
+For e = 2 and V_g free, step 4 is not needed: Proposition Z_q covers the components in rational
+hyperplanes.
 
 *Remarks.*
 * **Products.** For X × W, (TRI*) along every maximal cone says that W has regular ends there, as
@@ -483,7 +690,7 @@ index of G(ℤⁿ) in ℤ².
 > | real type, a non-transverse crossing a | Corollary GG_K | (E) on a 2-dimensional component of in_a(𝒞) with (a) at its generic points, and (F) or w* ∉ B |
 > | dim R ≤ 1, T₁(ξ₀) ≠ ∅ | Corollary GG at a = 0 | (E) on a component of T₁(ξ₀), and (F) or w* ∉ B |
 >
-> Density holds at the E₂_V charts under (TRI*) if C′ lies in no rational hyperplane (Lemma ZR_V).
+> Density holds at the E₂_V charts under (TRI*) if V is free (Corollary Z_KV′).
 > At the cell and GG_K charts it holds by Theorem ZI_KK (for e ≥ 2, `CURVE_FIBRES.md` §7e) at
 > points satisfying (I), provided the chart and (TR) persist on an open subset of C′_ℝ. Such points
 > exist when C′ is of real type and lies in no rational hyperplane.
@@ -744,7 +951,7 @@ crossing a, and it matters only at non-transverse crossings: the cell charts do 
     through Theorem FK_V, with the K-adic boundary variety at 2πiξ₀ + ηv in place of D_ρ and η as
     an unknown. It is not written out.
 
-## 8. Numerical checks (`num/e2v_check.py`, `num/cc_check.py`)
+## 8. Numerical checks (`num/e2v_check.py`, `num/cc_check.py`, `num/zq_check.py`)
 
 **The example** (n = 4, e = 2).
 * X = {Φ₁ = x₁, Φ₂ = x₂}, with Φ_i = F_i + l_i·y, where:
@@ -813,6 +1020,29 @@ crossing a, and it matters only at non-transverse crossings: the cell charts do 
   * Re L₁/log K = −1.68, −1.76, −1.81, −1.85, −1.89 at K = 10⁶, 10¹⁰, 10¹⁵, 10²⁰, 10³⁰, tending to
     −2.
 
+**Proposition Z_q** (`num/zq_check.py`, output `num/zq_check.out`).
+* **The example** (n = 4, e = 2) is that of the remark after Lemma ZR_V.
+  * Φ₁ = y₁y₄ + y₂ − x₁ and Φ₂ = y₁² + y₂² + y₃² + y₃ − x₂, so C′ = {y₄ = 0,
+    y₁² + y₂² + y₃² = 0} ⊆ e₄^⊥, and X is free.
+  * The fibre is s₃ = y₁ + 1 + s₁ + s₂, s₂s₄ = s₁(y₂ + 2 + s₁ − s₂).
+  * With V = [(1, 0, 0, 1), (0, 1, 0, −1)] and E = [e₃, e₄], it is the graph
+    τ = (y₁ + 1 + u₁ + u₂, y₂ + 2 + u₁ − u₂). So γ(y) = (y₁ + 1, y₂ + 2) moves with y, v = (1, 1),
+    and q = e₄ has qV = (1, −1), qE·v = 1 and m₀ = 1.
+  * The contacts are ω₀(κ) = (−a − iπκ₂, −a + iπκ₂) with a = π(κ₂² + 2κ₁²)^{1/2}. So
+    Re ω₀ ∝ (−1, −1) for every κ, as step 4 says.
+* **Results.** On three rays of lattice points κ, for K = 10, …, 10⁴, Newton's method from the
+  truncated approximant converges to exponential points.
+  * Residuals of the X- and fibre equations are ≤ 6·10⁻⁵², and −log|u|/K tends to a/|κ|.
+  * Re(w₁ − w₂)/log K = −1.25 at K = 10⁴, tending to −1. The quantity
+    ||u₁/u₂|·|τ₂| − |e^{q*}|||, with q* := −ω₂/ω₁, falls like 1/K (to 1.1·10⁻⁵). So q·y = y₄ has
+    no log K drift, and |u^{qV}| ≍ K^{−qE·v} as in step 6.
+  * The edge identity e^{w₁−w₂} = e^{h(y)}, h = y₄ − log(y₂ + 2), holds to 10⁻⁵⁷ once K ≥ 100.
+  * On each ray take f := s₂s₄ − e^{q*}s₂, with q* the value for that ray. Its edge sum is
+    e^{y₄} − e^{q*}. |f/u₂| decays only like log K/K (5·10⁻⁵ at K = 10⁴), not exponentially, so
+    f does not vanish at these points. This is the tameness that step 7 uses.
+* **Control.** With Φ₁ := y₄ − c₀, X lies in {y₄ = c₀}. The contacts and the chart are the same,
+  and f := s₂s₄ − e^{c₀}s₂ vanishes at every exponential point to 2·10⁻⁵⁷: freeness is needed.
+
 ## 9. What is left for step 5
 
 * **Smooth real points** (after §5). Missing:
@@ -822,12 +1052,14 @@ crossing a, and it matters only at non-transverse crossings: the cell charts do 
     scale of the chart; the heuristic after Theorem CC_ED suggests the e = 1 theory on the
     coincidence curve. This is the e = 2 form of Theorems LS_V, KZ and R of `CURVE_FIBRES.md`;
   * density at the log-scale charts (as for products, where it is open for s = 1 with a rank-one
-    rational kernel), and on components in rational hyperplanes.
-* **Non-reduced real components** (after §7a): non-curvilinear components, and the cases the
-  product theory leaves open (`ASSEMBLY_E2.md` §3, item 6).
+    rational kernel), and at the cell and GG_K charts on components in rational hyperplanes (the
+    rational real type). Proposition Z_q does not reach these charts: their fibre coordinates are
+    not exponentially small, so the fibre cannot be truncated at the end.
+* **Non-reduced real components** (after §7a): non-curvilinear components of unequal orders (equal
+  orders are Proposition E⁺⁺₂_V, `PRODUCTS_SURFACE.md` §2e), and the cases the product theory
+  leaves open (`ASSEMBLY_E2.md` §3, item 6).
 * **D2 for non-products** (§7b): Proposition D2_B and Theorem RO₂ with a moving fibre, the latter
   through Theorem FK_V.
-* **The aligned resonance of Lemma ZR_V(4).** This needs a non-product Theorem Z_m
-  (`FIBRE_FAN.md` §6).
-* **Assembly.** A Theorem M2_V with a table of good components, as `ASSEMBLY_E2.md` has for
-  products.
+* **The aligned resonance of Lemma ZR_V(4).** *Done for e = 2* (Proposition Z_q, §2b), and for
+  e ≥ 3 under (OPEN). Without (OPEN) it needs the general face case of `FIBRE_FAN.md` §6.
+* **Assembly.** *Done:* Theorem M2_V (`ASSEMBLY_E2.md` §4).

@@ -391,7 +391,9 @@ contradicting j ∈ J. ∎
   (ZR), and failures are aligned resonances.
   * *Since then (`SURFACE_FIBRES.md` §2, Lemma ZR_V).* At generic points of the contact manifold,
     (ZR) holds unless the component of C_X lies in a rational hyperplane. That holds for every
-    fibre dimension. For e = 1 it is Lemma ZR_E of `CURVE_FIBRES.md` §7a.
+    fibre dimension. For e = 1 it is Lemma ZR_E of `CURVE_FIBRES.md` §7a. For e = 2 the
+    rational-hyperplane case is Proposition Z_q (`SURFACE_FIBRES.md` §2b), by a face argument
+    rather than (ZR).
 * **What it gives.** Density for non-products at every non-degenerate K-adic chart at a maximal
   cone, with an irrational direction or with (ZR).
 

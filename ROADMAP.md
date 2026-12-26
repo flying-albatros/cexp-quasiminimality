@@ -153,9 +153,11 @@ an outside specialist.
       to be empty.
     * For almost every complex linear position of X, density holds for every fibre dimension
       under (CI), a generically reduced cone and TRI* (Corollary Mg_V). Lemma ZR_V removes the
-      irrationality condition at non-product end charts off rational hyperplanes. So the old
-      statement "density for non-products is open" now holds only at aligned resonances and at
-      degenerate charts.
+      irrationality condition at non-product end charts off rational hyperplanes, and for e = 2
+      Proposition Z_q covers the end charts on rational hyperplanes. So the old statement
+      "density for non-products is open" now holds only at aligned resonances of Kronecker-type
+      and log-scale charts, at end charts for e ≥ 3 in degenerate face cases, and at degenerate
+      charts.
     * The strata e ≥ 3 (M3) are open beyond generic linear position.
 * **Route B (no escape).** WACP for two unknowns rested on three unrefereed steps (§8).
   *Review:* each has now been checked once, with small repairs (REVIEW.md #B1–#B5). So WACP₂ is
@@ -834,7 +836,7 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
 | A5 | **Non-products, real-part regime** | [P]. Theorems KGER and G_V (`FIBRE_FAN.md`), for almost every linear position, under (CI) and TRI. For e = 1, Theorem E_V gives existence for the given V. Left: TRI failures (D5); Lemma O for the fibre fan, which is a necessity statement and is not needed for existence |
 | A6 | **The Kronecker problem** at real directions and on boundary varieties | [P] as a mechanism. It is EAC for ker Λ × Γ: Theorem BG (Gallinaro) and Proposition BR. (CI) is removed by Proposition C2, and coincidences along real-type families are rigid (Lemma AX). K-adic versions: GKK, GKK_e, GG_K (`CURVE_FIBRES.md`). The leftovers are in A7 |
 | A7 | **Chart completeness**: every free rotund V at a K-generic parameter has a good chart | **[C] in general. This is the core.** [P] for products with a curve (Theorem PC); for e ≤ 1, Theorem M1 outside the residue (N0)–(N6) of `ASSEMBLY_E1.md`; for surfaces at smooth real points (Theorem PS). What remains is D1–D5 of §7.0 |
-| A8 | **Density** | [P] at non-degenerate charts: Theorems Z_m, ZI, Z_GK, ZR, ZI_K, ZI_KK, PCZ, Corollaries RD_K and ZC (with Lemma ZR_E: no irrationality condition at end charts), and, at the aligned resonances of curve fibres, Corollary DR under (OP3) and (Q). For e ≤ 1 assembled in Theorem M1 (`ASSEMBLY_E1.md`). For non-products of every e, Lemma ZR_V removes the irrationality condition at end charts whose component lies in no rational hyperplane (`SURFACE_FIBRES.md` §2). Left: D6 |
+| A8 | **Density** | [P] at non-degenerate charts: Theorems Z_m, ZI, Z_GK, ZR, ZI_K, ZI_KK, PCZ, Corollaries RD_K and ZC (with Lemma ZR_E: no irrationality condition at end charts), and, at the aligned resonances of curve fibres, Corollary DR under (OP3) and (Q). For e ≤ 1 assembled in Theorem M1 (`ASSEMBLY_E1.md`). For non-products of every e, Lemma ZR_V removes the irrationality condition at end charts whose component lies in no rational hyperplane (`SURFACE_FIBRES.md` §2); for e = 2, Proposition Z_q gives density at end charts on rational hyperplanes too, for V free (§2b there; for e ≥ 3 under (OPEN)). Left: D6 |
 | A9 | **Assembly** | [lit] Bays–Kirby Thm 11.6, given A7 and A8 at K-generic parameters. The transfer of the hypotheses is in §6 and in `CURVE_FIBRES.md` §9 |
 
 ### 7.2 Route B: the steps
@@ -1033,6 +1035,14 @@ non-products with surface fibres.
        contact manifold unless the component lies in a rational hyperplane. So density at end
        charts of non-products needs no irrationality condition (any e). The exception is an
        aligned resonance; for products Theorem Z_m covers it.
+     * *Since then [P]:* Proposition Z_q (§2b there, `num/zq_check.py`) covers the exception for
+       e = 2, and for e ≥ 3 under a condition (OPEN).
+       * The hyperplane fixes the direction of Re ω, so the leading terms tie only along an edge
+         in the direction qV. Along that edge the oscillating factors are 1 on a sublattice.
+       * The tie becomes a polynomial in e^{q·y/m₀} with coefficients algebraic on X. Lemma T
+         (one-variable Lindemann–Weierstrass along a curve of X) and freeness exclude it.
+       * So for e = 2 and V free, every non-degenerate contact on a maximal cone of Σ gives
+         density (Corollary Z_KV′).
      * Theorem E₂_V: Lemma E₂ with Σ and Theorem KGER, at the perturbed contact. It also works at
        ends where GER's leading system has no solution, as in the numerical example. Lemmas E₂′_V
        and TC_V carry steps 1(a)–(b) over.
@@ -1045,7 +1055,8 @@ non-products with surface fibres.
          condition.
        * Theorem PS_V lists the charts at a smooth real point: E₂_V (also for rational r, where
          Lemma Q does not obstruct a non-product), cell charts, GG_K, and GG at a = 0.
-       * Density holds there off rational hyperplanes (Lemma ZR_V, Theorem ZI_KK with (I)).
+       * Density holds at the E₂_V charts for V free (Corollary Z_KV′), and at the cell and GG_K
+         charts off rational hyperplanes (Theorem ZI_KK with (I)).
      * *Part 3 done [P]* (§6 there, `num/cc_check.py`): Theorem CC_ED.
        * Under (ED), each fibre equation having coefficients of one y-degree, the fibre over
          Kζ₀ + Z is a member of an algebraic family through the limit fibre.
@@ -1064,9 +1075,9 @@ non-products with surface fibres.
          condition.
        * For D2 only the structure lemma transfers, at the level of the limit fibre.
      * Left: omitted coincidences at non-transverse crossings without (ED) (the e = 2 form of
-       LS_V and Theorem R), the D2 charts (D2_B, and RO₂ through FK_V), components in rational
-       hyperplanes (Lemma ZR_V(4), rational real type), and density at the log-scale charts. The
-       assembly is step 6.
+       LS_V and Theorem R), the D2 charts (D2_B, and RO₂ through FK_V), density on components in
+       rational hyperplanes at the Kronecker-type charts (rational real type), and density at the
+       log-scale charts. The assembly is step 6.
   6. **State the assembled theorem** for e = 2 and check its case analysis end to end. *Done [P]
      for products* (`combined/ASSEMBLY_E2.md`: Theorem M2_P, Corollaries M2g and M2g_ℝ, §3 the
      residue).
@@ -1077,7 +1088,8 @@ non-products with surface fibres.
        G₂V (the charts of `SURFACE_FIBRES.md` by component type) and the residue §4.2.
        * Compared with products, it gains cell charts at transverse K-adic crossings and Theorem
          E₂_V for rational r.
-       * It loses density on components in rational hyperplanes and at the log-scale charts.
+       * It loses density at the Kronecker-type charts on components in rational hyperplanes, and
+         at the log-scale charts. (At end charts, Proposition Z_q restores it.)
        * It leaves omitted coincidences without (ED) and the D2 charts open.
 
 **Milestone M3: general V.**

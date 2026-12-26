@@ -723,7 +723,8 @@ at irrational directions.
   irrationality condition either.
 * *For e ≥ 2 (`SURFACE_FIBRES.md` §2, Lemma ZR_V).* The same holds at the end charts of every
   fibre dimension, unless the component of C_X lies in a rational hyperplane. That exception
-  cannot occur for e = 1, but it can for e ≥ 2.
+  cannot occur for e = 1, but it can for e ≥ 2. For e = 2 it is Proposition Z_q
+  (`SURFACE_FIBRES.md` §2b).
 
 **What is not covered.**
 * **Rational S = q·y.** Every ξ₀ ∈ q^⊥ is resonant, since q·ξ₀ = 0. The twist e^{−2πiξ₀/ε}

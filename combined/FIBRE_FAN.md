@@ -185,7 +185,14 @@ the contact of step 2 is taken on C′, off the other components.
     directions of a cone then forces it to vanish identically.
   * The face case needs Lindemann–Weierstrass over a field containing logarithms (Ax). There,
     e^{γ} ∈ 𝔽 no longer forces γ to be constant. The resulting identity e^{⟨q,w̃⟩} = (algebraic)·
-    e^{2πi⟨p,κ⟩} would have to be excluded by freeness and rotundity together. Not done.
+    e^{2πi⟨p,κ⟩} would have to be excluded by freeness and rotundity together. Not done in
+    general.
+  * *Since then (`SURFACE_FIBRES.md` §2b, Proposition Z_q).* When the face comes from the rational
+    hyperplane itself, the identity is excluded. This covers every case for e = 2, and e ≥ 3
+    under a condition (OPEN). The oscillating factors along the face are 1 on a sublattice, the
+    vertex-case tameness puts the tie on all of U, and the logarithms enter only through the end
+    value γ, whose exponential is algebraic. The tie is then a polynomial in e^{q·y/m₀} over
+    algebraic functions on X, which one-variable Lindemann–Weierstrass and freeness exclude.
 * **Degenerate contact** (A4), as for products.
 * **Failures of TRI**, where the K-adic system at every contact has non-isolated solutions.
   These need further log scales or next-order terms, i.e. chart completeness (A7).
