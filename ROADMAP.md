@@ -726,7 +726,7 @@ the case where X has real directions at infinity.
 | Non-products with curve fibres (e = 1) | [P] Corollary E_V′ at every end-type component of C_X, under TRI and ¬(NF), in either regime (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7h); no schön condition (Theorem TR°) and no (CI) at non-degenerate charts (Theorem CI_K) | [P] at every density-good component of C_X (Theorem M1, `ASSEMBLY_E1.md`): end type with no irrationality condition (Lemma ZR_E), real type irrational (Corollary ZC), E⁺-type factors at simple edge roots (Theorem Z_E⁺), rational hyperplanes under (OP3) and (Q) (Corollary DR) |
 | Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro); in both regimes at every component of C_X without real points (Corollary W′) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`). At real points singular in C: Lemmas E₂′ and TC (§2b); at curvilinear non-reduced real components, Theorem E⁺₂ under one sign condition at a corner, or Corollary KS₂ in the blind case (Gallinaro) (§2c); with (E) failing and dim R ≥ 2, Proposition D2_B or Theorem RO₂ (§2d) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR); Corollary Z⁺₂ at E⁺₂ points under (NT); Proposition D2_B in its case; Theorem Z_BC₂ at the s = 2 boundary charts and Proposition Z_RO₂ at RO₂ points (`PRODUCTS_SURFACE.md` §4d). Open at the s = 1 log-scale and corner points (LS₂, LS₂c) when the rational kernel has rank one. Assembled: Theorem M2_P, and density for almost every linear position (Corollary M2g, `ASSEMBLY_E2.md`) |
 | Products, dim W ≥ 3 | [P] as for surfaces | [P] Corollary GG at smooth real points with (E), and with (F) or a non-exceptional coincidence (Gallinaro); end charts of type E₂ away from real type | [P] Z_m, ZI and ZR, as for surfaces |
-| Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces; in both regimes at every component of C_X without real points (Corollary W′) | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e), which exist away from 0 when the degree of T(ζ₀) exceeds that of the limit fibre (Lemma X₂); Corollary GG_K at the other crossings (Gallinaro); end charts reached from smooth real points with dim R ≤ 1 (Theorem E₂_V), and at real points singular in C (Lemmas E₂′_V and TC_V); assembled at smooth real points in Theorem PS_V (`SURFACE_FIBRES.md` §§3, 5) | [P] Theorems ZI_K and ZI_KK at irrational directions; Theorem ZI_FK at FK_V points under (I) or (ZR) (`FACE_KRONECKER.md` §6); at every non-degenerate end chart whose component lies in no rational hyperplane, with no irrationality condition (Lemma ZR_V); for almost every complex linear position, every e, under TRI* (Corollary Mg_V, `SURFACE_FIBRES.md` §§2, 4) |
+| Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces; in both regimes at every component of C_X without real points (Corollary W′) | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e), which exist away from 0 when the degree of T(ζ₀) exceeds that of the limit fibre (Lemma X₂); Corollary GG_K at the other crossings (Gallinaro); end charts reached from smooth real points with dim R ≤ 1 (Theorem E₂_V), and at real points singular in C (Lemmas E₂′_V and TC_V); assembled at smooth real points in Theorem PS_V; omitted coincidences for equal-degree fibre equations by Theorem CC_ED, the product log-scale charts with a coupled next-order term (`SURFACE_FIBRES.md` §§3, 5, 6) | [P] Theorems ZI_K and ZI_KK at irrational directions; Theorem ZI_FK at FK_V points under (I) or (ZR) (`FACE_KRONECKER.md` §6); at every non-degenerate end chart whose component lies in no rational hyperplane, with no irrationality condition (Lemma ZR_V); for almost every complex linear position, every e, under TRI* (Corollary Mg_V, `SURFACE_FIBRES.md` §§2, 4) |
 
 **What is not covered.** Each item is a degenerate chart in the sense of A7. For e ≤ 1 the list
 is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
@@ -1013,10 +1013,19 @@ non-products with surface fibres.
        * Theorem PS_V lists the charts at a smooth real point: E₂_V (also for rational r, where
          Lemma Q does not obstruct a non-product), cell charts, GG_K, and GG at a = 0.
        * Density holds there off rational hyperplanes (Lemma ZR_V, Theorem ZI_KK with (I)).
-     * Left: omitted coincidences at non-transverse crossings (the e = 2 form of LS_V and Theorem
-       R; for instance at a = 0 when T(ζ₀) is the fan of the limit fibre), non-reduced
-       components, D2, components in rational hyperplanes (Lemma ZR_V(4), rational real type),
-       and the assembly.
+     * *Part 3 done [P]* (§6 there, `num/cc_check.py`): Theorem CC_ED.
+       * Under (ED), each fibre equation having coefficients of one y-degree, the fibre over
+         Kζ₀ + Z is a member of an algebraic family through the limit fibre.
+       * Then LS₂(α), LS₂(β), LS₂c, GC and BC₂ hold for V. The only change is a coupling term in
+         the next-order term: the first-order variation of the coincidence function along the
+         family.
+       * The check is a corner chart where N₁′ vanishes identically, so the product chart is
+         absent at that order; the coupling alone carries the points.
+       * A heuristic recasts all these charts as the e = 1 K-adic theory on the coincidence curve
+         𝒞 ∩ {s^q = w*(1 + ϖ/K)}. That is the suggested route without (ED).
+     * Left: omitted coincidences at non-transverse crossings without (ED) (the e = 2 form of
+       LS_V and Theorem R), non-reduced components, D2, components in rational hyperplanes (Lemma
+       ZR_V(4), rational real type), density at the log-scale charts, and the assembly.
   6. **State the assembled theorem** for e = 2 and check its case analysis end to end. *Done [P]
      for products* (`combined/ASSEMBLY_E2.md`: Theorem M2_P, Corollaries M2g and M2g_ℝ, §3 the
      residue).
