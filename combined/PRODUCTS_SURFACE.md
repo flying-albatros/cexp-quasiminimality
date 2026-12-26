@@ -2392,8 +2392,9 @@ Re(ζ + h + φ(h)) = Re ζ + a + Re(ℓ(h)²c) + O(|h|³).
      3 misses S(P_ζ).
 6. **The torsion argument.** The map (p, ζ) ↦ Re ζ/|Re ζ| on the circle bundle Ŝ over the
    normalisation of ℙ(C′) has image K, so it lands in S³ ∖ supp c′_{P_ζ}. By Lemma T of
-   `RI_DIM2.md` (Hopf torsion) a non-zero multiple of the fibre class vanishes in H₁(Ŝ). The fibre maps onto S(P_ζ), so a non-zero
-   multiple of lk(S(P_ζ), c′_{P_ζ}) vanishes, against step 5.
+   `RI_DIM2.md` (Hopf torsion) a non-zero multiple of the fibre class vanishes in H₁(Ŝ). The
+   fibre maps onto S(P_ζ), so a non-zero multiple of lk(S(P_ζ), c′_{P_ζ}) vanishes, against
+   step 5.
 7. **The kinds of points.** So some point over some p_i is not a fold. It is not a regular point
    (dim R = 0), since by Lemma W₆(i) its image would contain a neighbourhood of p_i, and with it
    points of the arcs at p_i. So it is singular on C′, or has dim R = 2, or dim R = 1 and κ = 0. ∎
