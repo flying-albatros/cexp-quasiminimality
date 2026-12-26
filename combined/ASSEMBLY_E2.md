@@ -311,7 +311,12 @@ only if every component of C is bad. A component is bad only through one of thes
      Z_LS₂β under (D-free) (`PRODUCTS_SURFACE.md` §4d, Lemmas UF and RK). At irrational ξ₀,
      segments along rational approximations give cases (α) and (β) (Proposition Z_LS₂ι, under
      (Seg), (ν₁), (D-free⁺) in case (α)). Left: these conditions failing.
-4. **Coincidence values in B** that are attained but exceptional (Proposition BR).
+4. **Coincidence values in B** that are attained but exceptional (Proposition BR). *Since
+   then:* for s = 1 only fibres over w* that are non-reduced along every component, and there
+   Proposition LSᵢ (`PRODUCTS_SURFACE.md` §4) gives the chart when h_F is non-constant and (ν⁺)
+   holds; h_F constant forces F into a coset (of a 1-dimensional subtorus, for n = 4). For s = 2
+   only positive-dimensional fibres of χ in W are left. Reduced components with h_F
+   non-constant are covered by Corollary GG without Gallinaro (Remark GG₁).
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
    contacts at the last level.
 6. **(M)** non-curvilinear non-reduced components whose weighted initial systems have no simple
@@ -345,7 +350,7 @@ over a curve in ℙ³. Several items of §3 shrink.
 | 1. degenerate contacts (type N) | unchanged |
 | 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions |
 | 3. omitted rational coincidences | (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
-| 4. coincidence values in B | unchanged |
+| 4. coincidence values in B | for s = 1 only non-reduced fibres with h_F constant, where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing there (Proposition LSᵢ, Remark GG₁); for s = 2 positive-dimensional fibres of χ |
 | 5. (T) | unchanged |
 | 6. (M) | non-curvilinear components at any weight α ∈ (0, 1) with a simple initial root: Propositions UO and NP (for every n); weight 0 and the curvilinear items unchanged |
 | 7. D2 | r = 1 is always existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and has infinitely many points if e^{−b₀} ∈ W′ (Proposition D2₀⁺), up to its degenerate cases. Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. And not every component can be of this kind (Lemma G4) |

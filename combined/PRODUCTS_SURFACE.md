@@ -1918,6 +1918,32 @@ Then:
     K = 10², …, 10³⁰. The X-equations hold to 7·10⁻⁷¹, e^y lies on W to 2·10⁻⁷⁰, and
     log(|ũ|K) = −2.1946 = log(|c₁′|/2π), where ũ := u′γ′ is the normalised coordinate.
 
+**Attained but exceptional coincidence values (Proposition LSᵢ).** When w* is attained, Corollary
+GG applies at a component F of χ^{−1}(w*) on which χ is a submersion somewhere, and for s = 1 it
+needs no more than h_F non-constant (Remark GG₁ of `BOUNDARY_EAC.md`). What is left of the
+exceptional set B is a fibre that is non-reduced along every component. There the chart is
+Theorem LS₂(α) with an interior curve in place of D.
+
+> **Proposition LSᵢ (non-reduced fibres of the coincidence character) [P].** Assume the setting of
+> §3 with w* attained, and let F be a component of χ^{−1}(w*) along which χ − w* vanishes to order
+> k ≥ 2. Near a generic point of F take coordinates (t, γ) on W with F = {t = 0}, so that
+> χ = w*(1 + κ(γ)t^k + O(t^{k+1})) with κ ≢ 0, and put h_F(γ) := L₂′·log s(0, γ) on F̃. Suppose
+> h_F is non-constant and (ν) holds on the chart family. Then X × W has infinitely many
+> exponential points, with e^y tending to a point of F and |t| ≍ K^{−1/k}.
+
+*Proof.* This is Theorem LS₂(α) with u := t and v_ρ := 0. On the coincidence branch,
+q·Z + c_M = log(χ/w*) = κt^k + O(t^{k+1}), and L₂′·Z = 2πiL₂′·δ + h_F(γ) + O(t), with no λL
+term. So steps 1 and 2 of Theorem LS₂ apply, case (α). Their Kronecker condition holds by the
+trichotomy of Remark GG₁, since h_F is non-constant. ∎
+
+* Under (ν⁺) instead of (ν), Theorem LS₂⁺ and Proposition UD apply in the same way.
+* h_F constant is the interior form of Lemma HD(a): L₂′ ∈ ℂR_F for the lattice R_F of characters
+  constant on F, of rank at least 3. For n = 4 that forces F to be a coset of a 1-dimensional
+  subtorus.
+* For s = 2 the limit system is h(γ) = 0 at a point coincidence P. If P is an isolated zero of
+  h, multivariable Rouché counts it with its local degree, as in Corollary KS₂, whether or not χ
+  is étale there. So only positive-dimensional fibres of χ inside W remain exceptional.
+
 **Case (γ): no solutions over compact parts of D.** Suppose G ⊆ ℝa is contained in a real line
 and L₂′·v_ρ ≠ 0. This happens for example when C is defined over ℝ and L is real, and for every
 s = 1 coincidence when n = 3.
