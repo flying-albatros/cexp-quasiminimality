@@ -414,8 +414,9 @@ contradicting j ∈ J. ∎
    products with a curve:* `DENSITY_CURVE.md`, Theorem PCZ. This covers the LS, LS_S and E⁺
    points and the aligned resonances they produce.
 
-At a K-generic parameter, (N) transfers from the generic fibre. So **in route A, density at a non-degenerate chart now fails only for aligned resonances
-(item 1)**, and for non-product face charts, where existence itself is not yet written.
+At a K-generic parameter, (N) transfers from the generic fibre. So **in route A, density at a
+non-degenerate chart now fails only for aligned resonances (item 1)**, and for non-product face
+charts, where existence itself is not yet written.
 
 *Update (`CURVE_FIBRES.md` §7a) [P].* The K-adic Kronecker charts of non-products at real
 directions (Theorem GKK: points y = 2πip + a·log K + log t with ℓ·a = 0) are non-degenerate

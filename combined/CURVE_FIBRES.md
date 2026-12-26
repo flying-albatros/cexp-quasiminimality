@@ -118,8 +118,8 @@ the ROADMAP's chart-completeness list.
 * **Not claimed.** Density where (OP3) or (Q) fails, at the charts of LS_V′ (iii)/(iv), and at
   E⁺-type charts whose edge polynomial has only multiple roots; the degenerate leftovers of
   (R°); V failing (TR°) for every admissible system, or in case (NF) (§7f); Rouché charts and
-  multiple roots for V failing (CI′) (§7g); density at initial components of multiplicity ≥ 2. Nothing here is machine-checked, and it needs an
-  independent check.
+  multiple roots for V failing (CI′) (§7g); density at initial components of multiplicity ≥ 2.
+  Nothing here is machine-checked, and it needs an independent check.
 
 ---
 
@@ -212,8 +212,8 @@ replaces s = τ.
    * *X-equation.* Use Φ_d(ζ₀) = 0, ∇Φ_d(ζ₀) = (2πi)^{d−1}ℓ and D^kΦ_k′(Kζ₀) = O(K^{k′−k}). Then
      (Φ(y) − x)/(2πiK)^{d−1} = ℓ·Z + c + O((1 + |Z|)^d/K).
      Since ℓ·a = 0, ℓ·Z = 2πiℓ·δ + ℓ·log t. The a·log K term drops out.
-   * *Fibre equations.* By (i), c_{j,α}(Kζ₀ + Z) = K^{D_{j,α}}(c⁰_{j,α}(ζ₀) + O((1 + |Z|)^{D_{j,α}}/K)).
-     Hence
+   * *Fibre equations.* By (i),
+     c_{j,α}(Kζ₀ + Z) = K^{D_{j,α}}(c⁰_{j,α}(ζ₀) + O((1 + |Z|)^{D_{j,α}}/K)). Hence
      K^{−M_j(a)}G_j(y, K^a t) = L_j^{(a)}(ζ₀, t) + O(K^{−η}) + O((1 + |Z|)^D/K),
      where η > 0 is the least positive gap M_j(a) − D_{j,α} − ⟨a, α⟩, and D := max D_{j,α}.
    * Both hold uniformly for t in a compact neighbourhood of t₀ and |δ| ≤ r.
@@ -612,7 +612,8 @@ at irrational directions.
    * Let F ∈ ℂ[y, s^{±1}] vanish at every exponential point of V. Write
      F = Σ_β F_β(y)s^β, with D := deg_y F.
    * Along the parametrisation (ε, η̃, γ) ↦ (y, ε^{−a}T),
-     ε^D F = Σ_β ε^{−⟨a,β⟩}·ε^D F_β(ζ₀/ε + log(1/ε)a + η̃)·T^β = Σ_{r,b} ε^r(log ε)^b f_{r,b}(η̃, γ).
+     ε^D F = Σ_β ε^{−⟨a,β⟩}·ε^D F_β(ζ₀/ε + log(1/ε)a + η̃)·T^β
+           = Σ_{r,b} ε^r(log ε)^b f_{r,b}(η̃, γ).
    * The f_{r,b} are analytic on A × Γ° near the chart. The exponents r lie in finitely many
      translates −⟨a, β⟩ of a finitely generated monoid in ℝ_{≥0}, so only finitely many lie below
      any bound, and b is bounded for each r.
@@ -885,10 +886,10 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
   degenerate there (condition (b) fails), but the zero itself gives a chart.
 
 > **Theorem KZ (K-adic zero chart).** Let S = q·y, with m = 1, or with (c) and w* a simple root of
-> g, and suppose w* is constant on q^⊥. Let ξ₀ ∈ q^⊥ satisfy (TR) at ζ₀ = 2πiξ₀. Suppose f has a zero z ∈ 𝒞(𝕂) of order k ≥ 1
-> at the K-adic position a_z ∈ Trop(𝒞) ∩ q^⊥, reducing to t_z ∈ in_{a_z}(𝒞). Let λ be a local
-> coordinate on 𝒞 at z whose reduction is a local coordinate of in_{a_z}(𝒞) at t_z, and write
-> f = c_k(λ − λ_z)^k(1 + O(λ − λ_z)). Suppose that
+> g, and suppose w* is constant on q^⊥. Let ξ₀ ∈ q^⊥ satisfy (TR) at ζ₀ = 2πiξ₀. Suppose f has a
+> zero z ∈ 𝒞(𝕂) of order k ≥ 1 at the K-adic position a_z ∈ Trop(𝒞) ∩ q^⊥, reducing to
+> t_z ∈ in_{a_z}(𝒞). Let λ be a local coordinate on 𝒞 at z whose reduction is a local coordinate
+> of in_{a_z}(𝒞) at t_z, and write f = c_k(λ − λ_z)^k(1 + O(λ − λ_z)). Suppose that
 >
 >   ν(z) := val(c_k) < 1,
 >
@@ -907,8 +908,8 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
 2. **The fibre near z.**
    * By (TR)(iii), the K-adic initial system at a_z is transversal at t_z. So for y as above,
      the fibre V_y near the K-adic position of z is a graph t = t(y, λ) over λ.
-   * Its y-dependence enters only through the coefficients c_{j,α}(y) = K^D(c⁰_{j,α}(ζ₀) + O((1 + |Z|)/K)),
-     so ∂_y log t = O(1/K).
+   * Its y-dependence enters only through the coefficients
+     c_{j,α}(y) = K^D(c⁰_{j,α}(ζ₀) + O((1 + |Z|)/K)), so ∂_y log t = O(1/K).
    * Put f_y(λ) := t(y, λ)^q/e^{w*} − 1. Here s^q = t^q, since q·a_z = 0. Then
      |f_y − f| = O((log K)^C/K) near λ_z.
 3. **The zero persists, and the target value is reached.** Put ν := ν(z).
@@ -921,7 +922,8 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
        f_y(λ) = e^{σ} − 1 in that disc, with |λ(y, σ) − λ_z| = O(K^{ν−1}(log K)^C) and
        ∂_yλ = O(K^{ν−1}).
    * *k ≥ 2.* Put λ = λ_z + K^{(ν−1)/k}μ. Then K(f_y − e^σ + 1) = c̃_kμ^k − R + o(1), uniformly
-     for |μ| ≤ M, with c̃_k := K^{ν}c_k of size ≍ 1 and R := K(e^σ − 1 − (f_y − f)(λ_z)) = O((log K)^C).
+     for |μ| ≤ M, with c̃_k := K^{ν}c_k of size ≍ 1 and
+     R := K(e^σ − 1 − (f_y − f)(λ_z)) = O((log K)^C).
      * The remainder O(K^{−ν}|λ − λ_z|^{k+1}) is o(1/K) on this disc, because |λ − λ_z| → 0.
      * In step 4 use the joint map (μ, y′) ↦ (c̃_kμ^k − R + o(1), y′ − Θ′(y)) instead of a
        contraction in y′ alone. Its leading part has local degree k > 0 at each root of
@@ -938,8 +940,8 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
 
 *Remarks.*
 * **ν(z) = 0 and k = 1** is the case where t_z lies on a component of a crossing vertex on which
-  s^q is non-constant and the zero is simple, so this is Corollary VK(2). Theorem KZ extends it to zeros at non-transverse
-  positions, as long as f does not vary more slowly than 1/K there.
+  s^q is non-constant and the zero is simple, so this is Corollary VK(2). Theorem KZ extends it to
+  zeros at non-transverse positions, as long as f does not vary more slowly than 1/K there.
 * **Where the zeros are.** The zeros of f on the completion of 𝒞 number deg(s^q|𝒞). They avoid
   the interior of 𝒞 exactly when e^{w*} is an omitted value of s^q on 𝒞 over 𝕂, that is, when
   every solution of s^q = e^{w*} is a puncture. For products in (R) that is always the case.
@@ -2094,9 +2096,9 @@ the mechanism only, so n = 2.
 * In the annulus coordinate μ̂ := K^{1/4}(s₁ − 1) the limit equation ℓ·(2πiδ + log t) + c = 0
   fixes μ̂², and the two points are ±μ̂, with t = (1 + K^{−1/4}μ̂, ζ₂μ̂², ζ₂ζ₃μ̂²). So the predicted
   error is O(K^{−1/4}).
-* **Result.** For K₀ = 10², 10³, 10⁴, 10⁶, 10⁸ and the 27 lattice points of round(K₀ξ₀) + {−1, 0, 1}³,
-  Newton at 50 digits from each of the two predicted points converges, with relative residuals
-  ≤ 10⁻⁴⁰. The two sheets are distinct at every lattice point.
+* **Result.** For K₀ = 10², 10³, 10⁴, 10⁶, 10⁸ and the 27 lattice points of
+  round(K₀ξ₀) + {−1, 0, 1}³, Newton at 50 digits from each of the two predicted points converges,
+  with relative residuals ≤ 10⁻⁴⁰. The two sheets are distinct at every lattice point.
   * K^{1/4}·(maximal deviation) is 1.69, 1.15, 1.04, 1.014, 1.012, so the error is ≍ K^{−1/4}.
   * The 27 lattice points fall into 15 classes modulo w, and there are exactly 30 distinct
     points, two per class. Lattice points that differ by a multiple of w carry the same points.
@@ -2218,8 +2220,9 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
     used (§7g); (TR°) for an
     admissible system depending polynomially on α (the combinatorial type of the K-adic tropical
     variety is constant on a dense open set of parameters, and the lattice U, the dimension of
-    Γ_a along in_a(𝒞) and the non-vanishing of det A are constructible there); the non-vanishing conditions (S1), (NC), the A of LS_V, and ν < 1 with K-adic
-    simplicity; and (ND), a finite list of non-vanishing first-order coefficients.
+    Γ_a along in_a(𝒞) and the non-vanishing of det A are constructible there); the
+    non-vanishing conditions (S1), (NC), the A of LS_V, and ν < 1 with K-adic simplicity; and
+    (ND), a finite list of non-vanishing first-order coefficients.
   * So each holds at K-generic α as soon as it holds for one member of the family.
   * The choices of ξ₀ (irrational, or rational on q^⊥) and of the lattice rays are made after α
     is fixed, as in `GENERAL_V.md` §6.
