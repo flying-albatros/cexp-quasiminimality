@@ -25,6 +25,10 @@
       contacts, and by balancing one of them does when q(v₀) ≠ 0. It holds for rational r too.
       So for n = 4 an omitted rank-one coincidence off real type needs the log-scale charts only
       under a degeneracy (q-deg). `num/e2rho_check.py` checks it.
+    * *Since then:* **Lemma E₂X [P]**. When r vanishes on no ray, the cones with the sign
+      condition do not all have the same crossing line, so for n = 4 one of them is invertible.
+      So for n = 4 a real point off real type gives no E_m chart only if r vanishes on a ray and
+      (q-deg) holds.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -654,6 +658,55 @@ alone, up to the factor 1/(r·v). So it has opposite signs on the two sides of v
 * `num/e2rho_check.py` (§5) checks the second-order law at every cone of two such products, one
   with irrational r and one with an omitted rational coincidence. It also computes the points,
   and runs a control.
+* **q ≡ 0 in terms of C.** For n = 4 the real covector r kills T and its conjugate T̄, and
+  T ≠ T̄ off real type, so r^⊥ ⊗ ℂ = T + T̄. So q ≡ 0 iff [ξ₀] is a flex of ℙ(C), or the
+  osculating plane there is real.
+
+**When every cone with the sign condition is singular (Lemma E₂X).** By the criterion of Theorem
+E₂(b), for n = 4 this means ξ₀ ∈ span σ for every such σ. It cannot happen when r vanishes on no
+ray.
+
+> **Lemma E₂X (two crossing lines) [P].** Let W be a free surface and r ∈ ℝⁿ ∖ 0 with
+> r·v_ρ ≠ 0 for every ray ρ of Trop(W). Then the crossing lines span σ ∩ r^⊥ of the cones σ
+> with the sign condition (r·v₁)(r·v₂) < 0 are not all the same line.
+> * So for n = 4, at a smooth real point ξ₀ with R(ξ₀) = ℝr and r vanishing on no ray, some cone
+>   σ with the sign condition has ξ₀ ∉ span σ. Then L(ξ₀)V_σ is invertible, and for schön W
+>   Theorem E₂(b) gives exponential points, Zariski dense when Theorem Z_m applies. The same
+>   holds on a component (type (S′)), through Lemma E₂′.
+
+*Proof.*
+1. **A rational perturbation.** Take r′ ∈ ℚⁿ so close to r that r′·v_ρ has the sign of r·v_ρ for
+   every ray. Then r and r′ have the same cones with the sign condition. Trop(W) ∩ r′^⊥ consists
+   of 0 and one ray w_σ(r′) := (r′·v₁)v₂ − (r′·v₂)v₁ ∈ relint σ for each such cone σ.
+2. **A curve.** s^{r′} is a non-constant character on W, by freeness. So for generic c ∈ ℂ^× the
+   fibre W ∩ {s^{r′} = c} is a curve. Each component Γ has Trop(Γ) ⊆ Trop(W) ∩ r′^⊥, and Trop(Γ)
+   is a balanced 1-dimensional fan, with at least two rays.
+3. **Two opposite rays.** Suppose all crossing lines are one line ℝx.
+   * Each cone with the sign condition then contains x or −x in its relative interior. Distinct
+     maximal cones have disjoint relative interiors, so there are at most two such cones, σ₊ ∋ x
+     and σ₋ ∋ −x.
+   * So Trop(Γ) ⊆ ℝ₊w₊ ∪ ℝ₊w₋ with w_± := w_{σ±}(r′). Balancing with at least two rays makes w₊
+     and w₋ opposite, so w₊ ∈ span σ₊ ∩ span σ₋.
+4. **Different spans.** If span σ₊ ≠ span σ₋, their intersection is at most a line ℓ₀. Then
+   w₊(r′) ∈ ℓ₀ ∩ r′^⊥ is non-zero for every rational r′ near r, so ℓ₀ ⊆ r′^⊥ for an open set of
+   r′. That is impossible.
+5. **Equal spans.** Let span σ₊ = span σ₋ =: P. Then Trop(Γ) is the rational line
+   P ∩ r′^⊥ =: ℝw(r′).
+   * A character s^m with m·w(r′) = 0 has order 0 at every puncture of Γ, so it is constant on Γ.
+     Hence Γ is a coset of the 1-dimensional torus T_{w(r′)}.
+   * These curves sweep out W, so W is T_{w(r′)}-invariant.
+   * Two choices of r′ give independent w(r′) ∈ P. So W is invariant under the 2-dimensional
+     torus T_P, hence a coset of it, against freeness.
+6. **n = 4.** The criterion of Theorem E₂(b) says that L(ξ₀)V_σ is singular iff span σ ∩ r^⊥ is
+   the real kernel ℝξ₀. By steps 1–5 some cone with the sign condition has another crossing line.
+   ∎
+
+* For n = 4, item 2 of the `ASSEMBLY_E2.md` residue therefore needs r to vanish on a ray. Then
+  (q-deg) must hold, and every cone with the sign condition, if there is one, must have ξ₀ in
+  its span. There are at most two such cones, and they contain ±ξ₀ in their relative interiors.
+* With zero rays, a perturbation of r gives them signs. The cones next to them then cross r′^⊥
+  near ±v₀, so step 3 does not apply.
+* No numerical check: the argument is tropical.
 
 **What this leaves of the imaginary regime.**
 * Theorem E₂ needs only a smooth real point whose row space is not real. So the charts of §§3–4b
@@ -3298,7 +3351,8 @@ step and δ moves by ω̄ per step.
 *After Theorem E₂ (§2a)*, the imaginary regime needs charts other than E_m only in real type (T1)
 and in the rank-one case (T2). Of the items below, (S2a), (S2b) and (S2c) are therefore needed
 only at real points of those two kinds. The degenerate cases of Theorem E₂ are also left:
-* L(ξ₀)V_σ singular at every cone with the sign condition;
+* L(ξ₀)V_σ singular at every cone with the sign condition (*since then*, for n = 4 this needs
+  r to vanish on a ray, by Lemma E₂X);
 * ~~r vanishing on a ray~~ *since then (Lemma E₂ρ, §2a), for n = 4:* only under (q-deg). That is,
   r kills the second fundamental form at ξ₀, or every ray in r^⊥ next to a ray off r^⊥ is a null
   direction of q or lies on ℝξ₀. This also covers (T2), so for n = 4 the charts of §§3–4b

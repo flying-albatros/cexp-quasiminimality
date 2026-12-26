@@ -962,10 +962,11 @@ them.*
      (M), Proposition LSᵢ and Remark GG₁ for values in B.
    * *Since then [P]:* Lemma E₂ρ (`PRODUCTS_SURFACE.md` §2a, `num/e2rho_check.py`). At a ray where
      r vanishes, the second-order form q(v₀) := Im II_r(j(v₀), j(v₀)) of C at ξ₀ picks which
-     neighbouring cone gets E_m contacts, for rational r too. So for n = 4 a real point that is
-     not of real type is bad only through degenerate sign data: every cone with the sign
-     condition has ξ₀ in its span, and (q-deg) holds if r vanishes on a ray. Items 3 and 4 of
-     §3 then matter only in real type or inside that degenerate case.
+     neighbouring cone gets E_m contacts, for rational r too. Lemma E₂X: if r vanishes on no
+     ray, the cones with the sign condition have two crossing lines, so for n = 4 one of them is
+     invertible. So for n = 4 a real point that is not of real type is bad only if r vanishes on
+     a ray, (q-deg) holds, and the cones with the sign condition (at most two) have ξ₀ in their
+     span. Items 3 and 4 of §3 then matter only in real type or inside that degenerate case.
    * Unchanged for n = 4: degenerate contacts, (q-deg) and the singular sign-changing cones, (T),
      the curvilinear items of (M), the real-type items, and the lower cones of a log resolution.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the

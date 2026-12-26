@@ -306,9 +306,10 @@ only if every component of C is bad. A component is bad only through one of thes
    forces C′ + ℂv_ρ = C′, which is the setting of Theorem RO₂. For R′ = ℝr it happens at a
    sign-changing cone σ iff span σ ∩ r^⊥ ⊆ ker L′; for n = 4 that means ξ₀ ∈ span σ.
    *Since then:* for n = 4 a ray where r vanishes is bad only under (q-deg) (Lemma E₂ρ,
-   `PRODUCTS_SURFACE.md` §2a), for rational r too. So for n = 4 item 2 says: at every real point
-   not of real type, every cone with the sign condition has ξ₀ in its span, and (q-deg) holds
-   if r vanishes on a ray.
+   `PRODUCTS_SURFACE.md` §2a), for rational r too. And if r vanishes on no ray, the cones with
+   the sign condition have at least two crossing lines, so one of them is invertible (Lemma
+   E₂X). So for n = 4 item 2 says: at every real point not of real type, r vanishes on a ray,
+   (q-deg) holds, and every cone with the sign condition (at most two) has ξ₀ in its span.
 3. **Rational coincidences with omitted values.** *Since then:* for n = 4, at points that are not
    of real type (cases (α) and (β)), Lemma E₂ρ gives E_m charts with density unless (q-deg). So
    there the sub-items below matter only inside item 2; in real type (case (γ), s = 2) they stand.
@@ -370,7 +371,7 @@ over a curve in ℙ³. Several items of §3 shrink.
 | Item of §3 | For n = 4 |
 |---|---|
 | 1. degenerate contacts (type N) | unchanged |
-| 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions. A ray where r vanishes, r rational or not, is bad only under (q-deg) (Lemma E₂ρ). So a non-real-type real point is bad only if every cone with the sign condition has ξ₀ in its span, and (q-deg) holds when r vanishes on a ray |
+| 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions. A ray where r vanishes, r rational or not, is bad only under (q-deg) (Lemma E₂ρ). If r vanishes on no ray, some cone with the sign condition is invertible (Lemma E₂X). So a non-real-type real point is bad only if r vanishes on a ray, (q-deg) holds, and every cone with the sign condition (at most two) has ξ₀ in its span |
 | 3. omitted rational coincidences | Off real type (cases (α), (β)) Lemma E₂ρ gives E_m charts with density unless (q-deg), so what follows matters there only inside item 2. (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
 | 4. coincidence values in B | off real type only inside item 2 (Theorem E₂(b), Lemma E₂ρ); for s = 1 only non-reduced fibres with h_F constant, where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing there (Proposition LSᵢ, Remark GG₁); for s = 2 positive-dimensional fibres of χ |
 | 5. (T) | unchanged |
