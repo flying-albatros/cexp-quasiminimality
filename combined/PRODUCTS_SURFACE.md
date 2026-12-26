@@ -73,6 +73,8 @@
   modulo the real line; with Theorem W in the quotient it gives contacts for almost every linear
   position when that cone has no other real points. `num/e2c_check.py` checks one example of each,
   with a control.
+* **Assembly.** `ASSEMBLY_E2.md` assembles this note into Theorem M2_P, with a table of good
+  components and a residue. Its Corollary M2g gives density for almost every linear position of X.
 * **Density at the boundary charts (§4d) [P], new.** For surfaces a ray of sheets projects to a
   curve in W, which may lie in a coset. Lemma PL replaces the ray by a lattice plane of sheets: an
   o-minimal count shows that a polynomial vanishing at the points vanishes on an analytic surface
