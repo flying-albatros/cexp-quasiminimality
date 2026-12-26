@@ -8,6 +8,8 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
   surface of the fibre.
 * Part 3 (§6) treats omitted coincidence values when the fibre equations have equal degrees, so
   that the K-adic structure is that of a product with a moving fibre.
+* Part 4 (§7) transfers the charts at non-reduced real components, and records what transfers of
+  the case where (E) fails.
 
 **Status.**
 * **Lemma ZR_V [P], new (§2).** At a non-degenerate K-adic end chart (Theorem KGER) on a maximal
@@ -22,7 +24,7 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
   points, and Lemma ZR_V gives density.
   * It refines Lemma E₂ (general V) of `GENERAL_V.md` §5a. That lemma uses GER at the boundary of
     the limit fibre T₁(ξ₀), which needs a solution of GER's leading system. Where that system has
-    none, KGER's weights still give points; the example of §7 is of that kind.
+    none, KGER's weights still give points; the example of §8 is of that kind.
   * Lemmas E₂′ and TC carry over (Lemmas E₂′_V and TC_V).
 * **Corollary Mg_V [P], new (§4).** Suppose V satisfies (CI) with fibres of any dimension e, C_X is
   generically reduced of pure dimension n − e, and the fibre satisfies TRI* along the maximal cones
@@ -48,17 +50,25 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
   next-order term N₁′ acquires a coupling term: the first-order variation of the coincidence
   function along the family. A heuristic recasts all these charts as the e = 1 K-adic theory
   on the coincidence curve 𝒞 ∩ {s^q = w*(1 + ϖ/K)}, which suggests the route without (ED).
-* **Numerics** (§7).
+* **Numerics** (§8).
   * `num/e2v_check.py` checks Theorem E₂_V for n = 4, with R = ℝr and the sign condition, at an end
     where GER's leading system has no solution in the torus. There r is proportional to a rational
     vector. It also runs a control cone without the sign condition.
   * `num/cc_check.py` checks Theorem CC_ED on a corner chart where N₁′ vanishes identically, so that
     the product chart is absent at this order. The coupling alone carries the points, to K = 10³⁰,
     with the coupled prediction exact to 2·10⁻²⁸.
-* **Not here** (§8): omitted coincidence values at non-transverse crossings without (ED);
-  non-reduced real components; (E) failing (D2); components in rational hyperplanes (Lemma
-  ZR_V(4), and the rational real type of §5); density at the log-scale charts; the assembled
-  statement for non-products.
+* **Proposition E⁺₂_V, Corollaries Z⁺₂_V and KS₂_V [P], new (§7a, part 4).** Theorem E⁺₂,
+  Corollary Z⁺₂ and Corollary KS₂ transfer.
+  * The end of W at a corner becomes the K-adic end of the fibre, whose logarithmic drift lies
+    strictly below the steepest edge of the composite Newton polygon.
+  * Density uses the log-Puiseux approximants of Theorem Z_E⁺.
+  * In the blind case, transverse K-adic crossings of ker(∇S; ∇F₂) give cell charts with no
+    condition at all.
+  * §7b records what transfers of D2: the structure lemma at the level of the limit fibre, but
+    not the charts.
+* **Not here** (§9): omitted coincidence values at non-transverse crossings without (ED); the D2
+  charts for non-products; components in rational hyperplanes (Lemma ZR_V(4), and the rational
+  real type of §5); density at the log-scale charts; the assembled statement for non-products.
 * Nothing here is machine-checked, and it needs an independent check.
 
 ---
@@ -239,7 +249,7 @@ e = 2 that is not a product. The product half of M2 is `ASSEMBLY_E2.md`.
   * There the fibre zero is a transversal zero, at ζ = 2πiξ₀, of GER's leading system. That is a
     point of the boundary of the limit fibre T₁(ξ₀) over σ, and the weight is v = 0.
   * When the fibre coefficients have different y-degrees, GER's leading system can have no
-    solution at an end where exponential points exist (`FIBRE_FAN.md` §2). The example of §7 is
+    solution at an end where exponential points exist (`FIBRE_FAN.md` §2). The example of §8 is
     of that kind.
 * The right objects are the fan Σ and Theorem KGER, applied at the perturbed contact rather than
   at 2πiξ₀. At that contact the exponential scale sees only Σ, whatever T₁(ξ₀) is.
@@ -501,14 +511,14 @@ index of G(ℤⁿ) in ℤ².
     changes of q on the 2-cones of Trop(W) (Lemma Q of `PRODUCTS_SURFACE.md`), so Theorem E₂(b) is
     blind exactly there. For a non-product, Lemma Q concerns the limit fibre, while Theorem
     E₂_V(b) uses Σ. So Theorem E₂_V(b) can apply with r = q rational whatever the coincidence
-    value does. The example of §7 is of that kind: r ∝ (0, 3, 10, −20).
+    value does. The example of §8 is of that kind: r ∝ (0, 3, 10, −20).
 * **When all crossings are at 0.** If T is the fan Trop(T₁(ξ₀)), for instance when all
   coefficients of each G_j have the same y-degree, then m = m₀ and the only crossing is a = 0. The
   problem at ξ₀ is then the product problem with W := T₁(ξ₀), a surface that moves with ξ₀.
   * If the coincidence value is attained (and non-exceptional), the last row applies.
   * If it is omitted, one needs the log-scale charts of `PRODUCTS_SURFACE.md` §§4–4b with the
     next-order fibre terms added: the e = 2 form of Theorem LS_V. Under (ED) this is Theorem
-    CC_ED (§6). Without (ED) it is open (§8).
+    CC_ED (§6). Without (ED) it is open (§9).
   * For a non-product, both w*(ξ) and T₁(ξ) move with ξ. So an omission along an open set of
     real points is a closed condition on the data. For a product it means that w* is rigid.
 * **Rational real type.** If C′ lies in a rational hyperplane q^⊥, then q lies in the row space of
@@ -587,7 +597,7 @@ parameters. Replace W by the fibre W(ζ₀ + Z/K, 1/K) through the point.
 5. **Lemmas B, C, P, Q and Theorem GC** concern W and the characters alone. ∎
 
 *Remarks.*
-* **The coupling matters.** (ν_V) and (ν) are independent. `num/cc_check.py` (§7) has a
+* **The coupling matters.** (ν_V) and (ν) are independent. `num/cc_check.py` (§8) has a
   corner chart where N₁′ vanishes identically along the chart family, so (ν) fails and the
   product's corner chart is absent at this order. The y-dependence of the omitted value alone
   carries the chart, with |u₁| ≍ log K/K.
@@ -613,7 +623,127 @@ parameters. Replace W by the fibre W(ζ₀ + Z/K, 1/K) through the point.
   modification of T(ζ₀) along s^q − w*. Making this precise, with ϖ varying like a power of log K,
   is the natural route to omitted coincidences without (ED).
 
-## 7. Numerical checks (`num/e2v_check.py`, `num/cc_check.py`)
+## 7. Non-reduced real components and (E) failing
+
+### 7a. Multiple real factors at a corner (Proposition E⁺₂_V, Corollaries Z⁺₂_V, KS₂_V)
+
+The setting is that of `PRODUCTS_SURFACE.md` §2c: (E⁺₂1) holds for X, so F₁ = S^mT with m ≥ 2,
+F₂ real, and C′ a real component of Z(S, F₂) along which C is curvilinear of multiplicity m. The
+sets 𝒰_σ, the vectors β(ξ̂) and v_*(ξ̂), the composite coefficients c̃_{j,a}, the steepest edge θ*
+and the edge polynomial E_ξ̂ are defined there, from X and σ alone.
+
+> **Proposition E⁺₂_V [P].** Let σ = cone(v₁, v₂) be unimodular. Assume (E⁺₂1), θ* > 0, and, for
+> ξ̂ in a non-empty open subset 𝒪 ⊆ 𝒰_σ symmetric under ξ̂ ↦ −ξ̂, (TRI*) along σ at ζ̂ := 2πiξ̂:
+> the K-adic end system L̂(ζ̂, ·) of Theorem KGER along σ has a non-degenerate zero τ̂₀(ξ̂),
+> continuous in ξ̂. Then the conclusion of Theorem E⁺₂ holds for V: infinitely many exponential
+> points, with e^y tending to the end along σ and Im t ≍ K^{θ*}β(ξ̂), one over every lattice point
+> of an open cone, up to Vℤ².
+
+*Proof.* This is the proof of Theorem E⁺₂, with the regular end of W replaced by the end of the
+fibre along σ, as Proposition E⁺_V (`CURVE_FIBRES.md` §7) did for Theorem E⁺. Three points need
+checking.
+1. **The end of the fibre.** Write s = u^Vτ^E and τ = K^{v}τ̂. On the E⁺ scale, y = Kζ̂ + O(K^{θ*})
+   and |u| ≤ e^{−cK^{θ*}}. So the normalised fibre equations are
+   L̂(ζ̂, τ̂) + O(K^{−η} + K^{θ*−1} + e^{−cK^{θ*}}K^C), with τ̂ near τ̂₀(ξ̂).
+   * The points are y = 2πi(p + Vt) + α with α := E(v·log K + log τ̂) = O(log K), in place of
+     log h(u).
+   * So α grows like log K instead of being bounded.
+2. **The steepest edge does not see α.** In f_i(z) = (2πi)^{−d_i}(Φ_i(2πiz + α) − x_i), the
+   α-dependent part of B_{i,j} is Σ_{l≥1}(1/l!)D^lΦ_{i,d_i−j+l}[α^l].
+   * *In f₁.* Let o(j′) be the order of vanishing at λ = 0 of Φ_{1,d₁−j′} along the leading curve.
+     That curve crosses C′ transversally, so o(j′) is the order along C′ of Φ_{1,d₁−j′}|_{Z(F₂)}.
+     The l-th α-term of B_{1,j} contributes only at points (j, a) with a ≥ o(j − l) − l. As in
+     Proposition E⁺_V, such a point has slope 1 − j/(m − a) strictly below that of
+     (j − l, o(j − l)) when o(j − l) < m − (j − l), and slope ≤ 0 otherwise.
+   * *Through the curve.* The α-terms of f₂, and all other corrections to the curve
+     μ = μ_ξ(λ), carry at least one power of ε each. They enter φ_ξ through D^iF₁[…] = O(λ^{m−i})
+     at points (j, a) with j ≥ i and a ≥ m − i, of slope ≤ 1 − j/i ≤ 0. They also enter through
+     D^iB_{1,j′}[…] at points that move from (j′, o(j′)) by at least i in j and at most i in a,
+     which the first item compares.
+   * So every α-term and every curve correction lies strictly below the steepest edge, or at slope
+     ≤ 0. The edge polynomial E_ξ̂ is that of Theorem E⁺₂, and these terms contribute
+     O(K^{−η}(log K)^C) on its scale.
+3. **Symmetry and Rouché.**
+   * c⁰_{j,α}(−ζ) = (−1)^{D_{j,α}}c⁰_{j,α}(ζ) gives L̂(−ζ̂, τ̂) = ±L̂(ζ̂, e^{−iπv}τ̂) equation by
+     equation. So (TRI*) at −ζ̂ follows from (TRI*) at ζ̂. Step 2 of Theorem E⁺₂ may therefore use
+     ξ̂ or −ξ̂ to get a root with Im ω > 0.
+   * Rouché in (ω, τ̂) applies to the joint system. Its limit (E_ξ̂(ω), L̂(ζ̂, τ̂)) is block
+     diagonal with the isolated zero (ω₀, τ̂₀). Steps 1, 3–5 of Theorem E⁺₂ are unchanged. ∎
+
+> **Corollary Z⁺₂_V (density) [P].** Assume Proposition E⁺₂_V with X irreducible, ω₀ a simple root
+> of E_ξ̂₀, and (NT): no non-zero w ∈ ℤv₁ + ℤv₂ has ∂_wF₂ ≡ 0 on C′. Then the exponential points
+> of V are Zariski dense in V.
+
+*Proof.* This is the proof of Corollary Z⁺₂ with the approximants of Theorem Z_E⁺
+(`CURVE_FIBRES.md` §7i).
+* **Approximants.** Delete the u-terms of the fibre equations. Treat ℓ := log K as an independent
+  variable, so that the normalised system in (ω, τ̂) is holomorphic in (ζ̂, w), where w is a
+  finite list of monomials K^{−r}ℓ^b (r > 0). Its zero at w = 0 is non-degenerate, being simple
+  in ω and non-degenerate in τ̂.
+  * The implicit function theorem gives approximants y°(p), holomorphic on a complex neighbourhood
+    of the lattice points of the cone, with y°(p + Vm) = y°(p).
+  * The exponential points are within e^{−cK^{θ*}} of them, as in step 3 of Theorem Z_E⁺.
+* **The end of V.** As in step 1 of Theorem Z_E⁺, V near the end is a graph over (y, u) with
+  u ∈ ℂ², and a polynomial G vanishing at the exponential points expands as Σ_j u^jĜ_j(y) with
+  j ∈ ℤ².
+* **The vertex.** The selection of a single vertex j₀ of the Newton polyhedron in the direction
+  β(ξ̂), using (NT), is that of Corollary Z⁺₂. It depends only on F₂ and σ.
+* **Along rays.** Steps 5–6 of Theorem Z_E⁺ apply to Ĝ_{j₀}∘y°: on each lattice ray it is 𝔪^D times
+  a convergent series in 𝔪^{−1/N} with coefficients polynomial in log 𝔪. So it is not
+  exponentially small unless it vanishes, and the half-lines are dense in an open cone. The
+  immersion step of Corollary Z⁺₂ then forces Ĝ_{j₀} ≡ 0 on X, a contradiction. ∎
+
+> **Corollary KS₂_V (the blind case) [P].** Assume (E⁺₂1) and condition (c) for Φ₁, and let ξ₀,
+> L := (∇S(ξ₀); ∇F₂(ξ₀)) (a real 2 × n matrix), g and a root w₀ of g be as in Corollary KS₂.
+> Assume (TR) at ζ₀ = 2πiξ₀, and let T(ζ₀) be the K-adic tropical surface.
+> * (1) If ker L crosses T(ζ₀) transversally, every lattice point near Kξ₀ carries an exponential
+>   point. No Gallinaro theorem, (E) or (F) is needed.
+> * (2) At any crossing a (a ∈ T(ζ₀), La = 0), for instance a = 0 when T₁(ξ₀) ≠ ∅, suppose (E)
+>   holds for L on a 2-dimensional component of in_a(𝒞), and (F) holds or the coincidence value
+>   attached to c = (−w₀, Φ_{2,d₂−1}(ξ₀)) is outside B. Then V has infinitely many exponential
+>   points [conditional on Gallinaro's Theorem 8.8].
+>
+> Density holds at simple roots w₀ under (I) at ξ₀, by Corollary Z_KS₂ with the normalisation of
+> Theorem ZI_KK.
+
+*Proof.* Put Z := 2πiδ + a·log K + log t. Since La = 0, L·Z = 2πiLδ + L·log t, and the expansion
+of Corollary KS₂ holds with an error O((log K)^C/K). So the limit system is
+g(ℓ₁·log t + 2πiℓ₁·δ) = 0, ℓ₂·log t + 2πiℓ₂·δ + c₂ = 0, on in_a(𝒞).
+* (1) On a T_U-orbit O at a transverse crossing, L·log t takes every value in ℂ², because L|_{U⊗ℂ}
+  is invertible. So for every δ the limit system has the non-degenerate zero
+  L·log t = (w₀, −c₂) − 2πiLδ on O, uniformly for bounded δ. Then argue as in Corollary EK_e(1).
+* (2) is Corollary KS₂ with W replaced by in_a(𝒞), through Theorem GKK_e and Theorem BG, as in
+  Corollary GG_K.
+* *Density.* Steps 1–4 of Corollary Z_KS₂ apply with y = ζ₀/ε + log(1/ε)·a + η̃, as in Theorem
+  ZI_KK. ∎
+
+* **Lemma Q is no obstruction here.** For a non-product the cone of Proposition E⁺₂_V need not be
+  a cone of the limit fibre's fan. And the blind case gets cell charts at every transverse
+  crossing.
+* **m = 2.** By Lemma E⁺₂(d), which concerns X alone, every curvilinear real component of
+  multiplicity 2 falls under Proposition E⁺₂_V (θ* > 0) or Corollary KS₂_V (θ* ≤ 0).
+* **No numerical check** is attached to §7a. Its ingredients are checked separately:
+  `num/e2plus_check.py` for the product case, and `num/kger_check.py` for the K-adic end.
+
+### 7b. (E) failing (D2)
+
+For a product, (E) fails at a real point when W is fibred by curves in cosets of a rational
+subtorus T_R with R ⊆ ker L (Lemma EF). For a non-product, (E) is a condition on in_a(𝒞) at each
+crossing a, and it matters only at non-transverse crossings: the cell charts do not use it.
+* **What transfers.** Suppose all crossings are at a = 0, for instance under (ED), and (E) fails
+  on T₁(ξ) for ξ in an open subset of the real points of a real-type component C′.
+  * Lemma D2 (`PRODUCTS_SURFACE.md` §2d) applies to the surfaces W_ξ := T₁(ξ) for each ξ. Its
+    proof uses Lemma EF on each W_ξ, Baire over the countably many rational R, and the cone C′.
+  * It gives one rational R with W_ξ fibred by free curves in T_R-cosets, and C′ + R_ℂ = C′.
+* **What does not.** The charts of the product case need the whole fibre to have the same
+  structure, not only its leading part:
+  * Proposition D2_B needs case B for X and the T_R-fibration of every fibre;
+  * Theorem RO₂ works at the boundary curve of W along a ray v ∈ R, at contacts 2πiξ₀ + ηv.
+  * For a non-product the boundary curve moves with the contact. The natural statement is RO₂
+    through Theorem FK_V, with the K-adic boundary variety at 2πiξ₀ + ηv in place of D_ρ and η as
+    an unknown. It is not written out.
+
+## 8. Numerical checks (`num/e2v_check.py`, `num/cc_check.py`)
 
 **The example** (n = 4, e = 2).
 * X = {Φ₁ = x₁, Φ₂ = x₂}, with Φ_i = F_i + l_i·y, where:
@@ -677,7 +807,7 @@ parameters. Replace W by the fibre W(ζ₀ + Z/K, 1/K) through the point.
   finds points with Re L₁/log K = −1.68, −1.76, −1.81, −1.85 at K = 10⁶, 10¹⁰, 10¹⁵, 10²⁰: a
   different chart, about which nothing is claimed.
 
-## 8. What is left for step 5
+## 9. What is left for step 5
 
 * **Smooth real points** (after §5). Missing:
   * crossings when (i), (ii) or (i₀) of Lemma X₂ fail, or when m = m₀ and 0 is the only crossing;
@@ -687,8 +817,10 @@ parameters. Replace W by the fibre W(ζ₀ + Z/K, 1/K) through the point.
     coincidence curve. This is the e = 2 form of Theorems LS_V, KZ and R of `CURVE_FIBRES.md`;
   * density at the log-scale charts (as for products, where it is open for s = 1 with a rank-one
     rational kernel), and on components in rational hyperplanes.
-* **Non-reduced real components.** Theorems E⁺₂ and KS₂ with Σ, as Proposition E⁺_V did for e = 1.
-* **D2 for non-products.** (E) failing on every initial degeneration.
+* **Non-reduced real components** (after §7a): non-curvilinear components, and the cases the
+  product theory leaves open (`ASSEMBLY_E2.md` §3, item 6).
+* **D2 for non-products** (§7b): Proposition D2_B and Theorem RO₂ with a moving fibre, the latter
+  through Theorem FK_V.
 * **The aligned resonance of Lemma ZR_V(4).** This needs a non-product Theorem Z_m
   (`FIBRE_FAN.md` §6).
 * **Assembly.** A Theorem M2_V with a table of good components, as `ASSEMBLY_E2.md` has for
