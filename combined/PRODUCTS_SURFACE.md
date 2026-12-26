@@ -275,7 +275,8 @@ point is that e^{y_R} along a lifted ray is e^{γ₀𝔪} times a tame factor, a
 * **What it does not cover.** Ramified points in (U), where τ has fractional powers of 𝔪 and
   the phases need Weyl equidistribution; and the hypotheses of Theorem Z_m in (ii). Rays of type
   (a) or (b) with Re γ₀ = 0, first left open, are (iii): the vertex argument in u reduces them to
-  steps 5–6.
+  steps 5–6. *Since then:* ramified points are Proposition Z_CYL′ below, for (i) and (iii); no
+  equidistribution is needed.
 * **Why the rational case works.** A rational slope c₀ makes the T_R-phase periodic on the
   lattice. Absorbing it into a rational ray direction ω̂ turns the oscillating ray curve into a
   tame one. Ax's theorem on the lifted curve then uses freeness of X and of W′, in the form of
@@ -291,6 +292,62 @@ point is that e^{y_R} along a lifted ray is e^{γ₀𝔪} times a tame factor, a
   * *Control (d = 0).* X lies in the rational plane y₃ = (y₁ + y₂)/2, and every exponential point
     satisfies s₃² = s₁s₂ (to 5·10⁻¹²⁰). The ray rank is then 13, one less than the 14 of random
     points of X × W.
+
+*Since then (Proposition Z_CYL′): ramified branches.* Without (U) the branch picks up terms of
+intermediate size, such as 𝔪^{1/2}. Their real parts separate the k by growth, as γ₀ does, only
+more slowly. Their imaginary parts are slow phases, and in the rational case they are unfolded on
+windows of Lemma UF (§4d).
+
+> **Proposition Z_CYL′ (ramified branches) [P].** In the setting of Proposition Z_CYL, drop (U).
+> Suppose that along 𝒞′ the branch of X has the form
+>   y_n = γ₀𝔪 + P(𝔪) + τ(𝔪),  P(𝔪) = Σ_{j=1}^m γ_j𝔪^{a_j}(log 𝔪)^{b_j},
+> with 0 < a_j < 1, or a_j = 0 and b_j > 1, and with τ of the kind in step 3 of Proposition Z_CYL
+> (complex powers of 𝔪 and of log 𝔪 times convergent series). Then (i) and (iii) of Proposition
+> Z_CYL hold.
+> * For a ray of type (c1), the Newton–Puiseux theorem gives this form, with b_j = 0 and a_j in
+>   (1/N)ℤ.
+
+*Proof.* The scales 𝔪^{a_j}(log 𝔪)^{b_j} grow faster than log 𝔪 and slower than 𝔪, and their
+derivatives tend to 0. Steps 1–3 of Proposition Z_CYL go through, with A_k(𝔪)e^{kP(𝔪)} in place
+of A_k(𝔪).
+1. **Re γ₀ ≠ 0.** |P| = o(𝔪), so the extreme k dominates by a factor e^{|Re γ₀|𝔪 − o(𝔪)}, and
+   step 4 applies.
+2. **Re γ₀ = 0, Re P ≢ 0.** Let ϱ be the largest scale among the j with Re γ_j ≠ 0, so that
+   Re P = σϱ(1 + o(1)) with σ ≠ 0. The extreme k (the largest if σ > 0) dominates the others by
+   e^{|σ|ϱ(1+o(1))}, which grows faster than every power of 𝔪.
+   * So |A_k| ≤ 𝔪^C e^{−|σ|ϱ/2} at the integers of (G2), and Lemma AP gives A_k ≡ 0.
+   * Inducting on the number of k, every G_k ∈ I(X × W′), so G ∈ I(X × W).
+3. **Re γ₀ = 0, Re P ≡ 0, c₀ := γ₀/2πi irrational.** Then P = iθ with θ real and θ′ → 0. The
+   factors e^{ikθ} are slow phases, and step 5 applies as it stands.
+4. **Re γ₀ = 0, Re P ≡ 0, c₀ rational.** On a residue class 𝔪 ≡ 𝔪₀ (mod b), as in step 6,
+   H(𝔪) := Σ_k A_k(𝔪)ζ^ke^{ikθ(𝔪)} vanishes at the integers of (G2). H is G along the curve
+   𝒟̃ := {(y(𝔪), s′(𝔪), ζe^{iθ(𝔪)+τ(𝔪)})}.
+   * **Windows.** Let w(𝔪₀) := 1/max(1, sup_{[𝔪₀, 2𝔪₀]} |θ′|), so w(𝔪₀) → ∞ and w(𝔪₀) ≤ 𝔪₀
+     for large 𝔪₀. On [𝔪₀, 𝔪₀ + w(𝔪₀)], θ moves by at most 1, and the slow phases 𝔪^{i Im a}
+     of τ by o(1). The window holds about w(𝔪₀)/b integers of the class.
+   * With e^{iθ} and the slow phases unfolded as parameters, the windows form a definable family:
+     θ is a finite sum of real powers and logarithms, and the rest is as in Lemma RR_K. By Lemma
+     UF, H vanishes on every large window, hence on the half-line, and G vanishes on 𝒟̃.
+   * On 𝒟̃, y_n − log s_n = γ₀𝔪 + iθ + τ − (log ζ + iθ + τ) = 2πic₀𝔪 − log ζ. So 𝒟̃ is a ray
+     curve with the rational direction ω̂ = (ω′, c₀), as in step 6. The (ND) argument there uses
+     only this and Ax's theorem on the lifted curve 𝒟_X, so it applies verbatim, and
+     G ∈ I(X × W).
+5. **(iii).** As step 8 of Proposition Z_CYL, with the case distinction of steps 2–4 for the
+   leading coefficients c_k(y(𝔪))e^{kP}e^{kτ}e^{2πikc₀𝔪}. ∎
+
+*Remarks.*
+* **What is still not covered.** (ii) at a ramified point. There e_n is tangent to C_X, so
+  L(ζ)e_n = 0, and the contact at cone(v_P, ∓e_n) is a degenerate E_m contact. Also branches
+  without the form above, which could occur along rays of type (c2), where y′ − 𝔪ζ′ carries log 𝔪.
+* **Numerics** (`num/zcyl2_check.py`, output `num/zcyl2_check.out`).
+  * *The example.* X′ and W′ as in `num/zcyl_check.py`, and the lift y₃² = i(y₂ + c₃). So X → X′
+    is 2 : 1, and over the direction of the ray the cone of X has the double point y₃² = 0.
+  * *The ray.* On the type (c1) ray, y₃ = i√(2π𝔪) + O(𝔪^{−1/2}) (√𝔪 times the error converges, to
+    0.1753). So γ₀ = 0, P = i√(2π𝔪) is purely imaginary, |s₃| → 1, and arg s₃/√(2π𝔪) → 1. This
+    is the case of step 4, with windows of length about √𝔪.
+  * *Rank test.* At 120 digits, the 28 monomials of degree ≤ 2 in (y, s) have rank 19 at 60 points
+    of this one ray (𝔪 = 10, 12, …, 128), as at random points of X × W. The cut on the ray is
+    1.4·10⁻²⁹ | 3.1·10⁻¹²¹.
 
 > **Lemma EF (when (E) fails).** Let ξ₀ be a smooth real point of C, and suppose (E) fails for
 > L := L(ξ₀) on W, that is, L∘dlog has rank ≤ 1 on W. Then W is fibred by curves lying in cosets
@@ -2165,6 +2222,7 @@ contains an interval, and G∘Γ_c is real-analytic on I_c. ∎
     and (K₀, φ) ∈ [K₁, ∞) × S¹.
   * This family is definable, since sin and cos are evaluated only on [−C, C]. The windows of Γ
     are its members with φ = e^{iψ(K₀)}.
+  * Finitely many phases ψ₁, …, ψ_m are unfolded in the same way, with φ ∈ (S¹)^m.
 * **Corollary UF (rays) [P].** Let Γ be the ray curve of a ray p₁ + 𝔪ω, with K = N𝔪, holomorphic
   in 𝔪 on a sector and of the form above. If G vanishes at its exponential points at all large
   integers 𝔪, then G vanishes on Γ.
