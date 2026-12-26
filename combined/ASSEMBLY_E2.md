@@ -410,10 +410,10 @@ be a component of C along which C is generically reduced; otherwise it is of typ
 * **C′ real, with only isolated real points.** These are singular on C′. The branches there come
   in conjugate pairs, and the second bullet applies.
 
-So for n = 4, a component that is not real with smooth real points is bad only through closed
-conditions on its first- and second-order data at finitely many real directions, or through
-degenerate contacts (types N and M). Gallinaro's theorem is needed only at real components with
-s = 0.
+So for n = 4, every component except the real ones with smooth real points is bad only through
+closed conditions on its first- and second-order data at finitely many real directions, or
+through degenerate contacts (types N and M). Gallinaro's theorem is needed only at real
+components with s = 0, and not at those with an ordinary real cusp (Lemma E₂κ).
 
 > **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X free, W free, and C
 > generically reduced. Then the components of C are not all D2 components with r = 2. So if (E)
