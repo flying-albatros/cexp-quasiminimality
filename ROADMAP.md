@@ -51,6 +51,9 @@ an outside specialist.
     * Theorem E₂: off real type, pushing the direction off a real point gives an end chart, by
       Gordan's alternative and connectivity of Trop(W). Where r vanishes on a ray, Lemma E₂ρ
       decides at second order, for n = 4 and for rational r too;
+    * Lemma E₂χ (n = 4): in real type, where a real tangent plane crosses the relative interior
+      of a cone of Trop(W), contacts in the real-part regime give E_m charts, without
+      Gallinaro's theorem;
     * Theorem GC: in real type, a good corner always exists, so there is no D·D < 0 obstruction;
     * Theorem BC₂: two rational characters.
 
@@ -757,7 +760,7 @@ the case where X has real directions at infinity.
 | e = 0 (π₁ dominant) | [lit] Brownawell–Masser | [lit] Brownawell–Masser | [lit] Aslanyan–Kirby–Mantova, Thm 5.1 |
 | Products X × W, W a free curve | [P] Theorem E at a puncture (Lemma D(b), Corollary D′) | [P] Theorem PC, every degree (`PRODUCTS_CURVE.md`) | [P] Theorem PCZ (`DENSITY_CURVE.md`) |
 | Non-products with curve fibres (e = 1) | [P] Corollary E_V′ at every end-type component of C_X, under TRI and ¬(NF), in either regime (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7h); no schön condition (Theorem TR°) and no (CI) at non-degenerate charts (Theorem CI_K) | [P] at every density-good component of C_X (Theorem M1, `ASSEMBLY_E1.md`): end type with no irrationality condition (Lemma ZR_E), real type irrational (Corollary ZC), E⁺-type factors at simple edge roots (Theorem Z_E⁺), rational hyperplanes under (OP3) and (Q) (Corollary DR) |
-| Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro); in both regimes at every component of C_X without real points (Corollary W′) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro only when s = 0 (Remark GG₁ of `combined/BOUNDARY_EAC.md`) (`PRODUCTS_SURFACE.md`). At real points singular in C: Lemmas E₂′ and TC (§2b); at curvilinear non-reduced real components, Theorem E⁺₂ under one sign condition at a corner, or Corollary KS₂ in the blind case (Gallinaro) (§2c); with (E) failing and dim R ≥ 2, Proposition D2_B or Theorem RO₂ (§2d) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR); Corollaries Z⁺₂ and Z⁺⁺₂ at E⁺₂ and E⁺⁺₂ points (without the no-tie conditions for free X: Corollaries Z⁺₂′, Z⁺⁺₂′); Corollaries Z_KS₂ and Z_KS₂′ at KS₂ points; Proposition D2_B in its case, and Propositions Z_CYL and Z_CYL′ for r = 1; Theorem Z_BC₂ at the s = 2 boundary charts and Proposition Z_RO₂ at RO₂ points (`PRODUCTS_SURFACE.md` §4d). ~~Open at the s = 1 log-scale and corner points (LS₂, LS₂c) when the rational kernel has rank one.~~ At the s = 1 log-scale and corner points: rays at rational ξ₀ (Propositions Z_LS₂, Z_LS₂c, Z_LS₂β) and segments at irrational ξ₀ (Proposition Z_LS₂ι), under non-degeneracy conditions; open at the real corner charts at irrational ξ₀. Assembled: Theorem M2_P, and density for almost every linear position (Corollary M2g, `ASSEMBLY_E2.md`) |
+| Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro); in both regimes at every component of C_X without real points (Corollary W′) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro only when s = 0 (Remark GG₁ of `combined/BOUNDARY_EAC.md`) (`PRODUCTS_SURFACE.md`). At real points singular in C: Lemmas E₂′ and TC (§2b); at curvilinear non-reduced real components, Theorem E⁺₂ under one sign condition at a corner, or Corollary KS₂ in the blind case (Gallinaro) (§2c); with (E) failing and dim R ≥ 2, Proposition D2_B or Theorem RO₂ (§2d); for n = 4, at real components, E_m charts without Gallinaro where a real tangent plane crosses the relative interior of a cone of Trop(W) (Lemma E₂χ, §2g) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR); Corollaries Z⁺₂ and Z⁺⁺₂ at E⁺₂ and E⁺⁺₂ points (without the no-tie conditions for free X: Corollaries Z⁺₂′, Z⁺⁺₂′); Corollaries Z_KS₂ and Z_KS₂′ at KS₂ points; Proposition D2_B in its case, and Propositions Z_CYL and Z_CYL′ for r = 1; Theorem Z_BC₂ at the s = 2 boundary charts and Proposition Z_RO₂ at RO₂ points (`PRODUCTS_SURFACE.md` §4d). ~~Open at the s = 1 log-scale and corner points (LS₂, LS₂c) when the rational kernel has rank one.~~ At the s = 1 log-scale and corner points: rays at rational ξ₀ (Propositions Z_LS₂, Z_LS₂c, Z_LS₂β) and segments at irrational ξ₀ (Proposition Z_LS₂ι), under non-degeneracy conditions; open at the real corner charts at irrational ξ₀. Assembled: Theorem M2_P, and density for almost every linear position (Corollary M2g, `ASSEMBLY_E2.md`) |
 | Products, dim W ≥ 3 | [P] as for surfaces | [P] Corollary GG at smooth real points with (E), and with (F) or a non-exceptional coincidence (Gallinaro); end charts of type E₂ away from real type | [P] Z_m, ZI and ZR, as for surfaces |
 | Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces; in both regimes at every component of C_X without real points (Corollary W′) | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e), which exist away from 0 when the degree of T(ζ₀) exceeds that of the limit fibre (Lemma X₂); Corollary GG_K at the other crossings (Gallinaro); end charts reached from smooth real points with dim R ≤ 1 (Theorem E₂_V), and at real points singular in C (Lemmas E₂′_V and TC_V); assembled at smooth real points in Theorem PS_V; omitted coincidences for equal-degree fibre equations by Theorem CC_ED, the product log-scale charts with a coupled next-order term; curvilinear non-reduced real components by Proposition E⁺₂_V and Corollary KS₂_V (`SURFACE_FIBRES.md` §§3, 5, 6, 7) | [P] Theorems ZI_K and ZI_KK at irrational directions; Theorem ZI_FK at FK_V points under (I) or (ZR) (`FACE_KRONECKER.md` §6); at every non-degenerate end chart whose component lies in no rational hyperplane, with no irrationality condition (Lemma ZR_V); for almost every complex linear position, every e, under TRI* (Corollary Mg_V, `SURFACE_FIBRES.md` §§2, 4) |
 
@@ -981,17 +984,28 @@ them.*
      * Lemma E₂κ (`num/e2kappa_check.py`): a singular branch with a real tangent line, by its
        first Puiseux term off the tangent plane and the 2m-th roots of unity. It applies to real
        branches too, so real components with an ordinary real cusp also get E_m charts.
+   * *Since then [P]: real components* (`PRODUCTS_SURFACE.md` §2g, `num/e2chi_check.py`).
+     * Corollary W₅: the charts of §2f are local, so the non-real contacts of a real component
+       count too. Theorem W was needed only to produce a contact.
+     * Lemma E₂χ: where a real tangent plane T_ξC′_ℝ crosses the relative interior of a maximal
+       cone transversally, contacts leave the Kronecker cone near iξ, on one side of the
+       crossing (τ ≈ αs²). There L(ξ)V_σ is singular, which Lemma E₂ excluded.
+     * Such a real component gets E_m charts and density without Gallinaro's theorem, for any s
+       and w*. On the test quartic eight of the nine cones have crossings, and a random search
+       finds contacts exactly at those eight. Crossings are not forced: a small oval has none.
    * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"): a component is bad only if it
-     is real with smooth real points (the real-type rows; Gallinaro only for s = 0), of type (N)
-     with degenerate contacts, of type (M) with degenerate data, or non-real with degenerate
-     first- and second-order data at every branch at each of its finitely many real directions.
-     A real component with an ordinary real cusp is good (Lemma E₂κ).
+     is real with smooth real points, no transverse crossing of a real tangent plane with a
+     relint σ and only degenerate non-real contacts (the real-type rows; Gallinaro only for
+     s = 0), of type (N) with degenerate contacts, of type (M) with degenerate data, or non-real
+     with degenerate first- and second-order data at every branch at each of its finitely many
+     real directions. A real component with an ordinary real cusp is good (Lemma E₂κ).
    * *Left for n = 4:* the degenerate contacts of type (N), now only ray contacts at degenerate
      fold points and the ruling and hyperplane cases of Corollary W₄′; (q-deg)
      with the singular sign-changing cones; ν_I degenerate; the zero-ray case at singular
      branches, and m | j₁ with c̄_{j₁} real in Lemma E₂κ; the real-type items (items 3, 4 and 7
-     there) at real components without such cusps; the curvilinear items of (M); and the lower
-     cones of a log resolution.
+     there) at real components without such cusps, without crossings as in Lemma E₂χ, and with
+     only degenerate non-real contacts; the curvilinear items of (M); and the lower cones of a
+     log resolution.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
@@ -1050,7 +1064,9 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
   * the type (N) components with degenerate contacts, that is, the strong form of RI for one
     component (§4.2); by Corollary W₄′ Trop(W) then meets Re(C′) only on rays, at degenerate
     fold points of the real-part map, up to the ruling and hyperplane cases;
-  * the real components with smooth real points, where every chart is of Kronecker or log-scale
+  * the real components with smooth real points whose real tangent planes cross no maximal cone
+    of Trop(W) transversally in its relative interior, and whose non-real contacts are all
+    degenerate (Lemma E₂χ, Corollary W₅). Only there is every chart of Kronecker or log-scale
     type;
   * the remaining higher-order degeneracies, for which a Newton–Puiseux treatment of the real
     part of each branch would be the uniform tool.

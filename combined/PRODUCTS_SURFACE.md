@@ -48,6 +48,12 @@
       by its first Puiseux term off the tangent plane, read with the 2m-th roots of unity. This
       applies to real branches too. So a real component with an ordinary real cusp gets E_m
       charts there, without Gallinaro's theorem. `num/e2kappa_check.py` checks a real cusp.
+    * *Since then:* **Corollary W₅ and Lemma E₂χ [P]** (§2g). The charts of §2f are local, so
+      they apply at the non-real contacts of real components too. And where a real tangent plane
+      T_ξC′_ℝ crosses the relative interior of a maximal cone transversally, a real component has
+      such contacts, near iξ. So for n = 4 the Kronecker and log-scale charts are needed in real
+      type only at real components with no such crossing and no non-degenerate non-real
+      contact. `num/e2chi_check.py` checks it on a real quartic cone.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -480,7 +486,9 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
 > * If dim R = 2 (the real type below), it never holds. If moreover C is real near ξ₀ (type (T1)
 >   below), Re ω ≡ 0 near ξ₀ to all orders. *Correction:* the first version claimed this from
 >   dim R = 2 alone. At an isolated real point of a non-real component whose tangent plane is
->   real, the second order can decide (Lemma E₂τ below).
+>   real, the second order can decide (Lemma E₂τ below). *Since then:* at a cone with L(ξ₀)V_σ
+>   singular, which the notation excludes, Lemma E₂χ (§2g) finds contacts in the real-part
+>   regime near 2πiξ₀, for n = 4, even when C is real near ξ₀.
 >
 > **Euler's constraint.** Lξ₀ = 0 puts the row space inside the complexification of the real space
 > ξ₀^⊥. So dim R ≥ 5 − n. For n = 4 the row space always contains a real line, and R = 0 is the
@@ -1152,8 +1160,10 @@ y² = x³, the side x < 0 consists of non-real points of the real curve, and the
 
 ### 2c. Non-reduced real components (Theorem E⁺₂, Corollaries Z⁺₂ and KS₂)
 
-In real type a reduced component gives no end chart: Re ω ≡ 0 to all orders when it is real near
-ξ₀ (Lemma E₂, step 5; at isolated real points with a real tangent plane, Lemma E₂τ in §2a).
+In real type a reduced component gives no end chart from 2πiξ₀ at the cones with L(ξ₀)V_σ
+invertible: Re ω ≡ 0 to all orders when it is real near ξ₀ (Lemma E₂, step 5; at isolated real
+points with a real tangent plane, Lemma E₂τ in §2a). *Since then:* at a cone whose span meets a
+real tangent plane T_ξC′_ℝ in its relative interior, Lemma E₂χ (§2g) gives one for n = 4.
 A component along which C is non-reduced behaves as a multiple real factor does for curves
 (Theorem E⁺, `CHART_COMPLETENESS.md` §2.5).
 * The lower-order terms of X push the point a distance K^{θ*} off the real locus.
@@ -2202,6 +2212,98 @@ instead be pushed into a neighbouring maximal cone, where Theorem E_m needs none
 * **A hyperplane.** If C′ lies in a hyperplane H, only the cones with span_ℂ σ ⊆ H are blocked.
   These are the cones in the real plane H ∩ ℝ⁴ if H is not real, and in H ∩ ℝ⁴ if it is.
 * `num/w4_check.py` (§5) checks Lemma W₄ at a fold, with a control.
+
+### 2g. Real components in the real-part regime (Corollary W₅, Lemma E₂χ, n = 4)
+
+Theorem W gives contacts only at components without real points. At a real component, Re
+vanishes on the cone iC′_ℝ, so Re: C′ → ℝ⁴ is not proper, and Re(C′) can miss Trop(W). But the
+charts of §2f are local at the contact. A real component can have ordinary contacts at its
+non-real points, and then it needs neither a Kronecker chart nor Gallinaro's theorem.
+
+> **Corollary W₅ (components with real points) [P].** Let n = 4, let W be free and schön, and let
+> C′ be a component of C along which C is generically reduced, with or without real points.
+> Suppose some contact ζ ∈ C′ (Re ζ ∈ −Trop(W) ∖ 0) is not a multiple of a real vector, and is
+> not degenerate in the sense of Corollary W₄′. Then C′ gives exponential points of X × W,
+> Zariski dense by Theorem Z_m.
+
+*Proof.* The proof of Corollary W₄′ is local at the contact, and Lemma W₄ asks only that ζ not
+be a multiple of a real vector. Theorem W entered only to supply a contact. ∎
+
+* A contact that is a multiple of a real vector is never isolated in a maximal cone. If ζ = λξ
+  with ξ real and Re ζ ∈ −relint σ, then ξ ∈ span σ, and the ruling ℂξ ⊆ span_ℂ σ consists of
+  contacts. So Corollary W₅ asks for a contact in the real-part regime proper.
+* At a component real near a smooth real point ξ₀, Lemma E₂ (step 5) says why the imaginary
+  regime gives nothing there: at every cone with L(ξ₀)V_σ invertible, the roots near 2πiξ₀ have
+  Re ω ≡ 0. The other cones are those whose span meets T(ξ₀) := T_{ξ₀}C′_ℝ. At such a crossing,
+  contacts in the real-part regime leave the Kronecker cone iC′_ℝ.
+
+> **Lemma E₂χ (a real tangent plane crossing a cone) [P].** Let n = 4 and let W be schön. Let ξ₀
+> be a smooth real point of C whose component C′ is real near ξ₀ (type (T1)), and put
+> T(ξ) := T_ξC′_ℝ for real points ξ of C′ near ξ₀. Let σ = cone(v₁, v₂) be a maximal cone of
+> Trop(W) such that
+> * T(ξ₀) ∩ span σ = ℝx₀ with x₀ ∈ relint σ, and ξ₀ ∉ span σ;
+> * **(χ)** the crossing is transverse: along a real curve in C′_ℝ through ξ₀, transverse to
+>   ℝξ₀, the function ξ ↦ det(v₁, v₂, T(ξ)) has a simple zero at ξ₀.
+>
+> Then for every small s > 0 there is a contact ζ(s) ∈ C′ with Re ζ(s) = −sx₀ + O(s³) and
+> ζ(s) = iξ₀ + O(s). It is an isolated root of F(V_σω + 2πiθ) = 0 with Re ω in the open
+> negative orthant. So X × W has infinitely many exponential points (Theorem E_m), Zariski dense
+> by Theorem Z_m when X is free. No Kronecker chart and no theorem of Gallinaro is used.
+>
+> The contacts come from one side of the crossing: their real base points ξ(τ) on the curve
+> have τ = αs² + O(s⁴), with α as in step 3.
+
+*Proof.* Choose a real complement N₀ of T₀ := T(ξ₀). Near ξ₀, C′ is the graph {z + g(z)} of a
+holomorphic map g from a neighbourhood of ξ₀ in T₀ ⊗ ℂ to N₀ ⊗ ℂ, with g(ξ₀) = 0 and
+dg(ξ₀) = 0. Since C′ is real near ξ₀, g is real on T₀, so its Taylor coefficients at real
+points are real. Let π: ℝ⁴ → ℝ⁴/span σ be the quotient map.
+1. **Imaginary parts.** For a ∈ T₀ near ξ₀ and small b ∈ T₀, put w := z + g(z) with z := a + ib.
+   Expanding g at a,
+   Im w = b + dg_a(b) − (1/6)d³g_a(b, b, b) + O(|b|⁵),
+   and b + dg_a(b) lies in T(ξ), ξ := a + g(a). For ζ := iw, Re ζ = −Im w. So ζ is a contact at
+   σ iff π(Im w) = 0 and Im w ∈ relint σ.
+2. **The contact equation.** Put a(τ) := ξ₀ + τt₀ with t₀ ∈ T₀ ∖ ℝξ₀, and b := sx₀ + ry₀ with
+   y₀ ∈ T₀ ∖ ℝx₀. Let A_τ(b) := π(b + dg_{a(τ)}(b)). Since π(x₀) = 0 and dg(ξ₀) = 0,
+   A_τ(x₀) = τp + O(τ²) and A_τ(y₀) = q + O(τ), with p := π(d²g_{ξ₀}(t₀, x₀)) and
+   q := π(y₀) ≠ 0. The equation π(Im w) = 0 reads A_τ(b) = (1/6)π(d³g_{a(τ)}(b, b, b)) + O(|b|⁵).
+3. **Solving it.** det A_τ = τ det(p, q) + O(τ²), and det A_τ is det(v₁, v₂, T(ξ(τ))) up to a
+   non-vanishing factor. So (χ) says det(p, q) ≠ 0. Substitute τ = s²τ̃ and r = s³r̃, and divide
+   by s³:
+   τ̃p + r̃q = c + O(s²), with c := (1/6)π(d³g_{ξ₀}(x₀, x₀, x₀)),
+   where the O(s²) is real-analytic in (s, τ̃, r̃). Write c = αp + βq. The implicit function
+   theorem gives a solution (τ̃, r̃)(s) = (α, β) + O(s²) for all small s.
+4. **The contact.** Then Im w = sx₀ + O(s³) lies in span σ, and in relint σ for small s > 0.
+   With x₀ = c₁v₁ + c₂v₂, ζ(s) = iw = V_σω₀ + 2πiθ₀, where θ₀ := Re w/2π and the real vector
+   ω₀ = −s(c₁, c₂) + O(s³) lies in the open negative orthant.
+5. **Isolated.** By the proof of Corollary W₄′, ζ(s) is isolated unless C′ lies in a hyperplane
+   H ⊇ span_ℂ σ, or ζ(s) lies on a ruling inside span_ℂ σ.
+   * A ruling would put Re w = ξ₀ + O(s²) in span σ, against ξ₀ ∉ span σ.
+   * As C′ is real, C′ ⊆ H forces C′ ⊆ H ∩ H̄. If H ≠ H̄ this is a real plane P_ℂ, and T(ξ) = P
+     for all ξ. If H = H̄, then T(ξ) and span σ lie in the real 3-space H ∩ ℝ⁴ and always meet.
+     Either way det(v₁, v₂, T(ξ)) ≡ 0, against (χ).
+6. **Conclusion.** Isolated roots persist under small changes of θ, so θ₀ may be taken
+   rational, as in step 4 of Lemma E₂. Theorem E_m applies at the regular end of σ. Near iξ₀
+   the contact lies on C′ alone, along which C is reduced, so Theorem Z_m applies. ∎
+
+* **Where the crossings are.** On each oval of ℙ(C′)_ℝ, write T(ξ) = span(ξ, ξ′) along a lift
+  of the oval to ℝ⁴. Going once round a one-sided oval changes the frame to (−ξ, −ξ′), which
+  has the same orientation. So det(v₁, v₂, ξ, ξ′) is a function on the oval, and it changes sign
+  an even number of times. At each zero, T(ξ) meets span σ in a line, inside ±relint σ or not;
+  only the first kind is used.
+* **Neither kind is forced.** If the real locus is a small oval, T(ξ) stays near one plane,
+  which generically meets no span σ. But crossings of the first kind are forced if the
+  projections of v₁ and v₂ to ℝ⁴/T(ξ) have different winding numbers round an oval, along which
+  neither lies in any T(ξ). The angle between them then changes by a non-zero multiple of 2π, so
+  it passes through π, where T(ξ) contains av₁ + bv₂ with a, b > 0.
+* **Example** (`num/e2chi_check.py`, §5). On a real quartic cone with one oval, eight of the nine
+  cones of a product of two lines have crossings of the first kind. A random search finds
+  contacts exactly at those eight cones, so there the other non-real contacts of Corollary W₅
+  add no cone.
+* **What it changes.** Gallinaro's theorem entered at real components with s = 0, through
+  Corollary GG. For n = 4 it is not needed at a real component one of whose real tangent planes
+  crosses the relative interior of a maximal cone transversally (Lemma E₂χ), or that has a
+  non-degenerate non-real contact (Corollary W₅). The real-type rows of Theorem PS, with their
+  Kronecker and log-scale charts, then matter only at real components with neither.
 
 ## 3. Omitted coincidence values
 
@@ -3736,6 +3838,27 @@ step and δ moves by ω̄ per step.
   orthant. Newton's method gives exponential points for K = 4.1·10⁴, …, 4.1·10⁸, with
   |w/K − ω₀| ≍ 1/K, residuals ≤ 10⁻⁴¹ relative to K², and e^y on W to 3·10⁻⁴³.
 
+**Lemma E₂χ (`num/e2chi_check.py`, output `num/e2chi_check.out`).**
+* **Setting.** n = 4, F₁ = y₁² + y₂² − y₃² − 2y₄² + 0.3y₁y₃ and F₂ = y₁y₂ − y₃y₄ + 0.5y₂² − 0.4y₄².
+  C is a real cone over a quartic curve whose real locus is one oval of smooth points, so it is
+  of real type there. W = C₁ × C₂ is the product of two lines of the check of Lemma W₄.
+* **Crossings.** Along the oval, T(ξ) meets span σ at 2 to 6 points for each of the nine cones,
+  and in relint σ at 2 to 4 of them, except at cone(e₁, e₃), where it never does.
+* **The local law.** At the first crossing for cone(e₁, e₄), x₀ = 0.726e₁ + 0.687e₄,
+  |cos∠(x₀, ξ₀)| = 0.81 and det(p, q) = −0.778. For s = 2⁻³, …, 2⁻¹³ the contacts solve the
+  scaled equation with τ/s² → α = −0.70203383 and r/s³ → β = −0.036029919, both with error
+  ≈ 0.83s², and Im w/s → (c₁, c₂).
+* **Simple roots.** Each ζ(s) is a root with Re ω in the open negative orthant, with residual
+  ≤ 10⁻⁵⁰ and |det J|/s → 0.990, so it is simple.
+* **Control.** At the point of the oval where |det(v₁, v₂, T(ξ))| is largest, so that L(ξ)V_σ is
+  invertible, the roots near 0 have |Re ω| ≤ 2·10⁻⁵², as step 5 of Lemma E₂ says.
+* **The points.** At s = 2⁻⁵, with θ rounded to 2⁻¹⁰, Newton's method gives exponential points
+  for K = 1.0·10⁴, …, 1.0·10⁸, with |w/K − ω₀| ≍ 1/K (5.9·10⁻⁸ at the end), residuals
+  ≤ 2·10⁻⁵¹ relative to K², and e^y on W to 6·10⁻⁴⁵.
+* **Other contacts.** For 100 random θ per cone and random Newton starts, roots with Re ω in the
+  open negative orthant occur for 7 to 42 values of θ at the eight cones with crossings in
+  relint σ, and for none at cone(e₁, e₃).
+
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
 * **The three surfaces**, in each of which χ = (s₁, s₂) omits w*:
@@ -3780,7 +3903,10 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   the cones of a log resolution, which cover Trop(W). What is left is a contact direction forced
   onto a lower-dimensional cone of the resolution.
 
-* **The open core.** It is real type with:
+* **The open core.** It is real type, with the items below. *Since then, for n = 4:* only at
+  real components where no real tangent plane T_ξC′_ℝ crosses the relative interior of a maximal
+  cone transversally (Lemma E₂χ, §2g) and every non-real contact is degenerate (Corollary W₅).
+  Every other real component has E_m charts, for any s and w*. The items:
   * ~~an omitted rank-one coincidence, the Gauss image of Σ lying in the bad cones of every
     coincidence curve (so every such D has D·D < 0; a planar Σ is the extreme case)~~ *removed by
     Theorem GC:* the bad set lies in N_q ∪ ⋃v_{D_i}^⊥, which (E) and case (α) take care of;
@@ -3826,7 +3952,10 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
 * **A global argument.** For curves, Lemma D showed that some chart always works. For surfaces
   there are two sign conditions: the corner condition (CC) of Theorem LS₂c and the orthant
   condition of E_m. They need a topological input of the kind Theorem W gives in the real-part
-  regime. That input is open in the imaginary regime. Corollary BC is a first instance: D·D ≥ 0
+  regime. That input is open in the imaginary regime. *Since then (§2g):* at real components the
+  crossings of the real tangent planes with the cones of Trop(W) move the problem back into the
+  real-part regime. They are forced when two rays of a cone wind differently round an oval, but
+  not in general. Corollary BC is a first instance: D·D ≥ 0
   suffices for (CC). (By Lemma DD a coincidence curve has D·D ≤ 0, with equality only for an
   isolated one.)
 * **Density.** Open for LS₂ points, as for LS points (aligned resonance). *Since then (§4d):*

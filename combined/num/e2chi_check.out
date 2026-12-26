@@ -1,0 +1,65 @@
+====================================================================================================
+1. The real locus: 1 oval(s) found from 400 random real points (traced with step 2e-3)
+  cone(e1    ,e3    ): T(xi) meets span sigma at  2 points of the oval, in relint sigma at 0
+  cone(e1    ,e4    ): T(xi) meets span sigma at  2 points of the oval, in relint sigma at 2
+  cone(e1    ,-e3-e4): T(xi) meets span sigma at  2 points of the oval, in relint sigma at 2
+  cone(e2    ,e3    ): T(xi) meets span sigma at  6 points of the oval, in relint sigma at 2
+  cone(e2    ,e4    ): T(xi) meets span sigma at  6 points of the oval, in relint sigma at 4
+  cone(e2    ,-e3-e4): T(xi) meets span sigma at  6 points of the oval, in relint sigma at 2
+  cone(-e1-e2,e3    ): T(xi) meets span sigma at  6 points of the oval, in relint sigma at 2
+  cone(-e1-e2,e4    ): T(xi) meets span sigma at  6 points of the oval, in relint sigma at 4
+  cone(-e1-e2,-e3-e4): T(xi) meets span sigma at  4 points of the oval, in relint sigma at 2
+====================================================================================================
+2. The first relint crossing on cone(e1, e4), at xi0 = ['0.76706566', '-0.1880173', '-0.49191399', '0.36644356']
+  x0 = c1 v1 + c2 v2 in T(xi0) with (c1, c2) = (0.726465, 0.687203) > 0, |cos angle(x0, xi0)| = 0.809067 ; defect 9.71e-52
+  d^2 g(t0, x0) by implicit differentiation vs finite differences: defect 3.21e-23
+  transversality: det(p, q) = -0.777972 (non-zero);  c = alpha p + beta q with alpha = -0.70203383, beta = -0.036029919
+           s       tau/s^2         r/s^3 Im w/s: c1         c2   |tau/s^2 - alpha|/s^2
+    (the contacts w(s) = G(a(tau) + i(s x0 + r y0)) with pi(Im w) = 0, by Newton in tau/s^2, r/s^3)
+       0.125 -0.7155934114 -0.03771484717  0.7255825  0.6874426   0.8678
+     0.03125 -0.7028499036 -0.03613174121  0.7264121  0.6872178   0.8357
+    0.007813 -0.7020847164 -0.03603627005  0.7264617  0.6872044   0.8338
+    0.001953 -0.7020370083 -0.03603031592  0.7264648  0.6872036   0.8336
+    0.0004883  -0.702034027 -0.03602994384   0.726465  0.6872035   0.8336
+    0.0001221 -0.7020338407 -0.03602992058   0.726465  0.6872035   0.8336
+  Im w / s -> (c1, c2) = (0.726465, 0.6872035): Im w lies in relint sigma for s > 0; tau has the sign
+  of alpha for both signs of s (one side of the crossing).
+====================================================================================================
+3. zeta = i w as a root of F(V omega + 2 pi i theta) = 0, theta = Re w / 2 pi, V = (v1|v2)
+    s = 0.125     Re omega = (-0.0906978, -0.0859303), residual 2.8e-50, |det J| = 0.1252, |det J|/s = 1.00194
+    s = 0.03125   Re omega = (-0.0227004, -0.0214756), residual 1.0e-51, |det J| = 0.03097, |det J|/s = 0.991035
+    s = 0.007813  Re omega = (-0.00567548, -0.00536878), residual 1.3e-51, |det J| = 0.007737, |det J|/s = 0.990364
+    s = 0.001953  Re omega = (-0.00141888, -0.00134219), residual 8.4e-52, |det J| = 0.001934, |det J|/s = 0.990322
+    s = 0.0004883 Re omega = (-0.000354719, -0.000335549), residual 6.7e-51, |det J| = 0.0004836, |det J|/s = 0.990319
+    s = 0.0001221 Re omega = (-8.86798e-5, -8.38871e-5), residual 2.2e-51, |det J| = 0.0001209, |det J|/s = 0.990319
+====================================================================================================
+4. Control (Lemma E2, step 5): a real point where T(xi) cap span sigma = 0
+    |eta| ~ 0.01: root omega = ((-4.4735e-54 + 0.00308262j), (-1.27573e-52 - 0.0014737j)), |Re omega| = 1.3e-52
+    |eta| ~ 0.001: root omega = ((1.319e-57 - 0.00021634j), (3.53578e-57 + 0.000349831j)), |Re omega| = 3.5e-57
+====================================================================================================
+5. Exponential points at the contact with s = 2^-5
+  theta rounded to 2^-10; omega0 = ((-0.05384284334 - 0.007402215326j), (-0.05096053537 - 0.005778105915j)); Re omega0 < 0: True
+               K   |w/K-om0|   res/K^2  W defect
+           10240    0.000589   9.1e-52   3.4e-48
+          102400     5.87e-5   1.3e-51   4.4e-47
+         1024000     5.87e-6   1.7e-51   8.6e-47
+        10240000     5.87e-7   2.9e-52   1.4e-45
+       102400000     5.87e-8   2.4e-52   5.8e-45
+====================================================================================================
+6. Other contacts: 100 random theta in [-1,1]^4 per cone, 8 random Newton starts each
+    cone(e1    ,e3    ): theta with a root in the open negative orthant:   0 of 100
+    cone(e1    ,e4    ): theta with a root in the open negative orthant:   7 of 100
+    cone(e1    ,-e3-e4): theta with a root in the open negative orthant:  10 of 100
+    cone(e2    ,e3    ): theta with a root in the open negative orthant:  33 of 100
+    cone(e2    ,e4    ): theta with a root in the open negative orthant:  28 of 100
+    cone(e2    ,-e3-e4): theta with a root in the open negative orthant:  20 of 100
+    cone(-e1-e2,e3    ): theta with a root in the open negative orthant:  32 of 100
+    cone(-e1-e2,e4    ): theta with a root in the open negative orthant:  42 of 100
+    cone(-e1-e2,-e3-e4): theta with a root in the open negative orthant:  39 of 100
+====================================================================================================
+Eight of the nine cones meet the real tangent planes of the oval in their relative interior.
+At such a crossing, Lemma E2chi gives simple contacts in the real-part regime, and Theorem
+E_m gives exponential points: no Kronecker chart and no Gallinaro theorem.  Away from the
+crossings the imaginary-regime roots have Re omega = 0, as Lemma E2 says.  Here the cones
+with a crossing in their relative interior are exactly those where the random search of
+part 6 finds contacts.
