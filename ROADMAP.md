@@ -974,6 +974,10 @@ them.*
        ξ₀.
      * Lemma E₂β (`num/e2beta_check.py`): the same branch by branch at singular real points, and
        the first order at singular branches, whose dilations are m sheets.
+     * Lemma W₄ (`num/w4_check.py`), in the real-part regime: a contact on a ray is pushed into a
+       neighbouring maximal cone, at first order or, at a fold of Re on C′, at second order. With
+       Theorem W, Corollary W₄′ leaves for a component without real points only tangencies of
+       Trop(W) to the fold locus with degenerate data, and hyperplane and ruling cases.
      * Lemma E₂κ (`num/e2kappa_check.py`): a singular branch with a real tangent line, by its
        first Puiseux term off the tangent plane and the 2m-th roots of unity. It applies to real
        branches too, so real components with an ordinary real cusp also get E_m charts.
@@ -982,7 +986,8 @@ them.*
      with degenerate contacts, of type (M) with degenerate data, or non-real with degenerate
      first- and second-order data at every branch at each of its finitely many real directions.
      A real component with an ordinary real cusp is good (Lemma E₂κ).
-   * *Left for n = 4:* the degenerate contacts of type (N) (strong RI for the component); (q-deg)
+   * *Left for n = 4:* the degenerate contacts of type (N), now only the tangencies and the ruling
+     and hyperplane cases of Corollary W₄′; (q-deg)
      with the singular sign-changing cones; ν_I degenerate; the zero-ray case at singular
      branches, and m | j₁ with c̄_{j₁} real in Lemma E₂κ; the real-type items (items 3, 4 and 7
      there) at real components without such cusps; the curvilinear items of (M); and the lower
@@ -1043,7 +1048,8 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
   their data at finitely many real directions (Lemmas E₂X, E₂ρ, E₂τ, E₂β). What carries the
   test from here:
   * the type (N) components with degenerate contacts, that is, the strong form of RI for one
-    component (§4.2);
+    component (§4.2); by Corollary W₄′ these are tangencies of Trop(W) to the fold locus of the
+    real-part map, with degenerate data, and the ruling and hyperplane cases;
   * the real components with smooth real points, where every chart is of Kronecker or log-scale
     type;
   * the remaining higher-order degeneracies, for which a Newton–Puiseux treatment of the real

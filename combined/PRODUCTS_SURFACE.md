@@ -39,6 +39,10 @@
       singular on their component. At a singular branch the first order goes through, since the
       dilations are m sheets C¹-close to the tangent plane; so for n = 4 Lemma TC needs no
       reducedness. `num/e2beta_check.py` checks it at an A₂ cusp.
+    * *Since then:* **Lemma W₄ [P]** (§2f), in the real-part regime: a contact on a ray is pushed
+      into a neighbouring maximal cone, at first order or, at a fold of the real-part map, at
+      second order, as in Lemma E₂ρ. Corollary W₄′ reduces the degenerate real-part contacts of a
+      component without real points to tangencies with the fold locus. `num/w4_check.py`.
     * *Since then:* **Lemma E₂κ [P]** (§2b): a singular branch with a real tangent line is decided
       by its first Puiseux term off the tangent plane, read with the 2m-th roots of unity. This
       applies to real branches too. So a real component with an ordinary real cusp gets E_m
@@ -436,6 +440,9 @@ left is described at the end of §2d.
   * non-isolated contacts;
   * non-regular ends;
   * ray contacts where (E) fails on Γ_ρ, or where w* ∈ B.
+  * *Since then, for n = 4 (§2f):* Lemma W₄ pushes a ray contact into a maximal cone, at first
+    order or at a fold, and Corollary W₄′ reduces (S1) to tangencies of Trop(W) to the fold
+    locus of Re on C′ with degenerate data, and to ruling and hyperplane cases.
 * **(S2) Imaginary regime.** No smooth real point satisfies (E) together with (F) or w* ∉ B, and
   (by Corollary W′) every component of C has real points, or the contacts at the components
   without real points are degenerate as in (S1). This includes:
@@ -2076,6 +2083,111 @@ LZ + c = 0 of Theorem GK. Steps 2–4 of Theorem GK and Corollary GG then apply.
     with residuals ≤ 10⁻⁵², |u₁| down to e^{−44429}, and deviation decaying like K^{−1/2}.
   * At the control corner cone(e₁, 5e₁ + e₂), whose image is a thin sector, no root works.
 
+### 2f. Contacts on a ray in the real-part regime (Lemma W₄, n = 4)
+
+At a component without real points, Theorem W gives a contact with Trop(W), but possibly on a
+ray. Corollary FG then needs (b), (E) on Γ_ρ, and (F) or w* ∉ B. For n = 4 a ray contact can
+instead be pushed into a neighbouring maximal cone, where Theorem E_m needs none of these.
+* The mechanism is that of Lemmas E₂ and E₂ρ, at the contact ζ₀ in place of 2πiξ₀.
+* By Euler, the real part of the conormal at ζ₀ vanishes on the ray.
+* Write R(ζ₀) := (row space of L(ζ₀)) ∩ ℝ⁴. For n = 4, dim R(ζ₀) = dim(T_{ζ₀}C ∩ ℝ⁴), and the
+  real-part map Re: C′ → ℝ⁴ is a local diffeomorphism at ζ₀ iff R(ζ₀) = 0. If dim R(ζ₀) = 1 it
+  has a fold there.
+
+> **Lemma W₄ (a ray contact is pushed into a maximal cone) [P].** Let n = 4, let W be schön, and
+> let C′ be a component of C along which C is generically reduced. Let ζ₀ ∈ C′ be a smooth point,
+> not a multiple of a real vector, with Re ζ₀ ∈ −relint ρ₀ for a ray ρ₀ = ℝ₊v₀ of Trop(W). Put
+> T := T_{ζ₀}C′ and L := L(ζ₀).
+> * **(a) No fold.** Suppose R(ζ₀) = 0. Then every maximal cone σ ∋ ρ₀ with LV_σ invertible
+>   carries isolated contacts ζ near ζ₀ with −Re ζ ∈ relint σ.
+> * **(b) A fold.** Suppose dim R(ζ₀) = 1. Then R(ζ₀) = ℝn₀, T ∩ ℝ⁴ = ℝu, and n₀·v₀ = 0.
+>   * Let G be a local equation of C′ with ∇G(ζ₀) = n₀, and put κ := Re ∇²G(ζ₀)(u, u).
+>   * Suppose κ ≠ 0 and u ∉ ℝv₀. Then the maximal cones σ = cone(v₀, v) with κ(n₀·v) < 0
+>     carry isolated contacts near ζ₀ with −Re ζ ∈ relint σ. Those with κ(n₀·v) > 0 carry none
+>     near ζ₀.
+>   * Cones of the first kind exist unless every neighbour of v₀ lies in n₀^⊥.
+>
+> In both cases X × W has infinitely many exponential points (Theorem E_m), Zariski dense when
+> Theorem Z_m applies. No condition on Γ_{ρ₀} or on w* is needed.
+
+*Proof.*
+1. **The real kernel.** As in Theorem E₂(b), the real row space of L has dimension
+   4 − dim R(ζ₀), so the real kernel T ∩ ℝ⁴ has dimension dim R(ζ₀).
+   * Euler's identity Lζ₀ = 0 gives n·Re ζ₀ = n·Im ζ₀ = 0 for every n ∈ R(ζ₀). Since
+     Re ζ₀ ∈ ℝ₊(−v₀), this says n·v₀ = 0.
+2. **(a)** For θ near θ₀ := Im ζ₀/2π, the implicit function theorem gives a unique root ω(θ) of
+   F(V_σω + 2πiθ) = 0 near ω(θ₀) = (−a₀, 0), where Re ζ₀ = −a₀v₀. It is isolated.
+   * As in step 2 of Lemma E₂, Re dω = 2π Im(M)dθ with M := (LV_σ)^{−1}L. The image of Im M has
+     orthogonal complement {(n·v₀, n·v) : n ∈ R(ζ₀)} = 0.
+   * So Re w takes both signs near θ₀, while Re w₀ stays near −a₀ < 0.
+3. **(b), the contact branch.** If n₀·v ≠ 0, LV_σ is invertible. Indeed L(αv₀ + βv) = 0 gives
+   β(n₀·v) = 0 after applying n₀, and then αv₀ ∈ ℝu forces α = 0. So ω(θ) exists as in step 2.
+4. **(b), second order.** G(ζ₀ + h) = n₀·h + ½∇²G(ζ₀)(h, h) + O(|h|³). For a contact,
+   h = Δw₀v₀ + wv + 2πiΔθ and n₀·h = (n₀·v)w + 2πi n₀·Δθ. Taking real parts,
+   (n₀·v)Re w = −½Re ∇²G(ζ₀)(h, h) + O(|h|³).
+   * The first-order part h₁ of h lies in T = span_ℂ(ζ₀, u), and Re h₁ ∈ ℝv₀. Write
+     h₁ = αζ₀ + βu.
+   * Since v₀, Im ζ₀ and u are independent (u in the real span of Re ζ₀ and Im ζ₀ would make T
+     real), Im α = Re β = 0. So h₁ = αζ₀ + isu, with α and s real.
+   * Euler's identity kills ζ₀ in ∇²G(ζ₀) on T. So ∇²G(ζ₀)(h₁, h₁) = −s²∇²G(ζ₀)(u, u), and
+     **(n₀·v)Re w = ½κs² + O(|Δθ|³)**.
+5. **(b), the sign.** Modulo span σ, which changes only Im ω, and the scaling θ ↦ cθ, Δθ has
+   one transverse coordinate τ, and s = cτ with c ≠ 0.
+   * Indeed s = 0 would give h₁ = αζ₀, so 2πiΔθ ∈ ℂζ₀ + span_ℂ σ, that is,
+     Δθ ∈ ℝθ₀ + span σ.
+   * So for small τ ≠ 0, Re w has the sign of κ/(n₀·v), while Re w₀ is near −a₀.
+6. **(b), a neighbour of the right sign.** Balancing at ρ₀ gives Σ m_σ(n₀·u_σ) = 0, with
+   n₀·u_σ of the sign of n₀·v_σ, as in Lemma E₂ρ(c). So both signs occur unless all are 0.
+7. **Conclusion.** The contacts of steps 2 and 5 are isolated, with Re ω in the open negative
+   orthant, and they form an open subset of the totally real M_σ. As in step 2 of Lemma E₂′,
+   generic ones avoid the other components, and Theorems E_m and Z_m apply. ∎
+
+> **Corollary W₄′ (components without real points, n = 4) [P].** Let n = 4, let W be free and
+> schön, and let C′ be a component of C without real points, along which C is generically
+> reduced. Then C′ gives exponential points of X × W, Zariski dense by Theorem Z_m, unless every
+> contact ζ ∈ C′ (with Re ζ ∈ −Trop(W) ∖ 0) is degenerate in one of these ways:
+> * dim R(ζ) = 2;
+> * Re ζ on a ray ρ₀, dim R(ζ) = 1, and κ(ζ) = 0 or every neighbour of v₀ lies in R(ζ)^⊥;
+> * Re ζ in −relint σ for a maximal cone σ, dim R(ζ) = 1, and span σ ⊆ R(ζ)^⊥;
+> * the contacts near ζ are not isolated for a structural reason: C′ lies in a hyperplane
+>   containing span_ℂ σ, or they lie on a ruling of C′ inside span_ℂ σ.
+>
+> Theorem W supplies at least one contact.
+
+*Proof.* Let ζ be a contact, and let R_σ := {ζ′ ∈ C′ : T_{ζ′}C′ ∩ span_ℂ σ ≠ 0}. If C′ lies in no
+hyperplane containing span_ℂ σ, the projection C′ → ℂ⁴/span_ℂ σ is generically finite, and R_σ
+is a finite union of rulings. A surface of contacts at σ then contains isolated ones, unless it
+is a ruling inside span_ℂ σ.
+* **Re ζ in −relint σ.** If R(ζ) = 0, Re is a local diffeomorphism at ζ, and the contacts near ζ
+  form the surface Re^{−1}(−relint σ). If dim R(ζ) = 1 and span σ ⊄ R(ζ)^⊥, the contacts near ζ
+  still form a surface: Re maps T_ζC′ onto R(ζ)^⊥ with a 1-dimensional kernel, so the preimage
+  of the line span σ ∩ R(ζ)^⊥ is 2-dimensional, and the intersection is transversal. Their real
+  parts stay in relint σ.
+* **Re ζ on a ray.** If R(ζ) = 0, the contacts near ζ in a neighbouring cone again form a
+  surface, by the local diffeomorphism. If dim R(ζ) = 1 with κ ≠ 0 and a neighbour off R(ζ)^⊥,
+  Lemma W₄(b) applies when u ∉ ℝv₀. Without that condition, use the fold normal form.
+  * Write tangent vectors as h = h′ + isu, with h′ in a real complement of iℝu in T_ζC′. As in
+    step 4 of Lemma W₄, n₀·Re(ζ + h + O(h²)) is a quadratic in s with leading coefficient κ/2,
+    up to terms in h′ and O(|h|³).
+  * So near Re ζ the image is the side sign(κ)·(n₀·y − ψ(y′)) ≥ 0 of a hypersurface tangent to
+    n₀^⊥, with ψ quadratic. Points −av₀ − bv with small b > 0 and κ(n₀·v) < 0 lie strictly
+    inside it, and their preimages near ζ give a surface of contacts.
+* In each case the first paragraph gives isolated contacts, with Re ω in the open negative
+  orthant, and Theorems E_m and Z_m apply. ∎
+
+* **The geometric picture.** Re(C′) is the union of the real planes Re(ℂζ), ζ ∈ C′. It is a closed
+  cone, usually with interior. Where Trop(W) enters the interior, contacts are non-degenerate
+  up to the structural cases. The degenerate cases are tangencies of Trop(W) to the fold
+  locus, the boundary of Re(C′), with degenerate data there.
+* **What it changes.** Item 1 of the `ASSEMBLY_E2.md` residue, for n = 4, no longer contains
+  ray contacts where (E) fails on Γ_ρ or w* ∈ B. Those are pushed into a maximal cone. What is
+  left are the four kinds of degenerate contact above: tangencies of Trop(W) to the fold locus
+  with degenerate data, and the ruling and hyperplane cases.
+* **Rulings in span_ℂ σ.** If C′ ⊇ ℂζ₁ with ζ₁ ∈ span_ℂ σ, the whole ruling consists of
+  contacts. The root is then not isolated: this is the R-orbit situation of Theorem RO₂, inside
+  a 2-cone and along the cone's own ruling. That chart is not written out.
+* `num/w4_check.py` (§5) checks Lemma W₄ at a fold, with a control.
+
 ## 3. Omitted coincidence values
 
 Let ξ₀ be a smooth real point of C with (E) for L := L(ξ₀) on W. Suppose the row space of L meets
@@ -3594,6 +3706,21 @@ step and δ moves by ω̄ per step.
     |w/K − ω₀| ≍ 1/K at the end.
   * Residuals are ≤ 2·10⁻⁵⁶ relative to K², and e^y lies on W to 6·10⁻⁵¹.
 
+**Lemma W₄ (`num/w4_check.py`, output `num/w4_check.out`).**
+* **Setting.** n = 4, ζ₀ = −e₁ + iθ₀ with θ₀ = (0.3, 1, −0.5, 0.7), a point of C with Re ζ₀ on the
+  ray e₁ of W = C₁ × C₂, whose neighbours are e₃, e₄ and −e₃−e₄. F₁ = (n·y)(m·y) + Q₁(y) and
+  F₂ = (ℓ·y)(m′·y) + Q₂(y), with n·ζ₀ = ℓ·ζ₀ = 0 and ζ₀ in the kernels of Q₁, Q₂.
+* **The fold.** With n = n₀ = (0, 0.85, 1, −0.5) real, R(ζ₀) = ℝn₀, and κ = −36.9.
+  * At each neighbouring cone the sign of Re w on the contact branch matches that of κ/(n₀·v)
+    in 60 out of 60 random directions.
+  * Along a transverse direction, Re w/τ² matches κs²/(2n₀·v) to 10⁻⁸.
+  * So only cone(e₁, e₃) receives contacts.
+* **Control.** With n complex, R(ζ₀) = 0, and Re w takes both signs at all three cones, at first
+  order.
+* **The points.** At cone(e₁, e₃), a rational θ gives a contact with Re ω₀ in the open negative
+  orthant. Newton's method gives exponential points for K = 4.1·10⁴, …, 4.1·10⁸, with
+  |w/K − ω₀| ≍ 1/K, residuals ≤ 10⁻⁴¹ relative to K², and e^y on W to 3·10⁻⁴³.
+
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
 * **The three surfaces**, in each of which χ = (s₁, s₂) omits w*:
@@ -3651,7 +3778,9 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
     only for n ≥ 5 or D not embedded in O_ρ; in case (β) the condition is that
     Θ := κe^{−kh_D/λ} be constant, which needs (D-free) to fail, and for n = 4 a flat star of
     v_ρ).
-* **(S1)** The degenerate real-part contacts listed in §2.
+* **(S1)** The degenerate real-part contacts listed in §2. *Since then, for n = 4:* only the
+  degenerate contacts of Corollary W₄′ (§2f), tangencies of Trop(W) to the fold locus of Re on C′
+  with degenerate data, and the ruling and hyperplane cases.
 * **(S2a)** Rational coincidences that remain open:
   * ~~case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
     (possible only if D·D < 0, Corollary BC)~~ *settled by Theorem GC*, up to its degenerate

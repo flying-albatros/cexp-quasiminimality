@@ -1,0 +1,29 @@
+====================================================================================================
+1. The fold case
+  |F(zeta0)| = 1.86e-51
+  R(zeta0) = R n0 with n0 = ['0.0', '0.85', '1.0', '-0.5'] ; n0.e1 = 0.0 ; real tangent vector u = ['-4.9515', '0.48544', '2.1845', '5.1942']
+  kappa = Re II_n0(u, u) = -36.917994 ; L(zeta0) e1 != 0: 0.4472
+  cone             n0.v  predicted | signs of Re w (+/-) |     Re w/tau^2 kappa s^2/2n.v
+  cone(e1,e3    )      1.0          - |        0 / 60       |     -0.1113281     -0.1113281 good
+  cone(e1,e4    )     -0.5          + |       60 / 0        |     0.61848942     0.61848942 
+  cone(e1,-e3-e4)     -0.5          + |       60 / 0        |      2.9934888      2.9934888 
+  good cones: ['e3']
+====================================================================================================
+2. Control: no fold (n complex, R(zeta0) = 0)
+  |F(zeta0)| = 1.86e-51
+  cone(e1,e3    ): signs of Re w: 30 positive, 30 negative; max|Re w|/eps = 3.242
+  cone(e1,e4    ): signs of Re w: 32 positive, 28 negative; max|Re w|/eps = 19.1
+  cone(e1,-e3-e4): signs of Re w: 32 positive, 28 negative; max|Re w|/eps = 7.344
+====================================================================================================
+3. Exponential points at the good cone(s) of the fold case
+  cone(e1, e3): theta = theta0/2pi + tau e rounded to 2^-12, tau = 1/64
+    contact omega0 = ((-1.068509527 + 0.004294204803j), (-2.867975171e-5 + 0.008500579609j)); Re omega0 < 0: True
+             K  |w/K-om0|   res/K^2  W defect
+         40960    2.83e-5   8.9e-42   2.4e-48
+        409600    3.26e-6   7.4e-45   1.9e-46
+       4096000    3.26e-7   1.1e-49   1.4e-45
+      40960000    3.26e-8   6.3e-52   1.4e-44
+     409600000    3.26e-9   7.3e-52   2.3e-43
+====================================================================================================
+At the fold only the cone with kappa (n0.v) < 0 receives the contact, at second order;
+without a fold every neighbouring cone does, at first order.
