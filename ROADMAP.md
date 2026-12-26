@@ -902,18 +902,35 @@ it would be a new EAC theorem by itself.
     * (N1), (N2), (N0): coupling, (NF) and ownership, which are structural degeneracies of the
       fibre.
 
-**Milestone M2: surfaces** (e = 2, products and non-products).
-1. **The topological input for D1**: some smooth real point, or some contact, always has good
-   data. This is the imaginary-regime analogue of Theorem W.
-   * *Partial [P]:* a component of C_X without real points carries contacts (Corollary W′,
-     §4.4), and every smooth real point gives a chart (Theorem PS).
-   * *Left:* the case where every component of C_X has real points and all of them are singular
-     points of C_X. That splits into non-reduced real components (item 3) and components whose
-     real locus is small but non-empty. For the latter a stronger Corollary W′ would suffice:
-     for e = 1 it is Lemma D(b), for e ≥ 2 it is open.
-2. **D2 with dim R ≥ 2**: a two-scale chart, or a reduction in dimension.
-3. **Surface versions of E⁺, K_S and LS_S** (D4).
-4. **Density at LS₂, LS₂c and BC₂ points**: a two-variable ray lemma.
+**Milestone M2: surfaces** (e = 2). Products X × W with W a free surface first, then
+non-products with surface fibres.
+* *Where it stands [P]:*
+  * real-part regime: existence up to degenerate contacts (Theorem W with Theorems E_m, FK and
+    Corollary FG);
+  * imaginary regime: every smooth real point of C gives a chart (Theorem PS), and so does every
+    component of C without real points (Corollary W′);
+  * density: at E_m points (Theorem Z_m), and at Kronecker-type points under (I) or (ZR)
+    (Theorems ZI and ZR).
+* *To do, in order:*
+  1. **Real points singular in C (the D1 core).** After Corollary W′ and Theorem PS, D1 needs
+     every component of C to have real points, all of them singular points of C.
+     * (a) Real points that are smooth on their own component: Theorem E₂ with the local
+       equations of the component in place of those of C. This covers real X whose cone has
+       complex-conjugate components meeting along real points.
+     * (b) Real points singular on their own component: at such a point the tangent cone,
+       modulo the real line through the point, is a cone to which Theorem W applies when that
+       line carries its only real points.
+     * (c) What is left: real-type data at first order (iterated tangent cones that end in a
+       complexified real subspace), and degenerate sign or invertibility data.
+  2. **Non-reduced real components (D4):** surface versions of Theorems E⁺ and K_S, with a
+     Newton polygon in the normal direction. Density by the truncation argument of Theorem Z_E⁺.
+  3. **(E) failing everywhere with dim R ≥ 2 (D2):** a two-scale chart: the quotient problem
+     first, then the fibre condition at next order.
+  4. **Density at LS₂, LS₂c and BC₂ points.** These are aligned resonances, as LS points were for
+     curves.
+  5. **Non-products with surface fibres:** the K-adic versions of steps 1–4, from the cell charts
+     of `CURVE_FIBRES.md` §7b, Theorem FK_V and Corollary GG_K.
+  6. **State the assembled theorem** for e = 2 and check its case analysis end to end.
 
 **Milestone M3: general V.**
 * D1–D5 in every dimension.
