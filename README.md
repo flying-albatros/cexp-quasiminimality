@@ -33,7 +33,7 @@ repair, downgrade or open status. The notes mark each change as "*Revised in rev
 | `combined/PROP_D.md` | **New.** Theorem E (End–Rouché): a rigorous proof of a strengthened Proposition D, a case of exponential-algebraic closedness |
 | `combined/BRIDGE.md` | **New.** No escape (WACP) ⇒ countable/co-countable existential sets, with corollaries for the one-variable fragment |
 | `combined/num/end_rouche_check.py` | **New.** Numerical confirmation of Theorem E's predicted solutions |
-| `combined/END_ROUCHE_GENERAL.md` | **New (round 2).** End–Rouché for arbitrary V (Theorems GER, E_m), what transfers to Bays–Kirby's generic Γ-closedness, and the two residual classes |
+| `combined/END_ROUCHE_GENERAL.md` | **New (round 2).** End–Rouché for arbitrary V (Theorems GER, E_m), what transfers to Bays–Kirby's generic Γ-closedness, and the two residual classes. Regular ends without schön, from a log resolution (Lemma NS, §3(c)): Theorem G, Corollary G_Z and the surface corner charts no longer need W schön |
 | `combined/num/ger_check.py` | **New (round 2).** Numerical check of GER: a non-product V, and the two-dimensional ends of Construction 8 |
 | `combined/KRONECKER.md` | **New (round 3).** The Kronecker mechanism: Lemma R (Theorem E's blind spot is exactly the real hyperbolic top forms), Theorem K, Theorem P (products with a curve, down to a non-generic residue), Theorems Z_K, Z_E and P′ (Zariski-dense exponential points, i.e. EAC, for products with a curve outside an explicit residue) |
 | `combined/GENERAL_V.md` | **New (round 4).** General varieties: Theorem GK (reduction to the limit fibre at a real direction at infinity), curve fibres (GK1, D′_gen, Z_GK1), the dense case (GK2), Lemma H_e (amoeba–plane) and the real case for e ≥ 2 (GK3) |

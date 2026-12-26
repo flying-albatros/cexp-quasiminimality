@@ -345,6 +345,11 @@ exponential points (Lemma O). That refutes EAC, though not by itself quasiminima
 Then ω₀ = a and θ = Im ζ₀/2π satisfy Theorem E, at an end that is regular because W is
 schön. ∎
 
+*Since then [P]:* schön can be dropped (Lemma NS, `combined/END_ROUCHE_GENERAL.md` §3(c)). A log
+resolution of a tropical compactification has regular ends at the m-dimensional cones σ_I of
+its boundary complex, which cover Trop(W). For a.e. A the contact direction lies in the relative
+interior of one of them, and Theorem E_m does not need σ_I unimodular.
+
 **With density: Corollary G_Z [P]** (new since the review; `combined/DENSITY_EM.md`). Suppose
 also that Z(Φ_top) is generically reduced. Then for a.e. A, and every x for which
 {y : Φ(A⁻¹y) = x} is irreducible and free, the exponential points are **Zariski dense**.
@@ -792,6 +797,12 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     blind case with an omitted rational coincidence (a surface LS_S), and dim W ≥ 3.
 * **D5. Regularity hypotheses.** These are: schön W (regular ends), (TR°) and TRI for
   non-products, and (CI) for the K-adic charts.
+  * *For products, schön is gone [P]* (Lemma NS, `combined/END_ROUCHE_GENERAL.md` §3(c)).
+    * Regular ends exist at the cones of the boundary complex of any snc compactification, and
+      these cover Trop(W). Every crossing point is a regular corner.
+    * So corner charts and Lemma Q need nothing. E_m-type charts need only that the contact
+      direction avoids the lower-dimensional cones of a log resolution, which holds for almost
+      every linear position.
   * For curve fibres (CI) is gone at non-degenerate charts (`CURVE_FIBRES.md` §7g,
     Proposition C2_K and Theorem CI_K). Near such a chart the zero set is one connected manifold,
     and V owns it as soon as V has a point in it. Under (CI′), which can be arranged for n = 2,
@@ -1142,7 +1153,9 @@ Lemma G_N on route B and chart completeness on route A.
     family;
   * a product in the real-part regime with X free can be only with a degenerate contact, a
     non-regular end (W not schön) or a non-reduced cone at infinity at every contact, because
-    Theorem Z_m gives density wherever Theorem E_m applies (REVIEW.md #A8).
+    Theorem Z_m gives density wherever Theorem E_m applies (REVIEW.md #A8). By Lemma NS a
+    non-regular end now means a contact direction forced onto a lower-dimensional cone of a log
+    resolution of W.
 
 ## 8. Route B: no escape (WACP)
 

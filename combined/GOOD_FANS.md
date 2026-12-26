@@ -154,6 +154,14 @@ h_Δ ≥ ⟨m, ·⟩, with equality exactly on L_Δ.
 generically reduced, then for a.e. A, and every x for which {y : Φ(A⁻¹y) = x} is irreducible and
 free, the exponential points in (a) are Zariski dense.
 
+*Without schön (Lemma NS, `END_ROUCHE_GENERAL.md` §3(c)) [P].* Let W̃ be a log resolution of a
+tropical compactification of any irreducible W. Its boundary complex gives cones
+σ_I = cone(v_i : i ∈ I), which cover Trop(W), with a regular end at each m-dimensional one.
+* Composing A with a real map that preserves span σ moves −Re ζ₀ freely in relint σ. So for a.e.
+  A the contact lies in the relative interior of an m-dimensional σ_I.
+* Theorem E_m applies there with V = (v_i)_{i∈I}, which need not be unimodular.
+* So Theorem G holds for every irreducible W with Trop W good, schön or not.
+
 **What Theorem G does not give.**
 * **Bays–Kirby genericity.** A field-generic parameter can lie on a real semialgebraic set of
   positive codimension. So Theorem G covers exactly the product case outside the residual class

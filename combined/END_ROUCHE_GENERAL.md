@@ -106,6 +106,70 @@ y(w, k) = Vw + E log g(e^w) + 2πik ∈ exp⁻¹(W). Then apply the proof of GER
 * **Where regular ends exist.** For schön W (Tevelev 2007, Hacking 2008), every maximal cone of
   a unimodular tropical fan gives regular ends. This includes linear spaces and generic complete
   intersections.
+* **Regular ends without schön (Lemma NS).** *Added with `PRODUCTS_SURFACE.md`.* Schön is used
+  only to have a regular end at every maximal cone. A log resolution gives regular ends at the
+  cones of its boundary complex, which cover Trop(W). Theorem E_m does not use unimodularity of
+  σ.
+
+> **Lemma NS (regular ends from a log resolution) [P].** Let W ⊆ (ℂ^×)ⁿ be irreducible of
+> dimension m. Let W̃ ⊇ W be a smooth complete variety whose boundary W̃ ∖ W is a simple normal
+> crossings divisor E₁ ∪ … ∪ E_N. Such a W̃ exists by resolution of singularities, for instance
+> as a log resolution of a tropical compactification. Put
+> v_i := (ord_{E_i}s₁, …, ord_{E_i}s_n) ∈ ℤⁿ, and for I ⊆ {1, …, N} put E_I := ⋂_{i∈I}E_i and
+> σ_I := cone(v_i : i ∈ I).
+> * **(a)** Near a point P of E_I lying on no other E_j, with local coordinates in which
+>   E_i = {u_i = 0} for i ∈ I, we have s = ∏_{i∈I}u_i^{v_i}·h(u) with h holomorphic and
+>   non-vanishing near P.
+> * **(b)** Trop(W) = ⋃_{E_I ≠ ∅} σ_I.
+> * **(c)** Let σ be an m-dimensional cone of a fan structure on Trop(W). The points of relint σ
+>   that lie in no σ_I of dimension < m form an open dense subset of σ. Each of them lies in the
+>   relative interior of some σ_I with |I| = m, (v_i)_{i∈I} independent, and E_I a non-empty
+>   finite set.
+> * **(d)** At a contact ζ₀ with −Re ζ₀ in the open dense set of (c), Theorems E_m and Z_m apply
+>   with V := (v_i)_{i∈I} and the end at a point of E_I. The exponential family is
+>   y = Vw + log h(e^w) + 2πip with p ∈ ℤⁿ, and V need not be part of a ℤ-basis.
+
+*Proof.*
+1. **(a)** Each s_j is a unit on W, so its divisor on W̃ is Σ_i(ord_{E_i}s_j)E_i. Near P only the
+   E_i with i ∈ I pass, with local equations u_i. So s_j = ∏_{i∈I}u_i^{(v_i)_j}·(unit).
+2. **(b), ⊆.** A point of Trop(W) is a limit of points ν(s) := (ν(s₁), …, ν(s_n)), for
+   ℝ-valued valuations ν of ℂ(W) trivial on ℂ (Bieri–Groves).
+   * Since W̃ is complete, ν has a centre c on W̃, by the valuative criterion of properness.
+   * If c ∈ W, the s_j are units at c, so ν(s) = 0.
+   * Otherwise let I := {i : c ∈ E_i}. By (a), ν(s) = Σ_{i∈I}ν(u_i)v_i + ν(h), with ν(h) = 0
+     because h is a unit at c, and ν(u_i) ≥ 0 because u_i is regular at c.
+   * So ν(s) ∈ σ_I. There are finitely many σ_I, so their union is closed.
+3. **(b), ⊇.** At a point of E_I lying on no other E_j, the monomial valuation with weights
+   a_i ≥ 0 on the u_i gives ν(s) = Σa_iv_i, by (a).
+4. **(c)** relint σ ⊆ Trop(W) is covered by the finitely many σ_I.
+   * Those of dimension < m are nowhere dense in σ. So the others cover a dense open part of σ.
+   * A point of that part in no lower-dimensional σ_I lies in the relative interior of an
+     m-dimensional σ_I, whose boundary consists of cones σ_{I′} with I′ ⊆ I.
+   * Since the boundary is snc of dimension m − 1, every non-empty E_I has |I| ≤ m. So |I| = m,
+     the v_i are independent, and E_I is finite.
+5. **(d)** By (a), s = u^Vh(u) near a point of E_I, with h holomorphic and non-vanishing.
+   * The proof of Theorem E_m uses only this local form: y = Vw + log h(e^w) + 2πip lies in
+     exp⁻¹(W) for p ∈ ℤⁿ, and Φ(y) = x is solved for w by Rouché, as in §2.
+   * The leading system Φ_top(Vω + 2πiθ) = 0 depends on V only through span σ_I = span σ. Its
+     isolated root has Re ω₀ < 0 exactly when −Re ζ₀ ∈ relint σ_I.
+   * The proof of Theorem Z_m (`DENSITY_EM.md`) uses the expansion f(y, s(u)) = Σ_j f_j(y)u^j at
+     the end. In the face case it uses a rational λ with λV = qᵀ in place of the dual basis,
+     which exists since V has full rank. ∎
+
+* **Where schön is still needed.** A contact whose direction is forced onto a lower-dimensional
+  cone σ_I, for every log resolution, is a face contact of the resolution complex. Theorem FK
+  (`FACE_KRONECKER.md`) needs extra conditions there.
+  * Such a direction is a closed condition. For almost every linear position of X it does not
+    occur: composing A with a real map that preserves span σ moves −Re ζ₀ freely in relint σ.
+  * So Theorem G (`GOOD_FANS.md`) and Corollary G_Z (`DENSITY_EM.md`) hold for every irreducible
+    W with Trop W good, schön or not.
+* **Corners.** The corner charts of `PRODUCTS_SURFACE.md` (Lemma C, Lemma Q, Theorems GC, LS₂c,
+  BC₂, E⁺₂, E⁺⁺₂) use a regular corner of a boundary curve. By (a), every crossing point of an
+  snc compactification is one.
+  * The toric blow-ups at a corner in the proof of Lemma Q are the weighted blow-ups of the
+    crossing point in the coordinates (u₁, u₂).
+  * So these results hold for every free surface W, with "boundary curve" and "corner" read on
+    W̃.
 * **The geometric criterion.** ~~The hypothesis holds if the real-part map Re: Z(Φ_top) → ℝⁿ hits
   ±relint σ at a point where it is a submersion.~~
   * ~~If 2(n − m) ≥ n and this map is onto ℝⁿ, every maximal cone of every Trop(W) qualifies, so

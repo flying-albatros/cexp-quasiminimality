@@ -50,7 +50,9 @@
     * The proof uses the surjectivity of (s^q, s^r): W̄ → (ℙ¹)² for rational r, and Lemma Q, which
       says an omitted value of s^q forbids sign changes of q on 2-cones.
     * A polyhedral density argument passes from rational to real r.
-    * So case (γ) is settled up to (ν), non-schön W and degenerate data.
+    * So case (γ) is settled up to (ν), non-schön W and degenerate data. *Since then:* the proofs
+      of Lemma Q and Theorem GC run on any snc compactification of W (Lemma NS,
+      `END_ROUCHE_GENERAL.md` §3(c)), so schön is not needed.
 * **Two rational characters (s = 2)** (§4b). When the row space at ξ₀ is rational and the
   coincidence value is omitted, the omitted point is the image of a boundary point or of a
   boundary curve.
@@ -65,7 +67,9 @@
   the imaginary regime every smooth real point of C now leads to a chart, under explicit
   non-degeneracy conditions listed in one table. What stays open
   for existence is: no smooth real point (the real-part regime's degenerate contacts, or all real
-  points singular); those non-degeneracy conditions; and non-schön W.
+  points singular); those non-degeneracy conditions; and non-schön W. *Since then:* non-schön W
+  only matters at contacts whose direction is forced onto a lower-dimensional cone of a log
+  resolution (Lemma NS, `END_ROUCHE_GENERAL.md` §3(c)).
 * **Real points singular in C (§2b) [P], new.** Lemma E₂′ runs Lemma E₂ with the local equations
   of the component through a real point, so it works where C is singular but the component is
   not. This covers real X whose cone has complex-conjugate components meeting along real points.
@@ -1270,7 +1274,9 @@ with σ = cone(v_ρ, v_{ρ′}) ⊆ Trop(W).
 * Assume P_c is **regular**: W̄ is smooth at P_c, with coordinates (u₁, u₂), D = {u₁ = 0} and
   D′ = {u₂ = 0}.
 * Assume also that s = u₁^{v_ρ}u₂^{v_{ρ′}}h(u₁, u₂), with h holomorphic and non-vanishing near 0.
-  This holds for schön W.
+  This holds for schön W. It also holds at every crossing point of the boundary of an snc
+  compactification of any W (Lemma NS(a), `END_ROUCHE_GENERAL.md` §3(c)). All corner arguments
+  below can be read there.
 
 > **Lemma C.** At a regular corner of a curve D with χ ≡ w*:
 > * q·v_{ρ′} = 0;
@@ -1440,7 +1446,11 @@ corner to exist. A polyhedral density argument then covers every real r.
   * If r is orthogonal to the whole star of D, then Re(h_D/a) is bounded and harmonic off the
     corners, hence constant, and h_D is constant. This is a degenerate case.
 * **What is left of case (γ).** Failure of (ν), non-schön W, and h_D constant. *Since then:*
-  failure of (ν) is Theorem LS₂⁺ below, under (ν⁺) and (u-dom).
+  failure of (ν) is Theorem LS₂⁺ below, under (ν⁺) and (u-dom). Non-schön W is Lemma NS
+  (`END_ROUCHE_GENERAL.md` §3(c)). On an snc compactification W̃, the toric blow-ups at a corner
+  in the proof of Lemma Q are weighted blow-ups of the crossing point. The resolution of
+  indeterminacy in step 2 of Theorem GC is unchanged. So Lemma Q and Theorem GC hold with the
+  boundary curves and crossings of W̃.
 
 **When the next-order term cancels (Theorem LS₂⁺).** Theorems LS₂, LS₂c and BC₂ balance the
 coincidence function against the next-order term N₁′(Z)/K, and need (ν): N₁′ ≢ 0 along the chart
@@ -2055,7 +2065,9 @@ and in the rank-one case (T2). Of the items below, (S2a), (S2b) and (S2c) are th
 only at real points of those two kinds. The degenerate cases of Theorem E₂ are also left:
 * L(ξ₀)V_σ singular at every cone with the sign condition;
 * r vanishing on a ray;
-* W not schön.
+* ~~W not schön~~ *since then:* Lemma NS (`END_ROUCHE_GENERAL.md` §3(c)) gives regular ends at
+  the cones of a log resolution, which cover Trop(W). What is left is a contact direction forced
+  onto a lower-dimensional cone of the resolution.
 
 * **The open core.** It is real type with:
   * ~~an omitted rank-one coincidence, the Gauss image of Σ lying in the bad cones of every
@@ -2064,7 +2076,7 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
   * ~~or failure of Lemma H_e's conditions~~ (not needed: Corollary GG covers s = 0 with (E));
   * or a degenerate BC₂;
   * or the degenerate cases of (γ): failure of (ν) (*since then* Theorem LS₂⁺, under (ν⁺) and
-    (u-dom)), non-schön W, h_D constant.
+    (u-dom)), ~~non-schön W~~ (*since then* Lemma NS), h_D constant.
 * **(S1)** The degenerate real-part contacts listed in §2.
 * **(S2a)** Rational coincidences that remain open:
   * ~~case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition

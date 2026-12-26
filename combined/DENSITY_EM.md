@@ -311,6 +311,12 @@ does a slowly varying ratio u^q, which is what occurs in §8.
 Freeness of X_{A,x} holds for all A when X_x is not contained in an affine hyperplane. In
 general it fails only for A in a countable union of proper subvarieties.
 
+*Without schön (Lemma NS, `END_ROUCHE_GENERAL.md` §3(c)).* "Schön" is used only to have a regular
+end at the cone of the contact. A log resolution W̃ of a tropical compactification has regular
+ends at the m-dimensional cones of its boundary complex, which cover Trop(W). For almost every A
+the contact direction lies in the relative interior of one of them. So Corollary G_Z holds for
+every irreducible W with Trop W good.
+
 **Transfer to Bays–Kirby** (compare Proposition T, `END_ROUCHE_GENERAL.md` §5).
 * Regularity of the end, isolatedness of the root and (d) are Zariski-open conditions on the
   parameters, defined over K. So they hold at every K-generic α as soon as they hold on the

@@ -29,7 +29,8 @@ an explicit residue.
   * non-curvilinear non-reduced components;
   * (E) failing with first-order data constant along the R-orbits;
   * real-type data at the end of the tangent-cone iteration;
-  * degenerate contacts in the real-part regime, and non-schön W.
+  * degenerate contacts in the real-part regime, and contact directions forced onto a
+    lower-dimensional cone of a log resolution (all that is left of non-schön W, by Lemma NS).
 * **Theorem M2_V [P] (§4), non-products.** The same form, with Definition G₂V: the charts of
   `SURFACE_FIBRES.md` by component type, and a residue (§4.2).
   * The non-product rows add cell charts at transverse K-adic crossings, which need no Kronecker,
@@ -104,7 +105,11 @@ an explicit residue.
 >   in V.
 >
 > Rows marked [Gal] are conditional on Gallinaro's Theorem 8.8. Rows that use Theorem PS, GC or
-> E₂(b), or regular ends at all cones, need W schön.
+> E₂(b), or regular ends at all cones, need W schön. *Since then:* Lemma NS
+> (`END_ROUCHE_GENERAL.md` §3(c)) replaces schön by an snc compactification W̃. Corners and
+> boundary curves are read on W̃, and Lemma Q and Theorem GC hold there. The E_m-type rows need
+> only that the contact direction avoids the lower-dimensional cones of W̃'s boundary complex,
+> which holds for almost every linear position.
 
 *Proof.* Each row is the cited result; §2 checks the hypotheses branch by branch. Density at one
 chart suffices: a polynomial that vanishes at all exponential points vanishes at those of the
@@ -274,11 +279,12 @@ only if every component of C is bad. A component is bad only through one of thes
    g.
 7. **D2** r = 1 density; and for r ≥ 2: c̃ constant along the R-orbits (the two-scale core),
    non-affine c̃ without a root, vertical boundary curves, hyperplane fibres.
-8. **W not schön**, wherever a row uses regular ends.
+8. ~~**W not schön**, wherever a row uses regular ends~~. *Since then (Lemma NS):* only E_m-type
+   contacts whose direction is forced onto a lower-dimensional cone of a log resolution of W.
 
 I know no product in the residue, and I do not show that it is empty. By Corollary M2g it is a
 null set in the space of linear positions, for every X₀ with a generically reduced cone and every
-free schön W.
+free schön W. By Lemma NS this holds for every free surface W, schön or not.
 
 ## 4. Non-products with surface fibres (Theorem M2_V)
 
