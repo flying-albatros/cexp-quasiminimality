@@ -108,7 +108,20 @@ def point(K, p3, p4):
 
 
 P3, P4 = 1, -2                                     # one ray of sheets (0, K, P3, P4)
+
+
+def refresh():
+    """Recompute the derived constants at the current precision. (Kept at the old precision,
+    2 pi i would put e^y off W by K * 10^(-60), which a rank test at 140 digits sees.)"""
+    global I2PI, logw, wstar, cpp
+    I2PI = 2j * pi
+    logw = -c1 / mu
+    wstar = exp(logw)
+    cpp = c2 - l1 * c1 / mu
+
+
 mp.dps = 100     # |y2| ~ 2 pi K costs log10(K) digits of absolute precision in y2
+refresh()
 print("=" * 96)
 print("ray of sheets (0, K, %d, %d); t = -zeta = sqrt 2 = %s" % (P3, P4, nstr(S2, 12)))
 print("  %8s %13s %13s %13s %11s %11s" % ("K", "ReL1/logK", "ReL2/logK", "ReL2/ReL1",
@@ -183,6 +196,7 @@ def numrank(sv):
 
 
 mp.dps = 140
+refresh()
 for D, Ks in ((2, list(range(40, 40 + 4 * 60, 4))),):
     mons = monomials(D)
     print("=" * 96)

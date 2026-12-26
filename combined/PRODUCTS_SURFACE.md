@@ -2118,7 +2118,12 @@ p₁ + 𝔪ω. The "What is left" list below asked for two things.
   * *Rank test.* At 140 digits, the 45 monomials of degree ≤ 2 in (y, s), evaluated at 60 points
     of this one ray (K = 40, …, 276), have rank 40. Random points of X × W also give rank 40: the
     five relations are Φ₁, Φ₂ and three quadrics of W. On the ray the 40th singular value is
-    3.7·10⁻⁵⁸ and the 41st is 1.9·10⁻¹¹⁷.
+    3.7·10⁻⁵⁸ and the 41st is 8.0·10⁻¹⁴².
+  * *A precision fix.* The first version of the script kept 2πi and the coincidence value at the
+    60 digits of the first table. That put e^y off W by about K·10⁻⁶¹, so at 140 digits the W
+    relations held only to about 10⁻⁵⁸, and the 41st singular value was 1.9·10⁻¹¹⁷. With the
+    constants recomputed at the working precision the relations hold to 10⁻¹³⁸. The rank (40) and
+    the 40th singular value are unchanged.
   * So no quadric vanishes on the points of one ray unless it vanishes on X × W. The singular
     values along a ray decay geometrically, as for any one-parameter analytic family, which is
     why 140 digits are needed.
