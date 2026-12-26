@@ -90,7 +90,7 @@ an explicit residue.
 | (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂) |
 | (M), curvilinear, (c) holds (for m = 2: θ* ≤ 0) | (E) and (F) or a non-exceptional value (Corollary KS₂) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary Z_KS₂) [Gal] |
 | (M), non-curvilinear: F₁, F₂ of the same order m ≥ 2 along C′ = Z(S₁, S₂), (TQ), c ≢ 0 | a simple root ω₀ of (#) with Im ω₀ off the image lines of the rays, and the normal projection proper on Trop(W) and injective on some cone (Theorem E⁺⁺₂, Lemma E⁺⁺₂, W schön) | (NT⁺⁺) (Corollary Z⁺⁺₂) |
-| (S), (E) failing on an open set of real points of a real-type C′, r = 1 | always (Lemma CYL with Theorem PC) | (U) along a good ray of X′ × W′ of type (c), or of type (a)/(b) with Re γ₀ ≠ 0 (Proposition Z_CYL) |
+| (S), (E) failing on an open set of real points of a real-type C′, r = 1 | always (Lemma CYL with Theorem PC) | (U) along a good ray of X′ × W′, with Theorem Z_m's hypotheses when the ray is end-type with Re γ₀ ≠ 0 (Proposition Z_CYL) |
 | same, r ≥ 2, case B | (B2) (Proposition D2_B) | (B2) (Proposition D2_B) |
 | same, r ≥ 2, case A | a non-degenerate root of the RO₂ limit system, for instance by Lemma RO (Theorem RO₂) | rational ξ₀, (RO-D) and (RO-w) (Proposition Z_RO₂) |
 
@@ -235,14 +235,13 @@ chart, hence on V. ∎
   R serves them, C′ + R_ℂ = C′, W is fibred by free curves in T_R-cosets, and X′ = π(X) is
   ℂ^{n−r} (case A) or a hypersurface (case B).
 * r = 1 is Lemma CYL with Theorem PC (existence). Density is Proposition Z_CYL, under (U) at a
-  good ray of X′ × W′ of type (c), or of type (a)/(b) with Re γ₀ ≠ 0.
+  good ray of X′ × W′ (with Theorem Z_m's hypotheses at end-type rays with Re γ₀ ≠ 0).
 * r ≥ 2, case B: Proposition D2_B, with density, under (B2).
 * r ≥ 2, case A: Theorem RO₂ at a ray of Trop(W) in R with a horizontal boundary curve. Lemma RO
   gives the root when c̃ is affine with a ∉ ℝ², and Proposition Z_RO₂ gives density at rational
   ξ₀.
 * Left: c̃ constant along the orbits, non-affine c̃ without a root, vertical boundary curves,
-  hyperplane fibres in case B, and r = 1 density at end-type rays with Re γ₀ = 0 or where (U)
-  fails.
+  hyperplane fibres in case B, and r = 1 density where (U) fails.
 
 ### 2.6 What the check found
 * **Gap: density at r = 1 (Lemma CYL).** Theorem PS's table has no density entry there.
@@ -287,8 +286,8 @@ only if every component of C is bad. A component is bad only through one of thes
    failures at every corner; the blind case with an omitted rational coincidence (a surface
    LS_S); density without (NT) or (NT⁺⁺), and at KS₂ points without (I) or at multiple roots of
    g.
-7. **D2** r = 1 density at end-type rays with Re γ₀ = 0, or where (U) fails (Proposition Z_CYL
-   covers the rest); and for r ≥ 2: c̃ constant along the R-orbits (the two-scale core),
+7. **D2** r = 1 density where (U) fails at every good ray (Proposition Z_CYL covers the rest);
+   and for r ≥ 2: c̃ constant along the R-orbits (the two-scale core),
    non-affine c̃ without a root, vertical boundary curves, hyperplane fibres.
 8. ~~**W not schön**, wherever a row uses regular ends~~. *Since then (Lemma NS):* only E_m-type
    contacts whose direction is forced onto a lower-dimensional cone of a log resolution of W.

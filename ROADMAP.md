@@ -1117,7 +1117,8 @@ non-products with surface fibres.
          irrational.
        * For a rational slope, a modified ray curve with a rational direction is Zariski dense
          by Ax's theorem and freeness of X and W′.
-       * Left: end-type rays with Re γ₀ = 0.
+       * End-type rays with Re γ₀ = 0 reduce to these cases by a vertex argument in the
+         exponentially small u. Left: ramified branches, where (U) fails.
      * *The non-product half is done [P]* (`ASSEMBLY_E2.md` §4): Theorem M2_V, with Definition
        G₂V (the charts of `SURFACE_FIBRES.md` by component type) and the residue §4.2.
        * Compared with products, it gains cell charts at transverse K-adic crossings and Theorem

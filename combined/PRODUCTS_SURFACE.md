@@ -185,6 +185,7 @@ point is that e^{y_R} along a lifted ray is e^{γ₀𝔪} times a tame factor, a
 >   dense.
 > * **(ii)** If it is of type (a) or (b) and Re γ₀ ≠ 0, the same holds whenever Theorem Z_m applies
 >   to the resulting E_m contact of X × W at the cone cone(v_P, −sgn(Re γ₀)e_n).
+> * **(iii)** If it is of type (a) or (b) and Re γ₀ = 0, the same holds.
 
 *Proof.*
 1. **The lift.** By (U) and the implicit function theorem, the X-equations have, near the ray
@@ -248,13 +249,26 @@ point is that e^{y_R} along a lifted ray is e^{γ₀𝔪} times a tame factor, a
 7. **(ii).** For a ray of type (a) or (b), u = e^{L} with L ≍ 𝔪. So the points are
    y ≈ 𝔪(v_Pω₀ + 2πiθ′, γ₀) with Re ω₀ < 0, and they run into W = W′ × ℂ^× along
    cone(v_P, −sgn(Re γ₀)e_n). There W has the regular corner s = u^{v_P}s_n^{e_n}h(u). This is an
-   E_m contact of X × W, and Theorem Z_m applies under its hypotheses. ∎
+   E_m contact of X × W, and Theorem Z_m applies under its hypotheses.
+8. **(iii).** Here u = e^L with L = 𝔪ω₀ + λ₀ + O(1/𝔪) and Re ω₀ < 0, so u is exponentially small.
+   * y′ − 𝔪ζ′ and τ are convergent series in 1/𝔪, by Lemma 1 of `DENSITY_EM.md`.
+   * Expand G(y, s′(u), s_n) = Σ_{j ≥ j_min} u^jĜ_j(y, s_n). Let j₀ be the least j with
+     Ĝ_{j₀} ∉ I(X × ℂ^×). At the points, Ĝ_{j₀}(y(𝔪), e^{y_n(𝔪)}) is exponentially small, as in
+     the vertex case of `DENSITY_EM.md` §4.
+   * Write Ĝ_{j₀} = Σ_k c_k(y)s_n^k. Then Σ_k c_k(y(𝔪))e^{kτ(𝔪)}e^{2πikc₀𝔪} is exponentially
+     small at the integers of (G2), with c₀ := γ₀/2πi real.
+   * If c₀ ∉ ℚ, steps 5 and Lemma AP give c_k(y(𝔪))e^{kτ} ≡ 0. The curve y(𝔪) is Zariski dense in
+     X, by step 2, so every c_k vanishes on X, against the choice of j₀.
+   * If c₀ ∈ ℚ, step 6 on a residue class gives Ĝ_{j₀}(y(𝔪), ζe^{τ(𝔪)}) ≡ 0. Its (ND) argument
+     applies verbatim, so 𝒟̃ is Zariski dense in X × W. Hence its projection to X × ℂ^×, the curve
+     (y(𝔪), ζe^{τ(𝔪)}), is Zariski dense there, and Ĝ_{j₀} ∈ I(X × ℂ^×), against the choice of j₀.
+     ∎
 
 *Remarks.*
-* **What it does not cover.** Rays of type (a) or (b) with Re γ₀ = 0. There u is exponentially
-  small and s_n only rotates, so one needs the vertex argument in u combined with steps 5–6. That
-  is not written out. Also ramified points in (U), where τ has fractional powers of 𝔪 and the
-  phases need Weyl equidistribution.
+* **What it does not cover.** Ramified points in (U), where τ has fractional powers of 𝔪 and
+  the phases need Weyl equidistribution; and the hypotheses of Theorem Z_m in (ii). Rays of type
+  (a) or (b) with Re γ₀ = 0, first left open, are (iii): the vertex argument in u reduces them to
+  steps 5–6.
 * **Why the rational case works.** A rational slope c₀ makes the T_R-phase periodic on the
   lattice. Absorbing it into a rational ray direction ω̂ turns the oscillating ray curve into a
   tame one. Ax's theorem on the lifted curve then uses freeness of X and of W′, in the form of
