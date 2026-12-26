@@ -103,8 +103,17 @@ the ROADMAP's chart-completeness list.
   * This gives density at the aligned resonances (Corollary DR).
   * Density at E⁺_V points is reduced to a log-polynomial version of the products' ray lemma,
     which is not proved.
-* **Not claimed.** Density where (OP3) or (Q) fails, at the charts of LS_V′ (iii)/(iv), and at E⁺_V
-  points; the degenerate leftovers of
+* **Assembly check (`ASSEMBLY_E1.md`) [P], new.** Checking the e ≤ 1 case analysis end to end
+  added three results here.
+  * Corollary E_V′ (§6): Theorem E_V holds at every component of C_X with a contact, for instance
+    every end-type component, in Case I as well.
+  * Lemma ZR_E (§7a): resonant contacts satisfy (ZR). So Corollary ZC(3) needs no irrationality
+    condition; as stated before, it failed at every contact for Φ_d = y₁² + y₂² + y₃². The new
+    ZC(4) covers multiple end-type factors with (c).
+  * §7i: when the roots of g move, rational directions with a coincidence exist, so Corollary DR
+    covers that case.
+* **Not claimed.** Density where (OP3) or (Q) fails, at the charts of LS_V′ (iii)/(iv), at E⁺_V
+  points and at multiple end-type factors without (c); the degenerate leftovers of
   (R°); V failing (TR°) for every admissible system, or in case (NF) (§7f); Rouché charts and
   multiple roots for V failing (CI′) (§7g); density at initial components of multiplicity ≥ 2. Nothing here is machine-checked, and it needs an
   independent check.
@@ -393,6 +402,43 @@ are units. As ξ₀ moves in 𝒰, the hyperplane ℓ_ℝ^⊥ turns with the Gau
     absorbed into the constant (c := Φ₀ − x), so Corollary K1 covers irrational real type. Hence
     Theorem PC also holds for d = 1 and additively free X without Gallinaro's theorem.
 
+**Every component of C_X with a contact.** The proof of Theorem E_V uses dim Z_ℝ(Φ_d) ≤ n − 2
+only to find contacts. So it applies to a single component of C_X, in Case I as well.
+
+> **Corollary E_V′ (components with a contact) [P].** Let R be an irreducible factor of Φ_d, of
+> any multiplicity, and v ∈ ℤⁿ primitive with ∂_vR ≢ 0. Assume TRI along σ = ℝ₊v on Z(R). Call
+> ζ ∈ Z(R) a **contact** if Re ζ ∈ ℝ₋v ∖ {0} and ∂_vR(ζ) ≠ 0. If Z(R) has a contact, then V has
+> infinitely many exponential points. Contacts exist whenever dim Z_ℝ(R) ≤ n − 2, whatever
+> dim Z_ℝ(Φ_d) is.
+
+*Proof.*
+* **Contacts.** If dim Z_ℝ(R) ≤ n − 2, then Z_ℝ(R) + ℝv has empty interior. For p outside it
+  and outside Z(Φ_d), R(p + vτ) is non-constant with only non-real roots, and step 1 of Theorem
+  E_V turns such a root into a contact. The other factors of Φ_d play no role.
+* **Steps 2 and 3.** Step 2 uses only ∂_vR(ζ) ≠ 0. So the contacts near a given one form a
+  maximal totally real submanifold M of Z(R)_reg, Zariski dense in Z(R).
+  * Step 3 needs ω ↦ Φ_d(ζ + (ω − ω₀)v) to be a non-zero polynomial. If it vanished identically
+    for ζ in a Zariski-dense subset of M, then Z(R) + ℂv would lie in Z(Φ_d). Since ∂_vR ≢ 0,
+    that set is dense in ℂⁿ, which is absurd.
+  * So generic contacts qualify, and Theorem KGER applies as before. ∎
+
+*Remarks.*
+* **Types of components.** Call a component Z(R) of C_X of **end type** if dim Z_ℝ(R) ≤ n − 2,
+  and of **real type** if dim Z_ℝ(R) = n − 1. A real-type R is real up to a scalar, by the proof
+  of Lemma D(a).
+  * Case I means that some component is of real type.
+  * An end-type component gives points by Corollary E_V′, under TRI and ¬(NF) there, in either
+    case. So the residual case (R) of Theorem PC_V matters only when every component of C_X is
+    of real type, or when the end-type ones fail TRI or (NF).
+* **Real-type components can have contacts too.**
+  * For real S of degree ≥ 2, S(p + vτ) has non-real roots for an open set of p, unless S is
+    hyperbolic with respect to v. The light cone y₁² + y₂² − y₃² has contacts for v = e₁.
+  * Real hyperplanes have none. If R = r·y with r ∈ ℝⁿ, then r·Re ζ = 0 and Re ζ ∈ ℝv ∖ {0}
+    force r·v = 0, that is, ∂_vR = 0.
+* **Hypotheses.** As for Theorem E_V, the choice of v needs only ¬(NF) (Theorem TR°(4)). V owns
+  the points under (CI′), or when m = 1 and the TRI zero is non-degenerate (Theorem CI_K(1)).
+* The assembled statement for e ≤ 1, which uses this, is Theorem M1 of `ASSEMBLY_E1.md`.
+
 ## 7. Multiple real factors, and the assembly
 
 Let S be a real factor of Φ_d with dim Z_ℝ(S) = n − 1 and multiplicity m ≥ 2. Write
@@ -501,6 +547,8 @@ With Corollary VK(2), every rational factor whose coincidence values move gives 
 * What is not covered is exactly (R). ∎
 
 *Remarks.*
+* *Sharpened since (Corollary E_V′, §6).* An end-type component of C_X gives points in Case I as
+  well. So (R) can occur only if, in addition, no end-type component satisfies TRI and ¬(NF).
 * **Products.** For X × W, (R) holds iff S = q·y, the roots of g are constant, and s^q omits
   the coincidence values on W. This is exactly the case where `PRODUCTS_CURVE.md` needs Theorems
   LS⁺ and LS_S.
@@ -591,8 +639,15 @@ at irrational directions.
 >       multiple of a rational linear form;
 >   (2) as (1), but with multiplicity m ≥ 2 and condition (c), provided g_{ξ₀} has a simple root
 >       for generic ξ₀ ∈ 𝒰;
->   (3) Case II: dim Z_ℝ(Φ_d) ≤ n − 2, with a factor R of multiplicity 1 chosen as in Theorem E_V,
->       whose contacts ζ from Lemma D(b) satisfy (I) at generic points.
+>   (3) Φ_d has a factor R of multiplicity 1 with a contact (Corollary E_V′; for instance
+>       dim Z_ℝ(R) ≤ n − 2), and the TRI zero at generic contacts is non-degenerate;
+>   (4) as (3), but R has multiplicity m ≥ 2 and satisfies (c) (R^{m−j} | Φ_{d−j} for
+>       1 ≤ j ≤ m − 1), and g_ζ(w) := Σ_{i=0}^{m} T_i(ζ)w^i, where Φ_{d−m+i} = R^iT_i, has a simple
+>       root at generic contacts ζ.
+>
+> *Revised.* (3) used to be stated in Case II only, and asked that generic contacts satisfy (I).
+> That fails at every contact when, for instance, Φ_d = y₁² + y₂² + y₃² (Lemma ZR_E, example).
+> Neither restriction is needed.
 
 *Proof.*
 * **(1)** The ξ₀ ∈ 𝒰 failing (I) lie on the hyperplanes q^⊥, q ∈ ℚⁿ ∖ 0. Each meets 𝒰 in a
@@ -603,9 +658,66 @@ at irrational directions.
 * **(2)** At a simple root w* of g, the scaled X-equation g(ℓ′·Z) + O(·) = 0 is a smooth
   deformation of the hyperplane {ℓ′·η = w*}. So the proof of ZI_KK runs with A := {ℓ′·η = w*},
   using ℓ′·a = 0.
-* **(3)** At such a contact, ζ is a smooth point of C_X with ∂_vΦ_d(ζ) ≠ 0, so LV is invertible.
-  TRI gives a non-degenerate K-adic fibre zero under (TR)(iii). This is (N_K), and Theorem ZI_K
-  of `DENSITY_IRRATIONAL.md` §5b applies. ∎
+* **(3)** Generic contacts ζ avoid Z(T), where Φ_d = RT, because the contacts are Zariski dense
+  in Z(R). So ζ is a smooth point of C_X with ∂_vΦ_d(ζ) = T(ζ)∂_vR(ζ) ≠ 0, and LV is invertible.
+  With the non-degenerate TRI zero (automatic under (TR)(iii)), this is (N_K).
+  * If ζ satisfies (I), Theorem ZI_K of `DENSITY_IRRATIONAL.md` §5b applies.
+  * If not, Lemma ZR_E below gives (ZR) at generic contacts, and the resonant form of Theorem
+    ZI_K (§5b there, "Resonant ζ₀") applies.
+* **(4)** Under (c), the computation of step 1 of Theorem K_S (`PRODUCTS_CURVE.md` §2) gives,
+  for y = Kζ + Z with |Z| = O(log K),
+  K^{−(d−m)}(Φ(y) − x) = g_ζ(∇R(ζ)·Z) + O((log K)^{m+1}/K).
+  * Near a simple root w*, this is a smooth deformation of the hyperplane
+    A := {η : ∇R(ζ)·η = w*}.
+  * The proof of Theorem ZI_K uses L = DΦ_top(ζ) only through A, through w₀ (which needs
+    LV ≠ 0), and through the isomorphism η ↦ b(η) on the direction space of A (which needs
+    ker L ∩ span V = 0). With L := ∇R(ζ)ᵀ all three hold, since ∂_vR(ζ) ≠ 0.
+  * The accumulation step of that proof also produces the exponential points near w*. Lemma
+    ZR_E holds with ∇R(ζ) in place of DΦ_top(ζ), with the same proof. ∎
+
+> **Lemma ZR_E (resonant contacts are not aligned) [P].** Let R, v and a contact be as in
+> Corollary E_V′. Let M ⊆ Z(R) be a connected manifold of contacts around it (step 2 of Theorem
+> E_V), and put θ(ζ) := Im ζ/2π for ζ ∈ M.
+>   (1) ζ ↦ θ(ζ) mod ℝv is a local diffeomorphism from M to ℝⁿ/ℝv.
+>   (2) There is a saturated lattice Q ⊆ ℤⁿ of rank ρ ≤ 1 such that, outside a meagre subset of
+>       M, the q ∈ ℤⁿ with q·θ(ζ) = 0 are exactly those of Q. If ρ = 1, then Q = ℤq with q·v ≠ 0.
+>   (3) Let R have multiplicity 1 and ρ = 1. At every ζ ∈ M outside a meagre subset, conditions
+>       (i) and (ii) of Proposition ZR′ (`DENSITY_IRRATIONAL.md` §5) hold for the K-adic chart of
+>       Theorem E_V at ζ. So (ZR) holds there.
+
+*Proof.*
+* **(1)** M and ℝⁿ/ℝv both have real dimension n − 1. A tangent vector w ∈ T_ζM has Re w ∈ ℝv.
+  If also Im w ∈ ℝv, then w ∈ ℂv ∩ T_ζZ(R), which is 0 since ∂_vR(ζ) ≠ 0. So the differential is
+  injective.
+* **(2)** For q ∈ ℤⁿ ∖ {0}, q·θ is real-analytic on the connected manifold M. So it either
+  vanishes identically or vanishes on a closed nowhere dense set. Let Q be the set of q for which
+  it vanishes identically, and discard the countably many nowhere dense sets of the others.
+  * Q is a saturated lattice, and θ(M) ⊆ Q^⊥.
+  * By (1), θ(M) has dimension n − 1, with tangent spaces complementary to ℝv. So
+    dim Q^⊥ ≥ n − 1, that is, ρ ≤ 1.
+  * If ρ = 1, θ(M) is an open piece of the hyperplane q^⊥, so q^⊥ is complementary to ℝv, that
+    is, q·v ≠ 0.
+* **(3)** The limit problem of the K-adic end chart is V_lim = A × B. Here A = {Lη + c = 0} with
+  L = DΦ_top(ζ) = T(ζ)∇R(ζ)ᵀ, and B = {ũ^v·t₀^E : ũ ∈ ℂ^×} is the orbit through the KGER zero t₀,
+  as for E_m in `DENSITY_IRRATIONAL.md` §5 with Γ a point.
+  * (ii): on B, s̃^q = ũ^{q·v}·(t₀^E)^q is non-constant, since q·v ≠ 0.
+  * (i) asks that ∇R(ζ) ∉ ℂq. The set where ∇R(ζ) ∈ ℂq is analytic in M. If it were not
+    nowhere dense, it would be all of M. M is Zariski dense in Z(R), so ∇R ∧ q would vanish on
+    Z(R), and Z(R) would be a hyperplane parallel to q^⊥: R ∝ q·y. Then q·Re ζ = 0 with
+    Re ζ ∈ ℝv ∖ {0} gives q·v = 0, against (2).
+  * Proposition ZR′ then gives (ZR). ∎
+
+*Remarks.*
+* At a contact that is generic in the sense of (2) and (3), the twist flow of Theorem ZI_K is
+  dense in the whole compact torus (ρ = 0) or in the subtorus {τ^q = 1} (ρ = 1). In the second
+  case the limit data fill δ^{−1}(K), whose complexification is Zariski dense in V_lim by (ZR).
+  δ^{−1}(K) is non-empty, because δ: A × B → (ℂ^×)ⁿ is onto: b maps A onto ℂ^{n−1}, and ũ is
+  free.
+* **Example.** Let Φ_d = y₁² + y₂² + y₃² (n = 3), and v ∈ ℤ³ primitive. A contact
+  ζ = ω₀v + 2πiθ, ω₀ < 0, satisfies R(ζ) = 0, whose imaginary part gives θ·v = 0. So ρ = 1 with
+  q = v, and (I) fails at every contact, for every v. Here q·v = |v|² ≠ 0, as (2) predicts.
+* For products, the end charts of Theorem E_m are covered by Theorem Z_m, which needs no
+  irrationality condition either.
 
 **What is not covered.**
 * **Rational S = q·y.** Every ξ₀ ∈ q^⊥ is resonant, since q·ξ₀ = 0. The twist e^{−2πiξ₀/ε}
@@ -619,8 +731,8 @@ at irrational directions.
     the s-projection of the ray curve to lie in no coset of a proper subtorus. Asymptotically
     that projection is the curve K ↦ K^a t*, whose monomials with exponent ⊥ a are constant at
     leading order. So the next-order terms decide, and this is not done.
-* **E⁺_V points, and multiple roots of g.** These are degenerate charts for density, as for
-  products before `DENSITY_CURVE.md`.
+* **E⁺_V points, multiple roots of g, and multiple end-type factors without (c).** These are
+  degenerate charts for density, as for products before `DENSITY_CURVE.md`.
 * **No numerical check** is attached to Theorem ZI_KK. Its two ingredients are checked
   separately: accumulation on Σ in `general_kronecker_check.py`, and the K-adic mechanism in
   `curve_fibres_check.py`.
@@ -1633,6 +1745,9 @@ describes but does not prove.
   * Corollary EK and K_SV at a rational linear factor S = q·y. Here ℓ ∝ q, so t_∞ = t₀λ(ℓ·δ)^w
     with λ ∝ e^{−2πi(q·p₁)/(q·w)}. It depends on q·p₁ modulo q·w, and log t_∞ is affine in q·p₁.
   * Theorem KZ′, where t_∞ = t_z.
+  * Corollary VK(2) at a rational ξ₀ ∈ q^⊥, whether or not the roots of g move on q^⊥. Here
+    t_∞ = t₀ is the coincidence point, and the branch of log t₀ absorbs q·p₁. For constant roots
+    these are the charts of Theorem KZ′ with kink value 0.
   * Theorem LS_V cases (i) and (ii), and Lemma KC_q with A = B = 0, where the leading value of Λ̂
     is a constant.
 * In each case the higher coefficients come from solving the scaled system order by order (or,
@@ -1702,13 +1817,23 @@ describes but does not prove.
 > **Corollary DR (density at the aligned resonances) [P].** Let V be free and irreducible with
 > curve fibres. If some rational direction carries an offset-periodic chart satisfying (OP3) and
 > (Q), the exponential points of V are Zariski dense in V. In particular this holds:
-> * at every rational direction ξ₀ ∈ q^⊥ of a rational linear factor S = q·y where Corollary EK
->   or K_SV, Theorem KZ′, Theorem LS_V (i)/(ii) or Lemma KC_q (A = B = 0) applies;
+> * at every rational direction ξ₀ ∈ q^⊥ of a rational linear factor S = q·y where Corollary EK,
+>   K_SV or VK(2), Theorem KZ′, Theorem LS_V (i)/(ii) or Lemma KC_q (A = B = 0) applies;
 > * hence in the residual case (R), under (OP3) and (Q), except at directions where only charts
 >   of types (iii) and (iv) of Theorem LS_V′ occur.
 
 *Proof.* Theorem ND gives a ray with (ND). Lemma RR_K puts G on its ray curve, and Lemma A_K makes
 that curve Zariski dense. (Corollary RD_K.) ∎
+
+**Moving roots.** Suppose a root w* of g moves on q^⊥.
+* Lemma K_V gives the coincidence of Corollary VK(2) outside a meagre set of directions. That
+  alone would not give a rational direction, since the rational points form a meagre set.
+* But near each point of the open set of Lemma K_V, the exceptional set is a finite union of
+  proper real-analytic subsets {w* = log ω_i + 2πij}. On a compact set w* is bounded and the
+  omitted values ω_i are bounded away from 0 and ∞, so only finitely many j occur.
+* So the coincidence holds on an open dense subset of that open set, which contains rational
+  directions. Corollary DR therefore applies to moving roots as well, under (OP3) and (Q), with
+  the charts of Corollary VK(2).
 
 **E⁺_V points: what is missing.**
 * The points of Proposition E⁺_V lie over every lattice point of an open cone Γ′ (as in step 4 of
@@ -1961,6 +2086,8 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
 
 ## 9. What this settles, and what is left
 
+* **The assembled statement** for e ≤ 1, with its case analysis checked end to end and the list
+  of what is left, is Theorem M1 of `ASSEMBLY_E1.md`.
 * **Settled at paper level.** Existence for V with curve fibres under (TR°) for some admissible
   system (§7f), outside (R°) and (NF). (CI) is not needed (§7g), except at Rouché charts and
   multiple roots when (CI′) fails.
@@ -1993,7 +2120,8 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
       (Q). So the aligned resonances are done under these conditions (Corollary DR).
     * Left: failures of (OP3) or of (Q) (a weakly special degeneracy); the charts of LS_V′
       (iii)/(iv), whose leading position moves with the offset; and E⁺_V points, which need a
-      log-polynomial version of the products' ray lemma (§7i).
+      log-polynomial version of the products' ray lemma (§7i), as do multiple end-type factors
+      without (c).
 * **Fibres of dimension e ≥ 2.** See §7b: Theorem KC_e covers transverse crossings for real X.
   Left there: non-transverse crossings away from 0, the failure of Lemma X_e's recession
   conditions (i) and (ii), and complex X outside the dense case of Corollary EK_e(2).
