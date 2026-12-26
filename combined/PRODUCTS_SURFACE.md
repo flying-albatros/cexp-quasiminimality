@@ -54,6 +54,12 @@
       such contacts, near iξ. So for n = 4 the Kronecker and log-scale charts are needed in real
       type only at real components with no such crossing and no non-degenerate non-real
       contact. `num/e2chi_check.py` checks it on a real quartic cone.
+    * *Since then:* **Proposition W₆ and Lemma W₆ [P]** (§2h). If Trop(W) touches Re(C′) only at
+      rays, Theorem A's torsion argument still applies once the cycle of Trop(W) is pushed off
+      Re(C′) there, which is possible at folds, whose complement is convex. So a component
+      without real points is bad only at blocked cones, or with a point over a touching ray that
+      is singular, of corank one with κ = 0 and no cubic term, or with a real tangent plane and
+      a real second fundamental form. `num/w6_check.py` checks the real-tangent-plane case.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -2194,7 +2200,8 @@ instead be pushed into a neighbouring maximal cone, where Theorem E_m needs none
   ray contacts where (E) fails on Γ_ρ or w* ∈ B. Those are pushed into a maximal cone. What is
   left: Trop(W) meets Re(C′) only on rays, at fold points with κ = 0, with a star tangent to the
   fold, or with a real tangent plane; and the non-isolated cases, which the next remarks reduce
-  further.
+  further. *Since then (§2h):* by Proposition W₆ and Lemma W₆ only stronger degeneracies are
+  left, listed in Corollary W₆′.
 * *Correction.* The first version of this corollary also listed contacts in a maximal cone at
   which the cone is tangent to the fold locus, or the tangent plane is real. Those are isolated
   roots, which is all Theorem E_m needs.
@@ -2304,6 +2311,119 @@ points are real. Let π: ℝ⁴ → ℝ⁴/span σ be the quotient map.
   crosses the relative interior of a maximal cone transversally (Lemma E₂χ), or that has a
   non-degenerate non-real contact (Corollary W₅). The real-type rows of Theorem PS, with their
   Kronecker and log-scale charts, then matter only at real components with neither.
+
+### 2h. Touching only at rays (Lemma W₆, Proposition W₆, n = 4)
+
+Corollary W₄′ left, at a component without real points, the case where Trop(W) meets Re(C′)
+only on rays, at degenerate fold points. Two inputs from `RI_DIM2.md` cut this down. Theorem A's
+torsion argument still works after the cycle of Trop(W) is pushed off Re(C′) near those rays.
+And near a fold the complement of Re(C′) is convex (Lemma F there), so there it can be pushed
+off. What is left are points over a ray where Re|_{C′} is degenerate in a stronger sense.
+
+**Notation.** At a smooth point ζ of C′ put T := T_ζC′, and let Q_ζ: T → ℂ⁴/T be the second
+fundamental form. Since C′ is a cone, Q_ζ(ζ, ·) = 0, as in the proof of Lemma F. So
+Q_ζ(h) = ℓ(h)²c, with ℓ a linear form on T vanishing on ζ and c ∈ ℂ⁴/T. When dim R(ζ) = 2,
+T = P₀ ⊗ ℂ with P₀ := T ∩ ℝ⁴, so ℂ⁴/T = (ℝ⁴/P₀) ⊗ ℂ has a real structure.
+
+> **Lemma W₆ (local images of the real-part map) [P].** Let ζ be a smooth point of C′, not a
+> multiple of a real vector. Then Re(C′) contains a neighbourhood of Re ζ in each of these cases:
+> * (i) dim R(ζ) = 0;
+> * (ii) dim R(ζ) = 1, and ζ is a cusp of Re|_{C′}: the height along the preimage of the normal
+>   line has a non-zero cubic term;
+> * (iii) dim R(ζ) = 2, and c is not a complex multiple of a real vector of ℝ⁴/P₀.
+>
+> At a fold (dim R(ζ) = 1, κ(ζ) ≠ 0) the local image is one side of a hypersurface, and the
+> other side is locally convex (Lemma F of `RI_DIM2.md`).
+
+*Proof.* (i) is the inverse function theorem, and (ii) the intermediate value theorem, as in
+`RI_DIM2.md` §5. For (iii), let N be a real complement of P₀, and write the points of C′ near ζ
+as ζ + h + φ(h), with h = a + ib, a, b ∈ P₀, and φ(h) = ℓ(h)²c + O(|h|³) ∈ N ⊗ ℂ. Then
+Re(ζ + h + φ(h)) = Re ζ + a + Re(ℓ(h)²c) + O(|h|³).
+* Give a the weight 2 and b the weight 1. Then ℓ(h)² = −ℓ(b)² up to weight 3, so the map is
+  (a, b) ↦ (a, −Re(ℓ(b)²c)) up to terms of weight ≥ 3.
+* ℓ restricted to P₀ is an ℝ-linear isomorphism onto ℂ, since its kernel ℂζ contains no real
+  vector. With c = c₁ + ic₂ and c₁, c₂ ∈ N independent, w ↦ Re(wc) = (Re w)c₁ − (Im w)c₂ is an
+  isomorphism ℂ → N. So b ↦ −Re(ℓ(b)²c) is a branched double cover, and the leading map has an
+  isolated zero of degree ±2.
+* Terms of higher weight do not change the degree on a small weighted sphere. So the map is onto
+  a neighbourhood of Re ζ. ∎
+
+* *When c is real.* If c = μr with r real and μ ≠ 0, the second order covers only the line ℝr,
+  and the degree argument fails. Along the two null lines of b ↦ Re(μℓ(b)²) the cubic term of φ
+  takes over, at the scale |b| ≍ |y|^{1/3} for a target Re ζ + y. In the example of
+  `num/w6_check.py` every target is still reached, twice, at that scale.
+
+> **Proposition W₆ (touching only at rays) [P].** Let n = 4, let C′ be a component of C without
+> real points, and let F ⊆ ℝ⁴ be a balanced 2-dimensional fan with positive weights, connected
+> through codimension one (for instance Trop(W) with W irreducible). Suppose Re(C′) meets the
+> relative interior of no maximal cone of F. Then Re(C′) ∩ F ∖ 0 is a non-empty union of rays of
+> F, and over one of them Re|_{C′} has a point that is not a fold: a singular point of C′, or a
+> smooth point ζ with dim R(ζ) = 2, or with dim R(ζ) = 1 and κ(ζ) = 0.
+
+*Proof.* Put Γ := F ∩ S³ and K := Re(C′) ∩ S³, which is closed since Re is proper on C′.
+1. **The touching points.** By Theorem A of `RI_DIM2.md`, K ∩ Γ ≠ ∅. By hypothesis it consists
+   of vertices p₁, …, p_k of Γ, the unit vectors of some rays.
+2. **Suppose every point of C′ over the p_i is a fold.** Folds are isolated in their fibres, so
+   the fibres are finite. For small δ, K ∩ B(p_i, δ) is then the union of the local images of the
+   finitely many folds over p_i. By Lemma F each has a locally convex complement, so
+   U_i := B(p_i, δ) ∖ K is convex. The arcs of Γ at p_i lie in U_i ∪ {p_i}.
+3. **Pushing the cycle off K.** Let c_P be the cycle of Lemma B of `RI_DIM2.md` for an oriented
+   plane P. In each B(p_i, δ), replace the star of p_i by the geodesic segments from a point
+   p′_i ∈ U_i to the points where its arcs leave the ball, with the same weights and
+   orientations. The segments lie in U_i.
+   * The result c′_P is a cycle, since its boundary at p′_i is that of c_P at p_i, which is 0.
+   * It is supported off K, and c′_P − c_P bounds a chain inside the balls.
+4. **A plane missing the balls.** Choose ζ ∈ C′ with p_i ∉ P_ζ for all i. This is possible.
+   * Otherwise p_i ∈ P_ζ for an open set of rulings, for some i. The points λζ with
+     Re(λζ) = p_i then form a surface in p_i + iℝ⁴. Its tangent planes lie in iℝ⁴, so the
+     tangent planes of C′ there are complexified real planes.
+   * The Gauss map of ℙ(C′) is holomorphic, and takes values in the totally real Grassmannian of
+     real planes on an open set. So it is constant, and C′ is a real plane, against
+     C′ ∩ ℝ⁴ = 0.
+   * Shrink δ so that S(P_ζ) misses the balls.
+5. **Positivity.** P_ζ ⊆ Re(C′), so P_ζ ∩ F = 0. Then deg_{P_ζ}(F) > 0, in the notation of
+   Lemma L there.
+   * Otherwise no maximal cone is transverse to P_ζ. Each cone σ then maps to a ray of
+     ℝ⁴/P_ζ, not a line, since σ ∩ P_ζ = 0. By connectivity all map to one ray r.
+   * A linear form vanishing on P_ζ and positive on r ∖ 0 is then ≥ 0 on Γ. By the barycentre
+     identity in the proof of Theorem C there (∫_Γ f = 0 for every linear f on a balanced
+     geodesic network), it vanishes on Γ. So F ⊆ P_ζ, a contradiction.
+   * By Lemma L, lk(S(P_ζ), c_{P_ζ}) ≠ 0. The same holds for c′_{P_ζ}, since the chain of step
+     3 misses S(P_ζ).
+6. **The torsion argument.** The map (p, ζ) ↦ Re ζ/|Re ζ| on the circle bundle Ŝ over the
+   normalisation of ℙ(C′) has image K, so it lands in S³ ∖ supp c′_{P_ζ}. By Lemma T of
+   `RI_DIM2.md` (Hopf torsion) a non-zero multiple of the fibre class vanishes in H₁(Ŝ). The fibre maps onto S(P_ζ), so a non-zero
+   multiple of lk(S(P_ζ), c′_{P_ζ}) vanishes, against step 5.
+7. **The kinds of points.** So some point over some p_i is not a fold. It is not a regular point
+   (dim R = 0), since by Lemma W₆(i) its image would contain a neighbourhood of p_i, and with it
+   points of the arcs at p_i. So it is singular on C′, or has dim R = 2, or dim R = 1 and κ = 0. ∎
+
+> **Corollary W₆′ (what is left of type (N), n = 4) [P].** Let n = 4, let W be free and schön, and
+> let C′ be a component of C without real points, along which C is generically reduced. Then C′
+> gives exponential points of X × W, Zariski dense by Theorem Z_m, unless:
+> * every maximal cone σ whose relative interior meets Re(C′) is blocked: C′ lies in a
+>   hyperplane containing span_ℂ σ, or every contact at σ lies on a ruling of C′ inside
+>   span_ℂ σ; or
+> * Re(C′) ∩ Trop(W) ∖ 0 is a union of rays, and over one of them C′ has a singular point, or a
+>   smooth point ζ with dim R(ζ) = 1, κ(ζ) = 0 and no cubic term, or with dim R(ζ) = 2 and c zero
+>   or a complex multiple of a real vector.
+
+*Proof.* If Re(C′) meets relint σ at a cone that is not blocked, Corollary W₄′ gives an isolated
+contact. If it meets no relint σ, Proposition W₆ gives a point over a touching ray that is not a
+fold. By Lemma W₆ it is not of types (i)–(iii): a neighbourhood of a point on a ray contains
+points of the relative interiors of the cones at that ray. ∎
+
+* **Compared with Corollary W₄′.** No longer obstructions: a cusp over a ray (κ = 0 with a cubic
+  term), a star tangent to the fold, a real tangent plane with c not real, and several folds
+  over one ray. And one degenerate point over one touching ray is needed, not degenerate data at
+  every ray contact.
+* **Compared with Theorem C of `RI_DIM2.md`.** Theorem C reaches the same conclusion when the
+  complement of Re(C′) is locally convex at every boundary point, its condition (LC). Proposition
+  W₆ needs local information only at the touching rays. Elsewhere Theorem A's torsion argument
+  replaces the convexity of the complement components.
+* **Size of what is left.** Over a given ray, C′ has finitely many contacts, and each item of the
+  second bullet adds at least two equations at one of them.
+* `num/w6_check.py` (§5) checks Lemma W₆(iii), with the real-c case and a fold as controls.
 
 ## 3. Omitted coincidence values
 
@@ -3859,6 +3979,23 @@ step and δ moves by ω̄ per step.
   open negative orthant occur for 7 to 42 values of θ at the eight cones with crossings in
   relint σ, and for none at cone(e₁, e₃).
 
+**Lemma W₆ (`num/w6_check.py`, output `num/w6_check.out`).**
+* **Setting.** n = 4, ζ₀ = −e₁ + iθ₀ with θ₀ = (0.3, 0.7, −0.4, 0.9). F_i = (n_i·y)(m_i·y) + yᵀQ_iy
+  with n₁, n₂ real spanning (e₁, θ₀)^⊥, m_i complex and Q_iζ₀ = 0. So T_{ζ₀}C = span(e₁, θ₀) ⊗ ℂ is
+  real and dim R(ζ₀) = 2. C has no real points: max|F_i| ≥ 0.034 on the real unit sphere, by
+  Gauss–Newton from 200 starts.
+* **Case (iii).** c = (−0.298 − 0.223i, 0.039 + 0.756i), with det(Re c, Im c) = −0.216. For 200
+  random directions u and ε = 10⁻⁴, 10⁻⁶, the point Re ζ₀ + εu has exactly two preimages near
+  ζ₀, at distance ≤ 2.7ε^{1/2}.
+* **c real.** With Q₂ a multiple of Q₁ making c real, each of 60 directions still has two
+  preimages, at distance between 0.80 and 3.3 times ε^{1/3}, for ε = 10⁻⁴, 10⁻⁶ and 10⁻⁸.
+* **Control: a fold.** With the second row complex, dim R(ζ₀) = 1. Of 200 directions, the 96
+  with n₁·u < 0 have no preimage near ζ₀, and the other 104 have two.
+* **Contacts and points.** In case (iii), each of the three cones at the ray e₁ of W = C₁ × C₂
+  has two simple contacts with Re ζ = −e₁ − 0.01v. At cone(e₁, e₃), with θ rounded to 2⁻¹⁰,
+  Newton's method gives exponential points for K = 1.0·10⁴, …, 1.0·10⁷. |w/K − ω₀| ≍ 1/K,
+  residuals are ≤ 7·10⁻³² relative to K² (at 30 digits), and e^y lies on W to 4·10⁻²⁶.
+
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
 * **The three surfaces**, in each of which χ = (s₁, s₂) omits w*:
@@ -3921,7 +4058,9 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
     v_ρ).
 * **(S1)** The degenerate real-part contacts listed in §2. *Since then, for n = 4:* only the
   degenerate contacts of Corollary W₄′ (§2f): Trop(W) meeting Re(C′) only on rays, at degenerate
-  fold points, and the ruling and hyperplane cases.
+  fold points, and the ruling and hyperplane cases. *Since then (§2h):* only those of Corollary
+  W₆′: blocked cones, or over one touching ray a singular point, a point of corank one with
+  κ = 0 and no cubic term, or a real tangent plane whose second fundamental form is real.
 * **(S2a)** Rational coincidences that remain open:
   * ~~case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
     (possible only if D·D < 0, Corollary BC)~~ *settled by Theorem GC*, up to its degenerate

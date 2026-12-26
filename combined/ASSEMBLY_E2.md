@@ -225,7 +225,11 @@ chart, hence on V. ∎
   or (F)/w* ∉ B. These are (S1) of `PRODUCTS_SURFACE.md` §6. *Since then, for n = 4:* Lemma W₄
   and Corollary W₄′ (§2f there) push ray contacts into maximal cones and leave only
   Trop(W) meeting Re(C′) only on rays, at degenerate fold points, and the hyperplane and ruling
-  cases.
+  cases. *Since then (§2h there):* Proposition W₆ applies Theorem A's torsion argument after
+  pushing the cycle of Trop(W) off Re(C′) at the touching rays, and Lemma W₆ finds a full
+  neighbourhood in Re(C′) at cusps and at generic real tangent planes. Corollary W₆′ leaves only
+  blocked cones, or a point over a touching ray that is singular, of corank one with κ = 0 and
+  no cubic term, or with a real tangent plane and a real second fundamental form.
 
 ### 2.3 Smooth real points of C (type S)
 * Theorem PS (§4c) lists one chart for every value of (R, s, real type, w* attained or omitted).
@@ -397,7 +401,7 @@ over a curve in ℙ³. Several items of §3 shrink.
 
 | Item of §3 | For n = 4 |
 |---|---|
-| 1. degenerate contacts (type N) | ray contacts are pushed into maximal cones (Lemma W₄); left: Trop(W) meeting Re(C′) only on rays, at degenerate fold points (κ = 0, a star tangent to the fold, or a real tangent plane), and C′ in a hyperplane containing span_ℂ σ or rulings of C′ inside span_ℂ σ (Corollary W₄′) |
+| 1. degenerate contacts (type N) | ray contacts are pushed into maximal cones (Lemma W₄); left: Trop(W) meeting Re(C′) only on rays, at degenerate fold points (κ = 0, a star tangent to the fold, or a real tangent plane), and C′ in a hyperplane containing span_ℂ σ or rulings of C′ inside span_ℂ σ (Corollary W₄′). *Since then:* only blocked cones, or a point over a touching ray that is singular, of corank one with κ = 0 and no cubic term, or with a real tangent plane and a real second fundamental form (Corollary W₆′, by Theorem A's torsion argument and Lemma W₆) |
 | 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions. A ray where r vanishes, r rational or not, is bad only under (q-deg) (Lemma E₂ρ). If r vanishes on no ray, some cone with the sign condition is invertible (Lemma E₂X). So a non-real-type real point is bad only if r vanishes on a ray, (q-deg) holds, and every cone with the sign condition (at most two) has ξ₀ in its span |
 | 3. omitted rational coincidences | Off real type (cases (α), (β)) Lemma E₂ρ gives E_m charts with density unless (q-deg), so what follows matters there only inside item 2. In real type it matters only at components that are real near ξ₀, or where ν_I degenerates (Lemma E₂τ at isolated real points); at a real component, only if no real tangent plane crosses a relint σ transversally and every non-real contact is degenerate (Lemma E₂χ, Corollary W₅). (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged |
 | 4. coincidence values in B | off real type only inside item 2 (Theorem E₂(b), Lemma E₂ρ); in real type only at components real near ξ₀ with no crossing as in Lemma E₂χ and only degenerate non-real contacts (Corollary W₅), or where ν_I degenerates (Lemma E₂τ); for s = 1 only non-reduced fibres with h_F constant, where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing there (Proposition LSᵢ, Remark GG₁); for s = 2 positive-dimensional fibres of χ |
@@ -410,7 +414,10 @@ over a curve in ℙ³. Several items of §3 shrink.
 be a component of C along which C is generically reduced; otherwise it is of type (M), item 6.
 * **No real points.** C′ is of type (N). Theorem W gives contacts, and C′ is bad only through
   items 1 and 8. By Corollary W₄′, item 1 means that Trop(W) meets Re(C′) only on rays, at
-  degenerate fold points, up to the hyperplane and ruling cases.
+  degenerate fold points, up to the hyperplane and ruling cases. *Since then:* by Corollary W₆′
+  (`PRODUCTS_SURFACE.md` §2h), only at blocked cones, or with a point over a touching ray that
+  is singular, of corank one with κ = 0 and no cubic term, or with a real tangent plane and a
+  real second fundamental form.
 * **C′ not real** (C′ ≠ C̄′). Its real points are finitely many directions, and at each of them
   the branches of ℙ(C′) are not real. Each branch gives E_m charts with density by Theorem Z_m,
   for any s and w* and without Gallinaro, unless its data degenerate:
