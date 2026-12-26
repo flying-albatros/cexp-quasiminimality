@@ -95,7 +95,7 @@
   one sign condition, on the normal r of the reduced equation, the lower-order terms push the
   point K^{θ*} into the end. Corollary Z⁺₂ gives density under a no-tie condition (NT), and
   Corollary KS₂ reduces the blind case (c) to the real-type Kronecker chart GG with a root of a
-  polynomial as the constant. For m = 2 every such component falls under one of the two. `num/e2plus_check.py`
+  polynomial as the constant, and Corollary Z_KS₂ gives density there at simple roots with (I). For m = 2 every such component falls under one of the two. `num/e2plus_check.py`
   checks an example with C a real quadric cone counted twice, with a control corner.
 * **Literature.** For n = 3, X is a curve and dim π₁(V) = 1. That is the range of Mantova–Masser
   (without vertical projections). The new range is n ≥ 4, where 2 ≤ dim π₁(V) = n − 2 ≤ n − 1.
@@ -708,6 +708,26 @@ a constant rational direction, and the terms of f on an edge of 𝒩 can tie.
   * This triangular change of equations does not change the limit system's zeros or their
     multiplicities. ∎
 
+> **Corollary Z_KS₂ (density at KS₂ points) [P, conditional on Gallinaro's Theorem 8.8].** Assume
+> Corollary KS₂ with w₀ a simple root of g, and (I) at ξ₀: the coordinates of ξ₀ are ℚ-linearly
+> independent. Then the exponential points of X × W are Zariski dense in X × W.
+
+*Proof.* This is Theorem ZI (`DENSITY_IRRATIONAL.md` §3) with the KS₂ limit system.
+* **Step 1 of ZI.** Under (c), row 1 scaled by ε^{d₁−m} (ε = 1/K) is polynomial in ε, with value
+  g(ℓ₁·η) at ε = 0, by step 1 of Theorem K_S. Row 2 scaled by ε^{d₂−1} has value ℓ₂·η + c₂.
+  * Near A_{w₀} := {ℓ₁·η = w₀, ℓ₂·η + c₂ = 0} the Jacobian in η is (g′(w₀)ℓ₁; ℓ₂), of rank 2,
+    because g′(w₀) ≠ 0.
+  * So X near infinity in direction ξ₀ is, near A_{w₀}, a smooth analytic family over ε whose
+    fibre at ε = 0 is A_{w₀}. This is step 1 of ZI with L := (g′(w₀)ℓ₁; ℓ₂) and
+    c := (−g′(w₀)w₀, c₂).
+* **(N) and (I).** (E) and (a) hold by assumption, and the smoothness of the family replaces the
+  smoothness of ζ₀ on Z(Φ_top). Lζ₀ = 0 by Euler, so (I) gives (F), as in Lemma 1 of
+  `DENSITY_IRRATIONAL.md`.
+* **The rest.** Steps 2–4 of ZI use only the limit problem A_{w₀} × W and the family structure,
+  and go through unchanged.
+* **m = 2 without (c).** The same proof works with the quadratic g of the last step of the proof
+  of Corollary KS₂. ∎
+
 *What KS₂ does not reach.* The rational cases with an omitted value (s ≥ 1, coincidence value in
 B), which for curves needed the two-scale chart LS_S. For m ≥ 3 it also misses the data with
 θ* ≤ 0 for which no choice of polynomial equations satisfies (c).
@@ -746,8 +766,8 @@ B), which for curves needed the two-scale chart LS_S. For m ≥ 3 it also misses
   along C′), or N(ξ̂) singular at every admissible corner.
 * The blind case with an omitted rational coincidence (a surface LS_S), and m ≥ 3 with θ* ≤ 0 but
   (c) failing for every choice of equations.
-* Density without (NT), and density at KS₂ points, which is density at GG-type points (Theorems ZI
-  and ZR where they apply).
+* Density without (NT), and density at KS₂ points without (I) or at multiple roots of g. At simple
+  roots with (I) it is Corollary Z_KS₂.
 
 ### 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂)
 

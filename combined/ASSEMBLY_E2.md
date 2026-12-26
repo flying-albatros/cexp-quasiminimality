@@ -74,7 +74,7 @@ fibres (M2 step 5) are not treated here.
 | (S), real type, s = 2, w* omitted | the transversality conditions of Theorem BC₂ | a sheet plane through ξ₀ and (BC-ND) (Theorem Z_BC₂) |
 | (T) | a non-degenerate contact of the tangent-cone quotient Q₁ (Lemma TC), for instance for almost every linear position when Q₁ has no real points | always at the resulting E_m contact (Theorem Z_m) |
 | (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂) |
-| (M), curvilinear, (c) holds (for m = 2: θ* ≤ 0) | (E) and (F) or a non-exceptional value (Corollary KS₂) [Gal] | not proved (Theorem ZI should transfer at simple roots of g) |
+| (M), curvilinear, (c) holds (for m = 2: θ* ≤ 0) | (E) and (F) or a non-exceptional value (Corollary KS₂) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary Z_KS₂) [Gal] |
 | (S), (E) failing on an open set of real points of a real-type C′, r = 1 | always (Lemma CYL with Theorem PC) | not claimed (remark after Lemma CYL) |
 | same, r ≥ 2, case B | (B2) (Proposition D2_B) | (B2) (Proposition D2_B) |
 | same, r ≥ 2, case A | a non-degenerate root of the RO₂ limit system, for instance by Lemma RO (Theorem RO₂) | rational ξ₀, (RO-D) and (RO-w) (Proposition Z_RO₂) |
@@ -194,9 +194,9 @@ chart, hence on V. ∎
 * **(M) curvilinear.**
   * θ* > 0: Theorem E⁺₂ gives points at a corner with the sign condition, and Corollary Z⁺₂
     density under (NT).
-  * The blind case: Corollary KS₂ [Gal]. Its density is not proved. ZI's argument uses the limit
-    problem of Theorem GK, and the KS₂ limit system is GG's with a root of g as the constant.
-    So the transfer looks routine at simple roots, but it is not written.
+  * The blind case: Corollary KS₂ [Gal]. Density is Corollary Z_KS₂, under (I) and at a simple
+    root w₀ of g. The KS₂ limit system is a smooth family over ε near A_{w₀}, so Theorem ZI
+    applies with L := (g′(w₀)ℓ₁; ℓ₂).
   * For m = 2 the two cases are exhaustive (Lemma E⁺₂(d)).
 * **(M) non-curvilinear** (both F_i singular along C′): no chart. Residue.
 
@@ -218,7 +218,8 @@ chart, hence on V. ∎
   * Lemma CYL transfers existence only, and its remark says that density "is plausible by an
     Ax-type argument" but not claimed.
   * So the D2 row with r = 1 is EG, not DG. It is listed in the residue.
-* **Gap: density at KS₂ points.** As in §2.4. Listed in the residue.
+* **Gap: density at KS₂ points.** Closed by Corollary Z_KS₂ (`PRODUCTS_SURFACE.md` §2c), at
+  simple roots with (I). Multiple roots of g stay in the residue.
 * **Consistency: the rational rank-one rows.** With R = ℝq rational and w* omitted, Lemma Q says
   that q changes sign on no 2-cone, so Theorem E₂(b) is blind there. Theorem PS therefore sends
   this case to LS₂, as the table does. With w* attained, Corollary GG applies.
@@ -242,7 +243,7 @@ only if every component of C is bad. A component is bad only through one of thes
    contacts at the last level.
 6. **(M)** non-curvilinear non-reduced components; non-real reduced normals; sign failures at
    every corner; the blind case with an omitted rational coincidence (a surface LS_S); density
-   without (NT) or at KS₂ points.
+   without (NT), and at KS₂ points without (I) or at multiple roots of g.
 7. **D2** r = 1 density; and for r ≥ 2: c̃ constant along the R-orbits (the two-scale core),
    non-affine c̃ without a root, vertical boundary curves, hyperplane fibres.
 8. **W not schön**, wherever a row uses regular ends.

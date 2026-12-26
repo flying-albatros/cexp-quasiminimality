@@ -998,8 +998,9 @@ non-products with surface fibres.
   6. **State the assembled theorem** for e = 2 and check its case analysis end to end. *Done [P]
      for products* (`combined/ASSEMBLY_E2.md`: Theorem M2_P, Corollaries M2g and M2g_ℝ, §3 the
      residue).
-     * The check found two density gaps, now listed in the residue: r = 1 in D2 (Lemma CYL
-       transfers existence only) and KS₂ points.
+     * The check found two density gaps. KS₂ points are now covered by Corollary Z_KS₂ (ZI with
+       the KS₂ limit system, at simple roots with (I)). r = 1 in D2 stays in the residue: Lemma
+       CYL transfers existence only.
      * The non-product half waits for step 5.
 
 **Milestone M3: general V.**
