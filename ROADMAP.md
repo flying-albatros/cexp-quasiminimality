@@ -870,7 +870,7 @@ it would be a new EAC theorem by itself.
        * failures of (OP3) (countably many rational coincidences) and of (Q) (a weakly special
          degeneracy);
        * the LS_V′ (iii)/(iv) charts;
-       * at E⁺_V points, only multiple roots of the edge polynomial. *Done since:* Theorem Z_E⁺.
+       * at E⁺_V points, only multiple roots of the edge polynomial; Theorem Z_E⁺ does the rest.
          The rays carry a rotating phase, so Lemma RR_K does not apply, and the products'
          resultant proof needs the X-equation to be polynomial in log u. Instead, the end
          coordinate is exponentially small, so the fibre can be truncated there. The truncated
@@ -905,6 +905,12 @@ it would be a new EAC theorem by itself.
 **Milestone M2: surfaces** (e = 2, products and non-products).
 1. **The topological input for D1**: some smooth real point, or some contact, always has good
    data. This is the imaginary-regime analogue of Theorem W.
+   * *Partial [P]:* a component of C_X without real points carries contacts (Corollary W′,
+     §4.4), and every smooth real point gives a chart (Theorem PS).
+   * *Left:* the case where every component of C_X has real points and all of them are singular
+     points of C_X. That splits into non-reduced real components (item 3) and components whose
+     real locus is small but non-empty. For the latter a stronger Corollary W′ would suffice:
+     for e = 1 it is Lemma D(b), for e ≥ 2 it is open.
 2. **D2 with dim R ≥ 2**: a two-scale chart, or a reduction in dimension.
 3. **Surface versions of E⁺, K_S and LS_S** (D4).
 4. **Density at LS₂, LS₂c and BC₂ points**: a two-variable ray lemma.
