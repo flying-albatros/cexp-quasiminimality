@@ -341,9 +341,17 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
   Lemma EI matters for n ≥ 5.
 * For non-products (Theorem E₂_V(a), `SURFACE_FIBRES.md` §3) the same proof works with the fibre
   fan Σ when span Σ = ℝⁿ, by (Σ1) and (Σ2) there.
-* Lemma EI does not cover Theorem E₂(b). There one needs invertibility at a cone with the sign
-  condition. Singularity there means Lv₂ = cLv₁ with c = (r·v₂)/(r·v₁) < 0, which the argument
-  above does not exclude.
+* **Theorem E₂(b): the criterion at a sign-changing cone.** Let R(ξ₀) = ℝr and
+  σ = cone(v₁, v₂) with r·v₁ > 0 > r·v₂. Then L(ξ₀)V_σ is singular iff the crossing line
+  span σ ∩ r^⊥ lies in ker L(ξ₀).
+  * Singularity means L(av₁ + bv₂) = 0 for some (a, b) ≠ 0. Since r lies in the row space,
+    a(r·v₁) + b(r·v₂) = 0, so (a, b) is real up to a factor, and av₁ + bv₂ is a multiple of
+    w_σ := (r·v₁)v₂ − (r·v₂)v₁, which spans span σ ∩ r^⊥.
+  * For n = 4 the real kernel of L(ξ₀) is ℝξ₀, since the three real rows r, Re ℓ, Im ℓ are
+    independent when dim R = 1. So the exception is ξ₀ ∈ span σ, for every sign-changing σ.
+  * In the exceptional case w_σ lies in relint σ and is tangent to C′ at ξ₀. If moreover
+    C′ + ℂw_σ = C′, the contacts 2πiξ₀ + ηw_σ fill a line, as in Theorem RO₂ but inside a 2-cone.
+    An R-orbit chart at a 2-cone is not written out.
 
 **What this leaves of the imaginary regime.**
 * Theorem E₂ needs only a smooth real point whose row space is not real. So the charts of §§3–4b
