@@ -89,7 +89,7 @@ an explicit residue.
 | (S), real type, s = 1, w* omitted | (E), (ν), h_D non-constant (Theorem GC, then LS₂c or LS₂(α); for non-schön W on an snc compactification, Lemma NS) | rank ker L ∩ ℤⁿ ≥ 2, with (BC-ND) (Lemma PL; LS₂c in case (γ)); or ξ₀ rational and, on one ray, t ∉ ℚ or (ρ_c) at LS₂c, or (ρ) at LS₂(α) (Proposition Z_LS₂) |
 | (S), real type, s = 2, w* omitted | the transversality conditions of Theorem BC₂ | a sheet plane through ξ₀ and (BC-ND) (Theorem Z_BC₂) |
 | (T) | a non-degenerate contact of the tangent-cone quotient Q₁ (Lemma TC), for instance for almost every linear position when Q₁ has no real points | always at the resulting E_m contact (Theorem Z_m) |
-| (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂) |
+| (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂), or a simple edge root and X free (Corollary Z⁺₂′) |
 | (M), curvilinear, (c) holds (for m = 2: θ* ≤ 0) | (E) and (F) or a non-exceptional value (Corollary KS₂) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary Z_KS₂) [Gal] |
 | (M), non-curvilinear: F₁, F₂ of the same order m ≥ 2 along C′ = Z(S₁, S₂), (TQ), c ≢ 0 | a simple root ω₀ of (#) with Im ω₀ off the image lines of the rays, and the normal projection proper on Trop(W) and injective on some cone (Theorem E⁺⁺₂, Lemma E⁺⁺₂, W schön) | (NT⁺⁺) (Corollary Z⁺⁺₂) |
 | (S), (E) failing on an open set of real points of a real-type C′, r = 1 | always (Lemma CYL with Theorem PC) | a good ray of X′ × W′ along which the branch is unramified (U), with Theorem Z_m's hypotheses when the ray is end-type with Re γ₀ ≠ 0 (Proposition Z_CYL); or ramified with a log-Puiseux expansion, except at end-type rays with Re γ₀ ≠ 0 (Proposition Z_CYL′; automatic at rays of type (c1)) |
@@ -220,7 +220,8 @@ chart, hence on V. ∎
   at real-type data at first order.
 * **(M) curvilinear.**
   * θ* > 0: Theorem E⁺₂ gives points at a corner with the sign condition, and Corollary Z⁺₂
-    density under (NT).
+    density under (NT). Without (NT), Corollary Z⁺₂′ gives density for free X, through the face
+    case of Theorem Z_m with intermediate terms (Proposition Z_m′, `DENSITY_EM.md` §5).
   * The blind case: Corollary KS₂ [Gal]. Density is Corollary Z_KS₂, under (I) and at a simple
     root w₀ of g. The KS₂ limit system is a smooth family over ε near A_{w₀}, so Theorem ZI
     applies with L := (g′(w₀)ℓ₁; ℓ₂).
@@ -292,8 +293,8 @@ only if every component of C is bad. A component is bad only through one of thes
 6. **(M)** non-curvilinear non-reduced components of unequal orders, or with (TQ) failing or
    c ≡ 0 (equal orders with (TQ) and c ≢ 0 are Theorem E⁺⁺₂); non-real reduced normals; sign
    failures at every corner; the blind case with an omitted rational coincidence (a surface
-   LS_S); density without (NT) or (NT⁺⁺), and at KS₂ points without (I) or at multiple roots of
-   g.
+   LS_S); density at KS₂ points without (I) or at multiple roots of g. (Density without (NT) or
+   (NT⁺⁺) is Corollaries Z⁺₂′ and Z⁺⁺₂′ for free X.)
 7. **D2** r = 1 density when every good ray is end-type with Re γ₀ ≠ 0 at a ramified point, or
    ramified without a log-Puiseux expansion (Propositions Z_CYL and Z_CYL′ cover the rest); and
    for r ≥ 2: c̃ constant along the R-orbits (the two-scale core),

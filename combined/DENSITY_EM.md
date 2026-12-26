@@ -12,6 +12,10 @@ This note proves that the exponential points produced by Theorem E_m (`END_ROUCH
   and a generically reduced cone at infinity without real points, X × W has Zariski-dense
   exponential points for almost every linear position of X.
 * **Numerics:** `num/density_check.py`, output in `num/density_check.out`; see §8.
+* *Update (§5, Lemma 5′ and Proposition Z_m′).* The face case also works when the end is reached
+  at a rate e^{−cℓ^θ} with θ < 1 and the phases carry intermediate terms such as t^{1/2}. This
+  removes the no-tie conditions of the E⁺₂ and E⁺⁺₂ densities in `PRODUCTS_SURFACE.md`, for free
+  X.
 * *Update (`DENSITY_IRRATIONAL.md`, Theorem ZI).* When Im ζ₀ has ℚ-linearly independent
   coordinates, the same conclusion follows from a shorter argument. That argument needs neither
   freeness of X nor the frequency-separation and Lindemann–Weierstrass steps, and it extends to
@@ -273,6 +277,54 @@ So in both cases no f exists, which proves Theorem Z_m.
 through an exact identity ⟨q, w̃⟩ = 2πi⟨p₀, κ⟩ + const. Such an identity is precisely a rational
 affine relation on X. A frequency coincidence mod 2π on some sublattice does not suffice. Neither
 does a slowly varying ratio u^q, which is what occurs in §8.
+
+**Intermediate terms (Lemma 5′, Proposition Z_m′).** *Added with `PRODUCTS_SURFACE.md` §§2c and
+2e.* At some charts the approximants are still algebraic over ℂ(κ), but the end is reached only
+at the rate e^{−cℓ(κ)^θ} with θ < 1, and along a line the phases g_j carry terms of intermediate
+size, such as t^{1/2}. Examples are the E⁺₂ and E⁺⁺₂ points there, when their no-tie conditions
+fail. The face case still works, with Lemma 5′ in place of Lemma 5.
+
+> **Lemma 5′ (separation with intermediate terms) [P].** Let N ≥ 1 and 0 < θ ≤ 1. For
+> l = 1, …, L let ψ_l ∈ ℝ, let b_l be analytic at 0, and let P_l(t) = Σ_k γ_{l,k}t^{a_k} be a
+> finite sum with exponents a_k ∈ (1/N)ℤ ∩ (0, 1), such that Re P_l only involves exponents
+> a_k < θ. Suppose the pairs (ψ_l mod 2π, P_l) are distinct. If
+> |Σ_l t^D b_l(t^{−1/N})e^{iψ_l t + P_l(t)}| ≤ Ce^{−ct^θ} for all large integers t, then every
+> b_l ≡ 0.
+
+*Proof.* Suppose not, and drop the l with b_l ≡ 0.
+* **Growth.** Two of the functions Re P_l either coincide or differ by at least c′t^a, for some
+  a > 0 and all large t. Let ρ be the largest of them in this order, and 𝒮 the set of l with
+  Re P_l = ρ. Since ρ = o(t^θ), dividing by t^De^ρ gives
+  S(t) := Σ_{l∈𝒮} b_l(t^{−1/N})e^{iψ_l t + i Im P_l(t)} → 0 along the integers.
+* **Leading coefficients.** Let r be the least order at 0 of the b_l with l ∈ 𝒮, and β_l the
+  coefficient of s^r in b_l. Then S′(t) := Σ_{l∈𝒮} β_le^{iψ_l t + i Im P_l(t)} = O(t^{−1/N}).
+* **Mean square.** For l ≠ l′ in 𝒮 put α := ψ_l − ψ_{l′} and F := Im P_l − Im P_{l′}. They are
+  not both trivial, and (1/T)Σ_{t≤T}e^{i(αt + F(t))} → 0:
+  * if F is constant, then α ∉ 2πℤ and the sum is geometric;
+  * if α ∉ 2πℤ and F is not constant, partial summation against the bounded sums Σ_{s≤t}e^{iαs}
+    bounds the sum by O(1 + Σ_{t≤T}|F′(t)|) = O(T^a) with a < 1;
+  * if α ∈ 2πℤ, then F is not constant, F′ → 0 monotonically and t|F′(t)| → ∞, so F(t)/2π is
+    equidistributed mod 1 by Fejér's theorem.
+* So (1/T)Σ_{t≤T}|S′(t)|² → Σ_{l∈𝒮}|β_l|² > 0, which contradicts S′ → 0. ∎
+
+> **Proposition Z_m′ (the face case with intermediate terms) [P].** Suppose that, in the setting
+> of §§3 and 5:
+> * (★) holds with e^{−c₄ℓ(κ)^θ} in place of e^{−c₄|κ|}, for some 0 < θ ≤ 1;
+> * along each line κ₀ + te, for j ∈ Δ, g_j(κ₀ + te) = t·h_j(e) + P_j(t) + η_j(t^{−1/N}) and
+>   c_j(κ₀ + te) = t^Dĉ_j(t^{−1/N}), with h_j(e) purely imaginary, P_j as in Lemma 5′, and η_j,
+>   ĉ_j analytic at 0.
+>
+> If X is free, there is no f as in §3. So the exponential points are Zariski dense.
+
+*Proof.* Group Δ ∩ ℤ^m into classes 𝒞 by the pair (h_j(e)/i mod 2π, P_j). Lemma 5′, in place of
+Lemma 5, gives (★★) for each class: within a class the terms tP_j are common and the linear
+parts differ by 2πin_jt, so they come out as one factor. The rest of §5 uses only (★★) and the
+algebraicity of c_j and g_j. Within a class P_j − P_{j′} = 0, so the dichotomy on each line, Lemma
+7 and the conclusion are unchanged, and lead to a rational form constant on X. ∎
+
+* The real parts of the intermediate terms separate the tied terms by growth, slower than the
+  end does, and their imaginary parts by Fejér's theorem. Neither needs a no-tie condition.
+* No numerical check of its own. Lemma 5′ is elementary, and §5 is checked in §8.
 
 ## 6. Isolated roots give simple roots; Theorem G with density
 

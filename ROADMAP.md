@@ -841,8 +841,9 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     irrational ξ₀ by Proposition Z_LS₂ι are done, up to conditions such as (D-free):
     `PRODUCTS_SURFACE.md` §4d), and FK_V points outside (I) and (ZR) (Theorem ZI_FK,
     `FACE_KRONECKER.md` §6, covers those);
-  * non-reduced top forms, apart from E⁺₂ points under (NT) (Corollary Z⁺₂,
-    `PRODUCTS_SURFACE.md` §2c).
+  * non-reduced top forms, apart from E⁺₂ and E⁺⁺₂ points (Corollaries Z⁺₂ and Z⁺⁺₂ under the
+    no-tie conditions, Corollaries Z⁺₂′ and Z⁺⁺₂′ without them for free X,
+    `PRODUCTS_SURFACE.md` §§2c, 2e).
 
 ### 7.1 Route A: the steps
 
@@ -1009,6 +1010,10 @@ non-products with surface fibres.
      * Left: non-curvilinear components, a non-real reduced normal, sign failures at every corner,
        the blind case with an omitted rational coincidence, density without (NT) and at KS₂
        points.
+     * *Since then [P]:* density without (NT) and (NT⁺⁺) for free X (Corollaries Z⁺₂′ and Z⁺⁺₂′).
+       The tied terms carry intermediate terms such as K^{1/2}; their real parts separate by
+       growth and their imaginary parts by Fejér's theorem (Lemma 5′), so the face case of
+       Theorem Z_m goes through (Proposition Z_m′, `combined/DENSITY_EM.md` §5).
      * *Since then:* non-curvilinear components of equal order m with transversal leading forms
        and c ≢ 0 are Theorem E⁺⁺₂ (`PRODUCTS_SURFACE.md` §2e, `num/e2pp_check.py`).
        * The two top forms balance the next-order data in the square system Q_i(ξ; ω) = −c_i/2πi,

@@ -944,12 +944,34 @@ The proof of Theorem E₂(b), with r := r(ξ̂), gives a maximal cone with rays 
 
 *Without (NT).* (NT) fails only if ∂_wF₂ ≡ 0 on C′ for a lattice vector w ∈ span σ. Then β(ξ̂) has
 a constant rational direction, and the terms of f on an edge of 𝒩 can tie.
-* If μ stays bounded along the chart, for instance when θ* ≤ 1/2 or F₂ is linear, the tied terms
+* ~~If μ stays bounded along the chart, for instance when θ* ≤ 1/2 or F₂ is linear, the tied terms
   have phases linear in p up to Puiseux corrections. The face case of Theorem Z_m (§5 there) should
   then apply with series in K^{−1/N} in place of series in 1/K, and give density when X is free.
-  This is not written out.
-* If μ grows like K^{2θ*−1}, its growth separates the tied terms or leaves phases with fractional
-  powers of K. Not analysed.
+  This is not written out.~~
+* ~~If μ grows like K^{2θ*−1}, its growth separates the tied terms or leaves phases with fractional
+  powers of K. Not analysed.~~ *Since then:* both cases are Corollary Z⁺₂′ below.
+
+> **Corollary Z⁺₂′ (density at E⁺₂ points without (NT)) [P].** Assume the hypotheses of Theorem
+> E⁺₂, with X irreducible and free, and ω₀ a simple root of E_ξ̂₀. Then the exponential points of
+> X × W are Zariski dense in X × W.
+
+*Proof.* Under (NT) this is Corollary Z⁺₂. Otherwise follow that proof up to the directions step,
+on an open subcone where the minimising face Δ of 𝒩 is constant. If Δ is a vertex, the vertex
+case ends the proof. Otherwise Δ is an edge orthogonal to β, whose direction is constant. Check
+the hypotheses of Proposition Z_m′ (`DENSITY_EM.md` §5), with θ := θ*.
+* (★) holds with e^{−cK^{θ*}}: the terms off Δ are smaller by that factor, and so is the error
+  of the approximants.
+* The approximant is t° = τ₀ + λ°β + μ°b, with τ₀, λ° and μ° algebraic over ℂ(p), since t° is
+  and C′ is algebraic. For j ∈ Δ, (j − j₀)·β = 0, so g_j = 2πi(j − j₀)·(τ₀ + μ°b).
+* Along a line κ₀ + te of ℤⁿ/Vℤ² in the cone, τ₀ is real and homogeneous of degree 1. So it
+  contributes t·h_j(e), with h_j(e) = 2πi(j − j₀)·τ₀(e) purely imaginary, plus a convergent series
+  in 1/t.
+* μ° is algebraic in t and O(1 + t^{2θ*−1}). So its Puiseux expansion at ∞ has intermediate terms
+  with exponents at most 2θ* − 1 < θ*, and a convergent rest. The coefficients c_j are algebraic
+  of polynomial growth.
+* So Proposition Z_m′ applies, and freeness of X gives density. ∎
+
+* Freeness is now used, as in the face case of Theorem Z_m, and only when (NT) fails.
 
 > **Corollary KS₂ (the blind case) [P, conditional on Gallinaro's Theorem 8.8 as Corollary GG
 > is].** Assume (E⁺₂1) and condition (c) for Φ₁: S^{m−j} | Φ_{1,d₁−j} for 1 ≤ j ≤ m − 1.
@@ -1367,6 +1389,19 @@ Lemma X_e supplies the corner.
   ā(ξ̂) := N_σ(ξ̂)^{−1}Im ω₀(ξ̂) plays the role of ā. By (NT⁺⁺), on an open subcone the minimising
   face of the Newton polyhedron is a single vertex, with a uniform gap.
 * *The vertex case.* As in Corollary Z⁺₂. ∎
+
+> **Corollary Z⁺⁺₂′ (without (NT⁺⁺)) [P].** Assume Theorem E⁺⁺₂ with X irreducible and free. Then
+> the exponential points of X × W are Zariski dense in X × W.
+
+*Proof.* If (NT⁺⁺) fails for some d, the minimising face can be an edge Δ with direction d for all
+ξ̂ near ξ̂₀. Then Proposition Z_m′ applies, with θ := 1 − 1/m.
+* (★) holds with e^{−cK^θ}, as above.
+* The approximant t° = τ₀ + t′ is algebraic, with τ₀ real and homogeneous of degree 1, and
+  t′ = K^θ(N_σ(ξ̂)^{−1}ω₀(ξ̂) + o(1)).
+* For j ∈ Δ, the real part of g_j = 2πi(j − j₀)·t° loses its K^θ term, because
+  (j − j₀)·N_σ^{−1}Im ω₀ ≡ 0. So along a line its intermediate terms have exponents < θ. Its
+  imaginary part has the linear term 2π(j − j₀)·τ₀ and intermediate terms with exponents ≤ θ < 1.
+* These are the hypotheses of Proposition Z_m′, and freeness gives density. ∎
 
 * **Non-products.** Replace the regular end of W by the K-adic end of the fibre along σ, with
   (TRI*) at the real points used, and Trop(W) by the fibre fan Σ in Lemma E⁺⁺₂.
