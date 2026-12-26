@@ -93,6 +93,8 @@ an explicit residue.
 * (b), (E), (F), B and the face charts are those of `FACE_KRONECKER.md` and `BOUNDARY_EAC.md`.
 * (I), (ZR) and (N) are those of `DENSITY_IRRATIONAL.md`.
 * (ν), h_D, (BC-ND), (NT), (B2), (RO-D) and (RO-w) are those of `PRODUCTS_SURFACE.md`.
+* In every row that asks for (ν), (ν⁺) with (u-dom) suffices for existence (Theorem LS₂⁺,
+  `PRODUCTS_SURFACE.md` §4a).
 
 > **Theorem M2_P [P].** Let V = X × W be free and rotund, with W a free irreducible surface and
 > X ⊆ ℂⁿ an irreducible complete intersection of dimension n − 2.
@@ -255,7 +257,8 @@ only if every component of C is bad. A component is bad only through one of thes
 2. **(S), (S′)** degenerate sign or invertibility data: L′V_σ singular at every admissible cone,
    or r vanishing on a ray at every real point.
 3. **Rational coincidences with omitted values:**
-   * (ν) failing, h_D constant, or degenerate BC₂ data (existence);
+   * (ν⁺) or (u-dom) failing, h_D constant, or degenerate BC₂ data (existence). Failure of (ν)
+     alone is Theorem LS₂⁺;
    * density at s = 1 when ker L ∩ ℤⁿ has rank one. This is every s = 1 case for n = 4. Only rays
      of sheets are available there at log scale, and LS₂c planes spiral.
 4. **Coincidence values in B** that are attained but exceptional (Proposition BR).

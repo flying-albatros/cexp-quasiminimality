@@ -12,10 +12,10 @@
     1e20   -0.9830476     -1.38571     1.409606       1.46e-18         6.0e-158  6.58e-160
     1e30   -0.9828847     -1.38699     1.411142       2.21e-28        3.49e-158  2.21e-159
 
-(3) beta = 0 (the product): (nu) fails, and the first-level chart is absent.
-    (K <= 10^20, so that u2 stays well above the working precision of 160 digits)
-       K    ReL1/logK    ReL2/ReL1      resid
-     1e6    -1.678606      1.40522   4.5e-160
-    1e10    -1.758682     1.409063  1.37e-159
-    1e15    -1.813807     1.410884  1.93e-159
-    1e20    -1.847051     1.411762  1.04e-159
+(3) beta = 0 (the product): (nu) fails, and the chart moves to depth j0 = 2 (Theorem LS2+).
+       K    ReL1/logK    ReL2/ReL1    |u1/pred_2-1|      resid
+     1e6    -1.678606      1.40522          3.45e-5   4.5e-160
+    1e10    -1.758682     1.409063          6.23e-9  4.15e-160
+    1e15    -1.813807     1.410884         9.81e-14  6.78e-160
+    1e20    -1.847051     1.411762         1.34e-18  1.04e-159
+    1e30    -1.885678     1.412612         2.07e-28  2.22e-159

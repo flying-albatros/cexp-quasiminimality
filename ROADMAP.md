@@ -1010,6 +1010,9 @@ non-products with surface fibres.
      * Left: s = 1 with a rank-one rational kernel (every s = 1 case for n = 4), where only rays are
        available at log scale; LS₂c planes spiral, so Lemma PL fails there, and the face case of
        Theorem Z_m is the natural tool.
+     * *Existence when (ν) fails:* Theorem LS₂⁺ (`PRODUCTS_SURFACE.md` §4a). The balance moves to
+       the first non-vanishing coefficient ν_{j₀} of the expansion along the exact chart family,
+       under (u-dom). `num/cc_check.py` (3) checks a depth-2 corner chart to K = 10³⁰.
   5. **Non-products with surface fibres:** the K-adic versions of steps 1–4, from the cell charts
      of `CURVE_FIBRES.md` §7b, Theorem FK_V and Corollary GG_K. *Part 1 done [P]*
      (`combined/SURFACE_FIBRES.md`, `num/e2v_check.py`): the charts that use only the fibre fan Σ.

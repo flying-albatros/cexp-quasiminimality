@@ -600,7 +600,8 @@ parameters. Replace W by the fibre W(ζ₀ + Z/K, 1/K) through the point.
 * **The coupling matters.** (ν_V) and (ν) are independent. `num/cc_check.py` (§8) has a
   corner chart where N₁′ vanishes identically along the chart family, so (ν) fails and the
   product's corner chart is absent at this order. The y-dependence of the omitted value alone
-  carries the chart, with |u₁| ≍ log K/K.
+  carries the chart, with |u₁| ≍ log K/K. Without the coupling (β = 0) the product's chart sits one
+  level deeper, at |u₁| ≍ (log K)³/K² (Theorem LS₂⁺ of `PRODUCTS_SURFACE.md` §4a).
 * **Where (ED) fails.** The K-adic surface T(ζ₀) may then have vertices away from 0, and the
   structure near the coincidence curve can change at the scale of the chart. Then either m > m₀
   and cell charts exist (Lemma X₂), or the charts must be computed on T(ζ₀) itself.
@@ -803,9 +804,14 @@ crossing a, and it matters only at non-transverse crossings: the cell charts do 
     |u₁| ≍ β log K/(2π|κ|K).
   * |u₁/u₁^pred − 1| for the coupled prediction falls from 2·10⁻² to 2·10⁻²⁸. The product
     formula (e^{−N₁′/(2πiKμ)} − 1)/κ is zero to 158 digits.
-* **β = 0 (the product).** There is no point at this level. Newton's method from a deeper guess
-  finds points with Re L₁/log K = −1.68, −1.76, −1.81, −1.85 at K = 10⁶, 10¹⁰, 10¹⁵, 10²⁰: a
-  different chart, about which nothing is claimed.
+* **β = 0 (the product).** There is no point at this level. The chart sits at depth j₀ = 2, as
+  Theorem LS₂⁺ (`PRODUCTS_SURFACE.md` §4a) predicts.
+  * The second row shifts Z₃ by N₂/(2πiKλ). So the next-order term is ν₂ = ∂_{Z₃}N₁′·N₂/λ, and
+    |u₁| ≍ (log K)³/K².
+  * The prediction matches the exponential points to 3·10⁻⁵ at K = 10⁶ and to 2·10⁻²⁸ at
+    K = 10³⁰.
+  * Re L₁/log K = −1.68, −1.76, −1.81, −1.85, −1.89 at K = 10⁶, 10¹⁰, 10¹⁵, 10²⁰, 10³⁰, tending to
+    −2.
 
 ## 9. What is left for step 5
 

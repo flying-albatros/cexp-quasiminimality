@@ -1176,8 +1176,8 @@ D.
 > **(ν)** On the chart family, the next-order term N₁′(Z) is not identically zero.
 > * In (α), as a function of (γ, L) along Z = 2πiδ + v_ρL + log h(0, γ).
 > * In (β), along the drifting family Z = 2πiδ_K + v_ρL + log h(0, γ) (step 3 below).
-> * It is a generic condition. If it fails, the cancellation argument of Theorem LS⁺ should move
->   the balance to the next level; that is not carried out here.
+> * It is a generic condition. If it fails, the balance moves to the next level: Theorem LS₂⁺
+>   (§4a) replaces (ν) by (ν⁺) under a condition (u-dom).
 
 *Proof.*
 1. **The equations on the coincidence branch.** With q·p = −j₀, row 1 of AE reads
@@ -1398,7 +1398,62 @@ corner to exist. A polyhedral density argument then covers every real r.
     its line.
   * If r is orthogonal to the whole star of D, then Re(h_D/a) is bounded and harmonic off the
     corners, hence constant, and h_D is constant. This is a degenerate case.
-* **What is left of case (γ).** Failure of (ν), non-schön W, and h_D constant.
+* **What is left of case (γ).** Failure of (ν), non-schön W, and h_D constant. *Since then:*
+  failure of (ν) is Theorem LS₂⁺ below, under (ν⁺) and (u-dom).
+
+**When the next-order term cancels (Theorem LS₂⁺).** Theorems LS₂, LS₂c and BC₂ balance the
+coincidence function against the next-order term N₁′(Z)/K, and need (ν): N₁′ ≢ 0 along the chart
+family. When N₁′ vanishes identically there, the balance moves one or more K-adic levels deeper.
+
+**The expansion.**
+* Delete the u-terms, that is, replace log h(u) by log h(0) in Z.
+* Solve the rows other than the coincidence rows exactly on the chart family, by the implicit
+  function theorem: the second row for γ (LS₂) or for L₂ (LS₂c); for BC₂ there are none.
+* Each X-row is a polynomial in K and Z, so the solution has an expansion in powers of 1/K with
+  coefficients polynomial in the logarithmic variables, convergent while |L|²/K is small.
+* Substituting it into the row-reduced coincidence row (or rows) gives
+
+    f(x) + Σ_{j≥1} (2πiK)^{−j} ν_j(L) = 0,
+
+  where f is the coincidence function of the chart (κu^k, κ̂u₁^ku₂^{k′} or f of Lemma P), and ν_j
+  is a polynomial in L of bounded degree e_j.
+* ν₁ is N₁′ (resp. N^♮) on the chart family, so (ν) says ν₁ ≢ 0.
+
+> **Theorem LS₂⁺ (cancellation) [P].** Assume the setting of Theorem LS₂(α), LS₂(β), LS₂c or
+> BC₂, with (ν) replaced by:
+> * **(ν⁺)** some ν_j ≢ 0 on the chart family. Let j₀ be the least such j.
+> * **(u-dom)** the deleted u-terms are negligible at depth j₀:
+>   * j₀ < k/(k − 1) at a coincidence curve of order k (automatic for k = 1);
+>   * j₀θ_i > j₀ − 1 for i = 1, 2 at a corner, where (θ₁, θ₂) are the rates of Theorem LS₂c;
+>   * nothing at a point coincidence of BC₂(a).
+>
+> Then the conclusions of the theorem hold with ν_{j₀} in place of N₁′ (resp. N^♮), and with K^{j₀}
+> in place of K in the sizes: |u|^k ≍ (log K)^{e_{j₀}}/K^{j₀}, the corner rates multiplied by j₀,
+> and |x − P| ≍ (log K)^{e_{j₀}}/K^{j₀}. No further condition on the sheet is needed in the cases
+> where none was needed before.
+
+*Proof.* In each proof, the coincidence row on the chart family is f(x)(1 + o(1)) plus the
+next-order term. By the expansion and (ν⁺), that term is (2πiK)^{−j₀}ν_{j₀}(L)(1 + o(1)), with the
+remainder O(K^{−j₀−1}(log K)^C).
+* The deleted u-terms contribute O(|u|(log K)^C/K) at order 1/K, through ∇N₁′·(log h(u) − log h(0))
+  and through the u-terms of the other rows.
+* At the predicted point this is o(K^{−j₀}) exactly under (u-dom): |u| ≍ K^{−j₀/k} at a coincidence
+  curve, and |u_i| ≍ K^{−j₀θ_i} at a corner.
+* With these estimates the leading-order equations, the Rouché steps and the slowly varying
+  parameters are those of the original proofs, with K^{j₀} in place of K. ∎
+
+* **Without (u-dom)** the u-terms enter the balance, and a Newton polygon in u with K-adic
+  weights is needed, as in Theorem LS⁺ for curves (`CHART_COMPLETENESS.md`). Not done.
+* **(ν⁺) failing** means that the coincidence holds to all orders in 1/K along the chart family.
+  This is a structural degeneracy of the data, not analysed.
+* **Non-products.** The same expansion along the exact chart family, with the fibre W(ζ₀ + Z/K, 1/K)
+  of Theorem CC_ED (`SURFACE_FIBRES.md` §6), replaces (ν_V) by the corresponding (ν_V⁺).
+* **Example and check.** `num/cc_check.py`, part (3), has a corner chart (k = 1, k′ = 0,
+  θ = (1, √2)) with N₁′ ≡ 0 on the chart family, so j₀ = 2.
+  * There ν₂ = ∂_{Z₃}N₁′·N₂/λ, from the shift N₂/(2πiKλ) of Z₃ by the second row.
+  * The predicted u₁ matches the exponential points found by Newton's method to 3·10⁻⁵ at K = 10⁶
+    and 2·10⁻²⁸ at K = 10³⁰.
+  * Re L₁/log K tends to −2 (−1.68 → −1.89), and Re L₂/Re L₁ to √2.
 
 ### 4b. Two rational characters (s = 2): boundary charts
 
@@ -1818,7 +1873,8 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
     Theorem GC:* the bad set lies in N_q ∪ ⋃v_{D_i}^⊥, which (E) and case (α) take care of;
   * ~~or failure of Lemma H_e's conditions~~ (not needed: Corollary GG covers s = 0 with (E));
   * or a degenerate BC₂;
-  * or the degenerate cases of (γ): failure of (ν), non-schön W, h_D constant.
+  * or the degenerate cases of (γ): failure of (ν) (*since then* Theorem LS₂⁺, under (ν⁺) and
+    (u-dom)), non-schön W, h_D constant.
 * **(S1)** The degenerate real-part contacts listed in §2.
 * **(S2a)** Rational coincidences that remain open:
   * ~~case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
@@ -1828,7 +1884,8 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
     Theorem BC₂ (§4b). Left inside s = 2: f not étale at a point coincidence; ν tangent to f(D);
     [κ] constant on D (this includes unequal orders k₁ ≠ k₂); and N^♮ ≡ 0;
   * w* ∈ B ∖ (omitted values), where the fibre problem degenerates;
-  * failure of (ν), where the cancellation argument of Theorem LS⁺ should apply.
+  * failure of (ν), where the cancellation argument of Theorem LS⁺ should apply. *Since then:*
+    Theorem LS₂⁺ (§4a), under (ν⁺) and (u-dom).
 * **(S2b), (S2c)** (E) failing at every smooth real point, and real points that are all
   singular: surface versions of the singular charts of `PRODUCTS_CURVE.md`. *(S2b) with r = 1 is
   settled* (Lemmas EF and CYL with Theorem PC): W is then T_R-invariant, and X × W reduces to a
