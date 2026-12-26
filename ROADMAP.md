@@ -707,7 +707,7 @@ the case where X has real directions at infinity.
 |---|---|---|---|
 | e = 0 (π₁ dominant) | [lit] Brownawell–Masser | [lit] Brownawell–Masser | [lit] Aslanyan–Kirby–Mantova, Thm 5.1 |
 | Products X × W, W a free curve | [P] Theorem E at a puncture (Lemma D(b), Corollary D′) | [P] Theorem PC, every degree (`PRODUCTS_CURVE.md`) | [P] Theorem PCZ (`DENSITY_CURVE.md`) |
-| Non-products with curve fibres (e = 1) | [P] Corollary E_V′ at every end-type component of C_X, under TRI and ¬(NF), in either regime (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7h); no schön condition (Theorem TR°) and no (CI) at non-degenerate charts (Theorem CI_K) | [P] at every density-good component of C_X (Theorem M1, `ASSEMBLY_E1.md`): end type with no irrationality condition (Lemma ZR_E), real type irrational (Corollary ZC), rational hyperplanes under (OP3) and (Q) (Corollary DR) |
+| Non-products with curve fibres (e = 1) | [P] Corollary E_V′ at every end-type component of C_X, under TRI and ¬(NF), in either regime (`CURVE_FIBRES.md` §6) | [P] Theorem PC_V, under (TR°), outside a small residue of the case (R) and the case (NF) (`CURVE_FIBRES.md` §§2–7h); no schön condition (Theorem TR°) and no (CI) at non-degenerate charts (Theorem CI_K) | [P] at every density-good component of C_X (Theorem M1, `ASSEMBLY_E1.md`): end type with no irrationality condition (Lemma ZR_E), real type irrational (Corollary ZC), E⁺-type factors at simple edge roots (Theorem Z_E⁺), rational hyperplanes under (OP3) and (Q) (Corollary DR) |
 | Products, W a surface | [P] Theorem G for almost every linear position of X and schön W; lower faces by Theorem FK and Corollary FG (FG uses Gallinaro) | [P] Theorem PS at every smooth real point of C, under listed non-degeneracy conditions; its GG cases use Gallinaro (`PRODUCTS_SURFACE.md`) | [P] Theorem Z_m at ends; Theorems ZI and ZR at charts with (I) or (ZR). Open at the LS₂, LS₂c and BC₂ points |
 | Products, dim W ≥ 3 | [P] as for surfaces | [P] Corollary GG at smooth real points with (E), and with (F) or a non-exceptional coincidence (Gallinaro); end charts of type E₂ away from real type | [P] Z_m, ZI and ZR, as for surfaces |
 | Non-products, e ≥ 2 | [P] Theorem G_V for almost every linear position, under (CI) and TRI; Theorem FK_V at lower faces | [P] Corollary GG at a = 0 (Gallinaro); K-adic cell charts at transverse crossings (Theorem KC_e); Corollary GG_K at the other crossings (Gallinaro) | [P] Theorems ZI_K and ZI_KK at irrational directions. Not written at FK_V points |
@@ -762,8 +762,8 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
     genericity condition (OP3) on lattices of relations and one non-vanishing (Q). Left: their
     failures, and the LS_V′ (iii)/(iv) charts;
   * Rouché charts at initial components of multiplicity ≥ 2 (`CURVE_FIBRES.md` §7f);
-  * E⁺_V points and multiple end-type factors without (c) (both need a log-polynomial version of
-    the products' ray lemma, `CURVE_FIBRES.md` §7i), LS₂-type points and FK_V points;
+  * E⁺-type charts whose edge polynomial has only multiple roots (simple roots are done:
+    `CURVE_FIBRES.md` §7i, Theorem Z_E⁺ and Corollary Z_E⁺′), LS₂-type points and FK_V points;
   * non-reduced top forms.
 
 ### 7.1 Route A: the steps
@@ -839,8 +839,9 @@ it would be a new EAC theorem by itself.
      * *Left:* the higher-order cancellation (the first-order balance vanishes at the lattice
        point, for instance 𝔩_lin = 0 and S₁ = 𝔩₀). Its next order needs the polynomial structure
        of the target at that order.
-  4. **Density at E⁺_V points and along rays failing (ND).** *Done along rays, under two stated
-     conditions [P]; open at E⁺_V points* (`CURVE_FIBRES.md` §7i).
+  4. **Density at E⁺_V points and along rays failing (ND).** *Done [P]* along rays under two
+     stated conditions, and at E⁺_V points with a simple root of the edge polynomial
+     (`CURVE_FIBRES.md` §7i).
      * Theorem ND: for free V, (ND) holds on a Zariski-dense set of rays of every offset-periodic
        chart (EK at rational linear factors, KZ′, LS_V (i)/(ii), KC_q).
      * It needs (OP3), that the lattice of relations is generically constant in the offset, and
@@ -851,9 +852,13 @@ it would be a new EAC theorem by itself.
        * failures of (OP3) (countably many rational coincidences) and of (Q) (a weakly special
          degeneracy);
        * the LS_V′ (iii)/(iv) charts;
-       * E⁺_V points. Their rays carry a rotating phase, so Lemma RR_K does not apply. The
-         products' resultant proof (L = log u as an independent variable) needs a log-polynomial
-         version for non-products, which is not written.
+       * at E⁺_V points, only multiple roots of the edge polynomial. *Done since:* Theorem Z_E⁺.
+         The rays carry a rotating phase, so Lemma RR_K does not apply, and the products'
+         resultant proof needs the X-equation to be polynomial in log u. Instead, the end
+         coordinate is exponentially small, so the fibre can be truncated there. The truncated
+         solutions are convergent series in (1/K, log K), with log K treated as an independent
+         variable, and such a series cannot be exponentially small along a ray. Corollary Z_E⁺′
+         does the same for multiple end-type factors without (c).
   5. **State the assembled theorem** (EAC with density for dim π₁(V) ≥ n − 1 at K-generic
      parameters) and check its case analysis end to end. *Done [P]* (`ASSEMBLY_E1.md`, Theorem
      M1 and Corollary M1g).
@@ -869,13 +874,13 @@ it would be a new EAC theorem by itself.
          Corollary DR applies.
      * The density for e = 0 is Aslanyan–Kirby–Mantova, Thm 5.1.
   * *Left for M1:* the residue of `ASSEMBLY_E1.md` §3, in this order.
-    * (N4): density at E⁺-type factors (m_R ≥ 2 without (c)). It needs a log-polynomial version
-      of the products' ray lemma. It is the only residue item that is generic in its stratum.
     * (N6): rational hyperplanes, where (OP3) or (Q) fails, only LS_V′ (iii)/(iv) charts occur,
       or (E1), (E2) or (TR)(iii) block Theorem R.
     * (N3): initial components of multiplicity ≥ 2, through the annulus coordinate of the
       skeleton.
-    * (N5): multiple roots of g.
+    * (N4), (N5): multiple roots of the edge polynomial or of g. *Done since:* density at
+      E⁺-type factors with a simple edge root (Theorem Z_E⁺, Corollary Z_E⁺′); the first version
+      of the residue had the whole E⁺ type here.
     * (N1), (N2), (N0): coupling, (NF) and ownership, which are structural degeneracies of the
       fibre.
 

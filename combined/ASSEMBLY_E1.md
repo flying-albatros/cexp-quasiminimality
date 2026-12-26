@@ -22,7 +22,7 @@ hypotheses are verified there, or with an item of an explicit residue.
   * coupling;
   * (NF);
   * initial components of multiplicity ≥ 2;
-  * multiple factors without condition (c);
+  * multiple roots of the edge polynomial at multiple factors without condition (c);
   * multiple roots of g;
   * for rational hyperplanes, failures of (OP3) or (Q) or of the charts of Theorem R.
 
@@ -36,6 +36,9 @@ hypotheses are verified there, or with an item of an explicit residue.
   * Density for moving coincidence values needs a rational direction with a coincidence. Lemma
     K_V ("outside a meagre set") does not give one. Its exceptional set is locally a finite union
     of analytic hypersurfaces, so such directions exist (`CURVE_FIBRES.md` §7i, "Moving roots").
+* *Update.* The first version of this note left density at multiple factors without (c) (the E⁺
+  type) open. It is now Theorem Z_E⁺ and Corollary Z_E⁺′ of `CURVE_FIBRES.md` §7i, at simple roots
+  of the edge polynomial.
 * **What this does not give.**
   * It does not prove Zilber's conjecture. Bays–Kirby need EAC for all free rotund V, and the
     strata e ≥ 2 are open (ROADMAP §7.3, M2 and M3).
@@ -70,10 +73,10 @@ hypotheses are verified there, or with an item of an explicit residue.
 
 | Type of Z(R) | EG if | DG if |
 |---|---|---|
-| End type | always (Corollary E_V′) | the TRI zero is non-degenerate, and either m_R = 1, or (c) holds and g has a simple root at generic contacts (Corollary ZC(3), (4); Lemma ZR_E) |
+| End type | always (Corollary E_V′) | the TRI zero is non-degenerate, and, at generic contacts: m_R = 1; or (c) holds and g has a simple root; or (c) fails and the edge polynomial E_ζ has a simple root (Corollary ZC(3), (4); Lemma ZR_E; Corollary Z_E⁺′) |
 | Real type, irrational, m_R = 1 | always (Theorem KC(2)) | at generic ξ₀, some crossing component of in_a(𝒞) has m_Γ = 1 (Corollary ZC(1)) |
 | Real type, irrational, m_R ≥ 2, (c) | always (Corollary K_SV) | as above, and g_{ξ₀} has a simple root at generic ξ₀ (Corollary ZC(2)) |
-| Real type, m_R ≥ 2, no (c) | always (Proposition E⁺_V) | never: not proved (§7i) |
+| Real type, m_R ≥ 2, no (c) | always (Proposition E⁺_V) | at generic ξ̂ the root σ₀ of E_ξ̂ is simple and the zero τ̂₀ of L̂ non-degenerate (Theorem Z_E⁺) |
 | Rational hyperplane q·y, m_R = 1 or (c) | some ξ₀ ∈ q^⊥ has a transverse crossing or a coincidence (Corollaries EK, K_SV, VK(2)); or a root of g moves (Lemma K_V); or (R) holds and Theorem R applies at some ξ₀ | some rational ξ₀ ∈ q^⊥ carries an offset-periodic chart (EK, K_SV, VK(2), KZ′, LS_V (i)/(ii), or KC_q with A = B = 0) that satisfies (OP3) and (Q) (Corollary DR) |
 
 In the last row, "Theorem R applies" means: simple roots of g if m_R ≥ 2, (TR)(iii) along its
@@ -152,10 +155,13 @@ Each item names the result, its hypotheses, and where they come from.
   * Contacts exist since dim Z_ℝ(R) ≤ n − 2.
   * Ownership: Theorem CI_K(1) needs m_R = 1 (a simple X-root) and a non-degenerate TRI zero.
     Otherwise (CI′) is needed.
-* **End type, density.** Corollary ZC(3) for m_R = 1, and ZC(4) for (c) with a simple root.
+* **End type, density.** Corollary ZC(3) for m_R = 1, ZC(4) for (c) with a simple root of g, and
+  Corollary Z_E⁺′ for m_R ≥ 2 without (c), with a simple root of the edge polynomial.
   * (N_K) holds at generic contacts: T(ζ) ≠ 0, ∂_vR(ζ) ≠ 0, and the TRI zero is non-degenerate.
-  * (I) is not needed. By Lemma ZR_E, resonant contacts satisfy (ZR).
-  * Ownership: as for existence. For ZC(4) the X-part is non-degenerate at a simple root of g.
+  * (I) is not needed. By Lemma ZR_E, resonant contacts satisfy (ZR). Corollary Z_E⁺′ needs no
+    irrationality either: it uses the lattice points of a whole cone.
+  * Ownership: as for existence. For ZC(4) and Z_E⁺′ the X-part is non-degenerate at the simple
+    root.
 * **Real type, irrational, m_R = 1.**
   * Existence: Theorem KC(2), at ξ₀ ∈ 𝒰 with ∇S(ξ₀) ∉ ℝ·ℚⁿ (a comeagre set, by Lemma K(i)) and
     with (A) at ξ₀.
@@ -172,8 +178,11 @@ Each item names the result, its hypotheses, and where they come from.
 * **Real type, m_R ≥ 2 without (c)** (irrational or a rational hyperplane).
   * Existence: Proposition E⁺_V, with (A) at 2πiξ̂ on a symmetric open set, and (B) for the
     choice of the edge −v.
-  * Density: not proved. The rays carry a rotating phase, so Lemma RR_K does not apply
-    (`CURVE_FIBRES.md` §7i).
+  * Density: Theorem Z_E⁺, at a simple root σ₀ of E_ξ̂ and a non-degenerate τ̂₀. The rays
+    carry a rotating phase, so Lemma RR_K does not apply. Instead the end coordinate is
+    exponentially small, the fibre is truncated there, and the truncated solutions are convergent
+    series in (1/K, log K), which cannot be exponentially small along a ray (`CURVE_FIBRES.md`
+    §7i).
 * **Rational hyperplane S = q·y, m_R = 1 or (c).** Existence:
   * at a transverse crossing, Corollary EK or K_SV, over every lattice point near Kξ₀;
   * at a crossing vertex with a coincidence, Corollary VK(2) or K_SV;
@@ -251,8 +260,9 @@ following, read off the table. Each is tied to a gap of `CURVE_FIBRES.md`.
 * **(N3) Multiplicity of initial components.** For real type: at generic ξ₀, every crossing
   component of in_a(𝒞) has m_Γ ≥ 2. For end type: the TRI zeros are degenerate at every
   admissible end. Density there needs the annulus coordinate of the skeleton (§7f).
-* **(N4) E⁺ type.** m_R ≥ 2 without (c), for either type. Density needs a log-polynomial version
-  of the products' ray lemma (§7i).
+* **(N4) E⁺ type with multiple edge roots.** m_R ≥ 2 without (c), for either type, and the edge
+  polynomial has no simple root at generic points. Theorem Z_E⁺ needs a simple root for its
+  implicit function theorem (§7i).
 * **(N5) Multiple roots.** (c) holds, but g has no simple root at generic points.
 * **(N6) Rational hyperplanes.** At every rational ξ₀ ∈ q^⊥, every offset-periodic chart fails
   (OP3) or (Q), or only charts of types (iii)/(iv) of Theorem LS_V′ occur, or there is no chart.
@@ -266,16 +276,15 @@ exponential points only through (N0), or if it is a rational hyperplane in case 
 Theorem R does not apply ((E1), (E2), multiple roots, or (TR)(iii) failing along its paths).
 
 *Remarks.*
-* **Closedness.**
-  * (N1), (N2), (N3), (N5) and the failure of (Q) are closed or constructible conditions on the
-    data of the component, which fail for generic data.
-  * (N4) is not. Within the closed set m_R ≥ 2, the failure of (c) is the generic case. So the E⁺
-    type is a genuine part of the residue, not a coincidence of the data.
+* **Closedness.** (N1)–(N5) and the failure of (Q) are closed or constructible conditions on the
+  data of the component, which fail for generic data. *Revised:* in the first version (N4) was
+  the whole E⁺ type, which is generic within m_R ≥ 2; Theorem Z_E⁺ removed that.
 * **Examples.**
-  * (N4): X = {(y₁ − √2y₂)² + y₃ = x} with n = 3. Here Φ₂ = S² with S irrational, and S ∤ Φ₁, so
-    C_X has one component, of real type and E⁺ type. For a non-product V over X, existence holds
-    by Proposition E⁺_V under (A) and (B), and density is open. For products over the same X,
-    Theorem PCZ gives density (Proposition GR(b)).
+  * E⁺ type: X = {(y₁ − √2y₂)² + y₃ = x} with n = 3. Here Φ₂ = S² with S irrational, and
+    S ∤ Φ₁, so C_X has one component, of real type and E⁺ type. The edge is binomial, with
+    σ² = −y₃/(2πi(∂_vS)²) at ξ̂ (the explicit case of Theorem E⁺), so its roots are simple where
+    ξ̂₃ ≠ 0. For a non-product V over X with (A), (B) and a non-degenerate τ̂₀, Proposition E⁺_V
+    and Theorem Z_E⁺ give Zariski-dense exponential points.
   * (N2): the fibre equation s₁ = y₂ over S = y₁ (`CURVE_FIBRES.md` §7f). There V has no
     exponential points tending to infinity in a generic real direction of Z(S). So a component
     can be bad for structural reasons, and the points must come from other components.
@@ -283,14 +292,14 @@ Theorem R does not apply ((E1), (E2), multiple roots, or (TR)(iii) failing along
   many free rotund V without Zariski-dense exponential points. Those with e ≤ 1 must be
   non-products in the residue at K-generic parameters: every component of C_X fails Definition
   G, identically in its family.
-* **Order of the residue by weight** (my assessment). (N4) is the only item that is generic in
-  its stratum, so it comes first. (N6) is next: these are the aligned resonances, which also occur
-  for products, where the ray lemma settles them. (N3) needs the skeleton's annulus coordinate.
-  (N1), (N2) and (N0) are structural degeneracies of the fibre.
+* **Order of the residue by weight** (my assessment). (N6) comes first: these are the aligned
+  resonances, which also occur for products, where the ray lemma settles them. (N3) needs the
+  skeleton's annulus coordinate. (N4) and (N5) are multiple roots, which need the next term of a
+  Newton polygon. (N1), (N2) and (N0) are structural degeneracies of the fibre.
 
 ## 4. Status
-[P]. Theorem M1 is an assembly. Its new ingredients are Corollary E_V′, Lemma ZR_E, Corollary ZC(4)
-and the moving-roots remark of `CURVE_FIBRES.md` §7i, all short. Everything rests on the [P]
+[P]. Theorem M1 is an assembly. Its new ingredients are Corollary E_V′, Lemma ZR_E, Corollary ZC(4),
+the moving-roots remark of `CURVE_FIBRES.md` §7i, and Theorem Z_E⁺ with Corollary Z_E⁺′. Everything rests on the [P]
 results it cites, which need an independent check (ROADMAP §7.3, "In parallel: verification").
 No numerical check is attached. The ingredients have their own checks (`CURVE_FIBRES.md` §8,
 `DENSITY_CURVE.md` §4).

@@ -101,8 +101,11 @@ the ROADMAP's chart-completeness list.
     chart, under a genericity condition (OP3) on the lattices of relations and one first-order
     non-vanishing (Q). The proof uses Ax's theorem, a dimension count and freeness.
   * This gives density at the aligned resonances (Corollary DR).
-  * Density at E⁺_V points is reduced to a log-polynomial version of the products' ray lemma,
-    which is not proved.
+  * Density at E⁺_V points (Theorem Z_E⁺): their end coordinate is exponentially small, so the
+    fibre can be truncated there, and the truncated solutions are convergent series in
+    K^{−1/N} and log K that cannot be exponentially small along a ray. Corollary Z_E⁺′ does
+    the same for multiple end-type factors without (c). Both need a simple root of the edge
+    polynomial.
 * **Assembly check (`ASSEMBLY_E1.md`) [P], new.** Checking the e ≤ 1 case analysis end to end
   added three results here.
   * Corollary E_V′ (§6): Theorem E_V holds at every component of C_X with a contact, for instance
@@ -112,8 +115,8 @@ the ROADMAP's chart-completeness list.
     ZC(4) covers multiple end-type factors with (c).
   * §7i: when the roots of g move, rational directions with a coincidence exist, so Corollary DR
     covers that case.
-* **Not claimed.** Density where (OP3) or (Q) fails, at the charts of LS_V′ (iii)/(iv), at E⁺_V
-  points and at multiple end-type factors without (c); the degenerate leftovers of
+* **Not claimed.** Density where (OP3) or (Q) fails, at the charts of LS_V′ (iii)/(iv), and at
+  E⁺-type charts whose edge polynomial has only multiple roots; the degenerate leftovers of
   (R°); V failing (TR°) for every admissible system, or in case (NF) (§7f); Rouché charts and
   multiple roots for V failing (CI′) (§7g); density at initial components of multiplicity ≥ 2. Nothing here is machine-checked, and it needs an
   independent check.
@@ -731,8 +734,10 @@ at irrational directions.
     the s-projection of the ray curve to lie in no coset of a proper subtorus. Asymptotically
     that projection is the curve K ↦ K^a t*, whose monomials with exponent ⊥ a are constant at
     leading order. So the next-order terms decide, and this is not done.
-* **E⁺_V points, multiple roots of g, and multiple end-type factors without (c).** These are
-  degenerate charts for density, as for products before `DENSITY_CURVE.md`.
+* **E⁺_V points, multiple roots of g, and multiple end-type factors without (c).** These were
+  degenerate charts for density here. *Since then (§7i):* Theorem Z_E⁺ and Corollary Z_E⁺′ give
+  density at the E⁺-type charts with a simple root of the edge polynomial. Multiple roots of g,
+  or of the edge polynomial, remain.
 * **No numerical check** is attached to Theorem ZI_KK. Its two ingredients are checked
   separately: accumulation on Σ in `general_kronecker_check.py`, and the K-adic mechanism in
   `curve_fibres_check.py`.
@@ -1720,8 +1725,8 @@ conditions. Here (ND) is derived, on a Zariski-dense set of rays, for every free
 whose leading position depends on the offset only through a residue class. These are all the
 charts at the aligned resonances (rational linear factors S = q·y). Two conditions remain: a
 genericity condition (OP3) on the lattices of relations, and one first-order non-vanishing (Q).
-For E⁺_V points the same argument would apply, given a version of the ray lemma that §7i
-describes but does not prove.
+E⁺_V points need a different argument (Theorem Z_E⁺ below): their end coordinate is
+exponentially small, so the fibre can be truncated there.
 
 **Rays and offsets.**
 * Let r ∈ ℤⁿ be primitive. The *offset* of a lattice point p is its class p₁ ∈ ℤⁿ/ℤr. Offsets
@@ -1765,8 +1770,7 @@ describes but does not prove.
     when Λ₁ = Λ_gen, and then Λ = Λ_gen.
   * **(Q)** For a rational linear factor S = q·y: s^q is non-constant on 𝒟_{p₁} for p₁ ∈ P′. Since
     s^q = e^{q·y} = e^{w* + σ_X} on the chart, this says that σ_X is not identically 0 along the
-    ray. It holds as soon as S₁ ≠ 0, the first-order coefficient of Theorem LS_V. (For E⁺_V rays,
-    (Q) would not be needed; see the paragraph on E⁺_V points below.)
+    ray. It holds as soon as S₁ ≠ 0, the first-order coefficient of Theorem LS_V.
 
 > **Theorem ND (non-degeneracy of rays) [P].** Let V be free and irreducible, with curve fibres.
 > Let an offset-periodic chart at a rational direction r be given on a residue class C, and assume
@@ -1835,25 +1839,101 @@ that curve Zariski dense. (Corollary RD_K.) ∎
   directions. Corollary DR therefore applies to moving roots as well, under (OP3) and (Q), with
   the charts of Corollary VK(2).
 
-**E⁺_V points: what is missing.**
-* The points of Proposition E⁺_V lie over every lattice point of an open cone Γ′ (as in step 4 of
-  Theorem E⁺, `CHART_COMPLETENESS.md` §2.5). Along a ray p₁ + 𝔪ω in Γ′, the end coordinate is
-  u = e^{2πit}, with t = t₀(p) + K^{θ*}σ.
-  * Its modulus tends to 0 like e^{−cK^{θ*}}.
-  * Its phase e^{2πi Re t} rotates, because Re t grows linearly in 𝔪.
-  * So, as a function of real 𝔪, the ray curve is not definable in ℝ_{an,exp}, and Lemma RR_K does
-    not apply.
-* Parametrising by u does not cure this by itself. The logarithm L_𝔪 = 2πit_𝔪 of u_𝔪 that the
-  exponential points use changes branch with 𝔪. So these points do not lie on one curve
-  u ↦ (y(u), s(u)) with a fixed branch of log u.
-* For products, Lemma RR of `DENSITY_CURVE.md` treats L = log u as an independent variable. It uses
-  that the X-equation is polynomial in (𝔪, L), with coefficients meromorphic in u, and eliminates 𝔪
-  by a resultant.
-* For a non-product, the fibre's end coordinate τ enters y through E·log τ ≈ E(a′·log K + log τ̂).
-  So the system is polynomial in 𝔪, L and log 𝔪, with coefficients analytic in u.
-* A version of Lemma RR for such log-polynomial systems would give density at E⁺_V points by the
-  argument of Theorem ND. There (Q) is not needed: for μ ∈ ω^⊥ ∩ v^⊥, μ·y = 2πiμ·p₁ + const on the
-  ray, so c′_μ has linear part 2πiμ. This version is not written here.
+**E⁺_V points: density by truncation at the end.**
+* The points of Proposition E⁺_V lie over every lattice point of an open cone Γ′ (steps 4 and 5
+  of Theorem E⁺, `CHART_COMPLETENESS.md` §2.5). Along a ray their end coordinate
+  u = e^{2πit}, t = t₀(p) + K^{θ*}σ, has a rotating phase, since Re t grows linearly. So the ray
+  curve is not definable as a function of real 𝔪, and Lemma RR_K does not apply.
+* The products' Lemma RR (`DENSITY_CURVE.md`) treats L = log u as an independent variable, and
+  needs the X-equation to be polynomial in L. For a non-product the fibre depends on y, so this
+  fails.
+* But u is exponentially small: |u| ≤ e^{−cK^{θ*}}. So the u-terms of the fibre equations can be
+  dropped at an exponentially small cost. What is left contains no exponentials. Its solutions
+  are convergent power series in finitely many monomials K^{−r}(log K)^b, and such a series cannot
+  be exponentially small along a ray without vanishing.
+* This is the vertex case of Theorem Z_m (`DENSITY_EM.md` §4), with a two-variable expansion in
+  (1/K, log K) in place of algebraicity. It needs neither rays of offsets nor Ax's theorem, and
+  freeness of V does not enter.
+
+> **Theorem Z_E⁺ (density at E⁺_V points) [P].** Assume the hypotheses of Proposition E⁺_V.
+> Assume also that, at generic ξ̂ ∈ 𝒪, the root σ₀ of E_ξ̂ used there is simple and L̂(ζ̂, ·) has a
+> non-degenerate zero τ̂₀ (automatic under (TR)(iii)). Then the exponential points of V are
+> Zariski dense in V.
+
+*Proof.* We use the notation of Proposition E⁺_V and Theorem E⁺. Put ξ(p) := p + vt₀(p), and
+K := λ·ξ(p) for a linear form λ that is positive on the cone. Then K is holomorphic in p, and
+K(p + jv) = K(p).
+1. **The end of V.** Take y near infinity in the directions of the chart, and |u| < K^{−C₁}.
+   There the normalised fibre equations have a unique solution τ̂ = T(y, u) near τ̂₀, holomorphic in
+   u, because the u-terms are O(|u|K^C) and τ̂₀ is non-degenerate. So near the end, V is the graph
+   of s = u^v(K^{a′}T(y, u))^E over (y, u), with y in an open subset X₀ of X.
+2. **Truncated approximants.** For p in a complex neighbourhood of the real cone, solve the system
+   of Proposition E⁺_V with the u-terms of the fibre equations deleted. The unknowns are (σ, τ̂).
+   The equations are the X-equation for y = 2πi(ξ(p) + vK^{θ*}σ) + E(a′ log K + log τ̂),
+   normalised as in step 2 of Theorem E⁺, and the u-leading parts of the fibre equations,
+   normalised by K^{−M_j}.
+   * Treat ℓ := log K as an independent variable for the moment. Then the normalised system reads
+     𝔉(σ, τ̂; ζ̂, w) = 0, with 𝔉 holomorphic near (σ₀, τ̂₀; ζ̂₀, 0) and ζ̂ := 2πiξ(p)/K.
+   * Here w is a finite list of monomials K^{−r_i}ℓ^{b_i} with rational r_i > 0. They are the gaps
+     of the Newton polygon and of the K-adic weights, K^{θ*−1}, ℓK^{−1} and K^{−1}, and the
+     α-terms of the X-equation, which are polynomial in ℓ.
+   * At w = 0 the system is (E_ξ̂(σ), L̂(ζ̂, τ̂)). It is block diagonal, with the non-degenerate
+     zero (σ₀, τ̂₀). The implicit function theorem gives a holomorphic solution (σ°, τ̂°)(ζ̂, w).
+   * Setting ℓ = log K defines y°(p) ∈ X, holomorphic in p, with y°(p + λv) = y°(p).
+3. **The exponential points are exponentially close.** At a lattice point p of Γ′, the point y_p
+   of Proposition E⁺_V solves the full system. It differs from the truncated system by the
+   u-terms, which are O(e^{−cK^{θ*}}K^C), since Im t ≥ cK^{θ*}. The zero is non-degenerate, so
+   |y_p − y°(p)| ≤ e^{−c′K^{θ*}}.
+4. **Expansion at the end.** Let G ∈ ℂ[y, s^{±1}] vanish at all exponential points, and suppose
+   G ∉ I(V).
+   * By step 1, G = Σ_{k ≥ k_min} u^kĜ_k(y) on V near the end. Each Ĝ_k is a polynomial in y, in
+     K^{a′}T(y, 0) and its inverse, and in the u-derivatives of T at u = 0. These are rational in
+     (y, T(y, 0)), with a unit denominator. So Ĝ_k is holomorphic near X₀ with polynomial bounds,
+     and |Ĝ_k| ≤ CK^{C+C₁k} by Cauchy's estimate on |u| = K^{−C₁}.
+   * Since G ∉ I(V), some Ĝ_k does not vanish on X₀. Let k₀ be the least such k.
+   * At y_p, G = 0 gives |Ĝ_{k₀}(y_p)| ≤ CK^C|u_p| ≤ e^{−cK^{θ*}}K^C. By step 3,
+     |Ĝ_{k₀}(y°(p))| ≤ e^{−c″K^{θ*}} at every lattice point p of Γ′ with K large.
+5. **Along a ray the values are not exponentially small.** Fix ω ∈ Γ′ ∩ ℤⁿ, and put p := 𝔪ω and
+   x := 1/𝔪. Then K = 𝔪λ·ξ(ω), ζ̂ is constant, and ℓ = log 𝔪 + c.
+   * Every factor of Ĝ_{k₀}(y°) is a power of K times a holomorphic function of (σ°, τ̂°, w). So
+     Ĝ_{k₀}(y°(𝔪ω)) = 𝔪^Dψ(x, ℓ) with
+     ψ(x, ℓ) = Σ_{a ∈ (1/N)ℕ} x^aP_a(ℓ),
+     where P_a is a polynomial of degree ≤ Ca + C. The series converges absolutely for small x and
+     |ℓ| ≤ x^{−ε}, because the power series in w does.
+   * Suppose some P_a ≢ 0, and let a₀ be the least such a. On the curve ℓ = log 𝔪 + c, the terms
+     with a > a₀ are O(x^{a₀+1/(2N)}), by absolute convergence in w, and |P_{a₀}(ℓ)| is bounded
+     below for large ℓ. So |Ĝ_{k₀}(y°(𝔪ω))| ≥ c𝔪^{D−a₀} for large 𝔪, against step 4.
+   * So ψ ≡ 0, and Ĝ_{k₀}∘y° vanishes on the half-line {𝔪ω : 𝔪 ≥ R}.
+6. **Conclusion.**
+   * Take a subcone Γ″ with compact closure of directions in Γ′. The half-lines of step 5, over
+     all ω ∈ Γ″ ∩ ℤⁿ, are dense in {p ∈ Γ″ : K(p) ≥ K₀}, with K₀ uniform by compactness. So
+     Ĝ_{k₀}∘y° vanishes there, and by analyticity on a complex neighbourhood.
+   * The differential of p ↦ y°(p) is 2πi(I + v∇t₀(p)ᵀ) + o(1), with kernel ℂv. So p ↦ y°(p) is
+     a local biholomorphism from ℂⁿ/ℂv onto an open subset of X₀.
+   * So Ĝ_{k₀} vanishes on an open subset of X₀, hence on the component of X₀ that carries the
+     chart. This contradicts the choice of k₀, so G ∈ I(V). ∎
+
+> **Corollary Z_E⁺′ (end-type multiple factors) [P].** Let R be a factor of Φ_d of multiplicity
+> m ≥ 2 with a contact (Corollary E_V′), such that (c) fails for R: R^{m−j} ∤ Φ_{d−j} for some
+> 1 ≤ j ≤ m − 1. Let E_ζ(σ) be the edge polynomial of the steepest edge of Theorem E⁺, formed with
+> the coefficients c_{j,a}(ζ) at a contact ζ. Suppose that at generic contacts E_ζ has a simple
+> root and the TRI zero is non-degenerate. Then the exponential points of V are Zariski dense.
+
+*Proof.* We list the changes to Theorem E⁺, Proposition E⁺_V and Theorem Z_E⁺.
+* **The chart.** At a contact ζ, write the X-part of the KGER point as
+  y = Kζ + sv + O(log K).
+  * Then Φ(y) − x = Σ_{j,a} K^{d−j−a}c_{j,a}(ζ)s^a + (α-terms), exactly as in step 2 of Theorem
+    E⁺ with K in place of |p|.
+  * Lemma E is algebraic and holds for complex R with ∂_vR ≢ 0. So θ* > 0, and s = K^{θ*}σ with
+    E_ζ(σ) = 0. The α-terms lie below the steepest edge, as in Proposition E⁺_V.
+  * The end is reached through Re(Kω₀) → −∞, not through Im σ, so every root σ₀ can be used.
+  * Rouché in (σ, t) at the isolated zero (σ₀, t₀) of (E_ζ(σ), L^{(v′)}(ζ, t)) gives the points.
+    By the argument of Lemma 2 of `DENSITY_EM.md`, there is one over every lattice point of an
+    open cone in ℤⁿ/ℤv.
+* **Density.** The proof of Theorem Z_E⁺ applies with u = e^{Kω}, which satisfies |u| ≤ e^{−cK}.
+  The approximants solve the truncated system near (σ₀, t₀). The map from lattice points to
+  approximants is a local biholomorphism onto an open subset of X, as in Lemma 3 of
+  `DENSITY_EM.md`. ∎
 
 *Remarks.*
 * **Why freeness enters.** Theorem ND is the non-product replacement for the freeness of W in
@@ -1870,14 +1950,16 @@ that curve Zariski dense. (Corollary RD_K.) ∎
   * Charts of types (iii) and (iv) of Theorem LS_V′, where the leading position moves with the
     offset, so (OP2) fails.
   * The weakly special degeneracy where (Q) fails, and failures of (OP3).
-  * Density at E⁺_V points. It needs the log-polynomial version of Lemma RR described above,
-    together with the analogue of (OP3).
+  * At E⁺_V points, nothing of this kind is needed (Theorem Z_E⁺), except a simple root of the
+    edge polynomial.
   * Density at Rouché charts of multiplicity ≥ 2 and at the non-degenerate charts of §7g is
     covered only where those sections say so.
 * **Status.** [P]. Theorem ND uses Ax's theorem, a dimension count with upper semicontinuity of
   fibre dimension, and freeness. (OP3) and (Q) are hypotheses, with their failure modes described
-  above. No new numerical check: the input of step 2 (σ_X non-constant along the rays, so s^q varies) is visible in
-  Example B, where K|y₁ + κ| stays at 0.0431.
+  above. Theorem Z_E⁺ uses the implicit function theorem and the asymptotics of convergent
+  series in two variables (1/K, log K). No new numerical check: the input of step 2 of Theorem ND
+  (σ_X non-constant along the rays, so s^q varies) is visible in Example B, where K|y₁ + κ| stays
+  at 0.0431.
 
 ## 8. Numerical checks
 
@@ -2118,10 +2200,11 @@ Theorem E_V, whose ingredients have checks of their own (`eplus_check.py`, `kger
     * Rational directions are done for rays satisfying (ND) (Corollary RD_K, §7e). By Theorem ND
       (§7i), for free V, (ND) holds on most rays of every offset-periodic chart under (OP3) and
       (Q). So the aligned resonances are done under these conditions (Corollary DR).
+    * E⁺_V points and multiple end-type factors without (c) are done at simple roots of the
+      edge polynomial (Theorem Z_E⁺, Corollary Z_E⁺′, §7i).
     * Left: failures of (OP3) or of (Q) (a weakly special degeneracy); the charts of LS_V′
-      (iii)/(iv), whose leading position moves with the offset; and E⁺_V points, which need a
-      log-polynomial version of the products' ray lemma (§7i), as do multiple end-type factors
-      without (c).
+      (iii)/(iv), whose leading position moves with the offset; and multiple roots of g or of the
+      edge polynomial.
 * **Fibres of dimension e ≥ 2.** See §7b: Theorem KC_e covers transverse crossings for real X.
   Left there: non-transverse crossings away from 0, the failure of Lemma X_e's recession
   conditions (i) and (ii), and complex X outside the dense case of Corollary EK_e(2).
