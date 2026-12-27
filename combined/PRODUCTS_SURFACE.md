@@ -2443,6 +2443,41 @@ point of an edge, with removable touching. (K ∩ Γ ≠ ∅ by Theorem A of `RI
    fibre maps onto S(P_ζ), so a non-zero multiple of lk(S(P_ζ), c′_{P_ζ}) vanishes, against
    step 3. ∎
 
+> **Lemma W₇ (the hyperplane case) [P].** Let n = 4, let W be free, and let C′ be a component of
+> C without real points that lies in a hyperplane H and is not a plane.
+> * **(a)** If H is not real, every contact at a cone σ with span_ℂ σ ⊆ H lies on one of the
+>   finitely many rulings C′ ∩ span_ℂ σ. So the hyperplane case is the ruling case.
+> * **(b)** If H = H_ℝ ⊗ ℂ is real, then Re(C′) = H_ℝ, and every maximal cone σ ⊄ H_ℝ whose
+>   relative interior meets H_ℝ carries isolated contacts. Such a cone exists unless every
+>   maximal cone of Trop(W) lies on one side of H_ℝ.
+
+*Proof.* (a) Write H = {ℓ·z = 0} with ℓ = a + ib, a, b real and independent, so that
+span σ = H ∩ ℝ⁴ = {a·x = b·x = 0}. If ζ ∈ C′ has Re ζ ∈ span σ, the real and imaginary parts of
+ℓ·ζ = 0 give b·Im ζ = a·Im ζ = 0. So ζ ∈ span_ℂ σ.
+
+(b) Clearly Re(C′) ⊆ H_ℝ.
+* *Onto.* Suppose x ∈ H_ℝ ∖ 0 is not in Re(C′). Then every great circle S(P_ζ) lies in the
+  2-sphere S(H_ℝ) and misses ±x̂, so it separates x̂ from −x̂ and represents a generator of
+  H₁(S(H_ℝ) ∖ {±x̂}) ≅ ℤ. But it is the image of a Hopf fibre, which is torsion (Lemma T of
+  `RI_DIM2.md`). So Re(C′) = H_ℝ.
+* *Isolated.* Let σ ⊄ H_ℝ with relint σ ∩ H_ℝ ≠ ∅. The contacts at σ are the points of C′ over
+  that ray. By the proof of Corollary W₄′ one is non-isolated only if C′ lies in a hyperplane
+  H′ ⊇ span_ℂ σ, which differs from H, so that C′ ⊆ H ∩ H′ is a plane; or if it lies on a
+  ruling ℂζ₁ ⊆ span_ℂ σ, and then the plane P_{ζ₁} lies in the line span σ ∩ H_ℝ. Both are
+  impossible.
+* *Existence.* Let φ be a linear form with kernel H_ℝ. If φ ≥ 0 on Trop(W), the barycentre
+  identity (proof of Theorem C of `RI_DIM2.md`) gives Trop(W) ⊆ H_ℝ, so the rational span of
+  Trop(W) is a proper subspace and W lies in a coset of a proper subtorus, against freeness. So
+  φ takes both signs. If some maximal cone has rays where φ has opposite signs, its relative
+  interior meets H_ℝ. Otherwise every maximal cone lies on one side. ∎
+
+* So in Corollary W₆′ the first bullet reduces to two cases: rulings of C′ inside span_ℂ σ, at
+  every σ concerned; or C′ in a real hyperplane H with every maximal cone of Trop(W) on one side
+  of H_ℝ, which is the analogue of (T2) for the real-part regime.
+* In the second case Re(C′) ⊆ H_ℝ exactly, so no higher-order term of C′ helps. A chart would
+  have to use the lower-order terms of X, which push the points of X off the direction of H, as
+  in the E⁺-type charts of §2c.
+
 * *Correction.* The first version of this section derived Corollary W₆′ from Proposition W₆
   alone, and asked for a degenerate point over one touching ray only. Lemma W₆(iv), with
   balancing, gives the stronger form above: every contact on the rays is degenerate.

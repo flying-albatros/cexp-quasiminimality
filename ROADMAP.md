@@ -1006,8 +1006,9 @@ them.*
      s = 0), of type (N) with degenerate contacts, of type (M) with degenerate data, or non-real
      with degenerate first- and second-order data at every branch at each of its finitely many
      real directions. A real component with an ordinary real cusp is good (Lemma E₂κ).
-   * *Left for n = 4:* the degenerate contacts of type (N), now only the blocked cones and the
-     degenerate ray contacts of Corollary W₆′, which also covers non-schön W there;
+   * *Left for n = 4:* the degenerate contacts of type (N), now only the degenerate ray contacts
+     of Corollary W₆′, which also covers non-schön W there, rulings inside span_ℂ σ, and C′ in a
+     real hyperplane H with every cone of Trop(W) on one side of H_ℝ (Lemma W₇);
      (q-deg) with the singular sign-changing cones; ν_I degenerate; the zero-ray case at singular
      branches, and m | j₁ with c̄_{j₁} real in Lemma E₂κ; the real-type items (items 3, 4 and 7
      there) at real components without such cusps, without crossings as in Lemma E₂χ, and with
