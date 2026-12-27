@@ -91,6 +91,9 @@
       singular branches. What is left there: the projected branch real, which for a non-real C′
       puts ℙ(C′) and ℙ(C̄′) on one cone with vertex on the ray, or a flat star.
       `num/e2pi_check.py`.
+      Lemma E₂π′: at a flat star the vanishing of the n-coordinate fixes the coordinate along the
+      other ray, β ≍ u^{j₀−j_b+m}, and balancing on the p-coordinates of the neighbours gives a
+      cone, unless the star lies in span(ξ₀, v_ρ). `num/e2piflat_check.py`.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -1460,7 +1463,9 @@ projected branch. It does not depend on the cone at the ray, and balancing suppl
 * **What is left at the cones at ρ.** Only real half-branches of π_ρ(B), and flat stars, where
   every neighbour of ρ lies in H_ρ. *Since then:* a real half-branch is a wall (Corollary W₈′,
   §2h): its points on the ray give exponential points by Corollary FK1, unless C′ lies in the
-  real hyperplane H_ρ ⊗ ℂ with a flat star, or with H_ρ rational and an omitted value.
+  real hyperplane H_ρ ⊗ ℂ with a flat star, or with H_ρ rational and an omitted value. And a
+  flat star gives contacts by Lemma E₂π′ below, unless the star lies in span(ξ₀, v_ρ) or
+  j_b = j₀.
   * In the setting of Lemma E₂ρ(c) the star at ρ₀ is not flat, since v₊ and v₋ lie on opposite
     sides of r^⊥ = H_{ρ₀}. So **(q-deg) shrinks to (P)**: r vanishes on a ray, and at every
     zero ray ρ₀ ∉ ℝξ₀ with a neighbour off r^⊥ the branch of π_{ρ₀}(C′) at [η₀] is real.
@@ -1471,6 +1476,46 @@ projected branch. It does not depend on the cone at the ray, and balancing suppl
   q(v₀) = 0 (j₀ = 3 and 4), a real tangent plane with ν₃ and μ on π_T of a ray (j₀ = 5), and a
   zero ray at a singular branch (m = 2). A control with a real projection keeps the contacts on
   the ray.
+
+**A flat star (Lemma E₂π′).** If every neighbour of ρ lies in H_ρ, then b_σ = 0 at every cone at ρ,
+T_B meets every span_ℂ σ, and Lemma E₂π(a) is empty. The n-coordinate must then vanish, and that
+condition fixes the coordinate along the other ray.
+
+> **Lemma E₂π′ (a flat star) [P].** In the setting of Lemma E₂π, suppose every neighbour of ρ
+> lies in H_ρ, and write a neighbour as v = v_ξξ₀ + v_pp + v_vv_ρ. For a half-branch with
+> j₁(ϵ) < j₀(ϵ) < ∞, let j_b < j₀ be the least j with b_j ≠ 0, so that R_ϵ := ϵ^{j_b}b_{j_b} is
+> real and non-zero. Suppose κ ∉ ℝ, or j₁ < j₀ − j_b + j_a with j_a the least j with a_j ≠ 0.
+> Then at σ = cone(v_ρ, v) with v_p ≠ 0, the points of the half-branch with Re ζ ∈ span σ satisfy
+> −Re ζ/2π = u^{j₁}a_ϵ(1 + o(1))·v_ρ + β·v,  β = −(mϵ^m e_ϵ/(j_b v_p R_ϵ))·u^{j₀−j_b+m}(1 + o(1)).
+> * They are isolated contacts with −Re ζ ∈ relint σ, near 2πiξ₀ if a_ϵ > 0 and near −2πiξ₀ if
+>   a_ϵ < 0, iff a_ϵe_ϵϵ^m v_pR_ϵ < 0. Then X × W has infinitely many exponential points.
+> * Such a cone exists unless every neighbour of ρ lies in span(ξ₀, v_ρ).
+
+*Proof.*
+1. **The conditions.** In step 3 of Lemma E₂π, b_σ = 0 makes the n-coordinate of −Re ζ/2π equal
+   to Y, which must vanish, and the others give ℓ = βv_ξ, w = β(v_p − sv_ξ) and A′ = X − βv_v.
+2. **β.** For the first order in β, use (1 + iw/s)^{j/m} = 1 + ijw/(ms) + O(|w/s|²) and
+   w/s = β(v_p/s − v_ξ). The terms j < j₀ have ϵ^jb_j real. So
+   Y = u^{j₀}e_ϵ(1 + O(u)) + β·u^{j_b}R_ϵ(j_bv_p/(ms))(1 + O(u)) + O(β²u^{j_b−2m}).
+   Since 1/s = ϵ^m/u^m, Y = 0 has a unique small root β, given by the formula, by the implicit
+   function theorem in β/u^{j₀−j_b+m}. Then |w| ≪ |s| since j₀ > j_b, so the expansion is valid.
+3. **A′.** X = u^{j₁}a_ϵ(1 + O(u)) + β·O(u^{j_a−m}) + O(β), with u^{j_a−m}β of order
+   u^{j₀−j_b+j_a}. If κ ∉ ℝ, j₁ = m < j₀ − j_b + j_a; otherwise this is the hypothesis. So
+   A′ = u^{j₁}a_ϵ(1 + o(1)), and the sign condition is that of A′ and β.
+4. **Isolated.** At a point γ(t) of B with t ≠ 0 small, T_ζS = span(γ(t), γ′(t)). Suppose
+   xγ + yγ′ = αv_ρ + β′v. The n-coordinate gives y = −xψ/ψ′ = −x(t/j_b)(1 + O(t)), the
+   ξ₀-coordinate x = β′v_ξ, and the p-coordinate xt^m(1 − m/j_b + O(t)) = β′v_p. Together
+   β′(v_ξt^m(1 − m/j_b + O(t)) − v_p) = 0, so β′ = 0 for small t when v_p ≠ 0, and then
+   x = y = α = 0. So T_ζS ∩ span_ℂ σ = 0, and step 1 of Lemma E₂β gives Theorems E_m and Z_m.
+5. **A cone.** Balancing at ρ, read in the basis (ξ₀, p, v_ρ) of H_ρ, gives Σ m_σc_σv_{p,σ} = 0.
+   So v_p takes both signs unless it vanishes at every neighbour. ∎
+
+* So the flat-star exception of Lemma E₂π is left only when the star of ρ lies in the plane
+  span(ξ₀, v_ρ), or when ψ has no non-zero term before its first non-real one (j_b = j₀), or in
+  the degenerate case of step 3.
+* `num/e2piflat_check.py` (§5) checks case B of `num/e2pi_check.py` in a basis with the whole star
+  of e₁ in H_ρ = e₂^⊥: β and A′ follow the law at the three cones, each cone gets contacts from
+  one half-branch (j₁ + j₀ + j_b + 1 = 11 is odd), and the contacts give exponential points.
 
 **What is left of D1 for surfaces** (ROADMAP M2 step 1(c)).
 * Components whose real points all lead, through the iteration, to complexified real subspaces:
@@ -4618,6 +4663,19 @@ step and δ moves by ω̄ per step.
   simple root (|det| = 2.5·10³ and 8.6), and Newton's method gives exponential points for
   K = 6.6·10⁶, …, 6.6·10¹⁰. |w/K − ω₀| ≍ 1/K, residuals are ≤ 4·10⁻⁵⁵ relative to K^{d_i}, and
   e^y lies on W to 3·10⁻⁵⁰.
+
+**Lemma E₂π′ (`num/e2piflat_check.py`, output `num/e2piflat_check.out`).**
+* **Setting.** Case B of the check of Lemma E₂π (κ = 0, j₁ = 3, j₀ = 5, j_b = 2), in the basis
+  ξ₀ = (1, 0, 1, 2), p = (2, 0, 0.5, −0.8), v_ρ = e₁, n = (0.3, 1, −2, 0.7), so that
+  H_ρ = e₂^⊥ contains the whole star e₃, e₄, −e₃−e₄ of e₁ in W = C₁ × C₂: b_σ = 0 at all three
+  cones, with v_p = 1.11, −0.556 and −0.556.
+* **The law.** At u = 2⁻¹², A′/(a_ϵu³) and β over its predicted value differ from 1 by ≤ 5·10⁻⁴ and
+  ≤ 8·10⁻⁴, at all three cones and for both half-branches.
+* **The cones.** Each cone gets contacts from exactly the half-branch with a_ϵe_ϵϵv_pR_ϵ < 0:
+  cone(e₁, e₃) near −2πiξ₀, the other two near +2πiξ₀.
+* **The points.** At cone(e₁, e₃), with s = −0.15 and θ rounded to 2⁻¹⁶, the root is simple
+  (|det| = 6.9·10⁵), and Newton's method gives exponential points for K = 6.6·10⁶, …, 6.6·10¹⁰,
+  with |w/K − ω₀| ≍ 1/K, residuals ≤ 2·10⁻⁴³ relative to K⁵ and e^y on W to 8·10⁻⁵¹.
 
 **Lemma W₄ (`num/w4_check.py`, output `num/w4_check.out`).**
 * **Setting.** n = 4, ζ₀ = −e₁ + iθ₀ with θ₀ = (0.3, 1, −0.5, 0.7), a point of C with Re ζ₀ on the

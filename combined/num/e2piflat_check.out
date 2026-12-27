@@ -1,0 +1,23 @@
+====================================================================================================
+Basis xi0 = (1, 0, 1, 2), p = (2, 0, 0.5, -0.8), v = e1, n = (0.3, 1, -2, 0.7): H_rho = e2^perp
+  cone(e1, e3    ): b = 0.0, (v_xi, v_p, v_v) = (0.4444, 1.111, -2.667)
+    eps = +1: A'/(a u^3) - 1 = 0.00034, beta/pred - 1 = 0.0006 (u = 2^-12); contacts none (predicted no)
+    eps = -1: A'/(a u^3) - 1 = 0.00034, beta/pred - 1 = 0.0006 (u = 2^-12); contacts near -2 pi i xi0 (predicted yes)
+  cone(e1, e4    ): b = 0.0, (v_xi, v_p, v_v) = (0.2778, -0.5556, 0.8333)
+    eps = +1: A'/(a u^3) - 1 = 0.00018, beta/pred - 1 = 0.00049 (u = 2^-12); contacts near +2 pi i xi0 (predicted yes)
+    eps = -1: A'/(a u^3) - 1 = 0.00018, beta/pred - 1 = 0.00049 (u = 2^-12); contacts none (predicted no)
+  cone(e1, -e3-e4): b = 0.0, (v_xi, v_p, v_v) = (-0.7222, -0.5556, 1.833)
+    eps = +1: A'/(a u^3) - 1 = 0.0005, beta/pred - 1 = 0.00071 (u = 2^-12); contacts near +2 pi i xi0 (predicted yes)
+    eps = -1: A'/(a u^3) - 1 = 0.0005, beta/pred - 1 = 0.00071 (u = 2^-12); contacts none (predicted no)
+  j1 + j0 + j_b + 1 = 11 is odd, so the two half-branches have opposite signs and every flat cone with v_p != 0 gets contacts
+====================================================================================================
+cone(e1, e3), eps = -1, s = -0.15: theta rounded to 2^-16, omega0 = ((-0.0189076 + 0.00038334j), (-0.00117942 + 6.37095e-5j)), |det| = 6.88e+5
+                 K   |w/K-om0|      res/K^5  W defect
+           6553600      4.7e-7      2.6e-55   4.3e-54
+          65536000      4.7e-8      4.7e-58   2.3e-53
+         655360000      4.7e-9      1.3e-57   1.6e-52
+        6553600000     4.7e-10      3.0e-57   2.9e-51
+       65536000000     4.7e-11      1.5e-43   7.3e-51
+====================================================================================================
+With the whole star of e1 in H_rho, Lemma E2pi(a) is empty, but Y = 0 forces a coordinate
+beta ~ u^(j0 - j_b + m) along the other ray, with a sign that balancing makes right at some cone.

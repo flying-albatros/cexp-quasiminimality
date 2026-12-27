@@ -1010,6 +1010,9 @@ them.*
        hyperplane H_ρ ⊗ ℂ. So (P) shrinks to (P′): every two-sided zero ray on ℝξ₀, or C′ in a
        rational hyperplane q^⊥ ⊗ ℂ with q·y tending to a constant along its end and that value
        omitted on the boundary curves.
+     * Lemma E₂π′ (`num/e2piflat_check.py`): at a flat star, where every neighbour of the ray
+       lies in H_ρ, the vanishing of the normal coordinate fixes the coordinate along the other
+       ray, β ≍ u^{j₀−j_b+m}, and balancing gives a cone unless the star lies in span(ξ₀, v_ρ).
      * Theorem LS_W (`num/lsw_check.py`): the log-scale chart at a wall corner. When the
        boundary row is rational and χ = s^q omits the coincidence value on the boundary curve of
        the ray, that value is attained at a corner over a cone in q^⊥, and the points run into
@@ -1061,7 +1064,8 @@ them.*
         failing at all its two-sided ray contacts.
      2. *Non-real components with real points.* At every branch at every real point: the
         two-sided zero rays lie on ℝξ₀ and every cone with the sign condition contains ξ₀ in
-        its span; or a flat star at the ray carrying the leading direction; or C′ in a real
+        its span; or a flat star at the ray carrying the leading direction, lying in
+        span(ξ₀, v_ρ) or with j_b = j₀ (Lemma E₂π′); or C′ in a real
         hyperplane H_ρ ⊗ ℂ through that ray, with a flat star, or rational with an omitted
         value and (ν_W) failing; or every cone meets the real tangent plane. And every non-real
         contact degenerate as in 1. The rational rows of the assembly table (Corollary GG,
