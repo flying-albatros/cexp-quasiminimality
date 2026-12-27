@@ -1066,8 +1066,12 @@ them.*
        infinite contact set over one ray makes the projection from that ray real, and its
        generic contacts are walls. Otherwise A is a finite graph whose cycles are fibres over
        planar rulings, which the local degree excludes.
-     * Corollary H′: in a real hyperplane containing no maximal cone of Trop(W), only the rational
-       case with omitted values and (ν_W) failing is left. Corollary H₀: under the same
+     * Corollary H′: in a real hyperplane containing no maximal cone of Trop(W) the component is
+       good, since s^q then omits no value on the boundary curves of the rays. With a maximal
+       cone inside, it is good for free X as soon as a ray with a neighbour off the hyperplane
+       carries infinitely many contacts; the omitted values there are handled at every order by
+       Theorem LS_W⁺, since an identity at all orders would put X in a rational hyperplane.
+       Corollary H₀: under the same
        conditions Re(C′) meets −Trop(W) at a non-real point, the n = 4 case of the question left
        open in §4.4. Corollary H₂: one real point ξ with ±ξ ∈ Trop(W) is allowed, since its
        boundary term vanishes on the limit planes at ξ, unless every maximal cone meets all of
@@ -1086,20 +1090,18 @@ them.*
        ξ ∉ Trop(W) or −ξ ∉ Trop(W).
    * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"): a generically reduced
      component is bad only if it lies in a real hyperplane, or is not real and fails (S), or is
-     real and dividing. In the first case,
-     without a maximal cone of Trop(W) inside the hyperplane, it is the rational hyperplane case
-     with omitted values and (ν_W) failing. In the second, some real point ξ has ±ξ ∈ Trop(W)
-     (with one such point, only if every maximal cone meets every limit plane there, Corollary
-     H₂), or the component is real and dividing, outside Corollary H₄. There the local lemmas of
-     §§2a–2b and the real-type rows are still the tools.
+     real and dividing. In the first case, for free X, the hyperplane contains a maximal cone of
+     Trop(W) and no ray of it with a neighbour off it carries infinitely many contacts. In the
+     second, some real point ξ has ±ξ ∈ Trop(W) (with one such point, only if every maximal cone
+     meets every limit plane there, Corollary H₂). In the third, the component lies outside
+     Corollary H₄. There the local lemmas of §§2a–2b and the real-type rows are still the tools.
    * *Left for n = 4* (after Theorem H; the earlier lists are in the git history). Call a real
      branch of ℙ(C′) even if it lifts to a closed curve in S³, and say that C′ satisfies (S) if
      every real branch is even and has a lift that misses Trop(W). Components without real points
      satisfy (S).
-     1. *The real hyperplane case.* C′ ⊆ q^⊥ ⊗ ℂ rational, c′ constant, e^{−c′} omitted by s^q,
-        and (ν_W) failing, at every ray of q^⊥ that carries an arc of contacts (Corollary H′).
-        Or a maximal cone of Trop(W) inside the hyperplane, where §2h applies at the rays whose
-        contacts form an arc.
+     1. *The real hyperplane case* (Corollary H′, Theorem LS_W⁺). For free X: a maximal cone of
+        Trop(W) inside the hyperplane H, and only finitely many contacts over each ray of H with
+        a neighbour off H. For a dividing real C′ in a real hyperplane, §2h.
      2. *Non-real components failing (S).* Two or more real points ξ with ±ξ ∈ Trop(W), or one
         at which every maximal cone meets every limit plane of P_z (Corollary H₂). And at such
         points the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone
@@ -1120,8 +1122,9 @@ them.*
        reads δ₊x = Σ (terms on one side), with x the class of the fibres over that half. Letting
        the test plane tend to the real tangent planes, as in Corollary H₂, gives one linear
        relation per branch. Comparing them is the next test.
-     * In case 1, a chart that uses the next-order data at the coincidence curve beyond (ν_W),
-       or a version of Lemma H inside the hyperplane, where F̂ maps onto a 2-sphere.
+     * In case 1, a version of Lemma H inside the hyperplane, where F̂ maps onto the 2-sphere
+       S(H): if the class of a regular fibre of F̂ is not zero, those fibres cannot shrink to the
+       finitely many contacts over a ray, so some ray carries an arc.
 2. **The rigid items, by one reduction lemma.** State the common form of Lemmas EF, D2, D2₀ and
    HD. Constant leading data along a family give, by Ax's theorem, a rational subspace V with
    C′ + V = C′, along which W is fibred or flat. Then either the quotient problem in n − dim V
@@ -1174,13 +1177,13 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
 * *Where it stands.* By Theorem H and its corollaries the test is now global on each component,
   and only two kinds of component are left, both closed conditions (step 1 above, "Left for
   n = 4"):
-  * components in a real hyperplane, which for n = 4 are the real-part form of an omitted
-    rank-one rational coincidence (Corollary H′), with the chart of Theorem LS_W failing (ν_W);
+  * components in a real hyperplane that contains a maximal cone of Trop(W), with finitely many
+    contacts on its rays that have a neighbour off it (Corollary H′, Theorem LS_W⁺; for free X);
   * non-real components with a real point ξ having ±ξ ∈ Trop(W), and dividing real components
     whose real branches are odd, meet Trop(W) or link Γ. There the local lemmas and the
     real-type rows are still the tools, and Lemma H adds a linear relation between the linking
     numbers of their boundary loops. Non-dividing real components are good (Corollary H₃).
-  * Type (N), the strong form of RI for one component (§4.2), is settled for n = 4 except in the
+  * Type (N), the strong form of RI for one component (§4.2), is settled for n = 4 except in that
     real hyperplane case.
 
 **In parallel: verification.** Independent checks, in order of how much rests on them:

@@ -83,7 +83,9 @@
       boundary curve, the value is attained at a corner over a cone in q^⊥, and a log-scale
       chart there, as in Theorem LS for curves, gives the points under a next-order condition
       (ν_W). So Lemma W₈(ii) and the rank-one rational wall residue of Corollary FK1 are gone
-      for n = 4 under (ν_W). `num/lsw_check.py`.
+      for n = 4 under (ν_W). `num/lsw_check.py`. Theorem LS_W⁺: for free X, (ν_W) can be
+      dropped at a contact off the rulings in span_ℂ σ, since an identity at every order puts X
+      in a rational hyperplane, as in Lemma NC.
     * *Since then:* **Lemma E₂π [P]** (§2b): at a zero ray of Lemma E₂ρ, and at a ray whose
       image carries the leading direction of Lemma E₂τ⁺ or E₂κ⁺, the coordinate transverse to
       the ray is the first non-real coefficient of the branch projected from that ray, and by
@@ -99,14 +101,14 @@
       the real points of C′ as boundary loops. If the contacts at non-real points carry no
       1-cycle, the fibre class stays torsion there, which the linking with the tropical cycle
       forbids. So for n = 4 a generically reduced component that is not real gives exponential
-      points, without Gallinaro, unless it lies in a real hyperplane (then, without a maximal
-      cone inside it, only a rational one with omitted values and (ν_W) failing is left), or a
-      real point has ±ξ ∈ Trop(W) (with one such point, only if every maximal cone meets every
-      limit plane there, Corollary H₂). A real component whose real locus does not divide its
-      normalisation is good unless it lies in a real hyperplane (Corollary H₃: conjugation
-      reverses the great circles), and a dividing one with small even real branches too
-      (Corollary H₄). Corollary H₀ gives contacts under the same conditions.
-      `num/hrel_check.py`.
+      points, without Gallinaro, unless it lies in a real hyperplane (then, for free X, only
+      with a maximal cone of Trop(W) inside it and finitely many contacts on its rays, by
+      Corollary H′ and Theorem LS_W⁺), or a real point has ±ξ ∈ Trop(W) (with one such point,
+      only if every maximal cone meets every limit plane there, Corollary H₂). A real component
+      whose real locus does not divide its normalisation is good unless it lies in a real
+      hyperplane (Corollary H₃: conjugation reverses the great circles), and a dividing one with
+      small even real branches too (Corollary H₄). Corollary H₀ gives contacts under the same
+      conditions. `num/hrel_check.py`.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -3072,6 +3074,48 @@ log scale.
   with e^{c₀} = B₂, where W = C₁ × C₂ omits the coincidence value 1/B₂ on the boundary curve of
   e₁ and every cone lies on one side of q^⊥ = {x₃ = x₄}.
 
+> **Theorem LS_W⁺ (all orders, X free) [P].** In the setting of Theorem LS_W drop (ν_W), and
+> suppose X is free and ζ₀ ∉ span_ℂ σ, for the cone σ = cone(v₀, v₁) of the corner. Then X × W
+> has infinitely many exponential points y_K = Kζ₀ + O(log K), with e^{y_K} → P and
+> |u₁| = K^{−a*}(log K)^{O(1)} for a rational a* > 0.
+
+*Proof.*
+1. **The reduced row.** Solve the L′-row for ŵ₀ by the implicit function theorem, keeping all
+   terms in u₁ and 1/K (u₀ = O(e^{−cK})). The solution is holomorphic in (u₁, 1/K), and
+   polynomial in ŵ₁ at each order in 1/K, as in step 1 of Proposition UD in case (α).
+   Substituting it into the q-row gives
+     R = Σ_{m,j ≥ 0} c_{m,j}(ŵ₁; δ)u₁^mK^{−j} + O(u₀).
+   * Its K⁰-part is log(χ/w*) on the solution, βu₁^k(1 + O(u₁)). So c_{m,0} = 0 for m < k, and
+     c_{k,0} = β ≠ 0.
+   * The terms with m = 0 are the K^{−j}-coefficients of the q-row on the chart family with its
+     u-terms deleted. For j = 1 this is ν_δ.
+2. **Not every order vanishes (as in Lemma NC).** Suppose c_{0,j}(·; δ) ≡ 0 for every j ≥ 1 and
+   every admissible δ.
+   * Write ζ₀ = v₀ω₀ + 2πi(θ₁v₁ + Eθ_E). Then ζ₀ ∉ span_ℂ σ means θ_E ≠ 0. qE is integral and
+     primitive, and qE·θ_E = 0, so θ_E = td with d primitive in ker qE and t ≠ 0. As K runs over
+     large reals, κ − Kθ_E, with κ on the line qE·κ = n*, takes every value on the real line
+     ℓ_* := {δ : qE·δ = n*}. So every δ ∈ ℓ_* is admissible.
+   * The identities are analytic in δ, so they hold on ℓ_* ⊗ ℂ, and for complex K, as in step 1
+     of Lemma NC. So the family
+       y_del(K, ŵ₁, δ) := Kζ₀ + v₀ŵ₀ + v₁ŵ₁ + E(log τ(P) + 2πiδ),
+     with ŵ₀ from step 1 at u = 0, satisfies both rows. It lies in X.
+   * On it q·y = qE(log τ(P) + 2πiδ) = log w* + 2πin* = −c′, since q kills ζ₀, v₀ and v₁.
+   * Modulo v₀, its derivatives in ŵ₁ and in δ along d are v₁ and 2πiEd, which are independent.
+     So the family has dimension 2, and X ⊆ {q·y = −c′}. X is not free, a contradiction.
+3. **The balance.** So some c_{0,j}(·; δ₁) ≢ 0 at an admissible δ₁, and
+   a* := min{j/(k − m) : c_{m,j}(·; δ₁) ≢ 0, j ≥ 1, m < k} is finite.
+   * Steps 2–3 of Proposition UD at a coincidence curve, case (α), with ŵ₁ = log u₁ + O(1) in
+     place of L, give a zero u₁ with |u₁| = K^{−a*}(log K)^{O(1)}, for δ = δ₁. Here δ₁ is reached
+     exactly along K_j := (j − τ₁)/t, if δ₁ = κ₀ + τ₁d.
+   * The L′-row was solved uniformly in u₁, so the two steps combine into a two-variable Rouché
+     argument, as in step 4 of Theorem LS_W. ∎
+
+* **What it changes.** For free X, (ν_W) is not an obstruction at a contact off the rulings of C′
+  in span_ℂ σ. Where the contacts on the ray form an arc, all but finitely many of them are off
+  those rulings.
+* No numerical check was made for Theorem LS_W⁺. Its steps are those of Proposition UD and
+  Lemma NC, with the q-row of Theorem LS_W.
+
 * **Non-schön W.** Lemma W₈ and Theorem LS_W use only the local form of W near the boundary
   curve and at its punctures. On an snc compactification W̃ (Lemma NS of `END_ROUCHE_GENERAL.md`
   §3(c)) a boundary curve E_i has, near each of its points, the form s = u^{v_i}h with h a unit,
@@ -3255,33 +3299,42 @@ There are finitely many.
    * So A ∖ S_{z_k} accumulates at S_{z_k}, against step 3. ∎
 
 > **Corollary H′ (the real hyperplane case) [P].** In Theorem H, or in Corollary H₃ below,
-> suppose C′ ⊆ H ⊗ ℂ with H real,
-> and that no maximal cone of Trop(W) lies in H. Then some ray of H carries an arc of contacts,
-> or a maximal cone crossing H carries an isolated contact off the special rulings. So X × W has
-> infinitely many exponential points (Theorem E_m, Lemma W₈ or Theorem LS_W) unless H = q^⊥ is
-> rational, c′ is constant on C′, and at every ray of q^⊥ that carries an arc of contacts
-> e^{−c′} is omitted by s^q on Γ_ρ and (ν_W) fails.
+> suppose C′ ⊆ H ⊗ ℂ with H real.
+> * **(a)** If no maximal cone of Trop(W) lies in H, X × W has infinitely many exponential
+>   points, by Theorem E_m at a cone crossing H or by Lemma W₈ at an arc of contacts on a ray of
+>   H. One of the two exists.
+> * **(b)** If a maximal cone lies in H, and X is free, the same holds as soon as some ray of H
+>   with a neighbour off H carries infinitely many contacts. Then Lemma W₈ or Theorem LS_W⁺
+>   applies there.
 
-*Proof.* F̂ maps Ŝ* into S(H). So the contacts lie over the rays of H and over the points where
-maximal cones cross H.
+*Proof.* F̂ maps Ŝ* into S(H). So the contacts lie over the rays of H, over the points where
+maximal cones cross H, and over the cones inside H.
 * **Crossing cones.** A non-real contact at a maximal cone σ crossing H is isolated. A ruling in
   span_ℂ σ would have its real span in Re(C′) ∩ span σ, a line. A real hyperplane H′ through
   span_ℂ σ would make C′ the real plane H ∩ H′, whose real locus is a dividing odd branch, which
   both settings exclude. A non-real one puts the contacts on rulings in span_ℂ σ by Lemma W₇(a),
   which is the first case. So Theorem E_m applies at a contact off the special rulings, and the
   others are finitely many.
-* **Rays.** If the contacts over a ray ℝ₊v₀ ⊆ H are infinitely many, they contain an arc. On it
-  R(ζ) = ℝφ, with φ the conormal of H, away from finitely many points. Otherwise v₀ would lie in
-  every tangent plane, C′ would be a plane through v₀, and its contacts on v₀ would be real.
-  * Lemma W₈ applies there with n₀ = φ. Its (i) fails, since no cone at v₀ lies in H.
-  * Its (ii) needs H = q^⊥ rational and e^{−c′} omitted on Γ_ρ. Along an arc this forces c′ to
-    be constant, as in §2h. Then Theorem LS_W applies unless (ν_W) fails.
-* **Some ray carries an arc.** Otherwise A is finite, by the first two bullets. Then Lemma H with
-  m = 0, or for C′ real the argument of Corollary H₃, is contradicted. ∎
+* **Rays.** If the contacts over a ray ℝ₊v₀ ⊆ H with a neighbour off H are infinitely many, they
+  contain an arc. On it R(ζ) = ℝφ, with φ the conormal of H, away from finitely many points.
+  Otherwise v₀ would lie in every tangent plane, C′ would be a plane through v₀, and its contacts
+  on v₀ would be real.
+  * Lemma W₈ applies there with n₀ = φ. Its (i) fails, since v₀ has a neighbour off H.
+  * Its (ii) needs H = q^⊥ rational and e^{−c′} omitted by s^q on Γ_ρ. An omitted value of
+    ℂ^× is the value at a puncture of order q·v_P = 0 (step 1 of Theorem LS_W), so a cone
+    cone(v₀, v_P) lies in H. This proves (b) when no such cone exists at v₀.
+  * Otherwise, along an arc, (ii) forces c′ to be constant, as in §2h. Theorem LS_W⁺ then
+    applies for free X at a contact of the arc off the finitely many rulings of C′ in the spans
+    of the cones at v₀. This proves (b).
+* **(a): some ray carries an arc.** If no maximal cone lies in H, every ray of H has all its
+  neighbours off H, and its boundary curve carries no omitted value, by the last bullet. If no ray
+  carried an arc, A would be finite, by the first two bullets. Then Lemma H with m = 0, or for C′
+  real the argument of Corollary H₃, is contradicted. ∎
 
-* If a maximal cone lies in H, the real hyperplane case of §2h applies at each ray of H with a
-  neighbour off H whose contacts form an arc. The exception (ii) of §2h, and the example of
-  Theorem LS_W, have maximal cones inside H.
+* So in the real hyperplane case, for free X, what is left is: a maximal cone of Trop(W) inside
+  H, and finitely many contacts over each ray of H with a neighbour off H. The exception (ii) of
+  §2h, and the example of Theorem LS_W, have maximal cones inside H; there the contacts on e₁
+  form an arc.
 
 > **Corollary H₂ (one real point in Trop(W) both ways) [P].** Let n, W and C′ be as in Theorem H,
 > except that (S) fails at exactly one component of Ẑ_ℝ: a point z_* over a real direction ξ with
@@ -3362,7 +3415,8 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
 
 * **What it changes.** For components without real points, (S) holds trivially and Ẑ ∖ Ẑ_ℝ = Ẑ
   is connected.
-  * *No real points (type (N)).* Bad only in the real hyperplane case of Corollary H′. The
+  * *No real points (type (N)).* Bad only in the real hyperplane case of Corollary H′, which for
+    free X needs a maximal cone of Trop(W) inside the hyperplane. The
     degenerate ray contacts of Corollary W₆′, and the touching left by Proposition W₆, are no
     obstruction. Either the contacts over one ray form an arc, where Lemma W₈ applies, or the
     contact set is a finite graph and Lemma H contradicts badness. The planar rulings, whose
@@ -3378,8 +3432,9 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
     direction ξ₀ with ξ₀ ∉ Trop(W) or −ξ₀ ∉ Trop(W), which Lemma E₂χ did not reach. No Gallinaro
     theorem is used.
 * **What is left** (for existence, at generically reduced components, n = 4):
-  * the real hyperplane case: H = q^⊥ rational with the omitted values of Corollary H′ and (ν_W)
-    failing, or a maximal cone of Trop(W) inside H, or C′ real and dividing (§2h then);
+  * the real hyperplane case, for free X: a maximal cone of Trop(W) inside H, with finitely many
+    contacts over each ray of H with a neighbour off H (Corollary H′); or C′ real and dividing
+    (§2h then);
   * (S) failing at a non-real component: two or more real points ξ with ±ξ ∈ Trop(W), or one at
     which every maximal cone of Trop(W) meets every limit plane of P_z (Corollary H₂);
   * dividing real components outside Corollary H₄: an odd real branch (as every real component
