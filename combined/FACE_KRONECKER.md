@@ -178,6 +178,10 @@ closed subgroup H = closure(λℤ^{k+1}) ⊆ ℂ.
   point of h is isolated, since h is not constant. Rouché's theorem replaces the inverse
   function theorem in step 4 there, uniformly since δ is bounded. So the exception is only that
   e^{−c′/μ} is one of the finitely many values that γ^q omits on Γ_τ.
+* *Since then (`PRODUCTS_SURFACE.md`, Theorem LS_W) [P]:* for n = 4 and W a surface, the omitted
+  value is not an exception either, under a next-order condition (ν_W). It is the value of γ^q at
+  a puncture of Γ_τ, a corner of W̄ over a cone in q^⊥, and a log-scale chart there, as in Theorem
+  LS for curves, gives the points.
 
 So **for walls the residue of A4 is the rank-1 rational case**, λ ∈ ℂ·ℚ^{k+1}, with an omitted
 value. It is the exact analogue of Corollary K2 and of the residual (B₀) for products with a

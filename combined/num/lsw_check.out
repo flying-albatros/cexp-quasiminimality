@@ -1,0 +1,19 @@
+====================================================================================================
+1. Im Q >= 0.881 on the unit sphere of q^perp (sampled): C' = H cap {Q = 0} has no real points
+   contact on the ray e1: zeta0 = ((-1.0 - 0.75j), (0.0 + 0.639135j), (0.0 - 0.496474j), (0.0 - 0.496474j)), Q(zeta0) = 2.8e-51
+   L = (l1(zeta0) q ; grad Q): L e1 = (0, (0.17076 - 2.4965j)) != 0 [(b)]; l1(zeta0) = (-0.19668 - 1.0754j)
+   the row with l L = q is l = (1/l1(zeta0), 0); c' = l.(c0 l1(zeta0), lam.zeta0) = c0; w* = e^{-c0} = 1/B2 = (0.88 - 0.16j)
+2. On Gamma_e1 = C2, chi = s3/(A2 + B2 s3) is a Moebius map of s3 in C* - {-A2/B2}; it omits 0, oo and 1/B2 (its limit as s3 -> oo, over cone(e1, -e3-e4) in q^perp): FK1's exception
+3. Corner chart: t3 = (1 - A2 u1)/B2, chi = w*(1 - A2 u1), beta = (-0.5 + 0.7j), k = 1; prediction u1 ~ -1/(A2 K l1(zeta0))
+               K                     u1      u1 K A2 l1(zeta0)  |w0/K-om0|     residual   W defect |s3/s4-w*|
+            1000 (0.0009618 - 0.0004589j) (-1.00215 + 0.0057926j)     0.00926      3.7e-49    3.4e-49    0.00082
+           10000 (9.626e-5 - 4.535e-5j) (-1.00065 + 0.000896243j)     0.00112      2.2e-48    2.0e-48    8.19e-5
+          100000 (9.624e-6 - 4.524e-6j) (-1.00004 + 0.000128684j)    0.000139      8.2e-48    8.0e-48    8.18e-6
+         1000000 (9.624e-7 - 4.523e-7j) (-1.00001 + 1.17098e-5j)     1.83e-5      3.8e-46    5.4e-46    8.18e-7
+        10000000 (9.624e-8 - 4.523e-8j)    (-1.0 + 1.8434e-6j)     1.92e-6      5.9e-45    5.4e-45    8.18e-8
+       100000000 (9.624e-9 - 4.523e-9j)   (-1.0 + 1.75594e-7j)     2.31e-7      2.3e-44    2.1e-44    8.18e-9
+      1000000000 (9.624e-10 - 4.523e-10j)   (-1.0 + 2.14318e-8j)      2.7e-8      5.6e-45    2.8e-43   8.18e-10
+====================================================================================================
+At the rational wall exception of Corollary FK1 (the coincidence value omitted on the
+boundary curve), the exponential points run into the corner where the value is attained,
+with |u1| ~ 1/K: the log-scale chart of Theorem LS_W.

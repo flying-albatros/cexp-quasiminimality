@@ -1010,6 +1010,14 @@ them.*
        hyperplane H_ρ ⊗ ℂ. So (P) shrinks to (P′): every two-sided zero ray on ℝξ₀, or C′ in a
        rational hyperplane q^⊥ ⊗ ℂ with q·y tending to a constant along its end and that value
        omitted on the boundary curves.
+     * Theorem LS_W (`num/lsw_check.py`): the log-scale chart at a wall corner. When the
+       boundary row is rational and χ = s^q omits the coincidence value on the boundary curve of
+       the ray, that value is attained at a corner over a cone in q^⊥, and the points run into
+       the corner with |u₁|^k ≍ (log K)^D/K, as in Theorem LS for curves, under a next-order
+       condition (ν_W). This removes the rank-one rational wall residue of Corollary FK1 for
+       n = 4, and with it the omitted-value exceptions of Lemma W₈, Corollary W₈′ and the
+       rational hyperplane case, up to (ν_W). The check is a product in that rational
+       hyperplane case, with every cone of Trop(W) on one side of q^⊥ and the value omitted.
      * Lemma E₂κ (`num/e2kappa_check.py`): a singular branch with a real tangent line, by its
        first Puiseux term off the tangent plane and the 2m-th roots of unity. It applies to real
        branches too, so real components with an ordinary real cusp also get E_m charts.
@@ -1052,6 +1060,7 @@ them.*
      (Lemma W₈):* where every such contact is singular, or has a real tangent plane with c real
      or zero, or has corank one with its star in R(ζ)^⊥ or R(ζ) rational with an omitted value;
      and C′ in a rational hyperplane q^⊥ ⊗ ℂ with every cone on one side and omitted values;
+     *since then (Theorem LS_W)* the omitted values only with (ν_W) failing;
      ~~(q-deg)~~ (P) with the singular sign-changing cones; ~~ν_k and the next order μ on the
      image of one ray (Lemmas E₂τ⁺, E₂τ′); the zero-ray case at singular branches, and d_ρ on
      images of rays in Lemma E₂κ⁺~~ *since then (Lemma E₂π, Corollary W₈′):* flat stars at the

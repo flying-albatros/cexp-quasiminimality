@@ -79,6 +79,11 @@
       Corollary W₈′: the real projected half-branches that Lemma E₂π leaves are walls too, so at
       the cones at a ray only flat stars and a component in the real hyperplane H_ρ ⊗ ℂ are
       left. `num/e2piwall_check.py`.
+      Theorem LS_W: where the boundary row is rational and χ omits the coincidence value on the
+      boundary curve, the value is attained at a corner over a cone in q^⊥, and a log-scale
+      chart there, as in Theorem LS for curves, gives the points under a next-order condition
+      (ν_W). So Lemma W₈(ii) and the rank-one rational wall residue of Corollary FK1 are gone
+      for n = 4 under (ν_W). `num/lsw_check.py`.
     * *Since then:* **Lemma E₂π [P]** (§2b): at a zero ray of Lemma E₂ρ, and at a ray whose
       image carries the leading direction of Lemma E₂τ⁺ or E₂κ⁺, the coordinate transverse to
       the ray is the first non-real coefficient of the branch projected from that ray, and by
@@ -2834,6 +2839,7 @@ theorem. For a contact of corank one its conditions can be read off the contact.
   under (i) or (ii). Folds were good already by Lemma W₆(iv); now κ = 0 is good too, at any
   order of vanishing, unless the star of v₀ lies in the hyperplane R(ζ₀)^⊥ or R(ζ₀) is rational
   with an omitted value. Density at these points is that of face contacts (assembly table).
+  *Since then:* (ii) is not an exception under (ν_W) (Theorem LS_W below).
 * **Rulings.** Suppose every contact at a maximal cone σ lies on rulings ℂζ₁ ⊆ C′ ∩ span_ℂ σ,
   with ζ₁ not a multiple of a real vector, and C′ lies in no real hyperplane. Put
   P := span σ = Re(ℂζ₁).
@@ -2874,7 +2880,8 @@ theorem. For a contact of corank one its conditions can be read off the contact.
   * So the real hyperplane case is bad only if H_ℝ is rational, with an omitted value as above
     at every ray of H_ℝ with neighbours on both sides. This is the configuration that Lemma Q
     produces for an omitted value of s^q, the real-part form of (T2); a log-scale chart at the
-    coincidence curve, as in Theorem LS₂, is what it would need.
+    coincidence curve, as in Theorem LS₂, is what it would need. *Since then:* Theorem LS_W
+    below is that chart, at a corner over a cone in H_ℝ, under (ν_W).
   * (ii) is a real exception. For X ⊆ {y₃ − y₄ = −c₁} with e^{−c₁} = 1/B₂, s₃/s₄ = e^{−c₁} on
     X, a value that s₃/s₄ omits on W = C₁ × C₂ (C₂ = {s₄ = A₂ + B₂s₃}): X × W has no
     exponential points. That X is not free.
@@ -2887,7 +2894,8 @@ theorem. For a contact of corank one its conditions can be read off the contact.
 > with Y = 0). Then X × W has infinitely many exponential points, at the wall contacts ±ζ(s) of
 > Lemma W₈ for suitable small s, unless C′ lies in the real hyperplane H_ρ ⊗ ℂ and either every
 > neighbour of ρ lies in H_ρ, or H_ρ = q^⊥ is rational, c′ is constant on C′ and e^{−c′} is
-> omitted by s^q on Γ_ρ.
+> omitted by s^q on Γ_ρ. (*Since then:* in the last case Theorem LS_W gives the points under
+> (ν_W).)
 
 *Proof.*
 1. **Contacts.** Replacing ζ(s) by −ζ(s) if a_ϵ < 0, the ζ(s) are contacts on ρ. They are not
@@ -2915,7 +2923,7 @@ theorem. For a contact of corank one its conditions can be read off the contact.
 
 * **What is left of Lemma E₂π.** At the cones at ρ, only: a flat star with j₀(ϵ) < ∞; or C′ in the
   real hyperplane H_ρ ⊗ ℂ (then every projected half-branch is real), with a flat star or with
-  H_ρ rational, c′ constant and an omitted value.
+  H_ρ rational, c′ constant, an omitted value and (ν_W) failing (Theorem LS_W).
   * In the setting of Lemma E₂ρ(c) the star at ρ₀ is not flat. So **(P) shrinks further**: a
     real point with R = ℝr at which r vanishes on a ray is bad only if every zero ray with
     neighbours on both sides of r^⊥ lies on ℝξ₀, or C′ lies in r^⊥ ⊗ ℂ with r = q rational,
@@ -2926,14 +2934,91 @@ theorem. For a contact of corank one its conditions can be read off the contact.
 * `num/e2piwall_check.py` (§5) checks Corollary W₈′ in case D of `num/e2pi_check.py`, the control
   where the contacts at the cones at e₁ stay on the ray: the wall chart at those ray contacts
   gives exponential points.
+**The omitted value (Theorem LS_W).** Lemma W₈(ii) is the wall case of the rank-one rational
+residue of Corollary FK1: χ := s^q omits the coincidence value on the boundary curve. Its proof
+of existence fails there, but not the exponential points. As in Theorem LS for curves
+(`CHART_COMPLETENESS.md`), an omitted value of χ on the curve Γ := Γ_{ρ₀} is its value at a
+puncture, which is a corner of W̄ over a cone in q^⊥, and the points run into that corner at the
+log scale.
+
+> **Theorem LS_W (the log-scale chart at a wall corner) [P].** Let n = 4 and let W be schön. Let
+> ζ₀ be a ray contact on ρ₀ = ℝ₊v₀ as in Lemma W₈, with R(ζ₀) = ℝq, q ∈ ℤ⁴ primitive. Let ℓ be
+> the row with ℓL = q, c′ := ℓc, w* := e^{−c′}, and suppose χ is not constant on Γ and omits
+> w* there.
+> * **(LSW1)** w* is the value of χ at a puncture P of Γ, over a maximal cone
+>   σ = cone(v₀, v₁) ⊆ q^⊥, taken unimodular (step 1). Near P, W̄ is the graph
+>   s = u₀^{v₀}u₁^{v₁}τ^E, τ = G(u₀, u₁), with E completing (v₀, v₁) to a ℤ-basis and
+>   Γ = {u₀ = 0}; and χ = τ^{qE} = w*(1 + βu₁^k + O(u₁^{k+1}) + O(u₀)), with β ≠ 0 and k ≥ 1.
+> * Let A ∈ GL₂(ℂ) make the rows of AL equal to q and L′. Then L′v₀ ≠ 0. Put
+>   e := v₁ − (L′v₁/L′v₀)v₀, and for δ ∈ ℝ² put
+>   η₀(δ) := E(log τ(P) + 2πiδ) − (L′E(log τ(P) + 2πiδ) + c″)v₀/L′v₀,
+>   with c″ the second row of Ac. Write ζ₀ = v₀ω₀ + 2πi(θ₁v₁ + Eθ_E) (θ₁, θ_E real), fix
+>   n* ∈ ℤ with log w* + 2πin* + c′ = 0, and call δ *admissible* if it is a limit of κ − Kθ_E
+>   with κ ∈ ℤ², qE·κ = n* and K → ∞.
+> * **(ν_W)** For some admissible δ, ν_δ(z) := ℓN(ze + η₀(δ)) is not the zero polynomial, with N
+>   the next-order term of §3 at ζ₀.
+>
+> Then X × W has infinitely many exponential points y_K = Kζ₀ + O(log K), with e^{y_K} → P and
+> log|u₁| = −(1/k)log K + O(log log K). No Kronecker condition and no Gallinaro theorem are
+> used.
+
+*Proof.*
+1. **(LSW1).** Γ is a smooth affine curve (W schön), and χ|_Γ is a non-constant regular
+   function. On the smooth completion it takes every value, so the omitted w* ∈ ℂ^× is its value
+   at a puncture P. Its order there is q·v₁, where v₁ spans the image of the cone σ of P
+   (`FACE_KRONECKER.md` §2b); the value is finite and non-zero, so q·v₁ = 0. After a unimodular
+   refinement of σ, which keeps it in q^⊥, W̄ is smooth at the corner point and has the graph
+   form stated. χ = τ^{qE} because q kills v₀ and v₁, and β ≠ 0 for some k because χ|_Γ is not
+   constant.
+2. **The chart family.** Near P, the points of log W are
+   y = v₀w₀ + v₁w₁ + E(log G(e^{w₀}, e^{w₁}) + 2πiκ), κ ∈ ℤ². Put w₀ = Kω₀ + ŵ₀,
+   w₁ = 2πiKθ₁ + ŵ₁ and κ = Kθ_E + δ. Then y = Kζ₀ + η with η = v₀ŵ₀ + v₁ŵ₁ + E(log G + 2πiδ),
+   and u₀ = e^{w₀} = O(e^{−cK}) since Re ω₀ < 0.
+3. **The two rows.** As in §3, K^{−(d_j−1)}(Φ_j(y) − x_j) = L_jη + c_j + K^{−1}N_j(η) +
+   O(|η|³/K²).
+   * *The q-row.* By Euler q·ζ₀ = 0, so q·η = q·y = log χ + 2πi qE·κ. qE is primitive, and
+     qE·θ_E = 0 (Euler again, with q·v₁ = 0), so κ with qE·κ = n* exist with δ bounded. Then the
+     q-row reads log(1 + βu₁^k + O(u₁^{k+1}) + O(u₀)) + K^{−1}ℓN(η) + O(|η|³/K²) = 0.
+   * *The L′-row.* L′v₀ ≠ 0, since Lv₀ ≠ 0 by (b) and q·v₀ = 0. So the row
+     L′η + c″ + O(|η|²/K) = 0 determines ŵ₀ by the implicit function theorem, and then
+     η = ŵ₁e + η₀(δ) + O(|u₁|) + O(u₀) + O(|η|²/K). (Le = 0, so e ∈ T_{ζ₀}C′ ∩ span_ℂ σ.)
+4. **The log-scale balance.** Write w₁ = log u₁ + 2πim with m := nint(Kθ₁), so that
+   ŵ₁ = log u₁ + O(1). The q-row becomes
+   βu₁^k(1 + O(u₁)) + K^{−1}ν_δ(log u₁ + 2πi(m − Kθ₁)) + O(log³K/K²) = 0.
+   * This is the equation of step 4 of Theorem LS, with this ν_δ: a non-zero polynomial of
+     degree D ≤ 2, by (ν_W), for δ near an admissible δ₁ (step 5 there).
+   * Step 6 there (Rouché on the circles |u₁ − u₁⁰| = ϱ|u₁⁰| around the k-th roots u₁⁰ of
+     −ν_δ(−(log K)/k)/(βK)) gives a zero u₁ with |u₁|^k ≍ (log K)^D/K.
+   * The L′-row was solved for ŵ₀ uniformly on these circles, so the two steps combine into a
+     two-variable Rouché argument, as in step 2 of Theorem LS₂.
+5. **Conclusion.** y_K = Kζ₀ + η_K with |η_K| = O(log K) is an exponential point; u₀, u₁ → 0, so
+   e^{y_K} → P. Distinct K give distinct points. ∎
+
+* **What it changes.** Under (ν_W), exception (ii) of Lemma W₈ is gone: a corank-one ray contact
+  is bad only if every neighbour of v₀ lies in R(ζ₀)^⊥, or R(ζ₀) is rational, χ omits w* on Γ,
+  and (ν_W) fails. In Corollary FK1 for n = 4 the rank-one rational case with an omitted value is
+  settled under (ν_W).
+* **(ν_W).** A = ½ℓ∇²F(ζ₀)(e, e) = −½q·II(e, e), the leading coefficient of ν_δ, is non-zero
+  unless q annihilates the second fundamental form of C′ at ζ₀ in the direction e. In the
+  rational hyperplane case C′ ⊆ q^⊥ ⊗ ℂ it vanishes, and the lower coefficients must do it: in
+  the check below ν_δ ≡ −1/ℓ₁(ζ₀). If (ν_W) fails, the balance moves to the next order, as in
+  Theorem LS′ for curves; that is not written out.
+* **The rational hyperplane case** of Lemma W₇(b) and Corollary W₈′ is therefore bad only if, at
+  every contact on every ray of q^⊥ with neighbours on both sides, R(ζ) = ℝq and (ν_W) fails,
+  or the contact is degenerate (singular, or dim R(ζ) = 2).
+* `num/lsw_check.py` (§5) checks Theorem LS_W on X = {(y₃ − y₄ + c₀)ℓ₁(y) = 1, Q(y) + λ·y + c₂ = 0}
+  with e^{c₀} = B₂, where W = C₁ × C₂ omits the coincidence value 1/B₂ on the boundary curve of
+  e₁ and every cone lies on one side of q^⊥ = {x₃ = x₄}.
+
 * **What is left of type (N)** (components without real points, generically reduced). By
   Corollary W₆′, Lemma W₇ and the remarks above:
   * C′ in a rational real hyperplane q^⊥ ⊗ ℂ, every maximal cone on one side of q^⊥, and the
-    omitted values of the last remark at every ray of q^⊥ with neighbours on both sides;
+    omitted values of the last remark at every ray of q^⊥ with neighbours on both sides, with
+    (ν_W) failing at all their contacts (Theorem LS_W);
   * or every contact on the rays of Trop(W) (or of a resolution), including the ruling contacts
     of blocked cones, is singular, or has dim R = 2 with c real or zero, or has corank one,
-    κ = 0, no cubic term and (i) or (ii) of Lemma W₈; and, without blocked cones, one touching
-    is not removable.
+    κ = 0, no cubic term and (i) of Lemma W₈, or (ii) with (ν_W) failing; and, without blocked
+    cones, one touching is not removable.
 * `num/w8_check.py` (§5) checks Lemma W₈ on X = {y₃ + √2y₄ + c₁ = 0, Q(y) + λ·y + c₂ = 0}, with
   C = C′ a quadric cone in the irrational real hyperplane H and W = C₁ × C₂, whose nine cones
   each lie on one side of H_ℝ. So no cone carries an E_m contact at all, and the wall chart at e₁
@@ -4616,6 +4701,20 @@ step and δ moves by ω̄ per step.
   Λκ within 0.018 of the target, and Newton's method on X = {F + lin + const = 0} gives
   exponential points with |w/K − ω₀| ≤ 200/K, residuals ≤ 3·10⁻⁵⁷ relative to K⁴, and e^y on W to
   7·10⁻⁵².
+
+**Theorem LS_W (`num/lsw_check.py`, output `num/lsw_check.out`).**
+* **Setting.** n = 4, q = (0, 0, 1, −1), X = {(y₃ − y₄ + c₀)ℓ₁(y) = 1, yᵀAy + λ·y + c₂ = 0} with
+  c₀ = log B₂, ℓ₁ complex and Im A > 0 on q^⊥ (Im Q ≥ 0.88 on its unit sphere). So C′ = q^⊥ ⊗ ℂ ∩
+  {Q = 0} has no real points, and along the end of X over C′, q·y = −c₀ + 1/ℓ₁(y). W = C₁ × C₂:
+  q is 0 on e₁, e₂, −e₁−e₂, −e₃−e₄ and ±1 on e₃, e₄, so every cone lies on one side of q^⊥.
+* **The wall.** A contact ζ₀ on e₁ with Le₁ = (0, 0.171 − 2.50i) ≠ 0; ℓ = (1/ℓ₁(ζ₀), 0), c′ = c₀,
+  w* = 1/B₂. On Γ_{e₁} = C₂, χ = s₃/(A₂ + B₂s₃) omits 1/B₂, its value at s₃ = ∞, over
+  cone(e₁, −e₃−e₄) ⊆ q^⊥. So Corollary FK1 does not apply.
+* **The corner.** s = u₀^{e₁}u₁^{−e₃−e₄}τ₂^{e₂}τ₃^{e₃} with τ₃ = (1 − A₂u₁)/B₂, so
+  χ = w*(1 − A₂u₁): β = −A₂, k = 1, and ν_δ ≡ −1/ℓ₁(ζ₀), giving u₁ ≈ −1/(A₂Kℓ₁(ζ₀)).
+* **The points.** For K = 10³, …, 10⁹ Newton's method gives exponential points with
+  u₁KA₂ℓ₁(ζ₀) = −1 + O(log K/K) (−1.00215 at K = 10³, −1 + 2·10⁻⁸ at 10⁹), |w₀/K − ω₀| ≍ log K/K,
+  residuals ≤ 6·10⁻⁴⁴ and e^y on W to 3·10⁻⁴³; s₃/s₄ − w* ≍ 1/K, so e^y runs into the corner.
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
