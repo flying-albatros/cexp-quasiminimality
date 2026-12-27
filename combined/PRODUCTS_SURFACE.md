@@ -29,6 +29,9 @@
       condition do not all have the same crossing line, so for n = 4 one of them is invertible.
       So for n = 4 a real point off real type gives no E_m chart only if r vanishes on a ray and
       (q-deg) holds.
+    * *Since then:* **Lemma E₂τ⁺ [P]** (§2a): when ν_I = 0, the first order k at which the
+      curve and its conjugate differ takes over, with Re ω ≍ α^kν_k, one-sided for even k and
+      two-sided for odd k. `num/e2tauplus_check.py` checks k = 3 and k = 4.
     * *Since then:* **Lemma E₂τ [P]**. Lemma E₂ claimed Re ω ≡ 0 to all orders whenever
       dim R = 2, but that needs C real near ξ₀ (corrected). At an isolated real point where a
       non-real component is tangent to its conjugate, the second order puts Re ω on the ray of the
@@ -825,10 +828,75 @@ order, but C is not real near ξ₀, and the second order decides.
   charts exist except under second-order degeneracies:
   * (q-deg), when dim R = 1 (Lemmas E₂ρ and E₂X);
   * ν_I = 0, or ν_I on π_T of a ray, or every cone meeting T_ℝ, when dim R = 2 (Lemma E₂τ).
+    *Since then:* ν_I = 0 is not an exception: Lemma E₂τ⁺ below uses the first jet in which the
+    curve and its conjugate differ.
   The other charts of §§3–4b are needed only at components that are real near their real points
   (T1), and in those degenerate cases.
 * `num/e2tau_check.py` (§5) checks the law at all nine cones of a product of lines, the degree,
   and the points at the five good cones, with a control.
+
+**Past the second order (Lemma E₂τ⁺).** When ν_I = 0 the two tangent curves share the 2-jet, but
+they are different curves, so their jets differ at some finite order. The first order at which
+they differ decides, in the same way.
+
+> **Lemma E₂τ⁺ (the first jet that differs from the conjugate) [P].** Let n = 4, let W be schön,
+> and let ξ₀ be a smooth real point of C with dim R(ξ₀) = 2, on a component C′ that is not real,
+> along which C is generically reduced. Let N be a real complement of T_ℝ = span(ξ₀, p). Near ξ₀
+> write C′ as the graph {ξ₀ + t + g(t)} over T := T_ℝ ⊗ ℂ, with g holomorphic with values in
+> N ⊗ ℂ, and let g_j be its homogeneous part of degree j.
+> * Let k be the least j with g_j not real. It is finite, and k = 2 iff ν_I ≠ 0.
+> * Put ν_k := Im g_k(p) ∈ N ≅ ℝ⁴/T_ℝ. It is non-zero, well defined up to a positive factor if k
+>   is even and up to a non-zero real factor if k is odd.
+>
+> Let σ = cone(v₁, v₂) be a maximal cone with span σ ∩ T_ℝ = 0. Then:
+> * **(a)** For θ = ξ₀ + η with η small and real, the root near 0 satisfies
+>   Re ω = −2πα^k·(coordinates of ν_k in π_T(v₁), π_T(v₂)) + O(|η|^{k+1}), where α is the
+>   p-coefficient of Pη, with P the projection onto T_ℝ along span σ.
+> * **(b)** If k is even, σ carries isolated contacts near 2πiξ₀ with −Re ζ ∈ relint σ iff
+>   ν_k ∈ relint π_T(σ), and near −2πiξ₀ iff −ν_k ∈ relint π_T(σ). If k is odd, it carries them
+>   near both iff ν_k or −ν_k lies in relint π_T(σ). Then X × W has infinitely many exponential
+>   points (Theorem E_m), Zariski dense when Theorem Z_m applies.
+> * **(c)** If ν_k lies on π_T of no ray and some maximal cone has span σ ∩ T_ℝ = 0, some cone
+>   satisfies (b).
+>
+> For k = 2 this is Lemma E₂τ, with ν₂ = −ν_I/2. The same holds on a component C′ through ξ₀
+> (type (S′)), as in Lemma E₂′.
+
+*Proof.*
+1. **k is finite.** The conjugate C̄′ is the graph of ḡ(t) := conj(g(t̄)), and g_j is real iff
+   ḡ_j = g_j. If all g_j were real, C′ and C̄′ would have the same germ at ξ₀, so C′ = C̄′. A
+   change of the real complement N changes g by a real coordinate change, which keeps the g_j
+   real; so k does not depend on N.
+2. **Homogeneity.** Since C′ is a cone, g(βξ₀ + αp) = (1 + β)g(αp/(1 + β)). The part of degree k
+   of the right side is α^kg_k(p) plus terms built from the real g_j(p), j < k. So
+   Im g_k(βξ₀ + αp) = α^k ν_k, and ν_k ≠ 0 since g_k is not real. Scaling p by c scales ν_k by
+   c^k, and adding a multiple of ξ₀ to p does not change it.
+3. **The contact condition.** Points of C′ near 2πiξ₀ are ζ = 2πi(ξ₀ + t + g(t)), with
+   Re ζ = −2π Im(t + g(t)). Since span σ ⊕ T_ℝ = ℝ⁴, span σ is the graph {n + Λn : n ∈ N} of a
+   linear map Λ: N → T_ℝ. So Re ζ ∈ span σ iff Im t = Λ Im g(t).
+4. **Solving it.** Write t = a + ib with a, b ∈ T_ℝ. For j < k, g_j has real coefficients, so
+   Im g_j(a + ib) = j·g_j(a, …, a, b) + O(|a|^{j−3}|b|³), which is O(|a||b|) since j ≥ 2. Also
+   Im g_k(a + ib) = Im g_k(a) + O(|a|^{k−1}|b|), and the terms of degree > k are O(|a|^{k+1}) for
+   |b| ≤ |a|.
+   * So b ↦ Λ Im g(a + ib) is a contraction near 0, and the condition has a unique small
+     solution b = Λ Im g_k(a) + O(|a|^{k+1}).
+   * Then Re ζ = −2π(b + Im g(t)) = −2π(I + Λ)Im g(t), and Im g(t) = Im g_k(a) + O(|a|^{k+1}).
+     Since (I + Λ)n ≡ n mod T_ℝ, the coordinates of Re ζ in v₁, v₂ are −2π times those of
+     Im g_k(a) = α_a^kν_k, by step 2, where α_a is the p-coefficient of a.
+5. **α.** ζ = V_σω + 2πiθ gives θ − ξ₀ = Re(t + g(t)) − V_σ Im ω/2π, so
+   P(θ − ξ₀) = a + P Re g(t) = a + O(|a|²), and α_a = α + O(|η|²). This gives (a). As in Lemma
+   E₂, span σ ∩ T_ℝ = 0 makes L(ξ₀)V_σ invertible, so the root near 0 is unique and isolated.
+6. **(b)** As in step 3 of Lemma E₂τ, α = cτ with c ≠ 0 along a direction transverse to
+   span σ + ℝξ₀, and α^k has a fixed sign if k is even and both signs if k is odd. Near −2πiξ₀
+   the contacts are the −ζ. Theorems E_m and Z_m apply as in Lemma E₂.
+7. **(c)** As in step 4 of Lemma E₂τ. **k = 2:** g₂(p) = −½L_N^{−1}H(p, p), with L_N := L|_N, and
+   L is real, so ν₂ is the class of −½L^{−1} Im H(p, p) = −ν_I/2. ∎
+
+* **What it changes.** The exception ν_I = 0 of Lemma E₂τ is gone. What is left at such points is
+  ν_k on π_T of a ray, or every cone meeting T_ℝ. Lemma E₂κ for m = 1 covers flexes, where the
+  first non-zero c̄_j is not real; Lemma E₂τ⁺ also covers real coefficients before the first
+  non-real one, which E₂κ leaves as its degenerate case.
+* `num/e2tauplus_check.py` (§5) checks k = 3 and k = 4.
 
 **What this leaves of the imaginary regime.**
 * Theorem E₂ needs only a smooth real point whose row space is not real. So the charts of §§3–4b
@@ -841,7 +909,8 @@ order, but C is not real near ξ₀, and the second order decides.
     *Since then:* for n = 4, Lemma E₂ρ gives E_m charts in (T2) too, unless (q-deg).
   * *Correction:* the list also needs **(T3) a real tangent plane at an isolated real point.**
     dim R(ξ₀) = 2, but the component is not real near ξ₀. Corollary GG applies there [Gal], and
-    for n = 4 Lemma E₂τ gives E_m charts unless ν_I degenerates.
+    for n = 4 Lemma E₂τ gives E_m charts unless ν_I degenerates. *Since then:* by Lemma E₂τ⁺,
+    unless ν_k lies on π_T of a ray or every cone meets T_ℝ.
 * In real type with a rational coincidence of rank one, L₂′ is real modulo q. So G lies in a
   real line: **real type is exactly where case (γ) lives.** Cases (α) and (β) of Theorem LS₂
   occur only in (T2), and for n = 4 they are needed only under (q-deg) (Lemma E₂ρ).
@@ -3979,6 +4048,21 @@ step and δ moves by ω̄ per step.
 * **Control.** At the other four cones, no contact of the branch with |τ| ≤ 0.01, near ξ₀ or
   near −ξ₀, has Re ω in the open orthant.
 
+**Lemma E₂τ⁺ (`num/e2tauplus_check.py`, output `num/e2tauplus_check.out`).**
+* **Setting.** n = 4, F_i(y) = cᵀM_ic with c = B⁻¹y, for a real basis B = (ξ₀, p, n₁, n₂) and
+  complex symmetric M_i with M_i[1, 1] = M_i[1, 2] = 0, M_i[1, 3], M_i[1, 4] and M_i[2, 2] real. So
+  dim R(ξ₀) = 2 and the 2-jet of the graph is real. For k = 3, M_i[2, 3] and M_i[2, 4] are not
+  real; for k = 4 they are real and the block M_i[3‥4, 3‥4] is not. W = C₁ × C₂ as before.
+* **The jets.** Solving for the graph, Im g(αp)/α^k → ν_k and Im g(αp)/α^{k−1} → 0, both with
+  error O(α), down to α = 2⁻¹⁴.
+* **The law.** At all nine cones, Re ω/(−2πα^k coords(ν_k)) → 1, with error ≤ 3·10⁻⁴ at
+  τ = ±2⁻¹⁴ for k = 3 and ≤ 7·10⁻⁴ for k = 4.
+* **The cones.** For k = 3, the four cones whose image contains ν₃ or −ν₃ get contacts, for one
+  sign of τ each; for k = 4, the three cones whose image contains ν₄, for both signs. The others
+  get none.
+* **The points.** At cone(e₁, e₃), for each k, a contact followed from θ = ξ₀ to |α| = 0.08 and
+  θ rounded to 2⁻¹⁰ gives exponential points for K = 1.0·10⁶, …, 1.0·10¹⁰. |w/K − ω₀| ≍ 1/K,
+  residuals are ≤ 7·10⁻⁴⁷ relative to K², and e^y lies on W to 10⁻⁴⁰.
 **Lemma E₂β (`num/e2beta_check.py`, output `num/e2beta_check.out`).**
 * **Setting.** n = 4, ξ₀ = (1, 2, 1, 1), F₁ = (a·y)² + (ℓ·y)(b·y) and F₂ = (ℓ·y)(m·y) + Q₂(y),
   with a, b, ℓ ⊥ ξ₀ complex and ξ₀ in the kernel of Q₂. So ∇F₁(ξ₀) = 0, and ℙ(C) has an A₂ cusp

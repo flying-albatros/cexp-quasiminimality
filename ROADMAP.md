@@ -975,6 +975,9 @@ them.*
        the second order points along ν_I, and a degree argument finds the cone. With it, Lemma
        E₂'s claim that Re ω ≡ 0 to all orders when dim R = 2 is corrected: it needs C real near
        ξ₀.
+     * Lemma E₂τ⁺ (`num/e2tauplus_check.py`): when ν_I = 0, the first order k at which the curve
+       and its conjugate differ, which is finite, decides: Re ω ≍ α^kν_k, one-sided for even k,
+       two-sided for odd k.
      * Lemma E₂β (`num/e2beta_check.py`): the same branch by branch at singular real points, and
        the first order at singular branches, whose dilations are m sheets.
      * Lemma W₄ (`num/w4_check.py`), in the real-part regime: a contact on a ray is pushed into a
@@ -1009,11 +1012,11 @@ them.*
    * *Left for n = 4:* the degenerate contacts of type (N), now only the degenerate ray contacts
      of Corollary W₆′, which also covers non-schön W there, rulings inside span_ℂ σ, and C′ in a
      real hyperplane H with every cone of Trop(W) on one side of H_ℝ (Lemma W₇);
-     (q-deg) with the singular sign-changing cones; ν_I degenerate; the zero-ray case at singular
-     branches, and m | j₁ with c̄_{j₁} real in Lemma E₂κ; the real-type items (items 3, 4 and 7
-     there) at real components without such cusps, without crossings as in Lemma E₂χ, and with
-     only degenerate non-real contacts; the curvilinear items of (M); and the lower cones of a
-     log resolution at components with real points.
+     (q-deg) with the singular sign-changing cones; ν_k on the image of a ray (Lemma E₂τ⁺); the
+     zero-ray case at singular branches, and m | j₁ with c̄_{j₁} real in Lemma E₂κ; the
+     real-type items (items 3, 4 and 7 there) at real components without such cusps, without
+     crossings as in Lemma E₂χ, and with only degenerate non-real contacts; the curvilinear
+     items of (M); and the lower cones of a log resolution at components with real points.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
