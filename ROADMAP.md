@@ -815,7 +815,9 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
       second-order form q of C at ξ₀ picks the cone, with density by Theorem Z_m. So there the
       log-scale charts, and the chains of cosets, matter only under the degeneracy (q-deg).
       *Since then (Lemma E₂π, §2b there):* only under (P), where the projection of C′ from each
-      zero ray has a real branch there; as C′ is not real, that says C̄′ ⊆ C′ + ℂv₀.
+      zero ray has a real branch there; as C′ is not real, that says C̄′ ⊆ C′ + ℂv₀. *And since
+      then (Corollary W₈′, §2h):* only under (P′), a rational hyperplane q^⊥ ⊗ ℂ ⊇ C′ with an
+      omitted value, or two-sided zero rays only on ℝξ₀.
     * What is left of (R) is the higher-order cancellation, where the first-order balance vanishes
       at a lattice point, and one omitted-value coincidence. It matters only when C_X has no good
       end-type component (Corollary E_V′).
@@ -1002,6 +1004,12 @@ them.*
        to their ray contacts, by connectivity, and the real hyperplane case to a rational
        hyperplane q^⊥ with omitted values of s^q. The check is a free product with no E_m
        contact at all (C a quadric cone in the irrational hyperplane y₃ + √2y₄ = 0).
+     * Corollary W₈′ (`num/e2piwall_check.py`): the real projected half-branches that Lemma E₂π
+       leaves are walls. Their points on the ray are corank-one contacts whose boundary covector
+       moves along the arc, so Lemma W₈ applies at generic ones, unless C′ lies in the real
+       hyperplane H_ρ ⊗ ℂ. So (P) shrinks to (P′): every two-sided zero ray on ℝξ₀, or C′ in a
+       rational hyperplane q^⊥ ⊗ ℂ with q·y tending to a constant along its end and that value
+       omitted on the boundary curves.
      * Lemma E₂κ (`num/e2kappa_check.py`): a singular branch with a real tangent line, by its
        first Puiseux term off the tangent plane and the 2m-th roots of unity. It applies to real
        branches too, so real components with an ordinary real cusp also get E_m charts.
@@ -1035,6 +1043,9 @@ them.*
      real projected half-branches and flat stars. For a non-real component, every degeneracy
      of the imaginary regime at its real points is now global or tropical: C̄′ ⊆ C′ + ℂv_ρ for a
      ray ρ, a flat star, every cone meeting a real tangent plane, or ξ₀ itself on a zero ray.
+     *Since then (Corollary W₈′):* C̄′ ⊆ C′ + ℂv_ρ is not an obstruction, by wall charts, unless
+     C′ lies in a real hyperplane through v_ρ (with a flat star, or rational with an omitted
+     value).
    * *Left for n = 4:* the degenerate contacts of type (N), now only the degenerate ray contacts
      of Corollary W₆′, which also covers non-schön W there, ~~rulings inside span_ℂ σ, and C′ in
      a real hyperplane H with every cone of Trop(W) on one side of H_ℝ (Lemma W₇)~~ *since then
@@ -1043,8 +1054,9 @@ them.*
      and C′ in a rational hyperplane q^⊥ ⊗ ℂ with every cone on one side and omitted values;
      ~~(q-deg)~~ (P) with the singular sign-changing cones; ~~ν_k and the next order μ on the
      image of one ray (Lemmas E₂τ⁺, E₂τ′); the zero-ray case at singular branches, and d_ρ on
-     images of rays in Lemma E₂κ⁺~~ *since then (Lemma E₂π):* real projected half-branches
-     (for C′ not real, C̄′ ⊆ C′ + ℂv_ρ) and flat stars at the rays concerned; the
+     images of rays in Lemma E₂κ⁺~~ *since then (Lemma E₂π, Corollary W₈′):* flat stars at the
+     rays concerned, and components in a real hyperplane H_ρ ⊗ ℂ through the ray (flat star, or
+     rational with an omitted value); the
      real-type items (items 3, 4 and 7 there) at real components without such cusps, without
      crossings as in Lemma E₂χ, and with only degenerate non-real contacts; the curvilinear
      items of (M); and the lower cones of a log resolution at components with real points.

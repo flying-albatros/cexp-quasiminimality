@@ -76,6 +76,9 @@
       with an omitted value. With it, the ruling case of Corollary W₆′ reduces to degenerate
       ray contacts, and the real hyperplane case to a rational hyperplane with omitted values.
       `num/w8_check.py` checks a product with no E_m contact at all.
+      Corollary W₈′: the real projected half-branches that Lemma E₂π leaves are walls too, so at
+      the cones at a ray only flat stars and a component in the real hyperplane H_ρ ⊗ ℂ are
+      left. `num/e2piwall_check.py`.
     * *Since then:* **Lemma E₂π [P]** (§2b): at a zero ray of Lemma E₂ρ, and at a ray whose
       image carries the leading direction of Lemma E₂τ⁺ or E₂κ⁺, the coordinate transverse to
       the ray is the first non-real coefficient of the branch projected from that ray, and by
@@ -1450,7 +1453,9 @@ projected branch. It does not depend on the cone at the ray, and balancing suppl
 * **q(v₀) = 0.** Then j₀ ≥ 3. For even j₀ every cone at v₀ off r^⊥ gets contacts, for odd j₀ the
   cones with b_σ Im κ Im b_{j₀} > 0, which exist by (b).
 * **What is left at the cones at ρ.** Only real half-branches of π_ρ(B), and flat stars, where
-  every neighbour of ρ lies in H_ρ.
+  every neighbour of ρ lies in H_ρ. *Since then:* a real half-branch is a wall (Corollary W₈′,
+  §2h): its points on the ray give exponential points by Corollary FK1, unless C′ lies in the
+  real hyperplane H_ρ ⊗ ℂ with a flat star, or with H_ρ rational and an omitted value.
   * In the setting of Lemma E₂ρ(c) the star at ρ₀ is not flat, since v₊ and v₋ lie on opposite
     sides of r^⊥ = H_{ρ₀}. So **(q-deg) shrinks to (P)**: r vanishes on a ray, and at every
     zero ray ρ₀ ∉ ℝξ₀ with a neighbour off r^⊥ the branch of π_{ρ₀}(C′) at [η₀] is real.
@@ -2873,6 +2878,54 @@ theorem. For a contact of corank one its conditions can be read off the contact.
   * (ii) is a real exception. For X ⊆ {y₃ − y₄ = −c₁} with e^{−c₁} = 1/B₂, s₃/s₄ = e^{−c₁} on
     X, a value that s₃/s₄ omits on W = C₁ × C₂ (C₂ = {s₄ = A₂ + B₂s₃}): X × W has no
     exponential points. That X is not free.
+* **A real projected half-branch (Lemma E₂π(c)).** Its points on the ray are wall contacts.
+
+> **Corollary W₈′ (a real projection is a wall) [P].** In the setting of Lemma E₂π, suppose
+> j₀(ϵ) = ∞ and j₁(ϵ) < ∞ for a half-branch. Its points
+> ζ(s) := 2πi(ξ₀ + t^m(p + κv_ρ) + φ(t)v_ρ + ψ(t)n), t = ϵ|s|^{1/m},
+> have Re ζ(s) = −2πA′(s)v_ρ, with A′(s) = u^{j₁}a_ϵ(1 + O(u)) ≠ 0 (steps 4–5 of Lemma E₂π
+> with Y = 0). Then X × W has infinitely many exponential points, at the wall contacts ±ζ(s) of
+> Lemma W₈ for suitable small s, unless C′ lies in the real hyperplane H_ρ ⊗ ℂ and either every
+> neighbour of ρ lies in H_ρ, or H_ρ = q^⊥ is rational, c′ is constant on C′ and e^{−c′} is
+> omitted by s^q on Γ_ρ.
+
+*Proof.*
+1. **Contacts.** Replacing ζ(s) by −ζ(s) if a_ϵ < 0, the ζ(s) are contacts on ρ. They are not
+   multiples of real vectors: such a multiple with real part on ℝv_ρ lies in ℂv_ρ, while ζ(s)
+   tends to the direction of ξ₀ ∉ ℝv_ρ. For small s ≠ 0 they are smooth points of C′, off the
+   other components, with C reduced there, since those loci are finitely many rulings.
+2. **R(ζ(s)).** π_ρ(ζ(s)) = 2πiy(s), with y(s) on the real arc of the real cone D := π_ρ(C′)
+   (Lemma E₂π(c)), and smooth on D for small s ≠ 0. Since D is a real cone,
+   T_{ζ(s)}C′ ⊆ π_ρ^{−1}(T_{y(s)}D) = H_s ⊗ ℂ with H_s := π_ρ^{−1}(T_{y(s)}D_ℝ) real. So the
+   form φ_s with kernel H_s lies in R(ζ(s)).
+   * dim R(ζ(s)) = 2 would give v_ρ ∈ T_{ζ(s)}C′, as in step 1 of Lemma W₈. But T_{ζ(s)}C′ tends
+     to T_B (step 4 of Lemma E₂κ), and v_ρ ∉ T_B. So R(ζ(s)) = ℝφ_s.
+3. **(i) of Lemma W₈.** H_s tends to H_ρ as s → 0. If a neighbour of ρ lies outside H_ρ, (i)
+   fails for small s. If (i) holds for all small s, every neighbour lies in
+   ⋂_s H_s = π_ρ^{−1}(⋂_s T_{y(s)}D_ℝ). If ℙ(D) is not a line, its tangent lines along an arc do
+   not all pass through one point, so this intersection is ℝv_ρ, which contains no neighbour.
+   If ℙ(D) is a line, D is a real plane and C′ ⊆ π_ρ^{−1}(D) = H_ρ ⊗ ℂ.
+4. **(ii) of Lemma W₈.** If ℙ(D) is not a line, s ↦ [φ_s] is real-analytic and not constant,
+   so φ_s is a multiple of a rational covector for at most countably many s. If it is a line,
+   φ_s = φ defines H_ρ. If φ = q is rational, c′(ζ(s)) is a rational function of degree 0 on
+   ℙ(C′) evaluated along an arc (as in the real hyperplane case above), so it takes infinitely
+   many values unless it is constant, while s^q omits finitely many on Γ_ρ.
+5. So for some small s, Lemma W₈ applies at ±ζ(s), unless C′ ⊆ H_ρ ⊗ ℂ with one of the two
+   exceptions. ∎
+
+* **What is left of Lemma E₂π.** At the cones at ρ, only: a flat star with j₀(ϵ) < ∞; or C′ in the
+  real hyperplane H_ρ ⊗ ℂ (then every projected half-branch is real), with a flat star or with
+  H_ρ rational, c′ constant and an omitted value.
+  * In the setting of Lemma E₂ρ(c) the star at ρ₀ is not flat. So **(P) shrinks further**: a
+    real point with R = ℝr at which r vanishes on a ray is bad only if every zero ray with
+    neighbours on both sides of r^⊥ lies on ℝξ₀, or C′ lies in r^⊥ ⊗ ℂ with r = q rational,
+    q·y tending to a constant −c′ along the end of X over C′, and e^{−c′} omitted by s^q on Γ_ρ
+    at each such ray.
+  * The case C′ ⊆ q^⊥ ⊗ ℂ is the rational hyperplane case of type (N) again, now at a component
+    with real points: the real-part form of an omitted rank-one rational coincidence.
+* `num/e2piwall_check.py` (§5) checks Corollary W₈′ in case D of `num/e2pi_check.py`, the control
+  where the contacts at the cones at e₁ stay on the ray: the wall chart at those ray contacts
+  gives exponential points.
 * **What is left of type (N)** (components without real points, generically reduced). By
   Corollary W₆′, Lemma W₇ and the remarks above:
   * C′ in a rational real hyperplane q^⊥ ⊗ ℂ, every maximal cone on one side of q^⊥, and the
@@ -4549,6 +4602,20 @@ step and δ moves by ω̄ per step.
   Re h(s₃*) = 0 has h′(s₃*) = 2.57 − 0.34i. For K = 10⁴, …, 10¹⁰ a shift δ with |δ| ≤ 19 makes
   κ₃ + √2κ₄ match the target to 0.014, and Newton's method gives exponential points with
   |w/K − ω₀| ≤ 200/K, residuals ≤ 5·10⁻⁴² and e^y on W to 8·10⁻⁴³.
+
+**Corollary W₈′ (`num/e2piwall_check.py`, output `num/e2piwall_check.out`).**
+* **Setting.** Case D of the check of Lemma E₂π: κ = 0.4 + 0.7i and ψ real, so the branch
+  projected from e₁ is real and the contacts at the three cones at e₁ stay on the ray.
+* **The ray family.** ζ(s) = 2πi(ξ₀ + s(p + κe₁) + φ(s)e₁ + ψ(s)n) lies on C′ (to 10⁻⁴⁵), with
+  Re ζ(s) = −2π Im(κs + φ(s))e₁ exactly on the ray (−0.0439, …, −0.428 for s = 0.01, …, 0.1).
+* **The wall data.** At s = 0.05 the real rows have singular values 3.85·10³, 109, 59.5 and
+  7·10⁻¹⁵, so R(ζ) = ℝn₀ with n₀ = (0, 0.676, −0.351, −1), and Le₁ ≠ 0. a_P = −0.351, −1 and
+  1.351. n₀ moves with s: n₀(e₃) = −0.319 at s = 0.02 and −0.423 at s = 0.1.
+* **The points.** Λ = (0.676, −0.351, −1), with Λθ₀ = 0 to 10⁻⁶⁰. On Γ_{e₁} = C₂, s₃* has
+  Re h(s₃*) = 0 and h′(s₃*) = −1.45 − 0.04i. For K = 10⁴, …, 10⁹ a shift δ with |δ| ≤ 5 brings
+  Λκ within 0.018 of the target, and Newton's method on X = {F + lin + const = 0} gives
+  exponential points with |w/K − ω₀| ≤ 200/K, residuals ≤ 3·10⁻⁵⁷ relative to K⁴, and e^y on W to
+  7·10⁻⁵².
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
