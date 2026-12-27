@@ -1066,17 +1066,20 @@ them.*
        case with omitted values and (ν_W) failing is left. Corollary H₀: under (S), Re(C′) meets
        −Trop(W) at a non-real point, the n = 4 case of the question left open in §4.4. Corollary
        H₁: one odd real branch is allowed, since letting the test plane tend to a real tangent
-       plane forces δ₁ = 1.
+       plane forces δ₁ = 1. Corollary H₂: so is one real point ξ with ±ξ ∈ Trop(W), since its
+       boundary term vanishes on the limit planes at ξ, unless every maximal cone meets all of
+       them.
      * The degenerate ray contacts and the non-removable touchings of type (N) are no longer
        obstructions, and nor, for existence, are the local degeneracies at real points ξ with
        ξ ∉ Trop(W) or −ξ ∉ Trop(W).
    * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"): a generically reduced
      component is bad only if it lies in a real hyperplane, or fails (S). In the first case,
      without a maximal cone of Trop(W) inside the hyperplane, it is the rational hyperplane case
-     with omitted values and (ν_W) failing. In the second, some real point ξ has ±ξ ∈ Trop(W),
-     or the component is real with an odd real branch beyond Corollary H₁ or an even one with
-     both lifts meeting Trop(W). There the local lemmas of §§2a–2b and the real-type rows are
-     still the tools.
+     with omitted values and (ν_W) failing. In the second, some real point ξ has ±ξ ∈ Trop(W)
+     (with one such point, only if every maximal cone meets every limit plane there, Corollary
+     H₂), or the component is real with an odd real branch beyond Corollary H₁ or an even one
+     with both lifts meeting Trop(W). There the local lemmas of §§2a–2b and the real-type rows
+     are still the tools.
    * *Left for n = 4* (after Theorem H; the earlier lists are in the git history). Call a real
      branch of ℙ(C′) even if it lifts to a closed curve in S³, and say that C′ satisfies (S) if
      every real branch is even and has a lift that misses Trop(W). Components without real points
@@ -1085,10 +1088,11 @@ them.*
         and (ν_W) failing, at every ray of q^⊥ that carries an arc of contacts (Corollary H′).
         Or a maximal cone of Trop(W) inside the hyperplane, where §2h applies at the rays whose
         contacts form an arc.
-     2. *Non-real components failing (S).* A real point ξ with ±ξ ∈ Trop(W), at which the local
-        lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone of the sign
-        condition containing ξ₀ in its span; a real tangent plane met by every cone; or flat
-        stars in span(ξ₀, v_ρ) or with j_b = j₀.
+     2. *Non-real components failing (S).* Two or more real points ξ with ±ξ ∈ Trop(W), or one
+        at which every maximal cone meets every limit plane of P_z (Corollary H₂). And at such
+        points the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone
+        of the sign condition containing ξ₀ in its span; a real tangent plane met by every cone;
+        or flat stars in span(ξ₀, v_ρ) or with j_b = j₀.
      3. *Real components failing (S).* Two or more real branches failing (S), or one odd branch
         with a real direction in ±Trop(W) or with all its real tangent planes meeting Trop(W),
         or an even branch with both lifts meeting Trop(W), or a real plane. And none of the

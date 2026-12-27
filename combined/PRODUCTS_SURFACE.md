@@ -94,16 +94,17 @@
       Lemma E₂π′: at a flat star the vanishing of the n-coordinate fixes the coordinate along the
       other ray, β ≍ u^{j₀−j_b+m}, and balancing on the p-coordinates of the neighbours gives a
       cone, unless the star lies in span(ξ₀, v_ρ). `num/e2piflat_check.py`.
-    * *Since then:* **Lemma H, Theorem H and Corollaries H₀, H′, H₁ [P]** (§2i): the torsion
+    * *Since then:* **Lemma H, Theorem H and Corollaries H₀, H′, H₁, H₂ [P]** (§2i): the torsion
       argument of Proposition W₆, run in the circle bundle minus the contact set, with the real
       points of C′ as boundary loops. If the contacts at non-real points carry no 1-cycle, the
       fibre class stays torsion there, which the linking with the tropical cycle forbids. So for
       n = 4 a generically reduced component gives exponential points, without Gallinaro, unless
       it lies in a real hyperplane (then, without a maximal cone inside it, only a rational one
       with omitted values and (ν_W) failing is left), or its real points meet Trop(W): a real
-      point with ±ξ ∈ Trop(W), an odd real branch beyond Corollary H₁, or an even one with both
-      lifts meeting Trop(W). Corollary H₀ gives contacts at components with real points under
-      the same condition. `num/hrel_check.py`.
+      point with ±ξ ∈ Trop(W) (with one such point, only if every maximal cone meets every limit
+      plane there, Corollary H₂), an odd real branch beyond Corollary H₁, or an even one with
+      both lifts meeting Trop(W). Corollary H₀ gives contacts at components with real points
+      under the same condition. `num/hrel_check.py`.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -3293,6 +3294,34 @@ So ±δ₁ deg_P(F) = ±lk(S(T), c_P) for every P = P_{z₀} with S_{z₀} ∩ A
 tend to the point s = 0 of O. Then P_{z₀} → T, both sides are continuous in P near T, and by
 Lemma L lk(S(T), c_T) = ±deg_T(F) ≠ 0. So δ₁ = 1, a contradiction. ∎
 
+> **Corollary H₂ (one real point in Trop(W) both ways) [P].** Let n, W and C′ be as in Theorem H,
+> except that (S) fails at exactly one component of Ẑ_ℝ: a point z_* over a real direction ξ with
+> ξ, −ξ ∈ Trop(W). Suppose that some limit plane P_∞ of P_z, as z → z_*, satisfies
+> span σ ∩ P_∞ = 0 for some maximal cone σ of Trop(W). Then the conclusion of Theorem H holds.
+
+*Proof.* Suppose C′ is bad and lies in no real hyperplane. As in the proof of Corollary H₁, A is
+a compact finite graph off the real fibres, the fibre terms vanish, and so do the terms of the
+components of Ẑ_ℝ other than z_*.
+* **The term of z_*.** Take a small disc D ∋ z_* and a holomorphic lift ζ_* over it with
+  ζ_*(z_*) = ξ. Then F̂ζ̂_*(D) is a small disc around ξ, meeting Γ only at ξ, since its other
+  points are non-real points near the real fibre, off A. So the term of z_* is the local
+  intersection number at ξ of that disc with c_P. It is Σ_σ a_σW_σ det(σ, P), summed over the
+  cones σ of F that contain ξ, with integers a_σ and det(σ, P) taken for a fixed orientation of
+  σ: the coefficient of σ in c_P, read in that orientation, is W_σ det(σ, P).
+* **The relation.** So ±δ₁ deg_P(F) = Σ_σ a_σW_σ det(σ, P) for every P = P_{z₀} with
+  S_{z₀} ∩ A = ∅. Let z₀ tend to z_* along a direction with limit plane P_∞. Both sides are
+  continuous in P: deg_P(F) is the density of the push-forward of the cycle Σ_P of Lemma B.
+* **At the limit.** ξ ∈ P_∞ and ξ ∈ span σ for each cone σ in the sum, so the right side vanishes
+  at P_∞. The left side is at least δ₁w_σ(P_∞) > 0, for the cone σ of the hypothesis (Lemma L).
+  This is a contradiction. ∎
+
+* At a smooth point ξ with dim R(ξ) = 1, the limit planes are the planes span(ξ, d), for d in a
+  real plane complementary to ξ in the real tangent hyperplane Re T_ξC′. So the hypothesis fails
+  only if every maximal cone has ξ in its span or lies in Re T_ξC′. Where T_ξC′ is real, the limit
+  planes are mostly T_ξC′_ℝ, and the hypothesis fails only if every maximal cone meets it. That is
+  the exception "every cone meets the real tangent plane" of §§2a–2b, and here it is needed only
+  at a point with ±ξ ∈ Trop(W).
+
 * **What it changes.** Theorem H applies to every component for which (S) holds. For components
   without real points, (S) holds trivially.
   * *No real points (type (N)).* Bad only in the real hyperplane case of Corollary H′. The
@@ -3301,7 +3330,8 @@ Lemma L lk(S(T), c_T) = ±deg_T(F) ≠ 0. So δ₁ = 1, a contradiction. ∎
     contact set is a finite graph and Lemma H contradicts badness. The planar rulings, whose
     fibres lie in A, are excluded by the local-degree conclusion of Lemma H.
   * *Not real, with real points.* Bad only in the real hyperplane case, or if some real
-    point ξ has ξ and −ξ both in Trop(W). Elsewhere the local lemmas of §§2a–2b are still the
+    point ξ has ξ and −ξ both in Trop(W); with one such point, only if every maximal cone meets
+    every limit plane there (Corollary H₂). Elsewhere the local lemmas of §§2a–2b are still the
     source of charts with density, but existence no longer depends on them.
   * *Real components.* Under (S), that is, when every real branch is even or an isolated point
     and has a real lift off Trop(W), the same holds. This covers a real component whose real
@@ -3310,7 +3340,8 @@ Lemma L lk(S(T), c_T) = ±deg_T(F) ≠ 0. So δ₁ = 1, a contradiction. ∎
 * **What is left** (for existence, at generically reduced components, n = 4):
   * the real hyperplane case: H = q^⊥ rational with the omitted values of Corollary H′ and (ν_W)
     failing, or a maximal cone of Trop(W) inside H;
-  * (S) failing at a non-real component: a real point ξ with ±ξ ∈ Trop(W);
+  * (S) failing at a non-real component: two or more real points ξ with ±ξ ∈ Trop(W), or one at
+    which every maximal cone of Trop(W) meets every limit plane of P_z (Corollary H₂);
   * (S) failing at a real component, beyond Corollary H₁. Either two or more components of Ẑ_ℝ
     fail (S): odd real branches, even ones with both lifts meeting Trop(W), or isolated real
     points with ±ξ ∈ Trop(W). Or one odd branch has a real direction in ±Trop(W), or all its real
@@ -3319,7 +3350,9 @@ Lemma L lk(S(T), c_T) = ±deg_T(F) ≠ 0. So δ₁ = 1, a contradiction. ∎
   * Even there, steps 1–4 of Theorem H still apply to a bad component, so step 5 of Lemma H reads
     ±δ₁ deg_P(F) = Σ_Y (term of Y), over the components Y of Ẑ_ℝ that fail (S), for every
     P = P_{z₀} off the contacts. For an odd real branch the term is ±lk(S(T_ξC′_ℝ), c_P), as in
-    the proof of Corollary H₁.
+    the proof of Corollary H₁. At a real direction ξ that lies in F, a term is a combination of
+    the det(σ, P) over the cones containing ξ, so it vanishes on the limit planes at ξ, as in the
+    proof of Corollary H₂.
 * `num/hrel_check.py` (§5) checks step 2 of Theorem H on a component without real points whose
   projection from e₁ is a real conic cone. The contacts over e₁ form a closed loop, the 1-cycle
   that Lemma H requires; the real covector moves along it; and Corollary FK1 gives exponential

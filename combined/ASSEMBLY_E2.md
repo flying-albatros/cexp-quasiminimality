@@ -466,13 +466,15 @@ reduced; otherwise it is of type (M), item 6.
     ray of q^⊥ that carries an arc of contacts (Theorem LS_W). If a maximal cone lies in H, the
     hyperplane case of `PRODUCTS_SURFACE.md` §2h applies at the rays whose contacts form an arc.
   * Density: Theorem Z_m at the E_m points, and as for face contacts at the wall points.
-* **(S) failing, C′ not real.** Some real point ξ has ±ξ ∈ Trop(W). At such points the local
-  lemmas (E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂κ⁺, E₂β, E₂π, E₂π′, Corollary W₈′, Theorem LS_W) still give
-  charts, except when R_B = ℝr_B with every two-sided zero ray on ℝξ₀ and every cone with the
-  sign condition containing ξ₀ in its span; when R_B has dimension 2 and every cone meets the
-  real tangent plane; or when every half-branch has its leading direction on the image of a ray
-  whose star lies in span(ξ₀, v_ρ), or is flat with j_b = j₀, or with C′ in a real hyperplane
-  through the ray.
+* **(S) failing, C′ not real.** Some real point ξ has ±ξ ∈ Trop(W). If there is only one, C′ is
+  bad only if every maximal cone of Trop(W) meets every limit plane of P_z at ξ (Corollary H₂):
+  at a smooth point with dim R = 1, only if every cone has ξ in its span or lies in Re T_ξC′.
+  At such points the local lemmas (E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂κ⁺, E₂β, E₂π, E₂π′, Corollary W₈′,
+  Theorem LS_W) still give charts, except when R_B = ℝr_B with every two-sided zero ray on ℝξ₀
+  and every cone with the sign condition containing ξ₀ in its span; when R_B has dimension 2 and
+  every cone meets the real tangent plane; or when every half-branch has its leading direction
+  on the image of a ray whose star lies in span(ξ₀, v_ρ), or is flat with j_b = j₀, or with C′ in
+  a real hyperplane through the ray.
 * **(S) failing, C′ real.** An odd real branch beyond Corollary H₁ (two of them, or one with a
   real direction in ±Trop(W), or one whose real tangent planes all meet Trop(W)), an even branch
   with both lifts meeting Trop(W), or a real plane. The real-type rows apply: Corollary GG [Gal]
