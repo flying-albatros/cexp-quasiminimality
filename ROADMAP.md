@@ -1045,30 +1045,35 @@ them.*
      is real with smooth real points, no transverse crossing of a real tangent plane with a
      relint σ and only degenerate non-real contacts (the real-type rows; Gallinaro only for
      s = 0), of type (N) with degenerate contacts, of type (M) with degenerate data, or non-real
-     with degenerate first- and second-order data at every branch at each of its finitely many
-     real directions. A real component with a real branch of multiplicity ≥ 2 at a real point
-     is good, up to ray-image degeneracies (Lemmas E₂κ, E₂κ⁺), and by Lemma E₂π these are
-     real projected half-branches and flat stars. For a non-real component, every degeneracy
-     of the imaginary regime at its real points is now global or tropical: C̄′ ⊆ C′ + ℂv_ρ for a
-     ray ρ, a flat star, every cone meeting a real tangent plane, or ξ₀ itself on a zero ray.
-     *Since then (Corollary W₈′):* C̄′ ⊆ C′ + ℂv_ρ is not an obstruction, by wall charts, unless
-     C′ lies in a real hyperplane through v_ρ (with a flat star, or rational with an omitted
-     value).
-   * *Left for n = 4:* the degenerate contacts of type (N), now only the degenerate ray contacts
-     of Corollary W₆′, which also covers non-schön W there, ~~rulings inside span_ℂ σ, and C′ in
-     a real hyperplane H with every cone of Trop(W) on one side of H_ℝ (Lemma W₇)~~ *since then
-     (Lemma W₈):* where every such contact is singular, or has a real tangent plane with c real
-     or zero, or has corank one with its star in R(ζ)^⊥ or R(ζ) rational with an omitted value;
-     and C′ in a rational hyperplane q^⊥ ⊗ ℂ with every cone on one side and omitted values;
-     *since then (Theorem LS_W)* the omitted values only with (ν_W) failing;
-     ~~(q-deg)~~ (P) with the singular sign-changing cones; ~~ν_k and the next order μ on the
-     image of one ray (Lemmas E₂τ⁺, E₂τ′); the zero-ray case at singular branches, and d_ρ on
-     images of rays in Lemma E₂κ⁺~~ *since then (Lemma E₂π, Corollary W₈′):* flat stars at the
-     rays concerned, and components in a real hyperplane H_ρ ⊗ ℂ through the ray (flat star, or
-     rational with an omitted value); the
-     real-type items (items 3, 4 and 7 there) at real components without such cusps, without
-     crossings as in Lemma E₂χ, and with only degenerate non-real contacts; the curvilinear
-     items of (M); and the lower cones of a log resolution at components with real points.
+     with degenerate data at every branch at each of its finitely many real directions. A real
+     component with a real branch of multiplicity ≥ 2 at a real point is good, up to flat stars
+     and components in a real hyperplane through a ray (Lemmas E₂κ, E₂κ⁺, E₂π, Corollary W₈′).
+     For a non-real component the degeneracies at its real points are now tropical or
+     hyperplane conditions: the global condition C̄′ ⊆ C′ + ℂv_ρ of Lemma E₂π is not one
+     (Corollary W₈′).
+   * *Left for n = 4* (after Lemmas E₂π and W₈, Corollary W₈′ and Theorem LS_W; the earlier
+     lists are in the git history):
+     1. *Type (N).* Every contact on the rays (of Trop(W) or of a resolution), ruling contacts
+        of blocked cones included, is singular; or has a real tangent plane with c real or
+        zero; or has corank one, κ = 0, no cubic term, and either its star in R(ζ)^⊥ or R(ζ)
+        rational with an omitted value and (ν_W) failing; and one touching is not removable.
+        Or C′ lies in a rational hyperplane q^⊥ ⊗ ℂ with every cone on one side and (ν_W)
+        failing at all its two-sided ray contacts.
+     2. *Non-real components with real points.* At every branch at every real point: the
+        two-sided zero rays lie on ℝξ₀ and every cone with the sign condition contains ξ₀ in
+        its span; or a flat star at the ray carrying the leading direction; or C′ in a real
+        hyperplane H_ρ ⊗ ℂ through that ray, with a flat star, or rational with an omitted
+        value and (ν_W) failing; or every cone meets the real tangent plane. And every non-real
+        contact degenerate as in 1. The rational rows of the assembly table (Corollary GG,
+        Theorem LS₂) also apply at real points in a rational hyperplane.
+     3. *Real components with smooth real points.* The real-type items (items 3, 4 and 7 of
+        `ASSEMBLY_E2.md` §3), when no real tangent plane crosses a relint σ transversally (Lemma
+        E₂χ), no real branch of multiplicity ≥ 2 gives charts, and every non-real contact is
+        degenerate.
+     4. *(M):* weight 0 and the curvilinear items.
+     5. *D2:* the degenerate cases of Proposition D2₀⁺, non-affine c̃ without a root, vertical
+        boundary curves, hyperplane fibres in case B.
+     6. The lower cones of a log resolution at components with real points.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
