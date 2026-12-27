@@ -2217,7 +2217,10 @@ instead be pushed into a neighbouring maximal cone, where Theorem E_m needs none
     λζ₁ do not lie on rulings inside span_ℂ σ′. Such rulings would accumulate at ℂζ₁ ⊆
     span_ℂ σ ∩ span_ℂ σ′ = ℂv_ρ, and ζ₁ would be a multiple of a real vector.
   * So the ruling case is degenerate only if, at both rays of σ, the star is flat (the other cone
-    lies in span σ) or the fold data are degenerate.
+    lies in span σ) or the fold data are degenerate. *Since then (§2h):* at a fold the image
+    contains the closed half-space of its tangent hyperplane (Lemma W₆(iv)), and ν ⊥ span σ.
+    So, by balancing, a neighbour off span σ gets contacts unless every neighbour lies in
+    span σ, or the ray contact is degenerate in the sense of Corollary W₆′.
 * **A hyperplane.** If C′ lies in a hyperplane H, only the cones with span_ℂ σ ⊆ H are blocked.
   These are the cones in the real plane H ∩ ℝ⁴ if H is not real, and in H ∩ ℝ⁴ if it is.
 * `num/w4_check.py` (§5) checks Lemma W₄ at a fold, with a control.
@@ -2237,6 +2240,10 @@ non-real points, and then it needs neither a Kronecker chart nor Gallinaro's the
 
 *Proof.* The proof of Corollary W₄′ is local at the contact, and Lemma W₄ asks only that ζ not
 be a multiple of a real vector. Theorem W entered only to supply a contact. ∎
+
+* *Since then (§2h):* Lemma W₆ is local too, so for ray contacts "degenerate" can be read in
+  the narrower sense of Corollary W₆′: singular, of corank one with κ = 0 and no cubic term, or
+  with a real tangent plane and a real second fundamental form.
 
 * A contact that is a multiple of a real vector is never isolated in a maximal cone. If ζ = λξ
   with ξ real and Re ζ ∈ −relint σ, then ξ ∈ span σ, and the ruling ℂξ ⊆ span_ℂ σ consists of
