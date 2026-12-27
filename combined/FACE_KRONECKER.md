@@ -173,6 +173,12 @@ closed subgroup H = closure(λℤ^{k+1}) ⊆ ℂ.
   h(γ̃) + 2πiμk = 0 for some k ∈ ℤ iff γ^q(γ̃) = e^{−c′/μ}, and every branch occurs.
 * *H = {0}* is excluded by a_P ≠ 0. ∎
 
+* *Refinement (`PRODUCTS_SURFACE.md`, Lemma W₈, step 4) [P].* "Non-critical" can be dropped. For
+  r = 1 the γ̃-equation of Theorem FK is scalar once ŵ is eliminated, and its zero at a critical
+  point of h is isolated, since h is not constant. Rouché's theorem replaces the inverse
+  function theorem in step 4 there, uniformly since δ is bounded. So the exception is only that
+  e^{−c′/μ} is one of the finitely many values that γ^q omits on Γ_τ.
+
 So **for walls the residue of A4 is the rank-1 rational case**, λ ∈ ℂ·ℚ^{k+1}, with an omitted
 value. It is the exact analogue of Corollary K2 and of the residual (B₀) for products with a
 curve. In particular, the rank-2 rational case, which Corollary FK′ does not cover, needs no

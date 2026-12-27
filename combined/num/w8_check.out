@@ -1,0 +1,29 @@
+====================================================================================================
+1. Im Q on the unit sphere of H_R >= 0.592 (sampled): C' = H cap {Q = 0} has no real points
+   Re(C') = H_R: 36 of 40 random targets in H_R reached (with Im z1 fixed; Lemma W7(b))
+   phi on the rays: e1: 0.0, e2: 0.0, -e1-e2: 0.0;  e3: 1.0, e4: 1.41, -e3-e4: -2.41
+   so each of the nine cones lies on one side of H_R and none meets it in its relative interior: no E_m contact
+2. Contacts on the ray e1 (Re zeta = -e1), a one-parameter family; four of them:
+   zeta = ((-1.0 - 0.34302j), (0.0 - 1.1837j), (0.0 + 0.42426j), (0.0 - 0.3j))
+   zeta = ((-1.0 - 0.33335j), (0.0 - 1.1741j), (0.0 + 0.45255j), (0.0 - 0.32j))
+   zeta = ((-1.0 - 0.32326j), (0.0 - 1.1635j), (0.0 + 0.48083j), (0.0 - 0.34j))
+   zeta = ((-1.0 - 0.31278j), (0.0 - 1.152j), (0.0 + 0.50912j), (0.0 - 0.36j))
+   at zeta0 = 2-th: singular values of the real rows (phi, Re dQ, Im dQ): 3.85, 2.92, 1.46 -> dim R = 1, R = R phi
+   kappa = 0: the equation with gradient phi is G = phi.y, linear, so <phi, Re zeta> = 0 on all of C' (height identically 0)
+   (b): L e1 = (0.0, (-0.6795 - 3.362j)) != 0, so rank(L V_tau) = 1
+3. FK1 at the wall e1: Lambda = phi E = (0.0, 1.0, 1.414); a_P = 1.0, 1.414, -2.414 (sum 0.0); H = closure(Z + sqrt2 Z) = R
+   theta0 = (-0.18686, 0.072025, -0.05093), Lambda theta0 = 0.0 (Euler), omega0 = (-1.0 - 0.33335j)
+   s3* = (0.582904 + 0.4j) on Gamma_e1 = C2: Re h(s3*) = 6.7e-52, h'(s3*) = (2.571 - 0.344j), target kappa3 + sqrt2 kappa4 = -0.081398
+               K    delta   k3+sqrt2 k4 - target   |s3-s3*|   |w/K-om0|   residual   W defect
+           10000   (4,-3)                0.00405    0.00981    0.000949    4.4e-48    2.8e-48
+          100000   (8,-6)                0.00644     0.0156    0.000192    7.0e-47    4.1e-47
+         1000000   (-2,2)                 0.0131     0.0316      5.3e-6    2.8e-46    2.2e-46
+        10000000   (-4,3)                 0.0136     0.0328     8.27e-7    4.5e-45    5.9e-45
+       100000000 (19,-14)                0.00621      0.015     4.34e-7    7.2e-44    6.6e-44
+      1000000000   (9,-6)                0.00572     0.0139     1.99e-8    4.3e-43    7.5e-43
+     10000000000    (0,0)                 0.0059     0.0143    2.59e-10    4.6e-42    2.6e-42
+====================================================================================================
+The real hyperplane case of Lemma W7(b) with every cone on one side of H_R has no E_m
+contact, but its ray contacts are wall contacts with irrational Lambda, and Corollary FK1
+gives exponential points y = K zeta0 + O(1), with e^y running into the boundary curve of W
+at the ray e1.

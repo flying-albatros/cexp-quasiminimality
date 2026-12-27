@@ -70,6 +70,12 @@
       unless it is singular, of corank one with κ = 0 and no cubic term, or has a real tangent
       plane with a real second fundamental form. Proposition W₆, a variant of Theorem A, adds
       that one touching ray is not removable. `num/w6_check.py` checks the local images.
+    * *Since then:* **Lemma W₈ [P]** (§2h): a ray contact of corank one that Lemma W₆ cannot push
+      into a cone is a wall contact, and Corollary FK1 of `FACE_KRONECKER.md` gives exponential
+      points, without Gallinaro, unless the star of the ray lies in R(ζ)^⊥ or R(ζ) is rational
+      with an omitted value. With it, the ruling case of Corollary W₆′ reduces to degenerate
+      ray contacts, and the real hyperplane case to a rational hyperplane with omitted values.
+      `num/w8_check.py` checks a product with no E_m contact at all.
     * *Since then:* **Lemma E₂π [P]** (§2b): at a zero ray of Lemma E₂ρ, and at a ray whose
       image carries the leading direction of Lemma E₂τ⁺ or E₂κ⁺, the coordinate transverse to
       the ray is the first non-real coefficient of the branch projected from that ray, and by
@@ -2778,7 +2784,107 @@ span σ = H ∩ ℝ⁴ = {a·x = b·x = 0}. If ζ ∈ C′ has Re ζ ∈ span σ
   of H_ℝ, which is the analogue of (T2) for the real-part regime.
 * In the second case Re(C′) ⊆ H_ℝ exactly, so no higher-order term of C′ helps. A chart would
   have to use the lower-order terms of X, which push the points of X off the direction of H, as
-  in the E⁺-type charts of §2c.
+  in the E⁺-type charts of §2c. *Since then:* the wall charts of Lemma W₈ below do this, with
+  the boundary curve of W at a ray in H_ℝ, unless H_ℝ is rational and a value is omitted.
+
+**Walls (Lemma W₈).** A ray contact that Lemma W₆ cannot push into a cone is still a contact on a
+wall, in the sense of `FACE_KRONECKER.md` §2b, and Corollary FK1 there needs no Gallinaro
+theorem. For a contact of corank one its conditions can be read off the contact.
+
+> **Lemma W₈ (degenerate ray contacts are wall contacts) [P].** Let n = 4 and let W be schön.
+> Let ζ₀ ∈ C′ be a smooth point of a component C′ of C, off the other components, at which C is
+> reduced. Suppose ζ₀ is not a multiple of a real vector, Re ζ₀ ∈ −relint ρ₀ for a ray
+> ρ₀ = ℝ₊v₀, and R(ζ₀) = ℝn₀. Then X × W has infinitely many exponential points
+> y_K = Kζ₀ + O(1), unless
+> * (i) every neighbour of v₀ lies in n₀^⊥; or
+> * (ii) n₀ is a multiple of a primitive q ∈ ℤ⁴, and e^{−c′} is one of the finitely many values
+>   that s^q omits on the boundary curve Γ_{ρ₀} = W̄ ∩ O_{ρ₀}. Here c′ := ℓc, with c the
+>   next-order vector of `FACE_KRONECKER.md` §1 and ℓ the row with ℓL(ζ₀) = q.
+>
+> The contact may be degenerate in the sense of Corollary W₆′ (κ = 0, with or without a cubic
+> term), and C′ may have real points.
+
+*Proof.*
+1. **Condition (b) of `FACE_KRONECKER.md` §1** holds for the ray τ = ρ₀, where m − r = 1.
+   * ζ₀ is a smooth point of the scheme Z(Φ_top) by assumption.
+   * Suppose Lv₀ = 0, that is, v₀ ∈ T := T_{ζ₀}C′. Euler puts ζ₀ = −av₀ + i Im ζ₀ in T, so
+     Im ζ₀ ∈ T. It is not in ℝv₀, since ζ₀ is not a multiple of a real vector. So
+     T = span_ℂ(v₀, Im ζ₀) is real, and dim R(ζ₀) = 2, against the hypothesis.
+2. **The next-order data.** The covectors in the row space of L that kill v₀ form a line,
+   since Lv₀ ≠ 0. It contains n₀, which kills v₀ by Euler (step 1 of Lemma W₄). So ℓL = n₀ for
+   a unique row ℓ, and Λ = ℓLE_τ = n₀E_τ is real.
+   * The punctures P of Γ_{ρ₀} have as valuation vectors v_P the images of the neighbours of v₀
+     (`FACE_KRONECKER.md` §2b). So a_P = n₀(v_P), and some a_P ≠ 0 unless (i) holds.
+3. **Corollary FK1.** As (v₀, E_τ) is a ℤ-basis and n₀(v₀) = 0, Λ is a complex multiple of an
+   integer vector iff n₀ is a multiple of a rational covector. If it is not, FK1 gives the
+   points. If n₀ = q up to scale, take ℓL = q. Then Λ = qE_τ is primitive, and FK1's exception
+   is that γ^{qE_τ}, which is s^q on Γ_{ρ₀}, takes the value e^{−c′} at no non-critical point.
+4. **Critical points are not exceptions.** For r = 1 the γ̃-equation of Theorem FK is scalar,
+   once ŵ is eliminated by the inverse function theorem. Its zero at a critical point of h is
+   isolated, since h is not constant (some a_P ≠ 0), so it persists by Rouché's theorem under the
+   perturbations O(ε) + O(1/K) of steps 3–4 there, uniformly since δ is bounded. So only
+   omitted values are exceptions, and a non-constant character omits finitely many. ∎
+
+* **What it changes.** The degenerate ray contacts of Corollary W₆′ of corank one are bad only
+  under (i) or (ii). Folds were good already by Lemma W₆(iv); now κ = 0 is good too, at any
+  order of vanishing, unless the star of v₀ lies in the hyperplane R(ζ₀)^⊥ or R(ζ₀) is rational
+  with an omitted value. Density at these points is that of face contacts (assembly table).
+* **Rulings.** Suppose every contact at a maximal cone σ lies on rulings ℂζ₁ ⊆ C′ ∩ span_ℂ σ,
+  with ζ₁ not a multiple of a real vector, and C′ lies in no real hyperplane. Put
+  P := span σ = Re(ℂζ₁).
+  * Some ray v₀ ⊆ P of a maximal cone in P has a neighbouring cone σ′ ⊄ P. Otherwise the maximal
+    cones in P would be closed under adjacency, and by connectivity Trop(W) ⊆ P, against
+    freeness.
+  * Re: ℂζ₁ → P is onto, so the ruling has a contact ζ on v₀.
+  * If ζ is not degenerate in the sense of Corollary W₆′, Lemma W₆ gives contacts near ζ in
+    −relint σ′ for some σ′ ⊄ P. In its cases (i)–(iii) every neighbour works. At a fold the
+    image near Re ζ contains a piece of P, so ν ⊥ P by the convexity in Lemma F, and balancing
+    at v₀ gives a σ′ ⊄ P with ⟨ν, u_{σ′}⟩ ≥ 0.
+  * By the proof of Corollary W₄′ these contacts are isolated. They lie on no ruling in
+    span_ℂ σ′: such a ruling through points arbitrarily near ζ would contain ζ, so it would be
+    ℂζ₁ ⊆ P_ℂ ∩ span_ℂ σ′ = ℂv₀. And C′ lies in no hyperplane through span_ℂ σ′: a real one is
+    excluded, and a non-real one would put these contacts on rulings, by Lemma W₇(a).
+  * If ζ is degenerate of corank one, Lemma W₈ applies to it.
+  * So a cone blocked by rulings is bad only if, at each such ray v₀, the ruling contact is
+    singular, or has dim R = 2 with c real or zero, or has corank one, κ = 0, no cubic term and
+    (i) or (ii) of Lemma W₈. The ruling case of Corollary W₆′ is part of its second bullet.
+* **The real hyperplane case (Lemma W₇(b)).** Let C′ ⊆ H = H_ℝ ⊗ ℂ with every maximal cone on
+  one side of H_ℝ = ker φ.
+  * Some ray v₀ ⊆ H_ℝ has neighbours on both sides. Take a chain of rays, consecutive ones
+    spanning a maximal cone, from a ray with φ > 0 to one with φ < 0. Each cone lies on one side,
+    so a ray v₀ with φ(v₀) = 0 follows a ray with φ > 0. Balancing at v₀, paired with φ, gives
+    a neighbour with φ < 0.
+  * Re(C′) = H_ℝ, so v₀ carries contacts. φ ∈ R(ζ) on all of C′. At a contact ζ on v₀,
+    dim R(ζ) = 2 means T_ζC′ = span_ℂ(v₀, Im ζ): the plane curve ℙ(C′) ⊆ ℙ(H) is tangent at [ζ]
+    to the real line through [v₀] and [Im ζ]. If the contacts on v₀ form an arc, this fails on
+    the arc away from finitely many points: otherwise every tangent line of ℙ(C′) would pass
+    through [v₀], and C′ would be a plane.
+  * At contacts with R(ζ) = ℝφ, Lemma W₈ applies with n₀ = φ, and (i) fails by the choice of
+    v₀. So the case is bad only if H_ℝ = q^⊥ is rational and e^{−c′(ζ)} is omitted by s^q on
+    Γ_{ρ₀} at these contacts.
+  * c′ is a rational function on ℙ(C′), of degree 0: ℓ(ζ) is rational in ζ and scales inversely
+    to c(ζ). If the contacts on v₀ form an arc, c′ takes infinitely many values there unless it
+    is constant, while s^q omits finitely many. So then c′ is constant on C′: along the end of X
+    over C′, q·y tends to the constant −c′.
+  * So the real hyperplane case is bad only if H_ℝ is rational, with an omitted value as above
+    at every ray of H_ℝ with neighbours on both sides. This is the configuration that Lemma Q
+    produces for an omitted value of s^q, the real-part form of (T2); a log-scale chart at the
+    coincidence curve, as in Theorem LS₂, is what it would need.
+  * (ii) is a real exception. For X ⊆ {y₃ − y₄ = −c₁} with e^{−c₁} = 1/B₂, s₃/s₄ = e^{−c₁} on
+    X, a value that s₃/s₄ omits on W = C₁ × C₂ (C₂ = {s₄ = A₂ + B₂s₃}): X × W has no
+    exponential points. That X is not free.
+* **What is left of type (N)** (components without real points, generically reduced). By
+  Corollary W₆′, Lemma W₇ and the remarks above:
+  * C′ in a rational real hyperplane q^⊥ ⊗ ℂ, every maximal cone on one side of q^⊥, and the
+    omitted values of the last remark at every ray of q^⊥ with neighbours on both sides;
+  * or every contact on the rays of Trop(W) (or of a resolution), including the ruling contacts
+    of blocked cones, is singular, or has dim R = 2 with c real or zero, or has corank one,
+    κ = 0, no cubic term and (i) or (ii) of Lemma W₈; and, without blocked cones, one touching
+    is not removable.
+* `num/w8_check.py` (§5) checks Lemma W₈ on X = {y₃ + √2y₄ + c₁ = 0, Q(y) + λ·y + c₂ = 0}, with
+  C = C′ a quadric cone in the irrational real hyperplane H and W = C₁ × C₂, whose nine cones
+  each lie on one side of H_ℝ. So no cone carries an E_m contact at all, and the wall chart at e₁
+  gives the exponential points.
 
 * *Correction.* The first version of this section derived Corollary W₆′ from Proposition W₆
   alone, and asked for a degenerate point over one touching ray only. Lemma W₆(iv), with
@@ -4428,6 +4534,21 @@ step and δ moves by ω̄ per step.
   has two simple contacts with Re ζ = −e₁ − 0.01v. At cone(e₁, e₃), with θ rounded to 2⁻¹⁰,
   Newton's method gives exponential points for K = 1.0·10⁴, …, 1.0·10⁷. |w/K − ω₀| ≍ 1/K,
   residuals are ≤ 7·10⁻³² relative to K² (at 30 digits), and e^y lies on W to 4·10⁻²⁶.
+
+**Lemma W₈ (`num/w8_check.py`, output `num/w8_check.out`).**
+* **Setting.** n = 4, φ = (0, 0, 1, √2), X = {y₃ + √2y₄ + c₁ = 0, yᵀAy + λ·y + c₂ = 0} with A
+  complex symmetric, Im A > 0 on H_ℝ = φ^⊥ (Im Q ≥ 0.59 on its unit sphere). So C = C′ is a
+  quadric cone in the irrational real hyperplane H, without real points, and X is free.
+  W = C₁ × C₂: φ vanishes on e₁, e₂, −e₁−e₂ and is 1, √2, −1 − √2 on e₃, e₄, −e₃−e₄, so each of
+  the nine cones lies on one side of H_ℝ and none carries an E_m contact. 36 of 40 random
+  targets in H_ℝ are reached as real parts of points of C′ by the solver, as Re(C′) = H_ℝ says.
+* **The contacts on e₁** form a one-parameter family ζ = −e₁ + iy. At one of them, the real
+  rows (φ, Re dQ, Im dQ) have singular values 3.85, 2.92, 1.46, so R(ζ) = ℝφ; κ = 0, since the
+  height ⟨φ, Re ζ⟩ vanishes on C′; and Le₁ = (0, −0.68 − 3.36i) ≠ 0, which is (b).
+* **The wall chart.** Λ = (0, 1, √2), a_P = 1, √2, −1 − √2. On Γ_{e₁} = C₂ the point s₃* with
+  Re h(s₃*) = 0 has h′(s₃*) = 2.57 − 0.34i. For K = 10⁴, …, 10¹⁰ a shift δ with |δ| ≤ 19 makes
+  κ₃ + √2κ₄ match the target to 0.014, and Newton's method gives exponential points with
+  |w/K − ω₀| ≤ 200/K, residuals ≤ 5·10⁻⁴² and e^y on W to 8·10⁻⁴³.
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).

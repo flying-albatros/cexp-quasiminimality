@@ -996,6 +996,12 @@ them.*
        Theorem A, excludes touching only at removable points. Left: blocked cones, or contacts
        on finitely many rays that are all singular, of corank one with κ = 0 and no cubic term,
        or with a real tangent plane and a real second fundamental form.
+     * Lemma W₈ (`num/w8_check.py`): a corank-one ray contact that Lemma W₆ cannot push is a wall
+       contact, and Corollary FK1 gives exponential points without Gallinaro, unless the star
+       of the ray lies in R(ζ)^⊥ or R(ζ) is rational with an omitted value. Rulings then reduce
+       to their ray contacts, by connectivity, and the real hyperplane case to a rational
+       hyperplane q^⊥ with omitted values of s^q. The check is a free product with no E_m
+       contact at all (C a quadric cone in the irrational hyperplane y₃ + √2y₄ = 0).
      * Lemma E₂κ (`num/e2kappa_check.py`): a singular branch with a real tangent line, by its
        first Puiseux term off the tangent plane and the 2m-th roots of unity. It applies to real
        branches too, so real components with an ordinary real cusp also get E_m charts.
@@ -1030,8 +1036,11 @@ them.*
      of the imaginary regime at its real points is now global or tropical: C̄′ ⊆ C′ + ℂv_ρ for a
      ray ρ, a flat star, every cone meeting a real tangent plane, or ξ₀ itself on a zero ray.
    * *Left for n = 4:* the degenerate contacts of type (N), now only the degenerate ray contacts
-     of Corollary W₆′, which also covers non-schön W there, rulings inside span_ℂ σ, and C′ in a
-     real hyperplane H with every cone of Trop(W) on one side of H_ℝ (Lemma W₇);
+     of Corollary W₆′, which also covers non-schön W there, ~~rulings inside span_ℂ σ, and C′ in
+     a real hyperplane H with every cone of Trop(W) on one side of H_ℝ (Lemma W₇)~~ *since then
+     (Lemma W₈):* where every such contact is singular, or has a real tangent plane with c real
+     or zero, or has corank one with its star in R(ζ)^⊥ or R(ζ) rational with an omitted value;
+     and C′ in a rational hyperplane q^⊥ ⊗ ℂ with every cone on one side and omitted values;
      ~~(q-deg)~~ (P) with the singular sign-changing cones; ~~ν_k and the next order μ on the
      image of one ray (Lemmas E₂τ⁺, E₂τ′); the zero-ray case at singular branches, and d_ρ on
      images of rays in Lemma E₂κ⁺~~ *since then (Lemma E₂π):* real projected half-branches
