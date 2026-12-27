@@ -1,0 +1,31 @@
+====================================================================================================
+1. The contacts of C' on -R_+ e1 form the closed loop zeta(t):
+   t =   0.0  Re zeta = (-1.0, 0.0, 0.0, 0.0)  |Phi_top| = 0.0
+   t = 0.785  Re zeta = (-1.0, 0.0, 0.0, 0.0)  |Phi_top| = 0.0
+   t =  1.57  Re zeta = (-1.0, 0.0, 0.0, 0.0)  |Phi_top| = 0.0
+   t =  2.36  Re zeta = (-1.0, 0.0, 0.0, 0.0)  |Phi_top| = 0.0
+   t =  3.14  Re zeta = (-1.0, 0.0, 0.0, 0.0)  |Phi_top| = 0.0
+   t =  3.93  Re zeta = (-1.0, 0.0, 0.0, 0.0)  |Phi_top| = 0.0
+   t =  4.71  Re zeta = (-1.0, 0.0, 0.0, 0.0)  |Phi_top| = 0.0
+   t =   5.5  Re zeta = (-1.0, 0.0, 0.0, 0.0)  |Phi_top| = 0.0
+   26 of 40 random solves of {Phi_top = 0, Re zeta = -e1} converge, all on the loop (u4 = 1, u2^2 + u3^2 = 1, u1 = alpha_R.(u2,u3,u4)), max deviation 2.0e-41
+2. Along the loop: R(zeta(t)) = R n0(t), one real row, moving with t:
+   t =   0.7  sing. values 2.93, 1.15, 0.683, 0.0  n0 = (0.0, -0.7648, -0.6442, 1.0)  |n0 - phi_t| = 0.0  a_P = -0.644, 1.0, -0.356
+   t =  1.75  sing. values 2.97, 1.06, 0.646, 0.0  n0 = (0.0, 0.1755, -0.9845, 1.0)  |n0 - phi_t| = 0.0  a_P = -0.984, 1.0, -0.0155
+   t =  2.79  sing. values 2.96, 1.08, 0.664, 0.0  n0 = (0.0, 0.9403, -0.3403, 1.0)  |n0 - phi_t| = 0.0  a_P = -0.34, 1.0, -0.66
+   t =  3.84  sing. values 2.92, 1.18, 0.669, 0.0  n0 = (0.0, 0.7648, 0.6442, 1.0)  |n0 - phi_t| = 0.0  a_P = 0.644, 1.0, -1.64
+   t =  4.89  sing. values 2.93, 1.21, 0.576, 0.0  n0 = (0.0, -0.1755, 0.9845, 1.0)  |n0 - phi_t| = 0.0  a_P = 0.984, 1.0, -1.98
+   t =  5.94  sing. values 2.93, 1.21, 0.603, 0.0  n0 = (0.0, -0.9403, 0.3403, 1.0)  |n0 - phi_t| = 0.0  a_P = 0.34, 1.0, -1.34
+3. FK1 at t0 = 0.7: Lambda = (-0.764842, -0.644218, 1.0), Lambda.theta0 = 0.0 (Euler), omega0 = (-1.0 + 0.107344j), c' = (-0.1255 - 0.512687j)
+   s3* = (0.080751 + 0.4j): Re h = -3.3e-51, h' = (1.292 + 2.71j); target for Lambda.kappa: 0.337026
+               K        delta    Lam.k - tgt   |s3-s3*|   |w/K-om0|      res/K   W defect
+           10000      (2,0,1)       -0.00278    0.00684     0.00095    2.5e-47    4.0e-48
+          100000    (0,-3,-1)        0.00773     0.0156    0.000124    2.7e-46    8.2e-47
+         1000000   (-1,-3,-3)         0.0112     0.0229     1.98e-5    4.7e-45    3.0e-46
+        10000000      (2,0,2)        0.00459    0.00949     1.03e-6    1.1e-44    5.2e-45
+       100000000      (1,3,3)         -0.019     0.0419     1.72e-7    1.2e-41    3.7e-44
+      1000000000      (0,1,1)       -0.00639     0.0136     5.02e-9    1.6e-42    3.4e-43
+====================================================================================================
+The contact set of C' over the ray e1 is a closed loop (a 1-cycle, as Lemma H requires);
+its generic point is a corank-one wall contact with a moving real covector, and Corollary
+FK1 gives exponential points there (Theorem H, step 2).

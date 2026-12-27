@@ -94,6 +94,16 @@
       Lemma E₂π′: at a flat star the vanishing of the n-coordinate fixes the coordinate along the
       other ray, β ≍ u^{j₀−j_b+m}, and balancing on the p-coordinates of the neighbours gives a
       cone, unless the star lies in span(ξ₀, v_ρ). `num/e2piflat_check.py`.
+    * *Since then:* **Lemma H, Theorem H and Corollaries H₀, H′, H₁ [P]** (§2i): the torsion
+      argument of Proposition W₆, run in the circle bundle minus the contact set, with the real
+      points of C′ as boundary loops. If the contacts at non-real points carry no 1-cycle, the
+      fibre class stays torsion there, which the linking with the tropical cycle forbids. So for
+      n = 4 a generically reduced component gives exponential points, without Gallinaro, unless
+      it lies in a real hyperplane (then, without a maximal cone inside it, only a rational one
+      with omitted values and (ν_W) failing is left), or its real points meet Trop(W): a real
+      point with ±ξ ∈ Trop(W), an odd real branch beyond Corollary H₁, or an even one with both
+      lifts meeting Trop(W). Corollary H₀ gives contacts at components with real points under
+      the same condition. `num/hrel_check.py`.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -2806,6 +2816,10 @@ point of an edge, with removable touching. (K ∩ Γ ≠ ∅ by Theorem A of `RI
    fibre maps onto S(P_ζ), so a non-zero multiple of lk(S(P_ζ), c′_{P_ζ}) vanishes, against
    step 3. ∎
 
+* *Since then (Lemma H, §2i):* removability is not needed. Removing from Ŝ a contact set without
+  1-cycles keeps the fibre class torsion, so a finite contact set already gives the
+  contradiction; and the real points of C′ enter as boundary loops.
+
 > **Lemma W₇ (the hyperplane case) [P].** Let n = 4, let W be free, and let C′ be a component of
 > C without real points that lies in a hyperplane H and is not a plane.
 > * **(a)** If H is not real, every contact at a cone σ with span_ℂ σ ⊆ H lies on one of the
@@ -3072,6 +3086,8 @@ log scale.
     of blocked cones, is singular, or has dim R = 2 with c real or zero, or has corank one,
     κ = 0, no cubic term and (i) of Lemma W₈, or (ii) with (ν_W) failing; and, without blocked
     cones, one touching is not removable.
+  * *Since then (Theorem H, §2i):* the second bullet is no obstruction, and the first is the real
+    hyperplane case of Corollary H′.
 * `num/w8_check.py` (§5) checks Lemma W₈ on X = {y₃ + √2y₄ + c₁ = 0, Q(y) + λ·y + c₂ = 0}, with
   C = C′ a quadric cone in the irrational real hyperplane H and W = C₁ × C₂, whose nine cones
   each lie on one side of H_ℝ. So no cone carries an E_m contact at all, and the wall chart at e₁
@@ -3090,6 +3106,224 @@ log scale.
   degenerate kind adds at least two equations at all of them.
 * `num/w6_check.py` (§5) checks Lemma W₆(iii) and (iv), with the real-c case as a further
   example.
+
+### 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4)
+
+Proposition W₆ pushed the tropical cycle off Re(C′) at touchings that are removable. A finer
+form of the same torsion argument needs no removability. It works in the circle bundle Ŝ
+rather than in S³. Removing from Ŝ the set A of points that map into Trop(W) keeps the fibre class
+torsion, unless A carries a 1-cycle. Real points of C′ enter as boundary loops of a punctured
+base, and these loops are null when the real points have lifts off Trop(W). With the local lemmas
+above this leaves, for n = 4, only components in a real hyperplane and components whose real
+points meet Trop(W) in a way listed below.
+
+**Notation.** C′ ⊆ ℂ⁴ is an irreducible complex cone of dimension 2, ν: Ẑ → ℙ(C′) the
+normalisation, δ₁ := deg ℙ(C′), and Ŝ → Ẑ the unit circle bundle of ν*𝒪(−1), with fibres S_z and
+fibre class f, as in `RI_DIM2.md` §2.
+* Ẑ_ℝ := ν⁻¹(ℙ(C′) ∩ ℝℙ³). If C′ is not real it is finite. If C′ is real it is the union of the
+  circles fixed by conjugation and finitely many points over isolated real points.
+* F̂(ζ̂) := Re ζ̂/|Re ζ̂| is defined wherever Re ζ̂ ≠ 0, in particular on Ŝ*, the complement of the
+  fibres over Ẑ_ℝ. It maps S_z homeomorphically onto S(P_z), with P_z := Re ν(z).
+* F ⊆ ℝ⁴ is a balanced 2-fan with positive weights, connected through codimension one,
+  Γ := F ∩ S³, and A := F̂⁻¹(Γ) ∩ Ŝ*: the contacts at non-real points, up to positive scaling.
+* **(S)** Each connected component Y of Ẑ_ℝ carries a *real lift off F*: a nowhere-zero section
+  ξ_Y of ν*𝒪(−1) over Y, real at every point, with ξ_Y ∉ F.
+  * At a point over the real direction ξ this says ξ ∉ F or −ξ ∉ F.
+  * A circle Y has a real nowhere-zero section only if the real tautological bundle over it is
+    trivial, that is, if its image in ℝℙ³ lifts to a closed curve in S³: an *even* real branch.
+    Then (S) asks that one of the two lifts miss F.
+
+> **Lemma H (Hopf torsion relative to the contacts) [P].** Suppose (S), and that A is compact and
+> A = S_{z₁} ⊔ ⋯ ⊔ S_{z_m} ⊔ A₁ is a disjoint union of m ≥ 0 fibres and a compact set with
+> Ȟ¹(A₁; ℝ) = 0. Suppose some fibre S_{z₀} misses A. Then m ≥ 1, and for some k the map F̂ has
+> non-zero local degree at every point of S_{z_k}. So it maps each neighbourhood of a point
+> x ∈ S_{z_k} onto a neighbourhood of F̂(x).
+
+*Proof.*
+1. **Linking.** P := P_{z₀} meets F only in 0, since S(P) = F̂(S_{z₀}) misses Γ. So
+   deg_P(F) > 0 by step 3 of Proposition W₆, and lk(S(P), c_P) = ±deg_P(F) ≠ 0 by Lemma L of
+   `RI_DIM2.md`.
+2. **The punctured base.** Take disjoint closed neighbourhoods Y′ ⊇ Y of the components of Ẑ_ℝ
+   (discs and thin annuli), and closed discs B_k ∋ z_k, all missing z₀ and the projection of A₁.
+   * Take the B_k so small that the fibres over B_k ∖ {z_k} miss A. This is possible since
+     A ∖ S_{z_k} is compact and disjoint from S_{z_k}.
+   * Extend ξ_Y to a nowhere-zero section ζ_Y over Y′, with Y′ so thin that F̂(ζ̂_Y(Y′)) misses Γ.
+     This is possible since F̂(ζ̂_Y) = ξ̂_Y ∉ Γ on Y, and F̂ is continuous there.
+   * Let ζ_k be a nowhere-zero holomorphic section over B_k.
+3. **Torsion with boundary.** Let Ẑ° be Ẑ minus the interiors of the Y′ and B_k, and Ŝ° the
+   bundle over it.
+   * A nowhere-zero section σ over Ẑ° equals g_Yζ_Y on ∂Y′ and g_kζ_k on ∂B_k. The winding numbers
+     of the g's, along the boundaries of the Y′ and B_k, add up to deg ν*𝒪(−1) = −δ₁.
+   * σ̂(∂Ẑ°) bounds σ̂(Ẑ°). So in H₁(Ŝ°; ℤ):
+     δ₁f = Σ_Y [ζ̂_Y(∂Y′)] + Σ_k [ζ̂_k(∂B_k)].
+   * Without real points and with m = 0 this is Lemma T of `RI_DIM2.md`.
+4. **Duality.** A ∩ Ŝ° = A₁ lies in the interior M of Ŝ°. By excision and Alexander–Poincaré
+   duality, H₂(Ŝ°, Ŝ° ∖ A₁; ℝ) ≅ H₂(M, M ∖ A₁; ℝ) ≅ Ȟ¹(A₁; ℝ) = 0. So
+   H₁(Ŝ° ∖ A₁; ℝ) → H₁(Ŝ°; ℝ) is injective. The loops of step 3 and S_{z₀} lie in Ŝ° ∖ A₁, so
+   the relation holds in H₁(Ŝ° ∖ A₁; ℝ).
+5. **Pushing forward.** F̂ maps Ŝ° ∖ A₁ into S³ ∖ Γ.
+   * F̂ζ̂_Y(∂Y′) bounds F̂ζ̂_Y(Y′) in S³ ∖ Γ.
+   * Pairing with c_P gives ±δ₁ deg_P(F) = Σ_k lk(F̂ζ̂_k(∂B_k), c_P). So m ≥ 1, and some term
+     is non-zero.
+6. **Local degree.** Fix such a k, write ν(z_k) = ℂζ₁ and P_k := Re ℂζ₁, so that
+   S(P_k) = F̂(S_{z_k}) ⊆ Γ.
+   * For φ ∈ ℝ and z ∈ B_k let N_φ(z) be the class of Re(e^{iφ}ζ_k(z)) in ℝ⁴/P_k. It vanishes at
+     z_k and nowhere else on B_k: otherwise F̂(e^{iφ}ζ̂_k(z)) ∈ S(P_k) ⊆ Γ, a point of A over
+     B_k ∖ {z_k}. So I := deg_{z_k} N_φ is defined and does not depend on φ.
+   * Choose φ with y := F̂(e^{iφ}ζ̂_k(z_k)) in the relative interior of an edge e of Γ. Near y,
+     Γ is an arc of e, and ℝ⁴/P_k is its normal plane. So the k-th term is ±I times the
+     coefficient of e in c_P, and I ≠ 0.
+   * At x := e^{iφ}ζ̂_k(z_k), in the coordinates (z, θ) ↦ e^{i(φ+θ)}ζ̂_k(z), F̂ has the form
+     (a, N̂): a is the angle along S(P_k), with ∂_θ a ≠ 0 at (z_k, 0), and N̂ = 0 only on z = z_k.
+     Replacing a(z, θ) by a(z_k, θ) keeps the preimage of F̂(x) isolated along the homotopy. So
+     the local degree of F̂ at x is ±I ≠ 0. This holds for every φ, at every point of S_{z_k}. ∎
+
+> **Corollary H₀ (weak RI at components with real points, n = 4) [P].** If C′ and F satisfy (S),
+> Re(C′) meets F ∖ 0 at a point of C′ that is not a multiple of a real vector.
+
+*Proof.* Otherwise A = ∅, and Lemma H with m = 0 is a contradiction. ∎
+
+* This is the case n = 4, e = 2 of the question left open after Corollary W′ (ROADMAP §4.4).
+  There the maximum principle fails at the real points. Here they contribute boundary loops,
+  which are null when the real lifts avoid F.
+* (S) cannot be dropped. For C′ = span_ℂ(e₁, e₂ + ie₃) and F = span(e₁, e₄),
+  Re(C′) = span(e₁, e₂, e₃) meets F only in ℝe₁, the real points of C′.
+
+> **Theorem H (n = 4) [P].** Let n = 4 and W free. Use the fan structure of Trop(W), refined by
+> the resolution rays of Lemma NS if W is not schön. Let C′ be a component of C along which C is
+> generically reduced, and suppose C′ satisfies (S) for F := −Trop(W), equivalently for Trop(W)
+> (−ξ_Y is also a real lift). Then X × W has infinitely many exponential points, by Theorem E_m
+> at an isolated contact in the relative interior of a maximal cone or by Lemma W₈ at a ray
+> contact, unless C′ lies in a real hyperplane H ⊗ ℂ. Corollary H′ treats that case.
+
+*Proof.* Suppose C′ lies in no real hyperplane and neither theorem applies. Call a ruling of C′
+*special* if it is singular on C′, lies on another component of C, or C is not reduced along it.
+There are finitely many.
+1. **Contacts in a maximal cone.** Let ζ be a contact off the special rulings, with
+   −Re ζ ∈ relint σ for a maximal cone σ.
+   * By the proof of Corollary W₄′ it is an isolated root, and Theorem E_m applies (σ has regular
+     ends, Lemma NS), unless ζ lies on a ruling in span_ℂ σ or C′ lies in a hyperplane through
+     span_ℂ σ.
+   * That hyperplane is not real. So Lemma W₇(a), whose proof does not use the absence of real
+     points, puts ζ on a ruling in span_ℂ σ again.
+   * C′ is not the real plane span_ℂ σ. So every contact in the relative interior of a maximal
+     cone lies on one of finitely many non-real rulings ℓ: the special ones and those in some
+     span_ℂ σ.
+2. **Contacts on a ray.** Let ρ = ℝ₊v₀ be a ray, p := −v₀/|v₀| and A_p := F̂⁻¹(p) ∩ Ŝ*. It is in
+   bijection with the non-real ζ ∈ C′ with Re ζ = −v₀. Suppose A_p is infinite. It is
+   semialgebraic, so it contains an arc γ(s) = −v₀ + iη(s).
+   * Let π: ℂ⁴ → ℂ⁴/ℂv₀. Then π(γ(s)) = iπ(η(s)), and [π(η(s))] is not constant. Otherwise γ lies
+     in C′ ∩ span_ℂ(v₀, η(0)), which is finitely many rulings, each meeting −v₀ + iℝ⁴ at most
+     once. So ℙ(D), with D := π(C′), has infinitely many real points, and D is a real cone.
+   * For all but finitely many s, γ(s) is off the special rulings and y(s) := π(η(s)) is a smooth
+     point of D. Then T_{γ(s)}C′ ⊆ H_s ⊗ ℂ, with H_s := π⁻¹(T_{y(s)}D_ℝ) real.
+   * dim R(γ(s)) = 2 means that T_{γ(s)}C′ is real, so that it contains Re γ(s) = −v₀. On an arc
+     this puts v₀ in every tangent plane of C′, by analytic continuation. Then C′ would be a
+     plane through v₀, which lies in a real hyperplane. So R(γ(s)) = ℝφ_s, with φ_s the conormal
+     of H_s, for all but finitely many s.
+   * If ℙ(D) is not a line, (i) and (ii) of Lemma W₈ fail at γ(s) for all but countably many s,
+     by steps 3–4 of Corollary W₈′, and Lemma W₈ applies. If ℙ(D) is a line, C′ ⊆ π⁻¹(D) lies in
+     a real hyperplane.
+
+   So every A_p is finite.
+3. **The contact set.** By steps 1–2, A is the union of the finite sets A_p, over the vertices p
+   of Γ, and of the sets A ∩ S_ℓ, over the rulings ℓ of step 1. Each A ∩ S_ℓ is a finite union of
+   closed arcs and points of the fibre S_ℓ.
+   * So A is compact, its projection to Ẑ is finite, and A is a finite graph whose edges are arcs
+     of fibres.
+   * A cycle of this graph stays in one fibre, since each edge lies in one fibre and consecutive
+     edges share an endpoint. So it is a whole fibre contained in A.
+   * Let S_{z₁}, …, S_{z_m} be the fibres contained in A. Then A₁ := A ∖ ⋃_k S_{z_k} is closed, a
+     finite graph without cycles, so Ȟ¹(A₁; ℝ) = 0. And some fibre misses A.
+4. **Lemma H** gives k with F̂ locally onto along S_{z_k}. Put P_k := P_{z_k}.
+   * S(P_k) ⊆ Γ. So the plane P_k = −P_k lies in Trop(W), as a union of maximal cones.
+   * W is free, so Trop(W) ⊄ P_k. By connectivity through codimension one, some ray v₀ ⊆ P_k
+     lies on a maximal cone σ′ ⊄ P_k, and relint σ′ ∩ P_k = ∅.
+   * At the point x₀ ∈ S_{z_k} over −v₀/|v₀|, F̂ maps each neighbourhood of x₀ onto a
+     neighbourhood of −v₀/|v₀|, which contains points of −relint σ′. Their preimages near x₀ lie
+     in A but not in S_{z_k}, since F̂(S_{z_k}) = S(P_k).
+   * So A ∖ S_{z_k} accumulates at S_{z_k}, against step 3. ∎
+
+> **Corollary H′ (the real hyperplane case) [P].** In Theorem H suppose C′ ⊆ H ⊗ ℂ with H real,
+> and that no maximal cone of Trop(W) lies in H. Then some ray of H carries an arc of contacts,
+> or a maximal cone crossing H carries an isolated contact off the special rulings. So X × W has
+> infinitely many exponential points (Theorem E_m, Lemma W₈ or Theorem LS_W) unless H = q^⊥ is
+> rational, c′ is constant on C′, and at every ray of q^⊥ that carries an arc of contacts
+> e^{−c′} is omitted by s^q on Γ_ρ and (ν_W) fails.
+
+*Proof.* F̂ maps Ŝ* into S(H). So the contacts lie over the rays of H and over the points where
+maximal cones cross H.
+* **Crossing cones.** A non-real contact at a maximal cone σ crossing H is isolated. A ruling in
+  span_ℂ σ would have its real span in Re(C′) ∩ span σ, a line. A real hyperplane H′ through
+  span_ℂ σ would make C′ ⊆ H ∩ H′ a real plane, which fails (S). A non-real one puts the
+  contacts on rulings in span_ℂ σ by Lemma W₇(a), which is the first case. So Theorem E_m
+  applies at a contact off the special rulings, and the others are finitely many.
+* **Rays.** If the contacts over a ray ℝ₊v₀ ⊆ H are infinitely many, they contain an arc. On it
+  R(ζ) = ℝφ, with φ the conormal of H, away from finitely many points. Otherwise v₀ would lie in
+  every tangent plane, C′ would be a plane through v₀, and its contacts on v₀ would be real.
+  * Lemma W₈ applies there with n₀ = φ. Its (i) fails, since no cone at v₀ lies in H.
+  * Its (ii) needs H = q^⊥ rational and e^{−c′} omitted on Γ_ρ. Along an arc this forces c′ to
+    be constant, as in §2h. Then Theorem LS_W applies unless (ν_W) fails.
+* **Some ray carries an arc.** Otherwise A is finite, by the first two bullets, and Lemma H with
+  m = 0 is contradicted. ∎
+
+* If a maximal cone lies in H, the real hyperplane case of §2h applies at each ray of H with a
+  neighbour off H whose contacts form an arc. The exception (ii) of §2h, and the example of
+  Theorem LS_W, have maximal cones inside H.
+
+> **Corollary H₁ (one odd real branch) [P].** Let n, W and C′ be as in Theorem H, except that
+> C′ is real, of degree δ₁ ≥ 2, and (S) holds at every component of Ẑ_ℝ but one circle O, which
+> is odd. Suppose ±ξ ∉ Trop(W) for every real direction ξ on O, and that the real tangent plane
+> T := T_{ξ*}C′_ℝ at some smooth point ξ* of O meets Trop(W) only in 0. Then the conclusion of
+> Theorem H holds.
+
+*Proof.* Suppose C′ is bad and lies in no real hyperplane. Steps 1–3 of Theorem H do not use
+(S), so A is a compact finite graph as there. Run steps 2–5 of Lemma H with one change at O.
+* **The section at O.** Take a coordinate z = s + iτ on a thin annulus Y′ ⊇ O = {τ = 0}, with s
+  mod 2π and s = 0 at ξ*. Let ζ be the holomorphic extension of a real local lift along O. O is
+  odd, so ζ(z + 2π) = −ζ(z), and ζ_O(z) := e^{i(z−π)/2}ζ(z) is a nowhere-zero section over Y′.
+  F̂∘ζ̂_O is defined on Y′ except at s = 0, where ζ_O is purely imaginary.
+* **Its term.** Near s = 0, Re ζ_O(u) = (Re u/2)ξ* + (Im u)ξ′ + O(|u|²), with ξ′ the derivative
+  of the real lift. So a small circle around s = 0 maps onto S(T), once. Elsewhere on Y′ the image
+  lies near ±ξ(O) and near S(T), which miss Γ. So the term of O is ±lk(S(T), c_P).
+* **The fibre terms vanish.** A non-zero term at a fibre S_{z_k} ⊆ A makes F̂ locally onto along
+  it (step 6 of Lemma H), which step 4 of Theorem H excludes.
+
+So ±δ₁ deg_P(F) = ±lk(S(T), c_P) for every P = P_{z₀} with S_{z₀} ∩ A = ∅ and z₀ ∉ Ẑ_ℝ. Let z₀
+tend to the point s = 0 of O. Then P_{z₀} → T, both sides are continuous in P near T, and by
+Lemma L lk(S(T), c_T) = ±deg_T(F) ≠ 0. So δ₁ = 1, a contradiction. ∎
+
+* **What it changes.** Theorem H applies to every component for which (S) holds. For components
+  without real points, (S) holds trivially.
+  * *No real points (type (N)).* Bad only in the real hyperplane case of Corollary H′. The
+    degenerate ray contacts of Corollary W₆′, and the touching left by Proposition W₆, are no
+    obstruction. Either the contacts over one ray form an arc, where Lemma W₈ applies, or the
+    contact set is a finite graph and Lemma H contradicts badness. The planar rulings, whose
+    fibres lie in A, are excluded by the local-degree conclusion of Lemma H.
+  * *Not real, with real points.* Bad only in the real hyperplane case, or if some real
+    point ξ has ξ and −ξ both in Trop(W). Elsewhere the local lemmas of §§2a–2b are still the
+    source of charts with density, but existence no longer depends on them.
+  * *Real components.* Under (S), that is, when every real branch is even or an isolated point
+    and has a real lift off Trop(W), the same holds. This covers a real component whose real
+    points form a small oval near a direction ξ₀ with ξ₀ ∉ Trop(W) or −ξ₀ ∉ Trop(W), which Lemma
+    E₂χ did not reach. Corollary H₁ adds one odd real branch. No Gallinaro theorem is used.
+* **What is left** (for existence, at generically reduced components, n = 4):
+  * the real hyperplane case: H = q^⊥ rational with the omitted values of Corollary H′ and (ν_W)
+    failing, or a maximal cone of Trop(W) inside H;
+  * (S) failing at a non-real component: a real point ξ with ±ξ ∈ Trop(W);
+  * (S) failing at a real component, beyond Corollary H₁. Either two or more components of Ẑ_ℝ
+    fail (S): odd real branches, even ones with both lifts meeting Trop(W), or isolated real
+    points with ±ξ ∈ Trop(W). Or one odd branch has a real direction in ±Trop(W), or all its real
+    tangent planes meet Trop(W) (and none crosses a maximal cone transversally, Lemma E₂χ). Or
+    C′ is a real plane.
+  * Even there, steps 1–4 of Theorem H still apply to a bad component, so step 5 of Lemma H reads
+    ±δ₁ deg_P(F) = Σ_Y (term of Y), over the components Y of Ẑ_ℝ that fail (S), for every
+    P = P_{z₀} off the contacts. For an odd real branch the term is ±lk(S(T_ξC′_ℝ), c_P), as in
+    the proof of Corollary H₁.
+* `num/hrel_check.py` (§5) checks step 2 of Theorem H on a component without real points whose
+  projection from e₁ is a real conic cone. The contacts over e₁ form a closed loop, the 1-cycle
+  that Lemma H requires; the real covector moves along it; and Corollary FK1 gives exponential
+  points there.
 
 ## 3. Omitted coincidence values
 
@@ -4781,6 +5015,23 @@ step and δ moves by ω̄ per step.
 * **The points.** For K = 10³, …, 10⁹ Newton's method gives exponential points with
   u₁KA₂ℓ₁(ζ₀) = −1 + O(log K/K) (−1.00215 at K = 10³, −1 + 2·10⁻⁸ at 10⁹), |w₀/K − ω₀| ≍ log K/K,
   residuals ≤ 6·10⁻⁴⁴ and e^y on W to 3·10⁻⁴³; s₃/s₄ − w* ≍ 1/K, so e^y runs into the corner.
+
+**Theorem H, step 2 (`num/hrel_check.py`, output `num/hrel_check.out`).**
+* **Setting.** n = 4, X = {y₁ − α·w = x₁, y₂² + y₃² − y₄² + λ·y = x₂} with w = (y₂, y₃, y₄) and
+  α = (0.3, −0.5, 0.2 + i). So C′ = {y₁ = α·w, w ∈ D} with D = {w₂² + w₃² = w₄²} a real conic cone.
+  C′ has no real points, since Im α = e₄ and D has no real point with w₄ = 0 but 0. Its
+  projection from e₁ is D. W = C₁ × C₂.
+* **The loop.** The contacts on −ℝ₊e₁ are ζ(t) = (−1 + iα_R·η(t), iη(t)) with
+  η(t) = (cos t, sin t, 1). They lie on C′ exactly with Re ζ(t) = −e₁. Of 40 random solves of
+  {Φ_top = 0, Re ζ = −e₁} with a random real linear condition added, the 26 that converge all
+  land on the loop, to 2·10⁻⁴¹.
+* **The wall data.** Along the loop the real rows have singular values ≈ 2.9, 1.1, 0.6 and 0. So
+  R(ζ(t)) = ℝn₀(t), with n₀(t) ∝ (0, cos t, sin t, −1) to 10⁻⁴⁰, moving with t. Also n₀(e₁) = 0,
+  Le₁ ≠ 0, and a_P = n₀(e₃), n₀(e₄), n₀(−e₃−e₄) are not all 0.
+* **The points.** At t₀ = 0.7, Λ = (−0.765, −0.644, 1), Λθ₀ = 0 and c′ = −0.1255 − 0.513i. On
+  Γ_{e₁} = C₂ the point s₃* = 0.0808 + 0.4i has Re h = 0 and h′ ≠ 0. For K = 10⁴, …, 10⁹
+  Newton's method gives exponential points with |κ − Kθ₀| ≤ 3 per coordinate,
+  |w/K − ω₀| ≤ 20/K, |s₃ − s₃*| ≤ 0.05, residuals ≤ 2·10⁻⁴¹ and e^y on W to 4·10⁻⁴³.
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
