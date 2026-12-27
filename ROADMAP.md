@@ -50,7 +50,8 @@ an outside specialist.
     (Theorem PS). The key steps are:
     * Theorem E₂: off real type, pushing the direction off a real point gives an end chart, by
       Gordan's alternative and connectivity of Trop(W). Where r vanishes on a ray, Lemma E₂ρ
-      decides at second order, for n = 4 and for rational r too;
+      decides at second order, for n = 4 and for rational r too, and Lemma E₂π, projecting from
+      the ray, at every order, up to a real projected branch or a flat star;
     * Lemma E₂χ (n = 4): in real type, where a real tangent plane crosses the relative interior
       of a cone of Trop(W), contacts in the real-part regime give E_m charts, without
       Gallinaro's theorem;
@@ -813,6 +814,8 @@ is made precise in `ASSEMBLY_E1.md` §3, items (N0)–(N6).
       rank-one coincidence also has E_m charts, at the cones next to the rays in q^⊥. A
       second-order form q of C at ξ₀ picks the cone, with density by Theorem Z_m. So there the
       log-scale charts, and the chains of cosets, matter only under the degeneracy (q-deg).
+      *Since then (Lemma E₂π, §2b there):* only under (P), where the projection of C′ from each
+      zero ray has a real branch there; as C′ is not real, that says C̄′ ⊆ C′ + ℂv₀.
     * What is left of (R) is the higher-order cancellation, where the first-order balance vanishes
       at a lattice point, and one omitted-value coincidence. It matters only when C_X has no good
       end-type component (Corollary E_V′).
@@ -1000,6 +1003,13 @@ them.*
        silent, and the first non-silent exponent decides; for m ≥ 2 it always exists, by
        injectivity of the Puiseux parametrisation. So every real branch of multiplicity ≥ 2 at a
        real point gives E_m charts, up to ray-image degeneracies.
+     * Lemma E₂π (`num/e2pi_check.py`): at a zero ray of Lemma E₂ρ, and at a ray whose image
+       carries the leading direction (Lemmas E₂τ⁺, E₂κ⁺), project from the ray. The transverse
+       coordinate at every cone at the ray is then the first non-real coefficient of one scalar
+       series, the normal coordinate of the projected branch, and balancing gives the cone. This
+       decides every order at smooth and singular branches, and replaces (q-deg) by (P). Left:
+       a real projected half-branch, which for C′ not real says C̄′ ⊆ C′ + ℂv_ρ (ℙ(C′) and its
+       conjugate on one cone with vertex [v_ρ]), or a flat star at the ray.
    * *Since then [P]: real components* (`PRODUCTS_SURFACE.md` §2g, `num/e2chi_check.py`).
      * Corollary W₅: the charts of §2f are local, so the non-real contacts of a real component
        count too. Theorem W was needed only to produce a contact.
@@ -1015,13 +1025,17 @@ them.*
      s = 0), of type (N) with degenerate contacts, of type (M) with degenerate data, or non-real
      with degenerate first- and second-order data at every branch at each of its finitely many
      real directions. A real component with a real branch of multiplicity ≥ 2 at a real point
-     is good, up to ray-image degeneracies (Lemmas E₂κ, E₂κ⁺).
+     is good, up to ray-image degeneracies (Lemmas E₂κ, E₂κ⁺), and by Lemma E₂π these are
+     real projected half-branches and flat stars. For a non-real component, every degeneracy
+     of the imaginary regime at its real points is now global or tropical: C̄′ ⊆ C′ + ℂv_ρ for a
+     ray ρ, a flat star, every cone meeting a real tangent plane, or ξ₀ itself on a zero ray.
    * *Left for n = 4:* the degenerate contacts of type (N), now only the degenerate ray contacts
      of Corollary W₆′, which also covers non-schön W there, rulings inside span_ℂ σ, and C′ in a
      real hyperplane H with every cone of Trop(W) on one side of H_ℝ (Lemma W₇);
-     (q-deg) with the singular sign-changing cones; ν_k and the next order μ on the image of
-     one ray (Lemmas E₂τ⁺, E₂τ′); the
-     zero-ray case at singular branches, and d_ρ on images of rays in Lemma E₂κ⁺; the
+     ~~(q-deg)~~ (P) with the singular sign-changing cones; ~~ν_k and the next order μ on the
+     image of one ray (Lemmas E₂τ⁺, E₂τ′); the zero-ray case at singular branches, and d_ρ on
+     images of rays in Lemma E₂κ⁺~~ *since then (Lemma E₂π):* real projected half-branches
+     (for C′ not real, C̄′ ⊆ C′ + ℂv_ρ) and flat stars at the rays concerned; the
      real-type items (items 3, 4 and 7 there) at real components without such cusps, without
      crossings as in Lemma E₂χ, and with only degenerate non-real contacts; the curvilinear
      items of (M); and the lower cones of a log resolution at components with real points.

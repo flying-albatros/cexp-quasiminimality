@@ -70,6 +70,13 @@
       unless it is singular, of corank one with κ = 0 and no cubic term, or has a real tangent
       plane with a real second fundamental form. Proposition W₆, a variant of Theorem A, adds
       that one touching ray is not removable. `num/w6_check.py` checks the local images.
+    * *Since then:* **Lemma E₂π [P]** (§2b): at a zero ray of Lemma E₂ρ, and at a ray whose
+      image carries the leading direction of Lemma E₂τ⁺ or E₂κ⁺, the coordinate transverse to
+      the ray is the first non-real coefficient of the branch projected from that ray, and by
+      balancing a cone at the ray gets contacts. This decides every order, at smooth and
+      singular branches. What is left there: the projected branch real, which for a non-real C′
+      puts ℙ(C′) and ℙ(C̄′) on one cone with vertex on the ray, or a flat star.
+      `num/e2pi_check.py`.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -687,7 +694,10 @@ alone, up to the factor 1/(r·v). So it has opposite signs on the two sides of v
 
 * **(q-deg).** Suppose r vanishes on some ray. By (c), Lemma E₂ρ gives nothing at ξ₀ exactly
   when q ≡ 0, or every ray v₀ ⊆ r^⊥ with a neighbour off r^⊥ has q(v₀) = 0 or v₀ ∈ ℝξ₀. Call
-  this (q-deg). These are closed conditions on (C, ξ₀, Trop(W)).
+  this (q-deg). These are closed conditions on (C, ξ₀, Trop(W)). *Since then:* Lemma E₂π (§2b)
+  decides q(v₀) = 0 by the first non-real coefficient of the branch projected from v₀, and adds
+  the contacts near −2πiξ₀. So (q-deg) shrinks to (P): at every such v₀ ∉ ℝξ₀ the projection of
+  C′ from [v₀] has a real branch at the image of ξ₀. For C′ not real this says C̄′ ⊆ C′ + ℂv₀.
 * **Rational r.** Nothing in the proof uses irrationality, nor does Theorem E₂(b).
   * Suppose w* is omitted. Lemma Q forbids strict sign changes of q on 2-cones, so the rays in q^⊥
     carry every sign change, and (c) supplies the ray.
@@ -704,7 +714,9 @@ alone, up to the factor 1/(r·v). So it has opposite signs on the two sides of v
   * If ξ₀ ∉ P, then P maps isomorphically onto r^⊥/ℝξ₀. If C₁ has rays on three different lines,
     as a line {s₂ = a + bs₁} does, two null lines cannot contain them all. So (q-deg) means
     q ≡ 0.
-* **When q(v₀) = 0 but q ≢ 0.** The third-order term depends on v, not on v₀ alone. Not done.
+* ~~**When q(v₀) = 0 but q ≢ 0.** The third-order term depends on v, not on v₀ alone. Not
+  done.~~ *Since then:* Lemma E₂π (§2b). Projected from v₀, the branch has a real tangent line,
+  and its first non-real coefficient decides at every cone at v₀; it does not depend on v.
 * **n ≥ 5.** There dim R = 1 is not generic. The same computation works with j(x) defined modulo
   i·ker_ℝ L(ξ₀), which is now larger, so q also depends on the choice. Not written out.
 * `num/e2rho_check.py` (§5) checks the second-order law at every cone of two such products, one
@@ -836,7 +848,9 @@ order, but C is not real near ξ₀, and the second order decides.
   * ν_I = 0, or ν_I on π_T of a ray, or every cone meeting T_ℝ, when dim R = 2 (Lemma E₂τ).
     *Since then:* ν_I = 0 is not an exception: Lemma E₂τ⁺ below uses the first jet in which the
     curve and its conjugate differ. And ν_k on π_T of a ray is an exception only if the next
-    order μ lies on the same line (Lemma E₂τ′).
+    order μ lies on the same line (Lemma E₂τ′). *Since then:* Lemma E₂π (§2b) decides every
+    order, for both dim R = 1 and dim R = 2. What is left is (P), a real projected branch, or a
+    flat star at the ray.
   The other charts of §§3–4b are needed only at components that are real near their real points
   (T1), and in those degenerate cases.
 * `num/e2tau_check.py` (§5) checks the law at all nine cones of a product of lines, the degree,
@@ -902,7 +916,9 @@ they differ decides, in the same way.
 * **What it changes.** The exception ν_I = 0 of Lemma E₂τ is gone. What is left at such points is
   ν_k on π_T of a ray, or every cone meeting T_ℝ. Lemma E₂κ for m = 1 covers flexes, where the
   first non-zero c̄_j is not real; Lemma E₂τ⁺ also covers real coefficients before the first
-  non-real one, which E₂κ leaves as its degenerate case.
+  non-real one, which E₂κ leaves as its degenerate case. *Since then:* ν_k on π_T of a ray is
+  decided by Lemma E₂π (§2b), unless the branch projected from that ray is real or the star
+  there is flat.
 * `num/e2tauplus_check.py` (§5) checks k = 3 and k = 4.
 
 > **Lemma E₂τ′ (a leading direction on the image of a ray) [P].** In the setting of Lemma E₂τ⁺,
@@ -932,7 +948,9 @@ they differ decides, in the same way.
    positive, their negatives are contacts near −2πiξ₀. They are isolated, as in Lemma E₂τ⁺. ∎
 
 * So the exception "ν_k on π_T of a ray" of Lemma E₂τ⁺ is left only when μ lies on the same line,
-  or every cone at the ray meets T_ℝ. Cones not at the ray may contain ±ν_k anyway.
+  or every cone at the ray meets T_ℝ. Cones not at the ray may contain ±ν_k anyway. *Since
+  then:* Lemma E₂π (§2b) continues to every order: the first non-real coefficient of the branch
+  projected from the ray decides, and only a real projection or a flat star is left.
 * `num/e2tauray_check.py` (§5) checks k = 3 with ν₃ on π_T(e₁): all three cones at e₁ get
   contacts, two near 2πiξ₀ and one near −2πiξ₀, as the signs of b_σ predict.
 
@@ -944,11 +962,13 @@ they differ decides, in the same way.
   * **(T2) A rank-one real part with every sign change through r^⊥.** R = ℝr, but every maximal
     cone of Trop(W) has r ≥ 0 or r ≤ 0 on it. This includes rational r = q when the coincidence
     ray of Lemma B and its neighbours (all in q^⊥, Lemma C) carry every sign change.
-    *Since then:* for n = 4, Lemma E₂ρ gives E_m charts in (T2) too, unless (q-deg).
+    *Since then:* for n = 4, Lemma E₂ρ gives E_m charts in (T2) too, unless (q-deg), and Lemma
+    E₂π (§2b) shrinks (q-deg) to (P).
   * *Correction:* the list also needs **(T3) a real tangent plane at an isolated real point.**
     dim R(ξ₀) = 2, but the component is not real near ξ₀. Corollary GG applies there [Gal], and
     for n = 4 Lemma E₂τ gives E_m charts unless ν_I degenerates. *Since then:* by Lemma E₂τ⁺,
-    unless ν_k lies on π_T of a ray or every cone meets T_ℝ.
+    unless ν_k lies on π_T of a ray or every cone meets T_ℝ; and by Lemma E₂π, in the first
+    case, unless the branch projected from that ray is real or its star is flat.
 * In real type with a rational coincidence of rank one, L₂′ is real modulo q. So G lies in a
   real line: **real type is exactly where case (γ) lives.** Cases (α) and (β) of Theorem LS₂
   occur only in (T2), and for n = 4 they are needed only under (q-deg) (Lemma E₂ρ).
@@ -1195,7 +1215,8 @@ apply branch by branch. A singular branch still gives the first order, through i
   * or B singular with either of these first-order degeneracies.
 * **Not done.** The second order on a singular branch. There the next Puiseux term decides, and
   the m roots of unity give m candidate directions. *Since then:* Lemma E₂κ below does this
-  for a real tangent line. The zero-ray case at a singular branch is still open.
+  for a real tangent line. ~~The zero-ray case at a singular branch is still open.~~ *Since
+  then:* Lemma E₂π below, with κ ∉ ℝ and m ≥ 2.
 * `num/e2beta_check.py` (§5) checks (a) at an A₂ cusp with a non-real tangent line, where the
   tangent cone is a double plane, so Lemma TC as stated does not apply.
 
@@ -1306,8 +1327,134 @@ corrections, so the first coefficient of another kind decides, and for m ≥ 2 o
   real point at which a real branch has multiplicity m ≥ 2 gets E_m charts there, with density by
   Theorem Z_m and without Gallinaro's theorem. The exceptions are all d_ρ on π_T of rays, or every
   cone meeting T_ℝ. Nodes and tacnodes of real components have smooth real branches, where Lemma
-  E₂ step 5 still gives Re ω ≡ 0.
+  E₂ step 5 still gives Re ω ≡ 0. *Since then:* d_ρ on π_T of a ray is decided by Lemma E₂π
+  below, unless that half-branch of the branch projected from the ray is real or the star there
+  is flat.
 * `num/e2kappaplus_check.py` (§5) checks a real rhamphoid cusp, with j₁ = 4 and j* = 5.
+
+**Projecting from a ray (Lemma E₂π).** Three degenerate cases above have one shape. In Lemma E₂ρ
+the first-order part of a contact at a cone σ ∋ ρ₀ lies on the ray ρ₀, since r·v₀ = 0. In
+Lemmas E₂τ⁺, E₂τ′ and E₂κ⁺ the leading direction ν_k or d_ρ can lie on π_T of a ray. In each case
+the coordinate transverse to the ray is decided later, and the projection from v_ρ shows what
+decides it: the first non-real coefficient of one scalar series, the normal coordinate of the
+projected branch. It does not depend on the cone at the ray, and balancing supplies the sign.
+
+> **Lemma E₂π (projecting from a ray) [P].** Let n = 4, let W be schön, and let ξ₀ ≠ 0 be a real
+> point of a component C′ along which C is generically reduced. Let B be a branch of ℙ(C′) at
+> [ξ₀] of multiplicity m ≥ 1, and T_B the tangent plane at ξ₀ of the cone S over B. Let
+> ρ = ℝ₊v_ρ be a ray of Trop(W) with v_ρ ∉ T_B, and suppose
+> **(H)** T_B + ℂv_ρ = H_ρ ⊗ ℂ for a real 3-space H_ρ.
+> (H) holds if T_B is real, and if R_B = ℝr_B with r_B·v_ρ = 0; then H_ρ = r_B^⊥.
+> * Choose p, n ∈ ℝ⁴ with H_ρ = span(ξ₀, p, v_ρ) and n ∉ H_ρ, and let n* be the linear form with
+>   kernel H_ρ and n*(n) = 1. Then T_B = span_ℂ(ξ₀, p + κv_ρ) with κ ∈ ℂ, and κ is real iff T_B
+>   is real; then take κ = 0. B has a parametrisation
+>   [ξ₀ + t^m(p + κv_ρ) + φ(t)v_ρ + ψ(t)n], with φ = Σ_{j>m} a_jt^j and ψ = Σ_{j>m} b_jt^j.
+>   The projection of B from [v_ρ] is the plane branch π_ρ(B) = [η₀ + t^mp̄ + ψ(t)n̄], at the real
+>   point [η₀] := [π_ρ(ξ₀)].
+> * For a 2m-th root of unity ϵ, the half-branch t ∈ ϵℝ₊ has s := t^m of the sign of ϵ^m. Let
+>   j₀(ϵ) be the least j with Im(ϵ^jb_j) ≠ 0 (∞ if there is none), and e_ϵ := Im(ϵ^{j₀}b_{j₀}).
+>   If κ ∉ ℝ, put j₁(ϵ) := m and a_ϵ := ϵ^m Im κ. If κ = 0, let j₁(ϵ) be the least j with
+>   Im(ϵ^ja_j) ≠ 0, and a_ϵ := Im(ϵ^{j₁}a_{j₁}).
+> * For a maximal cone σ = cone(v_ρ, v) put b_σ := n*(v).
+>
+> Then:
+> * **(a)** Suppose j₁(ϵ) < j₀(ϵ) < ∞, and b_σ ≠ 0. The points ζ of S on the half-branch with
+>   Re ζ ∈ span σ, near the direction 2πiξ₀, satisfy, with u := |s|^{1/m} → 0,
+>   −Re ζ/2π = u^{j₁}a_ϵ(1 + O(u))·v_ρ + u^{j₀}(e_ϵ/b_σ)(1 + O(u))·v.
+>   So if a_ϵe_ϵb_σ > 0, σ carries isolated contacts with −Re ζ ∈ relint σ: near 2πiξ₀ if
+>   a_ϵ > 0, and near −2πiξ₀ if a_ϵ < 0. Then X × W has infinitely many exponential points
+>   (Theorem E_m), Zariski dense when Theorem Z_m applies.
+> * **(b)** If some neighbour of ρ lies outside H_ρ, some cone at ρ has a_ϵe_ϵb_σ > 0. If two
+>   half-branches as in (a) have a_ϵe_ϵ of opposite signs, every cone at ρ with b_σ ≠ 0 gets
+>   contacts.
+> * **(c)** If j₀(ϵ) = ∞, these points lie on the ray ρ, at every cone at ρ with b_σ ≠ 0. This
+>   happens iff the half-branch t ∈ ϵℝ₊ of π_ρ(B) consists of real points. Then π_ρ(C′) is a
+>   real cone, that is, C̄′ ⊆ C′ + ℂv_ρ.
+>
+> The same holds on a component through ξ₀ (type (S′)), with its own equations, as in Lemma E₂′.
+
+*Proof.*
+1. **(H) and κ.** If T_B is real, H_ρ = T_B ∩ ℝ⁴ + ℝv_ρ. If R_B = ℝr_B, then T_B ∩ ℝ⁴ = ℝξ₀ for
+   n = 4 (step 1 of Lemma E₂ρ), so T_B ∩ T̄_B = ℂξ₀, and T_B + T̄_B is real of dimension 3 and
+   lies in r_B^⊥ ⊗ ℂ. So does T_B + ℂv_ρ when r_B·v_ρ = 0, and it has dimension 3 since
+   v_ρ ∉ T_B. So both equal r_B^⊥ ⊗ ℂ.
+   * T_B ⊆ H_ρ ⊗ ℂ contains ξ₀ but not v_ρ, so it meets span_ℂ(p, v_ρ) in a line spanned by
+     some p + κv_ρ. If κ is real, T_B is real; conversely, if T_B is real, κ is real, and
+     replacing p by p + κv_ρ makes κ = 0.
+2. **The parametrisation.** Take a Puiseux parametrisation [ξ₀ + Φ(t)] with
+   Φ(t) = t^mτ + O(t^{m+1}) and τ ∈ T_B ∖ ℂξ₀, and write Φ in the basis (ξ₀, p, v_ρ, n).
+   * Dividing ξ₀ + Φ by 1 + Φ_ξ removes the ξ₀-component. The p-component then has order m,
+     since τ ≡ c(p + κv_ρ) modulo ξ₀ with c ≠ 0. So it is t^mh(t) with h(0) ≠ 0, and th(t)^{1/m}
+     is a new parameter.
+   * In it the v_ρ-component is κt^m + O(t^{m+1}), and the n-component is O(t^{m+1}).
+3. **The contact condition.** Points of S near 2πiξ₀ are
+   ζ = 2πiλ(ξ₀ + t^m(p + κv_ρ) + φ(t)v_ρ + ψ(t)n). Positive scaling lets us take λ = 1 + iℓ with
+   ℓ real. Write t^m = s + iw with s, w real. Then
+   −Re ζ/2π = ℓξ₀ + (w + ℓs)p + Xv_ρ + Yn, with X := Im(λ(κt^m + φ(t))) and Y := Im(λψ(t)).
+   * For v = v_ξξ₀ + v_pp + v_vv_ρ + b_σn, this equals A′v_ρ + B′v iff
+     B′ = Y/b_σ, ℓ = v_ξY/b_σ, w = (v_p − sv_ξ)Y/b_σ and A′ = X − v_vY/b_σ.
+   * So ℓ and w are linear in Y, and Y is a fixed point of Y ↦ Im(λψ(t)), with
+     t = ϵu(1 + iw/s)^{1/m} on the half-branch.
+4. **Y.** For j < j₀(ϵ), r_j := ϵ^jb_j is real, so
+   Im(λb_jt^j) = u^jr_j Im(λ(1 + iw/s)^{j/m}) = O(u^{j−m}|Y|) = O(u|Y|),
+   since j > m and |ℓ| + |w|/|s| = O(|Y|/u^m).
+   * The term j₀ is u^{j₀}(e_ϵ + O(|Y|/u^m)), and the later ones are O(u^{j₀+1}). Their
+     derivatives in Y are O(u^{j−m}) = O(u).
+   * So on |Y| ≤ 2|e_ϵ|u^{j₀} the map is a contraction into itself for small u, and its fixed
+     point is Y = u^{j₀}e_ϵ(1 + O(u)).
+   * If j₀(ϵ) = ∞, every term vanishes at Y = 0, so the fixed point is Y = 0. This gives the
+     first statement of (c).
+5. **X.** If κ ∉ ℝ, X = s Im κ + O(|Y|) + O(u^{m+1}) = u^ma_ϵ(1 + O(u)), since s = ϵ^mu^m. If
+   κ = 0, the terms of Im(λφ(t)) with j < j₁ are O(u^{j−m}|Y|) = O(u^{j₀+1}), as in step 4, so
+   X = u^{j₁}a_ϵ(1 + O(u)). In both cases A′ = X − v_vY/b_σ = u^{j₁}a_ϵ(1 + O(u)), since
+   j₀ > j₁. With B′ = Y/b_σ this is the formula of (a).
+6. **(a), the contacts.** If a_ϵe_ϵb_σ > 0, A′ and B′ have the sign of a_ϵ for small u. If
+   a_ϵ > 0, −Re ζ ∈ relint σ. If a_ϵ < 0, then −ζ is a contact near −2πiξ₀, with
+   −Re(−ζ) = Re ζ ∈ relint σ.
+   * T_B ∩ span_ℂ σ = 0: if xv_ρ + yv ∈ T_B ⊆ H_ρ ⊗ ℂ, applying n* gives yb_σ = 0, and then
+     xv_ρ ∈ T_B forces x = 0.
+   * For small t ≠ 0, T_ζS is close to T_B (step 4 of Lemma E₂κ). So the contacts are isolated.
+     They form an open subset of the totally real M_σ ∩ S, and step 1 of Lemma E₂β gives
+     Theorems E_m and Z_m.
+7. **(b)** Balancing at ρ gives Σ_σ m_σc_σv_σ ∈ ℝv_ρ, with c_σ > 0 and v_σ the other ray of σ.
+   Applying n*, which kills v_ρ, gives Σ m_σc_σb_σ = 0. So b_σ takes both signs unless it
+   vanishes at every cone, that is, unless every neighbour of ρ lies in H_ρ.
+8. **(c)** The half-branch of π_ρ(B) is u ↦ [η₀ + ϵ^mu^mp̄ + ψ(ϵu)n̄], u ≥ 0. It is real iff
+   ψ(ϵu) = Σ ϵ^jb_ju^j is real for small u ≥ 0, that is, iff j₀(ϵ) = ∞. Then the irreducible
+   cone π_ρ(C′) contains a real arc, so it equals its conjugate, and
+   C̄′ ⊆ π_ρ^{−1}(π_ρ(C′)) = C′ + ℂv_ρ.
+9. **(S′).** As in step 7 of Lemma E₂ρ. ∎
+
+* **The lemmas it contains.**
+  * *m = 1, κ ∉ ℝ: Lemma E₂ρ.* Take r_B = n*. Then j(v₀) = −i(p + κv₀)/Im κ modulo iℝξ₀, and
+    ∇²G(ξ₀)(h, h) = −2b₂ for h = p + κv₀, so q(v₀) = 2 Im b₂/(Im κ)². Thus j₀ = 2 iff
+    q(v₀) ≠ 0. In general a_{±1}e_{±1} = (±1)^{1+j₀}Im κ·Im b_{j₀}.
+  * *m = 1, κ = 0: Lemmas E₂τ⁺ and E₂τ′.* Here j₁ = k, and j₁ < j₀ says that ν_k lies on π_T(ρ).
+    Lemma E₂τ′ is the case j₀ = k + 1, where μ ≡ Im(b_{k+1})n modulo ℝv_ρ.
+  * *m ≥ 2, κ = 0: Lemma E₂κ⁺ with d_ϵ on π_T(ρ).* Its proof works half-branch by half-branch:
+    step 3 there needs only ϵ^jc̃_j real for j below the first non-real one of this ϵ, and then
+    gives O(u|x_N|). j₁(ϵ) < j₀(ϵ) says that the leading direction of this half-branch is
+    a_ϵπ_T(v_ρ).
+  * *m ≥ 2, κ ∉ ℝ: the zero-ray case at a singular branch*, which Lemma E₂β left open. Here
+    j₁ = m < j₀(ϵ) always.
+* *Correction to Lemma E₂ρ(b).* Its second bullet is right as stated: no contacts near 2πiξ₀.
+  But for j₀ = 2 the two half-branches have opposite signs a_ϵe_ϵ, so such a cone has contacts
+  near −2πiξ₀. When q(v₀) ≠ 0, every cone at v₀ with r·v ≠ 0 gets contacts, and Lemma E₂ρ(c)
+  does not need balancing.
+* **q(v₀) = 0.** Then j₀ ≥ 3. For even j₀ every cone at v₀ off r^⊥ gets contacts, for odd j₀ the
+  cones with b_σ Im κ Im b_{j₀} > 0, which exist by (b).
+* **What is left at the cones at ρ.** Only real half-branches of π_ρ(B), and flat stars, where
+  every neighbour of ρ lies in H_ρ.
+  * In the setting of Lemma E₂ρ(c) the star at ρ₀ is not flat, since v₊ and v₋ lie on opposite
+    sides of r^⊥ = H_{ρ₀}. So **(q-deg) shrinks to (P)**: r vanishes on a ray, and at every
+    zero ray ρ₀ ∉ ℝξ₀ with a neighbour off r^⊥ the branch of π_{ρ₀}(C′) at [η₀] is real.
+  * For a component that is not real, (c) makes this global: ℙ(C′) and ℙ(C̄′) lie on one cone
+    with vertex [v_ρ], the cone over the real plane curve π_ρ(ℙ(C′)).
+  * For a real component, (c) says only that the half-branch of π_ρ(B) is real.
+* `num/e2pi_check.py` (§5) checks four cases where the earlier lemmas are blind: a zero ray with
+  q(v₀) = 0 (j₀ = 3 and 4), a real tangent plane with ν₃ and μ on π_T of a ray (j₀ = 5), and a
+  zero ray at a singular branch (m = 2). A control with a real projection keeps the contacts on
+  the ray.
 
 **What is left of D1 for surfaces** (ROADMAP M2 step 1(c)).
 * Components whose real points all lead, through the iteration, to complexified real subspaces:
@@ -3414,7 +3561,7 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 vanishes on some ray, E_m charts with density exist unless (q-deg). This adds a chart to the
 rows with r not rational, and to the two non-real rational rows. With w* omitted it replaces
 LS₂(α), (β) off (q-deg); with w* attained it needs no Gallinaro theorem. Theorem E₂(b) also holds
-for rational r, when r vanishes on no ray.
+for rational r, when r vanishes on no ray. *Since then (Lemma E₂π, §2b):* read (P) for (q-deg).
 
 *Proof.*
 * By Lemma E₂, Euler's identity and the definitions, R(ξ₀) has dimension 0, 1 or 2.
@@ -4206,6 +4353,28 @@ step and δ moves by ω̄ per step.
   (|det J| = 88), and Newton's method gives exponential points for K = 1.0·10⁶, …, 1.0·10¹⁰.
   |w/K − ω₀| ≍ 1/K, residuals are ≤ 5·10⁻⁴⁹ relative to K³, and e^y lies on W to 4·10⁻⁴¹.
 
+**Lemma E₂π (`num/e2pi_check.py`, output `num/e2pi_check.out`).**
+* **Setting.** n = 4, the adapted basis ξ₀ = (1, 2, 1, 1), p = (2, −1, 0.5, −0.8), v_ρ = e₁,
+  n = (0.3, 1, −2, 0.7), and W = C₁ × C₂, whose ray e₁ has the neighbours e₃, e₄, −e₃−e₄, with
+  b_σ = −0.545, −1.818 and 2.364. The branches are graphs [1 : t : κt + φ(t) : ψ(t)] cut out by
+  F₁ = c₀^{d−1}c₂ − ⋯ and F₂ = c₀^{d−1}c₃ − ⋯, and in case C the quartic
+  [1 : t² : κt² + a₃t³ : b₃t³ + b₄t⁴] cut out by a cubic and a quadric. C is reduced along each.
+* **The cases.** A1: κ = 0.4 + 0.7i, b₂ real, so q(v₀) = 0 and Lemma E₂ρ is blind, and b₃ not
+  real (j₀ = 3). A2: b₂, b₃ real, b₄ not real (j₀ = 4). B: κ = 0, ν₃ on π_T(e₁) and μ on the
+  same line (b₄ real), so Lemma E₂τ′ is blind, and j₀ = 5. C: m = 2, j₀(±1) = 4 and
+  j₀(±i) = 3. D, the control: every b_j real.
+* **The law.** At the three cones at e₁, for every half-branch, A′/(a_ϵu^{j₁}) and
+  B′/((e_ϵ/b_σ)u^{j₀}) tend to 1, with errors ≤ 10⁻⁴ and ≤ 10⁻³ at u = 2⁻¹² (m = 1) and
+  ≤ 10⁻² at u = 2⁻¹⁰ (m = 2).
+* **The cones.** Contacts appear exactly where a_ϵe_ϵb_σ > 0, near +2πiξ₀ or −2πiξ₀ as the sign
+  of a_ϵ says: in A1 only at cone(e₁, −e₃−e₄), from both half-branches; in A2 and C at all
+  three cones; in B at the two cones with b_σ < 0. In D, B′ vanishes to 10⁻⁹⁸ at every cone and
+  half-branch: the contacts stay on the ray.
+* **The points.** In cases A1 and C, a contact at cone(e₁, −e₃−e₄) with θ rounded to 2⁻¹⁶ is a
+  simple root (|det| = 2.5·10³ and 8.6), and Newton's method gives exponential points for
+  K = 6.6·10⁶, …, 6.6·10¹⁰. |w/K − ω₀| ≍ 1/K, residuals are ≤ 4·10⁻⁵⁵ relative to K^{d_i}, and
+  e^y lies on W to 3·10⁻⁵⁰.
+
 **Lemma W₄ (`num/w4_check.py`, output `num/w4_check.out`).**
 * **Setting.** n = 4, ζ₀ = −e₁ + iθ₀ with θ₀ = (0.3, 1, −0.5, 0.7), a point of C with Re ζ₀ on the
   ray e₁ of W = C₁ × C₂, whose neighbours are e₃, e₄ and −e₃−e₄. F₁ = (n·y)(m·y) + Q₁(y) and
@@ -4299,7 +4468,9 @@ only at real points of those two kinds. The degenerate cases of Theorem E₂ are
 * ~~r vanishing on a ray~~ *since then (Lemma E₂ρ, §2a), for n = 4:* only under (q-deg). That is,
   r kills the second fundamental form at ξ₀, or every ray in r^⊥ next to a ray off r^⊥ is a null
   direction of q or lies on ℝξ₀. This also covers (T2), so for n = 4 the charts of §§3–4b
-  are needed off real type only under (q-deg) or with L(ξ₀)V_σ singular;
+  are needed off real type only under (q-deg) or with L(ξ₀)V_σ singular. *Since then (Lemma
+  E₂π, §2b):* only under (P), the branch projected from every zero ray with a neighbour off r^⊥
+  being real (for C′ not real: C̄′ ⊆ C′ + ℂv₀);
 * ~~W not schön~~ *since then:* Lemma NS (`END_ROUCHE_GENERAL.md` §3(c)) gives regular ends at
   the cones of a log resolution, which cover Trop(W). What is left is a contact direction forced
   onto a lower-dimensional cone of the resolution.

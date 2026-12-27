@@ -1,0 +1,76 @@
+====================================================================================================
+Adapted basis xi0 = ['1.0', '2.0', '1.0', '1.0'], p = ['2.0', '-1.0', '0.5', '-0.8'], v = e1, n = ['0.3', '1.0', '-2.0', '0.7'];  n*(e3), n*(e4) = -0.5455, -1.818
+====================================================================================================
+Case A1: m = 1, kappa = (0.4 + 0.7j);  |F| on the curve = 6.4e-61, max 2x2 minor of dF there = 5.44
+  Lemma E2rho: q(v0) = 2 Im b2 / (Im kappa)^2 = 0.0
+  eps = (1.0 + 0.0j) j1 = 1, a = 0.7        j0 = 3, e = 0.6
+  eps = (-1.0 + 0.0j) j1 = 1, a = -0.7       j0 = 3, e = -0.6
+  cone(e1, e3    ) b = -0.5455 | (1.0 + 0.0j): none (pred none), err 7.0e-5/0.00026 | (-1.0 + 0.0j): none (pred none), err 7.0e-5/0.00026 
+  cone(e1, e4    ) b = -1.818  | (1.0 + 0.0j): none (pred none), err 6.9e-5/0.00098 | (-1.0 + 0.0j): none (pred none), err 7.0e-5/0.00098 
+  cone(e1, -e3-e4) b = 2.364   | (1.0 + 0.0j): near + (pred +), err 6.9e-5/0.00081 | (-1.0 + 0.0j): near - (pred -), err 7.0e-5/0.00081 
+====================================================================================================
+Case A2: m = 1, kappa = (0.4 + 0.7j);  |F| on the curve = 3.9e-61, max 2x2 minor of dF there = 5.47
+  Lemma E2rho: q(v0) = 2 Im b2 / (Im kappa)^2 = 0.0
+  eps = (1.0 + 0.0j) j1 = 1, a = 0.7        j0 = 4, e = -0.9
+  eps = (-1.0 + 0.0j) j1 = 1, a = -0.7       j0 = 4, e = -0.9
+  cone(e1, e3    ) b = -0.5455 | (1.0 + 0.0j): near + (pred +), err 7.0e-5/0.00026 | (-1.0 + 0.0j): none (pred none), err 7.0e-5/0.00026 
+  cone(e1, e4    ) b = -1.818  | (1.0 + 0.0j): near + (pred +), err 7.0e-5/0.00098 | (-1.0 + 0.0j): none (pred none), err 7.0e-5/0.00098 
+  cone(e1, -e3-e4) b = 2.364   | (1.0 + 0.0j): none (pred none), err 7.0e-5/0.00081 | (-1.0 + 0.0j): near - (pred -), err 7.0e-5/0.00081 
+====================================================================================================
+Case B: m = 1, kappa = (0.0 + 0.0j);  |F| on the curve = 1.1e-60, max 2x2 minor of dF there = 4.97
+  Lemma E2tau': k = 3, nu_3 = Im(a3) pi_T(e1); mu = Im g_4(p) = Im(a4) e1 + Im(b4) n has n-part 0.0: on the line, E2tau' blind
+  eps = (1.0 + 0.0j) j1 = 3, a = 0.8        j0 = 5, e = -0.7
+  eps = (-1.0 + 0.0j) j1 = 3, a = -0.8       j0 = 5, e = 0.7
+  cone(e1, e3    ) b = -0.5455 | (1.0 + 0.0j): near + (pred +), err 9.1e-5/0.0002 | (-1.0 + 0.0j): near - (pred -), err 9.2e-5/0.0002 
+  cone(e1, e4    ) b = -1.818  | (1.0 + 0.0j): near + (pred +), err 9.1e-5/0.00073 | (-1.0 + 0.0j): near - (pred -), err 9.2e-5/0.00073 
+  cone(e1, -e3-e4) b = 2.364   | (1.0 + 0.0j): none (pred none), err 9.1e-5/0.00061 | (-1.0 + 0.0j): none (pred none), err 9.2e-5/0.00061 
+====================================================================================================
+Case C: m = 2, kappa = (-0.3 + 0.5j);  |F| on the curve = 1.8e-62, max 2x2 minor of dF there = 0.216
+  eps = (1.0 + 0.0j) j1 = 2, a = 0.5        j0 = 4, e = 0.6
+  eps = (-1.0 + 0.0j) j1 = 2, a = 0.5        j0 = 4, e = 0.6
+  eps = (0.0 + 1.0j) j1 = 2, a = -0.5       j0 = 3, e = -0.7
+  eps = (0.0 - 1.0j) j1 = 2, a = -0.5       j0 = 3, e = 0.7
+  cone(e1, e3    ) b = -0.5455 | (1.0 + 0.0j): none (pred none), err 0.00039/0.00068 | (-1.0 + 0.0j): none (pred none), err 0.00039/0.00068 | (0.0 + 1.0j): none (pred none), err 0.0041/0.00084 | (0.0 - 1.0j): near - (pred -), err 0.0041/0.00084 
+  cone(e1, e4    ) b = -1.818  | (1.0 + 0.0j): none (pred none), err 0.00038/0.0026 | (-1.0 + 0.0j): none (pred none), err 0.0004/0.0026 | (0.0 + 1.0j): none (pred none), err 0.0096/0.00084 | (0.0 - 1.0j): near - (pred -), err 0.0096/0.00084 
+  cone(e1, -e3-e4) b = 2.364   | (1.0 + 0.0j): near + (pred +), err 0.00039/0.0021 | (-1.0 + 0.0j): near + (pred +), err 0.0004/0.0021 | (0.0 + 1.0j): near - (pred -), err 0.0083/0.00084 | (0.0 - 1.0j): none (pred none), err 0.0083/0.00084 
+====================================================================================================
+Case D: m = 1, kappa = (0.4 + 0.7j);  |F| on the curve = 8.1e-62, max 2x2 minor of dF there = 5.52
+  Lemma E2rho: q(v0) = 2 Im b2 / (Im kappa)^2 = 0.0
+  eps = (1.0 + 0.0j) j1 = 1, a = 0.7        j0 = oo, e = -
+  eps = (-1.0 + 0.0j) j1 = 1, a = -0.7       j0 = oo, e = -
+  cone(e1, e3    ) b = -0.5455 | (1.0 + 0.0j): on the ray (|B'|/u^j1 <= 5.9e-99) | (-1.0 + 0.0j): on the ray (|B'|/u^j1 <= 3.5e-99) 
+  cone(e1, e4    ) b = -1.818  | (1.0 + 0.0j): on the ray (|B'|/u^j1 <= 2.7e-99) | (-1.0 + 0.0j): on the ray (|B'|/u^j1 <= 5.9e-99) 
+  cone(e1, -e3-e4) b = 2.364   | (1.0 + 0.0j): on the ray (|B'|/u^j1 <= 1.3e-99) | (-1.0 + 0.0j): on the ray (|B'|/u^j1 <= 1.7e-99) 
+====================================================================================================
+Good cones (a contact in -relint sigma or relint sigma from some half-branch):
+  case A1, cone(e1, -e3-e4): eps = (1.0 + 0.0j)
+  case A2, cone(e1, -e3-e4): eps = (-1.0 + 0.0j)
+  case A2, cone(e1, e3): eps = (1.0 + 0.0j)
+  case A2, cone(e1, e4): eps = (1.0 + 0.0j)
+  case B, cone(e1, e3): eps = (1.0 + 0.0j)
+  case B, cone(e1, e4): eps = (1.0 + 0.0j)
+  case C, cone(e1, -e3-e4): eps = (1.0 + 0.0j)
+  case C, cone(e1, e3): eps = (0.0 - 1.0j)
+  case C, cone(e1, e4): eps = (0.0 - 1.0j)
+====================================================================================================
+Case A1, cone(e1, -e3-e4), eps = (1.0 + 0.0j), s = 0.09: contact near 2 pi i xi0; theta rounded to 2^-16:
+  omega0 = ((-0.410754 + 0.000188025j), (-0.0017107 - 2.37176e-5j)), |det dF/domega| = 2.51e+3
+                 K   |w/K-om0|      res/K^d  W defect
+           6553600     8.81e-8      3.1e-55   1.5e-54
+          65536000     8.81e-9      3.0e-58   3.0e-53
+         655360000    8.81e-10      4.4e-59   1.0e-52
+        6553600000    8.81e-11      1.8e-59   2.6e-51
+       65536000000    8.81e-12      6.9e-60   2.1e-50
+====================================================================================================
+Case C, cone(e1, -e3-e4), eps = (1.0 + 0.0j), s = 0.04: contact near 2 pi i xi0; theta rounded to 2^-16:
+  omega0 = ((-0.166889 + 0.000118009j), (-0.00423825 - 4.22122e-5j)), |det dF/domega| = 8.61
+                 K   |w/K-om0|      res/K^d  W defect
+           6553600     1.45e-6      2.1e-59   3.8e-54
+          65536000     1.45e-7      1.9e-59   1.9e-53
+         655360000     1.45e-8      1.9e-59   7.5e-53
+        6553600000     1.45e-9      2.1e-59   2.5e-51
+       65536000000    1.45e-10      3.4e-59   1.8e-50
+====================================================================================================
+Projecting from the ray decides: the first non-real order j0 of the projected branch and the
+lead sign a give contacts at the cones at rho with a e b > 0, in all four cases where Lemmas
+E2rho, E2tau' and E2kappa+ are blind; with a real projection (case D) they stay on the ray.
