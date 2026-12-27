@@ -977,7 +977,9 @@ them.*
        ξ₀.
      * Lemma E₂τ⁺ (`num/e2tauplus_check.py`): when ν_I = 0, the first order k at which the curve
        and its conjugate differ, which is finite, decides: Re ω ≍ α^kν_k, one-sided for even k,
-       two-sided for odd k.
+       two-sided for odd k. Lemma E₂τ′ (`num/e2tauray_check.py`): if ν_k lies on the image of a
+       ray, the next order gives contacts at every cone at that ray, unless it lies on the same
+       line.
      * Lemma E₂β (`num/e2beta_check.py`): the same branch by branch at singular real points, and
        the first order at singular branches, whose dilations are m sheets.
      * Lemma W₄ (`num/w4_check.py`), in the real-part regime: a contact on a ray is pushed into a
@@ -1017,7 +1019,8 @@ them.*
    * *Left for n = 4:* the degenerate contacts of type (N), now only the degenerate ray contacts
      of Corollary W₆′, which also covers non-schön W there, rulings inside span_ℂ σ, and C′ in a
      real hyperplane H with every cone of Trop(W) on one side of H_ℝ (Lemma W₇);
-     (q-deg) with the singular sign-changing cones; ν_k on the image of a ray (Lemma E₂τ⁺); the
+     (q-deg) with the singular sign-changing cones; ν_k and the next order μ on the image of
+     one ray (Lemmas E₂τ⁺, E₂τ′); the
      zero-ray case at singular branches, and d_ρ on images of rays in Lemma E₂κ⁺; the
      real-type items (items 3, 4 and 7 there) at real components without such cusps, without
      crossings as in Lemma E₂χ, and with only degenerate non-real contacts; the curvilinear

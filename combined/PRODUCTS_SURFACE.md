@@ -31,7 +31,9 @@
       (q-deg) holds.
     * *Since then:* **Lemma E₂τ⁺ [P]** (§2a): when ν_I = 0, the first order k at which the
       curve and its conjugate differ takes over, with Re ω ≍ α^kν_k, one-sided for even k and
-      two-sided for odd k. `num/e2tauplus_check.py` checks k = 3 and k = 4.
+      two-sided for odd k. `num/e2tauplus_check.py` checks k = 3 and k = 4. Lemma E₂τ′: if ν_k
+      lies on the image of a ray, the next order μ gives contacts at every cone at that ray,
+      unless μ lies on the same line (`num/e2tauray_check.py`).
     * *Since then:* **Lemma E₂τ [P]**. Lemma E₂ claimed Re ω ≡ 0 to all orders whenever
       dim R = 2, but that needs C real near ξ₀ (corrected). At an isolated real point where a
       non-real component is tangent to its conjugate, the second order puts Re ω on the ray of the
@@ -833,7 +835,8 @@ order, but C is not real near ξ₀, and the second order decides.
   * (q-deg), when dim R = 1 (Lemmas E₂ρ and E₂X);
   * ν_I = 0, or ν_I on π_T of a ray, or every cone meeting T_ℝ, when dim R = 2 (Lemma E₂τ).
     *Since then:* ν_I = 0 is not an exception: Lemma E₂τ⁺ below uses the first jet in which the
-    curve and its conjugate differ.
+    curve and its conjugate differ. And ν_k on π_T of a ray is an exception only if the next
+    order μ lies on the same line (Lemma E₂τ′).
   The other charts of §§3–4b are needed only at components that are real near their real points
   (T1), and in those degenerate cases.
 * `num/e2tau_check.py` (§5) checks the law at all nine cones of a product of lines, the degree,
@@ -901,6 +904,37 @@ they differ decides, in the same way.
   first non-zero c̄_j is not real; Lemma E₂τ⁺ also covers real coefficients before the first
   non-real one, which E₂κ leaves as its degenerate case.
 * `num/e2tauplus_check.py` (§5) checks k = 3 and k = 4.
+
+> **Lemma E₂τ′ (a leading direction on the image of a ray) [P].** In the setting of Lemma E₂τ⁺,
+> suppose ν_k = c·π_T(v_ρ) with c ≠ 0, for a ray ρ of Trop(W). Represent ν_k in N, define
+> Λν_k ∈ T_ℝ by ν_k + Λν_k = cv_ρ, and put
+> μ := Im g_{k+1}(p) + 2 Re g₂(p, Λν_k) ∈ N ≅ ℝ⁴/T_ℝ.
+> If μ does not lie on the line ℝ·π_T(v_ρ), every maximal cone σ ∋ ρ with span σ ∩ T_ℝ = 0
+> carries isolated contacts, near 2πiξ₀ or near −2πiξ₀, with −Re ζ ∈ relint σ. So X × W has
+> infinitely many exponential points, Zariski dense when Theorem Z_m applies.
+
+*Proof.*
+1. **One more order.** In step 4 of Lemma E₂τ⁺, Im g_j(a + ib) = Im g_j(a) + j Re g_j(a, …, a, b)
+   + O(|a|^{j−2}|b|²). With b = O(|a|^k), the part of Im g(t) of order k + 1 is
+   Im g_{k+1}(a) + 2 Re g₂(a, b_k), where b_k := Λ_σ Im g_k(a) is the part of b of order k.
+2. **It does not depend on σ.** For σ ∋ ρ the lift of ν_k to span σ is cv_ρ, so
+   Λ_σν_k = Λν_k and b_k = α_a^kΛν_k.
+   * By homogeneity g₂(ξ₀, ·) = 0 on T, so g₂(a, b_k) = α_a^{k+1}g₂(p, Λν_k).
+   * The terms of order k + 1 in Im g_{k+1}(a) other than α_a^{k+1} Im g_{k+1}(p) come from the
+     factor 1 + β of step 2 there, and are multiples of ν_k.
+   * So Im g(t) ≡ α_a^kν_k(1 + O(|η|)) + α_a^{k+1}μ + O(|η|^{k+2}) mod T_ℝ.
+3. **Coordinates.** Write μ = a_σπ_T(v_ρ) + b_σπ_T(v) for σ = cone(v_ρ, v). Then b_σ ≠ 0, and
+   by step 4 of Lemma E₂τ⁺
+   Re ω = −2π(α^kc + O(|η|^{k+1}), α^{k+1}b_σ + O(|η|^{k+2})).
+4. **The sign.** Along a direction transverse to span σ + ℝξ₀, α takes both signs (step 3 of
+   Lemma E₂τ). For the sign of α with sign(α^kc) = sign(α^{k+1}b_σ), that is sign α = sign(cb_σ),
+   both coordinates have one sign. If it is negative these are contacts near 2πiξ₀; if it is
+   positive, their negatives are contacts near −2πiξ₀. They are isolated, as in Lemma E₂τ⁺. ∎
+
+* So the exception "ν_k on π_T of a ray" of Lemma E₂τ⁺ is left only when μ lies on the same line,
+  or every cone at the ray meets T_ℝ. Cones not at the ray may contain ±ν_k anyway.
+* `num/e2tauray_check.py` (§5) checks k = 3 with ν₃ on π_T(e₁): all three cones at e₁ get
+  contacts, two near 2πiξ₀ and one near −2πiξ₀, as the signs of b_σ predict.
 
 **What this leaves of the imaginary regime.**
 * Theorem E₂ needs only a smooth real point whose row space is not real. So the charts of §§3–4b
@@ -4115,6 +4149,17 @@ step and δ moves by ω̄ per step.
 * **The points.** At cone(e₁, e₃), for each k, a contact followed from θ = ξ₀ to |α| = 0.08 and
   θ rounded to 2⁻¹⁰ gives exponential points for K = 1.0·10⁶, …, 1.0·10¹⁰. |w/K − ω₀| ≍ 1/K,
   residuals are ≤ 7·10⁻⁴⁷ relative to K², and e^y lies on W to 10⁻⁴⁰.
+
+**Lemma E₂τ′ (`num/e2tauray_check.py`, output `num/e2tauray_check.out`).**
+* **Setting.** As for Lemma E₂τ⁺ with k = 3, but with n₂ chosen so that ν₃ = 0.9e₁ mod T_ℝ, on the
+  image of the ray e₁. At the three cones at e₁ the second coordinate of ν₃ vanishes, to 10⁻⁶¹.
+* **The law.** Re ω₂/(−2πα⁴b_σ) → 1 at these cones, with error O(α), ≤ 8·10⁻⁴ at τ = ±2⁻¹².
+  b_σ = 0.426, 0.426 and −0.213 at cone(e₁, e₃), cone(e₁, e₄) and cone(e₁, −e₃−e₄).
+* **The cones.** The first two get contacts near 2πiξ₀ and the third near −2πiξ₀, as the signs of
+  b_σ predict.
+* **The points.** At cone(e₁, e₃), with θ rounded to 2⁻¹², Newton's method gives exponential points
+  for K = 4.1·10⁸, …, 4.1·10¹². |w/K − ω₀| ≍ 1/K, residuals are ≤ 2·10⁻⁵⁹ relative to K², and e^y
+  lies on W to 3·10⁻⁴⁸.
 **Lemma E₂β (`num/e2beta_check.py`, output `num/e2beta_check.out`).**
 * **Setting.** n = 4, ξ₀ = (1, 2, 1, 1), F₁ = (a·y)² + (ℓ·y)(b·y) and F₂ = (ℓ·y)(m·y) + Q₂(y),
   with a, b, ℓ ⊥ ξ₀ complex and ξ₀ in the kernel of Q₂. So ∇F₁(ξ₀) = 0, and ℙ(C) has an A₂ cusp

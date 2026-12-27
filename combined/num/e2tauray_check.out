@@ -1,0 +1,25 @@
+====================================================================================================
+1. nu_3 = c e1 + a xi0 + b p with c = 0.9: nu_3 lies on pi_T(e1)
+2. The cones at e1 (v1 = e1): coords(nu_3), b_sigma, Re omega_2/(-2 pi alpha^4 b) - 1 at tau = +-2^-10, +-2^-12; contacts
+  cone(e1, e3    ): coords(nu) = (0.9, 2.92e-62), b = 0.4261;  0.0033, 0.00331, 0.000826, 0.000826;  near +: yes (pred. yes), near -: no (pred. no)
+  cone(e1, e4    ): coords(nu) = (0.9, 2.92e-62), b = 0.4261;  0.000612, 0.000613, 0.000153, 0.000153;  near +: yes (pred. yes), near -: no (pred. no)
+  cone(e1, -e3-e4): coords(nu) = (0.9, -1.46e-62), b = -0.213;  0.00239, 0.00239, 0.000597, 0.000598;  near +: no (pred. no), near -: yes (pred. yes)
+  the other six cones, for comparison (nu_3 in relint pi_T(sigma)?):
+    cone(e2, e3): coords(nu_3) = (-0.5143, -0.5143)
+    cone(e2, e4): coords(nu_3) = (1.2, 1.2)
+    cone(e2, -e3-e4): coords(nu_3) = (-1.8, 0.9)
+    cone(-e1-e2, e3): coords(nu_3) = (1.2, -1.2)
+    cone(-e1-e2, e4): coords(nu_3) = (-0.5143, 0.5143)
+    cone(-e1-e2, -e3-e4): coords(nu_3) = (-1.8, -0.9)
+====================================================================================================
+3. Exponential points at cone(e1, e3): theta rounded to 2^-12, omega0 = ((-7.12872e-5 + 0.431459j), (-7.89493e-7 + 0.171421j))
+                 K   |w/K-om0|   res/K^2  W defect
+         409600000     6.48e-9   1.5e-59   1.9e-52
+        4096000000    6.48e-10   1.2e-59   1.5e-51
+       40960000000    6.48e-11   1.1e-59   2.8e-50
+      409600000000    6.48e-12   4.6e-60   5.2e-50
+     4096000000000    6.48e-13   8.7e-60   2.8e-48
+====================================================================================================
+With nu_3 on the image of the ray e1, the next order (mu) puts the contacts of each cone at
+e1 on one side, as predicted: every cone at e1 gets contacts, near 2 pi i xi0 or -2 pi i xi0,
+and exponential points follow.
