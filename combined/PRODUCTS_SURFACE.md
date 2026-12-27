@@ -3055,6 +3055,14 @@ log scale.
   with e^{c₀} = B₂, where W = C₁ × C₂ omits the coincidence value 1/B₂ on the boundary curve of
   e₁ and every cone lies on one side of q^⊥ = {x₃ = x₄}.
 
+* **Non-schön W.** Lemma W₈ and Theorem LS_W use only the local form of W near the boundary
+  curve and at its punctures. On an snc compactification W̃ (Lemma NS of `END_ROUCHE_GENERAL.md`
+  §3(c)) a boundary curve E_i has, near each of its points, the form s = u^{v_i}h with h a unit,
+  and at a crossing E_i ∩ E_j the form u_i^{v_i}u_j^{v_j}h, which is (a) of
+  `FACE_KRONECKER.md` §1 and the corner of (LSW1). The map E_i° → (ℂ^×)⁴/T_{v_i}, γ := [s/u^{v_i}],
+  is well defined, and its tropicalization is the star of v_i, balanced. So both results hold at
+  the resolution rays of Lemma NS, with W̃ for W̄. The lower cones of a log resolution are then
+  part of the degenerate ray contacts below, at components with or without real points.
 * **What is left of type (N)** (components without real points, generically reduced). By
   Corollary W₆′, Lemma W₇ and the remarks above:
   * C′ in a rational real hyperplane q^⊥ ⊗ ℂ, every maximal cone on one side of q^⊥, and the

@@ -1077,7 +1077,9 @@ them.*
      4. *(M):* weight 0 and the curvilinear items.
      5. *D2:* the degenerate cases of Proposition D2₀⁺, non-affine c̃ without a root, vertical
         boundary curves, hyperplane fibres in case B.
-     6. The lower cones of a log resolution at components with real points.
+     6. The lower cones of a log resolution at components with real points: by the remark on
+        non-schön W in `PRODUCTS_SURFACE.md` §2h, Lemma W₈ and Theorem LS_W hold at resolution
+        rays, so these are degenerate ray contacts as in 1.
    * *Tools to try.* A degree or intersection count summed over the components of C_X, as the
      imaginary-regime analogue of Theorem W (Lemmas X_e and E⁺⁺₂ are local instances, Theorem GC
      a global one). Or a count of the exponential points in |y| ≤ K by zero densities of
