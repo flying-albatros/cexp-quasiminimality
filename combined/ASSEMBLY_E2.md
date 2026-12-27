@@ -376,7 +376,8 @@ only if every component of C is bad. A component is bad only through one of thes
    runs Lemmas E₂X, E₂ρ and E₂τ on each branch of ℙ(C′) at a real point, and the first order on
    singular branches too. So a type (T) component is bad only if every branch at every real point
    has degenerate first-order data, and, for smooth branches, degenerate second-order data.
-   Lemma E₂κ adds the second order for singular branches with a real tangent line.
+   Lemma E₂κ adds the second order for singular branches with a real tangent line, and Lemma
+   E₂κ⁺ its degenerate case: for m ≥ 2 the first non-silent exponent always exists.
 6. **(M)** non-curvilinear non-reduced components whose weighted initial systems have no simple
    root at any weight α ∈ [0, 1), or with weight 0 and (E) or (F)/w* ∉ B failing (Theorem E⁺⁺₂,
    Propositions UO and NP and Corollary KS₂⁺ cover the rest); non-real reduced normals; sign
@@ -435,7 +436,9 @@ be a component of C along which C is generically reduced; otherwise it is of typ
   and otherwise the charts of items 3, 4 and 7, with Remark GG₁, Theorem GC and Theorem BC₂.
   *Since then:* if C′ also has a real singular point with a branch of multiplicity m whose first
   Puiseux term off the tangent plane has exponent j₁ with m ∤ j₁, as at an ordinary real cusp,
-  Lemma E₂κ (`PRODUCTS_SURFACE.md` §2b) gives E_m charts there, without Gallinaro.
+  Lemma E₂κ (`PRODUCTS_SURFACE.md` §2b) gives E_m charts there, without Gallinaro. By Lemma E₂κ⁺
+  the same holds at every real point where a real branch has multiplicity m ≥ 2, unless all its
+  d_ρ lie on images of rays or every cone meets T_ℝ.
   *Since then:* C′ is good, for any s and w* and without Gallinaro, if one of its real tangent
   planes T_ξC′_ℝ crosses the relative interior of a maximal cone transversally (Lemma E₂χ), or
   if it has a non-degenerate non-real contact (Corollary W₅; both in `PRODUCTS_SURFACE.md` §2g).
@@ -449,7 +452,8 @@ be a component of C along which C is generically reduced; otherwise it is of typ
 So for n = 4, every component except the real ones with smooth real points is bad only through
 closed conditions on its first- and second-order data at finitely many real directions, or
 through degenerate contacts (types N and M). Gallinaro's theorem is needed only at real
-components with s = 0, and not at those with an ordinary real cusp (Lemma E₂κ), a transverse
+components with s = 0, and not at those with a real branch of multiplicity ≥ 2 at a real point
+(Lemmas E₂κ and E₂κ⁺, up to ray-image degeneracies), a transverse
 crossing of a real tangent plane with the relative interior of a maximal cone (Lemma E₂χ), or a
 non-degenerate non-real contact (Corollary W₅).
 

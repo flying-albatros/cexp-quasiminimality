@@ -51,6 +51,10 @@
       by its first Puiseux term off the tangent plane, read with the 2m-th roots of unity. This
       applies to real branches too. So a real component with an ordinary real cusp gets E_m
       charts there, without Gallinaro's theorem. `num/e2kappa_check.py` checks a real cusp.
+    * *Since then:* **Lemma E₂κ⁺ [P]** (§2b): real coefficients at exponents divisible by m are
+      silent, and the first non-silent exponent j* decides; for m ≥ 2 it always exists. So every
+      real singular branch of multiplicity ≥ 2 gives E_m charts, up to ray-image degeneracies.
+      `num/e2kappaplus_check.py` checks a real rhamphoid cusp.
     * *Since then:* **Corollary W₅ and Lemma E₂χ [P]** (§2g). The charts of §2f are local, so
       they apply at the non-real contacts of real components too. And where a real tangent plane
       T_ξC′_ℝ crosses the relative interior of a maximal cone transversally, a real component has
@@ -1185,7 +1189,7 @@ y² = x³, the side x < 0 consists of non-real points of the real curve, and the
 >   span σ ∩ T_ℝ = 0. Then some cone satisfies (a).
 > * **(c)** All d_ρ vanish only when m | j₁ and c̄_{j₁} is real. For a real branch, c̄_{j₁} is real
 >   and d_ρ = Im(ρ^{j₁})·c̄_{j₁}, which is non-zero for some ρ as soon as m ∤ j₁. For a real cusp
->   y² = x³, m = 2, j₁ = 3 and d_{±i} = ∓c̄₃.
+>   y² = x³, m = 2, j₁ = 3 and d_{±i} = ∓c̄₃. *Since then:* Lemma E₂κ⁺ below treats case (c).
 
 *Proof.*
 1. **The contact condition.** Points of the cone S over B near 2πiξ₀ are
@@ -1222,6 +1226,54 @@ y² = x³, the side x < 0 consists of non-real points of the real curve, and the
   real cusp is the basic case. The contacts sit on the side of the cusp where the curve has no
   real points.
 * `num/e2kappa_check.py` (§5) checks a real cusp of a real cone.
+
+**Past the degenerate case (Lemma E₂κ⁺).** In case (c) the first normal coefficient is real at an
+exponent divisible by m. The terms of that kind enter the contact condition only through
+corrections, so the first coefficient of another kind decides, and for m ≥ 2 one always exists.
+
+> **Lemma E₂κ⁺ (the first non-silent exponent) [P].** In the setting of Lemma E₂κ, let N be a
+> real complement of T_ℝ, and write B in the affine chart as [ξ₀ + t^mτ + n(t)], with
+> n(t) = Σ_{j>m} c̃_jt^j ∈ N ⊗ ℂ. Call j *silent* if Im(ρ^jc̃_j) = 0 for every 2m-th root of unity
+> ρ, that is, if c̃_j = 0, or c̃_j is real and m | j. Let j* be the least j > m that is not silent,
+> and put d_ρ := Im(ρ^{j*}c̃_{j*}).
+> * **(a), (b)** of Lemma E₂κ hold with j* in place of j₁ and these d_ρ.
+> * j* is finite when m ≥ 2. When m = 1 it is finite iff B is not real, and the lemma is then
+>   Lemma E₂τ⁺.
+> * For a real branch with m ≥ 2, j* is the least j with c̃_j ≠ 0 and m ∤ j, and
+>   d_ρ = Im(ρ^{j*})·c̃_{j*} takes both signs.
+
+*Proof.*
+1. **The contact condition.** Points of the cone over B near 2πiξ₀ are
+   ζ = 2πiλ(ξ₀ + t^mτ + n(t)), and the scaling lets us take Re λ = 1. Then
+   −Re ζ/2π = (Im λ)ξ₀ + Im(λt^m)τ + x_N with x_N := Im(λn(t)) ∈ N.
+   * Write span σ as the graph of Λ = (Λ_ξ, Λ_τ): N → T_ℝ. The condition Re ζ ∈ span σ reads
+     Im λ = Λ_ξ(x_N) and Im(λt^m) = Λ_τ(x_N).
+2. **t.** Put t^m = s + iy with s, y real, and t near ρ|s|^{1/m}, where ρ^m is the sign of s. The
+   second equation gives y = Λ_τ(x_N) − s Im λ = O(|x_N|). So t = ρ|s|^{1/m}(1 + δ) with
+   δ = O(|x_N|/|s|).
+3. **The silent terms.** For silent j, r_j := ρ^jc̃_j is real, so
+   Im(λc̃_jt^j) = |s|^{j/m}r_j Im(λ(1 + δ)^j) = O(|s|^{j/m − 1}|x_N|).
+   * A silent j with c̃_j ≠ 0 has m | j and j > m, so j ≥ 2m, or j ≥ 2 if m = 1. So these terms
+     are O(|s||x_N|).
+   * The term j* is |s|^{j*/m}(d_ρ + O(|x_N|/|s|)), and j*/m − 1 ≥ 1/m. Later terms are
+     O(|s|^{(j*+1)/m}).
+4. **The leading term.** So x_N = |s|^{j*/m}d_ρ + O(|s|^{1/m}|x_N|) + O(|s|^{(j*+1)/m}). By the
+   contraction principle in (Im λ, y) there is a unique small solution for each small s, with
+   x_N = |s|^{j*/m}d_ρ + O(|s|^{(j*+1)/m}).
+   * Since Re ζ = −2π(I + Λ)x_N and (I + Λ)x ≡ x mod T_ℝ, the coordinates of Re ζ in v₁, v₂ are
+     −2π|s|^{j*/m}·coords(d_ρ) + O(|s|^{(j*+1)/m}).
+   * (a) and (b) then follow as in steps 3 to 5 of Lemma E₂κ.
+5. **j* is finite.** If every j were silent, n(t) would be a power series in t^m. For m ≥ 2 the
+   parametrisation would then not be injective, since t and e^{2πi/m}t would give the same point.
+   For m = 1 it means that all c̃_j are real, that is, B is real. For a real branch, j is silent
+   iff c̃_j = 0 or m | j, and Im(ρ^j) takes both signs when m ∤ j. ∎
+
+* **What it changes.** Case (c) of Lemma E₂κ is no longer an exception. A real component with a
+  real point at which a real branch has multiplicity m ≥ 2 gets E_m charts there, with density by
+  Theorem Z_m and without Gallinaro's theorem. The exceptions are all d_ρ on π_T of rays, or every
+  cone meeting T_ℝ. Nodes and tacnodes of real components have smooth real branches, where Lemma
+  E₂ step 5 still gives Re ω ≡ 0.
+* `num/e2kappaplus_check.py` (§5) checks a real rhamphoid cusp, with j₁ = 4 and j* = 5.
 
 **What is left of D1 for surfaces** (ROADMAP M2 step 1(c)).
 * Components whose real points all lead, through the iteration, to complexified real subspaces:
@@ -4093,6 +4145,21 @@ step and δ moves by ω̄ per step.
   * Newton's method gives exponential points for K = 1.6·10⁶, …, 1.6·10¹⁰, with
     |w/K − ω₀| ≍ 1/K at the end.
   * Residuals are ≤ 2·10⁻⁵⁶ relative to K², and e^y lies on W to 6·10⁻⁵¹.
+
+**Lemma E₂κ⁺ (`num/e2kappaplus_check.py`, output `num/e2kappaplus_check.out`).**
+* **Setting.** The real rational quintic [1 : t² : t⁴ + t⁵ : 2t⁴ − t⁵] in adapted coordinates, with
+  a rhamphoid cusp at [e₁]: m = 2, c̃₄ = (1, 2) real with 2 | 4, so Lemma E₂κ is in its case (c),
+  and c̃₅ = (1, −1), so j* = 5 and d_{±i} = ±c̃₅. Two real cubics through the curve, from the
+  6-dimensional space found by exact linear algebra, moved by a generic rational linear map. C is
+  reduced along the cone over the curve. W = C₁ × C₂.
+* **The law.** On the side t² < 0, where the real curve has no points, the contacts at all nine
+  cones have Re ω/|s|^{5/2} → −2π coords(d_ρ), with relative error O(|s|), ≤ 1.1·10⁻³ at
+  |s| = 2⁻²⁰.
+* **The cones.** The four cones whose image contains c̃₅ or −c̃₅ get contacts, each for the
+  matching ρ = ±i; the other five get none.
+* **The points.** At cone(e₁, e₄), with s = −0.06 and θ rounded to 2⁻¹⁰, the root is simple
+  (|det J| = 88), and Newton's method gives exponential points for K = 1.0·10⁶, …, 1.0·10¹⁰.
+  |w/K − ω₀| ≍ 1/K, residuals are ≤ 5·10⁻⁴⁹ relative to K³, and e^y lies on W to 4·10⁻⁴¹.
 
 **Lemma W₄ (`num/w4_check.py`, output `num/w4_check.out`).**
 * **Setting.** n = 4, ζ₀ = −e₁ + iθ₀ with θ₀ = (0.3, 1, −0.5, 0.7), a point of C with Re ζ₀ on the

@@ -994,6 +994,10 @@ them.*
      * Lemma E₂κ (`num/e2kappa_check.py`): a singular branch with a real tangent line, by its
        first Puiseux term off the tangent plane and the 2m-th roots of unity. It applies to real
        branches too, so real components with an ordinary real cusp also get E_m charts.
+     * Lemma E₂κ⁺ (`num/e2kappaplus_check.py`): real coefficients at exponents divisible by m are
+       silent, and the first non-silent exponent decides; for m ≥ 2 it always exists, by
+       injectivity of the Puiseux parametrisation. So every real branch of multiplicity ≥ 2 at a
+       real point gives E_m charts, up to ray-image degeneracies.
    * *Since then [P]: real components* (`PRODUCTS_SURFACE.md` §2g, `num/e2chi_check.py`).
      * Corollary W₅: the charts of §2f are local, so the non-real contacts of a real component
        count too. Theorem W was needed only to produce a contact.
@@ -1008,12 +1012,13 @@ them.*
      relint σ and only degenerate non-real contacts (the real-type rows; Gallinaro only for
      s = 0), of type (N) with degenerate contacts, of type (M) with degenerate data, or non-real
      with degenerate first- and second-order data at every branch at each of its finitely many
-     real directions. A real component with an ordinary real cusp is good (Lemma E₂κ).
+     real directions. A real component with a real branch of multiplicity ≥ 2 at a real point
+     is good, up to ray-image degeneracies (Lemmas E₂κ, E₂κ⁺).
    * *Left for n = 4:* the degenerate contacts of type (N), now only the degenerate ray contacts
      of Corollary W₆′, which also covers non-schön W there, rulings inside span_ℂ σ, and C′ in a
      real hyperplane H with every cone of Trop(W) on one side of H_ℝ (Lemma W₇);
      (q-deg) with the singular sign-changing cones; ν_k on the image of a ray (Lemma E₂τ⁺); the
-     zero-ray case at singular branches, and m | j₁ with c̄_{j₁} real in Lemma E₂κ; the
+     zero-ray case at singular branches, and d_ρ on images of rays in Lemma E₂κ⁺; the
      real-type items (items 3, 4 and 7 there) at real components without such cusps, without
      crossings as in Lemma E₂χ, and with only degenerate non-real contacts; the curvilinear
      items of (M); and the lower cones of a log resolution at components with real points.
