@@ -94,17 +94,19 @@
       Lemma E₂π′: at a flat star the vanishing of the n-coordinate fixes the coordinate along the
       other ray, β ≍ u^{j₀−j_b+m}, and balancing on the p-coordinates of the neighbours gives a
       cone, unless the star lies in span(ξ₀, v_ρ). `num/e2piflat_check.py`.
-    * *Since then:* **Lemma H, Theorem H and Corollaries H₀, H′, H₁, H₂ [P]** (§2i): the torsion
-      argument of Proposition W₆, run in the circle bundle minus the contact set, with the real
-      points of C′ as boundary loops. If the contacts at non-real points carry no 1-cycle, the
-      fibre class stays torsion there, which the linking with the tropical cycle forbids. So for
-      n = 4 a generically reduced component gives exponential points, without Gallinaro, unless
-      it lies in a real hyperplane (then, without a maximal cone inside it, only a rational one
-      with omitted values and (ν_W) failing is left), or its real points meet Trop(W): a real
-      point with ±ξ ∈ Trop(W) (with one such point, only if every maximal cone meets every limit
-      plane there, Corollary H₂), an odd real branch beyond Corollary H₁, or an even one with
-      both lifts meeting Trop(W). Corollary H₀ gives contacts at components with real points
-      under the same condition. `num/hrel_check.py`.
+    * *Since then:* **Lemma H, Theorem H and Corollaries H₀, H′, H₂, H₃, H₄ [P]** (§2i): the
+      torsion argument of Proposition W₆, run in the circle bundle minus the contact set, with
+      the real points of C′ as boundary loops. If the contacts at non-real points carry no
+      1-cycle, the fibre class stays torsion there, which the linking with the tropical cycle
+      forbids. So for n = 4 a generically reduced component that is not real gives exponential
+      points, without Gallinaro, unless it lies in a real hyperplane (then, without a maximal
+      cone inside it, only a rational one with omitted values and (ν_W) failing is left), or a
+      real point has ±ξ ∈ Trop(W) (with one such point, only if every maximal cone meets every
+      limit plane there, Corollary H₂). A real component whose real locus does not divide its
+      normalisation is good unless it lies in a real hyperplane (Corollary H₃: conjugation
+      reverses the great circles), and a dividing one with small even real branches too
+      (Corollary H₄). Corollary H₀ gives contacts under the same conditions.
+      `num/hrel_check.py`.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -3114,15 +3116,19 @@ Proposition W₆ pushed the tropical cycle off Re(C′) at touchings that are re
 form of the same torsion argument needs no removability. It works in the circle bundle Ŝ
 rather than in S³. Removing from Ŝ the set A of points that map into Trop(W) keeps the fibre class
 torsion, unless A carries a 1-cycle. Real points of C′ enter as boundary loops of a punctured
-base, and these loops are null when the real points have lifts off Trop(W). With the local lemmas
-above this leaves, for n = 4, only components in a real hyperplane and components whose real
-points meet Trop(W) in a way listed below.
+base, and these loops are null when the real points have lifts off Trop(W). At a real component
+conjugation reverses the great circles, and when the real locus does not divide the
+normalisation that alone is a contradiction. With the local lemmas above this leaves, for n = 4,
+only components in a real hyperplane, components whose real points meet Trop(W) in a way listed
+below, and real components with a dividing real locus.
 
 **Notation.** C′ ⊆ ℂ⁴ is an irreducible complex cone of dimension 2, ν: Ẑ → ℙ(C′) the
 normalisation, δ₁ := deg ℙ(C′), and Ŝ → Ẑ the unit circle bundle of ν*𝒪(−1), with fibres S_z and
 fibre class f, as in `RI_DIM2.md` §2.
 * Ẑ_ℝ := ν⁻¹(ℙ(C′) ∩ ℝℙ³). If C′ is not real it is finite. If C′ is real it is the union of the
   circles fixed by conjugation and finitely many points over isolated real points.
+* So Ẑ ∖ Ẑ_ℝ is connected if C′ is not real. If C′ is real, it is connected unless the circles
+  divide Ẑ into two halves Ẑ⁺, Ẑ⁻ exchanged by conjugation; call C′ *dividing* then.
 * F̂(ζ̂) := Re ζ̂/|Re ζ̂| is defined wherever Re ζ̂ ≠ 0, in particular on Ŝ*, the complement of the
   fibres over Ẑ_ℝ. It maps S_z homeomorphically onto S(P_z), with P_z := Re ν(z).
 * F ⊆ ℝ⁴ is a balanced 2-fan with positive weights, connected through codimension one,
@@ -3134,8 +3140,9 @@ fibre class f, as in `RI_DIM2.md` §2.
     trivial, that is, if its image in ℝℙ³ lifts to a closed curve in S³: an *even* real branch.
     Then (S) asks that one of the two lifts miss F.
 
-> **Lemma H (Hopf torsion relative to the contacts) [P].** Suppose (S), and that A is compact and
-> A = S_{z₁} ⊔ ⋯ ⊔ S_{z_m} ⊔ A₁ is a disjoint union of m ≥ 0 fibres and a compact set with
+> **Lemma H (Hopf torsion relative to the contacts) [P].** Suppose that Ẑ ∖ Ẑ_ℝ is connected,
+> (S) holds, and A is compact, with
+> A = S_{z₁} ⊔ ⋯ ⊔ S_{z_m} ⊔ A₁ a disjoint union of m ≥ 0 fibres and a compact set with
 > Ȟ¹(A₁; ℝ) = 0. Suppose some fibre S_{z₀} misses A. Then m ≥ 1, and for some k the map F̂ has
 > non-zero local degree at every point of S_{z_k}. So it maps each neighbourhood of a point
 > x ∈ S_{z_k} onto a neighbourhood of F̂(x).
@@ -3152,7 +3159,7 @@ fibre class f, as in `RI_DIM2.md` §2.
      This is possible since F̂(ζ̂_Y) = ξ̂_Y ∉ Γ on Y, and F̂ is continuous there.
    * Let ζ_k be a nowhere-zero holomorphic section over B_k.
 3. **Torsion with boundary.** Let Ẑ° be Ẑ minus the interiors of the Y′ and B_k, and Ŝ° the
-   bundle over it.
+   bundle over it. Ẑ° is connected, since Ẑ ∖ Ẑ_ℝ is, so all fibres over it have the class f.
    * A nowhere-zero section σ over Ẑ° equals g_Yζ_Y on ∂Y′ and g_kζ_k on ∂B_k. The winding numbers
      of the g's, along the boundaries of the Y′ and B_k, add up to deg ν*𝒪(−1) = −δ₁.
    * σ̂(∂Ẑ°) bounds σ̂(Ẑ°). So in H₁(Ŝ°; ℤ):
@@ -3179,10 +3186,12 @@ fibre class f, as in `RI_DIM2.md` §2.
      Replacing a(z, θ) by a(z_k, θ) keeps the preimage of F̂(x) isolated along the homotopy. So
      the local degree of F̂ at x is ±I ≠ 0. This holds for every φ, at every point of S_{z_k}. ∎
 
-> **Corollary H₀ (weak RI at components with real points, n = 4) [P].** If C′ and F satisfy (S),
-> Re(C′) meets F ∖ 0 at a point of C′ that is not a multiple of a real vector.
+> **Corollary H₀ (weak RI at components with real points, n = 4) [P].** If C′ is not real and
+> satisfies (S), or C′ is real and not dividing, then Re(C′) meets F ∖ 0 at a point of C′ that is
+> not a multiple of a real vector.
 
-*Proof.* Otherwise A = ∅, and Lemma H with m = 0 is a contradiction. ∎
+*Proof.* Otherwise A = ∅. If C′ is not real, Lemma H with m = 0 is a contradiction. If C′ is real,
+so is the argument of Corollary H₃ below, which uses only that π(A) is finite. ∎
 
 * This is the case n = 4, e = 2 of the question left open after Corollary W′ (ROADMAP §4.4).
   There the maximum principle fails at the real points. Here they contribute boundary loops,
@@ -3192,10 +3201,10 @@ fibre class f, as in `RI_DIM2.md` §2.
 
 > **Theorem H (n = 4) [P].** Let n = 4 and W free. Use the fan structure of Trop(W), refined by
 > the resolution rays of Lemma NS if W is not schön. Let C′ be a component of C along which C is
-> generically reduced, and suppose C′ satisfies (S) for F := −Trop(W), equivalently for Trop(W)
-> (−ξ_Y is also a real lift). Then X × W has infinitely many exponential points, by Theorem E_m
-> at an isolated contact in the relative interior of a maximal cone or by Lemma W₈ at a ray
-> contact, unless C′ lies in a real hyperplane H ⊗ ℂ. Corollary H′ treats that case.
+> generically reduced, not real, and suppose C′ satisfies (S) for F := −Trop(W), equivalently
+> for Trop(W) (−ξ_Y is also a real lift). Then X × W has infinitely many exponential points, by
+> Theorem E_m at an isolated contact in the relative interior of a maximal cone or by Lemma W₈ at
+> a ray contact, unless C′ lies in a real hyperplane H ⊗ ℂ. Corollary H′ treats that case.
 
 *Proof.* Suppose C′ lies in no real hyperplane and neither theorem applies. Call a ruling of C′
 *special* if it is singular on C′, lies on another component of C, or C is not reduced along it.
@@ -3245,7 +3254,8 @@ There are finitely many.
      in A but not in S_{z_k}, since F̂(S_{z_k}) = S(P_k).
    * So A ∖ S_{z_k} accumulates at S_{z_k}, against step 3. ∎
 
-> **Corollary H′ (the real hyperplane case) [P].** In Theorem H suppose C′ ⊆ H ⊗ ℂ with H real,
+> **Corollary H′ (the real hyperplane case) [P].** In Theorem H, or in Corollary H₃ below,
+> suppose C′ ⊆ H ⊗ ℂ with H real,
 > and that no maximal cone of Trop(W) lies in H. Then some ray of H carries an arc of contacts,
 > or a maximal cone crossing H carries an isolated contact off the special rulings. So X × W has
 > infinitely many exponential points (Theorem E_m, Lemma W₈ or Theorem LS_W) unless H = q^⊥ is
@@ -3256,52 +3266,33 @@ There are finitely many.
 maximal cones cross H.
 * **Crossing cones.** A non-real contact at a maximal cone σ crossing H is isolated. A ruling in
   span_ℂ σ would have its real span in Re(C′) ∩ span σ, a line. A real hyperplane H′ through
-  span_ℂ σ would make C′ ⊆ H ∩ H′ a real plane, which fails (S). A non-real one puts the
-  contacts on rulings in span_ℂ σ by Lemma W₇(a), which is the first case. So Theorem E_m
-  applies at a contact off the special rulings, and the others are finitely many.
+  span_ℂ σ would make C′ the real plane H ∩ H′, whose real locus is a dividing odd branch, which
+  both settings exclude. A non-real one puts the contacts on rulings in span_ℂ σ by Lemma W₇(a),
+  which is the first case. So Theorem E_m applies at a contact off the special rulings, and the
+  others are finitely many.
 * **Rays.** If the contacts over a ray ℝ₊v₀ ⊆ H are infinitely many, they contain an arc. On it
   R(ζ) = ℝφ, with φ the conormal of H, away from finitely many points. Otherwise v₀ would lie in
   every tangent plane, C′ would be a plane through v₀, and its contacts on v₀ would be real.
   * Lemma W₈ applies there with n₀ = φ. Its (i) fails, since no cone at v₀ lies in H.
   * Its (ii) needs H = q^⊥ rational and e^{−c′} omitted on Γ_ρ. Along an arc this forces c′ to
     be constant, as in §2h. Then Theorem LS_W applies unless (ν_W) fails.
-* **Some ray carries an arc.** Otherwise A is finite, by the first two bullets, and Lemma H with
-  m = 0 is contradicted. ∎
+* **Some ray carries an arc.** Otherwise A is finite, by the first two bullets. Then Lemma H with
+  m = 0, or for C′ real the argument of Corollary H₃, is contradicted. ∎
 
 * If a maximal cone lies in H, the real hyperplane case of §2h applies at each ray of H with a
   neighbour off H whose contacts form an arc. The exception (ii) of §2h, and the example of
   Theorem LS_W, have maximal cones inside H.
-
-> **Corollary H₁ (one odd real branch) [P].** Let n, W and C′ be as in Theorem H, except that
-> C′ is real, of degree δ₁ ≥ 2, and (S) holds at every component of Ẑ_ℝ but one circle O, which
-> is odd. Suppose ±ξ ∉ Trop(W) for every real direction ξ on O, and that the real tangent plane
-> T := T_{ξ*}C′_ℝ at some smooth point ξ* of O meets Trop(W) only in 0. Then the conclusion of
-> Theorem H holds.
-
-*Proof.* Suppose C′ is bad and lies in no real hyperplane. Steps 1–3 of Theorem H do not use
-(S), so A is a compact finite graph as there. Run steps 2–5 of Lemma H with one change at O.
-* **The section at O.** Take a coordinate z = s + iτ on a thin annulus Y′ ⊇ O = {τ = 0}, with s
-  mod 2π and s = 0 at ξ*. Let ζ be the holomorphic extension of a real local lift along O. O is
-  odd, so ζ(z + 2π) = −ζ(z), and ζ_O(z) := e^{i(z−π)/2}ζ(z) is a nowhere-zero section over Y′.
-  F̂∘ζ̂_O is defined on Y′ except at s = 0, where ζ_O is purely imaginary.
-* **Its term.** Near s = 0, Re ζ_O(u) = (Re u/2)ξ* + (Im u)ξ′ + O(|u|²), with ξ′ the derivative
-  of the real lift. So a small circle around s = 0 maps onto S(T), once. Elsewhere on Y′ the image
-  lies near ±ξ(O) and near S(T), which miss Γ. So the term of O is ±lk(S(T), c_P).
-* **The fibre terms vanish.** A non-zero term at a fibre S_{z_k} ⊆ A makes F̂ locally onto along
-  it (step 6 of Lemma H), which step 4 of Theorem H excludes.
-
-So ±δ₁ deg_P(F) = ±lk(S(T), c_P) for every P = P_{z₀} with S_{z₀} ∩ A = ∅ and z₀ ∉ Ẑ_ℝ. Let z₀
-tend to the point s = 0 of O. Then P_{z₀} → T, both sides are continuous in P near T, and by
-Lemma L lk(S(T), c_T) = ±deg_T(F) ≠ 0. So δ₁ = 1, a contradiction. ∎
 
 > **Corollary H₂ (one real point in Trop(W) both ways) [P].** Let n, W and C′ be as in Theorem H,
 > except that (S) fails at exactly one component of Ẑ_ℝ: a point z_* over a real direction ξ with
 > ξ, −ξ ∈ Trop(W). Suppose that some limit plane P_∞ of P_z, as z → z_*, satisfies
 > span σ ∩ P_∞ = 0 for some maximal cone σ of Trop(W). Then the conclusion of Theorem H holds.
 
-*Proof.* Suppose C′ is bad and lies in no real hyperplane. As in the proof of Corollary H₁, A is
-a compact finite graph off the real fibres, the fibre terms vanish, and so do the terms of the
-components of Ẑ_ℝ other than z_*.
+*Proof.* Suppose C′ is bad and lies in no real hyperplane. By steps 1–3 of Theorem H, which do
+not use (S), A is a compact finite graph off the real fibres, with finite projection. Run steps
+2–5 of Lemma H. A non-zero term at a fibre S_{z_k} ⊆ A would make F̂ locally onto along it (step 6
+of Lemma H), which step 4 of Theorem H excludes. The terms of the components of Ẑ_ℝ other than
+z_* vanish by (S).
 * **The term of z_*.** Take a small disc D ∋ z_* and a holomorphic lift ζ_* over it with
   ζ_*(z_*) = ξ. Then F̂ζ̂_*(D) is a small disc around ξ, meeting Γ only at ξ, since its other
   points are non-real points near the real fibre, off A. So the term of z_* is the local
@@ -3322,8 +3313,55 @@ components of Ẑ_ℝ other than z_*.
   the exception "every cone meets the real tangent plane" of §§2a–2b, and here it is needed only
   at a point with ±ξ ∈ Trop(W).
 
-* **What it changes.** Theorem H applies to every component for which (S) holds. For components
-  without real points, (S) holds trivially.
+**Real components.** If C′ is real, conjugation c: Ẑ → Ẑ maps A to itself, and it reverses the
+great circles: for ζ ∈ ν(z), F̂(e^{iθ}ζ̄/|ζ|) = Re(e^{−iθ}ζ)/|Re(e^{−iθ}ζ)|. So F̂ maps S_{c(z)}
+onto S(P_z) with the orientation opposite to that of F̂(S_z).
+
+> **Corollary H₃ (non-dividing real components) [P].** Let n = 4 and W free, and let C′ be a real
+> component of C along which C is generically reduced, and which is not dividing. Then X × W has
+> infinitely many exponential points, by Theorem E_m or Lemma W₈, unless C′ lies in a real
+> hyperplane, and then Corollary H′ applies. No condition on the real points is needed.
+
+*Proof.* Suppose C′ is bad and lies in no real hyperplane. Steps 1–3 of Theorem H use neither (S)
+nor non-reality, so A is a compact finite graph off the real fibres, with finite projection π(A).
+Take z ∉ Ẑ_ℝ ∪ π(A).
+* Ẑ ∖ (Ẑ_ℝ ∪ π(A)) is connected, since C′ is not dividing, and conjugation preserves it. So a
+  path there joins z to c(z). The fibres over the path miss A, so S_z and S_{c(z)}, with their
+  complex orientations, are homologous in Ŝ* ∖ A.
+* F̂ maps Ŝ* ∖ A into S³ ∖ Γ, and S_{c(z)} onto S(P_z) reversed. So 2[S(P_z)] = 0 in
+  H₁(S³ ∖ Γ; ℤ), which is free by Alexander duality, Γ being a finite graph. So [S(P_z)] = 0.
+* But P_z ∩ F = 0, since S_z misses A, so lk(S(P_z), c_{P_z}) = ±deg_{P_z}(F) ≠ 0 by step 1 of
+  Lemma H. ∎
+
+> **Corollary H₄ (dividing real components with small branches) [P].** Let C′ be as in Corollary
+> H₃ but dividing. Suppose every real branch is even and has a lift that misses −Trop(W) and is
+> null-homologous in S³ ∖ Γ (for instance one inside a ball that misses Γ), and every isolated
+> real point satisfies (S). Then the conclusion of Corollary H₃ holds.
+
+*Proof.* Suppose C′ is bad and lies in no real hyperplane, with A as in Corollary H₃.
+* **Two classes.** Ẑ⁺ minus finitely many points is connected, so the fibres over it, off π(A)
+  and the isolated real points, give one class x = [S(P_z)] in H₁(S³ ∖ Γ). Those over Ẑ⁻ give −x,
+  by the reversal above. And x ≠ 0, as in Corollary H₃.
+* **The half relation.** Run steps 2–5 of Lemma H over Ẑ⁺ alone. Remove collars of the real
+  branches, discs around the points of Ẑ⁺ over isolated real points, and the discs B_k in Ẑ⁺.
+  Use the real lifts ξ_Y on the collars, and on Ẑ⁻ the conjugates of the sections on Ẑ⁺.
+  * Conjugation reverses the orientation of Ẑ and conjugates the transition functions g, so the
+    winding numbers on the two halves agree. They add up to δ₁, so each half carries δ₁/2.
+  * The boundary circle of a collar on the side of Ẑ⁺ maps near the lift ξ̂_Y of its branch, and
+    the half-collar between them maps into a thin annulus that misses Γ.
+  * So (δ₁/2)x = Σ_Y ±[ξ̂_Y] + (terms of the isolated real points) + (terms of the S_{z_k}).
+* **Conclusion.** The [ξ̂_Y] vanish by hypothesis, the isolated real points by (S), and the
+  fibre terms as in Corollary H₂. So x = 0, a contradiction. ∎
+
+* *Correction.* The first version of this section stated Lemma H and Theorem H for real
+  components too, with a Corollary H₁ allowing one odd real branch. Both used the relation of
+  step 3 of Lemma H with a single fibre class, which needs Ẑ ∖ Ẑ_ℝ connected. For a dividing
+  real component, a twisted cubic for instance, the relation splits into one relation per half,
+  and the fibre classes of the two halves are opposite. So Corollary H₁ is withdrawn. The
+  non-dividing case is Corollary H₃, and the dividing case with small branches is Corollary H₄.
+
+* **What it changes.** For components without real points, (S) holds trivially and Ẑ ∖ Ẑ_ℝ = Ẑ
+  is connected.
   * *No real points (type (N)).* Bad only in the real hyperplane case of Corollary H′. The
     degenerate ray contacts of Corollary W₆′, and the touching left by Proposition W₆, are no
     obstruction. Either the contacts over one ray form an arc, where Lemma W₈ applies, or the
@@ -3333,26 +3371,27 @@ components of Ẑ_ℝ other than z_*.
     point ξ has ξ and −ξ both in Trop(W); with one such point, only if every maximal cone meets
     every limit plane there (Corollary H₂). Elsewhere the local lemmas of §§2a–2b are still the
     source of charts with density, but existence no longer depends on them.
-  * *Real components.* Under (S), that is, when every real branch is even or an isolated point
-    and has a real lift off Trop(W), the same holds. This covers a real component whose real
-    points form a small oval near a direction ξ₀ with ξ₀ ∉ Trop(W) or −ξ₀ ∉ Trop(W), which Lemma
-    E₂χ did not reach. Corollary H₁ adds one odd real branch. No Gallinaro theorem is used.
+  * *Real components.* A non-dividing one is bad only in the real hyperplane case, whatever its
+    real points (Corollary H₃). A dividing one is good if its real branches are even, with lifts
+    off Trop(W) that are null-homologous in S³ ∖ Γ, and its isolated real points satisfy (S)
+    (Corollary H₄). This covers a real component whose real points form a small oval near a
+    direction ξ₀ with ξ₀ ∉ Trop(W) or −ξ₀ ∉ Trop(W), which Lemma E₂χ did not reach. No Gallinaro
+    theorem is used.
 * **What is left** (for existence, at generically reduced components, n = 4):
   * the real hyperplane case: H = q^⊥ rational with the omitted values of Corollary H′ and (ν_W)
-    failing, or a maximal cone of Trop(W) inside H;
+    failing, or a maximal cone of Trop(W) inside H, or C′ real and dividing (§2h then);
   * (S) failing at a non-real component: two or more real points ξ with ±ξ ∈ Trop(W), or one at
     which every maximal cone of Trop(W) meets every limit plane of P_z (Corollary H₂);
-  * (S) failing at a real component, beyond Corollary H₁. Either two or more components of Ẑ_ℝ
-    fail (S): odd real branches, even ones with both lifts meeting Trop(W), or isolated real
-    points with ±ξ ∈ Trop(W). Or one odd branch has a real direction in ±Trop(W), or all its real
-    tangent planes meet Trop(W) (and none crosses a maximal cone transversally, Lemma E₂χ). Or
-    C′ is a real plane.
-  * Even there, steps 1–4 of Theorem H still apply to a bad component, so step 5 of Lemma H reads
-    ±δ₁ deg_P(F) = Σ_Y (term of Y), over the components Y of Ẑ_ℝ that fail (S), for every
-    P = P_{z₀} off the contacts. For an odd real branch the term is ±lk(S(T_ξC′_ℝ), c_P), as in
-    the proof of Corollary H₁. At a real direction ξ that lies in F, a term is a combination of
-    the det(σ, P) over the cones containing ξ, so it vanishes on the limit planes at ξ, as in the
-    proof of Corollary H₂.
+  * dividing real components outside Corollary H₄: an odd real branch (as every real component
+    of odd degree has, a real plane or a twisted cubic for instance), an even branch whose lifts
+    meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W). And none of the
+    real-type charts, of Lemma E₂χ, or of a real branch of multiplicity ≥ 2.
+  * Even there, steps 1–4 of Theorem H still apply to a bad component. For C′ not real, step 5
+    of Lemma H reads ±δ₁ deg_P(F) = Σ_Y (term of Y), over the components Y of Ẑ_ℝ that fail (S),
+    for every P = P_{z₀} off the contacts. At a real direction ξ that lies in F a term is a
+    combination of the det(σ, P) over the cones containing ξ, so it vanishes on the limit planes
+    at ξ, as in the proof of Corollary H₂. For C′ real and dividing, the half relation of
+    Corollary H₄ reads δ₊x = Σ (terms on the side of Ẑ⁺), with δ₊ + δ₋ = δ₁.
 * `num/hrel_check.py` (§5) checks step 2 of Theorem H on a component without real points whose
   projection from e₁ is a real conic cone. The contacts over e₁ form a closed loop, the 1-cycle
   that Lemma H requires; the real covector moves along it; and Corollary FK1 gives exponential

@@ -407,9 +407,11 @@ with C′ ∩ ℝⁿ = {0}, even when other components of C_X have real points.
   (`CURVE_FIBRES.md`, Corollary E_V′, from Lemma D(b)). For e ≥ 2 the analogue for components
   whose real locus is small but non-empty is open, because the maximum principle in the proof of
   Theorem W fails at the real points, where Re ζ = 0. *Since then [P], n = 4, e = 2:* Corollary
-  H₀ (`combined/PRODUCTS_SURFACE.md` §2i) gives such contacts when every real branch of the
-  component has a real lift off the fan. In the Hopf argument the real points become boundary
-  loops of a punctured base, and these loops are null. The condition cannot be dropped.
+  H₀ (`combined/PRODUCTS_SURFACE.md` §2i) gives such contacts at a non-real component whose
+  real points have lifts off the fan, and at a real component whose real locus does not divide
+  its normalisation. In the Hopf argument the real points become boundary loops of a punctured
+  base, and these loops are null; at a real component conjugation reverses the great circles.
+  The condition cannot be dropped.
 
 **Two reductions.**
 * Re(AC) = A·Re(C) for real A.
@@ -1051,35 +1053,45 @@ them.*
        finds contacts exactly at those eight. Crossings are not forced: a small oval has none.
    * *Since then [P]: the global argument* (`PRODUCTS_SURFACE.md` §2i, `num/hrel_check.py`).
      * Lemma H: run the torsion argument of Proposition W₆ in the circle bundle Ŝ of C′ with the
-       contact set A removed, and with discs or annuli around the real points of ℙ(C′) removed
-       from the base. Then δ₁f is the sum of the boundary loops at the real points and the
-       meridians of the fibres contained in A, and Alexander duality controls the rest of A.
+       contact set A removed, and with discs around the real points of ℙ(C′) removed from the
+       base, which stays connected when C′ is not real. Then δ₁f is the sum of the boundary
+       loops at the real points and the meridians of the fibres contained in A, and Alexander
+       duality controls the rest of A.
      * If every real branch has a real lift off Trop(W) (condition (S)), the boundary loops are
        null in S³ ∖ Γ. Then A must carry a 1-cycle, and a fibre contained in A must have non-zero
        local degree, against the linking with the tropical cycle.
-     * Theorem H: so a generically reduced component satisfying (S) gives exponential points, by
-       Theorem E_m or Lemma W₈ and without Gallinaro, unless it lies in a real hyperplane. An
+     * Theorem H: so a generically reduced non-real component satisfying (S) gives exponential
+       points, by Theorem E_m or Lemma W₈ and without Gallinaro, unless it lies in a real
+       hyperplane. An
        infinite contact set over one ray makes the projection from that ray real, and its
        generic contacts are walls. Otherwise A is a finite graph whose cycles are fibres over
        planar rulings, which the local degree excludes.
      * Corollary H′: in a real hyperplane containing no maximal cone of Trop(W), only the rational
-       case with omitted values and (ν_W) failing is left. Corollary H₀: under (S), Re(C′) meets
-       −Trop(W) at a non-real point, the n = 4 case of the question left open in §4.4. Corollary
-       H₁: one odd real branch is allowed, since letting the test plane tend to a real tangent
-       plane forces δ₁ = 1. Corollary H₂: so is one real point ξ with ±ξ ∈ Trop(W), since its
+       case with omitted values and (ν_W) failing is left. Corollary H₀: under the same
+       conditions Re(C′) meets −Trop(W) at a non-real point, the n = 4 case of the question left
+       open in §4.4. Corollary H₂: one real point ξ with ±ξ ∈ Trop(W) is allowed, since its
        boundary term vanishes on the limit planes at ξ, unless every maximal cone meets all of
        them.
+     * Real components (Corollaries H₃, H₄). Conjugation maps a fibre onto the same great circle
+       reversed. If the real locus does not divide the normalisation, a path off the contacts
+       joins a fibre to its conjugate, so 2[S(P)] = 0 in the free group H₁(S³ ∖ Γ). So a
+       non-dividing real component is good unless it lies in a real hyperplane, with no
+       condition on its real points. A dividing one is good if its real branches are even with
+       lifts off Trop(W) that are null-homologous in S³ ∖ Γ (small ovals, for instance), by the
+       relation on one half. *Correction:* a Corollary H₁ for one odd real branch, in the first
+       version, used the single relation of Lemma H, which fails for a dividing real locus (a
+       twisted cubic, for instance). It is withdrawn.
      * The degenerate ray contacts and the non-removable touchings of type (N) are no longer
        obstructions, and nor, for existence, are the local degeneracies at real points ξ with
        ξ ∉ Trop(W) or −ξ ∉ Trop(W).
    * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"): a generically reduced
-     component is bad only if it lies in a real hyperplane, or fails (S). In the first case,
+     component is bad only if it lies in a real hyperplane, or is not real and fails (S), or is
+     real and dividing. In the first case,
      without a maximal cone of Trop(W) inside the hyperplane, it is the rational hyperplane case
      with omitted values and (ν_W) failing. In the second, some real point ξ has ±ξ ∈ Trop(W)
      (with one such point, only if every maximal cone meets every limit plane there, Corollary
-     H₂), or the component is real with an odd real branch beyond Corollary H₁ or an even one
-     with both lifts meeting Trop(W). There the local lemmas of §§2a–2b and the real-type rows
-     are still the tools.
+     H₂), or the component is real and dividing, outside Corollary H₄. There the local lemmas of
+     §§2a–2b and the real-type rows are still the tools.
    * *Left for n = 4* (after Theorem H; the earlier lists are in the git history). Call a real
      branch of ℙ(C′) even if it lifts to a closed curve in S³, and say that C′ satisfies (S) if
      every real branch is even and has a lift that misses Trop(W). Components without real points
@@ -1093,20 +1105,21 @@ them.*
         points the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone
         of the sign condition containing ξ₀ in its span; a real tangent plane met by every cone;
         or flat stars in span(ξ₀, v_ρ) or with j_b = j₀.
-     3. *Real components failing (S).* Two or more real branches failing (S), or one odd branch
-        with a real direction in ±Trop(W) or with all its real tangent planes meeting Trop(W),
-        or an even branch with both lifts meeting Trop(W), or a real plane. And none of the
-        real-type charts: items 3, 4 and 7 of `ASSEMBLY_E2.md` §3, Lemma E₂χ, a non-degenerate
-        non-real contact, a real branch of multiplicity ≥ 2.
+     3. *Dividing real components outside Corollary H₄.* An odd real branch (every real
+        component of odd degree has one, a real plane or a twisted cubic for instance), an even
+        branch whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W).
+        And none of the real-type charts: items 3, 4 and 7 of `ASSEMBLY_E2.md` §3, Lemma E₂χ, a
+        non-degenerate non-real contact, a real branch of multiplicity ≥ 2.
      4. *(M):* weight 0 and the curvilinear items.
      5. *D2:* the degenerate cases of Proposition D2₀⁺, non-affine c̃ without a root, vertical
         boundary curves, hyperplane fibres in case B.
    * *Tools to try.*
-     * In cases 2 and 3, steps 1–4 of Theorem H still apply. So the boundary loops of the real
-       branches that fail (S) carry all the linking of Lemma H: ±δ₁ deg_P = Σ (their terms) for
-       every plane P_{z₀} off the contacts. For an odd branch the term is the linking of a real
-       tangent circle, and letting P_{z₀} tend to the real tangent planes gives one linear
-       relation per branch. Comparing them, as in Corollary H₁, is the next test.
+     * In cases 2 and 3, steps 1–3 of Theorem H still apply, and so does the relation of Lemma
+       H, on all of the base in case 2 and on each half in case 3. So the boundary terms of the
+       parts of the real locus that fail (S) carry all the linking. In case 3 the half relation
+       reads δ₊x = Σ (terms on one side), with x the class of the fibres over that half. Letting
+       the test plane tend to the real tangent planes, as in Corollary H₂, gives one linear
+       relation per branch. Comparing them is the next test.
      * In case 1, a chart that uses the next-order data at the coincidence curve beyond (ν_W),
        or a version of Lemma H inside the hyperplane, where F̂ maps onto a 2-sphere.
 2. **The rigid items, by one reduction lemma.** State the common form of Lemmas EF, D2, D2₀ and
@@ -1116,8 +1129,9 @@ them.*
    induction on n.
    * Items: the two-scale core for n ≥ 5 (`ASSEMBLY_E2.md` §3, item 7); constant boundary data,
      that is, the chains of coincidence cosets of Lemma HD (item 3; for n = 4 only under (q-deg),
-     by Lemma E₂ρ, and for existence only at components failing (S) or in a real hyperplane, by
-     Theorem H); and rigid coincidences at KS₂ points (item 6).
+     by Lemma E₂ρ, and for existence only at non-real components failing (S), dividing real
+     components or in a real hyperplane, by Theorem H); and rigid coincidences at KS₂ points
+     (item 6).
    * *Done [P]:* ~~(ν⁺) failing (item 3)~~. Lemma NC (`PRODUCTS_SURFACE.md` §4a): on the
      coincidence branch q·y is constant at u = 0, so an identity to all orders puts a family of
      points of X of dimension n − 2 (or 2, for n = 4) into a rational hyperplane.
@@ -1157,14 +1171,15 @@ them.*
 it exhibits the degenerate configuration that a counterexample would have to realise. The
 simplifications above concern the imaginary regime; the real-part items of the list (degenerate
 contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
-* *Where it stands.* By Theorem H the test is now global on each component, and only two kinds
-  of component are left, both closed conditions (step 1 above, "Left for n = 4"):
+* *Where it stands.* By Theorem H and its corollaries the test is now global on each component,
+  and only two kinds of component are left, both closed conditions (step 1 above, "Left for
+  n = 4"):
   * components in a real hyperplane, which for n = 4 are the real-part form of an omitted
     rank-one rational coincidence (Corollary H′), with the chart of Theorem LS_W failing (ν_W);
-  * components whose real points meet Trop(W): a real point ξ with ±ξ ∈ Trop(W), or a real
-    component with real branches that have no lift off Trop(W). There the local lemmas and the
+  * non-real components with a real point ξ having ±ξ ∈ Trop(W), and dividing real components
+    whose real branches are odd, meet Trop(W) or link Γ. There the local lemmas and the
     real-type rows are still the tools, and Lemma H adds a linear relation between the linking
-    numbers of their boundary loops.
+    numbers of their boundary loops. Non-dividing real components are good (Corollary H₃).
   * Type (N), the strong form of RI for one component (§4.2), is settled for n = 4 except in the
     real hyperplane case.
 
@@ -1197,8 +1212,9 @@ Lemma G_N on route B and chart completeness on route A.
   * a product with a free surface can be such a V only if every component of C_X is bad in the
     sense of Theorem M2_P, through the items of `ASSEMBLY_E2.md` §3. One bad component is not
     enough: some bad components carry no exponential points even when V has many (Lemma D2₀,
-    Example HD). For n = 4 a generically reduced bad component lies in a real hyperplane, or
-    has real points meeting Trop(W) as in (S) failing (Theorem H).
+    Example HD). For n = 4 a generically reduced bad component lies in a real hyperplane, is not
+    real with a real point ξ having ±ξ ∈ Trop(W), or is real and dividing (Theorem H and its
+    corollaries).
 
 ## 8. Route B: no escape (WACP)
 
