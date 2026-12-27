@@ -15,7 +15,8 @@ Checks:
      The points are still covered, two preimages each, but at the larger distance eps^(1/3):
      the cubic term along the null directions of Re(c l(b)^2) decides.
   4. Control, a fold (dim R = 1): the directions u with n.u < 0 (about half) have no solution
-     near zeta0, the others two.
+     near zeta0, the others two.  Directions in the tangent hyperplane n^perp are all reached:
+     the fold image contains its tangent hyperplane (Lemma F of RI_DIM2.md, Lemma W6(iv)).
   5. W = C1 x C2 (two lines): the three maximal cones at the ray e1 get contacts near zeta0,
      simple roots with Re omega in the open negative orthant; exponential points at one of them.
 """
@@ -290,6 +291,23 @@ for eps in [mpf(10) ** -4, mpf(10) ** -6]:
         nstr(eps, 2), counts, signs))
     assert counts.get(0, 0) >= 60 and (signs.get((True, True), 0) == 0 or
                                         signs.get((True, False), 0) == 0)
+print("  directions in the tangent hyperplane n^perp of the fold (Lemma F: the image contains it)")
+nn = sqrt(dot(nvec, nvec))
+for eps in [mpf(10) ** -4, mpf(10) ** -6]:
+    counts = {}
+    ru = random.Random(33)
+    for _ in range(60):
+        u = unit(ru)
+        pr = dot(u, nvec) / nn ** 2
+        u = [u[k] - pr * nvec[k] for k in range(4)]
+        nu = sqrt(dot(u, u))
+        u = [x / nu for x in u]
+        y = [base[k] + eps * u[k] for k in range(4)]
+        ex = [[theta0[k] + s * sqrt(eps) * u0[k] for k in range(4)] for s in (-8, -3, -1, 1, 3, 8)]
+        sols = preimages(Ff, dFf, None, y, sqrt(eps), 40 * sqrt(eps), tries=6, extra=ex)
+        counts[len(sols)] = counts.get(len(sols), 0) + 1
+    print("  eps = %s, u in n^perp: solutions -> directions: %s" % (nstr(eps, 2), counts))
+    assert counts.get(0, 0) == 0
 print("=" * 100)
 print("5. Contacts at the three cones next to the ray e1, and exponential points")
 RAYS2 = {"e3": [0, 0, 1, 0], "e4": [0, 0, 0, 1], "-e3-e4": [0, 0, -1, -1]}
@@ -370,4 +388,5 @@ print("=" * 100)
 print("A real tangent plane at a non-real contact is not an obstruction when c is not real: Re(C)")
 print("covers a neighbourhood of Re zeta0 (two preimages, as for z -> z^2), so every cone at the")
 print("ray gets isolated contacts.  When c is real the cubic term takes over, at the scale")
-print("eps^(1/3).  At a fold, by contrast, half the directions are missed.")
+print("eps^(1/3).  At a fold half the directions are missed, but not those of the tangent")
+print("hyperplane, so a star tangent to the fold still gets contacts.")
