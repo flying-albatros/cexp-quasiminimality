@@ -500,10 +500,11 @@ otherwise it is of type (M), item 6.
   * One branch at a real point, with a real tangent plane T and generic Puiseux terms, then puts
     C′ in a non-real hyperplane H with H ∩ ℝ⁴ = Re T (Lemma HT, Corollary HF₁, Theorem HQ).
   * Then the first normal Puiseux term of that branch is not a multiple of a real vector. Seen
-    from Re T, such a branch meets a balanced slice of Trop(W) parallel to Re T, and Theorem E_m
-    applies (Proposition HQ₂). So a bad C′ has no such branch: at every real point every branch
-    is degenerate in the sense of Lemma HT and has a real first normal direction (Corollary
-    HQ₃).
+    from Re T, the planes of the nearby rulings then meet a balanced slice of Trop(W) parallel
+    to Re T in a contact, and Theorem E_m applies (Proposition HQ₂). So a bad C′ has no such
+    branch: at every real point every branch is degenerate in the sense of Lemma HT, has a real
+    first normal direction, and at leading order its second normal coordinate is a real power
+    of the first (Corollary HQ₃).
   * At most two rational planes occur as such Re T or as the D2 planes of items 2 and 5, over
     all components, unless W is invariant under a one-dimensional torus (Lemma FP,
     Corollary FP₁).

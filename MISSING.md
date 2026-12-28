@@ -131,12 +131,16 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
    * Real points that are singular on C (cusps, crossings with other components) are only
      partly covered (Lemmas E₂′, TC, E₂β).
    * **Globally** (`combined/GLOBAL_N4.md` §2, Corollary HQ₃): at every real point, every branch
-     (of multiplicity m) has its first non-zero normal Puiseux term a complex multiple of a real
-     vector of the normal plane, and its terms of orders m + 1, …, 2m + 1 on one line of the
-     normal plane. A branch whose first normal term is not of this form gives points, through
-     the balanced slices of Trop(W) parallel to its tangent plane (Proposition HQ₂). A branch
-     with generic terms would put C′ in a non-real hyperplane, where every first normal term is
-     of that form (Theorem HQ(e)). So the hyperplane configuration of Theorem HQ does not occur.
+     (of multiplicity m) has its first non-zero normal Puiseux term a complex multiple cn of a
+     real vector n of the normal plane, and its terms of orders m + 1, …, 2m + 1 on one line of
+     the normal plane. At leading order, the normal coordinate transverse to n is a real
+     multiple of a power of the one along n. A branch without these properties gives points,
+     through the balanced slices of Trop(W) parallel to its tangent plane (Proposition HQ₂). A
+     branch with generic terms would put C′ in a non-real hyperplane, whose normal terms are not
+     of this form (Theorem HQ(e)). So the hyperplane configuration of Theorem HQ does not occur.
+     What is left is the branches that are degenerate at leading order in this sense. Pushed to
+     all orders, the same argument would leave only normal Puiseux series on the
+     complexification of a real curve in the normal plane (next steps in §5).
 
      In particular every point of Corollary H₅⁺(c) is generic, so a component with one has the
      second kind. By Corollary FP₁, the rational planes E (s = 2) and the rational planes of

@@ -10,10 +10,12 @@ and §1 says where each one breaks.
   a real bivector M ≠ 0 whose Hermitian form has one sign on C′ (Proposition HF). With
   holomorphy, a bad component with one generic real point lies in a non-real hyperplane through
   its tangent plane there (Corollary HF₁, Lemma HT, Theorem HQ). Then its first normal Puiseux
-  term is not real. The far field closes this: a real branch whose first normal term is not a
-  multiple of a real vector meets a balanced slice of Trop(W) parallel to its tangent plane, and
-  gives points (Proposition HQ₂). So a bad component has no generic real point, and all its real
-  branches have a real first normal direction (Corollary HQ₃).
+  term is not real. The far field closes this. The slices of Trop(W) parallel to the tangent
+  plane E of a real branch are balanced graphs, and the planes of the nearby rulings are graphs
+  over E. A sign change of their tilt along an arc gives a contact unless the normal Puiseux
+  data are degenerate (Proposition HQ₂). So a bad component has no generic real point, all its
+  real branches have a real first normal direction, and at leading order the second normal
+  coordinate is a real power of the first (Corollary HQ₃).
 * §3 (approach E). Lemma FP: a free surface is fibred by curves in cosets of at most two rational
   2-dimensional subtori, unless it is invariant under a one-dimensional one.
 * §4. Theorem KD: on a rigid rational plane with (E) (item 1), the degree of χ gives deg χ
@@ -28,8 +30,8 @@ and §1 says where each one breaks.
   it is the analogue of Gallinaro's Lemma 7.9, and it is false without reducedness. Then item 3
   after §2, and the next steps.
 * §6, numerics: `num/hf_check.py` checks Lemmas TB and HT and Corollary HF₁,
-  `num/kd_check.py` checks Theorem KD and Proposition KD₂, and `num/hq2_check.py` the sign
-  lemma and the far-field equations of Proposition HQ₂.
+  `num/kd_check.py` checks Theorem KD and Proposition KD₂, and `num/hq2_check.py` the
+  far-field equations of Proposition HQ₂.
 
 **The target.** Let X ⊆ ℂ⁴ be an irreducible surface and W ⊆ (ℂ^×)⁴ a free irreducible surface,
 with X × W free and rotund. The target is that X × W has infinitely many exponential points. By
@@ -424,108 +426,127 @@ it is over U′ and over U″ by the hypotheses on ℓ. So x′ = [F̂(S_ℓ)] =
 
 **The far field at a real point.** Theorem HQ uses the circle bundle globally. Its conclusion (e)
 is local: the normal Puiseux terms of a real branch are not real. Seen from the tangent plane E,
-such a branch sweeps out, near E, every direction off the line of its real point. So the slices
-of Trop(W) parallel to E, which are balanced graphs, produce a contact.
+the real planes Re(ℂζ) of the rulings near the real point are graphs over E that tilt in many
+directions. The slices of Trop(W) parallel to E are balanced graphs, and a sign change of the
+tilt along a suitable arc produces a contact.
 
-> **Proposition HQ₂ (a non-real leading normal term gives points) [P].** Let n = 4, W free and
-> not invariant under a one-dimensional subtorus. Let C′ be a component of C along which C is
-> generically reduced, not real and in no real hyperplane. Let ξ be a real point of C′ and take a
-> branch of C′ at ξ with a real tangent plane T, in the form of Lemma HT:
-> ζ(τ) = ξ + τ^m p + γ(τ), γ(τ) = Σ_{j>m} τ^j g_j valued in N ⊗ ℂ, N := (Re T)^⊥. Let k be the
-> least j with g_j ≠ 0. If Re g_k and Im g_k are linearly independent, then X × W has infinitely
-> many exponential points, by Theorem E_m (step 1 of Theorem H) or by Corollary H₂.
+> **Proposition HQ₂ (contacts from the slices parallel to a real tangent plane) [P].** Let
+> n = 4, W free and not invariant under a one-dimensional subtorus. Let C′ be a component of C
+> along which C is generically reduced, not real and in no real hyperplane. Let ξ be a real point
+> of C′ and take a branch of C′ at ξ with a real tangent plane T, in the form of Lemma HT:
+> ζ(τ) = ξ + τ^m p + γ(τ), γ(τ) = Σ_{j>m} τ^j g_j valued in N ⊗ ℂ, with E := Re T = span(ξ, p)
+> and N := E^⊥. Let k be the least j with g_j ≠ 0. Suppose that span σ ∩ E ≠ 0 for every
+> maximal cone σ of Trop(W) (otherwise Corollary H₂ gives points). For v ∈ N ∖ 0 put
+> T_v := {x ∈ E : (x, v) ∈ Trop(W)}, and write x = x_ξ ξ + x_p p for x ∈ E.
+> * (a) T_v is a finite graph, balanced at each vertex with positive weights. If it is not a
+>   union of lines parallel to ξ, it has unbounded edges u + ℝ₊r with r_p > 0 and with r_p < 0.
+>   The set V of such v is contained in no line of N.
+> * (b) Let v ∈ V, take a basis (v, w) of N and write γ = γ_v v + γ_w w. Let bτ^{k_w} and
+>   b_vτ^{k_v} be the leading terms of γ_w and γ_v (neither is ≡ 0). If some θ_* has
+>   Im(be^{ik_wθ_*}) = 0, sin mθ_* ≠ 0 and Im(b_ve^{ik_vθ_*}) ≠ 0, then X × W has infinitely
+>   many exponential points, by Theorem E_m (step 1 of Theorem H).
+> * (c) If Re g_k and Im g_k are linearly independent, (b) applies to every v ∈ V.
+> * (d) If g_k = cn with c ∈ ℂ and n ∈ N real, let λ be a linear form on N with kernel ℝn, and
+>   let c′τ^{k′} be the leading term of λ(γ). If some θ_* has Im(ce^{ikθ_*}) = 0, sin mθ_* ≠ 0
+>   and Im(c′e^{ik′θ_*}) ≠ 0, then (b) applies to every v ∈ V ∖ ℝn, and this set is not empty.
 
-*Proof.* Put E := Re T = span(ξ, p). There is such a k: otherwise the branch lies in T, so
-C′ = T, against the hypothesis.
-1. **Reduction.** If some maximal cone σ has span σ ∩ E = 0, Corollary H₂ at the branch (T is
-   real, and E is its tangent limit plane) gives the points. So suppose span σ ∩ E ≠ 0 for every
-   maximal cone σ, in the fan structure of Theorem H. Write ℝ⁴ = E ⊕ N and let π: ℝ⁴ → N be the
-   projection along E. Then π(σ) is 0, a ray or a line for every cone σ.
-2. **Slices.** For v ∈ N ∖ 0 let T_v := {x ∈ E : (x, v) ∈ Trop(W)}.
-   * Its pieces σ ∩ π⁻¹(v) are segments or half-lines with directions in span σ ∩ E. Their
-     endpoints are the points r ∩ π⁻¹(v) for rays r of Trop(W) off E. Two pieces meet at most
-     at such a point, since two cones meet in a face. So T_v is a finite graph.
-   * It is balanced with positive weights. At the vertex on a ray r, the edges are the pieces of
-     the cones σ′ ∋ r, with edge vectors d_{σ′} := n_{σ′/r} − μ_{σ′} r. Here n_{σ′/r} ∈ σ′ is a
-     lattice normal and μ_{σ′} is chosen with π(d_{σ′}) = 0, which is possible as π(σ′) is at
-     most a line through π(r) ≠ 0. Balancing of Trop(W) at r gives
-     Σ W_{σ′} n_{σ′/r} ∈ ℝr, so Σ W_{σ′} d_{σ′} ∈ ℝr ∩ E = 0.
-   * Some T_v is not empty, since Trop(W) ⊄ E (W is free).
-   * *A non-empty finite balanced graph G ⊆ ℝ² has an unbounded edge. If every unbounded edge is
-     parallel to a line ℓ, then G is a union of lines parallel to ℓ.* For the first claim take a
-     vertex maximising a generic linear form: balancing there needs an edge that does not
-     decrease the form, so an unbounded one. For the second take a linear form λ ≠ 0 vanishing
-     on ℓ and a vertex maximising λ. Balancing there makes λ vanish on every edge at the vertex.
-     So the vertices on the line {λ = max} carry only edges along it, and with them form a
-     balanced graph in a line, which is the whole line. Remove it and repeat.
-   * Suppose every unbounded edge of every T_v is parallel to ξ. Then every T_v is a union of
-     lines parallel to ξ, so every maximal cone σ ⊄ E has ξ ∈ span σ. By Lemma LIN, for a
-     hyperplane through E, W is invariant under a one-dimensional torus, against the hypothesis.
-   * So there are v ∈ N ∖ 0 and an unbounded edge u + ℝ₊r of T_v with r ∉ ℝξ. The half-line
-     {(u + tr, v)} does not pass through 0, so it meets each boundary ray of its cone σ at most
-     once. Hence (u + tr, v) ∈ relint σ for all t ≥ t₀, for one maximal cone σ.
-3. **The equations.** Write x = Xξ + Yp for x ∈ E. Then
-   Re(ωζ(τ)) = (Re ω)ξ + Re(ωτ^m)p + Re(ωγ(τ)), and we look for ω ∈ ℂ and small τ with
-   Re(ωζ(τ)) = (u + tr, v).
-   * Put G(τ) := τ^{−k}γ(τ) = g_k + O(τ). For g near g_k the map ℓ_g: ℂ → N, z ↦ Re(zg), is a
-     real-linear isomorphism, since Re g_k and Im g_k are independent. So for small τ ≠ 0 the
-     N-equation Re(ωγ(τ)) = v holds exactly for ω = τ^{−k}z(τ), z(τ) := ℓ_{G(τ)}⁻¹(v). Here z is
-     continuous, and z(τ) = z_v + O(|τ|) with z_v := ℓ_{g_k}⁻¹(v) ≠ 0.
-   * With s := 1/τ, a := k and b := k − m, so that a > b ≥ 1, the E-equations become
-     Φ(s) := (Re(z(1/s)s^a), Re(z(1/s)s^b)) = (X, Y). Here
-     Re(z(1/s)s^a) = Re(z_v s^a) + O(|s|^{a−1}), and the same with b.
-4. **The sign lemma.** *For each ε ∈ {±1} there is a unit σ_* with Re(z_vσ_*^a) = 0 and
-   εRe(z_vσ_*^b) > 0.* The zeros of θ ↦ Re(z_v e^{iaθ}) are θ_j = θ_0 + jπ/a, j ∈ ℤ, and
-   Re(z_v e^{ibθ_j}) = |z_v| cos(ψ + jbπ/a) for a fixed ψ. The angles jbπ/a mod 2π form the
-   multiples of gπ/a, g := gcd(b, 2a), so there are n := 2a/g of them, equally spaced. Since
-   g ≤ b < a, n ≥ 3, so the spacing is less than π, and both open half-circles on which the
-   cosine has one sign contain one of them.
-5. **Poincaré–Miranda.** Fix ε and σ_* as in step 4, with z_vσ_*^a = iκ, κ ∈ ℝ ∖ 0. Choose
-   θ₀ ∈ (0, π/2a) with εRe(z_vσ_*^b e^{ibθ}) ≥ β₀ > 0 for |θ| ≤ θ₀. For s = λσ_*e^{iθ},
-   Φ(s) = (−κλ^a sin aθ + O(λ^{a−1}), λ^b Re(z_vσ_*^be^{ibθ}) + O(λ^{b−1})), uniformly in θ.
-   Let (X*, Y*) satisfy εY* ≥ Y₀ and |X*| ≤ c₀|Y*|^{a/b}, with c₀ small and Y₀ large.
-   * On the rectangle λ₁ ≤ λ ≤ λ₂, |θ| ≤ θ₀, with λ₁ := (|Y*|/2|z_v|)^{1/b} and
-     λ₂ := (4|Y*|/β₀)^{1/b}: on λ = λ₁, εY < εY*, and on λ = λ₂, εY > εY*.
-   * On θ = ±θ₀, the term κλ^a sin aθ₀ ≍ |Y*|^{a/b} dominates |X*| and O(λ₂^{a−1}), since
-     a/b > (a − 1)/b. So X − X* has opposite signs on the two sides.
-   * The Poincaré–Miranda theorem gives s in the rectangle with Φ(s) = (X*, Y*). Then |s| ≍
-     |Y*|^{1/b} is large, so τ = 1/s is small.
-6. **The contact.** Take ε := sign of the p-coordinate of r, non-zero since r ∉ ℝξ. For
-   (X*, Y*) the coordinates of u + tr, εY* grows linearly in t and |X*| = O(t) = o(|Y*|^{a/b}),
-   since a/b > 1. So for t large, steps 3–5 give ω_t and τ_t → 0 with
-   Re(ω_tζ(τ_t)) = (u + tr, v) ∈ relint σ.
-   * The rulings ℂζ(τ_t) are pairwise distinct for distinct small τ_t, so there are infinitely
-     many. All but finitely many are off the special rulings and off span_ℂσ: C′ ∩ span_ℂσ is
-     finitely many rulings, as C′ is not a plane.
-   * C′ lies in no real hyperplane. So step 1 of Theorem H, applied to −ω_tζ(τ_t) ∈ C′, gives
-     Theorem E_m. ∎
+*Proof.* There is such a k, since otherwise the branch lies in T and C′ = T. Write ℝ⁴ = E ⊕ N
+and π: ℝ⁴ → N for the projection along E, and use the fan structure of Theorem H. Since every
+span σ meets E, π(σ) is 0, a ray or a line for every cone σ.
+1. **(a), the graph.** The pieces σ ∩ π⁻¹(v) of T_v are segments or half-lines with directions
+   in span σ ∩ E. Their endpoints are the points r ∩ π⁻¹(v) for rays r of Trop(W) off E, and two
+   pieces meet at most at such a point, since two cones meet in a face.
+   * At the vertex on a ray r, the edges are the pieces of the cones σ′ ∋ r, with edge vectors
+     d_{σ′} := n_{σ′/r} − μ_{σ′} r. Here n_{σ′/r} ∈ σ′ is a lattice normal and μ_{σ′} is chosen
+     with π(d_{σ′}) = 0, which is possible as π(σ′) is at most a line through π(r) ≠ 0.
+     Balancing of Trop(W) at r gives Σ W_{σ′} n_{σ′/r} ∈ ℝr, so Σ W_{σ′} d_{σ′} ∈ ℝr ∩ E = 0.
+2. **(a), the edges.** Let G be a non-empty finite graph in a plane, balanced at each vertex with
+   positive weights, and ℓ a linear form.
+   * At a vertex maximising ℓ, either ℓ vanishes on every edge, or some edge has ℓ > 0. Such an
+     edge does not end at a vertex, so it is unbounded.
+   * In the first case all vertices on the line {ℓ = max} carry only edges along it. Each such
+     vertex has edges in both directions, so these edges cover the whole line, and they share no
+     vertex with the rest of G, which is again balanced. Removing them and repeating shows: *if
+     no unbounded edge has ℓ > 0, G is a union of lines on which ℓ is constant.*
+   * Apply this with ℓ = ±x_p. If T_v is not a union of lines parallel to ξ, it has unbounded
+     edges with r_p > 0 and with r_p < 0.
+   * Suppose V ⊆ ℝn for a line ℝn of N. A maximal cone σ ⊄ E ⊕ ℝn has π(σ) ⊄ ℝn, so T_v is a
+     union of lines parallel to ξ for v ∈ π(σ) ∖ 0, and the piece σ ∩ π⁻¹(v) gives ξ ∈ span σ.
+     So every maximal cone has ξ in its span or lies in the hyperplane E ⊕ ℝn. Lemma LIN then
+     makes W invariant under a one-dimensional torus, against the hypothesis.
+3. **(b), the planes of the rulings.** Neither γ_v nor γ_w is ≡ 0: otherwise the branch, and so
+   C′, would lie in the real hyperplane E ⊕ ℝw or E ⊕ ℝv. For Im τ^m ≠ 0, P_τ := Re(ℂζ(τ)) is
+   the graph of the real-linear map L_τ: E → N with L_τ(x) = Im((x_p − x_ξτ̄^m)γ(τ))/Im τ^m.
+   Indeed ω with Re ω = x_ξ and Re(ωτ^m) = x_p has Im ω = (x_ξ Re τ^m − x_p)/Im τ^m, and then
+   Re(ωγ(τ)) is the stated value.
+   * By step 2 choose an unbounded edge u + ℝ₊r of T_v with
+     sign r_p = sign(sin mθ_* · Im(b_ve^{ik_vθ_*})). For t ≥ t₀, (u + tr, v) ∈ relint σ for one
+     maximal cone σ: the half-line misses 0, so it meets each boundary ray of σ at most once.
+   * We need τ and t with L_τ(u + tr) = v, that is B(τ) + tA(τ) = (Im τ^m)v, where
+     A := Im((r_p − r_ξτ̄^m)γ) and B := Im((u_p − u_ξτ̄^m)γ). In the basis (v, w),
+     A_w = Im((r_p − r_ξτ̄^m)γ_w), A_v = Im((r_p − r_ξτ̄^m)γ_v), and similarly B_w, B_v.
+4. **(b), the arc.** Put G := (Im τ^m − B_v)A_w + B_wA_v. For τ = ρe^{iθ} with θ near θ_*,
+   * A_w = ρ^{k_w}(r_p Im(be^{ik_wθ}) + O(ρ)), A_v = ρ^{k_v}(r_p Im(b_ve^{ik_vθ}) + O(ρ)),
+     B_w = O(ρ^{k_w}), B_v = O(ρ^{k_v}) and Im τ^m = ρ^m sin mθ;
+   * so G = ρ^{m+k_w}(r_p sin mθ · Im(be^{ik_wθ}) + O(ρ) + O(ρ^{k_v−m})), with k_v ≥ k > m.
+   * Im(be^{ik_wθ}) has a simple zero at θ_*. Fix η > 0 so small that on [θ_* − η, θ_* + η] it
+     vanishes only at θ_*, and sin mθ and Im(b_ve^{ik_vθ}) do not vanish. For ρ small,
+     G(ρe^{i(θ_*±η)}) have opposite signs, so G(τ_ρ) = 0 for some τ_ρ = ρe^{iθ_ρ} with
+     |θ_ρ − θ_*| < η.
+5. **(b), the contact.** At τ_ρ, A_v ≠ 0 has the sign of sin mθ_*, by the choice of r. Put
+   t_ρ := (Im τ_ρ^m − B_v)/A_v = ρ^{m−k_v}(sin mθ_ρ + o(1))/(r_p Im(b_ve^{ik_vθ_ρ}) + O(ρ)). Then
+   t_ρ > 0 and t_ρ → ∞ as ρ → 0, since k_v > m.
+   * B_v + t_ρA_v = Im τ_ρ^m, and B_w + t_ρA_w = G(τ_ρ)/A_v = 0. So L_{τ_ρ}(u + t_ρ r) = v, that
+     is (u + t_ρ r, v) = Re(ω_ρζ(τ_ρ)) for some ω_ρ ∈ ℂ, and it lies in relint σ for ρ small.
+   * The rulings ℂζ(τ_ρ) are distinct for distinct ρ. All but finitely many are off the special
+     rulings and off span_ℂσ, as C′ is not a plane. C′ lies in no real hyperplane, so step 1 of
+     Theorem H, applied to −ω_ρζ(τ_ρ) ∈ C′, gives Theorem E_m.
+6. **(c).** V is not empty by (a). For v ∈ V and any w, write g_k = β_v v + β_w w. Then β_w ≠ 0,
+   β_v ≠ 0 and β_v/β_w ∉ ℝ, since g_k is not a complex multiple of a real vector. So
+   k_v = k_w = k, b = β_w and b_v = β_v. At the 2k zeros θ_j of Im(β_we^{ikθ}) in [0, 2π),
+   Im(β_ve^{ikθ_j}) = ±|β_v| sin arg(β_v/β_w) ≠ 0, and since 2k > 2m, sin mθ_j ≠ 0 for one of
+   them.
+7. **(d).** V ∖ ℝn is not empty by (a). For v ∈ V ∖ ℝn take w := n. Then γ_w has leading term
+   cτ^k, and γ_v = λ(γ)/λ(v) has leading term (c′/λ(v))τ^{k′}, with λ(v) real. So the condition
+   of (b) is the one stated. ∎
 
-* The proposition is local at one branch. It uses no hypothesis on the other real points, on
-  (S), or on a hyperplane containing C′.
-* The far field is also global in one respect: the slices T_v are what Trop(W) looks like from
-  E, and step 2 needs all of them to find an edge off ℝξ.
-* `num/hq2_check.py` (§6.3) checks the sign lemma and solves the equations of steps 3–5 for
-  branches in no hyperplane, at 80 digits.
+* The proposition is local at one branch. It uses no hypothesis on the other real points or on
+  (S). Its global input is the family of slices T_v: what Trop(W) looks like from E. Step 2 needs
+  all of them, through Lemma LIN, and uses balancing to supply an edge whose direction has the
+  required sign.
+* (b) applies to v ∈ V ∩ ℝn as well. In (d) that gives a second condition: with w ∉ ℝn, the
+  roles of the two coordinates are exchanged, and θ_* is a zero of Im(c′e^{ik′θ}) at which
+  Im(ce^{ikθ}) ≠ 0.
+* `num/hq2_check.py` (§6.3) solves the equations of steps 3–5 at 60 digits in the cases (c) and
+  (d), and for v ∈ ℝn.
 
-> **Corollary HQ₃ (the normal terms of a bad component are real at their first order) [P].** Let
-> n = 4, W free and not invariant under a one-dimensional subtorus, and C′ bad, as in the setting
-> of this section. At every real point ξ of C′, every branch has:
-> * (a) a real tangent plane T;
-> * (b) a first non-zero normal term g_k (notation of Lemma HT) that is a complex multiple of a
->   real vector of N;
-> * (c) its terms Re g_j, Im g_j, m < j ≤ 2m + 1, on one line of N.
+> **Corollary HQ₃ (the normal terms of a bad component) [P].** Let n = 4, W free and not
+> invariant under a one-dimensional subtorus, and C′ bad, as in the setting of this section. At
+> every real point ξ of C′, every branch has:
+> * (a) a real tangent plane T, and every span σ meets E := Re T;
+> * (b) a first non-zero normal term g_k (notation of Lemma HT) of the form cn, with c ∈ ℂ and
+>   n ∈ N real;
+> * (c) for λ and c′τ^{k′} as in Proposition HQ₂(d): Im(c′e^{ik′θ}) = 0 at every θ with
+>   Im(ce^{ikθ}) = 0 and sin mθ ≠ 0;
+> * (d) its terms Re g_j, Im g_j, m < j ≤ 2m + 1, on one line of N.
 >
 > So the hyperplane configuration of Theorem HQ does not occur: a bad component has no generic
 > real point.
 
-*Proof.* (a) is Corollary H₂ with Lemma LIN, since W is not invariant under T_ξ. (b) is
-Proposition HQ₂. For (c), if the terms span N, Theorem HQ applies at this branch. By its part (e)
-g_k lies on the non-real line H ∩ (N ⊗ ℂ), so Re g_k and Im g_k are independent, against (b). ∎
+*Proof.* (a) is Corollary H₂ with Lemma LIN, since W is not invariant under T_ξ. (b) and (c) are
+Proposition HQ₂(c) and (d). For (d), if the terms span N, Theorem HQ applies at this branch. By
+its part (e) g_k lies on the non-real line H ∩ (N ⊗ ℂ), so Re g_k and Im g_k are independent,
+against (b). ∎
 
+* **What (c) says.** The zeros θ_j = (jπ − arg c)/k of Im(ce^{ikθ}) are 2k equally spaced
+  angles. Those with sin mθ_j = 0 form at most one class of j modulo k/gcd(k, m) ≥ 2. If
+  k/gcd(k, m) ≥ 3, two consecutive zeros satisfy (c), so k divides k′ and c′c^{−k′/k} is real
+  for a suitable root. That is, λ(γ) = f·(cτ^k)^{k′/k} + O(τ^{k′+1}) with f real: at leading
+  order the second normal coordinate is a real power series in the first. If k = 2 gcd(k, m),
+  (c) gives k | 2k′ and the analogous phase condition.
 * The global information enters through Theorem HQ: with (e) it turns one generic real branch
   into a non-real leading normal term, which the far field turns into points.
-* What is left of item 3 is case (α) of §5, with (b) added: every real branch degenerate in the
-  sense of Lemma HT, with a real first normal direction.
+* What is left of item 3 is case (α) of §5, with (b) and (c) added.
 
 ## 3. Fibration planes (approach E)
 
@@ -912,9 +933,10 @@ points, and W not invariant under a one-dimensional subtorus. By Corollary HQ₃
 real point, which is case (α) below; the hyperplane configuration of Theorem HQ does not occur.
 * **(α) No generic real point.** At every real point, every branch, of multiplicity m say, has a
   real tangent plane T, a first non-zero normal term g_k = c n with c ∈ ℂ and n ∈ N real, and its
-  terms Re g_j, Im g_j, m < j ≤ 2m + 1, on one line of N (the line ℝn if k ≤ 2m + 1). These are
-  closed conditions at each branch. The linear constraints of Lemma HT on M still hold at every
-  branch.
+  terms Re g_j, Im g_j, m < j ≤ 2m + 1, on one line of N (the line ℝn if k ≤ 2m + 1). By
+  Corollary HQ₃(c), at leading order the coordinate λ(γ) transverse to n is a real multiple of a
+  power of the coordinate along n. These are closed conditions at each branch. The linear
+  constraints of Lemma HT on M still hold at every branch.
 
 **Where C stops.**
 * Proposition HF uses the relation of Lemma H only through the cycles c_q, plus positivity. In
@@ -928,13 +950,14 @@ real point, which is case (α) below; the hyperplane configuration of Theorem HQ
   instance on curves close to a positive 2-plane).
 
 **Next steps.**
-1. The far field with a real first normal direction (case (α)). Write γ = φn + ψn′ for a real
-   basis n, n′ of N, with φ of order k and ψ of order k′ > k (ψ ≢ 0, as C′ is in no real
-   hyperplane). A leading-order count, not yet a proof, suggests the following. Slices T_v with
-   v ∈ ℝn are not reached near E. Those with v ∉ ℝn are reached at |τ| ≍ t^{−1/(k′−m)}, if the
-   product Re(A′e^{−i(k′−k)θ})·Re(Ae^{i(k−m)θ}) has the sign of v·n′ times the p-coordinate of
-   the edge at some zero θ of Re(Ae^{ikθ}). Here A := i/c and A′ := ic′/c, for the leading
-   coefficients c, c′ of φ, ψ. Both signs occur when k′ − m is odd.
+1. The far field to all orders (case (α)). Write γ = φn + ψn′ for a real basis n, n′ of N.
+   Corollary HQ₃(c) says that ψ = F(φ) + (higher order) with F real at leading order. If
+   ψ = F(φ) exactly with F a real power series, Im ψ vanishes where Im φ does, and the arcs of
+   step 4 of Proposition HQ₂ carry no sign change of A_v at leading order. A first computation
+   suggests that the terms r_ξ Im(τ̄^mγ) of A then give the sign, through xF′(x) − F(x), which
+   vanishes only for F linear, and F linear puts C′ in a real hyperplane. This needs edges
+   with r_ξ ≠ 0, and the next-order bookkeeping of G along the arc. Proposition HQ₂(b) at
+   v ∈ ℝn also applies when n ∈ V and F is not linear.
 2. In case (α), push Lemma HT to higher orders. The term of order 2m + 2 has frequency 0 and
    can be positive, so the next conditions are inequalities, not equations.
 3. Use the full integral relation (Corollary H₆) in case (α).
@@ -998,16 +1021,15 @@ w₂ = ±(ε₁/2πik₂)^{1/2}, w₄ = 1/(1 + w₂).
 
 ### 6.3 `num/hq2_check.py` (output `num/hq2_check.out`)
 
-Proposition HQ₂, at 80 digits.
-* *Part 1, the sign lemma of step 4.* For 2 ≤ a ≤ 14, every b < a and 400 random phases of z,
-  the values Re(zσ^b)/|z| on the zero rays of Re(zσ^a) take both signs. The smallest margin,
-  min(−min, max), is 0.500, attained at (a, b) = (12, 8), where n = 3 (the bound cos(π/3) for
-  three equally spaced angles).
-* *Part 2, the equations of steps 3–5.* Branches ζ(τ) = e₁ + τ^m e₂ + Σ_{j=k}^{k+2} τ^j g_j with
-  g_k = (1 + 0.3i, −0.4 + 0.9i), so Re g_k and Im g_k are independent, and random g_{k+1},
-  g_{k+2}, so the branch lies in no hyperplane. For (m, k) = (1, 2), (1, 3), (1, 4), (2, 3),
-  (2, 5), (3, 4), (3, 7), three values of v ∈ N, five edge directions r ∉ ℝe₁ and
-  t = 10², 10⁴, 10⁶, 10⁸, the equation Re(ωζ(τ)) = (u + tr, v) is solved. Newton's method is
-  started on the zero ray chosen in step 4.
-  * The worst relative residual is 1.6·10⁻⁵⁷ over all 420 cases.
-  * The slope of log|τ| against log t matches −1/(k − m) to within 0.004.
+Steps 3–5 of Proposition HQ₂, at 60 digits, for branches ζ(τ) = e₁ + τ^m e₂ + γ(τ) with
+N = span(e₃, e₄) and the real basis n = e₃, n′ = e₄. For each slice direction v, basis (v, w),
+edge u + ℝ₊r with the sign of r_p chosen as in step 3, and zero θ_*, the zero θ_ρ of G near θ_*
+is found by bisection for ρ = 10⁻¹, …, 10⁻⁴, then t_ρ, and L_τ(u + t_ρr) = v is checked.
+* *Case (c):* m = 1, k = 2, g₂ = (1 + 0.3i, −0.4 + 0.9i), v = (0.6, 1), at all four zeros θ_*.
+* *Case (d):* m = 1, g₂ = (0.7 + 0.4i)n, the n′-coordinate starting with (−0.3 + 0.8i)τ⁴
+  (k′ = 4), v = (0.6, 1) ∉ ℝn, w = n, at all four zeros.
+* *Case (b) with v = n* for the same branch, at four zeros of Im(c′e^{4iθ}).
+* *A cusp:* m = 2, k = 3, k′ = 5, case (d).
+* In all 52 runs t_ρ > 0, t_ρ·ρ^{k_v−m} converges (so t_ρ grows like ρ^{m−k_v}), θ_ρ − θ_* = O(ρ),
+  and the residual is at most 10⁻⁵². With the other sign of r_p (the control), t_ρ < 0: the arc
+  then meets the line of the edge on the wrong side, as the sign rule of step 3 predicts.
