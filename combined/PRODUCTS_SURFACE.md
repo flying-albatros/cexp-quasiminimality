@@ -3777,6 +3777,9 @@ omitted w* is in case (γ).
   ξ₀ ∈ ℝv_D, a ray of Trop(W) up to sign, or ξ₀ ∈ ℝ(v_ρ − ζv_ρ′), in the span of a cone of
   Trop(W). There the chart family of Lemma NC degenerates to the single direction ξ₀. Without
   Gallinaro's theorem, also s = 0.
+* `num/rp0_check.py` (§5) checks the route through Lemma TC at an isolated real point of a
+  non-real component: C′ = {y₄ = 0, ℓ₁ℓ₂ + iℓ₃² = 0}, with real ℓ₁ = y₂ − √2 y₃, ℓ₃ = y₁ − βy₃,
+  at ξ₀ = (β, √2, 1, 0), where Re T = span(e₁, √2e₂ + e₃), and W as in `num/tc_check.py`.
 
 **Real components.** If C′ is real, conjugation c: Ẑ → Ẑ maps A to itself, and it reverses the
 great circles: for ζ ∈ ν(z), F̂(e^{iθ}ζ̄/|ζ|) = Re(e^{−iθ}ζ)/|Re(e^{−iθ}ζ)|. So F̂ maps S_{c(z)}
@@ -5992,6 +5995,16 @@ step and δ moves by ω̄ per step.
   w ≈ 2πij for j = 20, …, 1280, Newton on e^{y₁} + e^{y₂} = 2, e^{y₁} + e^{z₃} + e^{z₄} = 0
   converges for both signs, with residuals ≤ 5·10⁻⁴⁸, |y′| ≈ 0.15/|z| and t/w^{1/2} → ±τ
   (error 1.7·10⁻³ at |z| = 123, 2.2·10⁻⁴ at |z| = 8044, about |z|^{−1/2}).
+
+**Corollary RP₀ (`num/rp0_check.py`, output `num/rp0_check.out`).**
+* **Setting.** X = {(y₄ − c₀)ℓ_a(y) = 1, ℓ₁ℓ₂ + iℓ₃² + μ(y) = 0} with ℓ₁ = y₂ − √2y₃,
+  ℓ₂ = y₁ + y₂ + 2y₃, ℓ₃ = y₁ − (√3/5)y₃ and fixed complex linear forms ℓ_a, μ, so C contains the
+  non-real quadric cone C′ = {y₄ = 0, ℓ₁ℓ₂ + iℓ₃² = 0}, with the real point ξ₀ = (√3/5, √2, 1, 0)
+  and real tangent plane. W and the chart (u, τ) at D are those of `num/tc_check.py`.
+* **Points.** With k = (round(βK), round(√2K) + sheet, K, 0), K = 10³, …, 10⁶, 10⁸, Newton from
+  the leading-order root (log(b + τ) = √2 log c − 2πi(k₂ − √2k₃) − μ(ξ₀)/ℓ₂(ξ₀),
+  u = w*/(τℓ_a(y))) converges, with residuals ≤ 1.5·10⁻⁶³, e^y on W to 6·10⁻⁷³, |u|K ∈ [0.045,
+  0.096], and the projective distance of [y] from [ξ₀] decaying like 1/K (1.8·10⁻⁸ at K = 10⁸).
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
