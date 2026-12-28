@@ -535,7 +535,8 @@ which C is generically reduced; otherwise it is of type (M), item 6.
 
 So for n = 4 a generically reduced component is bad only through closed conditions:
 * a real plane in a rational hyperplane: a rational plane (D2, item 7, s = 2) or an irrational
-  plane in one rational hyperplane (s = 1 at every point, the rigid case). Every other real
+  plane in one rational hyperplane along whose end q·y tends to a constant (s = 1 at every point,
+  the rigid case; the remark after Corollary RT). Every other real
   component with a real arc is good by the real-type rows (Corollary RT; Gallinaro only off
   rational hyperplanes), one without is good by Corollary H₃, and a non-real plane through v₀
   with every relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL);
@@ -545,7 +546,7 @@ So for n = 4 a generically reduced component is bad only through closed conditio
   real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and CYL otherwise).
 
 Gallinaro's theorem is needed only at dividing real components outside Corollary H₄, with s = 0
-and none of the charts above. *Since then (Corollary RT):* there it settles them. For a real
+and none of the charts above, and in Corollary GG₀ at the real points of non-real components. *Since then (Corollary RT):* there it settles them. For a real
 component with a real arc in no rational hyperplane, s = 0 at all but countably many points of
 an arc; where (E) holds, Corollary GG applies; where it fails on an arc, Lemma D2 gives r = 1,
 since r = 2 would make C′ a rational plane, and Lemma CYL applies. In a rational hyperplane and
