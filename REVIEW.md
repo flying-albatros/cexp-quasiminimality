@@ -256,19 +256,23 @@ of which assume k = n/2.
 |---|---|---|---|---|
 | A4 | `ROADMAP.md` §4.1, Theorem E as summarised | minor | "Re ω₀ in an open orthant" is taken literally to include mixed-sign orthants. Then Re ζ₀ ∉ ±σ, and the end chart (all u_i → 0) does not apply. `END_ROUCHE_GENERAL.md` states it correctly ("all coordinates negative, or all positive") | **Fixed** in ROADMAP §4.1 |
 | A6 | `END_ROUCHE_GENERAL.md` §3(c), "The geometric criterion" | **fatal** (for the remark; nothing depends on it) | "The hypothesis holds if Re: Z(Φ_top) → ℝⁿ hits ±relint σ at a point where it is a submersion", and its corollary "if 2(n − m) ≥ n and Re is onto, every maximal cone qualifies", are false for m ≥ 2. Counterexample: C = span_ℂ(e₁+ie₂, e₃+ie₄) ⊂ ℂ⁴. Re: C → ℝ⁴ is a linear isomorphism, but for span σ = span(e₁, e₂) every fibre C ∩ (ζ + span_ℂσ) is a line. For m = 1 the criterion is correct | **Fixed**: struck out and replaced by the correct isolatedness criterion. No result used it; Corollary OD has its own argument (#A5) |
-| A7 | `END_ROUCHE_GENERAL.md` §4, Proposition Z; §5, Proposition T | **gap** (Z, for m ≥ 1); minor (T) | Proposition Z's proof claims the limit points ([Vω₀(θ)+2πiθ], τ₀(θ)) fill an (n − 1)-dimensional set. They do not when m ≥ 1. The map is constant along θ + span σ, because (ω₀ − 2πit, τ₀) solves the system at θ + Vt. So the limit set has dimension ≤ n − m − 1 ≤ n − 2, and the comparison with the points at infinity of a proper subvariety (dimension ≤ n − 2) gives nothing. Proposition T says "for every α outside a real-analytic R", but this must also exclude the K-Zariski-closed set where the end or the root degenerates. Its density clause relied on Proposition Z | **Downgraded**: Proposition Z is [P] for m = 0 and [C] for m ≥ 1. For products with a curve, Theorem Z_E (a different argument) still gives density. Proposition T is restated. ROADMAP §6 already cites only Z_E; SYNTHESIS updated |
+| A7 | `END_ROUCHE_GENERAL.md` §4, Proposition Z; §5, Proposition T | **gap** (Z, for m ≥ 1); minor (T) | Proposition Z's proof claims the limit points ([Vω₀(θ)+2πiθ], τ₀(θ)) fill an (n − 1)-dimensional set. They do not when m ≥ 1. The map is constant along θ + span σ, because (ω₀ − 2πit, τ₀) solves the system at θ + Vt. So the limit set has dimension ≤ n − m − 1 ≤ n − 2, and the comparison with the points at infinity of a proper subvariety (dimension ≤ n − 2) gives nothing. Proposition T says "for every α outside a real-analytic R", but this must also exclude the K-Zariski-closed set where the end or the root degenerates. Its density clause relied on Proposition Z | **Downgraded**: Proposition Z is [P] for m = 0 and [C] for m ≥ 1. For products with a curve, Theorem Z_E (a different argument) still gives density. Proposition T is restated. ROADMAP §6 cites only Z_E |
 | E4 | `GENERAL_V.md` Corollary GK1, rational bullet | minor | "One may take τ₀ smooth and non-critical" can fail in case K2, where the admissible points are finitely many | **Fixed**: replaced by isolatedness (b′). It holds when h is non-constant on the components of T₁ through the point |
 | E5 | `KRONECKER.md` Theorem Z_E, step 1 | cosmetic | "w(k) = \|k\|ω₀ + O(1)" holds only for a simple root. The Rouché radius in step 2 needs the usual adaptive choice for a multiple root | **Fixed** (remark added; the proof only uses \|u(k)\| ≤ e^{−c\|k\|}) |
 | E6 | `GENERAL_V.md` Theorem GK, step 1 | cosmetic | For linear Φ_k (d_k = 1), x is not divided by K. The equation is then exact, as in `KRONECKER.md`'s remark for d = 1 | No change needed |
 
 **Survived as written.**
-* Theorem E and Corollary D′, checked in every step, including the symmetry p_{−θ}(ω) = (−1)^d p_θ(−ω).
+* Theorem E and Corollary D′, checked in every step, including the symmetry p_{−θ}(ω) = (−1)^d
+  p_θ(−ω).
 * GER, E_m and Lemma R.
 * Theorem K, Lemma H and Corollaries K1 and K2.
-* Theorem P, including the degree argument R₁ \| m·∇R₁ ⟹ m·∇R₁ ≡ 0 and the countability argument for c/μ.
+* Theorem P, including the degree argument R₁ \| m·∇R₁ ⟹ m·∇R₁ ≡ 0 and the countability argument for
+  c/μ.
 * Theorems Z_K, Z_E and P′.
-* GK and GK2, D′_gen, Lemma H_e (Sturmfels–Tevelev Thm 1.1 is applied correctly) and GK3, with (b′) open as stated.
-* Z_GK1. The sentence "the preimage of a Zariski-dense subset of the base is Zariski dense" is true here because the limit points are dense in every (irreducible) fibre.
+* GK and GK2, D′_gen, Lemma H_e (Sturmfels–Tevelev Thm 1.1 is applied correctly) and GK3, with (b′)
+  open as stated.
+* Z_GK1. The sentence "the preimage of a Zariski-dense subset of the base is Zariski dense" is true
+  here because the limit points are dense in every (irreducible) fibre.
 * The description of Bays–Kirby Def. 11.1 in §5, checked against the paper: see §6 of this report.
 
 ---
@@ -315,7 +319,8 @@ assembled in `LEMMA_G.md` §6, with the clarifications #B2 and #B3.**
   appears only at the same order as αc_α. At the order where an identity could cancel the
   leading coefficient, the relevant c is constant in h; otherwise a strictly higher order of
   𝔡F is non-zero. So the k/x term vanishes there. The only identities to exclude are:
-  * D(c_{β−1} − b″) = −βc_β for β ≠ 1, impossible by log-transcendence (`CexpQM.eq_zero_of_algebraic_affine_log`);
+  * D(c_{β−1} − b″) = −βc_β for β ≠ 1, impossible by log-transcendence
+    (`CexpQM.eq_zero_of_algebraic_affine_log`);
   * c₁ + D(c₀ − log b) = 0 for β = 1. Residues on Σ_ρ at a point over h = 0 give
     c₁ = l·ord_P(b)/e_P ∈ ℚ. Then the next coefficient, at order β′ − 1 with 0 < β′ < 1
     (β′ > 0 by property 1 for q(y − c₁x)), is ≢ 0, again by log-transcendence.
@@ -374,7 +379,7 @@ assembled in `LEMMA_G.md` §6, with the clarifications #B2 and #B3.**
 |---|---|---|---|---|
 | F1 | `BRIDGE.md` §1; ROADMAP §1, Route B | minor | Wilkie fixes one countable real-closed K. For ℂ_exp with arbitrary parameters, WACP is needed over every countable K, or over one K containing the parameters. The Bridge assumes this, and the ROADMAP's statement of WACP leaves it implicit | **Noted** in `BRIDGE.md` |
 | F2 | `PROOF_ATTEMPT.md` §2.4; `BRIDGE.md` Corollary 2 | minor | "Replace P by ∂_y^k P with k the multiplicity of C": with k = m, ∂_y^m P does not vanish on C. It should be k = m − 1 | **Fixed** in both notes |
-| F3 | `ATTEMPTS.md` Theorem B, step (b) | minor | When the eliminated exponent has coefficient q_{i*} ≠ ±1, e^{z_{i*}} is not a monomial in the lower exponentials on V(T). SYNTHESIS §3 had flagged this | **Fixed**: rescale the lower exponents, z′_i = z_i/q_{i*}. The complexity is unchanged, and e^{z_{i*}} becomes a Laurent monomial |
+| F3 | `ATTEMPTS.md` Theorem B, step (b) | minor | When the eliminated exponent has coefficient q_{i*} ≠ ±1, e^{z_{i*}} is not a monomial in the lower exponentials on V(T). | **Fixed**: rescale the lower exponents, z′_i = z_i/q_{i*}. The complexity is unchanged, and e^{z_{i*}} becomes a Laurent monomial |
 | F4 | `BRIDGE.md` §4, Reduction Lemma | — | Open in the staged case, as stated | No change ([C]) |
 
 ---
@@ -417,7 +422,7 @@ The scripts without a committed output support the claims as stated:
 | Script | Claim | Re-run |
 |---|---|---|
 | `end_rouche_check.py` | `PROP_D.md` §5: solutions for all x and K; residuals ≤ 10⁻³³; \|w/K − ω₀\| ≈ 1.36/K | ✓: max residual 7.7·10⁻³⁴; 1.36·10⁻² at K = 100 and 1.36·10⁻³ at K = 1000 |
-| `ger_check.py` | `END_ROUCHE_GENERAL.md` §3: 4 of 12 cones; residuals 10⁻¹⁸–10⁻³⁰; \|y/K − ζ₀\| ≈ 1.5/K | ✓ for 4/12 and the residuals. **#N1** (cosmetic): the rate is 1.5/K–2.8/K depending on the cone. Noted in `END_ROUCHE_GENERAL.md` §3(c) and SYNTHESIS §4.4 |
+| `ger_check.py` | `END_ROUCHE_GENERAL.md` §3: 4 of 12 cones; residuals 10⁻¹⁸–10⁻³⁰; \|y/K − ζ₀\| ≈ 1.5/K | ✓ for 4/12 and the residuals. **#N1** (cosmetic): the rate is 1.5/K–2.8/K depending on the cone. Noted in `END_ROUCHE_GENERAL.md` §3(c) |
 | `general_kronecker_check.py C` | `GENERAL_V.md` §7: ratio 3.5–11, and 41 once | ✓: 3.45–11.5, and 41 at K = 739 |
 | `realpart/fans.py`, `n5.py 0`, `ci.py 0 qq` | 0/240, 0/18 (3 seeds) and 0/30 fans miss | ✓: 0/240; 0/6 for seed 0; 0/10 for seed 0 (coverage 0.97) |
 
