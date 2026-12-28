@@ -510,7 +510,9 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   is left there. And for even k the boundary loop of Lemma H at ξ is a thin band that misses
   Γ, so its term vanishes, when Re g₂(p) ≠ 0 and no cone at ξ has its span in Re T + ℝ Re g₂(p)
   (Corollary H₅). If every point where (S) fails is of that kind, Lemma H's relation gives the
-  contradiction.
+  contradiction. *Since then (Corollary H₅⁺):* only edges on the half circle Σ⁻ of
+  span(p, Re g₂(p)) through −Re g₂(p) matter; for k ≥ 4 generic third- and fourth-order terms
+  make the term vanish there too, and for k = 2 the loop winds once around each such edge.
   At such points the local lemmas (E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂κ⁺, E₂β, E₂π, E₂π′, Corollary W₈′,
   Theorem LS_W) still give charts, except when R_B = ℝr_B with every two-sided zero ray on ℝξ₀
   and every cone with the sign condition containing ξ₀ in its span; when R_B has dimension 2 and
@@ -547,23 +549,21 @@ So for n = 4 a generically reduced component is bad only through closed conditio
   it asymptotic to an affine plane), attained only along curves of χ⁻¹(w*) on which the leading
   direction of log(χ/w*) is constant and misses the frozen directions (Proposition BC₂ᵢ), or
   omitted with the transversality of Theorem BC₂ failing; or without (E). One with (E) and a
-  moving value is good by
-  Corollary RP₂ (Ax's theorem, or the LS₂(α) chart at a coincidence curve of a character χ^m,
-  where Theorem BC₂(a) degenerates). Every other real component with a real arc is good
-  by the real-type rows (Corollary RT; Gallinaro only off rational hyperplanes), the irrational
-  planes in a rational hyperplane by Corollary RP (at a coincidence fibre made of T_{v₀}-cosets,
-  v₀ in the plane, Lemma TC finds a coincidence curve over ±v₀ in case (α) of Theorem LS₂), one
-  without a real arc is good by Corollary H₃, and a non-real plane through v₀ with every relevant
-  direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL);
+  moving value is good by Corollary RP₂ (Ax's theorem, or the LS₂(α) chart at a coincidence
+  curve of a character χ^m, where Theorem BC₂(a) degenerates). Every other real component with a
+  real arc is good by the real-type rows (Corollary RT; Gallinaro only off rational
+  hyperplanes), the irrational planes in a rational hyperplane by Corollary RP (at a coincidence
+  fibre made of T_{v₀}-cosets, v₀ in the plane, Lemma TC finds a coincidence curve over ±v₀ in
+  case (α) of Theorem LS₂), one without a real arc is good by Corollary H₃, and a non-real plane
+  through v₀ with every relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone,
   with a degenerate point where (S) fails (Corollary H₅; by Corollary H₅⁺ a cusp, h = 0, k = 2
-  with an edge on the half circle Σ⁻, or k ≥ 4 with a vanishing coefficient), and, with
-  Gallinaro, s ≥ 1 at every
-  real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and CYL otherwise).
-  By Corollary RP₀ (no Gallinaro), s = 1 there only on the degenerate lines of Lemma NC(b)
-  (ξ₀ on a ray of Trop(W) up to sign, or in the span of a cone); otherwise s = 2, with Re T
-  rational, W fibred by curves in T_{Re T}-cosets and (E) failing at ξ₀.
+  with an edge on the half circle Σ⁻, or k ≥ 4 with a vanishing coefficient). With Gallinaro,
+  s ≥ 1 at every real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and
+  CYL otherwise). By Corollary RP₀ (no Gallinaro), s = 1 there only on the degenerate lines of
+  Lemma NC(b) (ξ₀ on a ray of Trop(W) up to sign, or in the span of a cone); otherwise s = 2,
+  with Re T rational, W fibred by curves in T_{Re T}-cosets and (E) failing at ξ₀.
 
 Gallinaro's theorem is needed only at dividing real components outside Corollary H₄, with s = 0
 and none of the charts above, and in Corollary GG₀ at the real points of non-real components. *Since then (Corollary RT):* there it settles them. For a real
