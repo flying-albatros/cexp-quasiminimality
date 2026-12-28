@@ -1196,10 +1196,14 @@ them.*
        half relation reads δ₊x = Σ (terms on one side); at points of a real branch the two
        sides are conjugate halves with opposite classes, so the argument of Corollary H₂ gives
        nothing there.
-     * In case 1 the hyperbolic real components are the ones for which the curve case needed
+     * ~~In case 1 the hyperbolic real components are the ones for which the curve case needed
        Kronecker and Gallinaro (Theorem P(B) of `KRONECKER.md`): their real points, where R(ξ) is
-       the conormal of H, carry the real-type charts. The cones of Trop(W) inside H, whose
-       contacts form 2-dimensional families, are the other place to look.
+       the conormal of H, carry the real-type charts.~~ *Done:* Corollaries RT, RP, RP₂. Left
+       there: the rigid rational planes. At a curve of χ⁻¹(w*) with constant leading direction
+       [g₀] = [n(ξ)], the next step is a second blow-up of the target at w*: F may map onto
+       the new exceptional curve, and the O(1/K²) term of the frozen target then fixes a point
+       on it, as in Proposition BC₂ᵢ one level up. For [g₀] ≠ [n(ξ)] for every ξ there are no
+       points near F.
 2. **The rigid items, by one reduction lemma.** State the common form of Lemmas EF, D2, D2₀ and
    HD. Constant leading data along a family give, by Ax's theorem, a rational subspace V with
    C′ + V = C′, along which W is fibred or flat. Then either the quotient problem in n − dim V
