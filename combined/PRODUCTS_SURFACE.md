@@ -3631,8 +3631,60 @@ D = {|τ| ≤ ε}. It is enough to show [b_ξ] = 0, since then x = 0, against Le
   generic second-order term. With Lemma LIN (non-real T, or odd k), a bad non-real component in
   no real hyperplane therefore has a real point where (S) fails which is singular, or where T is
   real, k is even, and Re g₂(p) = 0 or some cone σ ∋ ξ has span σ ⊆ Re T + ℝ Re g₂(p).
+  *Since then (Corollary H₅⁺ below):* the last only with k = 2 and the edge of σ on the half
+  circle Σ⁻ from p through −Re g₂(p) to −p, or with k ≥ 4 and a third- and fourth-order
+  coefficient vanishing at such an edge.
 * `num/h5_check.py` (§5) checks steps 1–3: the loop has winding number 0 around every edge in
   the allowed positions, and 1 around an edge along −h.
+
+> **Corollary H₅⁺ (the loop at edges in span(p, h)) [P].** In the setting of Corollary H₅, at a
+> point ξ where (S) fails with h = Re g₂(p) ≠ 0, let e_⊥ ∈ N be a unit vector orthogonal to h,
+> write x^⊥ := x·e_⊥, and in the gnomonic chart at ξ̂ let Σ⁻ be the closed half of the great
+> circle of Π_h := span(p, h) from p through −h to −p. For an edge direction r = ap + bĥ of Γ at
+> ξ̂ with b < 0 (ĥ := h/|h|), put λ_r := |h|a/b.
+> * **(a)** The loop b_ξ has winding number 0 around every edge whose direction is not on Σ⁻.
+> * **(b)** If k ≥ 4, it has winding number 0 around an edge at ±p when (Re g₃(p))^⊥ ≠ 0, and
+>   around an edge r inside Σ⁻ when 3λ_r(Re g₃(p))^⊥ + (Re g₄(p))^⊥ ≠ 0.
+> * **(c)** If k = 2, it has winding number ±1 around an edge at ±p when (Im g₂(p))^⊥ ≠ 0, and
+>   around an edge r inside Σ⁻ when 2λ_r(Im g₂(p))^⊥ + (Im g₃(p))^⊥ ≠ 0.
+>
+> So if at every point where (S) fails the edges on Σ⁻ satisfy (b), or there are none, X × W has
+> infinitely many exponential points. At a point with k = 2 and an edge on Σ⁻ the boundary term
+> is in general a non-zero sum of meridians, and the relation of Lemma H does not decide.
+
+*Proof.* Write a_j := Re g_j(p) and b_j := Im g_j(p), so a₂ = h, a₂^⊥ = 0 and b_j = 0 for j < k.
+1. **The strands.** For θ ∈ (0, π), γ(±θ) = m(θ) ∓ δ(θ) with m(θ) := ε cos θ·p + Σ_j ε^j
+   cos(jθ)a_j and δ(θ) := Σ_{j≥k} ε^j sin(jθ)b_j. The Π_h-part of m is
+   ε cos θ·p + (ε²|h| cos 2θ + O(ε³))ĥ. Its direction moves monotonically along Σ⁻, from within
+   O(ε) of p at θ = 0, through p near θ = π/4 and −ĥ at θ = π/2, to −p near θ = 3π/4 and within
+   O(ε) of −p at θ = π. The e_⊥-part of the loop is O(ε) relative to |γ|. So the radial
+   projection of the loop stays within O(ε) of Σ⁻, which gives (a), the edges off Π_h being those
+   of step 3 of Corollary H₅.
+2. **The winding at an edge of Σ⁻.** Each strand passes r once, at the parameter θ_r where the
+   direction of its Π_h-part is r; δ moves this parameter by o(ε), which changes the transverse
+   offsets below only at higher order. The winding number around r is ±1 if the e_⊥-parts of the
+   two strands there have opposite signs, and 0 if they have the same sign. They are A ∓ B, with
+   A := m^⊥(θ_r) and B := δ^⊥(θ_r).
+3. **Edges inside Σ⁻.** From ε cos θ_r : ε²|h| cos 2θ_r = a : b, θ_r = π/2 + ελ_r + O(ε²). Then
+   A = ε⁴(3λ_r a₃^⊥ + a₄^⊥) + O(ε⁵), and, k being even, B = ±ε^{k+1}(kλ_r b_k^⊥ + b_{k+1}^⊥) +
+   O(ε^{k+2}). For k = 2, B dominates; for k ≥ 4, A does.
+4. **Edges at ±p.** There the ĥ-part of m vanishes, at θ = π/4 + O(ε) (or 3π/4 + O(ε)). Then
+   A = ∓ε³a₃^⊥/√2 + O(ε⁴), while B = ±ε²b₂^⊥ + O(ε³) for k = 2 and B = O(ε⁵) for k ≥ 4, since
+   sin(kπ/4) = 0 for k = 4. For k = 2, B dominates; for k ≥ 4, A does.
+5. **Conclusion.** Under (b) at every edge on Σ⁻, [b_ξ] = 0 at every point where (S) fails, and
+   the proof of Corollary H₅ concludes. ∎
+
+* So the span condition of Corollary H₅ is needed only on Σ⁻, and only for k = 2: at k ≥ 4 the
+  third- and fourth-order real parts decide, and generically make the boundary term vanish.
+* For k = 2 the next order does not help: the strands are separated by ε³ at an inside edge
+  (ε² at ±p), against ε⁴ (ε³) for the offset of their midline, so they pass on opposite sides.
+  The boundary term is then Σ_r ±(meridian of the edge r), and Lemma H gives
+  δ₁μ(q) = Σ ±W_σ det(σ, q) over these edges, an identity that the positivity of
+  deg_{P_z}(F) = sμ(p_z) does not contradict by itself.
+* `num/h5plus_check.py` (§5) counts the windings exactly, as signed crossings of the loop with
+  arcs of Π_h (roots of a trigonometric polynomial): ±1 at all six edges on Σ⁻ for k = 2, 0 at all
+  of them for k = 4 and 6, 0 on the other half circle, for ε down to 10⁻⁶. With the coefficient
+  of (b) tuned to 0 at one edge for k = 4, the winding there is 1.
 
 > **Corollary GG₀ (a smooth real point with s = 0) [P, Gal].** In the setting of Theorem PS (X a
 > complete intersection, W free and schön, X × W rotund), let ξ₀ be a smooth real point of C at
@@ -5875,6 +5927,19 @@ step and δ moves by ω̄ per step.
   differs, and with k = (0, round(ξ₂K), 0, round(ξ₄K)), K = 10³, …, 10⁶, 10⁸, Newton converges
   with residuals ≤ 7·10⁻⁷³, e^y on W to 3·10⁻⁸¹, |γ − γ₁| ≤ 1.9·10⁻³ (decaying like 1/K), and
   |t|K ∈ [0.083, 0.235].
+
+**Corollary H₅⁺ (`num/h5plus_check.py`, output `num/h5plus_check.out`).**
+* **Setting.** The chart of `num/h5_check.py`, h = (0.7, −0.4), edges at ±p and at four
+  directions inside Σ⁻ (among them −ĥ), two on the other half circle; mpmath, 60 digits.
+* **Method.** The winding around an edge r, minus that around +ĥ (outside the band), is the
+  signed number of crossings of the loop with the arc of Π_h from +ĥ through p to r. The
+  crossings are the roots on |z| = 1 of z^J·(the e_⊥-part of γ), a polynomial in z = e^{iθ}, so
+  no sampling is involved.
+* **Results.** k = 2 (B-coefficients 0.93 at ±p and −1.8, 1.5, 0.60, −11.9 inside): windings ±1
+  at all six edges on Σ⁻ and 0 on the other half, for ε = 10⁻², 10⁻³, 10⁻⁴, 10⁻⁶. k = 4
+  (A-coefficients 0.53 at ±p and −2.3, 0.56, −0.21, −11.0 inside) and k = 6: windings 0 at all
+  edges. Control: k = 4 with the coefficient of (b) set to 0 at the edge (0.8, −0.5): winding 1
+  there for every ε.
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).

@@ -1139,9 +1139,11 @@ them.*
         one has, by Corollary H₂ and Lemma LIN, only real tangent planes T at the branches of
         its real points, each met by the span of every maximal cone, with even first non-real
         order k at smooth branches (a non-real T or an odd k forces W invariant under T_ξ, and
-        then Lemma CYL applies). By Corollary H₅ some point where (S) fails has a
-        cuspidal branch, or a smooth one with Re g₂(p) = 0 or with a cone σ ∋ ξ such that
-        span σ ⊆ Re T + ℝ Re g₂(p). For rational Re T, W is fibred by curves in cosets of
+        then Lemma CYL applies). By Corollaries H₅ and H₅⁺ some point where (S) fails has a
+        cuspidal branch, or a smooth one with Re g₂(p) = 0, or with k = 2 and an edge of Γ at
+        ξ̂ on the half circle Σ⁻ of span(p, Re g₂(p)) from p through −Re g₂(p) to −p (there the
+        boundary loop winds once around it), or with k ≥ 4 and the coefficient of Corollary
+        H₅⁺(b) vanishing at such an edge. For rational Re T, W is fibred by curves in cosets of
         T_{Re T}, as in Lemma D2. With Gallinaro's theorem, s ≥ 1 at every real point smooth
         on C (Corollary GG₀: at s = 0 Corollary GG applies under (E), and Lemmas EF and CYL
         without it), so each real tangent plane lies in a rational hyperplane. By Corollary RP₀
@@ -1174,9 +1176,11 @@ them.*
    * *Tools to try.*
      * In case 2, the boundary terms of Lemma H at the degenerate points are what is left: the
        winding of the nearly retraced loop of Corollary H₅ around the edges at ξ, decided at the
-       next order (and, at a cusp, by the 2k_b swings of the loop). Paired with the cycles c_q of
-       Corollary H₂ the relation is an identity of linear functions of q ∈ ∧²ℝ⁴,
-       δ₁μ = ±Σ_j L_j, with L_j carried by the cones at the j-th point. In case 3 the
+       next order (and, at a cusp, by the 2k_b swings of the loop). *Done for smooth points
+       (Corollary H₅⁺):* at k ≥ 4 the third- and fourth-order real parts make it vanish; at
+       k = 2 it is ±1 at every edge on Σ⁻, so there the relation has non-zero terms. Paired with
+       the cycles c_q of Corollary H₂ the relation is an identity of linear functions of
+       q ∈ ∧²ℝ⁴, δ₁μ = ±Σ_j L_j, with L_j carried by the cones at the j-th point. In case 3 the
        half relation reads δ₊x = Σ (terms on one side); at points of a real branch the two
        sides are conjugate halves with opposite classes, so the argument of Corollary H₂ gives
        nothing there.

@@ -555,7 +555,9 @@ So for n = 4 a generically reduced component is bad only through closed conditio
   direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone,
-  with a degenerate point where (S) fails (Corollary H₅), and, with Gallinaro, s ≥ 1 at every
+  with a degenerate point where (S) fails (Corollary H₅; by Corollary H₅⁺ a cusp, h = 0, k = 2
+  with an edge on the half circle Σ⁻, or k ≥ 4 with a vanishing coefficient), and, with
+  Gallinaro, s ≥ 1 at every
   real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and CYL otherwise).
   By Corollary RP₀ (no Gallinaro), s = 1 there only on the degenerate lines of Lemma NC(b)
   (ξ₀ on a ray of Trop(W) up to sign, or in the span of a cone); otherwise s = 2, with Re T
