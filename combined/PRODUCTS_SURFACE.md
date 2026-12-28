@@ -4767,6 +4767,18 @@ near each of them for K large. ∎
   set), and n ≡ 0, where the first non-zero order of the q-rows takes the role of n. For free X
   some order is non-zero on the chart family, as in Lemma NC(b): otherwise X would contain an
   open subset of the affine plane {q₁·y = −c₁, q₂·y = −c₂}.
+* **An omitted w* in the rigid case.** Here N^♮ = n(ξ₀) does not depend on L (e = 0), so:
+  * in Theorem BC₂(b) the derivative condition can be dropped: an isolated zero γ₁ ∈ D° of
+    det(κ, n) with κ(γ₁) ≠ 0 suffices, by the rescaling u = K^{−1/k}τ and Rouché, as in the
+    proof above. With [κ] not constant on D this fails only for [n] exceptional, as for [g];
+  * in Theorem BC₂(a) the condition at a corner on the components of Df(P)^{−1}ν is the
+    tangency condition for f(D′), since only u₁u₂ ≠ 0 is needed when N^♮ does not depend on
+    L. f(D) and f(D′) have one tangent direction each at 0 (f étale). So if [n(ξ)] moves with
+    ξ, Theorem BC₂(a) applies at every étale isolated point P, at all but finitely many ξ.
+  * So for an omitted w* the rigid rational planes are left only when every isolated point of
+    f^{−1}(0) is non-étale or has [n(ξ)] tangent to f(D) or f(D′) for every ξ (which needs
+    [n] constant), and every coincidence curve has [κ] constant and different from every
+    [n(ξ)] (or [n] exceptional), or n ≡ 0.
 * `num/bc2i_check.py` (§5): X = {(y₁ − a)(y₂ − b) = ε₁} × {(y₃ − c)(y₄ − d) = ε₂}, a product of
   hyperbolas with the rigid plane span(e₂, e₄), and W = {w₁ = e^a + (w₃ − e^c)(1 + w₂),
   w₄ = B + w₂ + w₃}, whose fibre over w* = (e^a, e^c) is the curve w₁ = e^a, w₃ = e^c. Here

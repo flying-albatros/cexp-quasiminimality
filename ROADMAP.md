@@ -1129,7 +1129,9 @@ them.*
         χ^m). Left: rigid rational planes, along whose end q₁·y and q₂·y tend to constants, with
         the value attained only along curves of χ⁻¹(w*) whose leading direction [g] is constant
         and misses the frozen directions [n(ξ)] (Proposition BC₂ᵢ settles the others), or
-        omitted with Theorem BC₂'s transversality failing; and rational planes without (E)
+        omitted with Theorem BC₂'s transversality failing (in the rigid case only at non-étale
+        isolated points, or with [n(ξ)] constant and tangent, and at coincidence curves with
+        [κ] constant; the remarks after Proposition BC₂ᵢ); and rational planes without (E)
         (Lemma D2₀, Proposition D2₀⁺).
         (For X not free, also the rational hyperplanes where (ν_W) fails, Theorem LS_W; but
         X × W free includes X additively free, so this is outside the conjecture.)
