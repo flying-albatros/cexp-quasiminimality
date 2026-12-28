@@ -792,6 +792,10 @@ following positivity.
 * A positive answer, with Corollary KD₁, would leave of n = 4 (W schön, C generically reduced)
   only the cones on which every component that carries leading count is a doubly cancelling
   plane of item 1.
+* A positive answer is sufficient, not necessary. A component can be good without carrying
+  leading count: through ray contacts (Lemma W₈), whose contact set has measure 0. What n = 4
+  needs is weaker: that C is not made of components of items 2, 3 and 5 and doubly cancelling
+  planes alone.
 
 **Item 3 after this note.** Let C′ be a bad non-real component in no real hyperplane, with real
 points (all with real tangent planes, by Corollary H₂ and Lemma LIN). Then one of the following

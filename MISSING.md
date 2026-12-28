@@ -47,7 +47,8 @@ outside explicit residues, and most of the test case n = 4, e = 2.
        carry deg χ points per lattice point.
      * Its positivity, the analogue of Gallinaro's Lemma 7.9, is open for generically reduced C
        (Question MP, `combined/GLOBAL_N4.md` §5). It fails without reducedness, while points
-       still exist.
+       still exist. It is sufficient but not necessary: components good through ray contacts
+       carry none of it.
    * The whole-cone topology gives Theorem HQ there.
    * The degree of the coincidence character gives Theorem KD (`combined/GLOBAL_N4.md` §4). On a
      rational plane with (E) it finds the points without deciding which point of the fibre they
