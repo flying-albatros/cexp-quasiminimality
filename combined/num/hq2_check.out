@@ -1,20 +1,9 @@
-(a) eta = s e + c + O(1/s), e non-real:
-  ray direction     0.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction    45.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction    90.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   135.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   180.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   225.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   270.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   315.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-(b) Re(k/w) = +0.600: the excluded half-line should be at 0 deg
-    eta = (k s^2 + (0.3+0.2i) s + 0.4, s):
-  ray direction     0.0 deg:  hit at L = 100:n 1000:n 10000:n 100000:n
-  ray direction    45.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction    90.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   135.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   180.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   225.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   270.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-  ray direction   315.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
-    exact parabola eta = (k s^2, s): image = complement of the parabolic region sign(Re g) X > |g|^2 Y^2/|Re g|, g = k/w;  mismatches on a 21 x 15 grid: 0
+Part 1: min over cases of min(-min, max) of Re(z sigma^b)/|z| on the zero rays: 0.500 (a = 12, b = 8); positive means both signs
+Part 2: m, k | worst relative residual | slope of log|tau| vs log t (predicted)
+  1, 2 | 2.5e-62 | -1.0000 .. -1.0000 (-1.0000)  [15 targets x 4 values of t]
+  1, 3 | 1.4e-64 | -0.5007 .. -0.4987 (-0.5000)  [15 targets x 4 values of t]
+  1, 4 | 1.3e-65 | -0.3339 .. -0.3304 (-0.3333)  [15 targets x 4 values of t]
+  2, 3 | 5.9e-64 | -1.0000 .. -1.0000 (-1.0000)  [15 targets x 4 values of t]
+  2, 5 | 4.0e-65 | -0.3337 .. -0.3328 (-0.3333)  [15 targets x 4 values of t]
+  3, 4 | 1.6e-57 | -1.0000 .. -1.0000 (-1.0000)  [15 targets x 4 values of t]
+  3, 7 | 1.2e-63 | -0.2522 .. -0.2482 (-0.2500)  [15 targets x 4 values of t]

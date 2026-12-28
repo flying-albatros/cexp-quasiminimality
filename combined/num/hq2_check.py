@@ -1,94 +1,84 @@
-"""Check of the image lemma behind Proposition HQ2 (GLOBAL_N4.md §2).
+"""Check of Proposition HQ2 (GLOBAL_N4.md §2): a non-real leading normal term gives contacts.
 
-D is an affine complex curve in E_C = C^2, R(eta) := Re(w eta) in R^2, for a fixed w in C^x.
-(a) A branch at infinity with a non-real direction e: R(D) contains the exterior of a disc.
-(b) A real direction xi = e1 with a simple tangency (eta1 = k s^2 + O(s), eta2 = s): R(D) is the
-    complement of a parabolic region around ONE half-line of R xi, of direction sign(Re(k/w)).
-For a ray from a base point in direction (cos phi, sin phi) we test whether its points at
-distance L lie in R(D), by solving Re(w eta(s)) = x for s with Newton's method from many starts.
+Part 1 (the sign lemma). For a > b >= 1 and z in C^x, on the 2a zero rays of Re(z sigma^a) the
+values Re(z sigma^b) take both signs. Checked for a <= 14, all b < a, 400 random phases each.
+
+Part 2 (the far field). A branch at the real point xi = e1 with real tangent plane E = span(e1, e2):
+zeta(tau) = e1 + tau^m e2 + sum_{j >= k} tau^j g_j, g_j in C^2 = N_C, with Re g_k, Im g_k
+independent and later terms random (so the branch lies in no hyperplane). For a target
+(u + t r, v) in E + N with r not parallel to xi, solve Re(omega zeta(tau)) = (u + t r, v) as in the
+proof: omega = z(tau) tau^-k from the N-equation, then Newton in s = 1/tau from the predicted ray.
+Reported: the largest relative residual of the four real equations, and the slope of
+log|tau| against log t, which the proof predicts to be -1/(k - m).
 """
-import numpy as np
+import random
+import mpmath as mp
 
-rng = np.random.default_rng(1)
-w = 0.7 - 1.1j
+mp.mp.dps = 80
+random.seed(5)
 
-
-def solve(F, J, x, starts):
-    for s0 in starts:
-        s = s0
-        for _ in range(60):
-            f = F(s) - x
-            if np.hypot(*f) < 1e-10 * (1 + np.hypot(*x)):
-                return s
-            Jm = J(s)
-            try:
-                d = np.linalg.solve(Jm, f)
-            except np.linalg.LinAlgError:
-                break
-            s = s - (d[0] + 1j * d[1])
-            if abs(s) > 1e9:
-                break
-    return None
+# Part 1
+worst = None
+for a in range(2, 15):
+    for b in range(1, a):
+        for _ in range(400):
+            phase = random.uniform(0, 2 * mp.pi)
+            vals = [mp.cos(b * (mp.pi / 2 - phase + j * mp.pi) / a + phase) for j in range(2 * a)]
+            lo, hi = min(vals), max(vals)
+            gap = min(-lo, hi)
+            if worst is None or gap < worst[0]:
+                worst = (gap, a, b)
+print(f"Part 1: min over cases of min(-min, max) of Re(z sigma^b)/|z| on the zero rays: "
+      f"{float(worst[0]):.3f} (a = {worst[1]}, b = {worst[2]}); positive means both signs")
 
 
-def make(eta, deta):
-    def F(s):
-        z = w * eta(s)
-        return np.array([z[0].real, z[1].real])
-
-    def J(s):  # real Jacobian of s = a + ib -> R(eta(s))
-        dz = w * deta(s)
-        return np.array([[dz[0].real, -dz[0].imag], [dz[1].real, -dz[1].imag]])
-    return F, J
+def lsolve(g, v):
+    M = mp.matrix([[mp.re(g[0]), -mp.im(g[0])], [mp.re(g[1]), -mp.im(g[1])]])
+    x = mp.lu_solve(M, mp.matrix([v[0], v[1]]))
+    return x[0] + 1j * x[1]
 
 
-def test(eta, deta, L_list, phis, label, scale):
-    F, J = make(eta, deta)
-    print(label)
-    for phi in phis:
-        d = np.array([np.cos(phi), np.sin(phi)])
-        hits = []
-        for L in L_list:
-            x = 3.0 * np.array([0.3, -0.2]) + L * d
-            starts = []
-            for sc in scale(L):
-                starts += [sc * np.exp(2j * np.pi * kk / 24) for kk in range(24)]
-                starts += list(sc * (rng.normal(size=8) + 1j * rng.normal(size=8)))
-            hits.append(solve(F, J, x, starts) is not None)
-        print(f"  ray direction {np.degrees(phi):7.1f} deg:  hit at L = "
-              + " ".join(f"{L:g}:{'y' if h else 'n'}" for L, h in zip(L_list, hits)))
+def far_field(m, k, gs, v, u, r, ts):
+    def gam(tau):
+        return [sum(g[i] * tau**j for j, g in gs) for i in range(2)]
+    zv = lsolve(dict(gs)[k], v)
+    a, b = k, k - m
+    rows = []
+    for t in ts:
+        X, Y = u[0] + t * r[0], u[1] + t * r[1]
+        eps = 1 if Y > 0 else -1
+        cands = [(mp.pi / 2 - mp.arg(zv) + j * mp.pi) / a for j in range(2 * a)]
+        th = max(cands, key=lambda th: eps * mp.re(zv * mp.expj(b * th)))
+        lam = (abs(Y) / (eps * mp.re(zv * mp.expj(b * th)))) ** (mp.mpf(1) / b)
+        s0 = lam * mp.expj(th)
+
+        def F(sr, si):
+            tau = 1 / (sr + 1j * si)
+            om = lsolve(gam(tau), v) / 1  # Re(om gamma(tau)) = v
+            return [mp.re(om) - X, mp.re(om * tau**m) - Y]
+        sol = mp.findroot(F, (mp.re(s0), mp.im(s0)), tol=mp.mpf(10)**-60, maxsteps=200)
+        tau = 1 / (sol[0] + 1j * sol[1])
+        om = lsolve(gam(tau), v)
+        zeta = [1, tau**m] + gam(tau)
+        target = [X, Y, v[0], v[1]]
+        res = max(abs(mp.re(om * zeta[i]) - target[i]) for i in range(4)) / (abs(X) + abs(Y))
+        rows.append((t, abs(tau), res))
+    return rows
 
 
-L_list = [1e2, 1e3, 1e4, 1e5]
-phis = np.radians([0, 45, 90, 135, 180, 225, 270, 315])
+def rc():
+    return mp.mpc(random.uniform(-1, 1), random.uniform(-1, 1))
 
-e = np.array([1.0, 0.4 + 0.9j])          # a non-real asymptotic direction
-c = np.array([0.5 - 0.2j, 1.3])
-test(lambda s: s * e + c + np.array([0.2, -0.1]) / s,
-     lambda s: e - np.array([0.2, -0.1]) / s**2,
-     L_list, phis, "(a) eta = s e + c + O(1/s), e non-real:", lambda L: [L / 3, L, 3 * L])
 
-k = w * (0.6 + 0.8j)
-gamma = k / w
-print(f"(b) Re(k/w) = {gamma.real:+.3f}: the excluded half-line should be at "
-      f"{0 if gamma.real > 0 else 180} deg")
-test(lambda s: np.array([k * s**2 + (0.3 + 0.2j) * s + 0.4, s]),
-     lambda s: np.array([2 * k * s + (0.3 + 0.2j), 1.0 + 0j]),
-     L_list, phis, "    eta = (k s^2 + (0.3+0.2i) s + 0.4, s):",
-     lambda L: [np.sqrt(L) / 3, np.sqrt(L), 3 * np.sqrt(L), L / 3, L, 3 * L])
-
-# exact image for the parabola: X <= |g|^2 Y^2 / Re g - Re(...) with g = k/w (here w*eta1 = k*w s^2):
-# check on a grid against the closed form of the excluded region, for eta1 = k s^2, eta2 = s.
-F, J = make(lambda s: np.array([k * s**2, s]), lambda s: np.array([2 * k * s, 1.0 + 0j]))
-gp = (k * w) / w**2   # Re(w*k*s^2) with s = (Y + i tau)/w gives Re(gp (Y + i tau)^2)
-bad = 0
-for X in np.linspace(-50, 50, 21):
-    for Y in np.linspace(-7, 7, 15):
-        inside_excl = (np.sign(gp.real) * X > abs(gp)**2 * Y**2 / abs(gp.real) + 1e-6)
-        s = solve(F, J, np.array([X, Y]),
-                  [5 * np.exp(2j * np.pi * kk / 16) for kk in range(16)]
-                  + [0.5 * np.exp(2j * np.pi * kk / 8) for kk in range(8)])
-        if (s is not None) == inside_excl:
-            bad += 1
-print(f"    exact parabola eta = (k s^2, s): image = complement of the parabolic region"
-      f" sign(Re g) X > |g|^2 Y^2/|Re g|, g = k/w;  mismatches on a 21 x 15 grid: {bad}")
+print("Part 2: m, k | worst relative residual | slope of log|tau| vs log t (predicted)")
+ts = [mp.mpf(10)**e for e in (2, 4, 6, 8)]
+for (m, k) in [(1, 2), (1, 3), (1, 4), (2, 3), (2, 5), (3, 4), (3, 7)]:
+    gs = [(k, [mp.mpc(1, 0.3), mp.mpc(-0.4, 0.9)]), (k + 1, [rc(), rc()]), (k + 2, [rc(), rc()])]
+    worst_res, slopes = 0, []
+    for v in [(1, 0.5), (-0.7, 1.2), (0.2, -1.0)]:
+        for r in [(1, 1), (-2, 1), (0.5, -1), (3, -0.2), (0, 1)]:
+            rows = far_field(m, k, gs, v, (0.3, -0.2), r, ts)
+            worst_res = max(worst_res, max(x[2] for x in rows))
+            slopes.append((mp.log(rows[-1][1]) - mp.log(rows[-2][1])) / mp.log(100))
+    print(f"  {m}, {k} | {float(worst_res):.1e} | {float(min(slopes)):.4f} .. "
+          f"{float(max(slopes)):.4f} ({-1 / (k - m):.4f})  [15 targets x 4 values of t]")

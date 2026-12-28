@@ -49,7 +49,8 @@ outside explicit residues, and most of the test case n = 4, e = 2.
        (Question MP, `combined/GLOBAL_N4.md` §5). It fails without reducedness, while points
        still exist. It is sufficient but not necessary: components good through ray contacts
        carry none of it.
-   * The whole-cone topology gives Theorem HQ there.
+   * The whole-cone topology gives Theorem HQ there, and with the far field of Proposition HQ₂
+     it excludes generic real points on bad components (Corollary HQ₃).
    * The degree of the coincidence character gives Theorem KD (`combined/GLOBAL_N4.md` §4). On a
      rational plane with (E) it finds the points without deciding which point of the fibre they
      tend to. With Proposition KD₂, Corollary KD₁ then reduces n = 4 (C generically reduced) to
@@ -129,16 +130,13 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
      integral class of S³ ∖ Γ, δ₁ = deg ℙ(C′) (Corollary H₆).
    * Real points that are singular on C (cusps, crossings with other components) are only
      partly covered (Lemmas E₂′, TC, E₂β).
-   * **Globally** (`combined/GLOBAL_N4.md` §2, Theorem HQ), such a component is of one of two
-     kinds:
-     * at every real point, every branch (of multiplicity m) has its Puiseux terms of orders
-       m + 1, …, 2m + 1 on one line of the normal plane;
-     * C′ lies in a non-real hyperplane H, and E := H ∩ ℝ⁴ contains every real point of C′ and
-       every real tangent plane. Then the boundary bivector M of Proposition HF is a multiple of
-       the Plücker vector of E, and the stable degree of Trop(W) on the planes Re(ℂζ), ζ ∈ C′, is
-       that of the plane E. If E is rational with W fibred over T_E (as Gallinaro's theorem
-       gives), ℙ(C′) meets the line ℙ(E_ℂ) only at real points, each singular or of contact
-       order ≥ 3, so deg ℙ(C′) ≥ 3 (Proposition HQ₂).
+   * **Globally** (`combined/GLOBAL_N4.md` §2, Corollary HQ₃): at every real point, every branch
+     (of multiplicity m) has its first non-zero normal Puiseux term a complex multiple of a real
+     vector of the normal plane, and its terms of orders m + 1, …, 2m + 1 on one line of the
+     normal plane. A branch whose first normal term is not of this form gives points, through
+     the balanced slices of Trop(W) parallel to its tangent plane (Proposition HQ₂). A branch
+     with generic terms would put C′ in a non-real hyperplane, where every first normal term is
+     of that form (Theorem HQ(e)). So the hyperplane configuration of Theorem HQ does not occur.
 
      In particular every point of Corollary H₅⁺(c) is generic, so a component with one has the
      second kind. By Corollary FP₁, the rational planes E (s = 2) and the rational planes of
@@ -152,11 +150,12 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
 
 What would finish n = 4: show that no free rotund X × W can have *all* components of C of these
 kinds, or exhibit one that does (a first candidate shape for a counterexample). Lemma G4 shows
-that the D2 planes alone cannot fill C. For item 3, what is left is the hyperplane configuration
-of Theorem HQ and the components without a generic real point (`combined/GLOBAL_N4.md` §4,
-with next steps). Item 1 is left only with the double cancellation of Proposition KD₂. By
-Corollary KD₁, a positive answer to Question MP (`combined/GLOBAL_N4.md` §5) would leave only
-cones on which every component carrying the leading count is such a plane.
+that the D2 planes alone cannot fill C. For item 3, what is left is the components without a
+generic real point, whose real branches all have a real first normal direction (Corollary HQ₃,
+`combined/GLOBAL_N4.md` §5, with next steps). Item 1 is left only with the double cancellation
+of Proposition KD₂. By Corollary KD₁, a positive answer to Question MP (`combined/GLOBAL_N4.md`
+§5) would leave only cones on which every component carrying the leading count is such a
+plane.
 
 ## 3. Density: what is left
 

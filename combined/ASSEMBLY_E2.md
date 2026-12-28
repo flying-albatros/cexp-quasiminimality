@@ -499,10 +499,11 @@ otherwise it is of type (M), item 6.
   sign on a bad C′ (Proposition HF).
   * One branch at a real point, with a real tangent plane T and generic Puiseux terms, then puts
     C′ in a non-real hyperplane H with H ∩ ℝ⁴ = Re T (Lemma HT, Corollary HF₁, Theorem HQ).
-  * Then all the real points of C′ lie in Re T, with tangent planes Re T.
-  * If Re T is rational and W is fibred over T_{Re T}, the fibres' tropical curves force a
-    contact unless ℙ(C′) meets ℙ((Re T)_ℂ) only at real points, each singular or of contact
-    order ≥ 3 (Proposition HQ₂). So no conic is left there.
+  * Then the first normal Puiseux term of that branch is not a multiple of a real vector. Seen
+    from Re T, such a branch meets a balanced slice of Trop(W) parallel to Re T, and Theorem E_m
+    applies (Proposition HQ₂). So a bad C′ has no such branch: at every real point every branch
+    is degenerate in the sense of Lemma HT and has a real first normal direction (Corollary
+    HQ₃).
   * At most two rational planes occur as such Re T or as the D2 planes of items 2 and 5, over
     all components, unless W is invariant under a one-dimensional torus (Lemma FP,
     Corollary FP₁).
@@ -526,8 +527,8 @@ So for n = 4 a generically reduced component is bad only through closed conditio
   curve (Proposition BC₂ᵢ, Theorem BC₂(b)); or a rational real plane without (E);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone
-  (by Theorem HQ of `GLOBAL_N4.md`: in a non-real hyperplane through one of them, or with no
-  branch at a real point with generic Puiseux terms),
+  (by Corollary HQ₃ of `GLOBAL_N4.md`: with no branch at a real point with generic Puiseux
+  terms, and every first normal Puiseux term a complex multiple of a real vector),
   with a degenerate point where (S) fails (Corollary H₅; by Corollary H₅⁺ a cusp, h = 0, k = 2
   with an edge on the half circle Σ⁻, or k ≥ 4 with a vanishing coefficient). With Gallinaro,
   s ≥ 1 at every real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and
