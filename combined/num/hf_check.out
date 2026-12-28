@@ -1,0 +1,19 @@
+Part 1: Lemma TB on F = L1 x L2, xi = e1, k = 2 loop
+  local winding numbers at the edges towards e3, e4, -e3-e4: [0, 0, 1]
+  random q    lk(b, c_q) = +1.238471   <xi ^ u, q> = +1.238471
+  random q    lk(b, c_q) = +2.082825   <xi ^ u, q> = +2.082825
+  random q    lk(b, c_q) = +2.002248   <xi ^ u, q> = +2.002248
+  random q    lk(b, c_q) = -2.368034   <xi ^ u, q> = -2.368034
+  q = xi ^ v  lk(b, c_q) = +0.000000   <xi ^ u, q> = +0.000000
+  q = xi ^ v  lk(b, c_q) = -0.000000   <xi ^ u, q> = +0.000000
+  sum of the edge vectors at xi: [0. 0. 0. 0.]
+Part 2: Lemma HT and Corollary HF1
+  M = rank 4 r = 1e-02  min -2.193e-02  max +2.206e-02  both signs
+  M = rank 4 r = 1e-03  min -2.199e-03  max +2.200e-03  both signs
+  M = xi ^ m r = 1e-02  min -3.174e-07  max +3.280e-07  both signs
+  M = xi ^ m r = 1e-03  min -3.222e-10  max +3.233e-10  both signs
+  M = xi ^ p r = 1e-02  min -3.515e-09  max -3.485e-09  one sign
+  M = xi ^ p r = 1e-03  min -3.502e-13  max -3.498e-13  one sign
+  generic curve, M = xi ^ p: min -0.328, max +101806.241 over |Re t|, |Im t| <= 6 (both signs)
+  curve in span_C(xi, p, n_c): min +0.000e+00, max +5.554e+05; max |h - |g|^2 det_N| = 2.3e-10
+all checks passed

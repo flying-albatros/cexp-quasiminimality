@@ -251,8 +251,10 @@ O(1/K).
 * **Step 1, the global step for e = 2, first test n = 4 (in progress).** Show that a free rotund
   X × W with n = 4 cannot be bad at every component of C, or write down one that is. The tools
   are the circle-bundle argument (Lemma H, Theorem H and Corollaries H′, H₂–H₆, Lemmas RH, RL,
-  LIN; `combined/PRODUCTS_SURFACE.md` §2i) and the real-type rows (Corollaries RT, RP, RP₂,
-  RP₀, Lemma FC, Proposition BC₂ᵢ). What is left is `MISSING.md` §2.4.
+  LIN; `combined/PRODUCTS_SURFACE.md` §2i), its global form (Proposition HF, Theorem HQ, Lemma
+  FP; `combined/GLOBAL_N4.md`, which also assesses counting, Gallinaro's method and deformation
+  as global routes) and the real-type rows (Corollaries RT, RP, RP₂, RP₀, Lemma FC, Proposition
+  BC₂ᵢ). What is left is `MISSING.md` §2.4.
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.

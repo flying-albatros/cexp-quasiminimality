@@ -40,6 +40,11 @@ outside explicit residues, and most of the test case n = 4, e = 2.
    has many elsewhere (Lemma D2₀, Example HD in `combined/PRODUCTS_SURFACE.md`). A global
    argument is needed that finds *some* good component. For n = 4 it is reduced to the
    configurations of §2.4.
+   * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
+     method, the whole-cone topology, deformation, and a counterexample search. None finishes.
+     * The positivity step of Gallinaro's Lemma 7.9 has no analogue for non-linear X.
+     * The indicator-level count vanishes on bad components while points exist.
+   * The whole-cone topology gives Theorem HQ there.
 2. **Codimension e ≥ 3 (milestone M3).** Only almost every linear position of X is done
    (Theorems G, G_V; Corollary Mg_V), plus smooth real points with condition (E) [P, Gal]. Omitted
    coincidence values in codimension e ≥ 3 have no chart. A complexity measure that decreases
@@ -108,6 +113,19 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
      integral class of S³ ∖ Γ, δ₁ = deg ℙ(C′) (Corollary H₆).
    * Real points that are singular on C (cusps, crossings with other components) are only
      partly covered (Lemmas E₂′, TC, E₂β).
+   * **Globally** (`combined/GLOBAL_N4.md` §2, Theorem HQ), such a component is of one of two
+     kinds:
+     * every real point is singular on C′, or has Re g₂, Im g₂, Re g₃, Im g₃ on one line of the
+       normal plane;
+     * C′ lies in a non-real hyperplane H, and E := H ∩ ℝ⁴ contains every real point of C′ and
+       every real tangent plane. Then the boundary bivector M of Proposition HF is a multiple of
+       the Plücker vector of E, and the stable degree of Trop(W) on the planes Re(ℂζ), ζ ∈ C′, is
+       that of the plane E.
+
+     In particular every point of Corollary H₅⁺(c) is generic, so a component with one has the
+     second kind. By Corollary FP₁, the rational planes E (s = 2) and the rational planes of
+     items 2 and 5 are at most two in all, unless W is invariant under a one-dimensional torus;
+     two force W to be a product of curves up to isogeny.
 4. **Non-reduced components (M):** no simple initial root at any weight; the blind case of
    Corollary KS₂ at a multiple root of g; non-real reduced normals; sign failures at every
    corner.
@@ -116,9 +134,9 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
 
 What would finish n = 4: show that no free rotund X × W can have *all* components of C of these
 kinds, or exhibit one that does (a first candidate shape for a counterexample). Lemma G4 shows
-that the D2 planes alone cannot fill C. For the configurations of item 3, Corollary H₆ is
-the most promising global constraint: the boundary loops must sum to δ₁ times an integral class,
-and at a point with k = 2 each loop is a signed sum of meridians of the edges on Σ⁻.
+that the D2 planes alone cannot fill C. For item 3, what is left is the hyperplane configuration
+of Theorem HQ and the components without a generic real point (`combined/GLOBAL_N4.md` §4,
+with next steps). Item 1 is untouched by any global argument so far.
 
 ## 3. Density: what is left
 
