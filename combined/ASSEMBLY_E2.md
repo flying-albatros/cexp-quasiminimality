@@ -484,9 +484,11 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   planes P with ξ ∈ P ⊆ Re T, T the tangent plane of the branch; Corollary H₂, any number of
   such points). Near ξ the planes P_z reach a tangent limit plane with both orientations, and
   the linking pairing with a transverse cone is linear and positive. At a branch with T not
-  real this means that every cone has ξ in its span or lies in Re T, which forces ±ξ ∈ Trop(W)
-  and makes Trop(W) the union of its cones in Re T and half-planes bounded by ℝξ; with T real,
-  that every cone meets Re T.
+  real this means that every cone has ξ in its span or lies in Re T. That forces ±ξ ∈ Trop(W)
+  and makes W invariant under the torus T_ξ (Lemma LIN, projecting Trop(W) along ξ), and then X × W
+  reduces to a surface times a curve in n = 3, where Theorem PCZ gives the points (Lemma CYL),
+  unless X maps onto a plane modulo ℂξ. With T real it means span σ ∩ Re T ≠ 0 for every
+  maximal cone σ; for rational Re T, W is then fibred by curves in cosets of T_{Re T}.
   At such points the local lemmas (E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂κ⁺, E₂β, E₂π, E₂π′, Corollary W₈′,
   Theorem LS_W) still give charts, except when R_B = ℝr_B with every two-sided zero ray on ℝξ₀
   and every cone with the sign condition containing ξ₀ in its span; when R_B has dimension 2 and
@@ -518,8 +520,9 @@ So for n = 4 a generically reduced component is bad only through closed conditio
 * in a real hyperplane H (for free X): a non-real plane through a real v₀ with every relevant
   direction of Trop(W) ∩ H on ℝv₀, a dividing real component hyperbolic with respect to every
   relevant direction, or a real plane;
-* or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W) and
-  every tangent limit plane at every real point met by every maximal cone, or a dividing real
+* or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
+  whose branches at real points have real tangent planes met by the span of every maximal cone
+  (or W invariant under T_ξ with X mapping onto a plane modulo ℂξ), or a dividing real
   component whose real branches are odd, meet Trop(W) or link Γ, with degenerate data of the
   local and real-type charts there.
 

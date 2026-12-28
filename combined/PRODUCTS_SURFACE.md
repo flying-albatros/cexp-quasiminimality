@@ -267,6 +267,11 @@ fibred by curves in cosets of exp(R).
 * **Rotundity.** For a rational M′: ℂ^{n−r} → ℂ^k, apply rotundity of X × W to M′∘π. This gives
   dim M′(X′) + dim [M′](W′) ≥ k. ∎
 
+*Correction (deg X′ = 1).* Gallinaro's theorem gives an exponential point of X′ × W′, and the
+lift needs one in π(X). That is automatic when π|_X is finite, that is, when C_X ∩ ker π = 0, so
+that π(X) = X′. Otherwise it needs the points of X′ × W′ to avoid the proper closed set
+X′ ∖ π(X), which Theorem PCZ gives for deg X′ ≥ 2 and which is not checked for an affine plane X′.
+
 *Remark (density).* Lemma CYL transfers existence, not density. Over an exponential point y′ of
 X′ × W′, the exponential points of X × W have T_R-coordinates s_R = e^{y_R}, with y_R an algebraic
 function of y′. Density in X × W would need these to be independent of the quotient data. That
@@ -3405,8 +3410,9 @@ maximal cones cross H, and over the cones inside H.
 > has infinitely many exponential points, by Theorem E_m or Lemma W₈.
 > * Neither (S) nor the number of real points at which it fails plays a role.
 > * If T is not real, the hypothesis fails only if every maximal cone σ has ξ ∈ span σ or
->   span σ ⊆ Re T, and then ξ and −ξ both lie in Trop(W). If T is real, it fails only if every
->   maximal cone meets the real plane Re T outside 0.
+>   span σ ⊆ Re T, and then ξ and −ξ both lie in Trop(W); by Lemma LIN below W is then invariant
+>   under the torus T_ξ, and Lemma CYL of §1 gives the points. If T is real, the hypothesis fails
+>   only if span σ ∩ Re T ≠ 0 for every maximal cone σ.
 
 *Proof.* Suppose C′ is bad.
 1. **One class near z_*.** By steps 1–3 of Theorem H, which use neither (S) nor non-reality,
@@ -3445,11 +3451,45 @@ maximal cones cross H, and over the cones inside H.
     in Re T and of half-planes bounded by ℝξ.
   * So at a real point satisfying (S), a branch with a non-real tangent plane always has a
     transverse tangent limit plane. Such a point is never an obstruction.
-  * *T real.* The exception is "every cone meets the real tangent plane" of §§2a–2b.
+  * *T real.* The exception is "every cone meets the real tangent plane" of §§2a–2b, for the
+    spans: span σ ∩ Re T ≠ 0 for all σ. If Re T is rational, the projection along it maps every
+    cone to a ray or a line, so W maps onto a curve of (ℂ^×)⁴/T_{Re T}: W is fibred by curves in
+    cosets of the 2-dimensional torus T_{Re T}, the structure of Lemma D2.
   * The earlier form of this corollary allowed only one real point failing (S), and used the
     relation of Lemma H. The linear function μ does without it.
   * No numerical check was made. The proof uses Lemma L, checked by `num/realpart/linkcheck.py`,
     and the leading term of the planes P_z at a real point.
+
+> **Lemma LIN (a degenerate real point forces a lineality) [P].** Let W ⊆ (ℂ^×)⁴ be a free
+> irreducible surface, ξ₀ ∈ ℝ⁴ ∖ 0, and E ⊆ ℝ⁴ a hyperplane through ξ₀. Suppose that every
+> maximal cone σ of Trop(W) has ξ₀ ∈ span σ or span σ ⊆ E. Then ℝξ₀ = ℝv for a primitive
+> v ∈ ℤ⁴, and W is invariant under the one-dimensional torus T_v.
+
+*Proof.* Write F for the support of Trop(W), with a rational fan structure. It is pure of
+dimension 2, connected through codimension one (Cartwright–Payne), and spans ℝ⁴, since W is free.
+1. **Half-planes.** As in the remark after Corollary H₂, a cone σ ⊄ E has a ray ρ off E, every
+   cone at ρ lies in the rational plane Π := span(ξ₀, ρ), and F contains a half-plane of Π bounded
+   by ℝξ₀, or all of Π.
+2. **ξ₀ is rational.** Otherwise no ray of F lies on ℝξ₀. Two distinct rational planes through
+   ξ₀ would meet in the rational line ℝξ₀, so every cone off E lies in one plane Π. A ray of F
+   in E then has all its neighbours in E, since a neighbour off E lies in Π, and Π ∩ E = ℝξ₀
+   contains no ray. So the cones in E and those in Π share no ray. By connectivity through
+   codimension one, F ⊆ E or F ⊆ Π, and either contradicts freeness.
+3. **The quotient.** Take v primitive on ℝ₊ξ₀ and π: (ℂ^×)⁴ → (ℂ^×)⁴/T_v ≅ (ℂ^×)³ with
+   tropicalisation π_ℝ. Then Trop of the closure of π(W) is π_ℝ(F) (tropicalisation commutes with
+   monomial maps). The cones in E map into the plane π_ℝ(E); a cone off E has v in its span, so it
+   maps to a ray off π_ℝ(E), and there is one, since F ⊄ E. If dim π(W) = 2, π_ℝ(F) is pure of
+   dimension 2 (Bieri–Groves), so it lies in π_ℝ(E): a contradiction. So dim π(W) = 1. The generic
+   fibre of π on W is then a curve in a coset of T_v, that is, the whole coset, and W = π⁻¹(π(W)).
+   ∎
+
+* **Then Lemma CYL (§1) applies** with R = ℚv: the exponential points of X × W are those of
+  X′ × W′ lifted, with X′ the closure of the image of X modulo ℂv (a surface, by rotundity) and
+  W′ = W/T_v a free curve. Theorem PCZ gives them when deg X′ ≥ 2; for deg X′ = 1 Lemma CYL cites
+  Gallinaro's theorem, which gives a point but no count over the image of X. Density in X × W
+  is not claimed (the remark after Lemma CYL).
+* So in Corollary H₂ a branch with a non-real tangent plane is an obstruction only if W is
+  invariant under T_ξ and X maps onto a plane modulo ℂξ.
 
 **Real components.** If C′ is real, conjugation c: Ẑ → Ẑ maps A to itself, and it reverses the
 great circles: for ζ ∈ ν(z), F̂(e^{iθ}ζ̄/|ζ|) = Re(e^{−iθ}ζ)/|Re(e^{−iθ}ζ)|. So F̂ maps S_{c(z)}
@@ -3511,7 +3551,10 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
   * *Not real, with real points.* In no real hyperplane, bad only if (S) fails at some real
     point (Theorem H) and no maximal cone is transverse to a tangent limit plane at any real
     point (Corollary H₂). At a branch with a non-real tangent plane T this means that every
-    maximal cone has ξ in its span or lies in Re T, which needs ±ξ ∈ Trop(W). In a real
+    maximal cone has ξ in its span or lies in Re T, which needs ±ξ ∈ Trop(W) and makes W
+    invariant under T_ξ (Lemma LIN), and then Lemma CYL gives the points unless the quotient of
+    X by ℂξ is a plane. So the real points of a bad component have real tangent
+    planes, met by the span of every maximal cone. In a real
     hyperplane, bad only if C′ is a plane through a real v₀ with every relevant direction on
     ℝv₀ (Corollary H′, for free X). Elsewhere the local lemmas of §§2a–2b are still the source
     of charts with density, but existence no longer depends on them.
@@ -3526,10 +3569,10 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
   * the real hyperplane case, for free X, with every relevant direction exceptional (Corollary
     H′): C′ a non-real plane through a real v₀ with every relevant direction on ℝv₀, or C′ real,
     dividing and hyperbolic with respect to every relevant direction, or C′ a real plane;
-  * (S) failing at a non-real component in no real hyperplane, with every tangent limit plane at
-    every real point met by every maximal cone (Corollary H₂). At a non-real tangent plane T
-    this means Trop(W) = (its cones in Re T) ∪ (half-planes bounded by ℝξ), with ±ξ ∈ Trop(W);
-    at a real one, that every maximal cone meets Re T;
+  * (S) failing at a non-real component in no real hyperplane, with every branch at every real
+    point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ
+    (Corollary H₂, Lemmas LIN and CYL; or a non-real T with W invariant under T_ξ and X mapping
+    onto a plane modulo ℂξ);
   * dividing real components in no real hyperplane, outside Corollary H₄: an odd real branch
     (as every real component of odd degree has, a twisted cubic for instance), an even branch
     whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W) and no

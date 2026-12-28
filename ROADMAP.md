@@ -1085,7 +1085,11 @@ them.*
        bounded below by w_σ(P_z) for a transverse cone σ. So a bad component has no maximal cone
        transverse to a tangent limit plane at any real point, whatever (S) does and however
        many points fail it. At a non-real tangent plane T this forces ±ξ ∈ Trop(W), with
-       Trop(W) the union of its cones in Re T and half-planes bounded by ℝξ.
+       Trop(W) the union of its cones in Re T and half-planes bounded by ℝξ; projecting along ξ
+       (purity and connectivity of tropicalisations) then makes W invariant under the torus T_ξ
+       (Lemma LIN), and X × W reduces to a surface times a curve in n = 3, good by Theorem PCZ
+       (Lemma CYL; unless X is a plane modulo ℂξ). So only real tangent planes are left at
+       the real points of a bad component.
      * Real components (Corollaries H₃, H₄). Conjugation maps a fibre onto the same great circle
        reversed. If the real locus does not divide the normalisation, a path off the contacts
        joins a fibre to its conjugate, so 2[S(P)] = 0 in the free group H₁(S³ ∖ Γ). So a
@@ -1117,10 +1121,11 @@ them.*
         spot (B) of Theorem P for curves one dimension up (the light cone with timelike relevant
         rays); or C′ a real plane. For X not free, also the rational hyperplanes where (ν_W)
         fails (Theorem LS_W).
-     2. *Non-real components failing (S), in no real hyperplane,* with every tangent limit plane
-        at every real point met by every maximal cone (Corollary H₂). At a branch with a
-        non-real tangent plane T: ±ξ ∈ Trop(W), and Trop(W) is the union of its cones in Re T
-        and half-planes bounded by ℝξ. At a real T: every cone meets Re T. And at such points
+     2. *Non-real components failing (S), in no real hyperplane,* whose branches at real points
+        all have real tangent planes T with span σ ∩ Re T ≠ 0 for every maximal cone σ
+        (Corollary H₂, Lemmas LIN and CYL; a non-real T is left only with W invariant
+        under T_ξ and X a plane modulo ℂξ). For rational Re T, W is then fibred by curves in
+        cosets of T_{Re T}, as in Lemma D2. And at such points
         the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone of the
         sign condition containing ξ₀ in its span; a real tangent plane met by every cone; or
         flat stars in span(ξ₀, v_ρ) or with j_b = j₀.
@@ -1202,8 +1207,9 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
   * components in a real hyperplane that are exceptional for every relevant direction there
     (Lemma RH, Corollary H′; for free X): non-real planes through a real direction carrying all
     of them, dividing real components hyperbolic with respect to all of them, real planes;
-  * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), and no
-    maximal cone transverse to a tangent limit plane at any real point (Corollary H₂), and
+  * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), whose
+    real points have only real tangent planes, each met by the span of every maximal cone
+    (Corollary H₂, Lemma LIN), and
     dividing real components in no real hyperplane whose real branches are odd, meet Trop(W) or
     link Γ. There the local lemmas and the real-type rows are still the tools, and Lemma H adds
     a linear relation between the linking numbers of their boundary loops. Non-dividing real
