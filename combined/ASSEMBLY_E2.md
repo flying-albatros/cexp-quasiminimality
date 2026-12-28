@@ -491,7 +491,10 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   maximal cone σ; for rational Re T, W is then fibred by curves in cosets of T_{Re T}. At a smooth
   point with T real and odd first non-real order k (Lemma E₂τ⁺) the planes through ξ in
   Re T + ℝν_k are reached with both orientations too, and Lemma LIN applies again: only even k
-  is left there.
+  is left there. And for even k the boundary loop of Lemma H at ξ is a thin band that misses
+  Γ, so its term vanishes, when Re g₂(p) ≠ 0 and no cone at ξ has its span in Re T + ℝ Re g₂(p)
+  (Corollary H₅). If every point where (S) fails is of that kind, Lemma H's relation gives the
+  contradiction.
   At such points the local lemmas (E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂κ⁺, E₂β, E₂π, E₂π′, Corollary W₈′,
   Theorem LS_W) still give charts, except when R_B = ℝr_B with every two-sided zero ray on ℝξ₀
   and every cone with the sign condition containing ξ₀ in its span; when R_B has dimension 2 and

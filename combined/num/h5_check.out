@@ -1,0 +1,15 @@
+k = 2, five random edges
+  eps=1e-02  winding numbers [0, 0, 0, 0]  min angular distance to the rays 1.69e-01
+  eps=1e-03  winding numbers [0, 0, 0, 0]  min angular distance to the rays 1.84e-01
+  eps=1e-04  winding numbers [0, 0, 0, 0]  min angular distance to the rays 3.05e-01
+k = 2, edges in N and nearly along +-p
+  eps=1e-02  winding numbers [0, 0, 0, 0]  min angular distance to the rays 4.49e-02
+  eps=1e-03  winding numbers [0, 0, 0, 0]  min angular distance to the rays 6.00e-02
+  eps=1e-04  winding numbers [0, 0, 0, 0]  min angular distance to the rays 6.17e-02
+k = 4, five random edges
+  eps=1e-02  winding numbers [0, 0, 0, 0]  min angular distance to the rays 1.83e-01
+  eps=1e-03  winding numbers [0, 0, 0, 0]  min angular distance to the rays 1.85e-01
+excluded: an edge along -h (k = 2)
+  eps=1e-02  winding numbers [1, 0]  min angular distance to the rays 3.46e-03
+  eps=1e-03  winding numbers [1, 0]  min angular distance to the rays 3.53e-04
+all cases as Corollary H5 predicts

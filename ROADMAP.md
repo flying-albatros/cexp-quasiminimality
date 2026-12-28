@@ -1126,7 +1126,10 @@ them.*
         (Corollary H₂, Lemmas LIN and CYL; a non-real T is left only with W invariant
         under T_ξ and X a plane modulo ℂξ). At a smooth point the first non-real order k of
         Lemma E₂τ⁺ is even: for odd k the planes through ξ in Re T + ℝν_k are reached with both
-        orientations, and Lemma LIN applies. For rational Re T, W is fibred by curves in cosets
+        orientations, and Lemma LIN applies. Some such point is singular, or has
+        Re g₂(p) = 0 or a cone at ξ with span in Re T + ℝ Re g₂(p): otherwise every boundary loop
+        of Lemma H is a thin band missing Γ and the relation gives a contradiction (Corollary
+        H₅, `combined/num/h5_check.py`). For rational Re T, W is fibred by curves in cosets
         of T_{Re T}, as in Lemma D2. And at such points
         the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone of the
         sign condition containing ξ₀ in its span; a real tangent plane met by every cone; or

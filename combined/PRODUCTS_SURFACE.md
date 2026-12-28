@@ -3501,6 +3501,46 @@ dimension 2, connected through codimension one (Cartwright–Payne), and spans �
 * So in Corollary H₂ a branch with a non-real tangent plane is an obstruction only if W is
   invariant under T_ξ and X maps onto a plane modulo ℂξ.
 
+> **Corollary H₅ (thin boundary loops at real tangent planes) [P].** Let n = 4 and W free, and
+> let C′ be a component of C along which C is generically reduced, not real and in no real
+> hyperplane. Suppose that every real point ξ of C′ at which (S) fails is a smooth point of C′
+> with real tangent plane T and even first non-real order k (Lemma E₂τ⁺). Write C′ near ξ as the
+> graph ξ + τp + g(τp), g(τp) = Σ_j τ^jg_j(p), with p ∈ Re T ∩ ξ^⊥ and g valued in
+> N ⊗ ℂ, N := (Re T)^⊥. Suppose that h := Re g₂(p) ≠ 0 and that no maximal cone σ of Trop(W)
+> with ξ ∈ σ has span σ ⊆ Re T + ℝh. Then X × W has infinitely many exponential points.
+
+*Proof.* Suppose C′ is bad. As in the proof of Theorem H, A is a finite graph whose cycles are
+fibres, and the terms of the fibres in A vanish. Run steps 2–5 of Lemma H, using holomorphic lifts
+over discs at the points where (S) fails. Then δ₁x = Σ_ξ [b_ξ] in H₁(S³ ∖ Γ), where x is the class
+of the fibres and b_ξ := F̂ζ(∂D) for the lift ζ(τ) := ξ + β(τ), β(τ) := τp + g(τp), over
+D = {|τ| ≤ ε}. It is enough to show [b_ξ] = 0, since then x = 0, against Lemma L.
+1. **A chart.** In the gnomonic chart of S³ at ξ̂, with values in ξ^⊥, F̂ζ(τ) is Re β(τ), and Γ is
+   near ξ̂ the union of finitely many rays from 0: one for each maximal cone σ ∋ ξ with ξ a ray of
+   σ, and two opposite ones if ξ ∈ relint σ. b_ξ is γ(θ) := Re β(εe^{iθ}), which misses 0 and the
+   rays, since D minus its centre misses π(A).
+2. **The loop is nearly retraced.** γ(θ) = ε cos θ·p + n(θ) with
+   n(θ) := Σ_{j≥2} ε^jRe(e^{ijθ}g_j(p)) ∈ N, and γ(−θ) − γ(θ) = 2Σ_{j≥k} ε^j sin(jθ) Im g_j(p)
+   =: Δ(θ) ∈ N, since g_j(p) is real for j < k. If every segment [γ(θ), γ(−θ)] misses 0 and the
+   rays, the straight homotopy to m(θ) := (γ(θ) + γ(−θ))/2 stays off them, and m is a path
+   followed and then retraced, so [b_ξ] = 0.
+3. **The segments miss them.** A point of the segment is ε cos θ·p + n(θ) + uΔ(θ), u ∈ [0, 1].
+   For k > 2, n(θ) + uΔ(θ) = ε² cos(2θ)h + O(ε³); for k = 2 it is
+   ε²(cos(2θ)h + (2u − 1) sin(2θ) Im g₂(p)) + O(ε³).
+   * *A ray ℝ₊(ap + w), a ≠ 0, w ∈ N.* On it, ε cos θ·w/a = n(θ) + uΔ(θ). For w ≠ 0 this forces
+     cos θ = O(ε), so θ = ±π/2 + O(ε), and then cos θ·w/a = −εh + O(ε²). For small ε this needs
+     w ∈ ℝh, that is, a cone σ ∋ ξ with span σ ⊆ Re T + ℝh. For w = 0 the ray lies in Re T,
+     which the hypothesis also excludes.
+   * *A ray ℝ₊w, w ∈ N, and the point 0.* Then cos θ = 0, and the point is −ε²h + O(ε³), which
+     is not 0 and lies on ℝ₊w only if w ∈ ℝh.
+   * So for small ε no segment meets 0 or a ray. ∎
+
+* Corollary H₅ uses (S) at no point, and at the points where (S) fails it asks only for a
+  generic second-order term. With Lemma LIN (non-real T, or odd k), a bad non-real component in
+  no real hyperplane therefore has a real point where (S) fails which is singular, or where T is
+  real, k is even, and Re g₂(p) = 0 or some cone σ ∋ ξ has span σ ⊆ Re T + ℝ Re g₂(p).
+* `num/h5_check.py` (§5) checks steps 1–3: the loop has winding number 0 around every edge in
+  the allowed positions, and 1 around an edge along −h.
+
 **Real components.** If C′ is real, conjugation c: Ẑ → Ẑ maps A to itself, and it reverses the
 great circles: for ζ ∈ ν(z), F̂(e^{iθ}ζ̄/|ζ|) = Re(e^{−iθ}ζ)/|Re(e^{−iθ}ζ)|. So F̂ maps S_{c(z)}
 onto S(P_z) with the orientation opposite to that of F̂(S_z).
@@ -3581,8 +3621,10 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
     dividing and hyperbolic with respect to every relevant direction, or C′ a real plane;
   * (S) failing at a non-real component in no real hyperplane, with every branch at every real
     point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ; at a
-    smooth point the first non-real order k is even (Corollary H₂, Lemmas LIN and CYL). Or W
-    invariant under T_ξ, with X mapping onto a plane modulo ℂξ;
+    smooth point the first non-real order k is even (Corollary H₂, Lemmas LIN and CYL). And some
+    point where (S) fails is singular, or has Re g₂(p) = 0 or a cone σ ∋ ξ with
+    span σ ⊆ Re T + ℝ Re g₂(p) (Corollary H₅). Or W invariant under T_ξ, with X mapping onto a
+    plane modulo ℂξ;
   * dividing real components in no real hyperplane, outside Corollary H₄: an odd real branch
     (as every real component of odd degree has, a twisted cubic for instance), an even branch
     whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W) and no
@@ -5322,6 +5364,17 @@ step and δ moves by ω̄ per step.
   lightlike v; the dividing cubic inside its oval and on it.
 * **R(ζ).** At sampled contacts the unit gradient of g stays 0.32–0.71 (median) away from the
   complex multiples of real vectors, so R(ζ) = ℝe₄* there, as Lemma W₈ needs.
+
+**Corollary H₅ (`num/h5_check.py`, output `num/h5_check.out`).**
+* **Setting.** ξ = e₁, p = e₂, N = span(e₃, e₄); the loop γ(θ) = Re β(εe^{iθ}) of the proof, with
+  g₂ = h + im, h = (0.7, −0.4), m = (0.3, 0.9) and random g₃, g₄ (k = 2), or g₂ = h, g₃ real and
+  g₄ non-real (k = 4). Its class in the complement of the edge rays is read off from winding
+  numbers after radial and stereographic projection, 20000 points.
+* **Allowed edges** (five random directions; two in N and three nearly along ±p, all off
+  span(p, h)): winding numbers all 0 for ε = 10⁻², 10⁻³, 10⁻⁴, with angular distance at least
+  0.045 from the rays.
+* **An excluded edge**, along −h: winding number 1, the loop passing within 3·10⁻⁴ of it at
+  ε = 10⁻³. So the hypothesis on span(p, h) is needed.
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
