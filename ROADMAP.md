@@ -1203,7 +1203,8 @@ them.*
        [g₀] = [n(ξ)], the next step is a second blow-up of the target at w*: F may map onto
        the new exceptional curve, and the O(1/K²) term of the frozen target then fixes a point
        on it, as in Proposition BC₂ᵢ one level up. For [g₀] ≠ [n(ξ)] for every ξ there are no
-       points near F.
+       points near compact parts of F off the zeros of g; near those zeros, and at the ends of
+       F, the next term of f competes with the leading one, as at a corner.
 2. **The rigid items, by one reduction lemma.** State the common form of Lemmas EF, D2, D2₀ and
    HD. Constant leading data along a family give, by Ax's theorem, a rational subspace V with
    C′ + V = C′, along which W is fibred or flat. Then either the quotient problem in n − dim V
