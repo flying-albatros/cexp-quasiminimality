@@ -59,8 +59,7 @@
   Theorem P, Brownawell–Masser, Mantova–Masser and Gallinaro.
 * **General V** (§3): a reduction (Proposition R1), the general form of the log-scale mechanism
   (not proved), and an honest list of what A7 still needs.
-* ~~Density of the log-scale points is **not** proved, and the leading-order method cannot prove
-  it.~~ *Done since, for curves:* Theorem PCZ of `DENSITY_CURVE.md`. What was needed was not a
+* Density for curves is Theorem PCZ of `DENSITY_CURVE.md`. What was needed was not a
   finer expansion but one ray of LS points (Lemma RR) and Ax's theorem (Lemma A).
   * Along LS points, q·y = −c/μ + O(u) and s^q = e^{−c/μ}(1 + O(u)). So they accumulate on the
     weakly special section {q·y = −c/μ, s^q = e^{−c/μ}} of V.
@@ -620,15 +619,14 @@ at every contact order.
   * Some c_{ijk} ≠ 0. At ξ := v_i + v_j every monomial vanishes, and ∂Φ₃/∂y′_k(ξ) = c_{ijk} ≠ 0.
     So ξ is a smooth real zero, contradicting (b). ∎
 
-**What is left for curves.** ~~Degree d ≥ 4, in the residue (a)–(c) of Theorem P⁺⁺.~~ Nothing,
+**What is left for curves.** Nothing,
 for existence. `PRODUCTS_CURVE.md` (Theorem PC) closes the residue in every degree, with the
 singular Kronecker chart sketched in §2.8 (Theorem K_S) and a singular log-scale chart
 (Theorem LS_S).
 * The d = 4 cases listed before are covered there (Corollary Q₄):
   * case (i): Φ₄ = λS² with S | Φ₃, and Φ₄ = λℓ₁²ℓ₂² with ℓ₁ℓ₂ | Φ₃;
   * case (A): forms whose real zeros are all singular.
-* ~~Zariski density for curves remains open in the E⁺, LS and LS_S cases.~~ *Done since:*
-  Theorem PCZ of `DENSITY_CURVE.md`.
+* Zariski density for curves: Theorem PCZ of `DENSITY_CURVE.md`.
 
 ### 2.10 Numerical checks (`num/eplus_check.py`, `num/ls_plus_check.py`, outputs `.out`)
 
@@ -721,5 +719,6 @@ coincidence to the condition χ(γ) = w*, for a character map χ on the boundary
 
 **What this note changes.** Products with a curve earlier left two open residual cases. Now they
 leave only the explicit residue of Theorem P⁺⁺, and none at all in degree ≤ 3 (Theorems Q₂,
-Q₃). With `PRODUCTS_CURVE.md` that residue is empty in every degree (existence). The log-scale chart, which `END_ROUCHE_GENERAL.md` §6 named as missing, is now constructed
-for curves at every contact order. A7 in general remains the main open problem of route A.
+Q₃). With `PRODUCTS_CURVE.md` that residue is empty in every degree (existence). The log-scale
+chart, which `END_ROUCHE_GENERAL.md` §6 named as missing, is now constructed for curves at every
+contact order. A7 in general remains the main open problem of route A.

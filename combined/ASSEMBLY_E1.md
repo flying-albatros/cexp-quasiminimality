@@ -36,9 +36,8 @@ hypotheses are verified there, or with an item of an explicit residue.
   * Density for moving coincidence values needs a rational direction with a coincidence. Lemma
     K_V ("outside a meagre set") does not give one. Its exceptional set is locally a finite union
     of analytic hypersurfaces, so such directions exist (`CURVE_FIBRES.md` §7i, "Moving roots").
-* *Update.* The first version of this note left density at multiple factors without (c) (the E⁺
-  type) open. It is now Theorem Z_E⁺ and Corollary Z_E⁺′ of `CURVE_FIBRES.md` §7i, at simple roots
-  of the edge polynomial.
+* Density at multiple factors without (c) (the E⁺ type) is Theorem Z_E⁺ and Corollary Z_E⁺′ of
+  `CURVE_FIBRES.md` §7i, at simple roots of the edge polynomial.
 * **What this does not give.**
   * It does not prove Zilber's conjecture. Bays–Kirby need EAC for all free rotund V, and the
     strata e ≥ 2 are open (ROADMAP §7.3, M2 and M3).
@@ -277,8 +276,7 @@ Theorem R does not apply ((E1), (E2), multiple roots, or (TR)(iii) failing along
 
 *Remarks.*
 * **Closedness.** (N1)–(N5) and the failure of (Q) are closed or constructible conditions on the
-  data of the component, which fail for generic data. *Revised:* in the first version (N4) was
-  the whole E⁺ type, which is generic within m_R ≥ 2; Theorem Z_E⁺ removed that.
+  data of the component, which fail for generic data.
 * **Examples.**
   * E⁺ type: X = {(y₁ − √2y₂)² + y₃ = x} with n = 3. Here Φ₂ = S² with S irrational, and
     S ∤ Φ₁, so C_X has one component, of real type and E⁺ type. The edge is binomial, with
@@ -299,7 +297,7 @@ Theorem R does not apply ((E1), (E2), multiple roots, or (TR)(iii) failing along
 
 ## 4. Status
 [P]. Theorem M1 is an assembly. Its new ingredients are Corollary E_V′, Lemma ZR_E, Corollary ZC(4),
-the moving-roots remark of `CURVE_FIBRES.md` §7i, and Theorem Z_E⁺ with Corollary Z_E⁺′. Everything rests on the [P]
-results it cites, which need an independent check (ROADMAP §7.3, "In parallel: verification").
-No numerical check is attached. The ingredients have their own checks (`CURVE_FIBRES.md` §8,
-`DENSITY_CURVE.md` §4).
+the moving-roots remark of `CURVE_FIBRES.md` §7i, and Theorem Z_E⁺ with Corollary Z_E⁺′. Everything
+rests on the [P] results it cites, which need an independent check (ROADMAP §7.3, "In parallel:
+verification"). No numerical check is attached. The ingredients have their own checks
+(`CURVE_FIBRES.md` §8, `DENSITY_CURVE.md` §4).

@@ -147,7 +147,7 @@ perturbed to a rational value, because isolated zeros persist.
 
    So (ω₁, t₁) is isolated, and KGER gives infinitely many exponential points of V_A. ∎
 
-*Since then (Corollary W′, ROADMAP §4.4).* The hypothesis C_X ∩ iℝⁿ = {0} can be weakened to:
+*Corollary W′ (ROADMAP §4.4).* The hypothesis C_X ∩ iℝⁿ = {0} can be weakened to:
 some component C′ of C_X, generically reduced, has no real points. Theorem W applies to C′, and
 the contact of step 2 is taken on C′, off the other components.
 
@@ -173,7 +173,9 @@ the contact of step 2 is taken on C′, off the other components.
 
 ## 6. What remains open
 
-* **Zariski density for non-products.** *Since then:* Theorem ZI_K (`DENSITY_IRRATIONAL.md` §5b)
+The current list is `MISSING.md`.
+
+* **Zariski density for non-products.** Theorem ZI_K (`DENSITY_IRRATIONAL.md` §5b)
   gives density at non-degenerate end charts under (I), and Lemma ZR_V (`SURFACE_FIBRES.md` §2)
   removes (I) unless the component of C_X lies in a rational hyperplane. What follows concerns
   that last case, where a non-product Theorem Z_m would be needed. The approximants of
@@ -187,7 +189,7 @@ the contact of step 2 is taken on C′, off the other components.
     e^{γ} ∈ 𝔽 no longer forces γ to be constant. The resulting identity e^{⟨q,w̃⟩} = (algebraic)·
     e^{2πi⟨p,κ⟩} would have to be excluded by freeness and rotundity together. Not done in
     general.
-  * *Since then (`SURFACE_FIBRES.md` §2b, Proposition Z_q).* When the face comes from the rational
+  * *Proposition Z_q (`SURFACE_FIBRES.md` §2b).* When the face comes from the rational
     hyperplane itself, the identity is excluded. This covers every case for e = 2, and e ≥ 3
     under a condition (OPEN). The oscillating factors along the face are 1 on a sublattice, the
     vertex-case tameness puts the tie on all of U, and the logarithms enter only through the end

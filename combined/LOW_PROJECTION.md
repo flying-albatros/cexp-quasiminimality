@@ -14,7 +14,7 @@
   * Theorem OD: in the top case dim π₁ = n/2, an asymptotic cone of **odd degree** has
     Re(C_X) = ℝⁿ, so EAC holds for all such products with tropically regular fibres.
 * **Even degree.** There Re(C_X) genuinely misses directions.
-  * *Update:* for **dim π₁ = 2**, Conjecture RI is now proved in its weak form, Re(C_X) ∩ Σ ≠ {0},
+  * For **dim π₁ = 2**, Conjecture RI is now proved in its weak form, Re(C_X) ∩ Σ ≠ {0},
     for **every n ≥ 4 and every degree** (`RI_DIM2.md`, Theorem A).
   * Strong contact holds generically. For n = 4 it holds under a local condition on C_X alone.
   * For **dim π₁ ≥ 3**: weak RI is proved when W is a complete intersection with
@@ -163,7 +163,8 @@ intersection is nonzero. This is the mechanism behind Gallinaro's L × W.
 happens (§7). Two observations:
 * If C ∩ C̄ ≠ {0}, every η ∈ C ∩ C̄ gives two sheets of C, through ℂη and ℂη̄ (both lines lie
   in C), mapping onto the same real plane Re(ℂη) with opposite orientations. If Re|_C is
-  submersive along these lines, Re(C) contains an open neighbourhood of that "fold plane". In experiments, this is where fans optimised to avoid Re(C) still meet it.
+  submersive along these lines, Re(C) contains an open neighbourhood of that "fold plane". In
+  experiments, this is where fans optimised to avoid Re(C) still meet it.
 * If C ∩ C̄ = {0} and δ is even, there are no fold planes, and the gaps of Re(C) are larger.
 
 ## 5. The conjecture this range reduces to
@@ -214,9 +215,8 @@ by direct, independent root-finding, or by fine sampling with a robust margin.
 **Two complex quadrics** (n = 4, k = 2, degree 4, C ∩ C̄ = {0}):
 * coverage of 81–98% from a quick search;
 * after a wide search, 1% (seed 0) and 0.5% (seed 2) of directions are genuinely missing.
-  *Corrected:* an earlier version of this note said 9% for seed 2. That figure included
-  directions whose witnesses have |Im ζ| ≈ 60·|Re ζ|, which least squares missed. Exact
-  great-circle slicing settles it (`RI_DIM2.md` §8);
+  Some witnesses have |Im ζ| ≈ 60·|Re ζ|, which least squares misses; exact great-circle slicing
+  finds them (`RI_DIM2.md` §8);
 * **30 random fans: all met Re(C).**
 
 **Cubic plus linear** (n = 4, k = 2, degree 3, C ∩ C̄ = {0}):

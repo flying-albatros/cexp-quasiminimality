@@ -290,10 +290,6 @@ intersection. A local computation shows that the current S sees only the divisor
 
   For a.e. A, dim_ℝ E ≤ k − 1:
   * the first piece by transversality, since Re⁻¹(cell) has real codimension ≥ k + 1;
-  * ~~the others by an incidence count over Hom(ℝⁿ, ℝ^k). A non-biholomorphic point imposes
-    2 real conditions on π_τ∘A, and Re ζ ∈ span τ imposes k more.~~
-    *Revised in review, REVIEW.md #A1: the struck-out count is false in general; see the
-    corrected count below. The conclusion dim_ℝ E ≤ k − 1 stands.*
   * the singular points: Sing(AC) has real dimension ≤ 2k − 2, and transversality to the cells
     of Σ′ (codimension ≥ k − 1 in ℝⁿ) leaves dimension ≤ k − 1;
   * the critical points of π_τ|_{AC} over relint τ: by the corrected incidence count below;
@@ -391,13 +387,13 @@ structures for different r are dilates of one another.
 
   Both are standard in kind but deserve an independent check.
 
-  *Checked in review (REVIEW.md #A1).* The incidence count as first written was wrong. At points
-  with Re ζ ∈ T_ζ(AC), which include all points with complexified-real tangent spaces, the
-  non-biholomorphy condition is vacuous. The count has been repaired above with a dimension bound
-  on that locus, and the conclusion dim E ≤ k − 1 holds. The no-mass estimate is correct as
-  written: the mass bound r^{k+1} holds uniformly because every fibre of π_σ|_{AC} is a curve of
-  degree ≤ deg C, and Chern–Levine–Nirenberg gives r^k per ball. The one-dimensional computation
-  and the local reductions were re-derived and are correct. Lemma T is now [P].
+  *Checked in review (REVIEW.md #A1).* At points with Re ζ ∈ T_ζ(AC), which include all points
+  with complexified-real tangent spaces, the non-biholomorphy condition is vacuous; the count
+  above handles them with a dimension bound on that locus, and dim E ≤ k − 1 holds. The no-mass
+  estimate is correct as written: the mass bound r^{k+1} holds uniformly because every fibre of
+  π_σ|_{AC} is a curve of degree ≤ deg C, and Chern–Levine–Nirenberg gives r^k per ball. The
+  one-dimensional computation and the local reductions were re-derived and are correct. Lemma T is
+  [P].
 
 > **Corollary QM (minorants suffice for matroids).** Let M be simple, and v a non-coloop whose
 > modification function f_v = min_{C∋v} max_{C∖v} (max convention) has a *linear minorant* on
@@ -421,16 +417,16 @@ Theorem Q with a *sheetwise* function gives an induction on the codimension that
 special structure at all.
 
 > **Theorem SW (sweeps).** Let F ⊆ ℝⁿ be a balanced fan with positive weights, of codimension k,
-> with 3 ≤ k ≤ ~~n/2~~ n − 2. Let w ∈ ℚⁿ be generic, and π: ℝⁿ → ℝⁿ/ℝw. If supp(π_*F) is good,
+> with 3 ≤ k ≤ n − 2. Let w ∈ ℚⁿ be generic, and π: ℝⁿ → ℝⁿ/ℝw. If supp(π_*F) is good,
 > as a balanced fan of codimension k − 1 in ℝ^{n−1}, then F is good.
 >
 > *Revised in review, REVIEW.md #A3: the range was 3 ≤ k ≤ n/2; see the Remark after the proof.*
 
-> **Corollary W (the weak form of Conjecture RI, in full).** Let 2 ≤ k ≤ ~~n/2~~ n − 2. Every
+> **Corollary W (the weak form of Conjecture RI, in full).** Let 2 ≤ k ≤ n − 2. Every
 > balanced fan F ⊆ ℝⁿ of codimension k with positive weights is good. In particular:
 > * Re(C) ∩ Trop W ≠ {0} for every irreducible W ⊆ (ℂ^×)ⁿ of codimension k and every
 >   k-dimensional cone C without real points.
-> * Lemma O never applies to a product X × W in the range 2 ≤ dim X ≤ ~~n/2~~ n − 2, nor, by
+> * Lemma O never applies to a product X × W in the range 2 ≤ dim X ≤ n − 2, nor, by
 >   Theorem RB, for dim X = n − 1.
 > * Theorem G holds for **every** schön W.
 >
@@ -439,8 +435,7 @@ special structure at all.
 *Proof of Corollary W.* Induction on k.
 * k = 2 is Theorem A (n ≥ 4).
 * For k ≥ 3, π_*F is balanced with positive weights (images of distinct cones add), of the same
-  dimension n − k, and of codimension k − 1 in ℝ^{n−1}. Also ~~2(k − 1) ≤ n − 1~~
-  k − 1 ≤ (n − 1) − 2 (review, #A3).
+  dimension n − k, and of codimension k − 1 in ℝ^{n−1}. Also k − 1 ≤ (n − 1) − 2 (review, #A3).
 * So supp π_*F is good by induction, and Theorem SW applies. ∎
 
 *Proof of Theorem SW.*
@@ -468,8 +463,7 @@ special structure at all.
      the face contributes nothing.
   3. *At crossings.* Each crossing sheet is separately closed there, so it is treated on its
      own.
-  4. ~~*Exceptional sets* carry no mass, as in Lemma T.~~
-     *Revised in review, REVIEW.md #A2.* This is not literally "as in Lemma T". The S_σ are not
+  4. *Exceptional sets carry no mass* (revised in review, REVIEW.md #A2). The S_σ are not
      closed, and near cells of codimension ≥ 2 the u_σ need not glue to one function, so
      Chern–Levine–Nirenberg cannot be applied to dd^c(u_σ S_σ). A priori μ is only a
      distribution near E. Sheets of one star can cross arbitrarily close to such a cell when
@@ -498,7 +492,7 @@ special structure at all.
   Hence μ = 2κ Σ_σ m_σ 1_{Re⁻¹(relint σ)} (π_σ|_{AC})^*Θ_k ≥ 0 is carried over F. Likewise
   μ_r ≥ 0: the creases at |s| = r are convex, and faces contribute 0.
 * **Conclusion.** Suppose Re(AC) ∩ F = {0}.
-  * Then μ = 0, using ~~Lemma N~~ item 4 at the origin (REVIEW.md #A2).
+  * Then μ = 0, using item 4 at the origin (REVIEW.md #A2).
   * Each u_σ ≥ c|ζ| on supp S_σ, by compactness.
   * The proof of Lemma J goes through verbatim with uT replaced by Σ_σ u_σ S_σ. It uses only
     integration by parts against test functions and against |ζ|², the positivity of μ_r, and
@@ -617,8 +611,8 @@ Each M is the dual of a rank-3 configuration of points.
 The minorant column is from `num/good_fans/minorant_lp.py`; P_v ≠ ∅ is tested by LP.
 
 In the last three rows, no stable hypersurface section of any *matroidal* codimension-2 fan gives
-B(M), whether convex or positive. By Theorem P♭ it would suffice to find any balanced codimension-2 fan Σ′ and polytope Δ
-with Σ′ ·_st Y(Δ) = c·B(M), but Σ′ must be genuinely new.
+B(M), whether convex or positive. By Theorem P♭ it would suffice to find any balanced codimension-2
+fan Σ′ and polytope Δ with Σ′ ·_st Y(Δ) = c·B(M), but Σ′ must be genuinely new.
 
 > **Remark S (convex sweeps do not work).** Let F be a matroid fan of a simple matroid, and w
 > generic. Then no convex function on Σ′ := F + ℝw has divisor supported on F. The sheetwise
@@ -709,8 +703,8 @@ non-complete-intersection W whose tropicalisation (a corank-3 matroid fan) is go
 0. **An independent check of Lemma T, Theorem Q and Theorem SW.** If they hold, items 1 and 2
    below about goodness are settled. What then remains on the RI side is degenerate contact and
    real loci (items 2–3).
-1. **(Without Lemma T.) The three open corank-3 matroids** of §6, and in general fans that are not stable
-   hypersurface sections of good fans.
+1. **(Without Lemma T.) The three open corank-3 matroids** of §6, and in general fans that are not
+   stable hypersurface sections of good fans.
    * By Remark S, a convex route needs a genuinely new non-matroidal codimension-2 Σ′ ⊇ B(M).
    * Algebraically, one needs a tropically proper hypersurface section W = W′ ∩ V(g) that is
      exact in the torus.

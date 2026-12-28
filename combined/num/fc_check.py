@@ -1,4 +1,4 @@
-"""Lemma TC and Corollary RP (PRODUCTS_SURFACE.md, section 2i): an irrational real plane.
+"""Lemma FC and Corollary RP (PRODUCTS_SURFACE.md, section 2i): an irrational real plane.
 
 X = {(y4 - c0) l1(y) = 1, (y2 - al*y3 - c2) l2(y) = 1}, al = sqrt(2). Its asymptotic cone contains
 the real plane Q_C = {y4 = 0, y2 = al*y3}, Q = span(e1, al*e2 + e3): irrational, in the one rational
@@ -7,7 +7,7 @@ constant on Q_C (c' = -c0, c'' = -c2), the rigid case.
 W = {w2 = b + (w4 - ws)(1 + 1/w1), w3 = c + (w4 - ws)}, ws = e^{c0}. The coincidence fibre
 chi^{-1}(ws), chi = w4, is the single coset F = {(t, b, c, ws)} of T_{e1}. On F the second row
 h_F = log b - al*log c is constant, and Re(h_F - c2) != 0, so the chart of Corollary GG at F has
-no points. Lemma TC: at one end of F (here w1 -> 0, the ray -e1) the boundary curve
+no points. Lemma FC: at one end of F (here w1 -> 0, the ray -e1) the boundary curve
 D = {(b + tau, c, ws)} is a coincidence curve (chi = ws on it), in case (alpha) of Theorem LS2,
 since e1 lies in Q. We check:
  1. the boundary curves over +e1 and -e1 (which one has chi constant);

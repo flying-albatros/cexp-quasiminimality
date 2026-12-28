@@ -1,229 +1,32 @@
-# Products with a surface: what the charts give, and log-scale charts at a boundary curve, its corners, and for two rational characters
+# Products with a surface: the charts for V = X × W with W a free surface, and n = 4
 
-**Status.**
-* **Surfaces are not settled.** This note is the first step past curves (`PRODUCTS_CURVE.md`).
-  Its scope is V = X × W with W ⊆ (ℂ^×)ⁿ a free surface and X ⊆ ℂⁿ irreducible of dimension
-  n − 2.
-* **What it contains.**
-  * **Lemmas CYL and EF [P], new (§1).** A T_R-invariant W reduces X × W to a product in
-    dimension n − r. (E) fails exactly when W is fibred by curves in cosets of T_R with
-    R ⊆ ker L rational, by Ax's theorem. When dim R = 1, W is T_R-invariant, so (E)-failure
-    reduces to a curve product, which Theorem PC settles.
-  * **Theorem E₂ [P], new (§2a).** At a smooth real point ξ₀ of C, pushing the direction off ξ₀
-    turns the imaginary regime into an end chart. Theorem E_m applies at a maximal cone σ as soon
-    as no non-zero real vector of the row space of L(ξ₀) is ≥ 0 on σ.
-    * If the row space contains no real vector, every admissible σ works (this needs n ≥ 5, by
-      Euler).
-    * If it contains one real line ℝr, the sign condition (r·v₁)(r·v₂) < 0 is needed. Freeness of
-      W and connectivity of Trop(W) in codimension one provide such a σ whenever r vanishes on no
-      ray.
-    * So the Kronecker and log-scale charts below are needed only in **real type**, where C is
-      defined over ℝ near a full-dimensional real locus, and in a rank-one case where every sign
-      change of r passes through rays in r^⊥.
-    * *Since then:* **Lemma E₂ρ [P]** treats a ray where r vanishes, for n = 4. A second-order
-      invariant q(v₀) of C at ξ₀ decides which of the two cones next to the ray gets E_m
-      contacts, and by balancing one of them does when q(v₀) ≠ 0. It holds for rational r too.
-      So for n = 4 an omitted rank-one coincidence off real type needs the log-scale charts only
-      under a degeneracy (q-deg). `num/e2rho_check.py` checks it.
-    * *Since then:* **Lemma E₂X [P]**. When r vanishes on no ray, the cones with the sign
-      condition do not all have the same crossing line, so for n = 4 one of them is invertible.
-      So for n = 4 a real point off real type gives no E_m chart only if r vanishes on a ray and
-      (q-deg) holds.
-    * *Since then:* **Lemma E₂τ⁺ [P]** (§2a): when ν_I = 0, the first order k at which the
-      curve and its conjugate differ takes over, with Re ω ≍ α^kν_k, one-sided for even k and
-      two-sided for odd k. `num/e2tauplus_check.py` checks k = 3 and k = 4. Lemma E₂τ′: if ν_k
-      lies on the image of a ray, the next order μ gives contacts at every cone at that ray,
-      unless μ lies on the same line (`num/e2tauray_check.py`).
-    * *Since then:* **Lemma E₂τ [P]**. Lemma E₂ claimed Re ω ≡ 0 to all orders whenever
-      dim R = 2, but that needs C real near ξ₀ (corrected). At an isolated real point where a
-      non-real component is tangent to its conjugate, the second order puts Re ω on the ray of the
-      imaginary part ν_I of the second fundamental form, and a degree argument finds a cone. So
-      for n = 4 every smooth real point of a component that is not real near it gives E_m charts,
-      up to second-order degeneracies. `num/e2tau_check.py` checks it.
-    * *Since then:* **Lemma E₂β [P]** (§2b) applies these lemmas branch by branch at real points
-      singular on their component. At a singular branch the first order goes through, since the
-      dilations are m sheets C¹-close to the tangent plane; so for n = 4 Lemma TC needs no
-      reducedness. `num/e2beta_check.py` checks it at an A₂ cusp.
-    * *Since then:* **Lemma W₄ [P]** (§2f), in the real-part regime: a contact on a ray is pushed
-      into a neighbouring maximal cone, at first order or, at a fold of the real-part map, at
-      second order, as in Lemma E₂ρ. Corollary W₄′: a component without real points is bad only
-      if Trop(W) meets Re(C′) only on rays, at degenerate fold points, apart from non-isolated
-      cases. `num/w4_check.py`.
-    * *Since then:* **Lemma E₂κ [P]** (§2b): a singular branch with a real tangent line is decided
-      by its first Puiseux term off the tangent plane, read with the 2m-th roots of unity. This
-      applies to real branches too. So a real component with an ordinary real cusp gets E_m
-      charts there, without Gallinaro's theorem. `num/e2kappa_check.py` checks a real cusp.
-    * *Since then:* **Lemma E₂κ⁺ [P]** (§2b): real coefficients at exponents divisible by m are
-      silent, and the first non-silent exponent j* decides; for m ≥ 2 it always exists. So every
-      real singular branch of multiplicity ≥ 2 gives E_m charts, up to ray-image degeneracies.
-      `num/e2kappaplus_check.py` checks a real rhamphoid cusp.
-    * *Since then:* **Corollary W₅ and Lemma E₂χ [P]** (§2g). The charts of §2f are local, so
-      they apply at the non-real contacts of real components too. And where a real tangent plane
-      T_ξC′_ℝ crosses the relative interior of a maximal cone transversally, a real component has
-      such contacts, near iξ. So for n = 4 the Kronecker and log-scale charts are needed in real
-      type only at real components with no such crossing and no non-degenerate non-real
-      contact. `num/e2chi_check.py` checks it on a real quartic cone.
-    * *Since then:* **Lemma W₆, Corollary W₆′ and Proposition W₆ [P]** (§2h). At a fold the image
-      of Re contains the closed half-space of its tangent hyperplane (from Lemma F of
-      `RI_DIM2.md`), and at a cusp or a generic real tangent plane it is a neighbourhood. So a
-      ray contact of a component without real points pushes contacts into a neighbouring cone
-      unless it is singular, of corank one with κ = 0 and no cubic term, or has a real tangent
-      plane with a real second fundamental form. Proposition W₆, a variant of Theorem A, adds
-      that one touching ray is not removable. `num/w6_check.py` checks the local images.
-    * *Since then:* **Lemma W₈ [P]** (§2h): a ray contact of corank one that Lemma W₆ cannot push
-      into a cone is a wall contact, and Corollary FK1 of `FACE_KRONECKER.md` gives exponential
-      points, without Gallinaro, unless the star of the ray lies in R(ζ)^⊥ or R(ζ) is rational
-      with an omitted value. With it, the ruling case of Corollary W₆′ reduces to degenerate
-      ray contacts, and the real hyperplane case to a rational hyperplane with omitted values.
-      `num/w8_check.py` checks a product with no E_m contact at all.
-      Corollary W₈′: the real projected half-branches that Lemma E₂π leaves are walls too, so at
-      the cones at a ray only flat stars and a component in the real hyperplane H_ρ ⊗ ℂ are
-      left. `num/e2piwall_check.py`.
-      Theorem LS_W: where the boundary row is rational and χ omits the coincidence value on the
-      boundary curve, the value is attained at a corner over a cone in q^⊥, and a log-scale
-      chart there, as in Theorem LS for curves, gives the points under a next-order condition
-      (ν_W). So Lemma W₈(ii) and the rank-one rational wall residue of Corollary FK1 are gone
-      for n = 4 under (ν_W). `num/lsw_check.py`. Theorem LS_W⁺: for free X, (ν_W) can be
-      dropped at a contact off the rulings in span_ℂ σ, since an identity at every order puts X
-      in a rational hyperplane, as in Lemma NC.
-    * *Since then:* **Lemma E₂π [P]** (§2b): at a zero ray of Lemma E₂ρ, and at a ray whose
-      image carries the leading direction of Lemma E₂τ⁺ or E₂κ⁺, the coordinate transverse to
-      the ray is the first non-real coefficient of the branch projected from that ray, and by
-      balancing a cone at the ray gets contacts. This decides every order, at smooth and
-      singular branches. What is left there: the projected branch real, which for a non-real C′
-      puts ℙ(C′) and ℙ(C̄′) on one cone with vertex on the ray, or a flat star.
-      `num/e2pi_check.py`.
-      Lemma E₂π′: at a flat star the vanishing of the n-coordinate fixes the coordinate along the
-      other ray, β ≍ u^{j₀−j_b+m}, and balancing on the p-coordinates of the neighbours gives a
-      cone, unless the star lies in span(ξ₀, v_ρ). `num/e2piflat_check.py`.
-    * *Since then:* **Lemma H, Theorem H and Corollaries H₀, H′, H₂, H₃, H₄ [P]** (§2i): the
-      torsion argument of Proposition W₆, run in the circle bundle minus the contact set, with
-      the real points of C′ as boundary loops. If the contacts at non-real points carry no
-      1-cycle, the fibre class stays torsion there, which the linking with the tropical cycle
-      forbids. So for n = 4 a generically reduced component that is not real gives exponential
-      points, without Gallinaro, unless it lies in a real hyperplane or a real point has
-      ±ξ ∈ Trop(W). Even then, it is good if some maximal cone is transverse to a tangent limit
-      plane at some real point (Corollary H₂: the planes P_z reach such a plane with both
-      orientations, against the linearity of the linking pairing; at a non-real tangent plane
-      only ±ξ ∈ Trop(W) prevents this). A real component whose real locus does not divide its
-      normalisation is good unless it lies in a real hyperplane (Corollary H₃: conjugation
-      reverses the great circles), and a dividing one with small even real branches too
-      (Corollary H₄). Corollary H₀ gives contacts under the same conditions. `num/hrel_check.py`.
-    * *Since then:* **Lemma RH and Corollary H′ [P]** (§2i): in a real hyperplane H, projecting
-      from a real direction v gives an arc of contacts over v, unless C′ is a plane through v or
-      C′ is real and hyperbolic with respect to v (then dividing). So the real hyperplane case is
-      good, for free X, unless every relevant direction of Trop(W) ∩ H is of that kind. In
-      particular **type (N) is closed for free X**, and so are real non-dividing components.
-      `num/rh_check.py`.
-    * *Since then:* **Corollaries RT and RP, Lemma TC [P]** (§2i): a real component with a real
-      arc is good unless it is a rational plane, with Gallinaro's theorem only when it lies in no
-      rational hyperplane. For an irrational plane in a rational hyperplane, a coincidence fibre
-      made of cosets of T_{v₀}, v₀ ∈ Q, ends on a coincidence curve over ±v₀ in case (α) of
-      Theorem LS₂ (Lemma TC). `num/tc_check.py`. **Corollary RP₂ [P]:** a rational plane whose
-      coincidence value moves is good too (Ax's theorem, or a coincidence curve of a character
-      χ^m in case (α)), so only the rigid rational planes are left. `num/rp2_check.py`.
-  * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
-  * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
-  * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
-    boundary curve of W.
-  * **Theorem LS₂ [P], new:** the log-scale chart at that boundary curve.
-    * Case (α): the boundary datum L₂′·v_ρ vanishes.
-    * Case (β): it does not, and the lattice G is cocompact. The lattice sheets must then drift
-      like log K to absorb the logarithmic term. This mechanism has no analogue for curves.
-* **Numerics.** `num/ls2_check.py` checks case (β) for n = 4 and K = 10³ … 10³⁰. The sheet grows
-  like log K, u → 0 at the log scale, the predictions hold to 10⁻²⁵, and residuals are
-  ≤ 10⁻⁴⁴.
-* **Case (γ)** (§4a). G lies in a real line while L₂′·v_ρ ≠ 0. This always happens when the top
-  forms are real, and for every rank-one coincidence when n = 3.
-  * **Theorem LS₂c [P], new: the corner chart.** At a regular corner of D, the second row fixes
-    log u₂ as a complex linear function of log u₁. Under the corner condition (CC), which in case
-    (γ) is the sign condition (r·v_ρ)(r·v_{ρ′}) < 0, every sheet near Kξ₀ gives an exponential
-    point.
-    * Both coordinates go to 0 on log scales, along the irrational direction v_* ∈ relint σ with
-      r·v_* = 0.
-    * No Kronecker condition is needed.
-  * **Corollary BC.** By the balancing identity Σ m_j v_{ρ_j} = −(D·D)v_ρ, some corner satisfies
-    the sign condition whenever D·D ≥ 0. ~~(for example, planes)~~ *Correction:* a coincidence
-    curve always has D·D ≤ 0, with equality only when no other coincidence curve meets it
-    (Lemma DD), and a generic plane has no coincidence curves.
-  * `num/corner_check.py` checks it for n = 3 and n = 4 to K = 10³⁰.
-  * ~~What stays open is the case D·D < 0 with the sign condition failing at every corner. That is
-    the 2-dimensional form of the orthant condition of Theorem E_m.~~ **Theorem GC [P], new:** some
-    corner of some coincidence curve always satisfies the sign condition, or some coincidence
-    curve is in case (α), under (E) and for schön W.
-    * The proof uses the surjectivity of (s^q, s^r): W̄ → (ℙ¹)² for rational r, and Lemma Q, which
-      says an omitted value of s^q forbids sign changes of q on 2-cones.
-    * A polyhedral density argument passes from rational to real r.
-    * So case (γ) is settled up to (ν), non-schön W and degenerate data. *Since then:* the proofs
-      of Lemma Q and Theorem GC run on any snc compactification of W (Lemma NS,
-      `END_ROUCHE_GENERAL.md` §3(c)), so schön is not needed.
-* **Two rational characters (s = 2)** (§4b). When the row space at ξ₀ is rational and the
-  coincidence value is omitted, the omitted point is the image of a boundary point or of a
-  boundary curve.
-  * **Theorem BC₂ [P], new.** Under generic transversality conditions, every bounded sheet gives
-    exponential points converging to that boundary point, at rate (log K)^e/K. There is no
-    Kronecker condition and no sign condition: two characters give two smallness conditions,
-    where one character gave one smallness condition and one real-part condition.
-  * In the rigid case, where C contains the rational plane, e = 0. `num/s2_check.py` checks a
-    point coincidence at a generic boundary point, one at a corner, and a curve coincidence, to
-    K = 10²⁰.
-* **Assembly (§4c), Theorem PS [P]**, conditional on Gallinaro's Theorem 8.8 in its GG rows. In
-  the imaginary regime every smooth real point of C now leads to a chart, under explicit
-  non-degeneracy conditions listed in one table. What stays open
-  for existence is: no smooth real point (the real-part regime's degenerate contacts, or all real
-  points singular); those non-degeneracy conditions; and non-schön W. *Since then:* non-schön W
-  only matters at contacts whose direction is forced onto a lower-dimensional cone of a log
-  resolution (Lemma NS, `END_ROUCHE_GENERAL.md` §3(c)).
-* **Real points singular in C (§2b) [P], new.** Lemma E₂′ runs Lemma E₂ with the local equations
-  of the component through a real point, so it works where C is singular but the component is
-  not. This covers real X whose cone has complex-conjugate components meeting along real points.
-  Lemma TC treats real points that are singular on their component, through the tangent cone
-  modulo the real line; with Theorem W in the quotient it gives contacts for almost every linear
-  position when that cone has no other real points. `num/e2c_check.py` checks one example of each,
-  with a control.
-* **Assembly.** `ASSEMBLY_E2.md` assembles this note into Theorem M2_P, with a table of good
-  components and a residue. Its Corollary M2g gives density for almost every linear position of X.
-* **Density at the boundary charts (§4d) [P], new.** For surfaces a ray of sheets projects to a
-  curve in W, which may lie in a coset. Lemma PL replaces the ray by a lattice plane of sheets: an
-  o-minimal count shows that a polynomial vanishing at the points vanishes on an analytic surface
-  whose W-projection is open, and Ax's theorem makes that surface Zariski dense. Theorem Z_BC₂
-  applies this to the s = 2 boundary charts. Proposition Z_RO₂ proves density at RO₂ points by a
-  vertex argument at exponentially small |u|, with Ax's theorem on the boundary curve.
-  `num/zbc2_check.py` runs a rank test on the rigid example. Open: s = 1 with a rank-one rational
-  kernel. *Since then:* at rational ξ₀ this is done on rays, except where one of the conditions
-  (ρ), (ρ_c) or (D-free) below fails.
-  Proposition Z_LS₂ covers case (α) and the real corner charts. Propositions Z_LS₂c and Z_LS₂β
-  cover the spiralling corner charts and the drifting sheets of case (β), through Lemma UF:
-  uniform finiteness of zeros over a definable family of windows of bounded log-length, with the
-  rotating phase as a parameter. At irrational ξ₀, Proposition Z_LS₂ι runs the same arguments
-  on segments along rational approximations of ξ₀, in cases (α) and (β). `num/zls2_check.py`,
-  `num/zls2c_check.py` and `num/zls2i_check.py` run rank tests on one ray, window or segment.
-* **(E) failing with dim R ≥ 2 (§2d) [P], new.** Lemma D2: the cone is then invariant under R_ℂ,
-  and X′ = π(X) is ℂ^{n−r} or a hypersurface. Proposition D2_B: in the hypersurface case the problem
-  is two curve products, with density. Theorem RO₂, the R-orbit chart: the contacts
-  2πiξ₀ + ηv (v a ray of Trop(W) in R) lie on C, and taking η as an unknown makes the degenerate
-  limit system square. The points run into the end along v with |u| = e^{K Re η}. Lemma RO gives a
-  root from balancing at the ray when the first-order data vary affinely along the orbit.
-  `num/ro2_check.py` checks an n = 4 example with K to 10⁴, with a control.
-* **Non-curvilinear multiple components (§2e) [P], new.** When both top forms vanish to the same
-  order m ≥ 2 along a real component C′ = Z(S₁, S₂), with transversal leading forms Q_i, Theorem
-  E⁺⁺₂ balances them against the next-order data.
-  * The balance is the square homogeneous system Q_i(ξ; ω) = −c_i/2πi, at the scale K^{1−1/m}.
-  * The corner is supplied by the degree argument of Lemma X_e: the normal projection of Trop(W)
-    covers ℝ² (Lemma E⁺⁺₂). So no sign condition is needed.
-  * Density follows under (NT⁺⁺) (Corollary Z⁺⁺₂), and the proofs transfer to non-products.
-  * `num/e2pp_check.py` checks an m = 2 example at two corners, with a control corner.
-* **Non-reduced real components (§2c) [P], new.** Theorem E⁺₂ is Theorem E⁺ at a corner of
-  Trop(W), for a cone C that is curvilinear of multiplicity m ≥ 2 along a real component. Under
-  one sign condition, on the normal r of the reduced equation, the lower-order terms push the
-  point K^{θ*} into the end. Corollary Z⁺₂ gives density under a no-tie condition (NT), and
-  Corollary KS₂ reduces the blind case (c) to the real-type Kronecker chart GG with a root of a
-  polynomial as the constant, and Corollary Z_KS₂ gives density there at simple roots with (I).
-  For m = 2 every such component falls under one of the two. `num/e2plus_check.py` checks an
-  example with C a real quadric cone counted twice, with a control corner.
-* **Literature.** For n = 3, X is a curve and dim π₁(V) = 1. That is the range of Mantova–Masser
-  (without vertical projections). The new range is n ≥ 4, where 2 ≤ dim π₁(V) = n − 2 ≤ n − 1.
-* Nothing here is machine-checked, and it needs an independent check.
+Scope: V = X × W, W ⊆ (ℂ^×)ⁿ a free surface (schön where stated), X ⊆ ℂⁿ irreducible of dimension
+n − 2, usually a complete intersection with asymptotic cone C = Z(Φ_top). The assembled theorem
+and its residue are in `ASSEMBLY_E2.md`; what is missing is in `MISSING.md`.
+
+**Contents.**
+* §1. Rotundity (Proposition RS); reductions: a T_R-invariant W gives a lower-dimensional product
+  (Lemma CYL, with Theorem PCZ or Lemma AH for the quotient), and (E) fails exactly when W is
+  fibred by curves in cosets of a rational subtorus (Lemma EF).
+* §2. What the charts give at real points of C: the inventory (Theorem PS₀); end charts reached
+  from a smooth real point (§2a: Theorem E₂, Lemmas E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂τ′, E_m(c));
+  singular real points (§2b: Lemmas E₂′, TC, E₂β, E₂κ, E₂κ⁺, E₂π, E₂π′); non-reduced real
+  components (§2c: Theorem E⁺₂, Corollaries KS₂, Z⁺₂); (E) failing (§2d: Lemmas D2, RO, D2₀,
+  Propositions D2_B, D2₀⁺, Theorem RO₂); non-curvilinear components (§2e: Theorem E⁺⁺₂,
+  Propositions UO, NP, Corollary KS₂⁺); the real-part regime for n = 4 (§§2f–2h: Lemmas W₄,
+  W₆, W₈, Corollaries W₅, W₆′, W₈′, Proposition W₆, Lemma E₂χ, Theorem LS_W).
+* §2i. **The global argument for n = 4.** Lemma H and Theorem H (relative Hopf torsion: the
+  contacts at non-real points must carry a 1-cycle in the circle bundle of a component);
+  Corollaries H₀, H′, H₂–H₆ and Lemmas RH, RL, LIN (real hyperplanes, tangent planes at real
+  points, boundary loops); Corollaries GG₀, RP₀, RT, RP, RP₂ and Lemma FC (the real-type rows
+  at real points and real components).
+* §3. Omitted coincidence values live on boundary curves (Lemma B).
+* §4. Log-scale charts: at a boundary curve (Theorem LS₂, Lemmas HD, NC, Proposition LSᵢ), at
+  corners (§4a: Theorems LS₂c, GC, LS₂⁺, Lemma DD, Propositions UD, UD_c), for two rational
+  characters (§4b: Theorem BC₂, Proposition BC₂ᵢ); the assembly table (§4c, Theorem PS); density
+  at these charts (§4d: Lemma PL, Theorem Z_BC₂, Propositions Z_RO₂, Z_LS₂, Z_LS₂c, Z_LS₂β,
+  Z_LS₂ι, Z_CYL).
+* §5. The numerical checks, one paragraph per script in `num/`.
 
 ## 1. Setting and rotundity
 
@@ -258,7 +61,7 @@ fibred by curves in cosets of exp(R).
 > * X′ × W′ ⊆ ℂ^{n−r} × (ℂ^×)^{n−r} is a free rotund product with dim X′ + dim W′ = n − r.
 >
 > So existence for X × W follows from existence for X′ × W′. In particular, for a surface W
-> (r = 1), X′ is a hypersurface and W′ a free curve, and Theorem PCZ (for deg X′ ≥ 2) or Lemma PL
+> (r = 1), X′ is a hypersurface and W′ a free curve, and Theorem PCZ (for deg X′ ≥ 2) or Lemma AH
 > below (deg X′ = 1) gives exponential points.
 
 *Proof.*
@@ -277,10 +80,10 @@ fibred by curves in cosets of exp(R).
 *Correction (deg X′ = 1).* Gallinaro's theorem gives an exponential point of X′ × W′, and the
 lift needs one in π(X). That is automatic when π|_X is finite, that is, when C_X ∩ ker π = 0, so
 that π(X) = X′. Otherwise it needs the points of X′ × W′ to avoid the proper closed set
-X′ ∖ π(X), which Theorem PCZ gives for deg X′ ≥ 2. *Since then:* Lemma PL below gives it for an
+X′ ∖ π(X), which Theorem PCZ gives for deg X′ ≥ 2. Lemma AH below gives it for an
 affine hyperplane X′ and a curve W′, so Lemma CYL holds as stated for r = 1.
 
-> **Lemma PL (an affine hyperplane times a curve) [P].** Let n′ ≥ 2, X′ = {a·y = c} ⊆ ℂ^{n′} a
+> **Lemma AH (an affine hyperplane times a curve) [P].** Let n′ ≥ 2, X′ = {a·y = c} ⊆ ℂ^{n′} a
 > free affine hyperplane (a not a multiple of a rational vector), and W′ ⊆ (ℂ^×)^{n′} a free
 > irreducible curve. Then the exponential points of X′ × W′ lie in no proper Zariski-closed
 > subset Y of X′, so infinitely many lie off Y.
@@ -314,17 +117,16 @@ logarithms of w are v_P log u + g(u) + 2πik, k ∈ ℤ^{n′}. Let Y = {f = 0},
      F̃_d(e) ≠ 0 for some unit e ∈ a_ℝ^⊥. By density of a_ℝ·ℤ^{n′}, the slab has lattice points k
      with |k| → ∞ and k_⊥/|k_⊥| → e. For them f(y_k) = (2πi)^dF̃_d(k_⊥) + O(|k|^{d−1}) ≠ 0. ∎
 
-* `num/pl_check.py` (§5) follows both cases on W′ = {(u, 1 − u, u² + u + 3)}: 70 points of case A
+* `num/ah_check.py` (§5) follows both cases on W′ = {(u, 1 − u, u² + u + 3)}: 70 points of case A
   near u = 0 and 17 of case B over one level arc, with residuals ≤ 10⁻³⁸, the error
   |y_k − c₀ − 2πiM(k)| at most |u_k|, and a fixed quadric of X′ ≥ 21 at all of them.
 
 *Remark (density).* Lemma CYL transfers existence, not density. Over an exponential point y′ of
 X′ × W′, the exponential points of X × W have T_R-coordinates s_R = e^{y_R}, with y_R an algebraic
-function of y′. Density in X × W would need these to be independent of the quotient data. That
-is plausible by an Ax-type argument, but Lemma RR does not apply directly, because e^{y_R} grows
-exponentially along a ray. It is not claimed.
+function of y′. Density in X × W would need these to be independent of the quotient data. Lemma RR
+does not apply directly, because e^{y_R} grows exponentially along a ray.
 
-*Since then (Proposition Z_CYL).* Density does hold, under one unramifiedness condition. The
+*Proposition Z_CYL.* Density holds, under one unramifiedness condition. The
 point is that e^{y_R} along a lifted ray is e^{γ₀𝔪} times a tame factor, and the three cases for
 γ₀ are each handled by a standard tool.
 
@@ -422,8 +224,8 @@ point is that e^{y_R} along a lifted ray is e^{γ₀𝔪} times a tame factor, a
 *Remarks.*
 * **What it does not cover.** Ramified points in (U), where τ has fractional powers of 𝔪 and
   the phases need Weyl equidistribution; and the hypotheses of Theorem Z_m in (ii). Rays of type
-  (a) or (b) with Re γ₀ = 0, first left open, are (iii): the vertex argument in u reduces them to
-  steps 5–6. *Since then:* ramified points are Proposition Z_CYL′ below, for (i) and (iii); no
+  (a) or (b) with Re γ₀ = 0 are (iii): the vertex argument in u reduces them to
+  steps 5–6. Ramified points are Proposition Z_CYL′ below, for (i) and (iii); no
   equidistribution is needed.
 * **Why the rational case works.** A rational slope c₀ makes the T_R-phase periodic on the
   lattice. Absorbing it into a rational ray direction ω̂ turns the oscillating ray curve into a
@@ -441,7 +243,7 @@ point is that e^{y_R} along a lifted ray is e^{γ₀𝔪} times a tame factor, a
     satisfies s₃² = s₁s₂ (to 5·10⁻¹²⁰). The ray rank is then 13, one less than the 14 of random
     points of X × W.
 
-*Since then (Proposition Z_CYL′): ramified branches.* Without (U) the branch picks up terms of
+*Ramified branches (Proposition Z_CYL′).* Without (U) the branch picks up terms of
 intermediate size, such as 𝔪^{1/2}. Their real parts separate the k by growth, as γ₀ does, only
 more slowly. Their imaginary parts are slow phases. On windows of the local wavelength these
 separate the k too, as distinct frequencies do.
@@ -523,12 +325,11 @@ of A_k(𝔪).
 
 So (S2b) is settled for existence when r = 1. For r ≥ 2, W is a surface inside [π]^{−1}(W′) (of
 dimension r + 1 ≥ 3). The quotient X′ = π(X) is then all of ℂ^{n−r} or overdetermined, and a
-two-scale chart (quotient first, then the fibre condition at next order) would be needed. ~~That
-case is open.~~ *Since then (§2d):* when X′ is a hypersurface, the problem splits into two curve
-products (Proposition D2_B, with density). Otherwise C contains the complex R-orbits of its real
-points, and Theorem RO₂ gives a chart at a ray of Trop(W) in R, with the contact moving along the
-orbit. Lemma RO supplies its root when the first-order data vary affinely along the orbit. What is
-left is described at the end of §2d.
+two-scale chart (quotient first, then the fibre condition at next order) would be needed. When X′ is
+a hypersurface (§2d), the problem splits into two curve products (Proposition D2_B, with density).
+Otherwise C contains the complex R-orbits of its real points, and Theorem RO₂ gives a chart at a ray
+of Trop(W) in R, with the contact moving along the orbit. Lemma RO supplies its root when the
+first-order data vary affinely along the orbit. What is left is described at the end of §2d.
 
 ## 2. Theorem PS₀: what the existing charts give
 
@@ -546,8 +347,8 @@ left is described at the end of §2d.
 >   and also (F) or w* ∉ B. This is Corollary GG; for products the limit fibre is W.
 >
 > Contacts as in (i) or (ii) always exist in the real-part regime (Theorem W, k = n − 2). For
-> almost every linear position of X, (i) holds when W is schön (Theorem G). *Since then
-> (Corollary W′, ROADMAP §4.4):* both statements hold at every component of C without real
+> almost every linear position of X, (i) holds when W is schön (Theorem G). By Corollary W′
+> (ROADMAP §4.4), both statements hold at every component of C without real
 > points, even when C has real points elsewhere.
 > Zariski density holds at (i) (Theorem Z_m) and at the charts of (ii) and (iii) under the
 > conditions of Theorems ZI and ZR.
@@ -559,7 +360,7 @@ left is described at the end of §2d.
   * non-isolated contacts;
   * non-regular ends;
   * ray contacts where (E) fails on Γ_ρ, or where w* ∈ B.
-  * *Since then, for n = 4 (§2f):* Lemma W₄ pushes a ray contact into a maximal cone, at first
+  * For n = 4 (§2f), Lemma W₄ pushes a ray contact into a maximal cone, at first
     order or at a fold. Corollary W₄′ reduces (S1) to Trop(W) meeting Re(C′) only on rays, at
     degenerate fold points, and to ruling and hyperplane cases.
 * **(S2) Imaginary regime.** No smooth real point satisfies (E) together with (F) or w* ∉ B, and
@@ -567,8 +368,8 @@ left is described at the end of §2d.
   without real points are degenerate as in (S1). This includes:
   * (S2a) rational coincidences with w* ∈ B, in particular omitted values (§3–§4 below);
   * (S2b) (E) failing at every smooth real point;
-  * (S2c) all real points of C singular, which needs surface versions of E⁺, K_S and LS_S. *Since
-    then:* §2b for reduced components, and §2c (Theorem E⁺₂, Corollary KS₂) for curvilinear
+  * (S2c) all real points of C singular, which needs surface versions of E⁺, K_S and LS_S.
+    §2b for reduced components, and §2c (Theorem E⁺₂, Corollary KS₂) for curvilinear
     non-reduced real components.
 
 **A remark on n = 3.** Here C is a finite union of lines.
@@ -598,7 +399,7 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
 > * If dim R = 2 (the real type below), it never holds. If moreover C is real near ξ₀ (type (T1)
 >   below), Re ω ≡ 0 near ξ₀ to all orders. *Correction:* the first version claimed this from
 >   dim R = 2 alone. At an isolated real point of a non-real component whose tangent plane is
->   real, the second order can decide (Lemma E₂τ below). *Since then:* at a cone with L(ξ₀)V_σ
+>   real, the second order can decide (Lemma E₂τ below). At a cone with L(ξ₀)V_σ
 >   singular, which the notation excludes, Lemma E₂χ (§2g) finds contacts in the real-part
 >   regime near 2πiξ₀, for n = 4, even when C is real near ξ₀.
 >
@@ -783,7 +584,7 @@ alone, up to the factor 1/(r·v). So it has opposite signs on the two sides of v
 
 * **(q-deg).** Suppose r vanishes on some ray. By (c), Lemma E₂ρ gives nothing at ξ₀ exactly
   when q ≡ 0, or every ray v₀ ⊆ r^⊥ with a neighbour off r^⊥ has q(v₀) = 0 or v₀ ∈ ℝξ₀. Call
-  this (q-deg). These are closed conditions on (C, ξ₀, Trop(W)). *Since then:* Lemma E₂π (§2b)
+  this (q-deg). These are closed conditions on (C, ξ₀, Trop(W)). Lemma E₂π (§2b)
   decides q(v₀) = 0 by the first non-real coefficient of the branch projected from v₀, and adds
   the contacts near −2πiξ₀. So (q-deg) shrinks to (P): at every such v₀ ∉ ℝξ₀ the projection of
   C′ from [v₀] has a real branch at the image of ξ₀. For C′ not real this says C̄′ ⊆ C′ + ℂv₀.
@@ -803,9 +604,8 @@ alone, up to the factor 1/(r·v). So it has opposite signs on the two sides of v
   * If ξ₀ ∉ P, then P maps isomorphically onto r^⊥/ℝξ₀. If C₁ has rays on three different lines,
     as a line {s₂ = a + bs₁} does, two null lines cannot contain them all. So (q-deg) means
     q ≡ 0.
-* ~~**When q(v₀) = 0 but q ≢ 0.** The third-order term depends on v, not on v₀ alone. Not
-  done.~~ *Since then:* Lemma E₂π (§2b). Projected from v₀, the branch has a real tangent line,
-  and its first non-real coefficient decides at every cone at v₀; it does not depend on v.
+* **When q(v₀) = 0 but q ≢ 0:** Lemma E₂π (§2b). Projected from v₀, the branch has a real tangent
+  line, and its first non-real coefficient decides at every cone at v₀; it does not depend on v.
 * **n ≥ 5.** There dim R = 1 is not generic. The same computation works with j(x) defined modulo
   i·ker_ℝ L(ξ₀), which is now larger, so q also depends on the choice. Not written out.
 * `num/e2rho_check.py` (§5) checks the second-order law at every cone of two such products, one
@@ -935,9 +735,9 @@ order, but C is not real near ξ₀, and the second order decides.
   charts exist except under second-order degeneracies:
   * (q-deg), when dim R = 1 (Lemmas E₂ρ and E₂X);
   * ν_I = 0, or ν_I on π_T of a ray, or every cone meeting T_ℝ, when dim R = 2 (Lemma E₂τ).
-    *Since then:* ν_I = 0 is not an exception: Lemma E₂τ⁺ below uses the first jet in which the
+    ν_I = 0 is not an exception: Lemma E₂τ⁺ below uses the first jet in which the
     curve and its conjugate differ. And ν_k on π_T of a ray is an exception only if the next
-    order μ lies on the same line (Lemma E₂τ′). *Since then:* Lemma E₂π (§2b) decides every
+    order μ lies on the same line (Lemma E₂τ′). Lemma E₂π (§2b) decides every
     order, for both dim R = 1 and dim R = 2. What is left is (P), a real projected branch, or a
     flat star at the ray.
   The other charts of §§3–4b are needed only at components that are real near their real points
@@ -1005,7 +805,7 @@ they differ decides, in the same way.
 * **What it changes.** The exception ν_I = 0 of Lemma E₂τ is gone. What is left at such points is
   ν_k on π_T of a ray, or every cone meeting T_ℝ. Lemma E₂κ for m = 1 covers flexes, where the
   first non-zero c̄_j is not real; Lemma E₂τ⁺ also covers real coefficients before the first
-  non-real one, which E₂κ leaves as its degenerate case. *Since then:* ν_k on π_T of a ray is
+  non-real one, which E₂κ leaves as its degenerate case. ν_k on π_T of a ray is
   decided by Lemma E₂π (§2b), unless the branch projected from that ray is real or the star
   there is flat.
 * `num/e2tauplus_check.py` (§5) checks k = 3 and k = 4.
@@ -1037,8 +837,8 @@ they differ decides, in the same way.
    positive, their negatives are contacts near −2πiξ₀. They are isolated, as in Lemma E₂τ⁺. ∎
 
 * So the exception "ν_k on π_T of a ray" of Lemma E₂τ⁺ is left only when μ lies on the same line,
-  or every cone at the ray meets T_ℝ. Cones not at the ray may contain ±ν_k anyway. *Since
-  then:* Lemma E₂π (§2b) continues to every order: the first non-real coefficient of the branch
+  or every cone at the ray meets T_ℝ. Cones not at the ray may contain ±ν_k anyway.
+  Lemma E₂π (§2b) continues to every order: the first non-real coefficient of the branch
   projected from the ray decides, and only a real projection or a flat star is left.
 * `num/e2tauray_check.py` (§5) checks k = 3 with ν₃ on π_T(e₁): all three cones at e₁ get
   contacts, two near 2πiξ₀ and one near −2πiξ₀, as the signs of b_σ predict.
@@ -1051,11 +851,11 @@ they differ decides, in the same way.
   * **(T2) A rank-one real part with every sign change through r^⊥.** R = ℝr, but every maximal
     cone of Trop(W) has r ≥ 0 or r ≤ 0 on it. This includes rational r = q when the coincidence
     ray of Lemma B and its neighbours (all in q^⊥, Lemma C) carry every sign change.
-    *Since then:* for n = 4, Lemma E₂ρ gives E_m charts in (T2) too, unless (q-deg), and Lemma
+    For n = 4, Lemma E₂ρ gives E_m charts in (T2) too, unless (q-deg), and Lemma
     E₂π (§2b) shrinks (q-deg) to (P).
   * *Correction:* the list also needs **(T3) a real tangent plane at an isolated real point.**
     dim R(ξ₀) = 2, but the component is not real near ξ₀. Corollary GG applies there [Gal], and
-    for n = 4 Lemma E₂τ gives E_m charts unless ν_I degenerates. *Since then:* by Lemma E₂τ⁺,
+    for n = 4 Lemma E₂τ gives E_m charts unless ν_I degenerates. By Lemma E₂τ⁺,
     unless ν_k lies on π_T of a ray or every cone meets T_ℝ; and by Lemma E₂π, in the first
     case, unless the branch projected from that ray is real or its star is flat.
 * In real type with a rational coincidence of rank one, L₂′ is real modulo q. So G lies in a
@@ -1081,9 +881,7 @@ they differ decides, in the same way.
   vector of the row space is ≥ 0 on σ.
   * The existence argument of Theorem E₂(b) also works when dim R = 1, through codimension-one
     connectivity.
-  * ~~For 2 ≤ dim R ≤ m − 1, one needs a maximal cone whose rays positively span R* after
-    projection. That needs a degree argument, which is not done here.~~ *Since then:* Lemma E_m(c)
-    below, by a stable intersection.
+  * For 2 ≤ dim R ≤ m − 1: Lemma E_m(c) below, by a stable intersection.
 
 > **Lemma E_m(c) (a Gordan cone for 1 ≤ dim R ≤ m − 1) [P].** Let F := Trop(W), of pure dimension
 > m, and R ⊆ ℝⁿ a subspace of dimension ρ with 1 ≤ ρ ≤ m − 1. Put P := R^⊥, of dimension n − ρ.
@@ -1303,9 +1101,8 @@ apply branch by branch. A singular branch still gives the first order, through i
   * or dim R_B = 2 (a real tangent line), and ν_I degenerate if B is smooth;
   * or B singular with either of these first-order degeneracies.
 * **Not done.** The second order on a singular branch. There the next Puiseux term decides, and
-  the m roots of unity give m candidate directions. *Since then:* Lemma E₂κ below does this
-  for a real tangent line. ~~The zero-ray case at a singular branch is still open.~~ *Since
-  then:* Lemma E₂π below, with κ ∉ ℝ and m ≥ 2.
+  the m roots of unity give m candidate directions. Lemma E₂κ below does this
+  for a real tangent line, and Lemma E₂π below the zero-ray case, with κ ∉ ℝ and m ≥ 2.
 * `num/e2beta_check.py` (§5) checks (a) at an A₂ cusp with a non-real tangent line, where the
   tangent cone is a double plane, so Lemma TC as stated does not apply.
 
@@ -1333,7 +1130,7 @@ y² = x³, the side x < 0 consists of non-real points of the real curve, and the
 >   span σ ∩ T_ℝ = 0. Then some cone satisfies (a).
 > * **(c)** All d_ρ vanish only when m | j₁ and c̄_{j₁} is real. For a real branch, c̄_{j₁} is real
 >   and d_ρ = Im(ρ^{j₁})·c̄_{j₁}, which is non-zero for some ρ as soon as m ∤ j₁. For a real cusp
->   y² = x³, m = 2, j₁ = 3 and d_{±i} = ∓c̄₃. *Since then:* Lemma E₂κ⁺ below treats case (c).
+>   y² = x³, m = 2, j₁ = 3 and d_{±i} = ∓c̄₃. Lemma E₂κ⁺ below treats case (c).
 
 *Proof.*
 1. **The contact condition.** Points of the cone S over B near 2πiξ₀ are
@@ -1416,7 +1213,7 @@ corrections, so the first coefficient of another kind decides, and for m ≥ 2 o
   real point at which a real branch has multiplicity m ≥ 2 gets E_m charts there, with density by
   Theorem Z_m and without Gallinaro's theorem. The exceptions are all d_ρ on π_T of rays, or every
   cone meeting T_ℝ. Nodes and tacnodes of real components have smooth real branches, where Lemma
-  E₂ step 5 still gives Re ω ≡ 0. *Since then:* d_ρ on π_T of a ray is decided by Lemma E₂π
+  E₂ step 5 still gives Re ω ≡ 0. d_ρ on π_T of a ray is decided by Lemma E₂π
   below, unless that half-branch of the branch projected from the ray is real or the star there
   is flat.
 * `num/e2kappaplus_check.py` (§5) checks a real rhamphoid cusp, with j₁ = 4 and j* = 5.
@@ -1533,7 +1330,7 @@ projected branch. It does not depend on the cone at the ray, and balancing suppl
 * **q(v₀) = 0.** Then j₀ ≥ 3. For even j₀ every cone at v₀ off r^⊥ gets contacts, for odd j₀ the
   cones with b_σ Im κ Im b_{j₀} > 0, which exist by (b).
 * **What is left at the cones at ρ.** Only real half-branches of π_ρ(B), and flat stars, where
-  every neighbour of ρ lies in H_ρ. *Since then:* a real half-branch is a wall (Corollary W₈′,
+  every neighbour of ρ lies in H_ρ. A real half-branch is a wall (Corollary W₈′,
   §2h): its points on the ray give exponential points by Corollary FK1, unless C′ lies in the
   real hyperplane H_ρ ⊗ ℂ with a flat star, or with H_ρ rational and an omitted value. And a
   flat star gives contacts by Lemma E₂π′ below, unless the star lies in span(ξ₀, v_ρ) or
@@ -1596,7 +1393,7 @@ condition fixes the coordinate along the other ray.
   admissible cone, ξ₀ in the span of a cone of Trop(W), and degenerate contacts at the last level of
   the iteration, for X not in general position.
 * Non-reduced real components: §2c.
-* *Since then, for n = 4:* Lemmas E₂X, E₂ρ and E₂τ (§2a) and Lemma E₂β treat the first two
+* For n = 4, Lemmas E₂X, E₂ρ and E₂τ (§2a) and Lemma E₂β treat the first two
   items branch by branch, up to second-order degeneracies and the second order on singular
   branches.
 
@@ -1604,7 +1401,7 @@ condition fixes the coordinate along the other ray.
 
 In real type a reduced component gives no end chart from 2πiξ₀ at the cones with L(ξ₀)V_σ
 invertible: Re ω ≡ 0 to all orders when it is real near ξ₀ (Lemma E₂, step 5; at isolated real
-points with a real tangent plane, Lemma E₂τ in §2a). *Since then:* at a cone whose span meets a
+points with a real tangent plane, Lemma E₂τ in §2a). At a cone whose span meets a
 real tangent plane T_ξC′_ℝ in its relative interior, Lemma E₂χ (§2g) gives one for n = 4.
 A component along which C is non-reduced behaves as a multiple real factor does for curves
 (Theorem E⁺, `CHART_COMPLETENESS.md` §2.5).
@@ -1807,12 +1604,7 @@ The proof of Theorem E₂(b), with r := r(ξ̂), gives a maximal cone with rays 
 
 *Without (NT).* (NT) fails only if ∂_wF₂ ≡ 0 on C′ for a lattice vector w ∈ span σ. Then β(ξ̂) has
 a constant rational direction, and the terms of f on an edge of 𝒩 can tie.
-* ~~If μ stays bounded along the chart, for instance when θ* ≤ 1/2 or F₂ is linear, the tied terms
-  have phases linear in p up to Puiseux corrections. The face case of Theorem Z_m (§5 there) should
-  then apply with series in K^{−1/N} in place of series in 1/K, and give density when X is free.
-  This is not written out.~~
-* ~~If μ grows like K^{2θ*−1}, its growth separates the tied terms or leaves phases with fractional
-  powers of K. Not analysed.~~ *Since then:* both cases are Corollary Z⁺₂′ below.
+* Density at these points, with μ bounded or growing like K^{2θ*−1}: Corollary Z⁺₂′ below.
 
 > **Corollary Z⁺₂′ (density at E⁺₂ points without (NT)) [P].** Assume the hypotheses of Theorem
 > E⁺₂, with X irreducible and free, and ω₀ a simple root of E_ξ̂₀. Then the exponential points of
@@ -1879,7 +1671,7 @@ the hypotheses of Proposition Z_m′ (`DENSITY_EM.md` §5), with θ := θ*.
   turns the first row into ℓ₁·Z − w₀ + K^{−1}(…) + O(K^{−2}), so the normalised system has the
   form LZ + c + K^{−1}N′(Z) + … of §3. As after Corollary KS₂⁺ (§2e), the rows of Theorem PS with
   s ≥ 1 then apply as at a smooth point: for s = 1 Remark GG₁ (no Gallinaro), Proposition LSᵢ,
-  Theorem GC with Theorems LS₂(α) and LS₂c, and Lemma TC; for s = 2 Corollary GG, Theorem BC₂
+  Theorem GC with Theorems LS₂(α) and LS₂c, and Lemma FC; for s = 2 Corollary GG, Theorem BC₂
   and Proposition BC₂ᵢ. So the blind case with an omitted or exceptional rational coincidence is
   left only at multiple roots of g (a surface form of Theorem LS_S), and where those rows leave
   something at a smooth point.
@@ -1958,16 +1750,16 @@ B), which for curves needed the two-scale chart LS_S. For m ≥ 3 it also misses
 **What is left of non-reduced real components** (ROADMAP M2 step 2).
 * Non-curvilinear components, where both F₁ and F₂ are singular along C′ (Jacobian of rank 0, for
   example F₁ = S₁^{m₁}T₁ and F₂ = S₂^{m₂}T₂). They need a Newton polygon in two normal variables.
-  *Since then (§2e):* when both vanish to the same order m with transversal leading forms, Theorem
-  E⁺⁺₂ gives points with no sign condition. Unequal orders remain. *Since then:* Proposition UO
-  (§2e) at a simple root line of the lower-order leading form.
+  In §2e, when both vanish to the same order m with transversal leading forms, Theorem
+  E⁺⁺₂ gives points with no sign condition. Unequal orders: Proposition UO
+  (§2e), at a simple root line of the lower-order leading form.
 * Curvilinear components whose reduced normal r is not real up to a scalar (possible only for
   non-real X). The proof goes through with Im(ωβ) in place of (Im ω)β, and the condition becomes
   one on the arguments of the edge roots. Not analysed.
 * Theorem E⁺₂ with the sign condition failing at every corner for every ξ̂ (r vanishing on a ray
   along C′), or N(ξ̂) singular at every admissible corner.
 * The blind case with an omitted rational coincidence (a surface LS_S), and m ≥ 3 with θ* ≤ 0 but
-  (c) failing for every choice of equations. *Since then (the remark after Corollary KS₂):* at a
+  (c) failing for every choice of equations. By the remark after Corollary KS₂, at a
   simple root of g the s ≥ 1 rows of Theorem PS apply, so only multiple roots are left there.
 * Density without (NT), and density at KS₂ points without (I) or at multiple roots of g. At simple
   roots with (I) it is Corollary Z_KS₂.
@@ -2210,11 +2002,8 @@ leave no freedom at all.
   finitely many directions where C′ meets other components or C is singular, C′ carries no
   exponential points at all, unless e^{−b₀} ∈ W′. A V in this part of the residue has its points
   near the other components of C, which exist when C is generically reduced.
-* ~~**If e^{−b₀} ∈ W′.** The quotient condition then holds at order 0. At order 1/K, the term
-  −b₁(ζ)/K of y′ must be tangent to log W′ at −b₀, which fixes finitely many directions ζ for
-  generic data. In such a direction the fibre condition is a curve problem in a fixed direction,
-  which generically has no solutions either. Not pursued.~~ *Correction:* this looked only at
-  real directions ζ. The tangency condition defines a complex curve Σ of points, asymptotic to a
+* **If e^{−b₀} ∈ W′.** The quotient condition holds at order 0. The tangency condition at order
+  1/K defines a complex curve Σ of points, asymptotic to a
   complex line, and on Σ the fibre condition is an exponential polynomial in one complex
   variable, which has infinitely many zeros (Proposition D2₀⁺ below).
 
@@ -2308,12 +2097,12 @@ leave no freedom at all.
 
 **What is left of D2 for surfaces** (ROADMAP M2 step 3).
 * Case A with c̃ constant along every ray of R with a horizontal boundary curve. This is the
-  genuinely two-scale case: the quotient condition must hold to precision 1/K. *Since then:* when
+  genuinely two-scale case: the quotient condition must hold to precision 1/K. When
   C′ = R_ℂ (all of n = 4), Lemma D2₀ shows that such a component carries no exponential points,
   unless e^{−b₀} ∈ W′, and then Proposition D2₀⁺ gives infinitely many. What is left is n ≥ 5
   with π(C′) ≠ 0, where the quotient has Kronecker freedom, and the degenerate cases of
-  Proposition D2₀⁺ (no simple zero direction, a singular point of W′). *Since then (the
-  degenerate cases after Proposition D2₀⁺):* multiple zeros with B ≠ 0 and singular points of
+  Proposition D2₀⁺ (no simple zero direction, a singular point of W′). In the
+  degenerate cases after Proposition D2₀⁺, multiple zeros with B ≠ 0 and singular points of
   W′ go through; no zero at the first non-vanishing order makes C′ empty near its good
   directions; left are B = 0 at a multiple zero and coset fibres in the direction of the zero.
 * Non-affine c̃ (degrees ≥ 3) without a root of the limit system; rays of R whose boundary curves
@@ -2528,10 +2317,8 @@ E⁺⁺₂ apply unchanged. ∎
 * **(TQ) failing.** (TQ) was used only to describe C near ξ̂. Theorem E⁺⁺₂ holds whenever (#) has
   a simple root. If Q₂ = gQ₁, replace Φ₂ by Φ₂ − gΦ₁, whose order along C′ is larger. That is
   the setting of Proposition UO or of this proposition.
-* **What is not covered.** ~~Balances of weight α = 0, where the normal displacement stays
-  bounded, for instance m = 2 with c ≡ 0, and order 1 for Φ_{i,d_i−1}. These would be a Kronecker
-  chart in the normal coordinates, as Corollary KS₂ is for curvilinear components.~~ *Since then:*
-  Corollary KS₂⁺ below. Left: initial systems without a simple non-zero root at any weight.
+* **What is not covered.** Weight-0 balances are Corollary KS₂⁺ below. Left: initial systems without
+  a simple non-zero root at any weight.
 * **Density.** Corollary Z⁺⁺₂′ applies with θ = α for X free. The approximant is algebraic, with
   corrections in powers of K^{−ε}, and the tied terms keep exponents below α.
 * **Numerics** (`num/np_check.py`, output `num/np_check.out`).
@@ -2561,16 +2348,16 @@ LZ + c = 0 of Theorem GK. Steps 2–4 of Theorem GK and Corollary GG then apply.
   the displacement can grow, and those are the balances of positive weight. So a non-curvilinear
   component gives a chart unless no weight α ∈ [0, 1) has a simple initial root: a degenerate
   condition on the leading forms. At weight 0 the chart also needs (E) for L and (F) or w* ∉ B.
-  *Since then (as in Corollary GG₀, §2i):* under (F) the condition (E) is not needed. If it
+  As in Corollary GG₀ (§2i), under (F) the condition (E) is not needed. If it
   fails, Lemma EF, whose proof uses only L and W, gives a rational R ⊆ ker L of dimension 1
   (dimension 2 would make the row space rational, against (F)), and Lemma CYL applies. So at
   weight 0 only s ≥ 1 with w* ∈ B is left.
-  *Since then:* near the simple root w₀ the normalised system is LZ + c + K^{−1}N′(Z) + …, by
+  Near the simple root w₀ the normalised system is LZ + c + K^{−1}N′(Z) + …, by
   the implicit function theorem, since the parts of lower weight are smaller by integer powers
   of 1/K. That is the form of §3, so the rows of Theorem PS with s ≥ 1 apply here as at a smooth
   real point, and their proofs use nothing else. For s = 1: Remark GG₁ (no Gallinaro) at a
   component of χ^{−1}(w*) with h_F non-constant, Proposition LSᵢ, Theorem GC with Theorems
-  LS₂(α) and LS₂c when w* is omitted, and Lemma TC when every component is a coset (as in
+  LS₂(α) and LS₂c when w* is omitted, and Lemma FC when every component is a coset (as in
   Corollary RP₀, §2i); (ν⁺) holds by the argument of Lemma NC, which only uses that the chart
   family lies in X. For s = 2: Corollary GG at isolated point coincidences, Proposition BC₂ᵢ and
   Theorem BC₂. What is left at weight 0 is then what those rows leave at a smooth point.
@@ -2578,12 +2365,10 @@ LZ + c = 0 of Theorem GK. Steps 2–4 of Theorem GK and Corollary GG then apply.
   since those proofs use only that the KS₂ limit system is a smooth family near a simple root.
 
 * **What is left of the non-curvilinear case.**
-  * ~~Unequal orders m₁ ≠ m₂: the two equations balance at different scales in the two normal
-    directions, which is a two-dimensional tropical intersection problem.~~ *Since then:*
-    Proposition UO, at a simple root line of the lower-order form. Left: c₂ ≡ 0, and multiple
-    root lines.
-  * ~~(TQ) failing.~~ *Since then:* not needed when (#) has a simple root; see Proposition NP.
-  * ~~c ≡ 0 on C′: a deeper balance, as condition (c) is for §2c.~~ *Since then:* Proposition NP
+  * Unequal orders m₁ ≠ m₂: Proposition UO, at a simple root line of the lower-order form.
+    Left: c₂ ≡ 0, and multiple root lines.
+  * (TQ) is not needed when (#) has a simple root (Proposition NP).
+  * c ≡ 0 on C′: Proposition NP
     when a weight α > 0 gives a square initial system with a simple non-zero root, and Corollary
     KS₂⁺ at weight 0 [Gal].
   * Multiple roots, and roots with Im ω₀ on an image line.
@@ -2695,7 +2480,7 @@ instead be pushed into a neighbouring maximal cone, where Theorem E_m needs none
   ray contacts where (E) fails on Γ_ρ or w* ∈ B. Those are pushed into a maximal cone. What is
   left: Trop(W) meets Re(C′) only on rays, at fold points with κ = 0, with a star tangent to the
   fold, or with a real tangent plane; and the non-isolated cases, which the next remarks reduce
-  further. *Since then (§2h):* by Lemma W₆ only stronger degeneracies are left, listed in
+  further. By Lemma W₆ (§2h) only stronger degeneracies are left, listed in
   Corollary W₆′. A fold over a ray always gives contacts in a neighbouring cone, whatever the
   star.
 * *Correction.* The first version of this corollary also listed contacts in a maximal cone at
@@ -2711,7 +2496,7 @@ instead be pushed into a neighbouring maximal cone, where Theorem E_m needs none
     λζ₁ do not lie on rulings inside span_ℂ σ′. Such rulings would accumulate at ℂζ₁ ⊆
     span_ℂ σ ∩ span_ℂ σ′ = ℂv_ρ, and ζ₁ would be a multiple of a real vector.
   * So the ruling case is degenerate only if, at both rays of σ, the star is flat (the other cone
-    lies in span σ) or the fold data are degenerate. *Since then (§2h):* at a fold the image
+    lies in span σ) or the fold data are degenerate. By §2h, at a fold the image
     contains the closed half-space of its tangent hyperplane (Lemma W₆(iv)), and ν ⊥ span σ.
     So, by balancing, a neighbour off span σ gets contacts unless every neighbour lies in
     span σ, or the ray contact is degenerate in the sense of Corollary W₆′.
@@ -2735,7 +2520,7 @@ non-real points, and then it needs neither a Kronecker chart nor Gallinaro's the
 *Proof.* The proof of Corollary W₄′ is local at the contact, and Lemma W₄ asks only that ζ not
 be a multiple of a real vector. Theorem W entered only to supply a contact. ∎
 
-* *Since then (§2h):* Lemma W₆ is local too, so for ray contacts "degenerate" can be read in
+* Lemma W₆ (§2h) is local too, so for ray contacts "degenerate" can be read in
   the narrower sense of Corollary W₆′: singular, of corank one with κ = 0 and no cubic term, or
   with a real tangent plane and a real second fundamental form.
 
@@ -2937,7 +2722,7 @@ point of an edge, with removable touching. (K ∩ Γ ≠ ∅ by Theorem A of `RI
    fibre maps onto S(P_ζ), so a non-zero multiple of lk(S(P_ζ), c′_{P_ζ}) vanishes, against
    step 3. ∎
 
-* *Since then (Lemma H, §2i):* removability is not needed. Removing from Ŝ a contact set without
+* By Lemma H (§2i), removability is not needed. Removing from Ŝ a contact set without
   1-cycles keeps the fibre class torsion, so a finite contact set already gives the
   contradiction; and the real points of C′ enter as boundary loops.
 
@@ -2974,7 +2759,7 @@ span σ = H ∩ ℝ⁴ = {a·x = b·x = 0}. If ζ ∈ C′ has Re ζ ∈ span σ
   of H_ℝ, which is the analogue of (T2) for the real-part regime.
 * In the second case Re(C′) ⊆ H_ℝ exactly, so no higher-order term of C′ helps. A chart would
   have to use the lower-order terms of X, which push the points of X off the direction of H, as
-  in the E⁺-type charts of §2c. *Since then:* the wall charts of Lemma W₈ below do this, with
+  in the E⁺-type charts of §2c. The wall charts of Lemma W₈ below do this, with
   the boundary curve of W at a ray in H_ℝ, unless H_ℝ is rational and a value is omitted.
 
 **Walls (Lemma W₈).** A ray contact that Lemma W₆ cannot push into a cone is still a contact on a
@@ -3019,7 +2804,7 @@ theorem. For a contact of corank one its conditions can be read off the contact.
   under (i) or (ii). Folds were good already by Lemma W₆(iv); now κ = 0 is good too, at any
   order of vanishing, unless the star of v₀ lies in the hyperplane R(ζ₀)^⊥ or R(ζ₀) is rational
   with an omitted value. Density at these points is that of face contacts (assembly table).
-  *Since then:* (ii) is not an exception under (ν_W) (Theorem LS_W below).
+  (ii) is not an exception under (ν_W) (Theorem LS_W below).
 * **Rulings.** Suppose every contact at a maximal cone σ lies on rulings ℂζ₁ ⊆ C′ ∩ span_ℂ σ,
   with ζ₁ not a multiple of a real vector, and C′ lies in no real hyperplane. Put
   P := span σ = Re(ℂζ₁).
@@ -3060,7 +2845,7 @@ theorem. For a contact of corank one its conditions can be read off the contact.
   * So the real hyperplane case is bad only if H_ℝ is rational, with an omitted value as above
     at every ray of H_ℝ with neighbours on both sides. This is the configuration that Lemma Q
     produces for an omitted value of s^q, the real-part form of (T2); a log-scale chart at the
-    coincidence curve, as in Theorem LS₂, is what it would need. *Since then:* Theorem LS_W
+    coincidence curve, as in Theorem LS₂, is what it would need. Theorem LS_W
     below is that chart, at a corner over a cone in H_ℝ, under (ν_W).
   * (ii) is a real exception. For X ⊆ {y₃ − y₄ = −c₁} with e^{−c₁} = 1/B₂, s₃/s₄ = e^{−c₁} on
     X, a value that s₃/s₄ omits on W = C₁ × C₂ (C₂ = {s₄ = A₂ + B₂s₃}): X × W has no
@@ -3074,7 +2859,7 @@ theorem. For a contact of corank one its conditions can be read off the contact.
 > with Y = 0). Then X × W has infinitely many exponential points, at the wall contacts ±ζ(s) of
 > Lemma W₈ for suitable small s, unless C′ lies in the real hyperplane H_ρ ⊗ ℂ and either every
 > neighbour of ρ lies in H_ρ, or H_ρ = q^⊥ is rational, c′ is constant on C′ and e^{−c′} is
-> omitted by s^q on Γ_ρ. (*Since then:* in the last case Theorem LS_W gives the points under
+> omitted by s^q on Γ_ρ. (In the last case Theorem LS_W gives the points under
 > (ν_W).)
 
 *Proof.*
@@ -3249,7 +3034,7 @@ log scale.
     of blocked cones, is singular, or has dim R = 2 with c real or zero, or has corank one,
     κ = 0, no cubic term and (i) of Lemma W₈, or (ii) with (ν_W) failing; and, without blocked
     cones, one touching is not removable.
-  * *Since then (Theorem H, §2i):* the second bullet is no obstruction, and the first is the real
+  * By Theorem H (§2i), the second bullet is no obstruction, and the first is the real
     hyperplane case of Corollary H′. By Lemma RH the contacts on such a ray form an arc unless
     C′ is exceptional for it, so the conditional "if the contacts on v₀ form an arc" above holds
     off those cases.
@@ -3498,12 +3283,12 @@ maximal cones cross H, and over the cones inside H.
   exceptional. By Lemma RH this means one of:
   * C′ a non-real plane through a real v₀ (its only real point is [v₀]), with every relevant
     direction on ℝv₀. The example after Corollary H₀ has this shape, with a fan that is a plane.
-    *Since then:* by Lemma RL below W is then invariant under T_{v₀}, and Lemma CYL (with Lemma
-    PL) gives the points;
+    By Lemma RL below W is then invariant under T_{v₀}, and Lemma CYL (with Lemma
+    AH) gives the points;
   * C′ real and dividing, exceptional for every relevant direction (hyperbolic with respect to
     those off ℙ(C′)): the blind spot (B) of Theorem P of `KRONECKER.md`, one dimension up. The
     light cone with timelike relevant rays is an example. No non-real contact lies over those
-    directions. *Since then:* the real-type rows settle it unless C′ is a plane (Corollary RT),
+    directions. The real-type rows settle it unless C′ is a plane (Corollary RT),
     and Corollary RP settles the irrational planes;
   * C′ a real plane, which Lemma RH excludes: its real locus is an odd branch, as in Corollary H₄.
 * The exception (ii) of §2h, and the example of Theorem LS_W, have maximal cones inside H; there
@@ -3635,7 +3420,7 @@ dimension 2, connected through codimension one (Cartwright–Payne), and spans �
 
 * **Then Lemma CYL (§1) applies** with R = ℚv: the exponential points of X × W are those of
   X′ × W′ lifted, with X′ the closure of the image of X modulo ℂv (a surface, by rotundity) and
-  W′ = W/T_v a free curve. Theorem PCZ gives them when deg X′ ≥ 2, and Lemma PL of §1 when X′ is
+  W′ = W/T_v a free curve. Theorem PCZ gives them when deg X′ ≥ 2, and Lemma AH of §1 when X′ is
   an affine plane. Density in X × W is Propositions Z_CYL and Z_CYL′ of §1, under their
   conditions.
 * So in Corollary H₂ a branch with a non-real tangent plane is never an obstruction.
@@ -3677,7 +3462,7 @@ D = {|τ| ≤ ε}. It is enough to show [b_ξ] = 0, since then x = 0, against Le
   generic second-order term. With Lemma LIN (non-real T, or odd k), a bad non-real component in
   no real hyperplane therefore has a real point where (S) fails which is singular, or where T is
   real, k is even, and Re g₂(p) = 0 or some cone σ ∋ ξ has span σ ⊆ Re T + ℝ Re g₂(p).
-  *Since then (Corollary H₅⁺ below):* the last only with k = 2 and the edge of σ on the half
+  By Corollary H₅⁺ below, the last only with k = 2 and the edge of σ on the half
   circle Σ⁻ from p through −Re g₂(p) to −p, or with k ≥ 4 and a third- and fourth-order
   coefficient vanishing at such an edge.
 * `num/h5_check.py` (§5) checks steps 1–3: the loop has winding number 0 around every edge in
@@ -3777,7 +3562,7 @@ R^⊥ ⊗ ℂ, against s = 0. So r = 1, W is T_R-invariant, and Lemma CYL gives 
 * For item 2 of the n = 4 residue: a bad non-real component in no real hyperplane has s ≥ 1 at
   every real point that is smooth on C. With Corollary H₂ and Lemma LIN its real tangent planes
   are real, so each Re T_ξ lies in a rational hyperplane.
-  *Since then (Corollary RP₀ below):* the points with s = 1 give exponential points too, without
+  By Corollary RP₀ below, the points with s = 1 give exponential points too, without
   Gallinaro, outside a line condition, so only s = 2 is left there.
 
 > **Corollary RP₀ (a smooth real point of real type with s = 1) [P].** Let n = 4, X and W as in
@@ -3785,7 +3570,7 @@ R^⊥ ⊗ ℂ, against s = 0. So r = 1, W is T_R-invariant, and Lemma CYL gives 
 > and Re T in exactly one rational hyperplane q^⊥ (real type, s = 1). The component through ξ₀
 > may be real or not. Then X × W has infinitely many exponential points, by Lemma CYL,
 > Corollary GG with Remark GG₁, Proposition LSᵢ, or Theorems LS₂(α), LS₂c (through Theorem GC
-> or Lemma TC), unless the condition (ν⁺) fails at every chart that these give. For free X that
+> or Lemma FC), unless the condition (ν⁺) fails at every chart that these give. For free X that
 > needs ξ₀ on the real line of the chart's L-direction (Lemma NC(b)): ξ₀ ∈ ℝv_D at a coincidence
 > curve D in case (α), or ξ₀ ∈ ℝ(v_ρ − ζv_ρ′) with ζ real at a corner. No Gallinaro theorem is
 > used.
@@ -3803,7 +3588,7 @@ omitted w* is in case (γ).
    Proposition LSᵢ applies; its chart family has rank 2, since h_F is not constant, so (ν⁺)
    holds there by Lemma NC(b). Otherwise every component is a coset of a T_v with q·v = 0 and
    L₂′·v = 0, so v ∈ Re T ∩ ℚ⁴, which is 0 or a line ℚv₀ as Re T is not rational. If it is 0,
-   this is impossible. If it is ℚv₀, either W is T_{v₀}-invariant (Lemma CYL), or Lemma TC gives
+   this is impossible. If it is ℚv₀, either W is T_{v₀}-invariant (Lemma CYL), or Lemma FC gives
    a coincidence curve over ±v₀, in case (α) as L₂′·v₀ = 0, and Theorem LS₂(α) applies as in
    step 5 of Corollary RP.
 4. **(ν⁺).** At the charts of steps 2 and 3 the family of Lemma NC has rank 2 unless ξ₀ lies on
@@ -3816,9 +3601,9 @@ omitted w* is in case (γ).
   ξ₀ ∈ ℝv_D, a ray of Trop(W) up to sign, or ξ₀ ∈ ℝ(v_ρ − ζv_ρ′), in the span of a cone of
   Trop(W). There the chart family of Lemma NC degenerates to the single direction ξ₀. Without
   Gallinaro's theorem, also s = 0.
-* `num/rp0_check.py` (§5) checks the route through Lemma TC at an isolated real point of a
+* `num/rp0_check.py` (§5) checks the route through Lemma FC at an isolated real point of a
   non-real component: C′ = {y₄ = 0, ℓ₁ℓ₂ + iℓ₃² = 0}, with real ℓ₁ = y₂ − √2 y₃, ℓ₃ = y₁ − βy₃,
-  at ξ₀ = (β, √2, 1, 0), where Re T = span(e₁, √2e₂ + e₃), and W as in `num/tc_check.py`.
+  at ξ₀ = (β, √2, 1, 0), where Re T = span(e₁, √2e₂ + e₃), and W as in `num/fc_check.py`.
 
 **Real components.** If C′ is real, conjugation c: Ẑ → Ẑ maps A to itself, and it reverses the
 great circles: for ζ ∈ ν(z), F̂(e^{iθ}ζ̄/|ζ|) = Re(e^{−iθ}ζ)/|Re(e^{−iθ}ζ)|. So F̂ maps S_{c(z)}
@@ -3879,7 +3664,7 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
 2. **(E) fails on an arc.** Then Lemma D2 gives a rational R of dimension r ≥ 1 with
    C′ + R_ℂ = C′ and W fibred by curves in cosets of T_R. r = 2 would make C′ the rational plane
    R_ℂ. So r = 1, a curve in a coset of the one-dimensional T_R is the coset, W is
-   T_R-invariant, and Lemma CYL (with Theorem PCZ or Lemma PL) gives the points.
+   T_R-invariant, and Lemma CYL (with Theorem PCZ or Lemma AH) gives the points.
 3. **Otherwise** the set where (E) fails is closed (for each s it is a rank condition), so (E)
    holds on a subarc. Take there a point ξ₀ with the generic s, smooth on C, with C reduced.
    * *s = 0.* The real-type row with s = 0 of Theorem PS: Corollary GG, which needs only (E) and
@@ -3902,7 +3687,7 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
   with Corollary H′ settles it for free X without Gallinaro. So among real components only planes
   in a rational hyperplane are left: rational planes (D2, item 7 of `ASSEMBLY_E2.md` §3, s = 2)
   and irrational planes in one rational hyperplane (s = 1 at every point, the rigid case of
-  §4b). *Since then:* Corollary RP below settles the irrational ones.
+  §4b). Corollary RP below settles the irrational ones.
 * Corollaries H₃ and H₄ remain the Gallinaro-free cases off rational hyperplanes.
 * **Irrational planes with s = 1.** Let C′ = Q_ℂ with Q irrational and Q ⊆ q^⊥ for one rational
   q. Then R(ξ) = Q^⊥ for every ξ ∈ Q, and the coincidence value w*(ξ) = e^{−c′(ξ)} moves with ξ
@@ -3914,12 +3699,12 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
   T_v-invariant and Lemma CYL applies. (E) failing is Lemma EF with r = 1. So such a plane is left
   only when c′ is constant on it: q·y tends to a constant along the end of X over C′, and then
   either every submersive component of χ⁻¹(w*) is a coset of a T_v with v ∈ Q, or w* is omitted
-  and the coincidence curves form the Θ-constant configurations of Lemma HD. *Since then
-  (Corollary RP below):* such planes are good. Since L₂′ is real here, an omitted w* is always
+  and the coincidence curves form the Θ-constant configurations of Lemma HD. By
+  Corollary RP below, such planes are good. Since L₂′ is real here, an omitted w* is always
   in case (γ), where Theorem GC applies and Θ plays no role. And the coset fibres end on a
-  coincidence curve in case (α) (Lemma TC).
+  coincidence curve in case (α) (Lemma FC).
 
-> **Lemma TC (fibres of cosets end on coincidence curves) [P].** Let W ⊆ (ℂ^×)ⁿ be an irreducible
+> **Lemma FC (fibres of cosets end on coincidence curves) [P].** Let W ⊆ (ℂ^×)ⁿ be an irreducible
 > surface, v₀ ∈ ℤⁿ primitive, χ = s^q a character with q·v₀ = 0 that is not constant on W, and
 > w* ∈ ℂ^×. Suppose that W is not invariant under T_{v₀}, and that χ⁻¹(w*) ∩ W is a non-empty
 > finite union of cosets F₁, …, F_m of T_{v₀}. Let π: (ℂ^×)ⁿ → O := (ℂ^×)ⁿ/T_{v₀} and
@@ -3955,7 +3740,7 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
 * *Example.* W = {w₂ = b + (w₄ − w*)(1 + w₁^{−1}), w₃ = c + (w₄ − w*)}, χ = w₄, v₀ = e₁. Then
   χ⁻¹(w*) ∩ W is the coset {(t, b, c, w*)}. Over −e₁ (w₁ → 0 with (w₄ − w*)/w₁ → τ) the
   boundary curve is D = {(b + τ, c, w*)}, a coincidence curve. Over +e₁ it is
-  {(b + σ, c + σ, w* + σ)}, on which χ is not constant. `num/tc_check.py` (§5) checks both.
+  {(b + σ, c + σ, w* + σ)}, on which χ is not constant. `num/fc_check.py` (§5) checks both.
 
 > **Corollary RP (irrational real planes) [P].** Let n = 4, and let X and W be as in Corollary RT.
 > Let C′ = Q_ℂ be a component of C along which C is generically reduced, with Q ⊆ ℝ⁴ a real plane
@@ -3990,7 +3775,7 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
 5. **w* fixed and attained.** If some component F of χ⁻¹(w*) ∩ W has h_F non-constant, Remark
    GG₁ applies if χ is a submersion somewhere on F, and Proposition LSᵢ (with Theorem LS₂⁺)
    otherwise. If not, every component is a T_{v₀}-coset, by step 2. If W is T_{v₀}-invariant,
-   Lemma CYL applies. Otherwise Lemma TC gives a coincidence curve D over ρ = ±ℝ₊v₀.
+   Lemma CYL applies. Otherwise Lemma FC gives a coincidence curve D over ρ = ±ℝ₊v₀.
    * L₂′·v₀ = 0, as v₀ ∈ Q. So D is in case (α) of Theorem LS₂.
    * The proof of Theorem LS₂(α) uses the omission of w* only to find D and to have κ ≠ 0 on D°.
      Here κ has finitely many zeros on D°, the points where another branch of {χ = w*} meets D,
@@ -4007,12 +3792,12 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
 * So the only real components left for existence at n = 4 are the rational planes (s = 2,
   Lemma D2 and item 7 of `ASSEMBLY_E2.md` §3). Every real component with a real arc that is not
   a rational plane is good; Gallinaro's theorem enters only off rational hyperplanes (s = 0).
-  *Since then:* Corollary RP₂ below settles the rational planes whose coincidence value moves.
+  Corollary RP₂ below settles the rational planes whose coincidence value moves.
 * In the rigid case of step 5, h_F is constant on every coset, and the chart of Corollary GG at
   F degenerates: there is no derivative of h_F to solve with. The points come instead from the
-  log scale at the end of F: |u| ≍ K^{−1/k} on D. In the example after Lemma TC, with
+  log scale at the end of F: |u| ≍ K^{−1/k} on D. In the example after Lemma FC, with
   X = {(y₄ − c₀)ℓ₁ = 1, (y₂ − √2 y₃ − c₂)ℓ₂ = 1}, both next-order constants are constant on
-  Q_ℂ, and `num/tc_check.py` finds the points with |u|K ∈ [0.03, 0.35] for K up to 10⁸.
+  Q_ℂ, and `num/fc_check.py` finds the points with |u|K ∈ [0.03, 0.35] for K up to 10⁸.
 
 > **Corollary RP₂ (rational planes with a moving coincidence value) [P].** Let n = 4, X and W as
 > in Corollary RT, and C′ = Π_ℂ a component of C along which C is generically reduced, with Π a
@@ -4068,7 +3853,7 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
   end of X over Π_ℂ is asymptotic to an affine plane (q₁·y and q₂·y tend to constants), with w*
   attained along a positive-dimensional fibre of χ, or omitted with the transversality of
   Theorem BC₂ failing; and the planes where (E) fails (Lemmas D2₀ and G4, Proposition D2₀⁺).
-  *Since then:* at a fibre containing a curve F, Proposition BC₂ᵢ (§4b) gives the points unless
+  At a fibre containing a curve F, Proposition BC₂ᵢ (§4b) gives the points unless
   the leading direction [g] of log(χ/w*) is constant along F and misses the frozen directions
   [n(ξ)], or [n] is exceptional for [g], or n ≡ 0.
 
@@ -4116,8 +3901,8 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
     point where (S) fails is singular, or has Re g₂(p) = 0 or a cone σ ∋ ξ with
     span σ ⊆ Re T + ℝ Re g₂(p) (Corollary H₅). With Gallinaro's theorem, also s ≥ 1 at every
     real point smooth on C: each Re T lies in a rational hyperplane (Corollary GG₀);
-  * ~~dividing real components in no real hyperplane, outside Corollary H₄~~: *since then*
-    Corollary RT settles them, with Gallinaro's theorem (Corollary GG at s = 0, or Lemmas D2 and
+  * dividing real components in no real hyperplane, outside Corollary H₄: Corollary RT settles
+    them, with Gallinaro's theorem (Corollary GG at s = 0, or Lemmas D2 and
     CYL). Without Gallinaro, still: an odd real branch (as every real component of odd degree
     has, a twisted cubic for instance), an even branch whose lifts meet Trop(W) or link Γ, or an
     isolated real point with ±ξ ∈ Trop(W) and no transverse tangent limit plane.
@@ -4401,7 +4186,7 @@ trichotomy of Remark GG₁, since h_F is non-constant. ∎
 * For s = 2 the limit system is h(γ) = 0 at a point coincidence P. If P is an isolated zero of
   h, multivariable Rouché counts it with its local degree, as in Corollary KS₂, whether or not χ
   is étale there. So only positive-dimensional fibres of χ inside W remain exceptional.
-  *Since then:* Proposition BC₂ᵢ (§4b) is the chart at such a fibre.
+  Proposition BC₂ᵢ (§4b) is the chart at such a fibre.
 
 **Case (γ): no solutions over compact parts of D.** Suppose G ⊆ ℝa is contained in a real line
 and L₂′·v_ρ ≠ 0. This happens for example when C is defined over ℝ and L is real, and for every
@@ -4508,16 +4293,12 @@ Put ζ := λ/λ′ and Λ := k − k′ζ.
 * Now apply r: Σ_j m_j(r·v_{ρ_j}) = −(D·D)(r·v_ρ). If D·D ≥ 0, the left side has the sign of
   −(r·v_ρ), or is 0. ∎
 
-* ~~*Example.* For a generic plane W ⊆ (ℂ^×)³, W̄ = ℙ² and the boundary curves are four lines with
-  D·D = 1. So in case (γ) some corner always works.~~ *Correction:* a generic plane has no
-  coincidence curves at all. By Lemma Q below, a character that omits a value keeps one sign on
-  every 2-cone of Trop(W), and on the six 2-cones of a tropical plane that forces q = 0. In fact
-  D·D ≥ 0 means D·D = 0 for a coincidence curve (Lemma DD).
+* *Example.* A generic plane W ⊆ (ℂ^×)³ has no coincidence curves at all. By Lemma Q below, a
+  character that omits a value keeps one sign on every 2-cone of Trop(W), and on the six 2-cones of
+  a tropical plane that forces q = 0. In fact D·D ≥ 0 means D·D = 0 for a coincidence curve (Lemma
+  DD).
 * *When D·D < 0* (for example after blowing up corners) the sign condition can fail at every corner
-  of D. ~~Then the chart family near ξ₀ gives nothing, and other ξ₀ or other components of C must
-  take over.~~ It cannot fail at every corner of **every** coincidence curve: Theorem GC below.
-* ~~Deciding when some chart works is the remaining global question (§6).~~ For case (γ) this is
-  now Theorem GC.
+  of D. It cannot fail at every corner of **every** coincidence curve: Theorem GC below.
 
 > **Lemma DD (coincidence curves are not positive) [P].** Let W̄ be smooth and complete with snc
 > boundary, and suppose χ extends to a morphism W̄ → ℙ¹ (for schön W this is Lemma Q below).
@@ -4612,12 +4393,11 @@ corner to exist. A polyhedral density argument then covers every real r.
     around a corner with r·v ≠ 0. So the coset condition holds whether G is dense or discrete in
     its line.
   * If r is orthogonal to the whole star of D, then Re(h_D/a) is bounded and harmonic off the
-    corners, hence constant, and h_D is constant. This is a degenerate case. *Since then* (Lemma
-    HD(a)): it needs rank R_D ≥ 3, so it never occurs for n = 4 with D in its orbit O_ρ.
+    corners, hence constant, and h_D is constant. This is a degenerate case. By Lemma
+    HD(a), it needs rank R_D ≥ 3, so it never occurs for n = 4 with D in its orbit O_ρ.
 * **What is left of case (γ).** Failure of (ν), non-schön W, and h_D constant (by Lemma HD(a),
-  only for n ≥ 5 or for D not embedded in O_ρ). *Since then:*
-  failure of (ν) is Theorem LS₂⁺ below, under (ν⁺), and (u-dom) is dropped by Proposition UD
-  there. Non-schön W is Lemma NS
+  only for n ≥ 5 or for D not embedded in O_ρ). Failure of (ν) is Theorem LS₂⁺ below, under (ν⁺),
+  and (u-dom) is dropped by Proposition UD there. Non-schön W is Lemma NS
   (`END_ROUCHE_GENERAL.md` §3(c)). On an snc compactification W̃, the toric blow-ups at a corner
   in the proof of Lemma Q are weighted blow-ups of the crossing point. The resolution of
   indeterminacy in step 2 of Theorem GC is unchanged. So Lemma Q and Theorem GC hold with the
@@ -4664,9 +4444,8 @@ remainder O(K^{−j₀−1}(log K)^C).
 * With these estimates the leading-order equations, the Rouché steps and the slowly varying
   parameters are those of the original proofs, with K^{j₀} in place of K. ∎
 
-* ~~**Without (u-dom)** the u-terms enter the balance, and a Newton polygon in u with K-adic
-  weights is needed, as in Theorem LS⁺ for curves (`CHART_COMPLETENESS.md`). Not done.~~ *Since
-  then:* Proposition UD below does this at a coincidence curve, and at a corner with ζ real.
+* **Without (u-dom)** the u-terms enter the balance: Proposition UD below, at a coincidence curve
+  and at a corner with ζ real (Proposition UD_c for ζ ∉ ℝ).
 
 > **Proposition UD (the balance without (u-dom)) [P].** In Theorem LS₂⁺, (u-dom) can be dropped
 > at a coincidence curve, in cases (α) and (β), and at an LS₂c corner with ζ real.
@@ -4712,7 +4491,7 @@ remainder O(K^{−j₀−1}(log K)^C).
 * **With Lemma NC**, the conditions (ν), (ν⁺) and (u-dom) leave the existence residue for free
   X at generic real points of real-type components, and for n = 4 off the special directions.
   Left: corners with ζ ∉ ℝ without (u-dom). There the exponents m₁ − ζm₂ are complex, and the
-  dominant balance is a tropical problem in the complex log u₁. *Since then:* Proposition UD_c
+  dominant balance is a tropical problem in the complex log u₁. Proposition UD_c
   below.
 * No numerical check was made for Proposition UD.
 
@@ -4751,10 +4530,9 @@ is (m, j) = ((k, k′), 0), with E_* := Λ = k + tk′.
   lies in S, so (CC) can be dropped there. For real ζ < 0 it holds anyway (case (γ)), and for real
   ζ > 0 the sector S is empty.
 * `num/udc_check.py` (§5) checks steps 1–3 on a toy row where (CC) and (u-dom) both fail.
-* ~~**(ν⁺) failing** means that the coincidence holds to all orders in 1/K along the chart family.
-  This is a structural degeneracy of the data, not analysed.~~ *Since then:* Lemma NC below. For
-  free X it cannot happen on an open set of real points of a real-type component, and for n = 4
-  it does not happen at all outside a few special directions.
+* **(ν⁺) failing** means the coincidence holds to all orders along the chart family. By Lemma NC
+  below, for free X it cannot happen on an open set of real points of a real-type component, and for
+  n = 4 it does not happen at all outside a few special directions.
 
 > **Lemma NC (a coincidence does not hold to all orders) [P].** In the setting of Theorem LS₂⁺,
 > suppose (ν⁺) fails at ξ₀: every ν_j vanishes identically on the chart family through some
@@ -4975,8 +4753,8 @@ near each of them for K large. ∎
 > intersection of dimension n − 2, and W ⊆ (ℂ^×)ⁿ a free schön surface, with X × W rotund.
 > Suppose C = Z(F₁, F₂) has a smooth real point ξ₀. Then X × W has infinitely many exponential
 > points, provided the non-degeneracy conditions of the case into which ξ₀ falls hold. (The GG
-> rows are conditional on Gallinaro's Theorem 8.8, as everywhere in `BOUNDARY_EAC.md`; *since
-> then*, by Remark GG₁ there, only those with s = 0 need it.)
+> rows are conditional on Gallinaro's Theorem 8.8, as everywhere in `BOUNDARY_EAC.md`;
+> by Remark GG₁ there, only those with s = 0 need it.)
 >
 > | Case at ξ₀ (R = real part of the row space of L(ξ₀)) | Chart | Conditions |
 > |---|---|---|
@@ -4990,11 +4768,11 @@ near each of them for K large. ∎
 > | real type, s = 2, w* attained | Corollary GG | (E) |
 > | real type, s = 2, w* omitted | Theorem BC₂ | its transversality conditions |
 
-*Since then (Lemma E₂ρ, §2a):* for n = 4, at a point with R = ℝr, rational or not, where r
+By Lemma E₂ρ (§2a), for n = 4, at a point with R = ℝr, rational or not, where r
 vanishes on some ray, E_m charts with density exist unless (q-deg). This adds a chart to the
 rows with r not rational, and to the two non-real rational rows. With w* omitted it replaces
 LS₂(α), (β) off (q-deg); with w* attained it needs no Gallinaro theorem. Theorem E₂(b) also holds
-for rational r, when r vanishes on no ray. *Since then (Lemma E₂π, §2b):* read (P) for (q-deg).
+for rational r, when r vanishes on no ray. By Lemma E₂π (§2b), (q-deg) can be replaced by (P).
 
 *Proof.*
 * By Lemma E₂, Euler's identity and the definitions, R(ξ₀) has dimension 0, 1 or 2.
@@ -5006,7 +4784,7 @@ for rational r, when r vanishes on no ray. *Since then (Lemma E₂π, §2b):* re
     whether or not that row space is real. So Lemma H_e (GK3) is not needed;
   * the rest are §§2a, 4, 4a and 4b here.
 * In the rational rank-one non-real case with w* omitted, Lemma Q shows E₂ is blind (q never
-  changes sign on a 2-cone). *Since then:* only at first order; for n = 4, Lemma E₂ρ uses the
+  changes sign on a 2-cone). Only at first order; for n = 4, Lemma E₂ρ uses the
   rays in q^⊥ at second order. Since L₂′ is then non-real modulo q, G spans ℂ over ℝ.
   * Theorem LS₂(α)'s Kronecker condition holds, because h_D(D̃) contains half-planes (Lemma H on
     D).
@@ -5020,10 +4798,9 @@ for rational r, when r vanishes on no ray. *Since then (Lemma E₂π, §2b):* re
   singular (S2c). By Corollary W′ (ROADMAP §4.4), (S2c) matters only when every component of C
   has real points: a component without real points is handled as in the real-part regime.
 * (b) The non-degeneracy conditions in the table, together with the hypothesis that W is schön.
-* (c) Zariski density. It is known for E_m points under Theorem Z_m's conditions, and is open for
-  the log-scale and boundary charts (§6). *Since then (§4d):* known at the s = 2 boundary charts
-  (Theorem Z_BC₂) and at RO₂ points (Proposition Z_RO₂); open for s = 1 with a rank-one rational
-  kernel.
+* (c) Zariski density. It is Theorem Z_m at E_m points, and §4d at the s = 2 boundary charts
+  (Theorem Z_BC₂), at RO₂ points (Proposition Z_RO₂) and at the s = 1 log-scale charts
+  (Propositions Z_LS₂, Z_LS₂c, Z_LS₂β, Z_LS₂ι), each under the conditions stated there.
 
 None of the conditions in (b) is known to fail on a whole Zariski-open set of data. Each is a
 proper closed condition on the data, or concerns special geometry such as constant boundary data.
@@ -5316,18 +5093,12 @@ p₁ + 𝔪ω. The "What is left" list below asked for two things.
   * So for n = 4 the proposition covers the real corner charts with t irrational at rational real
     points, which is the generic real case there, and case (α) when ξ₀ ∥ v_ρ.
 * **What it does not cover.**
-  * ~~*Case (β).* The sheets drift (|δ_K| ≍ log K), so each sheet carries points only for K in a
-    window of bounded log-length. Uniform finiteness in ℝ_{an,exp} still makes G vanish on the
-    curve of one long window. But that curve does not run into a point of D: γ moves along an
-    arc. So Lemma ND_P does not apply, and (ND) there is not shown.~~ *Since then:*
-    Proposition Z_LS₂β below, under (D-free). The windows further and further out turn the exact
-    identity of a constant character into an identity on D.
-  * ~~*Complex ζ.* LS₂c points spiral along a ray (arg u₁ ≍ log K). The ray curve is not
-    definable, and Lemma RR_K does not apply.~~ *Since then:* Proposition Z_LS₂c below. The
-    windows of the ray curve are definable once the rotating phase is a parameter (Lemma UF), and
-    a spiral lies on no Puiseux branch.
-  * *Irrational ξ₀.* There are no rays. *Since then:* segments along rational approximations
-    replace them in cases (α) and (β) (Proposition Z_LS₂ι below); the real corner charts there
+  * Case (β), drifting sheets: Proposition Z_LS₂β below, under (D-free). The windows further
+    and further out turn the exact identity of a constant character into an identity on D.
+  * Case (γ), spirals: Proposition Z_LS₂c below. The windows of the ray curve are definable once the
+    rotating phase is a parameter (Lemma UF), and a spiral lies on no Puiseux branch.
+  * *Irrational ξ₀.* There are no rays. Segments along rational approximations replace
+    them in cases (α) and (β) (Proposition Z_LS₂ι below); the real corner charts there
     remain.
   * *Degenerate data.* (ρ) failing in case (α), and t rational with (ρ_c) failing.
 * **Numerics** (`num/zls2_check.py`, output `num/zls2_check.out`).
@@ -5500,11 +5271,7 @@ contains an interval, and G∘Γ_c is real-analytic on I_c. ∎
   the example below the continuation exists up to K = 10³⁰, and its point of D winds round a
   corner of D. So there the sheet carries exponential points far beyond its window, which
   Theorem LS₂(β) does not claim. The proof does not use this.
-* ~~**A good corner when D·D > 0.** Applying L₂′ to the balancing identity of Corollary BC gives
-  Σ_j m_jλ′_j = −(D·D)λ, with λ′_j := L₂′·v_{ρ_j} over the corners. If D·D > 0, some corner has
-  Re(λ′_j/λ) < 0, that is, Re ζ_j < 0. If moreover χ ≢ w* on the curve through that corner
-  (k′ = 0), then Λ = k and (CC) holds there.~~ *Correction:* by Lemma DD (§4a) a coincidence
-  curve has D·D ≤ 0, so this never applies. What survives is D·D = 0.
+* By Lemma DD (§4a) a coincidence curve has D·D ≤ 0; the case D·D = 0:
   * Then no corner lies on another coincidence curve, so k′ = 0 and Λ = k at every corner, and
     Σ_j m_jλ′_j = 0.
   * So unless every λ′_j/λ is purely imaginary, some corner has Re(λ′_j/λ) < 0, that is,
@@ -5611,7 +5378,7 @@ step and δ moves by ω̄ per step.
 
 **What is left of density at the boundary charts** (ROADMAP M2 step 4).
 * **s = 1 with a rank-one rational kernel.** This is every s = 1 case when n = 4: the points of
-  Theorems LS₂(α), (β) and LS₂c. *Since then:* Proposition Z_LS₂ above gives density on rays at
+  Theorems LS₂(α), (β) and LS₂c. Proposition Z_LS₂ above gives density on rays at
   rational ξ₀, in case (α) under (ρ), and at real corner charts when t ∉ ℚ or under (ρ_c).
   Propositions Z_LS₂c and Z_LS₂β add the corner charts with ζ ∉ ℝ and case (β) under (D-free),
   at rational ξ₀. At irrational ξ₀, Proposition Z_LS₂ι uses segments along rational
@@ -5958,7 +5725,7 @@ step and δ moves by ω̄ per step.
   K = 10⁵, 10⁷, 10⁹, 10¹¹, Newton from the nearest two-term root converges to a zero of R
   (|R| ≤ 10⁻²⁹ relative to the κ̂-term) with ω in S, within 0.14 of ω*.
 
-**Lemma PL (`num/pl_check.py`, output `num/pl_check.out`).**
+**Lemma AH (`num/ah_check.py`, output `num/ah_check.out`).**
 * **Setting.** W′ = {(u, 1 − u, u² + u + 3)} ⊆ (ℂ^×)³, mpmath at 40 digits.
 * **Case A.** a = (1, 0.5 + 0.3i, −0.2 + 0.7i), c = 0.4 − 0.1i, puncture u = 0. For the 70 lattice
   points k with (Im a)·k ≤ −2 in a box, findroot solves for L; residuals of a·y = c and of
@@ -5978,8 +5745,8 @@ step and δ moves by ω̄ per step.
 * **An excluded edge**, along −h: winding number 1, the loop passing within 3·10⁻⁴ of it at
   ε = 10⁻³. So the hypothesis on span(p, h) is needed.
 
-**Lemma TC and Corollary RP (`num/tc_check.py`, output `num/tc_check.out`).**
-* **Setting.** The example after Lemma TC, with w* = e^{c₀}, c₀ = 0.3 + 0.2i, b = 1.5 + 0.5i,
+**Lemma FC and Corollary RP (`num/fc_check.py`, output `num/fc_check.out`).**
+* **Setting.** The example after Lemma FC, with w* = e^{c₀}, c₀ = 0.3 + 0.2i, b = 1.5 + 0.5i,
   c = 0.7 − 0.4i, and X = {(y₄ − c₀)ℓ₁(y) = 1, (y₂ − √2 y₃ − c₂)ℓ₂(y) = 1}, c₂ = 0.4 + 0.1i,
   for two fixed complex linear forms ℓ₁, ℓ₂. Q = span(e₁, √2e₂ + e₃), q = e₄, and
   Re(h_F − c₂) = 0.36 ≠ 0 on the coset F, so the chart at F has no points. mpmath, 80 digits.
@@ -6039,7 +5806,7 @@ step and δ moves by ω̄ per step.
 * **Setting.** X = {(y₄ − c₀)ℓ_a(y) = 1, ℓ₁ℓ₂ + iℓ₃² + μ(y) = 0} with ℓ₁ = y₂ − √2y₃,
   ℓ₂ = y₁ + y₂ + 2y₃, ℓ₃ = y₁ − (√3/5)y₃ and fixed complex linear forms ℓ_a, μ, so C contains the
   non-real quadric cone C′ = {y₄ = 0, ℓ₁ℓ₂ + iℓ₃² = 0}, with the real point ξ₀ = (√3/5, √2, 1, 0)
-  and real tangent plane. W and the chart (u, τ) at D are those of `num/tc_check.py`.
+  and real tangent plane. W and the chart (u, τ) at D are those of `num/fc_check.py`.
 * **Points.** With k = (round(βK), round(√2K) + sheet, K, 0), K = 10³, …, 10⁶, 10⁸, Newton from
   the leading-order root (log(b + τ) = √2 log c − 2πi(k₂ − √2k₃) − μ(ξ₀)/ℓ₂(ξ₀),
   u = w*/(τℓ_a(y))) converges, with residuals ≤ 1.5·10⁻⁶³, e^y on W to 6·10⁻⁷³, |u|K ∈ [0.045,
@@ -6074,88 +5841,6 @@ step and δ moves by ω̄ per step.
 * At the control corner cone(e₁, 5e₁ + e₂), whose image is the sector of slopes in (0, 1/5), no
   root has N^{−1}Im ω₀ in the open positive quadrant.
 
-## 6. What is left for surfaces
+## 6. What is left
 
-*After Theorem E₂ (§2a)*, the imaginary regime needs charts other than E_m only in real type (T1)
-and in the rank-one case (T2). Of the items below, (S2a), (S2b) and (S2c) are therefore needed
-only at real points of those two kinds. The degenerate cases of Theorem E₂ are also left:
-* L(ξ₀)V_σ singular at every cone with the sign condition (*since then*, for n = 4 this needs
-  r to vanish on a ray, by Lemma E₂X);
-* ~~r vanishing on a ray~~ *since then (Lemma E₂ρ, §2a), for n = 4:* only under (q-deg). That is,
-  r kills the second fundamental form at ξ₀, or every ray in r^⊥ next to a ray off r^⊥ is a null
-  direction of q or lies on ℝξ₀. This also covers (T2), so for n = 4 the charts of §§3–4b
-  are needed off real type only under (q-deg) or with L(ξ₀)V_σ singular. *Since then (Lemma
-  E₂π, §2b):* only under (P), the branch projected from every zero ray with a neighbour off r^⊥
-  being real (for C′ not real: C̄′ ⊆ C′ + ℂv₀);
-* ~~W not schön~~ *since then:* Lemma NS (`END_ROUCHE_GENERAL.md` §3(c)) gives regular ends at
-  the cones of a log resolution, which cover Trop(W). What is left is a contact direction forced
-  onto a lower-dimensional cone of the resolution.
-
-* **The open core.** It is real type, with the items below. *Since then, for n = 4:* only at
-  real components where no real tangent plane T_ξC′_ℝ crosses the relative interior of a maximal
-  cone transversally (Lemma E₂χ, §2g) and every non-real contact is degenerate (Corollary W₅).
-  Every other real component has E_m charts, for any s and w*. The items:
-  * ~~an omitted rank-one coincidence, the Gauss image of Σ lying in the bad cones of every
-    coincidence curve (so every such D has D·D < 0; a planar Σ is the extreme case)~~ *removed by
-    Theorem GC:* the bad set lies in N_q ∪ ⋃v_{D_i}^⊥, which (E) and case (α) take care of;
-  * ~~or failure of Lemma H_e's conditions~~ (not needed: Corollary GG covers s = 0 with (E));
-  * or a degenerate BC₂;
-  * or the degenerate cases of (γ): failure of (ν) (*since then* Theorem LS₂⁺, under (ν⁺) and
-    (u-dom); (u-dom) is dropped by Proposition UD, and (ν⁺) cannot fail on an open set of real
-    points of a free X, Lemma NC),
-    ~~non-schön W~~ (*since then* Lemma NS), h_D constant (*since then* Lemma HD: in case (α)
-    only for n ≥ 5 or D not embedded in O_ρ; in case (β) the condition is that
-    Θ := κe^{−kh_D/λ} be constant, which needs (D-free) to fail, and for n = 4 a flat star of
-    v_ρ).
-* **(S1)** The degenerate real-part contacts listed in §2. *Since then, for n = 4:* only the
-  degenerate contacts of Corollary W₄′ (§2f): Trop(W) meeting Re(C′) only on rays, at degenerate
-  fold points, and the ruling and hyperplane cases. *Since then (§2h):* only those of Corollary
-  W₆′: blocked cones, or contacts only on finitely many rays, all of them singular, of corank
-  one with κ = 0 and no cubic term, or with a real tangent plane and a real second fundamental
-  form, and at one ray a touching that is not removable.
-* **(S2a)** Rational coincidences that remain open:
-  * ~~case (γ) of LS₂ when no corner of any curve D with χ ≡ w* satisfies the sign condition
-    (possible only if D·D < 0, Corollary BC)~~ *settled by Theorem GC*, up to its degenerate
-    cases;
-  * ~~s = 2, where χ maps to (ℂ^×)² and the omitted set can be a curve~~ *Done generically:*
-    Theorem BC₂ (§4b). Left inside s = 2: f not étale at a point coincidence; ν tangent to f(D);
-    [κ] constant on D (this includes unequal orders k₁ ≠ k₂); and N^♮ ≡ 0;
-  * w* ∈ B ∖ (omitted values), where the fibre problem degenerates;
-  * failure of (ν), where the cancellation argument of Theorem LS⁺ should apply. *Since then:*
-    Theorem LS₂⁺ (§4a), under (ν⁺) and (u-dom); *since then* without (u-dom) (Proposition UD),
-    and (ν⁺) holds at generic real points of a free X (Lemma NC).
-* **(S2b), (S2c)** (E) failing at every smooth real point, and real points that are all
-  singular: surface versions of the singular charts of `PRODUCTS_CURVE.md`. *(S2b) with r = 1 is
-  settled* (Lemmas EF and CYL with Theorem PC): W is then T_R-invariant, and X × W reduces to a
-  curve product. (S2b) with r ≥ 2 and (S2c) are open.
-  * *Since then (§2d):* (S2b) with r ≥ 2 is reduced to case A of Lemma D2 with first-order data
-    constant along the R-orbits (or non-affine without a root), plus degenerate data: Proposition
-    D2_B settles case B, and Theorem RO₂ with Lemma RO gives charts in case A.
-  * *Since then (§2b):* (S2c) is reduced, by Corollary W′, Lemma E₂′ and Lemma TC, to three
-    kinds of data. They are non-reduced real components; real points whose iterated tangent cones
-    end in complexified real subspaces; and degenerate sign or invertibility data.
-  * *Since then (§2c):* curvilinear non-reduced real components are handled by Theorem E⁺₂ and
-    Corollary KS₂, with density at E⁺₂ points under (NT) (Corollary Z⁺₂). Left: non-curvilinear
-    components, a non-real reduced normal, sign failures at every corner, the blind case with an
-    omitted rational coincidence, and density without (NT) or at KS₂ points.
-  * *Since then (§2e):* non-curvilinear components of equal order with transversal leading forms
-    are Theorem E⁺⁺₂, with density under (NT⁺⁺).
-* **A global argument.** For curves, Lemma D showed that some chart always works. For surfaces
-  there are two sign conditions: the corner condition (CC) of Theorem LS₂c and the orthant
-  condition of E_m. They need a topological input of the kind Theorem W gives in the real-part
-  regime. That input is open in the imaginary regime. *Since then (§2g):* at real components the
-  crossings of the real tangent planes with the cones of Trop(W) move the problem back into the
-  real-part regime. They are forced when two rays of a cone wind differently round an oval, but
-  not in general. Corollary BC is a first instance: D·D ≥ 0
-  suffices for (CC). (By Lemma DD a coincidence curve has D·D ≤ 0, with equality only for an
-  isolated one.)
-* **Density.** Open for LS₂ points, as for LS points (aligned resonance). *Since then (§4d):*
-  proved at the s = 2 boundary charts through a lattice plane of sheets (Lemma PL, Theorem Z_BC₂),
-  and at RO₂ points through the boundary curve (Proposition Z_RO₂). Open for s = 1 when the
-  rational kernel has rank one (all s = 1 points for n = 4), where only rays of sheets are
-  available, and for LS₂c planes, whose sheets spiral. *Since then (§4d):* at rational ξ₀, rays
-  give density in case (α) under (ρ), at real corner charts with t ∉ ℚ or (ρ_c), at corner charts
-  with ζ ∉ ℝ, and in case (β) under (D-free) (Propositions Z_LS₂, Z_LS₂c and Z_LS₂β). At
-  irrational ξ₀, segments along rational approximations do the same in cases (α) and (β)
-  (Proposition Z_LS₂ι). Open: the real corner charts at irrational ξ₀, and the conditions when
-  they fail.
+See `MISSING.md` §§2.3–2.4 and `ASSEMBLY_E2.md` §§3, 3a.

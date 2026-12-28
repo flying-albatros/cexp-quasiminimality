@@ -27,7 +27,7 @@ complete intersection.
 * **Also (§4).** Weak RI holds for every Σ when C contains a complex linear subspace of dimension
   ≥ k/2. For dimension exactly k/2 this needs ℙ(C) smooth (hard Lefschetz).
 * **Open.** k ≥ 3 with W **not** a complete intersection, and the degenerate contact cases.
-  *Update:* `RI_NONCI.md` extends Theorem MA to W₂ ∩ (generic hypersurfaces) with W₂ of
+  `RI_NONCI.md` extends Theorem MA to W₂ ∩ (generic hypersurfaces) with W₂ of
   codimension 2, and to degenerate Newton polytopes.
 
 All proofs here are written out on paper only and are not machine-checked. There are no new
@@ -104,9 +104,8 @@ Notation for the tropical side:
 * Pure powers (all Δ_j equal) already give something new for k ≥ 3: Re(C) meets the
   codimension-k skeleton of the normal fan of any full-dimensional polytope.
 * The argument nowhere uses k ≤ n/2, only C ∩ iℝⁿ = {0}.
-  * *Correction (later round).* An earlier version added "which forces k ≤ n/2 anyway". That is
-    true only for **linear** C. The quadric cone {z₁² + ⋯ + z_n² = 0} has dimension n − 1 and no
-    real points.
+  * C ∩ iℝⁿ = {0} forces k ≤ n/2 only for **linear** C. The quadric cone {z₁² + ⋯ + z_n² = 0} has
+    dimension n − 1 and no real points.
   * So Theorem MA also covers the real-part regime with k > n/2. The other RI results, including
     `GOOD_FANS.md` Corollary W, are stated only for k ≤ n/2 (`ROADMAP.md` §4.5).
 

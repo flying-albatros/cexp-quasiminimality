@@ -308,9 +308,8 @@ every n.
     in V, by the same Ax count: tr.deg ≥ n = dim V.
   * What is missing there is the analogue of Lemma RR. The ray curve then approaches a boundary
     stratum of dimension ≥ 1 in several log-variables at once, and the "no accumulating zeros"
-    step needs an asymptotic class in which that holds. This is a natural next step for
-    `PRODUCTS_SURFACE.md`, once existence is settled there.
-  * *Since then.* The o-minimal proof of Lemma RR_K (`CURVE_FIBRES.md` §7e) is that analogue. For
+    step needs an asymptotic class in which that holds.
+  * The o-minimal proof of Lemma RR_K (`CURVE_FIBRES.md` §7e) is that analogue. For
     surfaces the s-projection of a ray curve is no longer the whole of W, and Lemma ND_P of
     `PRODUCTS_SURFACE.md` §4d supplies (ND): a ray curve that is not a Puiseux branch at its
     limit point lies in no analytic curve germ there (Proposition Z_LS₂).

@@ -2,4 +2,4 @@ Case A: a = (1, 0.5+0.3i, -0.2+0.7i), c = 0.4-0.1i, puncture u = 0
   70 points, residual <= 1.85e-39, |y_k - (c0 + 2 pi i M(k))| / |u_k| <= 1.0, min |quadric| = 21.21
 Case B: a = (1+0.5i)(1, sqrt 2, pi/3), c = 0.2+0.9i
   17 points over the arc, max residual 7.62e-39, min |quadric| = 89.46
-both cases as Lemma PL describes
+both cases as Lemma AH describes

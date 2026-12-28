@@ -107,8 +107,7 @@ two mechanisms.
    excluded loci are now positive-dimensional, so loops around them are not confined to small
    balls. This is exactly where the gluing obstruction of `NGEQ3.md` §7.2 lives.
 
-**Correction to an earlier draft of this section.** I first claimed that fully resolving the
-discriminant at infinity would remove mechanism 2. **It does not.** After blowing up an excluded
+**Resolving the discriminant at infinity does not remove mechanism 2.** After blowing up an excluded
 locus, the winding reappears as the logarithm of the exceptional coordinate (for example
 σ = h − b), which is not a monomial in (W, E). In N = 2, a loop of x around a lattice point x_m
 changes log σ by 2πi, exactly as before. The drift is dynamical, not an artefact of the charts:
@@ -137,7 +136,8 @@ g(z, s) = log‖z‖ − φ(z − s)(log‖z‖ − log‖s‖). Along a path th
 * if the path has linear speed **outside the core** ‖x − c‖ ≥ ε (no condition inside), and
 * the centre has linear speed ‖c′‖ ≤ C_c‖c‖,
 
-then |d/dt g(x(t), c(t))| ≤ C + C_c + 6εM(C + 2C_c). Moreover |g − log‖x‖| ≤ 6ε/‖x‖ (`abs_mcG_sub_log_le`).
+then |d/dt g(x(t), c(t))| ≤ C + C_c + 6εM(C + 2C_c). Moreover |g − log‖x‖| ≤ 6ε/‖x‖
+(`abs_mcG_sub_log_le`).
 
 This is exactly the **tight** matching that `NGEQ3.md` §7.2 showed to be necessary. Combined with
 `Potential.lean` (bounded potential derivative ⇒ no escape), it would give WACP_N from the

@@ -29,7 +29,7 @@
 * **What it does not give.** The case 2 ≤ dim π₁(V) ≤ n/2 in general: mixed real/complex
   structure, non-transversal tropical intersections, and an isolatedness condition (§5) remain
   open.
-  * *Update (`BOUNDARY_EAC.md`) [P, conditional on Gallinaro's Theorem 8.8].* Condition (c) of
+  * *`BOUNDARY_EAC.md` [P, conditional on Gallinaro's Theorem 8.8].* Condition (c) of
     Theorem GK is exponential-algebraic closedness for ker L × T₁(ξ₀), a linear space times a
     variety, which Gallinaro proved.
   * So GK applies at ξ₀ as soon as L∘dlog is étale somewhere on a reduced e-dimensional component
@@ -47,7 +47,7 @@
   and G_j ∈ ℂ[y, s^{±1}]. The Φ_k cut out X; the G_j cut out the fibres.
   * Without (CI), everything below still produces exponential points of Z(Φ, G). They lie on
     those components whose closure at infinity contains the limit points named.
-  * *Update (`BOUNDARY_EAC.md` §8.2, Proposition C2).* This is now a theorem. Take V to be a
+  * *`BOUNDARY_EAC.md` §8.2, Proposition C2.* This is now a theorem. Take V to be a
     component of a generic complete intersection, and use V's own limit fibre
     T₁^V(ξ₀) = {τ : ([iξ₀], τ) ∈ V̄}. At a point where (a) holds, the closure of Z(Φ, G) is
     smooth, so the points produced lie on V. So (CI) is not a restriction.
@@ -160,10 +160,7 @@ n − 1 ≥ 2e (recall Lξ₀ = 0). For complex (non-real) X this is the generic
 So: **for V with dim π₁(V) ≥ (n + 1)/2 whose X has a real direction at infinity with
 non-degenerate data, exponential points exist.**
 
-~~Zariski density in the dense case is **not** proved. The limit-set argument gives only
-dimension (n − 2e − 1) + e < n − 1 when C_X has few real points. A second-order version of the
-argument of `KRONECKER.md` Theorem Z_E is the natural tool; I have not carried it out.~~
-*Update (`DENSITY_IRRATIONAL.md`, Theorem ZI).* Zariski density holds at any real direction ξ₀
+Zariski density holds at any real direction ξ₀ (`DENSITY_IRRATIONAL.md`, Theorem ZI)
 whose coordinates are ℚ-linearly independent, given (a) and (E) at a generic point of a component
 of V's limit fibre. That covers complex X. The argument replaces the limit-set count with an
 expansion in ε = 1/K, whose coefficients vanish on a maximal totally real submanifold of the
@@ -191,12 +188,12 @@ the G_j^top(ζ, ·) form a tropical basis.
 GK1. If not, use D′_gen. The residue is the same kind as in `KRONECKER.md` Theorem P: rational
 (discrete) real directions with a coincidence condition, and degenerate positions of the limit
 fibre. This parallels the product theory, but the transfer is not complete:
-* ~~Lemma R's "only real hyperbolic forms are blind" has no proved analogue yet;~~ *settled for
-  existence under TRI:* KGER's leading system along a ray of the fibre is block triangular, so
-  the X-part alone decides, and Lemma R and Lemma D apply verbatim (`CURVE_FIBRES.md` §6);
+* Lemma R's "only real hyperbolic forms are blind" is settled for existence under TRI: KGER's
+  leading system along a ray of the fibre is block triangular, so the X-part alone decides, and
+  Lemma R and Lemma D apply verbatim (`CURVE_FIBRES.md` §6);
 * Theorem Z_E's density argument has not yet been transferred.
 
-*Update (`CURVE_FIBRES.md`) [P].* The existence part of the transfer is done, outside one
+*`CURVE_FIBRES.md` [P].* The existence part of the transfer is done, outside one
 residual case.
 * Lemma D of `PRODUCTS_CURVE.md` concerns X alone and organises the cases.
 * "Degenerate positions of the limit fibre" were the main gap. When the fibre coefficients have
@@ -281,11 +278,8 @@ half of **rotundity** enters: (ii) is a tropical form of "T₁ meets cosets of c
 subtori".
 
 **What is still open for e ≥ 2:**
-* ~~mixed subgroups H (part real, part complex);~~
-* ~~failures of (i), where Trop(T₁) meets ker G;~~
-* ~~the isolatedness (b′).~~
-
-*Update (`BOUNDARY_EAC.md`, Theorem BG and Corollary GG).* All three are settled for existence.
+Mixed subgroups H, failures of (i) and the isolatedness (b′) are settled for existence
+(`BOUNDARY_EAC.md`, Theorem BG and Corollary GG).
 Condition (c) at an étale point is exponential-algebraic closedness for ker L × T₁(ξ₀), and
 Gallinaro's Theorem 8.8 gives it under two conditions:
 * (E) L∘dlog is an isomorphism at one point of T₁, which is the rotundity of ker L × T₁;
@@ -340,7 +334,7 @@ only the fact that the X-equations involve y alone.
   * Lemma E₂ helps when R contains further real vectors, and the e rays of a cone σ positively
     span R* after projection. That needs e ≥ dim R + 1, so it can help only for fibres of
     dimension e ≥ 2, with R = ℝq ⊕ (more) and e ≥ 3 if dim R = 2.
-  * *Since then:* such a cone exists under a stable-intersection condition and a
+  * Such a cone exists under a stable-intersection condition and a
     general-position condition (Lemma E_m(c), `PRODUCTS_SURFACE.md` §2a; with the fibre fan Σ for
     non-products).
   * For e = 2 with R = ℝq and w* omitted, Lemma E₂ is blind. The log-scale charts of
@@ -350,7 +344,7 @@ only the fact that the X-equations involve y alone.
   uses Tevelev completeness, freeness, and Cartwright–Payne connectivity.
 * **Status.** [P]. The proof is the product proof with one extra block of the Jacobian. It has no
   numerical check of its own; `num/e2_check.py` checks the product case.
-* *Since then (`SURFACE_FIBRES.md` §3, Theorem E₂_V).* The lemma also holds with the fibre fan Σ
+* *Theorem E₂_V (`SURFACE_FIBRES.md` §3).* The lemma also holds with the fibre fan Σ
   and Theorem KGER at the perturbed contact, under TRI there. This covers ends where GER's leading
   system at 2πiξ₀ has no solution. `num/e2v_check.py` checks an example of that kind.
 
@@ -367,7 +361,7 @@ Bays–Kirby need EAC at K-generic points α of K-definable families. In the cri
 Status by e = n − dim π₁(V):
 * **e = 0** (π₁ dominant): Brownawell–Masser; GER with σ = 0.
 * **e = 1**: GK1 and D′_gen, as in §4. Residue: discrete real directions with coincidences, and
-  degenerate limit fibres. *Update:* `CURVE_FIBRES.md` (Theorem PC_V) [P] gives existence under
+  degenerate limit fibres. `CURVE_FIBRES.md` (Theorem PC_V) [P] gives existence under
   (CI) and (TR), outside the residual case (R), which is a rational linear factor of Φ_d with
   constant coincidence values omitted at every crossing vertex of the K-adic fibre.
 * **e ≥ 2, n ≥ 2e + 1, complex X with real directions at infinity**: GK2 (existence only).
@@ -375,10 +369,10 @@ Status by e = n − dim π₁(V):
 * **e ≥ 2 otherwise**: GER on higher-dimensional cones, where the orthant sign condition is no
   longer automatic, and the amoeba problem of §5. Mantova–Masser settle dim π₁(V) = 1. The range
   2 ≤ dim π₁(V) ≤ n/2 remains the core difficulty.
-* *Update (`BOUNDARY_EAC.md`, Corollary GG).* For every e ≥ 1, wherever X has a real direction at
+* *`BOUNDARY_EAC.md`, Corollary GG.* For every e ≥ 1, wherever X has a real direction at
   infinity ξ₀, existence follows from Gallinaro's theorem under (CI), (a), (E) and (F), or with
   one coincidence condition in place of (F).
-* *Update (`CURVE_FIBRES.md` §7b) [P].* When T₁(ξ₀) is empty or degenerate (fibre coefficients of
+* *`CURVE_FIBRES.md` §7b [P].* When T₁(ξ₀) is empty or degenerate (fibre coefficients of
   different y-degrees), Corollary GG has nothing to work with. The K-adic tropical variety of the
   fibre then gives cell charts (Theorem GKK_e). For real X, Theorem KC_e gives points over every
   lattice point near Kξ₀ wherever ker G crosses a maximal cell transversally, with no Kronecker
@@ -430,20 +424,19 @@ Then check at y independently, with s = exp(y), at 30 digits.
 
 ## 8. Next steps
 
-*Update.* The range 2 ≤ dim π₁(V) ≤ n/2 is analysed in `LOW_PROJECTION.md`. For complex X it
+The range 2 ≤ dim π₁(V) ≤ n/2 is analysed in `LOW_PROJECTION.md`. For complex X it
 reduces to whether Re(C_X) meets the fibre fan (Theorem R), proved for odd degree in the top case
 (Theorem OD) and open in general (Conjecture RI).
 
 
-1. ~~**The rest of §5** (e ≥ 2): mixed subgroups H, non-transversal intersections at infinity, and
-   the isolatedness (b′).~~ *Done for existence (`BOUNDARY_EAC.md`).* What is left is (E) failing
-   everywhere and rational coincidences.
+1. For e ≥ 2 (existence: `BOUNDARY_EAC.md`), what is left is (E) failing everywhere and
+   rational coincidences.
 2. **Zariski density in the dense case**: a second-order form of Theorem Z_E.
 3. **A Lemma R for general V.** Characterise the V for which GER fails on every exponential cone;
    for products these are exactly the real hyperbolic top forms.
 4. **Drop (CI).** Work with the scheme-theoretic limit fibre of the closure of V at infinity.
 
-*Update after the review:* for e ≥ 2 with no real directions at infinity, `FIBRE_FAN.md` gives
+For e ≥ 2 with no real directions at infinity, `FIBRE_FAN.md` gives
 existence for a.e. linear position (Theorem G_V). It uses GER with K-adic boundary coordinates
 (Theorem KGER), because GER's bounded ansatz fails when the fibre coefficients have different
 y-degrees.

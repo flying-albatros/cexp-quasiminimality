@@ -175,8 +175,8 @@ the values that s^q takes on W̄ only at punctures P with q·v_P = 0.
    * Otherwise ξ ↦ [∇R₁(ξ)] is a continuous map from a connected component S₀ of S to a
      countable subset of the sphere, hence constant, = [q]. S₀ is open in the real
      (n − 1)-manifold of smooth real points, so it is Zariski dense in Z(R₁). Then m·∇R₁
-     vanishes on S₀ for every m ⊥ q, hence on Z(R₁), so R₁ | m·∇R₁. Comparing degrees, m·∇R₁ ≡ 0. So R₁ is a polynomial
-     in q·y alone, hence (being irreducible and homogeneous) a multiple of q·y.
+     vanishes on S₀ for every m ⊥ q, hence on Z(R₁), so R₁ | m·∇R₁. Comparing degrees, m·∇R₁ ≡ 0. So
+     R₁ is a polynomial in q·y alone, hence (being irreducible and homogeneous) a multiple of q·y.
 3. **A simple rational linear factor.** For R₁ = q·y, at ξ ∈ S ⊂ q^⊥ we have ℓ = μ(ξ)q, with
    μ = λ·(R/(q·y))(ξ). Corollary K2 applies unless s^q omits e^{−c(ξ)/μ(ξ)} on W.
    * The function c/μ = Φ_{d−1}/(λR/(q·y)) is rational on q^⊥. If it is non-constant on S, it
@@ -188,7 +188,7 @@ Case (B) is a coincidence condition: generic W, or generic lower-order terms, av
 can often be reduced further, since each v_P is then a rational real zero of Φ_d where Theorem
 K may apply. I have not pursued it.
 
-*Update (`CHART_COMPLETENESS.md` §2).* Both cases are now largely removed.
+*`CHART_COMPLETENESS.md` §2.* Both cases are now largely removed.
 * Case (A) reduces to Theorem K, with Theorem BG, at the puncture directions v_P (Theorem RA).
 * An omitted coincidence value is a boundary value at a puncture, and a log-scale chart there
   gives exponential points (Theorem LS, checked numerically in `num/ls_check.py`).
@@ -356,12 +356,12 @@ irreducible hypersurface of degree ≥ 2 with a free curve.
 
 ## 7. Towards general V (carried out in `GENERAL_V.md`)
 
-*Update.* The program below is carried out in `GENERAL_V.md`.
+The program below is carried out in `GENERAL_V.md`.
 * Theorem GK reduces any complete-intersection V to its limit fibre T₁(ξ₀) at a real direction
   at infinity. There, X's linearised equations have **constant** coefficients, by Euler.
 * Lemma H then applies verbatim when the fibres are curves.
 * The remaining e ≥ 2 question is the amoeba–plane problem of that note's §5.
-* *Update (`BOUNDARY_EAC.md`).* That question, "does the linearised map meet the closure of
+* *`BOUNDARY_EAC.md`.* That question, "does the linearised map meet the closure of
   the lattice image?", is exponential-algebraic closedness for ker L × T, a linear space times a
   variety. Gallinaro proved that case (Selecta Math. 2023, Thm 8.8). So it holds whenever the
   linearised map is étale somewhere on T and the row space of L contains no rational vector.

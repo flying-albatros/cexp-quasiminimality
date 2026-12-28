@@ -27,7 +27,7 @@ with the fan lies on a lower-dimensional face, or is not isolated.
   * In mixed real rank, a local argument at one end works under a sign condition.
 * **Consequence: A4 and A6 are one problem.** What is left of degenerate contact is the open part
   of the real case of Theorem GK (§2d).
-* **Update (`BOUNDARY_EAC.md`) [P, conditional on Gallinaro's Theorem 8.8].**
+* **`BOUNDARY_EAC.md` [P, conditional on Gallinaro's Theorem 8.8].**
   * The Kronecker condition of Theorem FK is exponential-algebraic closedness for
     ker Λ × Γ_τ, a linear space times a variety. Gallinaro proved that case.
   * So FK applies as soon as two conditions hold: (E) h is étale somewhere on Γ_τ, which is
@@ -38,12 +38,9 @@ with the fan lies on a lower-dimensional face, or is not isolated.
     the sign condition of FK3(b), the subspace lemma of §2c, Lemma H_e's condition (i), the
     isolatedness, and a non-degenerate end.
 * **What is left of A4:**
-  * ~~mixed real rank without an end satisfying the sign condition; fully real Λ where Lemma
-    H_e's condition (i) or isolatedness fails; rational coincidences. On walls the only residue
-    is the rank-1 rational case with an omitted value;~~
-  * ~~contacts on faces of codimension r ≥ k;~~ *covered by Corollary FG whenever such a contact
-    exists and satisfies (b);*
-  * *Update (`BOUNDARY_EAC.md` §6.3).* Two cases are left:
+  * contacts on faces of codimension r ≥ k are covered by Corollary FG whenever such a contact
+    exists and satisfies (b);
+  * *`BOUNDARY_EAC.md` §6.3.* Two cases are left:
     * non-rotund boundary data, where (E) fails on every component of Γ_τ;
     * rational coincidences, where the row space of Λ contains rational vectors and the
       coincidence value w* lies in an exceptional proper closed set B.
@@ -178,7 +175,7 @@ closed subgroup H = closure(λℤ^{k+1}) ⊆ ℂ.
   point of h is isolated, since h is not constant. Rouché's theorem replaces the inverse
   function theorem in step 4 there, uniformly since δ is bounded. So the exception is only that
   e^{−c′/μ} is one of the finitely many values that γ^q omits on Γ_τ.
-* *Since then (`PRODUCTS_SURFACE.md`, Theorem LS_W) [P]:* for n = 4 and W a surface, the omitted
+* *Theorem LS_W (`PRODUCTS_SURFACE.md`) [P].* For n = 4 and W a surface, the omitted
   value is not an exception either, under a next-order condition (ν_W). It is the value of γ^q at
   a puncture of Γ_τ, a corner of W̄ over a cone in q^⊥, and a log-scale chart there, as in Theorem
   LS for curves, gives the points.
@@ -245,7 +242,7 @@ set.
   For r ≥ 2 the analogous statement would be a "subspace lemma": h(Γ̃_τ) meets every translate of
   iS. It would have to come from the balancing of Trop(Γ_τ), presumably through a degree
   argument. It is open.
-* *Update: the subspace lemma is not needed.* Theorem BG of `BOUNDARY_EAC.md` gives FK's
+* *The subspace lemma is not needed.* Theorem BG of `BOUNDARY_EAC.md` gives FK's
   hypothesis directly from Gallinaro's theorem, under (E) and additive freeness (F) of
   ker Λ × Γ_τ, whatever the real rank of Λ. Without (F), Proposition BR reduces the problem to a
   single coincidence condition.
@@ -310,7 +307,7 @@ variety is the limit fibre T₁(ξ₀). Here it is the boundary variety Γ_τ. S
 (A4) and the uniform Kronecker lemma (A6) are one problem**: Kronecker density on a variety with
 mixed real and complex structure. Both should be attacked together.
 
-*Update (`BOUNDARY_EAC.md`).* The common problem is exponential-algebraic closedness for
+*`BOUNDARY_EAC.md`.* The common problem is exponential-algebraic closedness for
 ker Λ × Γ, which Gallinaro proved (Selecta Math. 2023, Thm 8.8). Of the list above, only two items
 remain:
 * (E) fails on every component of Γ, so the boundary data are not rotund;
@@ -360,9 +357,8 @@ The conditions (a), (b) and étaleness are Zariski-open. The irrationality of th
 is generic along a contact set of positive dimension.
 
 **What is left of A4:**
-1. ~~**Rational contact sets**, where H ≠ ℂ^r at every contact. Then FK needs its coincidence
-   condition h(γ̃₀) ∈ −2πiH.~~ *Settled by Corollary FK2 when Λ has real rank 2r and some end of
-   Γ_τ is non-degenerate.* What remains is:
+1. Rational contact sets are settled by Corollary FK2 when Λ has real rank 2r and some end of
+   Γ_τ is non-degenerate. What remains is:
    * **real-rank-deficient Λ** (real rank < 2r). This is the true analogue of K2 and of the
      residual (B₀) of `KRONECKER.md`.
      * *On walls (r = 1) it is settled by Corollary FK1*, except for the rank-1 rational case
@@ -377,7 +373,7 @@ is generic along a contact set of positive dimension.
 3. **Non-isolated contacts**, where LV_τ is rank-deficient, or ζ₀ is singular.
 4. **h nowhere étale.**
 
-*Update (`BOUNDARY_EAC.md`, Corollary FG).*
+*`BOUNDARY_EAC.md`, Corollary FG.*
 * Item 1 is settled when the row space of Λ contains no rational vector. Otherwise one
   coincidence condition is left (Proposition BR).
 * Item 2 is settled whenever such a contact exists and satisfies (b).

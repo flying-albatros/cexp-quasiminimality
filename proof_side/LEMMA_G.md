@@ -195,8 +195,8 @@ different walls are distinguished by slope. This is the hypothesis `hwall` of
 
 These are such that, for t ∈ [r − η₀, r) and every x with |x| ≥ R outside all excluded discs
 {|x^kE₁^l − b| < δ}, x lies in a corner chart or a wall chart of §4. In that chart:
-* **corner:** F₀ = c·m*·U and 𝔡F₀ = c′·M·U′, with c, c′ ≠ 0 holomorphic in P, |U − 1|, |U′ − 1| ≤ 1/2,
-  and m*, M monomials;
+* **corner:** F₀ = c·m*·U and 𝔡F₀ = c′·M·U′, with c, c′ ≠ 0 holomorphic in P, |U − 1|, |U′ − 1| ≤
+  1/2, and m*, M monomials;
 * **wall:** F₀ = Σ_{α ≤ β} C_α(h, P) x^α, and similarly for 𝔡F₀. The coefficients are
   algebraic in h (on Σ_ρ) and holomorphic in P. The coefficients that are not identically zero
   are bounded away from 0 on K_ρ × B.
@@ -209,7 +209,7 @@ monomial are rational. Therefore
 
 where F₀ is a convergent Laurent–Puiseux series.
 
-**Correction about §3(c).** For y′ = q(y − ν x) we have A′ = q(A − νx) and
+**The switch of §3(c).** For y′ = q(y − ν x) we have A′ = q(A − νx) and
 log B′ = q(log B − νx), so **F′ = qF**. The switch therefore does not produce a new equation.
 What it does is identify the dominant monomial of F₀, as follows.
 * By property 1, y′ → ∞ along the path.
@@ -222,8 +222,9 @@ On the path F itself is constant (it lies in 2πiℤ). So m* may grow only as fa
 allows. This is harmless: the Speed Lemma compares F_t and 𝔡F with |m*|, not with |F|.
 
 **Speed in a corner chart.** F_t = ∂_t F₀ − ∂_t log b. The first term has support in supp F₀
-with holomorphic coefficients, and the second is bounded, so |F_t| ≤ C|m*|. The shift lemma, applied at weights in the open cone, together with the
-monomialisation of 𝔡F₀, gives |M| ≥ |m*| on the chart. Hence
+with holomorphic coefficients, and the second is bounded, so |F_t| ≤ C|m*|. The shift lemma, applied
+at weights in the open cone, together with the monomialisation of 𝔡F₀, gives |M| ≥ |m*| on the
+chart. Hence
 
   |𝔡F| ≥ |𝔡F₀| − |δ_B| ≥ (|c′|/2)|M| − |δ_B| ≥ c|m*|,   once |m*| is large,
 

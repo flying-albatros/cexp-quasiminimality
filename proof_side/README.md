@@ -7,16 +7,17 @@ Speed Lemma. `LEMMA_G.md` writes out Lemma G (toroidal asymptotics) in full, and
 corrections to `BADPOINT.md`. See `FORMAL_STATUS.md` for the step-by-step status, and `NGEQ3.md`
 for N ≥ 3 (no proof there). `PINNING.md` adds a conservation-law view: a machine-checked
 pinning lemma, a pinning proof of N = 1, and a reformulation of the N ≥ 3 core as an algebraic
-hypothesis about initial forms. Steps 1–3 of `N2_WACP.md` were re-checked against Wilkie's paper. `PINNING.md` §6 and
-`CexpQM/MovingCenter.lean` remove the N ≥ 3 gluing obstruction, using potentials centred on moving
-cluster centres. The open core is now the Cluster Speed Hypothesis. Nothing here proves Zilber's conjecture.
+hypothesis about initial forms. Steps 1–3 of `N2_WACP.md` were re-checked against Wilkie's paper.
+`PINNING.md` §6 and `CexpQM/MovingCenter.lean` remove the N ≥ 3 gluing obstruction, using potentials
+centred on moving cluster centres. The open core is now the Cluster Speed Hypothesis. Nothing here
+proves Zilber's conjecture.
 
 **Claim:** every subset of ℂ definable with parameters in ℂ_exp = (ℂ; +, ·, exp) is countable
 or co-countable. This is Zilber's quasiminimality conjecture (1997). It is **still open**. As of
 Kirby's 2023 survey and Wilkie's 2024 paper, nobody has an unconditional proof, and this project
 does not contain one.
 
-**Update:** see `PROOF_ATTEMPT.md` for a new partial result (Theorem N: one existential
+See `PROOF_ATTEMPT.md` for a partial result (Theorem N: one existential
 quantifier over an arbitrary quantifier-free matrix, for three classes of "anchor" equations)
 and its Lean support in `CexpQM/Components.lean`. See `N2_WACP.md` for an attack on Wilkie's
 WACP for N = 2. It reduces the problem to one "locked oscillatory" case, which remains open.
@@ -101,8 +102,8 @@ points below are heuristics I worked out; they are not formalised.
    * n = 2: Mantova–Masser, unpublished.
    * V projecting dominantly onto ℂⁿ: Brownawell–Masser 2017; see also D'Aquino–Fornasiero–Terzo
      2018 and Aslanyan–Kirby–Mantova 2022.
-   * The "complex powers" case V = L × W with L linear: Gallinaro 2022. Combined with Gallinaro–Kirby
-     2024, this gives quasiminimality of ℂ with all complex powers.
+   * The "complex powers" case V = L × W with L linear: Gallinaro 2022. Combined with
+     Gallinaro–Kirby 2024, this gives quasiminimality of ℂ with all complex powers.
    * The general case is open. **Proving EAC proves the conjecture.**
 2. **Wilkie (Model Theory 3, 2024):** *if the exponential-polynomial rings have the
    Weak Analytic Continuation Property (WACP), then ℂ_exp is quasiminimal (even for L_{∞,ω}).*
@@ -124,7 +125,11 @@ lake env lean CexpQM/Basic.lean
 
 ## Sources
 * J. Kirby, *Around Zilber's quasiminimality conjecture*, arXiv:2306.05811.
-* A. J. Wilkie, *Analytic continuation and Zilber's quasiminimality conjecture*, arXiv:2306.14562 (Model Theory 3(2), 2024).
-* G. Boxall, *A special case of quasiminimality for the complex exponential field*, arXiv:1608.06400 (Q. J. Math. 2020).
-* M. Bays, J. Kirby, *Pseudo-exponential maps, variants, and quasiminimality*, arXiv:1512.04262 (ANT 2018).
-* C. W. Henson, L. A. Rubel, *Some applications of Nevanlinna theory to mathematical logic*, Trans. AMS 282 (1984).
+* A. J. Wilkie, *Analytic continuation and Zilber's quasiminimality conjecture*, arXiv:2306.14562
+  (Model Theory 3(2), 2024).
+* G. Boxall, *A special case of quasiminimality for the complex exponential field*, arXiv:1608.06400
+  (Q. J. Math. 2020).
+* M. Bays, J. Kirby, *Pseudo-exponential maps, variants, and quasiminimality*, arXiv:1512.04262 (ANT
+  2018).
+* C. W. Henson, L. A. Rubel, *Some applications of Nevanlinna theory to mathematical logic*, Trans.
+  AMS 282 (1984).

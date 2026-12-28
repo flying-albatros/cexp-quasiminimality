@@ -1,4 +1,4 @@
-"""Lemma PL (PRODUCTS_SURFACE.md, section 1): an affine hyperplane times a free curve in n' = 3.
+"""Lemma AH (PRODUCTS_SURFACE.md, section 1): an affine hyperplane times a free curve in n' = 3.
 
 W' = {w(u) = (u, 1 - u, u^2 + u + 3)}, a free curve. X' = {a.y = c}.
 Case A (a not a complex multiple of a real vector): near the puncture u = 0 (v_P = e1) the
@@ -7,7 +7,7 @@ lattice points k with (Im a).k < -M, and y_k - (c0 + 2 pi i M(k)) = O(|u_k|).
 Case B (a = lambda a_R, a_R real): the points lie over a level arc of a_R.log|w|, one for each
 k in a slab {a_R.k in J}.
 We solve by Newton, report residuals, and check that the points are not on a fixed quadric
-of X' (they lie on no proper algebraic subset, Lemma PL).
+of X' (they lie on no proper algebraic subset, Lemma AH).
 """
 import numpy as np
 import mpmath as mp
@@ -96,4 +96,4 @@ for k1 in range(-12, 13):
 print(f"  {len(pts)} points over the arc, max residual {mp.nstr(max(p[1] for p in pts), 3)}, "
       f"min |quadric| = {mp.nstr(min(p[2] for p in pts), 4)}")
 assert len(pts) >= 10 and max(p[1] for p in pts) < mp.mpf(10) ** -30 and min(p[2] for p in pts) > 1e-3
-print("both cases as Lemma PL describes")
+print("both cases as Lemma AH describes")

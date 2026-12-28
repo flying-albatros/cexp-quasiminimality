@@ -555,9 +555,8 @@ With Corollary VK(2), every rational factor whose coincidence values move gives 
 * **Products.** For X × W, (R) holds iff S = q·y, the roots of g are constant, and s^q omits
   the coincidence values on W. This is exactly the case where `PRODUCTS_CURVE.md` needs Theorems
   LS⁺ and LS_S.
-  * *Corrected:* an earlier version of this remark said that Lemma K(ii) does not transfer. It
-    does, by Lemma K_V. Moving omitted values are algebraic, and e^{w*} with w* non-constant is
-    not.
+  * Lemma K(ii) transfers, by Lemma K_V. Moving omitted values are algebraic, and e^{w*} with w*
+    non-constant is not.
 * **(R) occurs for non-products.** Twist a product by y: V := {(s₁, s₂/y₂, s₃/y₃) ∈ W₀}. Then
   T(ζ₀) = Trop(W₀) + (0, 1, 1). For q = e₁ the vertex (0, 1, 1) lies on q^⊥. If s₁ omits the
   coincidence value on W₀, this is (R).
@@ -739,10 +738,9 @@ at irrational directions.
     the s-projection of the ray curve to lie in no coset of a proper subtorus. Asymptotically
     that projection is the curve K ↦ K^a t*, whose monomials with exponent ⊥ a are constant at
     leading order. So the next-order terms decide, and this is not done.
-* **E⁺_V points, multiple roots of g, and multiple end-type factors without (c).** These were
-  degenerate charts for density here. *Since then (§7i):* Theorem Z_E⁺ and Corollary Z_E⁺′ give
-  density at the E⁺-type charts with a simple root of the edge polynomial. Multiple roots of g,
-  or of the edge polynomial, remain.
+* **E⁺_V points, multiple roots of g, and multiple end-type factors without (c).** Theorem Z_E⁺ and
+  Corollary Z_E⁺′ (§7i) give density at the E⁺-type charts with a simple root of the edge
+  polynomial. Multiple roots of g, or of the edge polynomial, remain.
 * **No numerical check** is attached to Theorem ZI_KK. Its two ingredients are checked
   separately: accumulation on Σ in `general_kronecker_check.py`, and the K-adic mechanism in
   `curve_fibres_check.py`.
@@ -950,12 +948,11 @@ curve 𝒞 over 𝕂, not on its initial degenerations.
     an unbounded E, where the value of s^q at the puncture of 𝒞 differs from e^{w*} at some order
     K^{−ν₁}.
   * The kink value is ν(z), so Theorem KZ applies when it is < 1.
-* **Superseded by §7h.** Theorem KZ′ drops K-adic simplicity and the condition on ν: every zero
+* **§7h.** Theorem KZ′ drops K-adic simplicity and the condition on ν: every zero
   at a kink of value < 1 gives points over every lattice point.
-  * *Corrected:* an earlier version of this remark said that K-adic simplicity holds
-    automatically at a zero sitting at a kink. That is true only when the reduction of f has a
-    simple zero there. Example H of §8 is a counterexample: a double zero of the reduction splits
-    into two zeros with ν = 1.
+  * K-adic simplicity at a zero sitting at a kink holds when the reduction of f has a simple
+    zero there, and not in general. Example H of §8 is a counterexample: a double zero of the
+    reduction splits into two zeros with ν = 1.
   * Where val f = 1 is reached inside an edge, the points come from *skeleton charts*. There the
     y-dependence of the fibre enters as a coupling term. This is Theorem LS_V (§7d), with its
     cancellation cases in §7h.
@@ -2078,9 +2075,9 @@ the mechanism only, so n = 2.
   * The distance to the coupled leading-order balance times K/log K decreases from 0.44 to 0.16.
   * The ratio to the product-style prediction decreases from 0.018 to 0.0125, like 1/log K.
   * log|s₂| − 2 log K follows log(4π²/|γ|) − log log K.
-* An earlier version of the check used a direction with 2 − 3r = −0.12. There the log K term is
+* A direction with 2 − 3r close to 0 (say −0.12) is a poor test: there the log K term is
   comparable to the log log K and O(1) terms up to very large K, so the pure asymptotic formula
-  is not yet accurate, although the scaling was already visible.
+  is not yet accurate, although the scaling is already visible.
 
 **Example F (non-schön edge, Theorem TR°(2); `num/nonschon_check.py`, output `.out`).**
 * n = 3, Φ = S + φ·y + c₀ with S = y₁² − 1.5y₂² + 0.5y₃², and ξ₀ = (1, 1, 1), so ℓ = (2, −3, 1).

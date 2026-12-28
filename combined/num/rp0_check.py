@@ -6,8 +6,8 @@ contains the non-real quadric cone C' = {y4 = 0, F = 0}. Its real points are {l3
 at xi0 = (be, al, 1, 0) (l1 = l3 = 0) the tangent plane is T = {y4 = 0, l1 = 0}, real, with
 Re T = span(e1, al e2 + e3) in the one rational hyperplane e4^perp: real type, s = 1, and
 Re T meets Q^4 in the line Q e1, with xi0 not on it.
-W = {w2 = b + (w4 - ws)(1 + 1/w1), w3 = c + (w4 - ws)}, ws = e^{c0}, as in num/tc_check.py: the
-fibre chi^{-1}(ws) of chi = w4 is one T_{e1}-coset, h_F is constant on it, and by Lemma TC the
+W = {w2 = b + (w4 - ws)(1 + 1/w1), w3 = c + (w4 - ws)}, ws = e^{c0}, as in num/fc_check.py: the
+fibre chi^{-1}(ws) of chi = w4 is one T_{e1}-coset, h_F is constant on it, and by Lemma FC the
 boundary curve D = {(b + tau, c, ws)} over -e1 is a coincidence curve in case (alpha).
 Corollary RP0 predicts exponential points y = log w + 2 pi i k with k/K -> xi0 and e^y -> D,
 |u| ~ 1/K. We find them by Newton in (u, tau) on the exact equations of X.

@@ -327,8 +327,8 @@ I have not checked this, so the converse direction through B(N) is stated only f
 
 **Conclusion for corank 3, with positive polytopes only.** Through matroid fans, either as a
 cylinder over a deletion or as a corank-2 B(N) cut by a simplex, Theorem P with a *positive*
-polytope reaches B(M) only when M is a truncation of a corank-2 matroid. *Superseded by §8:*
-positivity can be dropped (Theorem P♯), and principal extensions suffice.
+polytope reaches B(M) only when M is a truncation of a corank-2 matroid. By §8, positivity can be
+dropped (Theorem P♯), and principal extensions suffice.
 
 > **Proposition T (truncations in corank 3).** Let M have corank 3 with M* simple, so M* has
 > rank 3 and can be read as points in a plane. Then M = T(N) for some N iff the lines of M*
@@ -443,8 +443,8 @@ Then:
   * only the three vertex deletions give a convex modification function;
   * none is positive (maximal LP slack 0). So Lemma E alone could not do it.
 
-**Correction to §7.** The "Conclusion for corank 3" in §7 is superseded. It is correct only for
-*positive* polytopes. With Theorem P♯, a principal single-element extension of any corank-2
+**Corank 3 without positivity.** The "Conclusion for corank 3" in §7 is for *positive*
+polytopes. With Theorem P♯, a principal single-element extension of any corank-2
 matroid suffices; truncations are the special case of the free extension.
 
 **What weak RI does not give.** Theorem R(ii) needs *strong* contact. Case 1 of Theorem P♯ only
@@ -453,7 +453,7 @@ does the step from RI to infinitely many exponential points, which still rests o
 
 ## 9. Next steps
 
-*Update (round 11, `GOOD_FANS.md`).* Items 1 and 2 are largely addressed there.
+*`GOOD_FANS.md`.* Items 1 and 2 are largely addressed there.
 * Theorem P♭ removes the zero-set condition, except for cones inside L_Δ.
 * Proposition C shows good ⇒ current-good, which settles the base of item 2 (the cylinder over
   B(M∖v) is current-good).

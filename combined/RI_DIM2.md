@@ -33,9 +33,8 @@ asymptotic cone of X meets the tropical fan Trop(W).
     positive codimension.
   * Every k ≥ 3 (§7).
   * Non-products.
-* **Correction to `LOW_PROJECTION.md` §7.** For two complex quadrics, the "9% of directions
-  missing" figure for one seed was wrong: least squares had missed witnesses with
-  |Im ζ| ≈ 60·|Re ζ|. Exact slicing gives 0.5% (§8).
+* For two complex quadrics, exact slicing gives 1.0% (seed 0) and 0.5% (seed 2) of directions
+  missing (§8); least squares misses witnesses with |Im ζ| ≈ 60·|Re ζ|.
 
 All proofs are written out on paper only and are not machine-checked. The identities used in §2
 are checked numerically in `num/realpart/linkcheck.py`.
@@ -343,7 +342,7 @@ paper-level.
 * **Complex slicing loses complementarity.** Cutting C and Σ by a generic subspace lowers both
   dimensions by the same amount.
 
-So the linking method stops at k = 2. *Update:* `RI_HIGHER.md` handles k ≥ 3 by potential theory.
+So the linking method stops at k = 2. `RI_HIGHER.md` handles k ≥ 3 by potential theory.
 It gives weak RI for every k when W is a complete intersection with full-dimensional Newton
 polytopes (Theorem MA), and for any W when C contains a linear subspace of dimension ≥ k/2
 (Proposition L). It also explains why no linking argument can work for odd k.
@@ -354,17 +353,15 @@ polytopes (Theorem MA), and for any W when C contains a linear subspace of dimen
   the set K ∩ S(Q) is swept by the lines P_ζ ∩ Q as the real hyperplanes containing Q rotate.
   Each hyperplane cuts C in 4 complex lines, found from a quartic resultant.
   * The four roots are matched between consecutive steps.
-  * A first version did not match them, and reported spurious coverage of 100%. This was caught
-    because membership changed with the choice of plane through x. After the fix, membership is
+  * Without the matching the coverage reads a spurious 100%. With it, membership is
     plane-independent: 0 of 600 test points disagree.
   * Membership agrees with brute-force least squares on 600 of 600 points
     (`slice_vs_bruteforce.py`).
   * Witnesses extracted from the slices satisfy |Q_j(ζ)| ≤ 10⁻¹² and Re ζ ∥ x to 10⁻¹⁴
     (`witness.py`). Some have |Im ζ| ≈ 60·|Re ζ|.
-* **Correction to `LOW_PROJECTION.md` §7.** For the two-quadric cones of `ci.py`, the genuinely
-  missing fractions are 1.0% (seed 0) and 0.5% (seed 2), not 1% and 9%. The 9% included
-  directions whose witnesses have such large imaginary parts that least squares did not find
-  them.
+* **Missing fractions.** For the two-quadric cones of `ci.py`, the genuinely missing fractions
+  are 1.0% (seed 0) and 0.5% (seed 2). Least squares alone overstates them, missing witnesses
+  with large imaginary parts.
 * **Larger gaps exist at even degree.** The three two-quadric cones of §5 leave 8%, 10% and 34%
   of directions uncovered (`convex_twoquadrics_*.out`). They still behave exactly as Theorems A
   and C require.

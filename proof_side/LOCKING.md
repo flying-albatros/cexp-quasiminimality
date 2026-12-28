@@ -150,7 +150,7 @@ but only a finite part of it can be accumulated while h is in a compact good set
 
 ## 4. What remains: the Bad-point Lemma
 
-**Update.** `BADPOINT.md` proposes a proof of this lemma, and in fact of the whole residual case.
+`BADPOINT.md` proposes a proof of this lemma, and in fact of the whole residual case.
 It uses a confinement argument together with a speed bound valid in every region at infinity.
 It is unverified; see its §7.
 

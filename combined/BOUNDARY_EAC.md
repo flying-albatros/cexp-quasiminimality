@@ -13,8 +13,8 @@
   * h is étale at one point (condition (E), which is the same as rotundity), and
   * the row space of Λ contains no rational vector (condition (F), additive freeness),
   and a rational row space costs exactly one coincidence condition (Proposition BR).
-* **What is no longer needed for existence:** the "subspace lemma" (`FACE_KRONECKER.md` §2c), the sign
-  condition of FK3(b), Lemma H_e's transversality condition (i), the isolatedness (b′) of GK3,
+* **What is no longer needed for existence:** the "subspace lemma" (`FACE_KRONECKER.md` §2c), the
+  sign condition of FK3(b), Lemma H_e's transversality condition (i), the isolatedness (b′) of GK3,
   a non-degenerate end, and every condition on the real rank of Λ.
 * **What it does not give:** Zariski density in V of the resulting exponential points (A8), the
   non-product version of FK (K-adic charts), chart completeness (A7). See §6.3 for the residue.
@@ -320,14 +320,13 @@ Theorem FK. ∎
      K-generic parameter does not exclude w* ∈ B by itself.
    * When the contact ζ₀, or the direction ξ₀, moves in a positive-dimensional family on which M
      stays constant, w* moves with it. The condition then fails only if w* stays inside B along
-     the family. ~~Not analysed.~~ *For families of real type such a persistent coincidence is
-     rigid (§8.3).*
+     the family. For families of real type such a persistent coincidence is rigid (§8.3).
 3. **A4 only:**
    * non-isolated contacts, where (b) fails;
    * components of Γ_τ along which (a) fails generically, when W is not schön;
    * non-products, where FK needs the K-adic charts of `FIBRE_FAN.md`.
 
-   **A6 only:** ~~(CI),~~ *(CI) is removed by Proposition C2 (§8.2);* non-reduced limit fibres.
+   **A6 only:** non-reduced limit fibres ((CI) is removed by Proposition C2, §8.2).
 4. **Density in V** of the points of FK and GK (A8) is not addressed.
 
 So the two problems that `FACE_KRONECKER.md` §2d merged, degenerate contact (A4) and the uniform

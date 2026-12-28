@@ -112,7 +112,7 @@ ATTEMPTS.md` Round 2 (Theorem B setup). If WACP holds for all f ∈ E_{1+c+1}^{c
   project to countable sets.
 * **Choosing H.** Let C be a non-vertical curve component of S with Q ≢ 0 on C. Then C is a
   component of Z(F_{i₀}) for some F_{i₀} ≢ 0. Replace F_{i₀} by H := ∂_y^k F_{i₀}, with k
-  ~~the multiplicity of C~~ the multiplicity of C minus one (as in `PROOF_ATTEMPT.md` §2.4;
+  the multiplicity of C minus one (as in `PROOF_ATTEMPT.md` §2.4;
   *revised in review, REVIEW.md #F2*). Then H = 0 on C and ∂_y H ≢ 0 on C.
 * **The square system.** Introduce unknowns w₁, …, w_c for the new exponent arguments, with
   equations wᵢ − zᵢ(x, y, e^{w_{<i}}) = 0. Together with H = 0 this is a square system in

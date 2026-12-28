@@ -389,7 +389,7 @@ contradicting j ∈ J. ∎
 
 * **Resonant ζ₀.** Theorem ZR's argument applies verbatim with this V_lim. Density holds under
   (ZR), and failures are aligned resonances.
-  * *Since then (`SURFACE_FIBRES.md` §2, Lemma ZR_V).* At generic points of the contact manifold,
+  * *Lemma ZR_V (`SURFACE_FIBRES.md` §2).* At generic points of the contact manifold,
     (ZR) holds unless the component of C_X lies in a rational hyperplane. That holds for every
     fibre dimension. For e = 1 it is Lemma ZR_E of `CURVE_FIBRES.md` §7a. For e = 2 the
     rational-hyperplane case is Proposition Z_q (`SURFACE_FIBRES.md` §2b), by a face argument
@@ -397,31 +397,29 @@ contradicting j ∈ J. ∎
 * **What it gives.** Density for non-products at every non-degenerate K-adic chart at a maximal
   cone, with an irrational direction or with (ZR).
 
-## 6. What is left of density (A8)
+## 6. Density: what this note leaves (A8)
+
+The current list is `MISSING.md` §3.
 
 1. **Aligned resonances**, where (ZR) fails (§5). The leading-order limit data then lie in a
    proper weakly special section of the limit problem, which is a degenerate chart for density.
-   ~~Resonant directions outside Theorem Z_GK~~ are otherwise settled by Theorem ZR.
-2. ~~**Non-products in the real-part regime** (Theorem KGER of `FIBRE_FAN.md`). The K-adic charts
-   carry log K terms, so the expansion in Step 3 is in ε and log ε. The method should extend,
-   but this is not done.~~ *Done at non-degenerate maximal-cone K-adic charts (Theorem ZI_K,
-   §5b).* K-adic charts at lower faces have no existence theorem yet (non-product FK). They
-   belong with A5/A7. *Since then:* Theorem FK_V (`FACE_KRONECKER.md` §6) [P] gives existence
+   Resonant directions are otherwise settled by Theorem ZR.
+2. Non-products in the real-part regime: done at non-degenerate maximal-cone K-adic charts
+   (Theorem ZI_K, §5b). At lower faces, Theorem FK_V (`FACE_KRONECKER.md` §6) [P] gives existence
    at non-product face contacts, at a K-adic weight v′ with Λv′ = 0, and Theorem ZI_FK there [P]
    gives density under (I) or (ZR).
 3. **Degenerate charts** (A7). Density there is part of chart completeness. This includes the new
-   log-scale charts of `CHART_COMPLETENESS.md`, whose density is not proved. *Done since, for
-   products with a curve:* `DENSITY_CURVE.md`, Theorem PCZ. This covers the LS, LS_S and E⁺
+   log-scale charts of `CHART_COMPLETENESS.md`. For products with a curve this is
+   `DENSITY_CURVE.md`, Theorem PCZ. This covers the LS, LS_S and E⁺
    points and the aligned resonances they produce.
 
 At a K-generic parameter, (N) transfers from the generic fibre. So **in route A, density at a
-non-degenerate chart now fails only for aligned resonances (item 1)**, and for non-product face
-charts, where existence itself is not yet written.
+non-degenerate chart fails only for aligned resonances (item 1)**.
 
-*Update (`CURVE_FIBRES.md` §7a) [P].* The K-adic Kronecker charts of non-products at real
-directions (Theorem GKK: points y = 2πip + a·log K + log t with ℓ·a = 0) are non-degenerate
+*K-adic Kronecker charts (`CURVE_FIBRES.md` §7a) [P].* The K-adic Kronecker charts of non-products
+at real directions (Theorem GKK: points y = 2πip + a·log K + log t with ℓ·a = 0) are non-degenerate
 charts too. Theorem ZI_KK gives density there under (I), by this note's Theorem ZI with the
-normalisation of Theorem ZI_K (w₀ = a). As before, rational directions give aligned resonances.
+normalisation of Theorem ZI_K (w₀ = a). Rational directions give aligned resonances.
 
 ## 7. Checks
 

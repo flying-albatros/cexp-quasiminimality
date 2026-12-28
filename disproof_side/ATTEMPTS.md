@@ -101,7 +101,9 @@ Analysis of where such a map could exist:
 
 No omitted region appeared.
 
-## Attempt 5: one-variable formulas ∃y (two conditions) ✗ for a large class (Theorem A); loophole tested numerically
+## Attempt 5: one-variable formulas ∃y (two conditions) ✗ for a large class (Theorem A)
+
+The loophole left by Theorem A is tested numerically.
 
 This is the smallest formula shape left open by Boxall. For E = {x : ∃y ψ(x,y)}, E is a witness
 iff some irreducible component C of an exp-analytic curve has π_x(C) with an uncountable boundary
@@ -257,12 +259,13 @@ co-countable.
   * **(b) A relation Σ q_i z_i = c holds on C, with q ≠ 0.** Let T := Σ q_i z_i − c. This is a
     term, T ≢ 0 by normalisation, and C ⊆ V(T). On V(T) the top exponential e^{z_{i*}} is a
     monomial in the lower ones (i* is the largest index with q_{i*} ≠ 0).
-    *Revised in review, REVIEW.md #F3, making the rescaling explicit (as SYNTHESIS §3 asked).*
+    *Revised in review, REVIEW.md #F3, making the rescaling explicit.*
     * Take q ∈ ℤⁿ. If q_{i*} ≠ ±1, replace the lower exponents by z′_i := z_i/q_{i*}, i < i*.
     * Each z′_i is a polynomial in x, y and e^{z′_{<i}}, because e^{z_j} = (e^{z′_j})^{q_{i*}}.
     * Every F_l is a polynomial in (x, y, e^{z′}). The complexity is unchanged.
-    * On V(T), e^{z_{i*}} = e^{c/q_{i*}}·∏_{i<i*} (e^{z′_i})^{−q_i} is a Laurent monomial. Substituting it into
-    every F_l (and into the higher exponents) gives terms F'_l with F'_l = F_l on V(T). The
+    * On V(T), e^{z_{i*}} = e^{c/q_{i*}}·∏_{i<i*} (e^{z′_i})^{−q_i} is a Laurent monomial.
+      Substituting it into every F_l (and into the higher exponents) gives terms F'_l with
+    F'_l = F_l on V(T). The
     system {T} ∪ {F'_l} has complexity ≤ n − 1, and its zero set S' = V(T) ∩ S lies inside S,
     with C a component of S'. By P(n − 1), either π(C) is countable or π(S') ⊆ π(S) is
     co-countable. ∎
@@ -283,12 +286,11 @@ Fix a term g, and work with the **joint** exponent list of H and g. Call a compo
 components of V(H) from one another: if g vanishes on one, case (a) applied to {H, g} forces
 H̃ | g̃, so g vanishes on all of V(H).
 
-*Correction:* the Round 2 version measured "special" against H's own exponents only. That is
-not enough. A term g with new exponents w can satisfy a relation such as w = (combination of H's
-exponents) + c on some components of V(H) and not on others. In that case g *can* tell those
-components apart. Theorem B does not use the lemma. B2 below uses only the joint-list version,
-which is valid. In B2's setting every exponent is a polynomial, so joint-special components are
-still algebraic curves.
+*Caveat:* measuring "special" against H's own exponents only is not enough. A term g with new
+exponents w can satisfy a relation such as w = (combination of H's exponents) + c on some components
+of V(H) and not on others. In that case g *can* tell those components apart. Theorem B does not use
+the lemma. B2 below uses only the joint-list version, which is valid. In B2's setting every exponent
+is a polynomial, so joint-special components are still algebraic curves.
 
 ## Theorem B2 (sketch): polynomial exponents, arbitrary quantifier-free matrix
 
@@ -296,8 +298,9 @@ still algebraic curves.
 > then {x : ∃y ψ(x,y)} is countable or co-countable for every quantifier-free ψ.
 
 *Sketch.* By the lemma (joint list of all terms in ψ), an inequation h ≠ 0 can only remove
-special components and a discrete set. For polynomial exponents, special components are algebraic curves Σ q_i z_i(x,y) = c, so
-their projections are finite or co-finite. It remains to show π(N) is co-countable when N ≠ ∅.
+special components and a discrete set. For polynomial exponents, special components are algebraic
+curves Σ q_i z_i(x,y) = c, so their projections are finite or co-finite. It remains to show π(N) is
+co-countable when N ≠ ∅.
 
 1. A uniform (weak-CIT-type) consequence of Ax–Schanuel [Zilber 2002; Kirby, Selecta 2009]
    gives only finitely many directions q for special components. *I have not checked that the

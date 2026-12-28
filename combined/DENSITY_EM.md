@@ -12,11 +12,11 @@ This note proves that the exponential points produced by Theorem E_m (`END_ROUCH
   and a generically reduced cone at infinity without real points, X × W has Zariski-dense
   exponential points for almost every linear position of X.
 * **Numerics:** `num/density_check.py`, output in `num/density_check.out`; see §8.
-* *Update (§5, Lemma 5′ and Proposition Z_m′).* The face case also works when the end is reached
+* *§5, Lemma 5′ and Proposition Z_m′.* The face case also works when the end is reached
   at a rate e^{−cℓ^θ} with θ < 1 and the phases carry intermediate terms such as t^{1/2}. This
   removes the no-tie conditions of the E⁺₂ and E⁺⁺₂ densities in `PRODUCTS_SURFACE.md`, for free
   X.
-* *Update (`DENSITY_IRRATIONAL.md`, Theorem ZI).* When Im ζ₀ has ℚ-linearly independent
+* *`DENSITY_IRRATIONAL.md`, Theorem ZI.* When Im ζ₀ has ℚ-linearly independent
   coordinates, the same conclusion follows from a shorter argument. That argument needs neither
   freeness of X nor the frequency-separation and Lindemann–Weierstrass steps, and it extends to
   face contacts (Theorem FK) and to real directions (Theorem GK). Theorem Z_m remains the result
@@ -113,8 +113,8 @@ by θ − V V*θ, which changes ω₀ by 2πiV*θ, we may also take θ = Eκ̄�
 > * y(κ) is an exponential point of X × W, and |y(κ) − ỹ(κ)| ≤ Ce^{−c|κ|}.
 
 *Proof.*
-* On a small ball around w̃(κ), Re w_i ≤ ℓ(κ)·max_{Θ′∩{ℓ=1}} Re ω₀,i + O(1) ≤ −2c|κ|. So u = e^w is in the
-  polydisc of g, and E(log g(e^w) − log g(0)) = O(e^{−2c|κ|}).
+* On a small ball around w̃(κ), Re w_i ≤ ℓ(κ)·max_{Θ′∩{ℓ=1}} Re ω₀,i + O(1) ≤ −2c|κ|. So u = e^w is
+  in the polydisc of g, and E(log g(e^w) − log g(0)) = O(e^{−2c|κ|}).
 * Compare H(w) := Φ(Vw + E log g(e^w) + 2πiEκ) − x with H̃(w) := Φ(Vw + α + 2πiEκ) − x. After
   scaling the j-th equation by λ^{−d_j}, H̃ has an invertible derivative at its simple zero w̃(κ),
   of size ≍ 1/λ. The difference H − H̃ is poly(|κ|)·e^{−2c|κ|}.
@@ -166,8 +166,8 @@ in ℤ^{n−m}.
   −Re w(κ) = ℓ(κ)ā(κ) + O(1).
 * Divide f(y(κ), e^{y(κ)}) = 0 by u(κ)^{j₀}. The terms with j ∉ Δ add up to
   O(|κ|^D e^{−δ₂ℓ(κ)}).
-* Then replace (y, w) by (ỹ, w̃), with exponentially small error by Lemma 2. The factors e^{⟨j − j₀, w̃⟩}
-  with j ∈ Δ are bounded above and below.
+* Then replace (y, w) by (ỹ, w̃), with exponentially small error by Lemma 2. The factors e^{⟨j − j₀,
+  w̃⟩} with j ∈ Δ are bounded above and below.
 
 This gives:
 

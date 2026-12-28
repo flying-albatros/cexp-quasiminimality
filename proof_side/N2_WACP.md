@@ -160,10 +160,10 @@ residues. Moreover, pure counting provably cannot close it. An abstract continuo
 lock its phases in a "staircase" fashion: on most of each period it locks to ρ₂ = ρ₁², and on
 the rest it locks to ρ₁ ≈ 1. Every combination pIm W₁ + qIm W₂ can still be unbounded. A proof
 must therefore use the equations themselves, or the analyticity of the path, and not only
-valuation counting. A slow drift of qIm W₁ − pIm W₂ to ∞ is not yet excluded. Closing this seems to need
-quantitative control of how fast those residues drift, relative to how fast the phases rotate.
+valuation counting. A slow drift of qIm W₁ − pIm W₂ to ∞ is not yet excluded. Closing this seems to
+need quantitative control of how fast those residues drift, relative to how fast the phases rotate.
 
-**Update.** `LOCKING.md` attacks the Locking Lemma with a speed method. It reduces the lemma to a
+`LOCKING.md` attacks the Locking Lemma with a speed method. It reduces the lemma to a
 local *Bad-point Lemma* about finitely many folds and corners, which is still open.
 `BADPOINT.md` then proposes a proof of the residual case outright, from property 1 alone. If it
 holds up, it completes WACP(N = 2). It is unverified.

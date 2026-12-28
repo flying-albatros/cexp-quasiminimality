@@ -16,8 +16,8 @@
   * GER, E_m and the transfer description of §5 were re-derived and are correct. That includes
     the sign convention: σ is a cone of the toric fan, the end is u → 0, and Re y → −relint σ
     is the amoeba side.
-  * Proposition Z is proved only for m = 0 (#A7). *Since then:* for products, density at ends
-    of every dimension is proved by Theorem Z_m (`DENSITY_EM.md`), for free X.
+  * Proposition Z is proved only for m = 0 (#A7). For products, density at ends of every
+    dimension is Theorem Z_m (`DENSITY_EM.md`), for free X.
   * The "geometric criterion" remark of §3(c) was false for m ≥ 2 and has been replaced (#A6).
   * Proposition T is restated (#A7).
 
@@ -170,10 +170,7 @@ y(w, k) = Vw + E log g(e^w) + 2πik ∈ exp⁻¹(W). Then apply the proof of GER
     crossing point in the coordinates (u₁, u₂).
   * So these results hold for every free surface W, with "boundary curve" and "corner" read on
     W̃.
-* **The geometric criterion.** ~~The hypothesis holds if the real-part map Re: Z(Φ_top) → ℝⁿ hits
-  ±relint σ at a point where it is a submersion.~~
-  * ~~If 2(n − m) ≥ n and this map is onto ℝⁿ, every maximal cone of every Trop(W) qualifies, so
-    X × W has exponential points for all W with regular ends.~~
+* **The geometric criterion.**
   * Example: n = 2, m = 1, Φ_top = y₁² + y₂², where Re(Z) = ℝ².
   * *Revised in review, REVIEW.md #A6.* The struck-out criterion is false for m ≥ 2. Submersivity
     of Re at ζ₀ does not make ζ₀ isolated in C ∩ (ζ₀ + span_ℂ σ), C := Z(Φ_top). Example: n = 4,
@@ -211,10 +208,7 @@ many.
 *Proof.*
 * Let Z ⊊ V be a proper subvariety. Its points at infinity in this chart (limits of
   ([y], u, τ) as K → ∞) form a set of dimension ≤ dim Z − 1 ≤ n − 2.
-* ~~The limits ([Vω₀(θ) + 2πiθ], τ₀(θ)) of our exponential points, over an open set of real θ,
-  are Zariski-dense in an (n − 1)-dimensional set. This is because real points are Zariski-dense
-  in complex space, and the branch is a generically finite algebraic correspondence.~~
-* ~~So not all the exponential points can lie in Z.~~ ∎
+∎
 
 *Revised in review, REVIEW.md #A7: the proof is valid only for m = 0. For m ≥ 1, Proposition Z is
 unproved, status [C].*
@@ -227,8 +221,7 @@ unproved, status [C].*
 * For m = 0 (σ = 0) the limit set is {([2πiθ], τ₀(θ))}, and the argument works as written.
 * For products with a curve (m = 1), Zariski density is proved by a different argument, which
   uses that the end coordinate is exponentially small (`KRONECKER.md` Theorem Z_E).
-* ~~For m ≥ 2 the analogous argument is open (`ROADMAP.md` §7, A8).~~ *Done after the review
-  for products, for every m:* `DENSITY_EM.md` Theorem Z_m, under the hypotheses of Theorem E_m
+* For products, for every m: `DENSITY_EM.md` Theorem Z_m, under the hypotheses of Theorem E_m
   plus freeness of X and generic reducedness of the top forms. For non-products (GER) density
   remains open.
 
@@ -289,7 +282,7 @@ So in Bays–Kirby's reduction, the End–Rouché method leaves exactly two resi
 
    These are exactly the walls and corners of `proof_side/LEMMA_G.md`, there with units
    h = x^k E^l: there they serve *no escape*, here *existence*.
-   * *Update (`CHART_COMPLETENESS.md` §2.2).* The first logarithmic-scale chart is now
+   * *`CHART_COMPLETENESS.md` §2.2.* The first logarithmic-scale chart is now
      constructed (Theorem LS). Along a real direction it lets s approach a puncture with
      log|u| ≈ −log K, which is the y·e^y = 1 mechanism. It settles most of the residual cases of
      products with a curve. A "chart completeness" statement
@@ -302,7 +295,7 @@ So in Bays–Kirby's reduction, the End–Rouché method leaves exactly two resi
    mechanism `disproof_side` observed in every real-degenerate construction (Rounds 5–6), and the
    one Gallinaro made rigorous for L × W. **Done for products with a curve** in `KRONECKER.md`
    (Theorems K and P); open for general V (that note, §7).
-   * *Update (`BOUNDARY_EAC.md`).* At a real direction at infinity of a complete-intersection V,
+   * *`BOUNDARY_EAC.md`.* At a real direction at infinity of a complete-intersection V,
      the problem left by Theorem GK is Gallinaro's L × W case itself, for ker L × T₁(ξ₀). So it is
      settled whenever L∘dlog is étale somewhere on T₁(ξ₀) and the row space of L contains no
      rational vector (Corollary GG). Otherwise one coincidence condition decides.
@@ -315,17 +308,16 @@ and hence quasiminimality. They are the whole remaining difficulty on this route
 neither. The new content here is that everything *else* on this route is now an explicit,
 rigorous criterion, confirmed numerically.
 
-## 7. The real loci for products with a curve: superseded by `KRONECKER.md`
+## 7. The real loci for products with a curve
 
-An earlier version of this section sketched a "second-order End–Rouché" for the case where every
-leading root is purely imaginary. It claimed to produce solutions when ℓ = ∇Φ_d(iξ) has
-ℝ-independent real and imaginary parts. **That sketch added nothing.** By Lemma R of
-`KRONECKER.md`:
+A "second-order End–Rouché" for the case where every leading root is purely imaginary, producing
+solutions when ℓ = ∇Φ_d(iξ) has ℝ-independent real and imaginary parts, adds nothing. By Lemma R
+of `KRONECKER.md`:
 * at a puncture with Φ_d(v) ≠ 0, all leading roots are purely imaginary only if Φ_d is a complex
   multiple of a real hyperbolic form;
 * then ℓ is a complex multiple of a real vector.
 
-So whenever the sketch applied, Theorem E applied already.
+So whenever it would apply, Theorem E applies already.
 
 The genuine mechanism in the real loci is the Kronecker mechanism of `KRONECKER.md` (Theorem K).
 * Solutions sit on sheets p ≈ Kξ₀ along a real zero ξ₀ of Φ_d, with e^y in a *compact* part of W.
