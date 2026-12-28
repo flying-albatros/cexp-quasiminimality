@@ -3392,7 +3392,8 @@ maximal cones cross H, and over the cones inside H.
 * **What is left in the real hyperplane case**, for free X: every relevant direction
   exceptional. By Lemma RH this means one of:
   * C′ a non-real plane through a real v₀ (its only real point is [v₀]), with every relevant
-    direction on ℝv₀. The example after Corollary H₀ has this shape, with a fan that is a plane;
+    direction on ℝv₀. The example after Corollary H₀ has this shape, with a fan that is a plane.
+    *Since then:* by Lemma RL below W is then invariant under T_{v₀}, and Lemma CYL applies;
   * C′ real and dividing, exceptional for every relevant direction (hyperbolic with respect to
     those off ℙ(C′)): the blind spot (B) of Theorem P of `KRONECKER.md`, one dimension up. The
     light cone with timelike relevant rays is an example. No non-real contact lies over those
@@ -3400,6 +3401,38 @@ maximal cones cross H, and over the cones inside H.
   * C′ a real plane, which Lemma RH excludes: its real locus is an odd branch, as in Corollary H₄.
 * The exception (ii) of §2h, and the example of Theorem LS_W, have maximal cones inside H; there
   the contacts on e₁ form an arc, as Lemma RH says they must.
+
+> **Lemma RL (relevant directions on one line) [P].** Let W ⊆ (ℂ^×)⁴ be a free irreducible
+> surface and H ⊆ ℝ⁴ a real hyperplane, and suppose that every relevant direction of
+> Trop(W) ∩ H (Corollary H′) lies on one line ℝv₀. Then every maximal cone of Trop(W) lies in H
+> or has v₀ in its span. So, by Lemma LIN below (with E = H), v₀ is a multiple of a primitive
+> integral vector and W is invariant under T_{v₀}, and Lemma CYL of §1 gives infinitely many
+> exponential points, unless X maps onto a plane modulo ℂv₀.
+
+*Proof.* Let φ be a linear form with ker φ = H, and F the support of Trop(W), with its weights.
+1. **The slice.** S₊ := F ∩ {φ = 1} has a vertex p_a := a/φ(a) for each ray a with φ(a) > 0, and
+   a piece σ ∩ {φ = 1} for each maximal cone σ with a ray a in {φ > 0}. If the other ray b of σ
+   has φ(b) > 0, the piece is the segment [p_a, p_b]. If φ(b) = 0, it is the half-line from p_a
+   in the direction b, and b is a ray of H with the neighbour σ off H. If φ(b) < 0, it is the
+   half-line from p_a in the direction of σ ∩ H, and σ crosses H. In both cases the direction is
+   relevant, so it lies on ℝv₀.
+2. **Balancing.** At p_a the pieces point in directions e_σ ∈ H with e_σ ≡ c_σb (mod ℝa),
+   c_σ > 0. Balancing of Trop(W) at a gives Σ_σ W_σλ_σb ∈ ℝa with λ_σ > 0, so
+   Σ_σ W_σ(λ_σ/c_σ)e_σ lies in ℝa ∩ H = 0: S₊ is balanced with positive weights.
+3. **Projection along v₀.** Map {φ = 1} to the plane {φ = 1}/ℝv₀. The half-lines become points,
+   so the image is a compact graph, balanced with positive weights at each of its points. At a
+   point maximising a generic linear function, every non-degenerate edge points downwards,
+   against balancing. So no edge survives: every segment of S₊ is parallel to v₀ too, and every
+   maximal cone with a ray in {φ > 0} has v₀ in its span. The same holds for {φ < 0}, and a
+   maximal cone not in H has a ray off H. ∎
+
+* So a non-real plane through v₀ with every relevant direction on ℝv₀ is no longer a separate
+  obstruction: W is invariant under T_{v₀}. The same applies to a real C′ whose exceptional
+  relevant directions lie on one line.
+* In general step 2 still says something: the half-lines of S₊, weighted, sum to zero, so the
+  relevant directions met from each side of H are positively dependent. For a real C′
+  hyperbolic with respect to all of them, off ℙ(C′), they lie in K ∪ −K for the hyperbolicity
+  cone K, and so both K and −K occur.
 
 > **Corollary H₂ (a transverse tangent plane at a real point) [P].** Let n = 4 and W free, and
 > let C′ be a component of C along which C is generically reduced and which lies in no real
@@ -3617,8 +3650,9 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
     theorem is used.
 * **What is left** (for existence, at generically reduced components, n = 4):
   * the real hyperplane case, for free X, with every relevant direction exceptional (Corollary
-    H′): C′ a non-real plane through a real v₀ with every relevant direction on ℝv₀, or C′ real,
-    dividing and hyperbolic with respect to every relevant direction, or C′ a real plane;
+    H′): C′ real, dividing and hyperbolic with respect to every relevant direction, or C′ a real
+    plane. A non-real plane through a real v₀ with every relevant direction on ℝv₀ makes W
+    invariant under T_{v₀} (Lemma RL), and is left only when X maps onto a plane modulo ℂv₀;
   * (S) failing at a non-real component in no real hyperplane, with every branch at every real
     point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ; at a
     smooth point the first non-real order k is even (Corollary H₂, Lemmas LIN and CYL). And some

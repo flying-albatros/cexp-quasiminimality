@@ -476,7 +476,10 @@ which C is generically reduced; otherwise it is of type (M), item 6.
     directions exist for free W. Neither (S) nor the real points enter.
   * So a component without real points is good for free X, and a non-real one with real points
     is bad in a real hyperplane only if it is a plane through a real v₀ with every relevant
-    direction on ℝv₀.
+    direction on ℝv₀. Then the slice of Trop(W) by {φ = 1}, projected along v₀, is a compact
+    balanced graph, so it has no edges: every cone off H has v₀ in its span, W is invariant
+    under T_{v₀} (Lemmas RL, LIN), and Lemma CYL gives the points unless X maps onto a plane
+    modulo ℂv₀.
   * Density: Theorem Z_m at the E_m points, and as for face contacts at the wall points.
 * **C′ not real, (S) failing, in no real hyperplane.** Some real point ξ has ±ξ ∈ Trop(W). (In
   a real hyperplane the previous bullet applies, (S) or not.) C′ is bad only if, at every real
@@ -523,9 +526,9 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   the same holds on each half, with δ₁ replaced by the winding number of that half.
 
 So for n = 4 a generically reduced component is bad only through closed conditions:
-* in a real hyperplane H (for free X): a non-real plane through a real v₀ with every relevant
-  direction of Trop(W) ∩ H on ℝv₀, a dividing real component hyperbolic with respect to every
-  relevant direction, or a real plane;
+* in a real hyperplane H (for free X): a dividing real component hyperbolic with respect to
+  every relevant direction, or a real plane (a non-real plane through v₀ with every relevant
+  direction on ℝv₀ needs W invariant under T_{v₀}, Lemma RL, and X a plane modulo ℂv₀);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone
   (or W invariant under T_ξ with X mapping onto a plane modulo ℂξ), or a dividing real

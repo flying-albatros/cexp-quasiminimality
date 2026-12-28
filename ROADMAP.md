@@ -1117,12 +1117,13 @@ them.*
      satisfy (S).
      1. *The real hyperplane case* (Lemma RH, Corollary H′). For free X, every relevant
         direction of Trop(W) ∩ H exceptional: C′ a non-real plane through a real v₀ with all of
-        them on ℝv₀; or C′ real, dividing and hyperbolic with respect to all of them, the blind
+        them on ℝv₀, which by Lemma RL (a slice of Trop(W) parallel to H is then a compact
+        balanced graph after projecting along v₀) makes W invariant under T_{v₀}, so that Lemma
+        CYL applies unless X is a plane modulo ℂv₀; or C′ real, dividing and hyperbolic with
+        respect to all of them, the blind
         spot (B) of Theorem P for curves one dimension up (the light cone with timelike relevant
-        rays); or C′ a real plane (a D2 component if rational, real type otherwise). The non-real
-        planes have 2-dimensional contact families at the cones inside H, the face contacts of
-        Corollary FG [Gal]. For X not free, also the rational hyperplanes where (ν_W) fails
-        (Theorem LS_W).
+        rays); or C′ a real plane (a D2 component if rational, real type otherwise). For X not
+        free, also the rational hyperplanes where (ν_W) fails (Theorem LS_W).
      2. *Non-real components failing (S), in no real hyperplane* (Theorem H covers (S)). A bad
         one has, by Corollary H₂ and Lemma LIN, only real tangent planes T at the branches of
         its real points, each met by the span of every maximal cone, with even first non-real
@@ -1209,8 +1210,8 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
   and only two kinds of component are left, both closed conditions (step 1 above, "Left for
   n = 4"):
   * components in a real hyperplane that are exceptional for every relevant direction there
-    (Lemma RH, Corollary H′; for free X): non-real planes through a real direction carrying all
-    of them, dividing real components hyperbolic with respect to all of them, real planes;
+    (Lemma RH, Corollary H′; for free X): dividing real components hyperbolic with respect to
+    all of them, and real planes (non-real planes need W invariant under a torus, Lemma RL);
   * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), whose
     real points have only real tangent planes, each met by the span of every maximal cone,
     and with a point where (S) fails whose second-order data are degenerate or which has a
@@ -1221,8 +1222,9 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
     (Corollaries H₃, H′).
   * What finishing n = 4 still needs, in order: the boundary terms at the degenerate points of
     the second kind (next order, cusps); the real-type and Gallinaro rows at dividing and
-    hyperbolic real components and at real planes; the face contacts at non-real planes in a
-    real hyperplane; and the (M) and D2 leftovers. None of these is a closed argument yet.
+    hyperbolic real components and at real planes; the case deg X′ = 1 of Lemma CYL, which
+    Lemmas LIN and RL now reach; and the (M) and D2 leftovers. None of these is a closed
+    argument yet.
   * Type (N), the strong form of RI for one component (§4.2), is settled for n = 4 and free X
     (Theorem H, Corollaries H₃ and H′), at generically reduced components.
 
