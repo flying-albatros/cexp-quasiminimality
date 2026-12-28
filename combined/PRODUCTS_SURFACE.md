@@ -2519,6 +2519,15 @@ LZ + c = 0 of Theorem GK. Steps 2–4 of Theorem GK and Corollary GG then apply.
   fails, Lemma EF, whose proof uses only L and W, gives a rational R ⊆ ker L of dimension 1
   (dimension 2 would make the row space rational, against (F)), and Lemma CYL applies. So at
   weight 0 only s ≥ 1 with w* ∈ B is left.
+  *Since then:* near the simple root w₀ the normalised system is LZ + c + K^{−1}N′(Z) + …, by
+  the implicit function theorem, since the parts of lower weight are smaller by integer powers
+  of 1/K. That is the form of §3, so the rows of Theorem PS with s ≥ 1 apply here as at a smooth
+  real point, and their proofs use nothing else. For s = 1: Remark GG₁ (no Gallinaro) at a
+  component of χ^{−1}(w*) with h_F non-constant, Proposition LSᵢ, Theorem GC with Theorems
+  LS₂(α) and LS₂c when w* is omitted, and Lemma TC when every component is a coset (as in
+  Corollary RP₀, §2i); (ν⁺) holds by the argument of Lemma NC, which only uses that the chart
+  family lies in X. For s = 2: Corollary GG at isolated point coincidences, Proposition BC₂ᵢ and
+  Theorem BC₂. What is left at weight 0 is then what those rows leave at a smooth point.
 * **Density** at KS₂⁺ points follows as in Corollaries Z_KS₂ and Z_KS₂′, with G in place of g,
   since those proofs use only that the KS₂ limit system is a smooth family near a simple root.
 

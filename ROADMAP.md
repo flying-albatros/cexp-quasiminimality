@@ -1165,7 +1165,10 @@ them.*
         RP). A Gallinaro-free proof off rational hyperplanes, outside Corollaries H₃, H₄, is
         still open.
      4. *(M):* no simple initial root at any weight; at weight 0 only (F) failing with w* ∈ B
-        (under (F), Lemmas EF and CYL replace (E) in Corollary KS₂⁺); and the curvilinear items.
+        (under (F), Lemmas EF and CYL replace (E) in Corollary KS₂⁺), where the system has the
+        form of §3 and the s ≥ 1 rows apply as at a smooth point (Remark GG₁, Proposition LSᵢ,
+        Theorem GC, Lemma TC; Corollary GG, Theorem BC₂ and Proposition BC₂ᵢ for s = 2), so
+        only their own leftovers remain; and the curvilinear items.
      5. *D2:* the degenerate cases of Proposition D2₀⁺, non-affine c̃ without a root, vertical
         boundary curves, hyperplane fibres in case B.
    * *Tools to try.*
