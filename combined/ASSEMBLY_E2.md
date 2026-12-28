@@ -535,7 +535,10 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   the same holds on each half, with δ₁ replaced by the winding number of that half.
 
 So for n = 4 a generically reduced component is bad only through closed conditions:
-* a rational real plane (D2, item 7, s = 2). Every other real component with a real arc is good
+* a rational real plane (D2, item 7, s = 2) with a constant coincidence value (the end of X over
+  it asymptotic to an affine plane), or without (E); one with (E) and a moving value is good by
+  Corollary RP₂ (Ax's theorem, or the LS₂(α) chart at a coincidence curve of a character χ^m,
+  where Theorem BC₂(a) degenerates). Every other real component with a real arc is good
   by the real-type rows (Corollary RT; Gallinaro only off rational hyperplanes), the irrational
   planes in a rational hyperplane by Corollary RP (at a coincidence fibre made of T_{v₀}-cosets,
   v₀ in the plane, Lemma TC finds a coincidence curve over ±v₀ in case (α) of Theorem LS₂), one
@@ -553,8 +556,8 @@ an arc; where (E) holds, Corollary GG applies; where it fails on an arc, Lemma D
 since r = 2 would make C′ a rational plane, and Lemma CYL applies. In a rational hyperplane and
 not a plane, s = 1 at generic real points, and the s = 1 real-type rows apply without
 Gallinaro: constant data on an arc would make C′ a plane (Lemma HD(d) and its interior form).
-So among real components only planes in a rational hyperplane are left, and by Corollary RP
-(no Gallinaro) only the rational ones.
+So among real components only planes in a rational hyperplane are left, and by Corollaries RP
+and RP₂ (no Gallinaro) only the rational ones with a constant coincidence value or without (E).
 
 > **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X free, W free, and C
 > generically reduced. Then the components of C are not all D2 components with r = 2. So if (E)

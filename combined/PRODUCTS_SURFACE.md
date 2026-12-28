@@ -119,7 +119,9 @@
       arc is good unless it is a rational plane, with Gallinaro's theorem only when it lies in no
       rational hyperplane. For an irrational plane in a rational hyperplane, a coincidence fibre
       made of cosets of T_{v₀}, v₀ ∈ Q, ends on a coincidence curve over ±v₀ in case (α) of
-      Theorem LS₂ (Lemma TC). `num/tc_check.py`.
+      Theorem LS₂ (Lemma TC). `num/tc_check.py`. **Corollary RP₂ [P]:** a rational plane whose
+      coincidence value moves is good too (Ax's theorem, or a coincidence curve of a character
+      χ^m in case (α)), so only the rigid rational planes are left. `num/rp2_check.py`.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -3827,11 +3829,67 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
 * So the only real components left for existence at n = 4 are the rational planes (s = 2,
   Lemma D2 and item 7 of `ASSEMBLY_E2.md` §3). Every real component with a real arc that is not
   a rational plane is good; Gallinaro's theorem enters only off rational hyperplanes (s = 0).
+  *Since then:* Corollary RP₂ below settles the rational planes whose coincidence value moves.
 * In the rigid case of step 5, h_F is constant on every coset, and the chart of Corollary GG at
   F degenerates: there is no derivative of h_F to solve with. The points come instead from the
   log scale at the end of F: |u| ≍ K^{−1/k} on D. In the example after Lemma TC, with
   X = {(y₄ − c₀)ℓ₁ = 1, (y₂ − √2 y₃ − c₂)ℓ₂ = 1}, both next-order constants are constant on
   Q_ℂ, and `num/tc_check.py` finds the points with |u|K ∈ [0.03, 0.35] for K up to 10⁸.
+
+> **Corollary RP₂ (rational planes with a moving coincidence value) [P].** Let n = 4, X and W as
+> in Corollary RT, and C′ = Π_ℂ a component of C along which C is generically reduced, with Π a
+> rational plane and q₁, q₂ a basis of Π^⊥ ∩ ℤ⁴. Suppose (E) holds, that is,
+> χ := (s^{q₁}, s^{q₂}) is dominant on W (for a rational plane this does not depend on ξ), and
+> that the coincidence value w*(ξ) = (e^{−c₁(ξ)}, e^{−c₂(ξ)}) is not constant on Π. Then X × W
+> has infinitely many exponential points, by Corollary GG at an isolated point coincidence or
+> by the chart of Theorem LS₂(α) with a rational second row. No Gallinaro theorem is used.
+
+*Proof.*
+1. **The data are rational.** c₁, c₂ are homogeneous rational functions of degree 0 on Π_ℂ, so
+   rational functions of a coordinate z on ℙ(Π_ℂ) ≅ ℙ¹, and w*(z) is holomorphic off their
+   poles.
+2. **Good values.** χ is generically finite. The values that it omits, or over which its fibre
+   is positive-dimensional, lie in an algebraic curve E ⊆ (ℂ^×)². At any other value the point
+   coincidences are isolated, and Corollary GG applies, with multivariable Rouché counting each
+   with its local degree (the remark after Proposition LSᵢ).
+3. **w* Zariski dense.** If c₁, c₂ are ℚ-linearly independent modulo constants, Ax's theorem makes
+   e^{c₁}, e^{c₂} algebraically independent over ℂ(z). So w*(z) ∈ E only for z in a discrete
+   set, and step 2 applies at a generic ξ.
+4. **w* in a coset.** Otherwise m₁c₁ + m₂c₂ is constant for a primitive m ∈ ℤ², and w*(Π)
+   runs along an arc of the coset E_κ := {w^m = κ} of a 1-dimensional subtorus. Complete
+   q′ := m₁q₁ + m₂q₂ to a basis q′, q″ of Π^⊥ ∩ ℤ⁴, and put χ′ := s^{q′}, χ″ := s^{q″}. The
+   coincidence value of χ′ is the constant κ, and that of χ″ is a moving w″*(ξ) = e^{−c″(ξ)}.
+   * *(i) Some component F of χ′^{−1}(κ) ∩ W has χ″|_F non-constant.* Then χ(F) is E_κ minus a
+     finite set, so only finitely many values on E_κ are bad, and step 2 applies at a generic ξ.
+   * *(ii) Otherwise* every component of χ′^{−1}(κ) ∩ W lies in a coset of T_Π, and w*(ξ) is
+     omitted for generic ξ. Resolve the indeterminacy of χ as in §4b. Then χ̄^{−1}(w*(ξ)) is a
+     non-empty set of boundary points, and by Lemma P the boundary curves through them have
+     their rays in Π. Infinitely many values w*(ξ) occur, with disjoint fibres, so one boundary
+     curve D meets infinitely many of these fibres. Then χ̄(D) is dense in E_κ: χ′ ≡ κ on D,
+     χ″|_D is not constant, and v_D ∈ Π, so q″·v_D = 0.
+   * At D, on the coincidence branch, q′·Z + c′ = log(χ′/κ) = κ̃(γ)u^k(1 + O(u)), and
+     q″·Z = 2πiq″·δ + log χ″(h(0, γ)) + O(u). This is case (α) of Theorem LS₂ with L₂′ := q″,
+     and its proof applies with the discrete group G = q″·(q′^⊥ ∩ ℤ⁴): the Kronecker condition
+     becomes the equation χ″(γ₀) = w″*(ξ₀). For generic ξ₀ it has a root γ₀ ∈ D° with
+     dχ″(γ₀) ≠ 0 and κ̃(γ₀) ≠ 0, since χ″(D) is cofinite in ℂ^×.
+   * (ν) is replaced by (ν⁺) through Theorem LS₂⁺ and Proposition UD. (ν⁺) holds at every
+     ξ₀ ∉ ℝv_D by the argument of Lemma NC(a), (b): an identity at every order would put the
+     chart family, of rank 2 as its K- and L-directions ξ₀ and v_D are independent, into
+     X ∩ {q′·y = −c′}, so X would lie in that rational hyperplane. ∎
+
+* In case 4(ii) the point coincidences of Theorem BC₂(a) degenerate. The L-coefficient of the
+  frozen term N^♮ is ∂_Vc(ξ₀) (the remark after Theorem BC₂), whose q′-component vanishes as c′
+  is constant. So ν is tangent to f(D), the axis f₁ = 0, and Theorem BC₂(a) does not apply as
+  stated. The chart of Theorem LS₂(α) needs only that the q′-row of the next-order term is not
+  identically zero on the chart family.
+* `num/rp2_check.py` (§5) checks case 4(ii) on X = {(y₃ − c₀)ℓ₁ = 1, y₄ℓ₂ + μ = 0} (so
+  c′ = −c₀ is constant and c″ = μ/ℓ₂ is not) and W = {w₃ = e^{c₀} + (w₄ − a)w₁,
+  w₂ = 1 + w₁ + w₄}, with D = {(1 + γ, e^{c₀}, γ)} over −e₁: Df is invertible on D, ν is tangent
+  to f(D), and Newton finds points with |u|K ∈ [0.075, 0.12] for K up to 10⁸.
+* So the rational planes left for existence are the rigid ones: w* constant on Π, that is, the
+  end of X over Π_ℂ is asymptotic to an affine plane (q₁·y and q₂·y tend to constants), with w*
+  attained along a positive-dimensional fibre of χ, or omitted with the transversality of
+  Theorem BC₂ failing; and the planes where (E) fails (Lemmas D2₀ and G4, Proposition D2₀⁺).
 
 * *Correction.* The first version of this section stated Lemma H and Theorem H for real
   components too, with a Corollary H₁ allowing one odd real branch. Both used the relation of
@@ -3868,9 +3926,9 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
 * **What is left** (for existence, at generically reduced components, n = 4):
   * the real hyperplane case, for free X, with every relevant direction exceptional (Corollary
     H′): C′ real and hyperbolic with respect to every relevant direction, which by Corollaries
-    RT and RP leaves only rational planes. A non-real plane through a real v₀ with every
-    relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL), and Lemma CYL then
-    gives the points;
+    RT, RP and RP₂ leaves only rational planes with a constant coincidence value or without (E).
+    A non-real plane through a real v₀ with every relevant direction on ℝv₀ makes W invariant
+    under T_{v₀} (Lemma RL), and Lemma CYL then gives the points;
   * (S) failing at a non-real component in no real hyperplane, with every branch at every real
     point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ; at a
     smooth point the first non-real order k is even (Corollary H₂, Lemmas LIN and CYL). And some
@@ -5694,6 +5752,18 @@ step and δ moves by ω̄ per step.
   leading-order root (|b + τ| = e^{Re c₂}|c|^{√2}, u = w*/(τℓ₁(y))) converges. Residuals of X
   are ≤ 10⁻⁶³, e^y lies on W to 10⁻⁷², |τ − τ₀| ≤ 4.2·10⁻⁴, and |u|K ∈ [0.036, 0.34]: the
   log scale log|u| = −log K + O(1) of Theorem LS₂(α) with k = 1.
+
+**Corollary RP₂ (`num/rp2_check.py`, output `num/rp2_check.out`).**
+* **Setting.** X = {(y₃ − c₀)ℓ₁(y) = 1, y₄ℓ₂(y) + μ(y) = 0} with c₀ = 0.3 + 0.2i and fixed complex
+  linear forms ℓ₁, ℓ₂, μ, so Π = span(e₁, e₂), c′ = −c₀ and c″ = μ/ℓ₂ on Π.
+  W = {w₃ = κ + (w₄ − a)w₁, w₂ = 1 + w₁ + w₄}, κ = e^{c₀}, a = 0.6 − 0.9i: on {w₃ = κ}, w₄ ≡ a,
+  so the moving w*(ξ) = (κ, e^{−c″(ξ)}) is omitted. mpmath, 80 digits.
+* **Boundary.** Over −e₁ the limits of (w₂, w₃, w₄) are (1 + γ, κ, γ): w₃ ≡ κ, w₄ free.
+* **BC₂(a) degenerates.** At P = (0, γ₀) ∈ D, Df(P) = diag((γ₀ − a)/κ, 1/γ₀) is invertible, f(D)
+  is the axis f₁ = 0, and ν = ∂_Vc = (0, 1.159 + 0.125i) is tangent to it.
+* **Points.** With k = (K, round(rK), 0, 0), r = 0.7 and −1.9, K = 10³, …, 10⁶, 10⁸, Newton in
+  (u, γ) from the leading-order root (γ = e^{−c″(ξ)}, u = κ/((γ − a)ℓ₁(y))) converges. Residuals
+  ≤ 2.6·10⁻⁷², e^y on W to 10⁻⁸⁰, |γ − γ_lead| ≤ 7.5·10⁻⁴, |u|K ∈ [0.075, 0.12].
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
