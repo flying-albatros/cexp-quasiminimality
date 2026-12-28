@@ -1102,14 +1102,22 @@ them.*
      * The degenerate ray contacts and the non-removable touchings of type (N) are no longer
        obstructions, and nor, for existence, are the local degeneracies at real points ξ with
        ξ ∉ Trop(W) or −ξ ∉ Trop(W).
-   * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"), for free X: a generically
-     reduced component without real points is good. Another is bad only if it lies in a real
-     hyperplane and is exceptional for every relevant direction there, or lies in none and is
-     either not real and fails (S), or real and dividing. In the first case it is a non-real
-     plane through a real v₀ with every relevant direction on ℝv₀, a dividing real component
-     hyperbolic with respect to every relevant direction, or a real plane. In the second, some
-     real point ξ has ±ξ ∈ Trop(W), and every maximal cone meets every tangent limit plane at
-     every real point (Corollary H₂). In the third, the component lies outside Corollary H₄.
+   * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"), for free X and schön W, at
+     generically reduced components:
+     * a component without real points is good (Theorem H, Corollaries H₃, H′);
+     * a real component with a real arc is good unless it is a rational plane whose coincidence
+       value is constant (the end of X over it asymptotic to an affine plane), with the
+       leftovers of Proposition BC₂ᵢ and Theorem BC₂, or a rational plane without (E)
+       (Corollaries RT, RP, RP₂; Gallinaro only off rational hyperplanes);
+     * a non-real component in a real hyperplane is good unless it is a non-real plane through
+       v₀ with every relevant direction on ℝv₀, and then Lemma RL makes W invariant under
+       T_{v₀};
+     * a non-real component in no real hyperplane is bad only if it fails (S), all its real
+       tangent planes are real and met by the span of every maximal cone (Corollary H₂, Lemma
+       LIN), its smooth real points have s = 2 (W fibred by curves in T_{Re T}-cosets) or lie on
+       a degenerate line of Lemma NC(b), or (without Gallinaro) s = 0 (Corollaries GG₀, RP₀),
+       and some point where (S) fails is a cusp, has Re g₂(p) = 0, or has k = 2 with an edge
+       on the half circle Σ⁻, or k ≥ 4 with a vanishing coefficient (Corollaries H₅, H₅⁺).
      There the local lemmas of §§2a–2b and the real-type rows are still the tools.
    * *Left for n = 4* (after Theorem H; the earlier lists are in the git history). Call a real
      branch of ℙ(C′) even if it lifts to a closed curve in S³, and say that C′ satisfies (S) if
