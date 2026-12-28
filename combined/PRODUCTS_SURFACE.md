@@ -3890,6 +3890,9 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
   end of X over Π_ℂ is asymptotic to an affine plane (q₁·y and q₂·y tend to constants), with w*
   attained along a positive-dimensional fibre of χ, or omitted with the transversality of
   Theorem BC₂ failing; and the planes where (E) fails (Lemmas D2₀ and G4, Proposition D2₀⁺).
+  *Since then:* at a fibre containing a curve F, Proposition BC₂ᵢ (§4b) gives the points unless
+  the leading direction [g] of log(χ/w*) is constant along F and misses the frozen directions
+  [n(ξ)], or [n] is exceptional for [g], or n ≡ 0.
 
 * *Correction.* The first version of this section stated Lemma H and Theorem H for real
   components too, with a Corollary H₁ allowing one odd real branch. Both used the relation of
@@ -4220,6 +4223,7 @@ trichotomy of Remark GG₁, since h_F is non-constant. ∎
 * For s = 2 the limit system is h(γ) = 0 at a point coincidence P. If P is an isolated zero of
   h, multivariable Rouché counts it with its local degree, as in Corollary KS₂, whether or not χ
   is étale there. So only positive-dimensional fibres of χ inside W remain exceptional.
+  *Since then:* Proposition BC₂ᵢ (§4b) is the chart at such a fibre.
 
 **Case (γ): no solutions over compact parts of D.** Suppose G ⊆ ℝa is contained in a real line
 and L₂′·v_ρ ≠ 0. This happens for example when C is defined over ℝ and L is real, and for every
@@ -4730,6 +4734,44 @@ at order K: 2πiK·M(ξ₀)f + f₁A(Z) + f₂B(Z) + n = 0. It treats three surf
 * a point coincidence at a generic boundary point, where the omitted set χ(D) is a curve;
 * a point coincidence at a corner;
 * a curve coincidence.
+
+**A curve in the fibre over an attained w*.** When w* is attained, Corollary GG counts the
+isolated points of χ^{−1}(w*) by Rouché (the remark after Proposition LSᵢ). What is left there is
+a fibre that contains a curve. Its chart is the interior form of Theorem BC₂(b).
+
+> **Proposition BC₂ᵢ (a curve in the fibre of χ) [P].** Assume s = 2 at ξ₀ and (E), and let
+> F ⊆ χ^{−1}(w*) ∩ W be a curve. Near a generic point of F take coordinates (t, γ) on W with
+> F = {t = 0}, so that f := log(χ/w*) = t^k(g(γ) + O(t)) with k ≥ 1 and g ≢ 0. For a sheet
+> p ∈ Λ with δ := p − Kξ₀ bounded, put ν(γ) := N(2πiδ + log s(0, γ)), the next-order term on F.
+> Suppose that det(g(γ), ν(γ)) has an isolated zero γ₁ at which g(γ₁) ≠ 0 and ν(γ₁) ≠ 0. Then
+> X × W has infinitely many exponential points y_K = 2πi(Kξ₀ + δ) + log s(t_K, γ_K), with
+> γ_K → γ₁ and |t_K|^k ≍ 1/K. No Kronecker condition is needed.
+
+*Proof.* On the sheet the rows read f(t, γ) + (2πiK)^{−1}N(Z) + O(|Z|³/K²) = 0 with
+Z = 2πiδ + log s(t, γ) bounded, so N(Z) = ν(γ) + O(t). Put t = K^{−1/k}τ and multiply by K:
+τ^k g(γ) + ν(γ)/(2πi) + O(K^{−1/k}) = 0. The limit map (τ, γ) ↦ τ^k g(γ) + ν(γ)/(2πi) vanishes
+exactly where det(g, ν) = 0 and τ^k is the common ratio −ν_j/(2πig_j). At γ₁ this ratio is
+finite and non-zero, so the limit map has k isolated zeros (τ₁, γ₁). A holomorphic map has
+positive local degree at an isolated zero, so multivariable Rouché gives a zero of the full map
+near each of them for K large. ∎
+
+* **In the rigid case** (w* the same at every ξ of the rational plane Π ⊆ C, the remark after
+  Theorem BC₂), N is constant on the coincidence branch: its Π-linear part has coefficients
+  ∂_vc(ξ₀) = 0, v ∈ Π. So ν ≡ n(ξ₀), a vector that does not depend on γ or δ but may move with
+  ξ₀, and the condition is [g(γ₁)] = [n(ξ₀)] at a point γ₁ with g(γ₁) ≠ 0, for some real
+  ξ₀ ∈ Π. [g]: F → ℙ¹ is a rational map. If it is not constant, its image is cofinite, so the
+  condition fails only if [n(ξ)], for every real ξ ∈ Π, is one of finitely many values: those
+  that [g] omits, or attains only at zeros of g.
+* **What is left** of an attained w* with s = 2, for existence: a fibre made of curves along
+  each of which [g] is constant and different from [n(ξ₀)] (or [n] in the finite exceptional
+  set), and n ≡ 0, where the first non-zero order of the q-rows takes the role of n. For free X
+  some order is non-zero on the chart family, as in Lemma NC(b): otherwise X would contain an
+  open subset of the affine plane {q₁·y = −c₁, q₂·y = −c₂}.
+* `num/bc2i_check.py` (§5): X = {(y₁ − a)(y₂ − b) = ε₁} × {(y₃ − c)(y₄ − d) = ε₂}, a product of
+  hyperbolas with the rigid plane span(e₂, e₄), and W = {w₁ = e^a + (w₃ − e^c)(1 + w₂),
+  w₄ = B + w₂ + w₃}, whose fibre over w* = (e^a, e^c) is the curve w₁ = e^a, w₃ = e^c. Here
+  [g(γ)] = [(1 + γ)e^{c−a} : 1] and [n(ξ)] = [ε₁/ξ₂ : ε₂/ξ₄], and Newton finds the points with
+  |t|K ∈ [0.08, 0.24] and γ → γ₁(ξ) for K up to 10⁸, at two directions ξ.
 
 ## 4c. Assembly: every smooth real point gives a chart
 
@@ -5764,6 +5806,15 @@ step and δ moves by ω̄ per step.
 * **Points.** With k = (K, round(rK), 0, 0), r = 0.7 and −1.9, K = 10³, …, 10⁶, 10⁸, Newton in
   (u, γ) from the leading-order root (γ = e^{−c″(ξ)}, u = κ/((γ − a)ℓ₁(y))) converges. Residuals
   ≤ 2.6·10⁻⁷², e^y on W to 10⁻⁸⁰, |γ − γ_lead| ≤ 7.5·10⁻⁴, |u|K ∈ [0.075, 0.12].
+
+**Proposition BC₂ᵢ (`num/bc2i_check.py`, output `num/bc2i_check.out`).**
+* **Setting.** a = 0.3 + 0.4i, b = −0.7 + 0.2i, c = −0.2 + 0.5i, d = 0.4 − 0.3i,
+  ε₁ = 1.3 − 0.4i, ε₂ = 0.6 + 0.9i, B = 0.8 + 0.1i, in the example after Proposition BC₂ᵢ.
+  Chart (t, γ) ↦ (e^a + t(1 + γ), γ, e^c + t, B + γ + e^c + t); mpmath, 80 digits.
+* **Points.** For ξ = (0, 1, 0, 0.6) and (0, 1, 0, −1.7), the predicted γ₁ = e^{a−c}ε₁ξ₄/(ε₂ξ₂) − 1
+  differs, and with k = (0, round(ξ₂K), 0, round(ξ₄K)), K = 10³, …, 10⁶, 10⁸, Newton converges
+  with residuals ≤ 7·10⁻⁷³, e^y on W to 3·10⁻⁸¹, |γ − γ₁| ≤ 1.9·10⁻³ (decaying like 1/K), and
+  |t|K ∈ [0.083, 0.235].
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).

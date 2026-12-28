@@ -1127,8 +1127,10 @@ them.*
         (s = 2). By Corollary RP₂ a rational plane is good when (E) holds and its coincidence
         value moves (Ax's theorem, or the LS₂(α) chart at a coincidence curve of a character
         χ^m). Left: rigid rational planes, along whose end q₁·y and q₂·y tend to constants, with
-        the value attained along a curve of χ⁻¹(w*) or omitted with Theorem BC₂'s
-        transversality failing; and rational planes without (E) (Lemma D2₀, Proposition D2₀⁺).
+        the value attained only along curves of χ⁻¹(w*) whose leading direction [g] is constant
+        and misses the frozen directions [n(ξ)] (Proposition BC₂ᵢ settles the others), or
+        omitted with Theorem BC₂'s transversality failing; and rational planes without (E)
+        (Lemma D2₀, Proposition D2₀⁺).
         (For X not free, also the rational hyperplanes where (ν_W) fails, Theorem LS_W; but
         X × W free includes X additively free, so this is outside the conjecture.)
      2. *Non-real components failing (S), in no real hyperplane* (Theorem H covers (S)). A bad
