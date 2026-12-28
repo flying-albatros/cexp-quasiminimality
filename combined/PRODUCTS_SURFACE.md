@@ -2508,6 +2508,10 @@ LZ + c = 0 of Theorem GK. Steps 2–4 of Theorem GK and Corollary GG then apply.
   the displacement can grow, and those are the balances of positive weight. So a non-curvilinear
   component gives a chart unless no weight α ∈ [0, 1) has a simple initial root: a degenerate
   condition on the leading forms. At weight 0 the chart also needs (E) for L and (F) or w* ∉ B.
+  *Since then (as in Corollary GG₀, §2i):* under (F) the condition (E) is not needed. If it
+  fails, Lemma EF, whose proof uses only L and W, gives a rational R ⊆ ker L of dimension 1
+  (dimension 2 would make the row space rational, against (F)), and Lemma CYL applies. So at
+  weight 0 only s ≥ 1 with w* ∈ B is left.
 * **Density** at KS₂⁺ points follows as in Corollaries Z_KS₂ and Z_KS₂′, with G in place of g,
   since those proofs use only that the KS₂ limit system is a smooth family near a simple root.
 

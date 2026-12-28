@@ -421,7 +421,8 @@ only if every component of C is bad. A component is bad only through one of thes
    is a wall, unless C′ lies in the real hyperplane H_ρ ⊗ ℂ. By Lemma E₂π′ a flat star gives
    contacts too, unless the star lies in span(ξ₀, v_ρ) or j_b = j₀.
 6. **(M)** non-curvilinear non-reduced components whose weighted initial systems have no simple
-   root at any weight α ∈ [0, 1), or with weight 0 and (E) or (F)/w* ∉ B failing (Theorem E⁺⁺₂,
+   root at any weight α ∈ [0, 1), or with weight 0 and (E) or (F)/w* ∉ B failing (*since then*
+   only (F) failing with w* ∈ B: under (F), Lemmas EF and CYL replace (E)) (Theorem E⁺⁺₂,
    Propositions UO and NP and Corollary KS₂⁺ cover the rest); non-real reduced normals; sign
    failures at every corner; the blind case with an omitted rational coincidence (a surface
    LS_S); density at KS₂ points at rigid coincidences ((H4) of Theorem Z_GK failing). (Density
