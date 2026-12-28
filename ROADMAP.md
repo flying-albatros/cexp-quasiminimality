@@ -1119,21 +1119,21 @@ them.*
         direction of Trop(W) ∩ H exceptional: C′ a non-real plane through a real v₀ with all of
         them on ℝv₀; or C′ real, dividing and hyperbolic with respect to all of them, the blind
         spot (B) of Theorem P for curves one dimension up (the light cone with timelike relevant
-        rays); or C′ a real plane. For X not free, also the rational hyperplanes where (ν_W)
-        fails (Theorem LS_W).
-     2. *Non-real components failing (S), in no real hyperplane,* whose branches at real points
-        all have real tangent planes T with span σ ∩ Re T ≠ 0 for every maximal cone σ
-        (Corollary H₂, Lemmas LIN and CYL; a non-real T is left only with W invariant
-        under T_ξ and X a plane modulo ℂξ). At a smooth point the first non-real order k of
-        Lemma E₂τ⁺ is even: for odd k the planes through ξ in Re T + ℝν_k are reached with both
-        orientations, and Lemma LIN applies. Some such point is singular, or has
-        Re g₂(p) = 0 or a cone at ξ with span in Re T + ℝ Re g₂(p): otherwise every boundary loop
-        of Lemma H is a thin band missing Γ and the relation gives a contradiction (Corollary
-        H₅, `combined/num/h5_check.py`). For rational Re T, W is fibred by curves in cosets
-        of T_{Re T}, as in Lemma D2. And at such points
-        the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone of the
-        sign condition containing ξ₀ in its span; a real tangent plane met by every cone; or
-        flat stars in span(ξ₀, v_ρ) or with j_b = j₀.
+        rays); or C′ a real plane (a D2 component if rational, real type otherwise). The non-real
+        planes have 2-dimensional contact families at the cones inside H, the face contacts of
+        Corollary FG [Gal]. For X not free, also the rational hyperplanes where (ν_W) fails
+        (Theorem LS_W).
+     2. *Non-real components failing (S), in no real hyperplane* (Theorem H covers (S)). A bad
+        one has, by Corollary H₂ and Lemma LIN, only real tangent planes T at the branches of
+        its real points, each met by the span of every maximal cone, with even first non-real
+        order k at smooth branches (a non-real T or an odd k forces W invariant under T_ξ, and is
+        left only when X is a plane modulo ℂξ). By Corollary H₅ some point where (S) fails has a
+        cuspidal branch, or a smooth one with Re g₂(p) = 0 or with a cone σ ∋ ξ such that
+        span σ ⊆ Re T + ℝ Re g₂(p). For rational Re T, W is fibred by curves in cosets of
+        T_{Re T}, as in Lemma D2. And at such points the local lemmas give no chart: every
+        two-sided zero ray on ℝξ₀ with every cone of the sign condition containing ξ₀ in its
+        span; a real tangent plane met by every cone; or flat stars in span(ξ₀, v_ρ) or with
+        j_b = j₀.
      3. *Dividing real components in no real hyperplane, outside Corollaries H₄ and H₂.* An odd
         real branch (every real component of odd degree has one, a twisted cubic for instance),
         an even branch whose lifts meet Trop(W) or link Γ, or an isolated real point with
@@ -1144,12 +1144,11 @@ them.*
      5. *D2:* the degenerate cases of Proposition D2₀⁺, non-affine c̃ without a root, vertical
         boundary curves, hyperplane fibres in case B.
    * *Tools to try.*
-     * In cases 2 and 3, steps 1–3 of Theorem H still apply, and so does the relation of Lemma
-       H, on all of the base in case 2 and on each half in case 3. Paired with the cycles c_q of
-       Corollary H₂ it is an identity of linear functions of q ∈ ∧²ℝ⁴: δ₁μ = ±Σ_j L_j in case
-       2, with L_j(q) = lk(b_j, c_q) carried by the cones at the j-th real point, which vanishes
-       on the planes through it. With the shape of Trop(W) that Corollary H₂ forces at each
-       point, evaluating at the plane through two of the points is the next test. In case 3 the
+     * In case 2, the boundary terms of Lemma H at the degenerate points are what is left: the
+       winding of the nearly retraced loop of Corollary H₅ around the edges at ξ, decided at the
+       next order (and, at a cusp, by the 2k_b swings of the loop). Paired with the cycles c_q of
+       Corollary H₂ the relation is an identity of linear functions of q ∈ ∧²ℝ⁴,
+       δ₁μ = ±Σ_j L_j, with L_j carried by the cones at the j-th point. In case 3 the
        half relation reads δ₊x = Σ (terms on one side); at points of a real branch the two
        sides are conjugate halves with opposite classes, so the argument of Corollary H₂ gives
        nothing there.
@@ -1213,12 +1212,17 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
     (Lemma RH, Corollary H′; for free X): non-real planes through a real direction carrying all
     of them, dividing real components hyperbolic with respect to all of them, real planes;
   * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), whose
-    real points have only real tangent planes, each met by the span of every maximal cone
-    (Corollary H₂, Lemma LIN), and
-    dividing real components in no real hyperplane whose real branches are odd, meet Trop(W) or
-    link Γ. There the local lemmas and the real-type rows are still the tools, and Lemma H adds
-    a linear relation between the linking numbers of their boundary loops. Non-dividing real
-    components are good for free X (Corollaries H₃, H′).
+    real points have only real tangent planes, each met by the span of every maximal cone,
+    and with a point where (S) fails whose second-order data are degenerate or which has a
+    cuspidal branch (Corollaries H₂ and H₅, Lemma LIN); and dividing real components in no real
+    hyperplane whose real branches are odd, meet Trop(W) or link Γ. There the local lemmas and
+    the real-type rows are still the tools, and Lemma H adds a linear relation between the
+    linking numbers of their boundary loops. Non-dividing real components are good for free X
+    (Corollaries H₃, H′).
+  * What finishing n = 4 still needs, in order: the boundary terms at the degenerate points of
+    the second kind (next order, cusps); the real-type and Gallinaro rows at dividing and
+    hyperbolic real components and at real planes; the face contacts at non-real planes in a
+    real hyperplane; and the (M) and D2 leftovers. None of these is a closed argument yet.
   * Type (N), the strong form of RI for one component (§4.2), is settled for n = 4 and free X
     (Theorem H, Corollaries H₃ and H′), at generically reduced components.
 
