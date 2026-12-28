@@ -1,19 +1,28 @@
 # A global argument for n = 4, e = 2: assessment, and the Hermitian form of a bad component
 
-**State (for the next session).** Phase 1, the assessment, is §1. None of the approaches A–E
-finishes n = 4; §1 says where each one breaks. Approach C, the whole-cone topology, was chosen and
-developed in §2.
-* The relation of Lemma H, paired with all the cycles c_q at once, gives a bad component C′ a
-  real bivector M ≠ 0, built from its real points, whose Hermitian form ζ ↦ ⟨M, Re ζ ∧ Im ζ⟩
-  has one sign on C′ (Proposition HF).
-* Holomorphy on ℙ(C′) turns this into a global constraint. If M is decomposable, C′ lies in a
-  non-real hyperplane (Corollary HF₁). One branch at a real point with a real tangent plane and
-  generic Puiseux terms, smooth or not, makes M decomposable (Lemma HT). Together these give
-  Theorem HQ: such a bad component lies in a non-real hyperplane through that tangent plane.
-* §3 adds Lemma FP from approach E: a free surface is fibred by curves in cosets of at most two
-  rational 2-dimensional subtori, unless it is invariant under a one-dimensional one.
-* §4 says what is left and lists the next steps. `num/hf_check.py` (§5) checks Lemmas TB and HT
-  and Corollary HF₁.
+**State (for the next session).** §1 assesses the approaches A–E. None of them finishes n = 4,
+and §1 says where each one breaks.
+* §1.1 identifies the count of order R² in B_R, the mass on C of the tropical current of Trop(W).
+  Bad non-real components and planes without (E) carry none of it, and rational planes with (E)
+  do. (The earlier claim that it vanishes on the product of hyperbolas was wrong. It vanishes in
+  the non-reduced example given there instead.)
+* §2 (approach C). The relation of Lemma H, paired with all the cycles c_q, gives a bad component
+  a real bivector M ≠ 0 whose Hermitian form has one sign on C′ (Proposition HF). With
+  holomorphy, a bad component with one generic real point lies in a non-real hyperplane through
+  its tangent plane there (Corollary HF₁, Lemma HT, Theorem HQ).
+* §3 (approach E). Lemma FP: a free surface is fibred by curves in cosets of at most two rational
+  2-dimensional subtori, unless it is invariant under a one-dimensional one.
+* §4. Theorem KD: on a rigid rational plane with (E) (item 1), the degree of χ gives deg χ
+  exponential points on every lattice sheet. It needs no condition at the points of χ̄⁻¹(w*),
+  and it finds the points without deciding which of them they tend to. Item 1 is left only in
+  the frozen tangent case: the offset has a constant direction, tangent at w* to the bad set of
+  χ.
+* §5, what is left. By Corollary KD₁, the global question for n = 4 is Question MP plus the
+  frozen tangent planes. Question MP asks for the positivity of the leading count; it is the
+  analogue of Gallinaro's Lemma 7.9, and it is false without reducedness. Then item 3 after §2,
+  and the next steps.
+* §6, numerics: `num/hf_check.py` checks Lemmas TB and HT and Corollary HF₁, and
+  `num/kd_check.py` checks Theorem KD.
 
 **The target.** Let X ⊆ ℂ⁴ be an irreducible surface and W ⊆ (ℂ^×)⁴ a free irreducible surface,
 with X × W free and rotund. The target is that X × W has infinitely many exponential points. By
@@ -60,33 +69,47 @@ F̂(ζ) := Re ζ/|Re ζ|. A is the contact set, P_z := Re(ℂζ) for ζ over z, 
 
 **Where it breaks.** A polynomial equation Φ(y) = x has zero indicator at the scale of
 Kazarnovskii's theory: log|Φ(Rz)|/R → 0. So X enters a count at that scale only through its cone
-C, and that count sees two things:
-* the mass of the tropical current of Trop(W) on C (the cone over the contacts, weighted by the
-  local intersection multiplicity);
-* the Kronecker densities on the real locus of C.
-
-Both are carried by the non-degenerate roots of the leading systems, and a bad component has
-none: that is what bad means. So on an all-bad C the count at this scale is zero. Two cases show
-it concretely.
-* *The real-part regime.* Near Re⁻¹(relint σ) the tropical current is the average over
-  θ ∈ ℝ⁴/span σ of [span_ℂ σ + iθ]. A bad component has its contacts in relint σ on finitely many
-  rulings (steps 1–3 of Theorem H). Those in span_ℂ σ have θ = 0, and the others are finitely
-  many rays, so the mass is 0.
-* *Points at log scale.* The points that do exist at degenerate components come from boundary
-  charts, at |Re y| = O(log |y|). The indicator-level count does not see them.
-  * Example: X = {y₁y₂ = 1, y₃y₄ = 1} and W = W₁ × W₂, with W₁ = {(w₁ − 1)(w₂ − 1) = 1} in
-    (w₁, w₂) and W₂ the same curve in (w₃, w₄). Then X × W is free and rotund, a product of two
-    rotund n = 2 problems.
+C. The count of order R² in the ball B_R is then the mass on C of the tropical current of
+Trop(W), and each component contributes in its own way.
+* *A component that is not a real plane* contributes through its contacts in the relative
+  interiors of maximal cones σ. Near Re⁻¹(relint σ) the current is the average over
+  θ ∈ ℝ⁴/span σ of [span_ℂ σ + iθ]. A contact on a ruling in span_ℂ σ has θ = 0, so the mass
+  comes from the contacts off those rulings, which are the contacts where Theorem E_m applies
+  (step 1 of Theorem H).
+  * A bad component (item 3) has no such contact, so it contributes 0.
+* *A rational real plane* Π_ℂ ⊆ C contributes on iΠ, through its Kronecker sheets: about
+  deg χ = deg_Π(F) points near each point of the lattice 2πi(Π ∩ ℤ⁴).
+  * This is positive exactly when (E) holds. So the planes of items 2 and 5 contribute 0, and
+    those of item 1 do not.
+  * Theorem KD (§4) shows that the contribution of an item-1 plane is realised, unless its
+    offset is frozen and tangent to the bad set of χ.
+* *Example.* Let X = {y₁y₂ = 1, y₃y₄ = 1} and W = W₁ × W₂, with W₁ = {(w₁ − 1)(w₂ − 1) = 1} in
+  (w₁, w₂) and W₂ the same curve in (w₃, w₄). Then X × W is free and rotund, a product of two
+  rotund n = 2 problems.
   * C is the union of the four rational planes {y_a = y_b = 0}, a ∈ {1, 2}, b ∈ {3, 4}, each
-    with the constant coincidence value w* = (1, 1), which W omits. So there is no Kronecker
-    point and no contact of positive measure.
-  * Yet (e^y − 1)(e^{1/y} − 1) = 1 has the roots y_k = 2πik + log(2πik) + o(1). So X × W has
-    ≍ R² exponential points in the ball of radius R, all with Re y/|y| → 0.
+    with the constant coincidence value w* = (1, 1), which W omits. Each has deg χ = 1.
+  * The roots y_k = 2πik + log(2πik) + o(1) of (e^y − 1)(e^{1/y} − 1) = 1 give ≍ R² exponential
+    points in B_R. They are exactly the Kronecker sheets, one per lattice point of each plane.
+    So the count of order R² does not vanish here. At each plane the offset (1/y_a, 1/y_b) has a
+    moving direction, so Theorem KD applies.
+* *Where the leading count does vanish while points exist.* Let X = {y₂ = y₁², y₃ = y₁³} and
+  W = {w₂ = w₁ + 2, w₄ = w₁ + w₃}.
+  * X is free and invariant only under translation by ℂe₄, and W is free and not
+    T_{e₄}-invariant. So X × W is free and rotund.
+  * C = 3·Π_ℂ with Π = span(e₃, e₄), which is not reduced. W is fibred by curves in
+    T_Π-cosets, so (E) fails and the leading count is 0.
+  * The exponential points are y = (t, t², t³, s) with e^{t²} = e^t + 2 and
+    s ∈ Log(e^t + e^{t³}) + 2πiℤ. For each large k ∈ ℤ the first equation has, by a contraction
+    argument, a root near each square root of 2πik (with t² = 2πik + t + o(1) when Re t > 0,
+    and t² = 2πik + log 2 + o(1) when Re t < 0). Jensen's formula bounds the roots with |t| ≤ r
+    by Cr².
+  * So the exponential points with |y| ≤ R number ≍ R^{2/3}·R = R^{5/3} = o(R²).
 
-So a lower bound by a positive intersection number of the indicator data, the analogue of
-Lemma 7.9, is false for non-linear X: the leading term can vanish while points exist. A counting
-argument would need a zero count that sees the log scale. No such theory exists, and building
-one is the whole residue problem in another language.
+So rotundity alone does not make the leading count positive. For linear X the positivity is
+Gallinaro's Lemma 7.9. For X with a generically reduced cone it is open (Question MP, §5). A
+counting argument would need, besides that positivity, a lower bound for a count whose leading
+term can fail to be realised. No such theorem exists for exponential sums restricted to an
+algebraic variety. Theorem KD is such a lower bound on one kind of component.
 
 ### 1.2 B. Generalising Gallinaro
 
@@ -176,11 +199,14 @@ gives points). Two such planes force W to be a product of two curves up to isoge
 C these items use at most two planes (Corollary FP₁).
 
 **What does not.** Item 1 (a constant coincidence value with (E)) forces no fibration. The
-natural candidate with all components of item 1 is the example of §1.1 with W not a product:
-four rational planes with w* = (1, 1) omitted.
-* Whether the transversality of Theorem BC₂ can fail at all four planes at once was not decided
-  here. It needs the boundary curves of W at four characters simultaneously.
-* No candidate counterexample was produced, and none is claimed.
+natural candidate with all components of item 1 was the example of §1.1 with W not a product:
+four rational planes with w* = (1, 1) omitted. Theorem KD (§4) rules it out.
+* At each of the four planes the offset (1/y_a, 1/y_b) has a moving direction. So Theorem KD
+  gives ≍ R² exponential points at every plane where (E) holds, for any free W.
+* By Lemma FP, (E) fails at no more than two of the four planes, unless W is invariant under a
+  one-dimensional subtorus, and then Lemma CYL applies.
+* So this X gives infinitely many exponential points with every free W. A counterexample with
+  item-1 planes needs offsets of constant direction tangent to the bad set of χ.
 
 ### 1.6 Choice
 
@@ -229,7 +255,7 @@ sign with ξ_z ∉ F. Put b_z := F̂ζ_z(∂D_z). It misses Γ, since the fibres
 * So each boundary term is a decomposable bivector through its real point. This is the remark in
   `PRODUCTS_SURFACE.md` §2i that a term "vanishes on the planes through ξ", made exact.
 * At a point of Corollary H₅⁺(c) (k = 2), n_e = ±1 at the edges on Σ⁻ and 0 elsewhere.
-* `num/hf_check.py` (§5) computes lk(b_z, c_q) by the Gauss integral and checks this.
+* `num/hf_check.py` (§6.1) computes lk(b_z, c_q) by the Gauss integral and checks this.
 
 > **Proposition HF (the Hermitian form of a bad component) [P].** In the setting of this
 > section let M := Σ_{z ∈ Ẑ_ℝ} ξ_z ∧ u_z ∈ ∧²ℝ⁴ and h_M(ζ) := ⟨M, Re ζ ∧ Im ζ⟩ for ζ ∈ ℂ⁴.
@@ -456,7 +482,187 @@ torus T_R. A free surface admits few such fibrations. This generalises the proof
   point of type (b) lies in a non-real hyperplane H with H ∩ ℝ⁴ ∈ {R₁, R₂}. If two components
   are of this kind with different planes, W is a product of two curves.
 
-## 4. What is left, and where approach C stops
+## 4. The degree of the coincidence character (item 1)
+
+Item 1 of the residue is a rational real plane Π with (E) whose coincidence value is constant.
+The charts of `PRODUCTS_SURFACE.md` §4b treat it one point of the fibre χ̄⁻¹(w*) at a time
+(Corollary GG, Theorem BC₂, Proposition BC₂ᵢ), and each needs a condition at its point: étale,
+a moving leading direction, a transversality. This section replaces them by one argument over
+the whole fibre. It uses only that χ̄ is proper of degree deg χ ≥ 1, and it finds the points
+without deciding which point of χ̄⁻¹(w*) they tend to.
+
+**Setting.** n = 4 and W ⊆ (ℂ^×)⁴ is a free surface. Π ⊆ ℝ⁴ is a rational 2-plane and Π_ℂ is a
+component of C along which C is generically reduced.
+* *Coordinates.* Change coordinates by GL₄(ℤ), which respects exp, freeness and rotundity, so
+  that e₁, e₂ span Π ∩ ℤ⁴. Write y = (u, v) and s = (s′, s″), with u, s′ the first two
+  coordinates. Then χ := s″: W → (ℂ^×)² is the coincidence character of `PRODUCTS_SURFACE.md`
+  §4b, with q₁, q₂ = e₃*, e₄*.
+* *(E)* says that χ is dominant. Put d := deg χ ≥ 1, the number of points of W in a generic
+  coset of T_Π.
+* *The end.* Let Θ ⊆ ℙ(Π_ℂ) be a compact set that avoids the finitely many points where ℙ(C) is
+  singular or not reduced. Put U_Θ := {u : [u] ∈ Θ, |u| > R₀}.
+  * For R₀ large, X contains the graph of a holomorphic map z: U_Θ → ℂ², that is, the points
+    (u, z(u)).
+  * Moreover z = Σ_{m≥0} z_m, with z_m homogeneous of degree −m. So z(u) − z₀(u) = O(|u|⁻¹) and
+    Dz(u) = O(|u|⁻¹).
+  * This holds because the closure of X in ℙ⁴ meets the hyperplane at infinity in a scheme that
+    is reduced and smooth at the points of Θ. So the closure of X is smooth there, and the
+    projection to the u-plane, compactified to ℙ², is a local isomorphism there.
+* *The rigid case* is the case where z₀ is constant (item 1). Then w* := e^{z₀} is the
+  coincidence value.
+  * z − z₀ ≢ 0: otherwise X contains an open subset of the affine plane v = z₀, so it equals
+    that plane, and X is not free.
+  * Let j ≥ 1 be least with z_j ≢ 0. We call z_j the *offset*. Then
+    z(u) − z₀ = z_j(u) + O(|u|^{−j−1}) and, by Cauchy's estimates on discs of radius ≍ |u|,
+    Dz(u) = O(|u|^{−j−1}).
+* *The bad set.* Let W̄ ⊇ W be a projective compactification on which χ extends to a morphism
+  χ̄: W̄ → (ℙ¹)², for instance the closure of the graph of χ.
+  * χ̄ is proper and dominant, hence surjective, and generically finite of degree d.
+  * Let B ⊆ (ℂ^×)² be the set of w such that χ̄⁻¹(w) is not d points of W at each of which W is
+    smooth and χ is étale. B is the union of χ̄(W̄ ∖ W), χ̄(Sing W), the image of the
+    ramification of χ, and the finitely many values with infinite fibre, so it is a proper
+    Zariski-closed set.
+  * Over (ℂ^×)² ∖ B, χ is a d-sheeted covering map.
+* *The tangent cone.* Let Λ ⊆ ℂ² be the tangent cone at 0 of the germ of {t : w*e^t ∈ B}. It is
+  empty if w* ∉ B, and otherwise a finite union of complex lines, or {0}.
+
+> **Theorem KD (Kronecker sheets from the degree of χ) [P].** In this setting, in the rigid
+> case, suppose that for some real ξ ∈ Π with [ξ] ∈ Θ the offset satisfies z_j(ξ) ≠ 0 and
+> z_j(ξ) ∉ Λ. Then there are an open cone K ⊆ Π around ξ and k₀ with the following
+> property. For every k ∈ ℤ² ∩ K with |k| ≥ k₀, X × W has d exponential points y = (u, z(u)),
+> one in each sheet of χ over a ball about w*e^{z(2πik) − z₀}, with u = 2πik + O(log|k|).
+> * Each exponential point arises from at most 9 pairs (k, sheet). So the number of exponential
+>   points with |y| ≤ R is at least c·d·R² for some c > 0, and these points tend to infinity.
+> * If Θ contains a real arc, the hypothesis fails at all its real points only in the **frozen
+>   tangent case**: z_j = νφ for a constant vector ν ∈ Λ ∖ 0 and a scalar function φ.
+
+*Proof.* Norms are max norms. "Log" is the principal branch, and C₁, C₂, … are constants
+independent of k.
+1. **Targets.**
+   * Since z_j(iξ) = i^{−j}z_j(ξ) and Λ is a union of complex lines, z_j(iξ) ∉ Λ.
+   * Choose a closed cone K ∋ ξ in Π, with [η] ∈ Θ for η ∈ K, and δ > 0, such that z_j(iη) lies
+     outside the conic neighbourhood Λ_δ := {t : dist(t, Λ) < δ|t|} for η ∈ K ∖ 0.
+   * For k ∈ K ∩ ℤ² put t_k := z(2πik) − z₀ = z_j(2πik) + O(|k|^{−j−1}). By homogeneity t_k lies
+     outside Λ_{δ/2}, and |t_k| ≍ |k|^{−j}, for |k| large.
+2. **Distance to B.** Let G be the germ of {t : w*e^t ∈ B} at 0.
+   * Every sequence g_n ∈ G ∖ 0 tending to 0 has its limit directions g_n/|g_n| in Λ.
+   * So there are c, ρ > 0 with dist(t, G) ≥ c|t| for |t| < ρ and t ∉ Λ_{δ/2}. Otherwise there
+     would be t_n → 0 outside Λ_{δ/2} and g_n ∈ G with |t_n − g_n| = o(|t_n|), and the
+     directions of g_n would accumulate outside Λ.
+   * Hence r_k := dist(t_k, G) ≥ C₁|k|^{−j}. (If w* ∉ B, then r_k is bounded below.)
+3. **Sheets.** Let D_k be the ball of radius r_k/2 about t_k.
+   * For |k| large, t ↦ w*e^t is injective on D_k and its image misses B.
+   * So χ⁻¹(w*e^{D_k}) is a disjoint union of d open sets Ω_{k,1}, …, Ω_{k,d} ⊆ W. Let
+     σ_{k,l}: D_k → Ω_{k,l} be the biholomorphism with χ(σ_{k,l}(t)) = w*e^t.
+4. **Size of s′ on the sheets.**
+   * Embed W̄ in ℙᴺ × (ℙ¹)² through the closure of W in ℙ⁴, with s_i = x_i/x₀. Put
+     g_i := |x_i|²/‖x‖². Then W̄ ∖ W = ⋃_i {g_i = 0}, since W is closed in (ℂ^×)⁴.
+   * χ̄ is Lipschitz on the compact W̄, and χ̄(W̄ ∖ W) meets the torus only inside B. So
+     dist(s, W̄ ∖ W) ≥ C₂r_k for s ∈ Ω_{k,l}.
+   * The Łojasiewicz inequality for the semialgebraic g_i on the compact W̄ gives
+     g_i(s) ≥ C₃ r_k^N. Hence |log|s_i|| ≤ C₄ log|k| on Ω_{k,l}.
+   * Let λ_{k,l} := Log s′ ∘ σ_{k,l}, continued from its principal value at t_k over the ball
+     D_k. Its real part log|s′| is at most C₄ log|k| in absolute value. By the Borel–Carathéodory
+     inequality, applied to each component,
+     |λ_{k,l} − λ_{k,l}(t_k)| ≤ C₅ log|k| on the ball of radius r_k/4. By Cauchy's estimate,
+     |Dλ_{k,l}| ≤ C₆ log|k|/r_k on the ball of radius r_k/8.
+5. **The fixed point.** Let D″_k be the closed ball of radius r_k/(log|k|)² about t_k.
+   * On D″_k, λ_{k,l} differs from λ_{k,l}(t_k) by at most 2C₆/log|k|. So |Im λ_{k,l}| < 3π/2
+     there, and |λ_{k,l}| ≤ C₇ log|k|.
+   * Put Φ(t) := z(2πik + λ_{k,l}(t)) − z₀ for t ∈ D″_k. The point 2πik + λ_{k,l}(t) lies in U_Θ.
+   * |Φ(t) − t_k| ≤ sup|Dz|·|λ_{k,l}(t)| ≤ C₈|k|^{−j−1}log|k|. This is less than the radius
+     r_k/(log|k|)² of D″_k for |k| large, since r_k ≥ C₁|k|^{−j}.
+   * So Φ maps the closed ball D″_k continuously into itself, and Brouwer's theorem gives a fixed
+     point t*.
+   * Put s := σ_{k,l}(t*) ∈ W and u := 2πik + λ_{k,l}(t*). Then e^u = s′ and
+     e^{z(u)} = w*e^{Φ(t*)} = w*e^{t*} = χ(s) = s″. So y := (u, z(u)) lies in X and e^y = s ∈ W.
+6. **Counting.**
+   * For fixed k the d points s are distinct, since the sheets are disjoint.
+   * An exponential point y determines k̂ := (u − Log s′)/2πi ∈ ℤ². By step 5,
+     |Im λ_{k,l}(t*) − Im Log s′| < 5π/2 componentwise, so k − k̂ ∈ {−1, 0, 1}².
+   * Given k, the sheet l is determined by s. So y arises from at most 9 pairs (k, l).
+   * The lattice points of K with |k| ≤ R/7 number ≍ R², and their points have |y| ≤ R for R
+     large.
+7. **The last sentence.**
+   * If [z_j] is not constant on ℙ(Π_ℂ), it is non-constant on every real arc of Θ, by the
+     identity theorem.
+   * The real points where z_j vanishes or [z_j] is one of the finitely many lines of Λ are then
+     isolated, so some real ξ ∈ Θ satisfies the hypothesis.
+   * If [z_j] ≡ [ν] is constant, the hypothesis holds at every ξ unless ν ∈ Λ. ∎
+
+* **What it replaces.** In the rigid case, at a plane with (E), it needs no condition at any
+  point of χ̄⁻¹(w*), and it does not need W schön.
+  * The étale condition of Theorem BC₂(a) is not needed.
+  * The leading-direction conditions of Theorem BC₂(b) and Proposition BC₂ᵢ are not needed.
+  * The coincidence value may be omitted or attained.
+  * The only condition is on the direction of the offset at w*.
+* **What it does not replace.** Corollary GG counts an isolated point of χ⁻¹(w*) in W with its
+  local degree, whatever the offset does. Theorem BC₂(b) and Proposition BC₂ᵢ still apply in the
+  frozen tangent case, when a coincidence curve has a moving leading direction. So item 1 is left
+  only where all of them fail at once.
+* **The non-rigid case.** If z₀ is not constant and e^{z₀(ξ)} ∉ B for some real ξ ∈ Θ, the same
+  proof applies with t_k := z(2πik) − z₀(ξ), and r_k is bounded below. This is Corollary GG at
+  s = 2 again.
+* **The leading count.** The theorem realises, on the cone K, the count of order R² that the
+  plane carries: deg χ = deg_Π(F) points per lattice point (§1.1).
+* **Example and check** (`num/kd_check.py`, §6.2). X is a product of hyperbolas, as in
+  `num/bc2i_check.py`, and Π = span(e₂, e₄).
+  * W = {w₁ = e^a(1 + w₂²), w₃ = e^c w₄(1 + w₂)}, so χ = (w₁, w₃) has degree 2.
+  * w* = (e^a, e^c) is omitted. Its only preimage is the boundary point P = {w₂ = 0, w₄ = 1}.
+  * At P, f = log(χ/w*) ≈ (w₂², w₄ − 1 + w₂) is not étale. So Theorem BC₂(a) does not apply at
+    the only point of the fibre, and no earlier chart covers this plane.
+  * Here Λ = {t₁ = 0}, and the offset z₁(u) = (ε₁/u₁, ε₂/u₂) is never on it. Theorem KD predicts
+    two points on every sheet, and Newton's method finds exactly two on each.
+
+## 5. What is left, and where approach C stops
+
+**Item 1 after this note.** By Theorem KD, a rigid rational plane with (E) is left only in the
+frozen tangent case: the offset z_j has a constant direction ν, and ν is tangent at w* to the bad
+set B of χ. In addition Corollary GG, Theorem BC₂(b) and Proposition BC₂ᵢ must fail there. So
+there is no isolated point of χ⁻¹(w*) in W, and every coincidence curve has a constant leading
+direction.
+
+**The global picture.** Components of the two kinds that carry the count of order R² (§1.1) are
+almost always good. The bad ones carry nothing.
+
+> **Corollary KD₁ (where the leading count sits, n = 4) [P].** Let n = 4, X free, W schön and C
+> generically reduced, with X × W rotund. Say that a component C′ of C *carries leading count*
+> if
+> * C′ = Π_ℂ for a rational plane Π at which (E) holds, or
+> * C′ is not a real plane and has a contact ζ off its special rulings, with Re ζ ∈ relint σ for
+>   a maximal cone σ of Trop(W) and ζ on no ruling in span_ℂ σ.
+>
+> The components of items 2, 3 and 5 of the residue carry no leading count. If some component
+> carries leading count, X × W has infinitely many exponential points, unless every such
+> component is a plane of item 1 in the frozen tangent case of Theorem KD.
+
+*Proof.*
+* **Items 2 and 5.** These components are rational planes at which (E) fails (Corollary FP₁(a)).
+* **Item 3.** An item-3 component is not a real plane and lies in no real hyperplane. A contact as
+  in the second bullet would let Theorem E_m apply, by step 1 of Theorem H, which does not use
+  (S). Then the component would give points, and it would not be in the residue.
+* **A component that carries leading count** is therefore not in items 2, 3 or 5. It is not in
+  item 4 either, since C is generically reduced. So by the classification of `MISSING.md` §2.4
+  it gives exponential points, or it is a plane of item 1.
+* **A plane of item 1** is a rigid rational plane with (E). Theorem KD gives points there unless
+  the frozen tangent case holds. ∎
+
+So the global question for n = 4 has two parts: the frozen tangent planes of item 1, and the
+following positivity.
+
+> **Question MP (positivity of the leading count) [C].** Let n = 4, let X × W be free and
+> rotund with W not invariant under a one-dimensional subtorus, and let C be generically
+> reduced. Does some component of C carry leading count?
+
+* For linear X the corresponding positivity, of the mixed pseudo-volume, is Gallinaro's
+  Lemma 7.9 (§1.2).
+* Without reducedness the answer is no: in the last example of §1.1, C = 3·Π_ℂ with (E)
+  failing, and X × W still has ≍ R^{5/3} exponential points.
+* Lemma G4 and Corollary FP₁ answer it when every component is a rational plane: planes of items
+  2 and 5 number at most two and cannot make up C. What is open is a cone with item-3
+  components.
+* A positive answer, with Corollary KD₁, would leave of n = 4 (W schön, C generically reduced)
+  only the cones on which every component that carries leading count is a frozen tangent plane.
 
 **Item 3 after this note.** Let C′ be a bad non-real component in no real hyperplane, with real
 points (all with real tangent planes, by Corollary H₂ and Lemma LIN). Then one of the following
@@ -494,11 +700,15 @@ holds.
    can be positive, so the next conditions are inequalities, not equations.
 3. Use the full integral relation (Corollary H₆) in case (β), where every term is a sum of
    meridians at edges in the plane E's star.
-4. Item 1 (constant coincidence values) is untouched by §§2–3. The example of §1.1 is the
-   natural test: decide whether Theorem BC₂ can fail at all four planes for a W that is not a
-   product.
+4. Item 1 in the frozen tangent case. The targets t_k approach 0 tangentially to B, so the
+   distance to B is decided by the next order of the offset. Where the branch of B tangent to ν
+   is smooth, the proof of Theorem KD should go through with a polydisc adapted to that branch,
+   since the error of step 5 lies along ν to first order.
+5. Question MP for cones with item-3 components.
 
-## 5. Numerical check (`num/hf_check.py`, output `num/hf_check.out`)
+## 6. Numerical checks
+
+### 6.1 `num/hf_check.py` (output `num/hf_check.out`)
 
 **Part 1, Lemma TB.**
 * *The fan.* F = L₁ × L₂, the product of two tropical lines in the coordinate planes (1, 2) and
@@ -525,3 +735,21 @@ holds.
   takes both signs. With g₂, g₃ on one non-real line ℂn_c of N ⊗ ℂ the curve lies in the
   non-real hyperplane span_ℂ(ξ, p, n_c). There h_{ξ∧p} = |g(t)/n_c|² det_N(Re n_c, Im n_c) ≥ 0,
   to 10⁻¹⁰.
+
+### 6.2 `num/kd_check.py` (output `num/kd_check.out`)
+
+The example of §4: X = {(y₁ − a)(y₂ − b) = ε₁, (y₃ − c)(y₄ − d) = ε₂} with a = 0.3, b = 0.5,
+c = −0.4, d = 0.7, ε₁ = 1.3 + 0.4i and ε₂ = 0.8 − 0.6i, and W = {w₁ = e^a(1 + w₂²),
+w₃ = e^c w₄(1 + w₂)}. The unknowns are (w₂, w₄), with y₂ = Log w₂ + 2πik₂ and
+y₄ = Log w₄ + 2πik₄. Newton's method runs at 60 digits, started at the predicted points
+w₂ = ±(ε₁/2πik₂)^{1/2}, w₄ = 1/(1 + w₂).
+* *Part 1.* For seven sheets (k₂, k₄), from (10, 7) to (10¹², −3·10¹¹), there are two distinct
+  points on each sheet, with |Im Log w₂| < π. Their residuals in the equations of X and of W are
+  at most 8·10⁻⁵⁰.
+  * w₂(2πik₂/ε₁)^{1/2} → ±1, with error 7·10⁻¹⁴ at k₂ = 10¹².
+  * w₄ → 1, and Re y₂ = log|w₂| → −∞. So e^y tends to the boundary point P, at log scale.
+* *Part 2.* On all 272 sheets of the box 200 ≤ k₂ ≤ 215, −40 ≤ k₄ ≤ 40 (step 5) there are
+  exactly 544 distinct points, two per sheet, as Theorem KD predicts with deg χ = 2.
+* *Part 3.* Along the points, det Df/|w₂| → 2, so det Df → 0. The points tend to the non-étale
+  point P, where Theorem BC₂(a) does not apply.
+

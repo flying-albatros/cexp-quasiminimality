@@ -10,7 +10,7 @@ import os
 import re
 
 ROOTS = ["combined", "proof_side", "disproof_side"]
-KINDS = r"(Lemma|Theorem|Proposition|Corollary|Definition|Remark|Conjecture|Claim|Example)"
+KINDS = r"(Lemma|Theorem|Proposition|Corollary|Definition|Remark|Conjecture|Question|Claim|Example)"
 HEAD = re.compile(r"^> \*\*" + KINDS + r"\s+(.*?)\*\*")
 SECTION = re.compile(r"^(#{2,4})\s+(.*)")
 LABEL = re.compile(r"\[(lit|L|P|P\*|C|N|P, [^\]]*)\]")

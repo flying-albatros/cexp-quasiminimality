@@ -1,0 +1,36 @@
+Check of Theorem KD (GLOBAL_N4.md §4): Kronecker sheets from the degree of chi.
+
+X = {(y1 - a)(y2 - b) = e1, (y3 - c)(y4 - d) = e2}, a product of hyperbolas. Pi = span(e2, e4) is a
+rigid rational plane of the cone: on the end, (y1, y3) = (a, c) + (e1/(y2 - b), e2/(y4 - d)).
+W = {w1 = e^a (1 + w2^2), w3 = e^c w4 (1 + w2)}, chi = (w1, w3), deg chi = 2.
+w* = (e^a, e^c) is omitted; its only preimage is the boundary point P = (w2, w4) = (0, 1), where
+f = log(chi/w*) ~ (w2^2, (w4 - 1) + w2) is not etale, so Theorem BC2(a) does not apply.
+Near w*, B = {w1 = e^a}, log B = {t1 = 0}; the target direction [e1/xi2 : e2/xi4] is never on it.
+Theorem KD predicts 2 exponential points on every sheet k = (k2, k4), with w2 ~ +-sqrt(e1/(2 pi i k2)).
+
+Part 1. Two points on every sheet, and their position.
+  k2       k4       sign   |w2 sqrt(2 pi i k2/e1)| - 1    |w4 - 1|     res X     res W
+  10       7        +1          0.00633                 0.134    4.7e-61   5.8e-61
+  10       7        -1          -0.0182                 0.164    5.1e-61   5.9e-61
+  100      37       +1         0.000658                0.0451    4.1e-60   1.8e-59
+  100      37       -1         -0.00184                0.0484    1.1e-59   1.0e-59
+  1000     -400     +1          6.64e-5                0.0145    1.2e-58   2.1e-58
+  1000     -400     -1        -0.000184                0.0149    9.4e-59   2.0e-58
+  10000    30000    +1          6.65e-6               0.00464    1.6e-57   3.3e-57
+  10000    30000    -1         -1.83e-5               0.00467    2.9e-57   5.6e-58
+  1e+06    1e+06    +1          6.65e-8              0.000465    1.2e-55   1.4e-55
+  1e+06    1e+06    -1         -1.83e-7              0.000465    9.7e-56   2.5e-55
+  -1e+08   5e+07    +1         5.85e-10               4.65e-5    8.1e-54   3.9e-54
+  -1e+08   5e+07    -1         -1.92e-9               4.65e-5    9.8e-54   3.6e-54
+  1e+12    -3e+11   +1         6.65e-14               4.65e-7    7.4e-50   2.6e-50
+  1e+12    -3e+11   -1        -1.83e-13               4.65e-7    5.1e-50   7.9e-50
+  14 points, two distinct ones on each sheet; worst residual 7.9e-50
+
+Part 2. Every sheet of a box: count of distinct exponential points.
+  272 sheets (k2 = 200..215, k4 = -40..40 step 5): 544 distinct points (prediction 2 per sheet: 544)
+
+Part 3. The points tend to P, where f is not etale: det Df along the solutions (k4 = k2).
+  k2 = 100    |w2| =   0.04656   det Df =   0.09666   det Df / |w2| = 2.07615
+  k2 = 10000  |w2| =  0.004653   det Df =   0.00934   det Df / |w2| = 2.0075
+  k2 = 1e+06  |w2| = 0.0004653   det Df = 0.0009309   det Df / |w2| = 2.00075
+  k2 = 1e+08  |w2| =  4.653e-5   det Df =  9.306e-5   det Df / |w2| = 2.00007

@@ -1,0 +1,102 @@
+"""Check of Theorem KD (GLOBAL_N4.md §4): Kronecker sheets from the degree of chi.
+
+X = {(y1 - a)(y2 - b) = e1, (y3 - c)(y4 - d) = e2}, a product of hyperbolas. Pi = span(e2, e4) is a
+rigid rational plane of the cone: on the end, (y1, y3) = (a, c) + (e1/(y2 - b), e2/(y4 - d)).
+W = {w1 = e^a (1 + w2^2), w3 = e^c w4 (1 + w2)}, chi = (w1, w3), deg chi = 2.
+w* = (e^a, e^c) is omitted; its only preimage is the boundary point P = (w2, w4) = (0, 1), where
+f = log(chi/w*) ~ (w2^2, (w4 - 1) + w2) is not etale, so Theorem BC2(a) does not apply.
+Near w*, B = {w1 = e^a}, log B = {t1 = 0}; the target direction [e1/xi2 : e2/xi4] is never on it.
+Theorem KD predicts 2 exponential points on every sheet k = (k2, k4), with w2 ~ +-sqrt(e1/(2 pi i k2)).
+"""
+import mpmath as mp
+
+mp.mp.dps = 60
+a, b, c, d = mp.mpf('0.3'), mp.mpf('0.5'), mp.mpf('-0.4'), mp.mpf('0.7')
+e1, e2 = mp.mpc('1.3', '0.4'), mp.mpc('0.8', '-0.6')
+TWO_PI_I = 2j * mp.pi
+
+
+def system(v, k2, k4):
+    w2, w4 = v
+    y2 = mp.log(w2) + TWO_PI_I * k2
+    y4 = mp.log(w4) + TWO_PI_I * k4
+    return [1 + w2**2 - mp.exp(e1 / (y2 - b)), w4 * (1 + w2) - mp.exp(e2 / (y4 - d))]
+
+
+def newton(v, k2, k4, its=80):
+    v = [mp.mpc(x) for x in v]
+    for _ in range(its):
+        F = system(v, k2, k4)
+        h = mp.mpf(10)**-30
+        J = mp.matrix(2, 2)
+        for j in range(2):
+            vp = list(v); vp[j] += h
+            Fp = system(vp, k2, k4)
+            for i in range(2):
+                J[i, j] = (Fp[i] - F[i]) / h
+        dv = mp.lu_solve(J, mp.matrix(F))
+        v = [v[0] - dv[0], v[1] - dv[1]]
+        if max(abs(dv[0]), abs(dv[1])) < mp.mpf(10)**-50:
+            break
+    return v
+
+
+def exp_point(v, k2, k4):
+    w2, w4 = v
+    y2 = mp.log(w2) + TWO_PI_I * k2
+    y4 = mp.log(w4) + TWO_PI_I * k4
+    y1 = a + e1 / (y2 - b)
+    y3 = c + e2 / (y4 - d)
+    y = [y1, y2, y3, y4]
+    rX = max(abs((y1 - a) * (y2 - b) - e1), abs((y3 - c) * (y4 - d) - e2))
+    w = [mp.exp(t) for t in y]
+    rW = max(abs(w[0] - mp.exp(a) * (1 + w[1]**2)), abs(w[2] - mp.exp(c) * w[3] * (1 + w[1])))
+    return y, rX, rW
+
+
+print(__doc__)
+print("Part 1. Two points on every sheet, and their position.")
+print("  k2       k4       sign   |w2 sqrt(2 pi i k2/e1)| - 1    |w4 - 1|     res X     res W")
+total, worst = 0, mp.mpf(0)
+for (k2, k4) in [(10, 7), (100, 37), (1000, -400), (10**4, 3 * 10**4), (10**6, 10**6),
+                 (-10**8, 5 * 10**7), (10**12, -3 * 10**11)]:
+    roots = []
+    for sgn in (1, -1):
+        w20 = sgn * mp.sqrt(e1 / (TWO_PI_I * k2))
+        v = newton([w20, 1 / (1 + w20)], k2, k4)
+        y, rX, rW = exp_point(v, k2, k4)
+        roots.append(v)
+        worst = max(worst, rX, rW)
+        dev = abs(v[0] * mp.sqrt(TWO_PI_I * k2 / e1)) - 1
+        print(f"  {k2:<8g} {k4:<8g} {sgn:+d}     {mp.nstr(dev, 3):>12}             "
+              f"{mp.nstr(abs(v[1] - 1), 3):>9}   {mp.nstr(rX, 2):>8}  {mp.nstr(rW, 2):>8}")
+    assert abs(roots[0][0] - roots[1][0]) > abs(roots[0][0]) / 2, "the two roots coincide"
+    assert all(abs(mp.im(mp.log(r[0]))) < mp.pi for r in roots)
+    total += 2
+print(f"  {total} points, two distinct ones on each sheet; worst residual {mp.nstr(worst, 2)}")
+
+print("\nPart 2. Every sheet of a box: count of distinct exponential points.")
+found, sheets = 0, 0
+for k2 in range(200, 216):
+    for k4 in range(-40, 41, 5):
+        sheets += 1
+        pts = []
+        for sgn in (1, -1):
+            w20 = sgn * mp.sqrt(e1 / (TWO_PI_I * k2))
+            v = newton([w20, 1 / (1 + w20)], k2, k4)
+            y, rX, rW = exp_point(v, k2, k4)
+            if rX < mp.mpf(10)**-40 and rW < mp.mpf(10)**-40:
+                if all(abs(y[1] - q[1]) > mp.mpf(10)**-10 for q in pts):
+                    pts.append(y)
+        found += len(pts)
+print(f"  {sheets} sheets (k2 = 200..215, k4 = -40..40 step 5): {found} distinct points"
+      f" (prediction 2 per sheet: {2 * sheets})")
+
+print("\nPart 3. The points tend to P, where f is not etale: det Df along the solutions (k4 = k2).")
+for k2 in (10**2, 10**4, 10**6, 10**8):
+    w20 = mp.sqrt(e1 / (TWO_PI_I * k2))
+    v = newton([w20, 1 / (1 + w20)], k2, k2)
+    w2, w4 = v
+    jac = 2 * w2 / ((1 + w2**2) * w4)
+    print(f"  k2 = {k2:<6g} |w2| = {mp.nstr(abs(w2), 4):>9}   det Df = {mp.nstr(abs(jac), 4):>9}"
+          f"   det Df / |w2| = {mp.nstr(abs(jac / w2), 6)}")

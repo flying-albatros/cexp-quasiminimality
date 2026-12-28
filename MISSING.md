@@ -42,9 +42,17 @@ outside explicit residues, and most of the test case n = 4, e = 2.
    configurations of §2.4.
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
-     * The positivity step of Gallinaro's Lemma 7.9 has no analogue for non-linear X.
-     * The indicator-level count vanishes on bad components while points exist.
+     * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
+       components of items 2, 3 and 5 of §2.4 carry none of it, and the rational planes with (E)
+       carry deg χ points per lattice point.
+     * Its positivity, the analogue of Gallinaro's Lemma 7.9, is open for generically reduced C
+       (Question MP, `combined/GLOBAL_N4.md` §5). It fails without reducedness, while points
+       still exist.
    * The whole-cone topology gives Theorem HQ there.
+   * The degree of the coincidence character gives Theorem KD (`combined/GLOBAL_N4.md` §4). On a
+     rational plane with (E) it finds the points without deciding which point of the fibre they
+     tend to. Corollary KD₁ then reduces n = 4 (C generically reduced) to Question MP plus the
+     frozen tangent planes of item 1.
 2. **Codimension e ≥ 3 (milestone M3).** Only almost every linear position of X is done
    (Theorems G, G_V; Corollary Mg_V), plus smooth real points with condition (E) [P, Gal]. Omitted
    coincidence values in codimension e ≥ 3 have no chart. A complexity measure that decreases
@@ -89,7 +97,10 @@ For free X, schön W and a generically reduced cone C, a component C′ of C is 
 exponential points unless it is one of the following (details: `combined/ASSEMBLY_E2.md` §3a,
 `combined/PRODUCTS_SURFACE.md` §§2i, 4b).
 1. **A rational real plane with a constant coincidence value** (q₁·y and q₂·y tend to constants
-   along the end of X, so the end is asymptotic to an affine plane), where:
+   along the end of X, so the end is asymptotic to an affine plane), in the **frozen tangent
+   case** of Theorem KD (`combined/GLOBAL_N4.md` §4). There the first non-zero term of the offset
+   of X from that affine plane has a constant direction, tangent at w* to the set over which χ
+   is not a covering by points of W; otherwise Theorem KD gives ≍ R² points. In addition:
    * the value is attained only along curves of χ⁻¹(w*) on which the leading direction of
      log(χ/w*) is constant and differs from the frozen next-order direction (Proposition
      BC₂ᵢ settles the rest), or
@@ -136,7 +147,9 @@ What would finish n = 4: show that no free rotund X × W can have *all* componen
 kinds, or exhibit one that does (a first candidate shape for a counterexample). Lemma G4 shows
 that the D2 planes alone cannot fill C. For item 3, what is left is the hyperplane configuration
 of Theorem HQ and the components without a generic real point (`combined/GLOBAL_N4.md` §4,
-with next steps). Item 1 is untouched by any global argument so far.
+with next steps). Item 1 is left only in the frozen tangent case (Theorem KD). By Corollary
+KD₁, a positive answer to Question MP (`combined/GLOBAL_N4.md` §5) would leave only cones on
+which every component carrying the leading count is a frozen tangent plane of item 1.
 
 ## 3. Density: what is left
 

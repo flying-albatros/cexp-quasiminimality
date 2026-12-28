@@ -4735,6 +4735,11 @@ near each of them for K large. ∎
     f^{−1}(0) is non-étale or has [n(ξ)] tangent to f(D) or f(D′) for every ξ (which needs
     [n] constant), and every coincidence curve has [κ] constant and different from every
     [n(ξ)] (or [n] exceptional), or n ≡ 0.
+* **For n = 4** Theorem KD (`GLOBAL_N4.md` §4) shrinks both lists. On a rigid plane it uses only
+  that χ̄ is proper of degree deg χ, and it gives deg χ points on every sheet unless the first
+  non-zero order of the offset (n, or the order that takes its role when n ≡ 0) has a constant
+  direction tangent at w* to the set over which χ is not a covering by points of W. So the
+  lists above matter for n = 4 only in that frozen tangent case.
 * **Density.** In the rigid case ν does not depend on the sheet, so every sheet of Λ with
   |p − Kξ₀| bounded gives a point, and for n = 4, Λ is a lattice plane with ξ₀ in its real span.
   The proof of Theorem Z_BC₂ (§4d) then applies verbatim, with x = (t, γ) → (0, γ₁) in place of
