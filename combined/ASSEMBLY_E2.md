@@ -429,11 +429,11 @@ only if every component of C is bad. A component is bad only through one of thes
    only (F) failing with w* ∈ B: under (F), Lemmas EF and CYL replace (E); and there the system
    has the form of `PRODUCTS_SURFACE.md` §3, so the s ≥ 1 rows apply as at a smooth point, the
    remark after Corollary KS₂⁺) (Theorem E⁺⁺₂, Propositions UO and NP and Corollary KS₂⁺ cover
-   the rest); non-real reduced normals; sign
-   failures at every corner; the blind case with an omitted rational coincidence (a surface
-   LS_S); density at KS₂ points at rigid coincidences ((H4) of Theorem Z_GK failing). (Density
-   without (NT) or (NT⁺⁺) is Corollaries Z⁺₂′ and Z⁺⁺₂′ for free X, and at KS₂ points without (I)
-   or at multiple roots of g it is Corollary Z_KS₂′, by limit sets.)
+   the rest); non-real reduced normals; sign failures at every corner; the blind case with an
+   omitted rational coincidence (a surface LS_S; *since then* only at multiple roots of g, the
+   remark after Corollary KS₂); density at KS₂ points at rigid coincidences ((H4) of Theorem
+   Z_GK failing). (Density without (NT) or (NT⁺⁺) is Corollaries Z⁺₂′ and Z⁺⁺₂′ for free X, and at
+   KS₂ points without (I) or at multiple roots of g it is Corollary Z_KS₂′, by limit sets.)
 7. **D2** r = 1 density when every good ray is end-type with Re γ₀ ≠ 0 at a ramified point, or
    ramified without a log-Puiseux expansion (Propositions Z_CYL and Z_CYL′ cover the rest); and
    for r ≥ 2: c̃ constant along the R-orbits (the two-scale core; when C′ = R_ℂ, as for all

@@ -1875,6 +1875,15 @@ the hypotheses of Proposition Z_m′ (`DENSITY_EM.md` §5), with θ := θ*.
   * This triangular change of equations does not change the limit system's zeros or their
     multiplicities. ∎
 
+* **(F) failing at a simple root.** Near a simple root w₀ of g, the implicit function theorem
+  turns the first row into ℓ₁·Z − w₀ + K^{−1}(…) + O(K^{−2}), so the normalised system has the
+  form LZ + c + K^{−1}N′(Z) + … of §3. As after Corollary KS₂⁺ (§2e), the rows of Theorem PS with
+  s ≥ 1 then apply as at a smooth point: for s = 1 Remark GG₁ (no Gallinaro), Proposition LSᵢ,
+  Theorem GC with Theorems LS₂(α) and LS₂c, and Lemma TC; for s = 2 Corollary GG, Theorem BC₂
+  and Proposition BC₂ᵢ. So the blind case with an omitted or exceptional rational coincidence is
+  left only at multiple roots of g (a surface form of Theorem LS_S), and where those rows leave
+  something at a smooth point.
+
 > **Corollary Z_KS₂ (density at KS₂ points) [P, conditional on Gallinaro's Theorem 8.8].** Assume
 > Corollary KS₂ with w₀ a simple root of g, and (I) at ξ₀: the coordinates of ξ₀ are ℚ-linearly
 > independent. Then the exponential points of X × W are Zariski dense in X × W.
@@ -1958,7 +1967,8 @@ B), which for curves needed the two-scale chart LS_S. For m ≥ 3 it also misses
 * Theorem E⁺₂ with the sign condition failing at every corner for every ξ̂ (r vanishing on a ray
   along C′), or N(ξ̂) singular at every admissible corner.
 * The blind case with an omitted rational coincidence (a surface LS_S), and m ≥ 3 with θ* ≤ 0 but
-  (c) failing for every choice of equations.
+  (c) failing for every choice of equations. *Since then (the remark after Corollary KS₂):* at a
+  simple root of g the s ≥ 1 rows of Theorem PS apply, so only multiple roots are left there.
 * Density without (NT), and density at KS₂ points without (I) or at multiple roots of g. At simple
   roots with (I) it is Corollary Z_KS₂.
 

@@ -1178,7 +1178,8 @@ them.*
         (under (F), Lemmas EF and CYL replace (E) in Corollary KS₂⁺), where the system has the
         form of §3 and the s ≥ 1 rows apply as at a smooth point (Remark GG₁, Proposition LSᵢ,
         Theorem GC, Lemma TC; Corollary GG, Theorem BC₂ and Proposition BC₂ᵢ for s = 2), so
-        only their own leftovers remain; and the curvilinear items.
+        only their own leftovers remain; and the curvilinear items (the blind case of Corollary
+        KS₂ with a rational coincidence only at multiple roots of g, by the same remark).
      5. *D2:* the degenerate cases of Proposition D2₀⁺, non-affine c̃ without a root, vertical
         boundary curves, hyperplane fibres in case B. *Since then* (the remark after Proposition
         D2₀⁺): a multiple zero with B ≠ 0 and a singular point of W′ go through, no zero at the
