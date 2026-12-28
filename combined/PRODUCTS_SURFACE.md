@@ -3413,6 +3413,9 @@ maximal cones cross H, and over the cones inside H.
 >   span σ ⊆ Re T, and then ξ and −ξ both lie in Trop(W); by Lemma LIN below W is then invariant
 >   under the torus T_ξ, and Lemma CYL of §1 gives the points. If T is real, the hypothesis fails
 >   only if span σ ∩ Re T ≠ 0 for every maximal cone σ.
+> * At a smooth real point with T real whose first non-real order k (Lemma E₂τ⁺) is odd, the same
+>   holds for every 2-plane P with ξ ∈ P ⊆ E := Re T + ℝν_k. So the argument fails there only if
+>   every maximal cone has ξ in its span or lies in E, and then Lemma LIN and Lemma CYL apply.
 
 *Proof.* Suppose C′ is bad.
 1. **One class near z_*.** By steps 1–3 of Theorem H, which use neither (S) nor non-reality,
@@ -3451,6 +3454,13 @@ maximal cones cross H, and over the cones inside H.
     in Re T and of half-planes bounded by ℝξ.
   * So at a real point satisfying (S), a branch with a non-real tangent plane always has a
     transverse tangent limit plane. Such a point is never an obstruction.
+  * *T real, k odd.* In the notation of Lemma E₂τ⁺, write the branch as ξ + τp + g(τp) with
+    g(τp) = Σ_j τ^jg_j(p), g_j(p) real for j < k and Im g_k(p) = ν_k ∉ Re T. Along
+    τ = s + ic|s|^k, s → 0±, the imaginary part is |s|^k(cp ± ν_k) + o(|s|^k) for s ≷ 0 (k odd),
+    and the real part adds only terms of higher order to the bivector. So the plane
+    span(ξ, λp + ν_k) is reached with both orientations, for every λ ∈ ℝ, and step 4 applies to it.
+    These planes, with Re T, are the planes through ξ in E. For k even both signs give
+    |s|^k(cp + ν_k), one orientation only, and only Re T is reached both ways.
   * *T real.* The exception is "every cone meets the real tangent plane" of §§2a–2b, for the
     spans: span σ ∩ Re T ≠ 0 for all σ. If Re T is rational, the projection along it maps every
     cone to a ray or a line, so W maps onto a curve of (ℂ^×)⁴/T_{Re T}: W is fibred by curves in
@@ -3570,9 +3580,9 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
     H′): C′ a non-real plane through a real v₀ with every relevant direction on ℝv₀, or C′ real,
     dividing and hyperbolic with respect to every relevant direction, or C′ a real plane;
   * (S) failing at a non-real component in no real hyperplane, with every branch at every real
-    point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ
-    (Corollary H₂, Lemmas LIN and CYL; or a non-real T with W invariant under T_ξ and X mapping
-    onto a plane modulo ℂξ);
+    point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ; at a
+    smooth point the first non-real order k is even (Corollary H₂, Lemmas LIN and CYL). Or W
+    invariant under T_ξ, with X mapping onto a plane modulo ℂξ;
   * dividing real components in no real hyperplane, outside Corollary H₄: an odd real branch
     (as every real component of odd degree has, a twisted cubic for instance), an even branch
     whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W) and no
