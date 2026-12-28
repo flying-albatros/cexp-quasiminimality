@@ -138,9 +138,12 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
      through the balanced slices of Trop(W) parallel to its tangent plane (Proposition HQ₂). A
      branch with generic terms would put C′ in a non-real hyperplane, whose normal terms are not
      of this form (Theorem HQ(e)). So the hyperplane configuration of Theorem HQ does not occur.
-     What is left is the branches that are degenerate at leading order in this sense. Pushed to
-     all orders, the same argument would leave only normal Puiseux series on the
-     complexification of a real curve in the normal plane (next steps in §5).
+     Proposition HQ₂(b) is an all-orders criterion: the sign of one function along the arcs
+     where the tilt of the ruling planes points at the slice. Its part (f) treats the opposite
+     extreme, normal Puiseux series on the complexification of a real curve in the normal plane.
+     There it gives points unless every usable edge of the slices is parallel to the real point.
+     What is left lies between the two: cancellations at several orders, and slices whose
+     usable edges are all parallel to the real point (next steps in `combined/GLOBAL_N4.md` §5).
 
      In particular every point of Corollary H₅⁺(c) is generic, so a component with one has the
      second kind. By Corollary FP₁, the rational planes E (s = 2) and the rational planes of

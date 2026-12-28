@@ -15,7 +15,9 @@ and §1 says where each one breaks.
   over E. A sign change of their tilt along an arc gives a contact unless the normal Puiseux
   data are degenerate (Proposition HQ₂). So a bad component has no generic real point, all its
   real branches have a real first normal direction, and at leading order the second normal
-  coordinate is a real power of the first (Corollary HQ₃).
+  coordinate is a real power of the first (Corollary HQ₃). The criterion holds to all orders,
+  and its part (f) settles the extreme case where the normal curve is the complexification of
+  a real curve, up to edges parallel to the real point.
 * §3 (approach E). Lemma FP: a free surface is fibred by curves in cosets of at most two rational
   2-dimensional subtori, unless it is invariant under a one-dimensional one.
 * §4. Theorem KD: on a rigid rational plane with (E) (item 1), the degree of χ gives deg χ
@@ -440,15 +442,27 @@ tilt along a suitable arc produces a contact.
 > T_v := {x ∈ E : (x, v) ∈ Trop(W)}, and write x = x_ξ ξ + x_p p for x ∈ E.
 > * (a) T_v is a finite graph, balanced at each vertex with positive weights. If it is not a
 >   union of lines parallel to ξ, it has unbounded edges u + ℝ₊r with r_p > 0 and with r_p < 0.
->   The set V of such v is contained in no line of N.
-> * (b) Let v ∈ V, take a basis (v, w) of N and write γ = γ_v v + γ_w w. Let bτ^{k_w} and
->   b_vτ^{k_v} be the leading terms of γ_w and γ_v (neither is ≡ 0). If some θ_* has
->   Im(be^{ik_wθ_*}) = 0, sin mθ_* ≠ 0 and Im(b_ve^{ik_vθ_*}) ≠ 0, then X × W has infinitely
->   many exponential points, by Theorem E_m (step 1 of Theorem H).
-> * (c) If Re g_k and Im g_k are linearly independent, (b) applies to every v ∈ V.
-> * (d) If g_k = cn with c ∈ ℂ and n ∈ N real, let λ be a linear form on N with kernel ℝn, and
+>   The set V of such v is contained in no line of N. If E is rational, V ⊇ π(Trop W) ∖ 0, and
+>   for v ∈ π(Trop W) ∖ 0 and every linear form ℓ ≠ 0 on E, T_v has an unbounded edge with
+>   ℓ(r) > 0. Here π: ℝ⁴ → N is the projection along E.
+> * (b) Let v ∈ N ∖ 0, take a basis (v, w) of N and write γ = γ_v v + γ_w w. Let u + ℝ₊r be an
+>   unbounded edge of T_v, and put A_w := Im((r_p − r_ξτ̄^m)γ_w(τ)) and
+>   A_v := Im((r_p − r_ξτ̄^m)γ_v(τ)). Near 0, {A_w = 0} ∖ {0} is a finite union of real-analytic
+>   half-branches h_j, tangent at 0 to rays θ = θ_j. If, for some j, sin mθ_j ≠ 0 and
+>   A_v/Im τ^m > 0 on h_j near 0, then X × W has infinitely many exponential points, by
+>   Theorem E_m (step 1 of Theorem H).
+> * (c) Let v ∈ V, and let bτ^{k_w} and b_vτ^{k_v} be the leading terms of γ_w and γ_v (neither
+>   is ≡ 0). If some θ_* has Im(be^{ik_wθ_*}) = 0, sin mθ_* ≠ 0 and Im(b_ve^{ik_vθ_*}) ≠ 0, then
+>   (b) applies.
+> * (d) If Re g_k and Im g_k are linearly independent, (c) applies to every v ∈ V.
+> * (e) If g_k = cn with c ∈ ℂ and n ∈ N real, let λ be a linear form on N with kernel ℝn, and
 >   let c′τ^{k′} be the leading term of λ(γ). If some θ_* has Im(ce^{ikθ_*}) = 0, sin mθ_* ≠ 0
->   and Im(c′e^{ik′θ_*}) ≠ 0, then (b) applies to every v ∈ V ∖ ℝn, and this set is not empty.
+>   and Im(c′e^{ik′θ_*}) ≠ 0, then (c) applies to every v ∈ V ∖ ℝn, and this set is not empty.
+> * (f) Suppose γ lies on the complexification of a real-analytic curve κ ⊂ N through 0. Let
+>   T₀κ = ℝw, take v ∉ ℝw, and write κ = {sw + F(s)v} with F real, F = f_l s^l + O(s^{l+1}),
+>   f_l ≠ 0 and l ≥ 2. Let θ_j be a zero of Im(be^{ik_wθ}) with sin mθ_j ≠ 0, and ε_j the sign
+>   of the real number be^{ik_wθ_j}. Then (b) applies to every unbounded edge of T_v with
+>   r_p ≠ 0 and r_ξ f_l ε_j^l < 0.
 
 *Proof.* There is such a k, since otherwise the branch lies in T and C′ = T. Write ℝ⁴ = E ⊕ N
 and π: ℝ⁴ → N for the projection along E, and use the fan structure of Theorem H. Since every
@@ -474,51 +488,83 @@ span σ meets E, π(σ) is 0, a ray or a line for every cone σ.
      union of lines parallel to ξ for v ∈ π(σ) ∖ 0, and the piece σ ∩ π⁻¹(v) gives ξ ∈ span σ.
      So every maximal cone has ξ in its span or lies in the hyperplane E ⊕ ℝn. Lemma LIN then
      makes W invariant under a one-dimensional torus, against the hypothesis.
+   * *E rational.* Then W is fibred by curves in T_E-cosets over a curve B (the remark after
+     Corollary H₂), and π(Trop W) = Trop(B). For v ∈ Trop(B) ∖ 0 take p″ ∈ B over the field of
+     Puiseux series with valuation v; p″ is off the finitely many special points of B, which
+     have valuation 0. The tropical curve of the fibre W_{p″} lies in T_v. If T_v were a union
+     of lines parallel to some d, this curve, which is balanced with rational edges, would have
+     all its edges parallel to d. Its Newton polygon would be a segment, so W_{p″} would be a
+     union of T_d-cosets. The set of points of B with such a fibre is constructible and contains
+     p″, so it contains a dense open subset, and W would be T_d-invariant. The claim on ℓ is
+     the statement in italics above.
 3. **(b), the planes of the rulings.** Neither γ_v nor γ_w is ≡ 0: otherwise the branch, and so
-   C′, would lie in the real hyperplane E ⊕ ℝw or E ⊕ ℝv. For Im τ^m ≠ 0, P_τ := Re(ℂζ(τ)) is
-   the graph of the real-linear map L_τ: E → N with L_τ(x) = Im((x_p − x_ξτ̄^m)γ(τ))/Im τ^m.
-   Indeed ω with Re ω = x_ξ and Re(ωτ^m) = x_p has Im ω = (x_ξ Re τ^m − x_p)/Im τ^m, and then
-   Re(ωγ(τ)) is the stated value.
-   * By step 2 choose an unbounded edge u + ℝ₊r of T_v with
-     sign r_p = sign(sin mθ_* · Im(b_ve^{ik_vθ_*})). For t ≥ t₀, (u + tr, v) ∈ relint σ for one
-     maximal cone σ: the half-line misses 0, so it meets each boundary ray of σ at most once.
-   * We need τ and t with L_τ(u + tr) = v, that is B(τ) + tA(τ) = (Im τ^m)v, where
-     A := Im((r_p − r_ξτ̄^m)γ) and B := Im((u_p − u_ξτ̄^m)γ). In the basis (v, w),
-     A_w = Im((r_p − r_ξτ̄^m)γ_w), A_v = Im((r_p − r_ξτ̄^m)γ_v), and similarly B_w, B_v.
-4. **(b), the arc.** Put G := (Im τ^m − B_v)A_w + B_wA_v. For τ = ρe^{iθ} with θ near θ_*,
-   * A_w = ρ^{k_w}(r_p Im(be^{ik_wθ}) + O(ρ)), A_v = ρ^{k_v}(r_p Im(b_ve^{ik_vθ}) + O(ρ)),
-     B_w = O(ρ^{k_w}), B_v = O(ρ^{k_v}) and Im τ^m = ρ^m sin mθ;
-   * so G = ρ^{m+k_w}(r_p sin mθ · Im(be^{ik_wθ}) + O(ρ) + O(ρ^{k_v−m})), with k_v ≥ k > m.
-   * Im(be^{ik_wθ}) has a simple zero at θ_*. Fix η > 0 so small that on [θ_* − η, θ_* + η] it
-     vanishes only at θ_*, and sin mθ and Im(b_ve^{ik_vθ}) do not vanish. For ρ small,
-     G(ρe^{i(θ_*±η)}) have opposite signs, so G(τ_ρ) = 0 for some τ_ρ = ρe^{iθ_ρ} with
-     |θ_ρ − θ_*| < η.
-5. **(b), the contact.** At τ_ρ, A_v ≠ 0 has the sign of sin mθ_*, by the choice of r. Put
-   t_ρ := (Im τ_ρ^m − B_v)/A_v = ρ^{m−k_v}(sin mθ_ρ + o(1))/(r_p Im(b_ve^{ik_vθ_ρ}) + O(ρ)). Then
-   t_ρ > 0 and t_ρ → ∞ as ρ → 0, since k_v > m.
+   C′, would lie in the real hyperplane E ⊕ ℝw or E ⊕ ℝv. Let bτ^{k_w} and b_vτ^{k_v} be their
+   leading terms, so k_v, k_w ≥ k > m. For Im τ^m ≠ 0, P_τ := Re(ℂζ(τ)) is the graph of the
+   real-linear map L_τ: E → N with L_τ(x) = Im((x_p − x_ξτ̄^m)γ(τ))/Im τ^m. Indeed ω with
+   Re ω = x_ξ and Re(ωτ^m) = x_p has Im ω = (x_ξ Re τ^m − x_p)/Im τ^m, and then Re(ωγ(τ)) is
+   the stated value.
+   * For t ≥ t₀, (u + tr, v) ∈ relint σ for one maximal cone σ: the half-line misses 0, so it
+     meets each boundary ray of σ at most once.
+   * We need τ and t with L_τ(u + tr) = v, that is B + tA = (Im τ^m)v with
+     A := Im((r_p − r_ξτ̄^m)γ) and B := Im((u_p − u_ξτ̄^m)γ). In the basis (v, w), A has the
+     coordinates A_v, A_w of the statement, and B has B_v = O(ρ^{k_v}) and B_w = O(ρ^{k_w}),
+     where ρ := |τ|.
+4. **(b), the half-branches.** Put q := k_w and κ := k_w if r_p ≠ 0, and q := k_w + m and
+   κ := k_w − m if r_p = 0. Then A_w(ρe^{iθ}) = ρ^q(c Im(be^{iκθ}) + ρR(ρ, θ)), with c := r_p,
+   respectively c := −r_ξ, and R real-analytic, since A_w is a convergent power series in Re τ
+   and Im τ with no terms of degree below q. The 2κ zeros θ_j of Im(be^{iκθ}) are simple. By the
+   implicit function theorem, near each of them {A_w = 0} is a real-analytic curve
+   θ = θ_j(ρ), there are no other zeros for small ρ, and ∂_θA_w ≍ ρ^q there. Put
+   h_j := {ρe^{iθ_j(ρ)} : 0 < ρ < ρ₀}. Similarly ∂_θA_v = O(ρ^{q−k_w+k_v}).
+5. **(b), the contact.** Fix j as in (b). Along h_j, a(ρ) := A_v(ρe^{iθ_j(ρ)}) is real-analytic
+   and not ≡ 0, so a(ρ) ≍ ρ^e for some e, and e ≥ q − k_w + k_v > m + q − k_w, since
+   A_v = O(ρ^{q−k_w+k_v}).
+   * Put G := (Im τ^m − B_v)A_w + B_wA_v and τ = ρe^{i(θ_j(ρ)+δ)}. Since Im τ^m − B_v ≍ ρ^m,
+     G = ±ρ^{m+q}δ(c₁ + o(1)) + O(ρ^{k_w}|a(ρ)|) + O(ρ^{k_v+q}|δ|), with c₁ ≠ 0.
+   * So G changes sign between δ = ±δ_ρ, δ_ρ := Kρ^{k_w−m−q}|a(ρ)|, for a large constant K.
+     Here δ_ρ ≍ ρ^{e−(m+q−k_w)} → 0. Let τ_ρ be a zero of G with |δ| < δ_ρ.
+   * At τ_ρ, A_v = a(ρ) + O(ρ^{q−k_w+k_v}δ_ρ) = a(ρ)(1 + O(ρ^{k_v−m})), so A_v has the sign of
+     Im τ_ρ^m. Put t_ρ := (Im τ_ρ^m − B_v)/A_v. Then t_ρ > 0, and t_ρ ≍ ρ^{m−e} → ∞, as e > m.
    * B_v + t_ρA_v = Im τ_ρ^m, and B_w + t_ρA_w = G(τ_ρ)/A_v = 0. So L_{τ_ρ}(u + t_ρ r) = v, that
      is (u + t_ρ r, v) = Re(ω_ρζ(τ_ρ)) for some ω_ρ ∈ ℂ, and it lies in relint σ for ρ small.
    * The rulings ℂζ(τ_ρ) are distinct for distinct ρ. All but finitely many are off the special
      rulings and off span_ℂσ, as C′ is not a plane. C′ lies in no real hyperplane, so step 1 of
      Theorem H, applied to −ω_ρζ(τ_ρ) ∈ C′, gives Theorem E_m.
-6. **(c).** V is not empty by (a). For v ∈ V and any w, write g_k = β_v v + β_w w. Then β_w ≠ 0,
+6. **(c).** By (a), T_v has an unbounded edge with sign r_p = sign(sin mθ_* · Im(b_ve^{ik_vθ_*})).
+   Then θ_* is one of the θ_j of step 4, and on h_j, A_v = ρ^{k_v}(r_p Im(b_ve^{ik_vθ_*}) + o(1))
+   has the sign of sin mθ_*, that is of Im τ^m.
+7. **(d).** V is not empty by (a). For v ∈ V and any w, write g_k = β_v v + β_w w. Then β_w ≠ 0,
    β_v ≠ 0 and β_v/β_w ∉ ℝ, since g_k is not a complex multiple of a real vector. So
    k_v = k_w = k, b = β_w and b_v = β_v. At the 2k zeros θ_j of Im(β_we^{ikθ}) in [0, 2π),
    Im(β_ve^{ikθ_j}) = ±|β_v| sin arg(β_v/β_w) ≠ 0, and since 2k > 2m, sin mθ_j ≠ 0 for one of
    them.
-7. **(d).** V ∖ ℝn is not empty by (a). For v ∈ V ∖ ℝn take w := n. Then γ_w has leading term
+8. **(e).** V ∖ ℝn is not empty by (a). For v ∈ V ∖ ℝn take w := n. Then γ_w has leading term
    cτ^k, and γ_v = λ(γ)/λ(v) has leading term (c′/λ(v))τ^{k′}, with λ(v) real. So the condition
-   of (b) is the one stated. ∎
+   of (c) is the one stated.
+9. **(f).** Here γ_w =: z and γ_v = F(z). On h_j (for the given edge), write z = x + iy and
+   r_p − r_ξτ̄^m = α + iβ, with α → r_p ≠ 0 and β = r_ξ Im τ^m. Then A_w = 0 says that
+   (α + iβ)z =: R₀ is real, so y = −βx/α and R₀ = x(α² + β²)/α.
+   * A_v = Im(R₀F(z)/z) = R₀ Im(z̄F(z))/|z|², and Im(z̄F(z)) = yD(x, y) with D real-analytic,
+     D(x, y) = H(x) + O(y²x^{l−2}) and H(x) := xF′(x) − F(x) = (l − 1)f_l x^l(1 + O(x)).
+   * Substituting, A_v = −βD(x, y) = −r_ξ Im(τ^m) D(x, y), exactly. Since |y| = O(ρ^m|x|),
+     D(x, y) = H(x)(1 + o(1)), and x has the sign ε_j on h_j. So A_v/Im τ^m has the sign of
+     −r_ξ f_l ε_j^l, which is positive. ∎
 
 * The proposition is local at one branch. It uses no hypothesis on the other real points or on
   (S). Its global input is the family of slices T_v: what Trop(W) looks like from E. Step 2 needs
-  all of them, through Lemma LIN, and uses balancing to supply an edge whose direction has the
-  required sign.
-* (b) applies to v ∈ V ∩ ℝn as well. In (d) that gives a second condition: with w ∉ ℝn, the
+  all of them, through Lemma LIN, and uses balancing to supply edges of both signs.
+* (b) is an all-orders criterion: it asks only for the sign of A_v along the exact arcs. (c)–(e)
+  read it at leading order, where the sign is decided by r_p. (f) is the opposite extreme, the
+  case left by (e) at all orders: A_v vanishes at leading order on every arc, and the sign is
+  decided by r_ξ and by xF′ − F, which vanishes only for F linear, that is for κ a line.
+* With E rational, (a) makes (c) and (f) usable at every v ∈ π(Trop W) ∖ 0. In (f), T_v then
+  has an unbounded edge with r_ξ f_l ε_j^l < 0, so (f) fails only if every such edge is parallel
+  to ξ.
+* (c) applies to v ∈ V ∩ ℝn as well. In (e) that gives a second condition: with w ∉ ℝn, the
   roles of the two coordinates are exchanged, and θ_* is a zero of Im(c′e^{ik′θ}) at which
   Im(ce^{ikθ}) ≠ 0.
-* `num/hq2_check.py` (§6.3) solves the equations of steps 3–5 at 60 digits in the cases (c) and
-  (d), and for v ∈ ℝn.
+* `num/hq2_check.py` (§6.3) solves the equations of steps 3–5 at 60 or 80 digits in the cases
+  (c)–(f), for a cusp, and for an edge parallel to ξ.
 
 > **Corollary HQ₃ (the normal terms of a bad component) [P].** Let n = 4, W free and not
 > invariant under a one-dimensional subtorus, and C′ bad, as in the setting of this section. At
@@ -526,7 +572,7 @@ span σ meets E, π(σ) is 0, a ray or a line for every cone σ.
 > * (a) a real tangent plane T, and every span σ meets E := Re T;
 > * (b) a first non-zero normal term g_k (notation of Lemma HT) of the form cn, with c ∈ ℂ and
 >   n ∈ N real;
-> * (c) for λ and c′τ^{k′} as in Proposition HQ₂(d): Im(c′e^{ik′θ}) = 0 at every θ with
+> * (c) for λ and c′τ^{k′} as in Proposition HQ₂(e): Im(c′e^{ik′θ}) = 0 at every θ with
 >   Im(ce^{ikθ}) = 0 and sin mθ ≠ 0;
 > * (d) its terms Re g_j, Im g_j, m < j ≤ 2m + 1, on one line of N.
 >
@@ -534,7 +580,7 @@ span σ meets E, π(σ) is 0, a ray or a line for every cone σ.
 > real point.
 
 *Proof.* (a) is Corollary H₂ with Lemma LIN, since W is not invariant under T_ξ. (b) and (c) are
-Proposition HQ₂(c) and (d). For (d), if the terms span N, Theorem HQ applies at this branch. By
+Proposition HQ₂(d) and (e). For (d), if the terms span N, Theorem HQ applies at this branch. By
 its part (e) g_k lies on the non-real line H ∩ (N ⊗ ℂ), so Re g_k and Im g_k are independent,
 against (b). ∎
 
@@ -544,6 +590,12 @@ against (b). ∎
   for a suitable root. That is, λ(γ) = f·(cτ^k)^{k′/k} + O(τ^{k′+1}) with f real: at leading
   order the second normal coordinate is a real power series in the first. If k = 2 gcd(k, m),
   (c) gives k | 2k′ and the analogous phase condition.
+* Beyond (c), a bad component satisfies the failure of Proposition HQ₂(b) for every slice
+  direction v, every unbounded edge of T_v and every arc h_j. When γ lies on the
+  complexification of a real curve κ, HQ₂(f) turns this into a condition on the edges: for
+  every v ∉ T₀κ, every unbounded edge of T_v with r_p ≠ 0 has r_ξ f_l ε_j^l ≥ 0 at every usable
+  arc. Since ε_j alternates with j, for l odd and usable arcs of both signs ε_j, this forces
+  every such edge to be parallel to p.
 * The global information enters through Theorem HQ: with (e) it turns one generic real branch
   into a non-real leading normal term, which the far field turns into points.
 * What is left of item 3 is case (α) of §5, with (b) and (c) added.
@@ -950,14 +1002,15 @@ real point, which is case (α) below; the hyperplane configuration of Theorem HQ
   instance on curves close to a positive 2-plane).
 
 **Next steps.**
-1. The far field to all orders (case (α)). Write γ = φn + ψn′ for a real basis n, n′ of N.
-   Corollary HQ₃(c) says that ψ = F(φ) + (higher order) with F real at leading order. If
-   ψ = F(φ) exactly with F a real power series, Im ψ vanishes where Im φ does, and the arcs of
-   step 4 of Proposition HQ₂ carry no sign change of A_v at leading order. A first computation
-   suggests that the terms r_ξ Im(τ̄^mγ) of A then give the sign, through xF′(x) − F(x), which
-   vanishes only for F linear, and F linear puts C′ in a real hyperplane. This needs edges
-   with r_ξ ≠ 0, and the next-order bookkeeping of G along the arc. Proposition HQ₂(b) at
-   v ∈ ℝn also applies when n ∈ V and F is not linear.
+1. The far field between Proposition HQ₂(e) and (f). Criterion (b) asks for the sign of
+   A_v/Im τ^m on the arcs h_j, which depend only on the slope s := r_ξ/r_p of the edge. In
+   (c)–(e) the leading term of A_v/(r_p Im τ^m) on h_j is a constant, and in (f) it is linear in
+   s. In both cases the edges that give a contact at h_j fill an open half-plane of directions,
+   apart from ±ξ. With E rational, (a) then gives a contact unless the only edges of T_v there
+   are parallel to ξ, and edges parallel to ξ have their own arcs, tangent to the zeros of
+   Im(be^{i(k_w−m)θ}). Not yet done: show that the leading term along h_j is always a polynomial
+   ψ_j(s) in s, and treat the cases where ψ_j has degree ≥ 2, which need cancellations at
+   several orders between (e) and (f), together with the edges parallel to ξ.
 2. In case (α), push Lemma HT to higher orders. The term of order 2m + 2 has frequency 0 and
    can be positive, so the next conditions are inequalities, not equations.
 3. Use the full integral relation (Corollary H₆) in case (α).
@@ -1021,15 +1074,22 @@ w₂ = ±(ε₁/2πik₂)^{1/2}, w₄ = 1/(1 + w₂).
 
 ### 6.3 `num/hq2_check.py` (output `num/hq2_check.out`)
 
-Steps 3–5 of Proposition HQ₂, at 60 digits, for branches ζ(τ) = e₁ + τ^m e₂ + γ(τ) with
-N = span(e₃, e₄) and the real basis n = e₃, n′ = e₄. For each slice direction v, basis (v, w),
-edge u + ℝ₊r with the sign of r_p chosen as in step 3, and zero θ_*, the zero θ_ρ of G near θ_*
-is found by bisection for ρ = 10⁻¹, …, 10⁻⁴, then t_ρ, and L_τ(u + t_ρr) = v is checked.
-* *Case (c):* m = 1, k = 2, g₂ = (1 + 0.3i, −0.4 + 0.9i), v = (0.6, 1), at all four zeros θ_*.
-* *Case (d):* m = 1, g₂ = (0.7 + 0.4i)n, the n′-coordinate starting with (−0.3 + 0.8i)τ⁴
-  (k′ = 4), v = (0.6, 1) ∉ ℝn, w = n, at all four zeros.
-* *Case (b) with v = n* for the same branch, at four zeros of Im(c′e^{4iθ}).
-* *A cusp:* m = 2, k = 3, k′ = 5, case (d).
-* In all 52 runs t_ρ > 0, t_ρ·ρ^{k_v−m} converges (so t_ρ grows like ρ^{m−k_v}), θ_ρ − θ_* = O(ρ),
-  and the residual is at most 10⁻⁵². With the other sign of r_p (the control), t_ρ < 0: the arc
-  then meets the line of the edge on the wrong side, as the sign rule of step 3 predicts.
+Steps 4–5 of Proposition HQ₂, at 80 digits, for branches ζ(τ) = e₁ + τ^m e₂ + γ(τ) with
+γ = γ_v v + γ_w w. For an edge u + ℝ₊r and a zero θ_j, the half-branch h_j of {A_w = 0} is found
+by bisection for ρ = 10⁻¹, …, 10⁻⁴, then the zero of G next to it, then t_ρ, and
+L_τ(u + t_ρr) = v is checked. Each line reports the sign of A_v/Im τ^m on h_j and t_ρρ^{e−m},
+with e the order of A_v on h_j.
+* *(d):* m = 1, g₂ = (1 + 0.3i, −0.4 + 0.9i), v = (0.6, 1), w = (1, −0.3), at all four zeros,
+  with the sign of r_p chosen as in step 6.
+* *(e):* m = 1, g₂ = (0.7 + 0.4i)n and n′-coordinate (−0.3 + 0.8i)τ⁴ + …, v = (0.6, 1), w = n,
+  at all four zeros; and (c) at v = n for the same branch.
+* *(e) at a cusp:* m = 2, k = 3, k′ = 5.
+* *(f):* γ_w = z := (0.7 + 0.4i)τ² + (0.1 + 0.2i)τ³ and γ_v = 1.3z² − 0.6z³, so γ lies on the
+  complexified real curve κ = {sw + (1.3s² − 0.6s³)v}; at all four zeros and for both signs of
+  r_ξ.
+* *(b) for edges parallel to ξ* (r_p = 0), in case (d), on the two arcs tangent to the zeros of
+  Im(be^{iθ}).
+* In every run the sign of A_v/Im τ^m on h_j is the predicted one, t_ρ has that sign, and
+  t_ρρ^{e−m} converges, so |t_ρ| grows like ρ^{m−e}. Where the sign is −, the zero of G gives
+  t_ρ < 0, so this arc gives no contact with that edge, as (b) says. In (f) the sign is −sign r_ξ
+  at every arc, since f₂ = 1.3 > 0 and l = 2. The residuals are at most 10⁻⁶⁷.
