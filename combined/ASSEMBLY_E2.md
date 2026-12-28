@@ -379,7 +379,8 @@ only if every component of C is bad. A component is bad only through one of thes
    cone meets T_ℝ; in the first case Lemma E₂π gives them unless the branch projected from the
    ray is real or the star there is flat.
    * ~~(u-dom) failing~~ (*since then* Proposition UD, `PRODUCTS_SURFACE.md` §4a, except at
-     corners with ζ ∉ ℝ), constant boundary data, or degenerate BC₂ data (existence). Failure of
+     corners with ζ ∉ ℝ, and there Proposition UD_c, which also drops (CC)), constant boundary
+     data, or degenerate BC₂ data (existence). Failure of
      (ν) alone is Theorem LS₂⁺. ~~(ν⁺) failing~~: *since then* Lemma NC (`PRODUCTS_SURFACE.md` §4a)
      shows that for free X it fails at no point of an open set of real points of a real-type
      component, and for n = 4 at no point off a few special directions. Constant boundary

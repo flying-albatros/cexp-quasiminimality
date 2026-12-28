@@ -4320,8 +4320,45 @@ remainder O(K^{−j₀−1}(log K)^C).
 * **With Lemma NC**, the conditions (ν), (ν⁺) and (u-dom) leave the existence residue for free
   X at generic real points of real-type components, and for n = 4 off the special directions.
   Left: corners with ζ ∉ ℝ without (u-dom). There the exponents m₁ − ζm₂ are complex, and the
-  dominant balance is a tropical problem in the complex log u₁.
+  dominant balance is a tropical problem in the complex log u₁. *Since then:* Proposition UD_c
+  below.
 * No numerical check was made for Proposition UD.
+
+> **Proposition UD_c (a corner with ζ ∉ ℝ, at every order) [P].** In the setting of Theorem LS₂c
+> suppose ζ ∉ ℝ and λ′ ≠ 0, and that the reduced row R = Σ c_{m,j}(L)u₁^{m₁+tm₂}K^{−j} of
+> Proposition UD (t = −ζ) has c_{0,j} ≢ 0 for some j ≥ 1, as Lemma NC gives for free X at generic
+> points. Then X × W has infinitely many exponential points near P_c. Neither (CC) nor (ν) nor
+> (u-dom) is needed.
+
+*Proof.* Steps 1–3 of Theorem LS₂c write R as a function of L₁ = log u₁ alone, with
+u₂ = e^{ℓ₂(L₁)} and ℓ₂(L₁) = −ζL₁ + O(1), valid while Re L₁ and Re ℓ₂(L₁) are ≪ 0 and
+|L₁| = O(log K). The term (m, j) is c_{m,j}e^{E_mL₁ + O(1)}K^{−j} with E_m := m₁ + tm₂; the κ̂-term
+is (m, j) = ((k, k′), 0), with E_* := Λ = k + tk′.
+1. **The tropical picture.** Put L₁ = (log K)ω. The term (m, j) has size K^{V_{m,j}(ω) + o(1)},
+   V_{m,j}(ω) := Re(E_mω) − j, up to powers of log K from the coefficients. The corner chart is
+   the open sector S := {Re ω < 0, Re(tω) < 0}, which is not empty since t ∉ ℝ. On S every
+   Re(E_mω) is ≤ 0, so the other terms with j = 0 (m ≥ (k, k′), m ≠ (k, k′)) lie below the
+   κ̂-term, and the κ̂-term is the largest near the apex, where V_κ → 0 and V_{m,j} ≤ −j ≤ −1.
+   Along each ray of S, V_κ → −∞ while V_{0,j} = −j stays. So the boundary of the region of S where
+   the κ̂-term is largest crosses every ray of S. On a compact part of S only finitely many terms
+   compete, and two distinct terms tie along a line (E_m determines m, since t ∉ ℝ). So this
+   boundary has a point ω* where the κ̂-term ties with exactly one term (m, j), j ≥ 1, and all
+   others are smaller by K^{−2δ}.
+2. **Two-term zeros.** κ̂e^{ΛL₁ + B′} + c_{m,j}e^{E_mL₁ + B_m}K^{−j} = 0 has the simple roots
+   L₁ = [log(−c_{m,j}e^{B_m − B′}/κ̂) − j log K + 2πin]/(Λ − E_m), n ∈ ℤ. Divided by log K they lie
+   on the tie line through ω*, spaced 2π/(|Λ − E_m| log K). So for large K one of them, L₁⁰, has
+   L₁⁰/log K within O(1/log K) of ω*. (The coefficient is taken at L₁⁰, a fixed-point problem
+   that converges, as in step 4 of Theorem LS₂c.)
+3. **Rouché.** On a circle |L₁ − L₁⁰| = r, the two-term sum is at least c_r|κ̂e^{ΛL₁⁰}|, and the
+   other terms and the o(1) corrections are smaller by K^{−δ} or by a power of log K (a second
+   polygon in those powers, as in Proposition UD, when ties are decided there). So R has a zero
+   L₁ near L₁⁰, and L₂ = ℓ₂(L₁) gives an exponential point. Distinct K give distinct points. ∎
+
+* With the term ν_{j₀}K^{−j₀} alone this is Theorem LS₂c, and the zeros fill the whole tie line
+  Re(Λω) = −j₀; (CC) only asked that the zero with n = 0 lie in S. For ζ ∉ ℝ some zero always
+  lies in S, so (CC) can be dropped there. For real ζ < 0 it holds anyway (case (γ)), and for real
+  ζ > 0 the sector S is empty.
+* `num/udc_check.py` (§5) checks steps 1–3 on a toy row where (CC) and (u-dom) both fail.
 * ~~**(ν⁺) failing** means that the coincidence holds to all orders in 1/K along the chart family.
   This is a structural degeneracy of the data, not analysed.~~ *Since then:* Lemma NC below. For
   free X it cannot happen on an open set of real points of a real-type component, and for n = 4
@@ -5464,6 +5501,14 @@ step and δ moves by ω̄ per step.
   lightlike v; the dividing cubic inside its oval and on it.
 * **R(ζ).** At sampled contacts the unit gradient of g stays 0.32–0.71 (median) away from the
   complex multiples of real vectors, so R(ζ) = ℝe₄* there, as Lemma W₈ needs.
+
+**Proposition UD_c (`num/udc_check.py`, output `num/udc_check.out`).**
+* **Setting.** The toy reduced row R(L) = e^{ΛL} + 0.8e^{L}K^{−1} + 1.3K^{−2}, t = −2 + i,
+  (k, k′) = (2, 1), so Λ = i: Re(1/Λ) = 0 and (CC) fails, and ν₁ = 0 with a u-term at K^{−1}, so
+  (u-dom) fails. The sector is S = {Re ω < 0, Re(tω) < 0}, ω = L/log K.
+* **Result.** On three rays of S the κ̂-term is overtaken by the u-term at points ω*. For
+  K = 10⁵, 10⁷, 10⁹, 10¹¹, Newton from the nearest two-term root converges to a zero of R
+  (|R| ≤ 10⁻²⁹ relative to the κ̂-term) with ω in S, within 0.14 of ω*.
 
 **Lemma PL (`num/pl_check.py`, output `num/pl_check.out`).**
 * **Setting.** W′ = {(u, 1 − u, u² + u + 3)} ⊆ (ℂ^×)³, mpmath at 40 digits.

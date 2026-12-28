@@ -1,0 +1,16 @@
+ray (-0.3162 + 0.9487j): w* = (-0.5 + 1.5j), kappa ties with the u-term
+  K=1e5: |R|/|kappa-term| = 2.39e-30, w = (-0.44522 + 1.4647j), |w - w*| = 0.0652, in S: True, |L - L0| = 0.00193
+  K=1e7: |R|/|kappa-term| = 4.15e-30, w = (-0.56515 + 1.5789j), |w - w*| = 0.102, in S: True, |L - L0| = 0.00104
+  K=1e9: |R|/|kappa-term| = 2.69e-30, w = (-0.48 + 1.4908j), |w - w*| = 0.022, in S: True, |L - L0| = 2.4e-5
+  K=1e11: |R|/|kappa-term| = 7.51e-30, w = (-0.54989 + 1.5587j), |w - w*| = 0.077, in S: True, |L - L0| = 1.29e-5
+ray (-0.1961 + 0.9806j): w* = (-0.25 + 1.25j), kappa ties with the u-term
+  K=1e5: |R|/|kappa-term| = 1.0e-30, w = (-0.1725 + 1.1919j), |w - w*| = 0.0969, in S: True, |L - L0| = 8.37e-5
+  K=1e7: |R|/|kappa-term| = 1.52e-30, w = (-0.17527 + 1.1891j), |w - w*| = 0.0964, in S: True, |L - L0| = 1.94e-6
+  K=1e9: |R|/|kappa-term| = 1.41e-30, w = (-0.1768 + 1.1876j), |w - w*| = 0.0962, in S: True, |L - L0| = 4.48e-8
+  K=1e11: |R|/|kappa-term| = 5.66e-30, w = (-0.30182 + 1.3106j), |w - w*| = 0.0798, in S: True, |L - L0| = 2.4e-8
+ray (-0.3714 + 0.9285j): w* = (-0.66667 + 1.6667j), kappa ties with the u-term
+  K=1e5: |R|/|kappa-term| = 1.67e-30, w = (-0.72201 + 1.739j), |w - w*| = 0.0911, in S: True, |L - L0| = 0.0462
+  K=1e7: |R|/|kappa-term| = 4.15e-30, w = (-0.56515 + 1.5789j), |w - w*| = 0.134, in S: True, |L - L0| = 0.00104
+  K=1e9: |R|/|kappa-term| = 5.93e-30, w = (-0.63159 + 1.6424j), |w - w*| = 0.0427, in S: True, |L - L0| = 0.000556
+  K=1e11: |R|/|kappa-term| = 6.1e-30, w = (-0.67391 + 1.6827j), |w - w*| = 0.0176, in S: True, |L - L0| = 0.000297
+zeros in the corner sector for every K, although (CC) and (u-dom) fail

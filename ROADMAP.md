@@ -1122,7 +1122,9 @@ them.*
         CYL applies; or C′ real, dividing and hyperbolic with
         respect to all of them, in a rational hyperplane by Corollary RT, the blind
         spot (B) of Theorem P for curves one dimension up (the light cone with timelike relevant
-        rays), where the real-type rows with s = 1 are what is left; or C′ a rational plane (D2).
+        rays), where the real-type rows with s = 1 are what is left (after Propositions UD and
+        UD_c, only the chains of coincidence cosets with Θ constant of Lemmas HD and DD); or C′
+        a rational plane (D2).
         For X not free, also the rational hyperplanes where (ν_W) fails (Theorem LS_W).
      2. *Non-real components failing (S), in no real hyperplane* (Theorem H covers (S)). A bad
         one has, by Corollary H₂ and Lemma LIN, only real tangent planes T at the branches of
