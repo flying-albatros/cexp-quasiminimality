@@ -1141,8 +1141,10 @@ them.*
         in no rational hyperplane is good. At generic real points s = 0, so Corollary GG needs
         only (E); where (E) fails on an arc, Lemma D2 gives r = 1 (r = 2 would make it a
         rational plane) and Lemma CYL applies. So the real components left are those in a
-        rational hyperplane (item 1). A Gallinaro-free proof outside Corollaries H₃, H₄ is
-        still open.
+        rational hyperplane. There, if C′ is not a plane, s = 1 at generic real points and the
+        s = 1 rows apply without Gallinaro (Corollary RT as extended), so only real planes in a
+        rational hyperplane are left (item 1). A Gallinaro-free proof off rational hyperplanes,
+        outside Corollaries H₃, H₄, is still open.
      4. *(M):* weight 0 and the curvilinear items.
      5. *D2:* the degenerate cases of Proposition D2₀⁺, non-affine c̃ without a root, vertical
         boundary curves, hyperplane fibres in case B.
