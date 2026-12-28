@@ -526,7 +526,8 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   branches of multiplicity m ≥ 2 (Lemmas E₂κ, E₂κ⁺, E₂π, E₂π′, Corollary W₈′). *Since then
   (Corollary RT):* with Gallinaro's theorem, every real component with a real arc in no
   rational hyperplane is good: s = 0 at generic real points, so Corollary GG needs only (E), and
-  where (E) fails on an arc Lemma D2 gives r = 1 and Lemma CYL applies.
+  where (E) fails on an arc Lemma D2 gives r = 1 and Lemma CYL applies. *Since then (Corollary
+  RP, Lemma TC):* without Gallinaro, so is every irrational real plane in a rational hyperplane.
 * **What a bad component still satisfies.** Steps 1–3 of Theorem H apply to every bad component
   outside a real hyperplane, and step 4 to the fibres it contains. So, for C′ not real, the
   boundary loops at the components of Ẑ_ℝ that fail (S) carry all of the linking of Lemma H:
@@ -534,12 +535,12 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   the same holds on each half, with δ₁ replaced by the winding number of that half.
 
 So for n = 4 a generically reduced component is bad only through closed conditions:
-* a real plane in a rational hyperplane: a rational plane (D2, item 7, s = 2) or an irrational
-  plane in one rational hyperplane along whose end q·y tends to a constant (s = 1 at every point,
-  the rigid case; the remark after Corollary RT). Every other real
-  component with a real arc is good by the real-type rows (Corollary RT; Gallinaro only off
-  rational hyperplanes), one without is good by Corollary H₃, and a non-real plane through v₀
-  with every relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL);
+* a rational real plane (D2, item 7, s = 2). Every other real component with a real arc is good
+  by the real-type rows (Corollary RT; Gallinaro only off rational hyperplanes), the irrational
+  planes in a rational hyperplane by Corollary RP (at a coincidence fibre made of T_{v₀}-cosets,
+  v₀ in the plane, Lemma TC finds a coincidence curve over ±v₀ in case (α) of Theorem LS₂), one
+  without a real arc is good by Corollary H₃, and a non-real plane through v₀ with every relevant
+  direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone,
   with a degenerate point where (S) fails (Corollary H₅), and, with Gallinaro, s ≥ 1 at every
@@ -552,7 +553,8 @@ an arc; where (E) holds, Corollary GG applies; where it fails on an arc, Lemma D
 since r = 2 would make C′ a rational plane, and Lemma CYL applies. In a rational hyperplane and
 not a plane, s = 1 at generic real points, and the s = 1 real-type rows apply without
 Gallinaro: constant data on an arc would make C′ a plane (Lemma HD(d) and its interior form).
-So among real components only planes in a rational hyperplane are left.
+So among real components only planes in a rational hyperplane are left, and by Corollary RP
+(no Gallinaro) only the rational ones.
 
 > **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X free, W free, and C
 > generically reduced. Then the components of C are not all D2 components with r = 2. So if (E)

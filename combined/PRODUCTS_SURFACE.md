@@ -115,6 +115,11 @@
       good, for free X, unless every relevant direction of Trop(W) ∩ H is of that kind. In
       particular **type (N) is closed for free X**, and so are real non-dividing components.
       `num/rh_check.py`.
+    * *Since then:* **Corollaries RT and RP, Lemma TC [P]** (§2i): a real component with a real
+      arc is good unless it is a rational plane, with Gallinaro's theorem only when it lies in no
+      rational hyperplane. For an irrational plane in a rational hyperplane, a coincidence fibre
+      made of cosets of T_{v₀}, v₀ ∈ Q, ends on a coincidence curve over ±v₀ in case (α) of
+      Theorem LS₂ (Lemma TC). `num/tc_check.py`.
   * Proposition RS: when X × W is rotund. Unlike for curves, rotundity is not automatic.
   * Theorem PS₀ [P, by citation]: an inventory of what the existing charts give for surfaces.
   * Lemma B [P]: an omitted rank-one coincidence value is the value of the character on a whole
@@ -3441,7 +3446,8 @@ maximal cones cross H, and over the cones inside H.
   * C′ real and dividing, exceptional for every relevant direction (hyperbolic with respect to
     those off ℙ(C′)): the blind spot (B) of Theorem P of `KRONECKER.md`, one dimension up. The
     light cone with timelike relevant rays is an example. No non-real contact lies over those
-    directions. *Since then:* the real-type rows settle it unless C′ is a plane (Corollary RT);
+    directions. *Since then:* the real-type rows settle it unless C′ is a plane (Corollary RT),
+    and Corollary RP settles the irrational planes;
   * C′ a real plane, which Lemma RH excludes: its real locus is an odd branch, as in Corollary H₄.
 * The exception (ii) of §2h, and the example of Theorem LS_W, have maximal cones inside H; there
   the contacts on e₁ form an arc, as Lemma RH says they must.
@@ -3716,7 +3722,7 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
   with Corollary H′ settles it for free X without Gallinaro. So among real components only planes
   in a rational hyperplane are left: rational planes (D2, item 7 of `ASSEMBLY_E2.md` §3, s = 2)
   and irrational planes in one rational hyperplane (s = 1 at every point, the rigid case of
-  §4b).
+  §4b). *Since then:* Corollary RP below settles the irrational ones.
 * Corollaries H₃ and H₄ remain the Gallinaro-free cases off rational hyperplanes.
 * **Irrational planes with s = 1.** Let C′ = Q_ℂ with Q irrational and Q ⊆ q^⊥ for one rational
   q. Then R(ξ) = Q^⊥ for every ξ ∈ Q, and the coincidence value w*(ξ) = e^{−c′(ξ)} moves with ξ
@@ -3728,7 +3734,104 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
   T_v-invariant and Lemma CYL applies. (E) failing is Lemma EF with r = 1. So such a plane is left
   only when c′ is constant on it: q·y tends to a constant along the end of X over C′, and then
   either every submersive component of χ⁻¹(w*) is a coset of a T_v with v ∈ Q, or w* is omitted
-  and the coincidence curves form the Θ-constant configurations of Lemma HD.
+  and the coincidence curves form the Θ-constant configurations of Lemma HD. *Since then
+  (Corollary RP below):* such planes are good. Since L₂′ is real here, an omitted w* is always
+  in case (γ), where Theorem GC applies and Θ plays no role. And the coset fibres end on a
+  coincidence curve in case (α) (Lemma TC).
+
+> **Lemma TC (fibres of cosets end on coincidence curves) [P].** Let W ⊆ (ℂ^×)ⁿ be an irreducible
+> surface, v₀ ∈ ℤⁿ primitive, χ = s^q a character with q·v₀ = 0 that is not constant on W, and
+> w* ∈ ℂ^×. Suppose that W is not invariant under T_{v₀}, and that χ⁻¹(w*) ∩ W is a non-empty
+> finite union of cosets F₁, …, F_m of T_{v₀}. Let π: (ℂ^×)ⁿ → O := (ℂ^×)ⁿ/T_{v₀} and
+> P_j := π(F_j). Then, for ρ = ℝ₊v₀ or ρ = −ℝ₊v₀, the closure W̄ of W in a toric variety whose
+> fan contains ρ meets the orbit O_ρ ≅ O in a curve D through P₁ with χ ≡ w* on D. So D is a
+> coincidence curve over a ray in q^⊥, in the sense of Lemma B, though w* is attained on W.
+
+*Proof.*
+1. **The quotient.** S := the closure of π(W) has dimension 2: otherwise W, an irreducible surface
+   inside the irreducible surface π⁻¹(S), would equal it, and be T_{v₀}-invariant. As q·v₀ = 0,
+   χ = χ̄∘π for a character χ̄ of O, and χ̄ is not constant on S.
+2. **W is empty over the level curve.** Γ := S ∩ {χ̄ = w*} is a curve through P₁, since a
+   non-constant function on an irreducible surface has level sets of pure dimension 1. For
+   s ∈ Γ ∖ {P₁, …, P_m}, the points of π⁻¹(s) ∩ W lie in χ⁻¹(w*) ∩ W = ⋃_j π⁻¹(P_j), so there
+   are none.
+3. **Γ lies at infinity along ±v₀.** Split (ℂ^×)ⁿ = T_{v₀} × O, as v₀ is primitive, and use the
+   toric variety ℙ¹ × O of the fan {0, ρ, −ρ}, whose two boundary orbits are copies of O. Let
+   s ∈ Γ ∖ {P_j}. As s ∈ S, there are w_k = (t_k, s_k) ∈ W with s_k → s. No subsequence of the
+   t_k converges in ℂ^×, since W is closed in (ℂ^×)ⁿ and π⁻¹(s) ∩ W = ∅. So t_k → 0 or ∞ along a
+   subsequence, and s lies in W̄ ∩ O_ρ or in W̄ ∩ O_{−ρ}. Over the affine chart U_{±ρ} the
+   closure of W is the same in every toric variety whose fan contains ±ρ.
+4. **One curve.** Let Γ₀ be a component of Γ through P₁. By step 3, Γ₀ minus a finite set lies
+   in the union of the closed sets W̄ ∩ O_ρ and W̄ ∩ O_{−ρ}, each of dimension at most 1 as W̄ is
+   a surface. Γ₀ is an irreducible curve, so it lies in one of them and is a component D of it.
+   χ ≡ w* on D, and P₁ ∈ D. ∎
+
+* Every component of Γ through some P_j is such a curve, over +ρ or −ρ.
+* If W is schön, take the fan to refine a tropical fan of W, with ρ as a ray (subdivide the
+  2-dimensional cone containing ρ if necessary). Then D is a boundary curve of the tropical
+  compactification, smooth at generic points, with the local form s = u^{v₀}h(u, γ) of Lemma B.
+  If ρ is not a ray of the original fan, D is a coset of the 1-dimensional subtorus
+  T_{span σ}/T_{v₀} of O_ρ, for the 2-dimensional cone σ containing ρ.
+* *Example.* W = {w₂ = b + (w₄ − w*)(1 + w₁^{−1}), w₃ = c + (w₄ − w*)}, χ = w₄, v₀ = e₁. Then
+  χ⁻¹(w*) ∩ W is the coset {(t, b, c, w*)}. Over −e₁ (w₁ → 0 with (w₄ − w*)/w₁ → τ) the
+  boundary curve is D = {(b + τ, c, w*)}, a coincidence curve. Over +e₁ it is
+  {(b + σ, c + σ, w* + σ)}, on which χ is not constant. `num/tc_check.py` (§5) checks both.
+
+> **Corollary RP (irrational real planes) [P].** Let n = 4, and let X and W be as in Corollary RT.
+> Let C′ = Q_ℂ be a component of C along which C is generically reduced, with Q ⊆ ℝ⁴ a real plane
+> that is not rational and lies in a rational hyperplane. Then X × W has infinitely many
+> exponential points, by Lemma CYL, Corollary GG with Remark GG₁, Proposition LSᵢ, or Theorem
+> LS₂(α) or LS₂c (through Theorem GC). No Gallinaro theorem is used.
+
+*Proof.*
+1. **The rows.** Q lies in exactly one rational hyperplane q^⊥, since two would make Q rational.
+   So at every real point ξ ∈ Q, R(ξ) = Q^⊥ and s = 1. The rows q and L₂′, with L₂′ real and
+   q, L₂′ spanning Q^⊥ ⊗ ℂ, do not depend on ξ. As L₂′ is real, G lies in a real line, so an
+   omitted w* is in case (γ). It is dense in that line, since a discrete G would put a second
+   rational vector in the row space.
+   * If (E) fails on an arc, Lemma D2 gives r = 1 (r = 2 would make Q rational), and Lemma CYL
+     applies (step 2 of Corollary RT). So let (E) hold on a subarc. By Lemma NC(c), (ν⁺) holds at
+     its generic points, as X is free.
+2. **h_F constant needs a rational line in Q.** Let F be a component of χ⁻¹(w*) with h_F
+   constant. Then F is a coset of a 1-dimensional T_v (the remark after Proposition LSᵢ), and
+   q·v = L₂′·v = 0. So v ∈ Q_ℂ ∩ ℚ⁴ = Q ∩ ℚ⁴. As Q is not rational, Q ∩ ℚ⁴ is 0 or a line ℚv₀,
+   and then F is a T_{v₀}-coset.
+3. **w* moves.** If c′ is not constant on C′, it is not constant on any subarc. Then for generic
+   ξ, w*(ξ) is attained and is not a critical value of χ|_W (finitely many values are omitted or
+   critical). So χ is a submersion along χ⁻¹(w*(ξ)), and Remark GG₁ applies at a component F
+   unless h_F is constant, that is, unless F is a T_{v₀}-coset (step 2). If W is not
+   T_{v₀}-invariant it contains only finitely many T_{v₀}-cosets: their union is the closed set
+   ⋂_t t·W, a proper T_{v₀}-invariant subset of dimension at most 1. So for generic ξ no
+   component is a coset, or W is T_{v₀}-invariant and Lemma CYL applies.
+4. **w* fixed and omitted.** This is case (γ). Theorem GC gives a coincidence curve with
+   L₂′·v_D = 0, where Theorem LS₂(α) applies, with h_D non-constant by Lemma HD(c), or a corner
+   with the sign condition, where Theorem LS₂c applies; (ν⁺) replaces (ν) through Theorem LS₂⁺
+   and Propositions UD and UD_c.
+5. **w* fixed and attained.** If some component F of χ⁻¹(w*) ∩ W has h_F non-constant, Remark
+   GG₁ applies if χ is a submersion somewhere on F, and Proposition LSᵢ (with Theorem LS₂⁺)
+   otherwise. If not, every component is a T_{v₀}-coset, by step 2. If W is T_{v₀}-invariant,
+   Lemma CYL applies. Otherwise Lemma TC gives a coincidence curve D over ρ = ±ℝ₊v₀.
+   * L₂′·v₀ = 0, as v₀ ∈ Q. So D is in case (α) of Theorem LS₂.
+   * The proof of Theorem LS₂(α) uses the omission of w* only to find D and to have κ ≠ 0 on D°.
+     Here κ has finitely many zeros on D°, the points where another branch of {χ = w*} meets D,
+     such as the end points P_j. The Kronecker point γ₀ can be taken off them, since the
+     Kronecker points form a level curve of Re h_D (last bullet).
+   * h_D is not constant. If ρ is a ray of the tropical fan, this is Lemma HD(c) (W schön,
+     n = 4). Otherwise D is a coset of T_{v₁}/T_{v₀}, for the cone σ = cone(v₀, v₁) containing ρ,
+     and h_D = (L₂′·v₁) log γ + const. Here q·v₁ = 0, as χ ≡ w* on D, so L₂′·v₁ = 0 would put
+     span σ in Q ∩ ℚ⁴, which is a line.
+   * The Kronecker condition of Theorem LS₂(α) asks for γ₀ with Re(h_D(γ₀) + c″) = 0, as G is
+     dense in its line. Re h_D tends to +∞ and to −∞ at corners of D (the remark after Theorem
+     GC), so every level set is non-empty. ∎
+
+* So the only real components left for existence at n = 4 are the rational planes (s = 2,
+  Lemma D2 and item 7 of `ASSEMBLY_E2.md` §3). Every real component with a real arc that is not
+  a rational plane is good; Gallinaro's theorem enters only off rational hyperplanes (s = 0).
+* In the rigid case of step 5, h_F is constant on every coset, and the chart of Corollary GG at
+  F degenerates: there is no derivative of h_F to solve with. The points come instead from the
+  log scale at the end of F: |u| ≍ K^{−1/k} on D. In the example after Lemma TC, with
+  X = {(y₄ − c₀)ℓ₁ = 1, (y₂ − √2 y₃ − c₂)ℓ₂ = 1}, both next-order constants are constant on
+  Q_ℂ, and `num/tc_check.py` finds the points with |u|K ∈ [0.03, 0.35] for K up to 10⁸.
 
 * *Correction.* The first version of this section stated Lemma H and Theorem H for real
   components too, with a Corollary H₁ allowing one odd real branch. Both used the relation of
@@ -3764,8 +3867,8 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
     theorem is used.
 * **What is left** (for existence, at generically reduced components, n = 4):
   * the real hyperplane case, for free X, with every relevant direction exceptional (Corollary
-    H′): C′ real and hyperbolic with respect to every relevant direction, which by Corollary RT
-    leaves only planes in a rational hyperplane. A non-real plane through a real v₀ with every
+    H′): C′ real and hyperbolic with respect to every relevant direction, which by Corollaries
+    RT and RP leaves only rational planes. A non-real plane through a real v₀ with every
     relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL), and Lemma CYL then
     gives the points;
   * (S) failing at a non-real component in no real hyperplane, with every branch at every real
@@ -5578,6 +5681,19 @@ step and δ moves by ω̄ per step.
   0.045 from the rays.
 * **An excluded edge**, along −h: winding number 1, the loop passing within 3·10⁻⁴ of it at
   ε = 10⁻³. So the hypothesis on span(p, h) is needed.
+
+**Lemma TC and Corollary RP (`num/tc_check.py`, output `num/tc_check.out`).**
+* **Setting.** The example after Lemma TC, with w* = e^{c₀}, c₀ = 0.3 + 0.2i, b = 1.5 + 0.5i,
+  c = 0.7 − 0.4i, and X = {(y₄ − c₀)ℓ₁(y) = 1, (y₂ − √2 y₃ − c₂)ℓ₂(y) = 1}, c₂ = 0.4 + 0.1i,
+  for two fixed complex linear forms ℓ₁, ℓ₂. Q = span(e₁, √2e₂ + e₃), q = e₄, and
+  Re(h_F − c₂) = 0.36 ≠ 0 on the coset F, so the chart at F has no points. mpmath, 80 digits.
+* **Boundary curves.** Over −e₁ the limits of (w₂, w₃, w₄) are (b + τ, c, w*): χ = w* there.
+  Over +e₁ they are (b + σ, c + σ, w* + σ): χ is not constant.
+* **Points at D.** In the chart (u, τ) ↦ (u, b + τ + τu, c + τu, w* + τu), with
+  k = (k₁, round(√2K), K, 0) for k₁ = 0.37K and −0.61K, K = 10³, …, 10⁶, 10⁸, Newton from the
+  leading-order root (|b + τ| = e^{Re c₂}|c|^{√2}, u = w*/(τℓ₁(y))) converges. Residuals of X
+  are ≤ 10⁻⁶³, e^y lies on W to 10⁻⁷², |τ − τ₀| ≤ 4.2·10⁻⁴, and |u|K ∈ [0.036, 0.34]: the
+  log scale log|u| = −log K + O(1) of Theorem LS₂(α) with k = 1.
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).
