@@ -3717,6 +3717,17 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
   and irrational planes in one rational hyperplane (s = 1 at every point, the rigid case of
   §4b).
 * Corollaries H₃ and H₄ remain the Gallinaro-free cases off rational hyperplanes.
+* **Irrational planes with s = 1.** Let C′ = Q_ℂ with Q irrational and Q ⊆ q^⊥ for one rational
+  q. Then R(ξ) = Q^⊥ for every ξ ∈ Q, and the coincidence value w*(ξ) = e^{−c′(ξ)} moves with ξ
+  unless c′ is constant on C′. If it moves, it is attained and outside the finite exceptional
+  set B for generic ξ, and Corollary GG with Remark GG₁ (no Gallinaro) applies at a component F of
+  χ⁻¹(w*(ξ)) on which χ is a submersion, unless h_F is constant there. h_F constant makes F a coset
+  of a 1-dimensional T_v (Proposition LSᵢ), and by countability one v serves for an arc of ξ; the
+  fibres over that arc of values then fill a Zariski-dense subset of W with T_v-cosets, so W is
+  T_v-invariant and Lemma CYL applies. (E) failing is Lemma EF with r = 1. So such a plane is left
+  only when c′ is constant on it: q·y tends to a constant along the end of X over C′, and then
+  either every submersive component of χ⁻¹(w*) is a coset of a T_v with v ∈ Q, or w* is omitted
+  and the coincidence curves form the Θ-constant configurations of Lemma HD.
 
 * *Correction.* The first version of this section stated Lemma H and Theorem H for real
   components too, with a Corollary H₁ allowing one odd real branch. Both used the relation of

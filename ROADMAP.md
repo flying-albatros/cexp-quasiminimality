@@ -1122,8 +1122,8 @@ them.*
         CYL applies; or C′ real, dividing and hyperbolic with respect to all of them, the blind
         spot (B) of Theorem P for curves one dimension up (the light cone with timelike relevant
         rays). By Corollary RT the real-type rows settle the latter unless C′ is a plane in a
-        rational hyperplane: a rational plane (D2) or an irrational one with s = 1 (the rigid
-        case of `PRODUCTS_SURFACE.md` §4b).
+        rational hyperplane: a rational plane (D2) or an irrational one with s = 1, which is
+        left only when q·y tends to a constant along its end (the remark after Corollary RT).
         For X not free, also the rational hyperplanes where (ν_W) fails (Theorem LS_W).
      2. *Non-real components failing (S), in no real hyperplane* (Theorem H covers (S)). A bad
         one has, by Corollary H₂ and Lemma LIN, only real tangent planes T at the branches of
@@ -1217,7 +1217,8 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
   and only two kinds of component are left, both closed conditions (step 1 above, "Left for
   n = 4"):
   * real planes in a rational hyperplane: rational planes (D2) and irrational planes with s = 1
-    (Corollary RT settles every other real component with a real arc);
+    along whose end q·y tends to a constant (Corollary RT settles every other real component
+    with a real arc);
   * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), whose
     real points have only real tangent planes, each met by the span of every maximal cone,
     and with a point where (S) fails whose second-order data are degenerate or which has a
