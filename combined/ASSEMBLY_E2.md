@@ -35,9 +35,11 @@ an explicit residue.
   * real-type data at the end of the tangent-cone iteration;
   * degenerate contacts in the real-part regime, and contact directions forced onto a
     lower-dimensional cone of a log resolution (all that is left of non-schön W, by Lemma NS).
-    *Since then, for n = 4:* by Theorem H and its corollaries only components in a real
-    hyperplane, non-real components with a real point ξ having ±ξ ∈ Trop(W), and dividing real
-    components outside Corollary H₄ (§3a).
+    *Since then, for n = 4:* by Theorem H and its corollaries only, for free X, non-real planes
+    and dividing real components in a real hyperplane, hyperbolic with respect to every relevant
+    direction (Lemma RH, Corollary H′), non-real components in no real hyperplane with a real
+    point ξ having ±ξ ∈ Trop(W), and dividing real components in no real hyperplane outside
+    Corollary H₄ (§3a). Components without real points are good for free X.
 * **Theorem M2_V [P] (§4), non-products.** The same form, with Definition G₂V: the charts of
   `SURFACE_FIBRES.md` by component type, and a residue (§4.2).
   * The non-product rows add cell charts at transverse K-adic crossings, which need no Kronecker,
@@ -351,7 +353,8 @@ only if every component of C is bad. A component is bad only through one of thes
    unnecessary for existence, for n = 4. The contacts at non-real points must carry a 1-cycle
    in the circle bundle of C′ (Lemma H), so a component without real points is bad only in the
    real hyperplane case, and so is a non-real component satisfying (S) or a non-dividing real
-   component (Corollary H₃).
+   component (Corollary H₃). *Since then:* in a real hyperplane the contacts over a ray form an
+   arc (Lemma RH), so these components are good for free X (Corollary H′).
 2. **(S), (S′)** degenerate sign or invertibility data: L′V_σ singular at every admissible cone,
    or r vanishing on a ray at every real point. For R′ = 0 the first can happen only if a ray of
    Trop(W) lies in ker L′ (Lemma EI, `PRODUCTS_SURFACE.md` §2a). On a real-type component that
@@ -441,7 +444,7 @@ over a curve in ℙ³. Several items of §3 shrink.
 
 | Item of §3 | For n = 4 |
 |---|---|
-| 1. degenerate contacts (type N) | ray contacts are pushed into maximal cones (Lemma W₄); left: Trop(W) meeting Re(C′) only on rays, at degenerate fold points (κ = 0, a star tangent to the fold, or a real tangent plane), and C′ in a hyperplane containing span_ℂ σ or rulings of C′ inside span_ℂ σ (Corollary W₄′). *Since then:* only blocked cones, or contacts on finitely many rays that are all singular, of corank one with κ = 0 and no cubic term, or with a real tangent plane and a real second fundamental form, one of them not removable (Corollary W₆′: folds in any position, cusps and generic real tangent planes push contacts into a neighbouring cone, Lemma W₆). Blocked cones are rulings inside span_ℂ σ, or C′ in a real hyperplane H with every maximal cone of Trop(W) on one side of H_ℝ (Lemma W₇: Re(C′) = H_ℝ, and cones crossing H_ℝ give isolated contacts). *Since then (Lemma W₈):* corank-one ray contacts are wall contacts (Corollary FK1, no Gallinaro), bad only if the star of the ray lies in R(ζ)^⊥ or R(ζ) is rational with an omitted value; rulings then reduce to their contacts on rays with a neighbour off the ruling's plane; and the real hyperplane case is bad only if H_ℝ is rational, with omitted values at every ray of H_ℝ with neighbours on both sides. *Since then (Theorem LS_W):* an omitted value is not an obstruction under the next-order condition (ν_W). *Since then (Theorem H, Lemma H):* the contacts at non-real points must carry a 1-cycle in the circle bundle, so the degenerate ray contacts and the non-removable touching are no obstruction; only the real hyperplane case is left, and it is good unless the hyperplane contains a maximal cone of Trop(W) and, for free X, no ray of the hyperplane with a neighbour off it carries infinitely many contacts (Corollary H′, Theorem LS_W⁺ for the omitted values) |
+| 1. degenerate contacts (type N) | ray contacts are pushed into maximal cones (Lemma W₄); left: Trop(W) meeting Re(C′) only on rays, at degenerate fold points (κ = 0, a star tangent to the fold, or a real tangent plane), and C′ in a hyperplane containing span_ℂ σ or rulings of C′ inside span_ℂ σ (Corollary W₄′). *Since then:* only blocked cones, or contacts on finitely many rays that are all singular, of corank one with κ = 0 and no cubic term, or with a real tangent plane and a real second fundamental form, one of them not removable (Corollary W₆′: folds in any position, cusps and generic real tangent planes push contacts into a neighbouring cone, Lemma W₆). Blocked cones are rulings inside span_ℂ σ, or C′ in a real hyperplane H with every maximal cone of Trop(W) on one side of H_ℝ (Lemma W₇: Re(C′) = H_ℝ, and cones crossing H_ℝ give isolated contacts). *Since then (Lemma W₈):* corank-one ray contacts are wall contacts (Corollary FK1, no Gallinaro), bad only if the star of the ray lies in R(ζ)^⊥ or R(ζ) is rational with an omitted value; rulings then reduce to their contacts on rays with a neighbour off the ruling's plane; and the real hyperplane case is bad only if H_ℝ is rational, with omitted values at every ray of H_ℝ with neighbours on both sides. *Since then (Theorem LS_W):* an omitted value is not an obstruction under the next-order condition (ν_W). *Since then (Theorem H, Lemma H):* the contacts at non-real points must carry a 1-cycle in the circle bundle, so the degenerate ray contacts and the non-removable touching are no obstruction; only the real hyperplane case is left, and it is good unless the hyperplane contains a maximal cone of Trop(W) and, for free X, no ray of the hyperplane with a neighbour off it carries infinitely many contacts (Corollary H′, Theorem LS_W⁺ for the omitted values). *Since then (Lemma RH):* projecting from a ray of the hyperplane shows that its contacts always form an arc at a component without real points, so **type (N) is good for free X** (Corollary H′); for X not free it is bad only in a rational hyperplane crossed by no maximal cone, with an omitted value, c′ constant and (ν_W) failing at every ray of it with a neighbour off it |
 | 2. degenerate sign or invertibility data | R′ = 0 does not occur. For R′ = ℝr the invertibility fails at a sign-changing cone σ only if ξ₀ ∈ span σ; a non-real component has finitely many real directions. A ray where r vanishes, r rational or not, is bad only under (q-deg) (Lemma E₂ρ), and then only under (P): the branch of C′ projected from it is real (Lemma E₂π). If r vanishes on no ray, some cone with the sign condition is invertible (Lemma E₂X). So a non-real-type real point is bad only if r vanishes on a ray, (P) holds (for C′, which is not real here: C̄′ ⊆ C′ + ℂv₀ for every zero ray v₀ ∉ ℝξ₀ with a neighbour off r^⊥), and every cone with the sign condition (at most two) has ξ₀ in its span. *Since then (Corollary W₈′):* (P′) for (P): every zero ray with neighbours on both sides of r^⊥ lies on ℝξ₀, or C′ lies in the rational hyperplane r^⊥ ⊗ ℂ with q·y tending to a constant along the end of X over C′ and that value omitted on the boundary curves of those rays. *Since then (Theorem H):* for existence none of this matters at a non-real component unless it lies in a real hyperplane or some real point ξ has ±ξ ∈ Trop(W); the charts here still give density |
 | 3. omitted rational coincidences | Off real type (cases (α), (β)) Lemma E₂ρ gives E_m charts with density unless (q-deg), so what follows matters there only inside item 2. In real type it matters only at components that are real near ξ₀, or where ν_k lies on the image of a ray whose star lies in span(ξ₀, v_ρ) or is flat with j_b = j₀, or from which the projected branch is real with C′ in the real hyperplane H_ρ ⊗ ℂ (Lemmas E₂τ, E₂τ⁺, E₂τ′, E₂π, E₂π′ and Corollary W₈′ at isolated real points); at a real component, only if no real tangent plane crosses a relint σ transversally and every non-real contact is degenerate (Lemma E₂χ, Corollary W₅). (ν⁺) never fails off special directions (Lemma NC(b)), and (u-dom) is not needed except at corners with ζ ∉ ℝ (Proposition UD). Case (α) never has h_D constant (Lemma HD(a)). In case (β), Θ is constant only at a coincidence coset (flat star of v_ρ), and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane (Lemma HD, remarks). s = 2 components are rational planes, the rigid case of Theorem BC₂; its degenerate data remain. Density items unchanged. *Since then (Theorem H, Corollaries H₂, H₃, H₄):* for existence only at non-real components with a real point ξ having ±ξ ∈ Trop(W), at dividing real components outside Corollary H₄, or in a real hyperplane |
 | 4. coincidence values in B | off real type only inside item 2 (Theorem E₂(b), Lemma E₂ρ); in real type only at components real near ξ₀ with no crossing as in Lemma E₂χ and only degenerate non-real contacts (Corollary W₅), or where ν_k lies on the image of a ray whose star is flat, or from which the projected branch is real with C′ in the real hyperplane H_ρ ⊗ ℂ (Lemmas E₂τ, E₂τ⁺, E₂τ′, E₂π, Corollary W₈′); for s = 1 only non-reduced fibres with h_F constant, where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing there (Proposition LSᵢ, Remark GG₁); for s = 2 positive-dimensional fibres of χ. *Since then (Theorem H, Corollaries H₃, H₄):* for existence only at non-real components failing (S), at dividing real components outside Corollary H₄, or in a real hyperplane |
@@ -464,13 +467,19 @@ which C is generically reduced; otherwise it is of type (M), item 6.
     bundle (Lemma H). An infinite contact set over one ray makes the projection from the ray
     real, and its contacts are walls (Lemma W₈). Otherwise the cycle is a fibre over a planar
     ruling, along which Lemma H forces contacts in a neighbouring cone.
-  * If no maximal cone of Trop(W) lies in H, the hyperplane case is good (Corollary H′(a)): some
-    ray of H carries an arc of contacts, and s^q omits no value on its boundary curve. If a
-    maximal cone lies in H, it is good for free X as soon as some ray of H with a neighbour off H
-    carries infinitely many contacts (Corollary H′(b), with Theorem LS_W⁺ for the omitted
-    values).
+  * **The real hyperplane case (Lemma RH, Corollary H′).** Projecting C′ from a real direction v
+    of H gives an arc of non-real contacts over ±v, unless v is *exceptional*: C′ a plane
+    through v, or C′ real with every real line through [v] meeting ℙ(C′) in real points only
+    (then C′ is dividing). On an arc over a ray of H with a neighbour off H, Lemma W₈ applies,
+    or Theorem LS_W⁺ for free X; at a point where a maximal cone crosses H, Theorem E_m. So C′
+    is good, for free X, unless every such *relevant* direction is exceptional. Relevant
+    directions exist for free W. Neither (S) nor the real points enter.
+  * So a component without real points is good for free X, and a non-real one with real points
+    is bad in a real hyperplane only if it is a plane through a real v₀ with every relevant
+    direction on ℝv₀.
   * Density: Theorem Z_m at the E_m points, and as for face contacts at the wall points.
-* **C′ not real, (S) failing.** Some real point ξ has ±ξ ∈ Trop(W). If there is only one, C′ is
+* **C′ not real, (S) failing, in no real hyperplane.** Some real point ξ has ±ξ ∈ Trop(W). (In
+  a real hyperplane the previous bullet applies, (S) or not.) If there is only one, C′ is
   bad only if every maximal cone of Trop(W) meets every limit plane of P_z at ξ (Corollary H₂):
   at a smooth point with dim R = 1, only if every cone has ξ in its span or lies in Re T_ξC′.
   At such points the local lemmas (E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂κ⁺, E₂β, E₂π, E₂π′, Corollary W₈′,
@@ -479,11 +488,15 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   every cone meets the real tangent plane; or when every half-branch has its leading direction
   on the image of a ray whose star lies in span(ξ₀, v_ρ), or is flat with j_b = j₀, or with C′ in
   a real hyperplane through the ray.
-* **C′ real, not dividing (Corollary H₃).** Good unless it lies in a real hyperplane, whatever its
-  real points. Conjugation maps a fibre of the circle bundle onto the same great circle with the
-  opposite orientation, and the two fibres are joined off the contacts.
-* **C′ real and dividing.** Good if every real branch is even with a lift off Trop(W) that is
-  null-homologous in S³ ∖ Γ, and every isolated real point satisfies (S) (Corollary H₄).
+* **C′ real, not dividing (Corollaries H₃, H′).** Good for free X, whatever its real points. Off
+  real hyperplanes, conjugation maps a fibre of the circle bundle onto the same great circle with
+  the opposite orientation, and the two fibres are joined off the contacts. In one, C′ has no
+  exceptional direction.
+* **C′ real and dividing.** In a real hyperplane, good for free X unless it is hyperbolic with
+  respect to every relevant direction (Corollary H′; the light cone with timelike relevant rays,
+  the blind spot (B) of Theorem P for curves one dimension up), or a real plane. Otherwise, good
+  if every real branch is even with a lift off Trop(W) that is null-homologous in S³ ∖ Γ, and
+  every isolated real point satisfies (S) (Corollary H₄).
   Otherwise (an odd real branch, as every real component of odd degree has; a branch whose lifts
   meet Trop(W) or link Γ; an isolated real point with ±ξ ∈ Trop(W)) the real-type rows apply:
   Corollary GG [Gal] for s = 0, the charts of items 3, 4 and 7, Remark GG₁, Theorem GC and
@@ -496,11 +509,12 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   the same holds on each half, with δ₁ replaced by the winding number of that half.
 
 So for n = 4 a generically reduced component is bad only through closed conditions:
-* a real hyperplane that contains a maximal cone of Trop(W), with finitely many contacts on each
-  of its rays that has a neighbour off it (for free X);
-* or a non-real component with real points ξ having ±ξ ∈ Trop(W), or a dividing real component
-  whose real branches are odd, meet Trop(W) or link Γ, with degenerate data of the local and
-  real-type charts there.
+* in a real hyperplane H (for free X): a non-real plane through a real v₀ with every relevant
+  direction of Trop(W) ∩ H on ℝv₀, a dividing real component hyperbolic with respect to every
+  relevant direction, or a real plane;
+* or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), or a
+  dividing real component whose real branches are odd, meet Trop(W) or link Γ, with degenerate
+  data of the local and real-type charts there.
 
 Gallinaro's theorem is needed only at dividing real components outside Corollary H₄, with s = 0
 and none of the charts above.

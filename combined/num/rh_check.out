@@ -1,0 +1,23 @@
+type (N) conic z1^2+z2^2+(0.3+0.8i)z3^2      v=[1. 0. 0.]  fraction of t with contacts 1.000  max|Re tau| 1.000  median grad-defect 0.600  [contacts] OK
+type (N) conic z1^2+z2^2+(0.3+0.8i)z3^2      v=[0. 0. 1.]  fraction of t with contacts 1.000  max|Re tau| 0.889  median grad-defect 0.462  [contacts] OK
+type (N) conic z1^2+z2^2+(0.3+0.8i)z3^2      v=[ 0.465 -0.814  0.349]  fraction of t with contacts 1.000  max|Re tau| 1.191  median grad-defect 0.584  [contacts] OK
+type (N) conic z1^2+z2^2+(0.3+0.8i)z3^2      v=[0.577 0.577 0.577]  fraction of t with contacts 1.000  max|Re tau| 1.669  median grad-defect 0.555  [contacts] OK
+random non-real cubic                        v=[1. 0. 0.]  fraction of t with contacts 1.000  max|Re tau| 1.392  median grad-defect 0.520  [contacts] OK
+random non-real cubic                        v=[ 0.199  0.896 -0.398]  fraction of t with contacts 1.000  max|Re tau| 1.826  median grad-defect 0.561  [contacts] OK
+random non-real cubic                        v=[-0.527  0.105  0.843]  fraction of t with contacts 1.000  max|Re tau| 1.986  median grad-defect 0.351  [contacts] OK
+non-real plane span(e1, e2+ie3), v = e1      v=[1. 0. 0.]  fraction of t with contacts 0.000  max|Re tau| 0.000  median grad-defect nan  [none] OK
+non-real plane span(e1, e2+ie3), v = e2      v=[0. 1. 0.]  fraction of t with contacts 0.999  max|Re tau| 1.000  median grad-defect 0.707  [contacts] OK
+non-real plane span(e1, e2+ie3), v generic   v=[ 0.303  0.505 -0.808]  fraction of t with contacts 1.000  max|Re tau| 1.049  median grad-defect 0.707  [contacts] OK
+light cone, timelike v                       v=[0.282 0.188 0.941]  fraction of t with contacts 0.000  max|Re tau| 0.000  median grad-defect nan  [none] OK
+light cone, lightlike v (on the cone)        v=[0.424 0.566 0.707]  fraction of t with contacts 0.000  max|Re tau| 0.000  median grad-defect nan  [none] OK
+light cone, spacelike v                      v=[0.941 0.188 0.282]  fraction of t with contacts 0.472  max|Re tau| 1.091  median grad-defect 0.616  [contacts] OK
+real non-dividing cubic y^2z=x^3+xz^2+z^3    v=[0. 0. 1.]  fraction of t with contacts 0.646  max|Re tau| 0.793  median grad-defect 0.607  [contacts] OK
+real non-dividing cubic y^2z=x^3+xz^2+z^3    v=[-0.562  0.     0.827]  fraction of t with contacts 0.568  max|Re tau| 0.710  median grad-defect 0.583  [contacts] OK
+real non-dividing cubic y^2z=x^3+xz^2+z^3    v=[0.981 0.    0.196]  fraction of t with contacts 0.979  max|Re tau| 1.310  median grad-defect 0.564  [contacts] OK
+real non-dividing cubic y^2z=x^3+xz^2+z^3    v=[0. 1. 0.]  fraction of t with contacts 0.308  max|Re tau| 15.139  median grad-defect 0.316  [contacts] OK
+real non-dividing cubic y^2z=x^3+xz^2+z^3    v=[0.268 0.358 0.894]  fraction of t with contacts 0.681  max|Re tau| 1.056  median grad-defect 0.593  [contacts] OK
+real dividing cubic, v inside the oval       v=[-0.445  0.089  0.891]  fraction of t with contacts 0.000  max|Re tau| 0.000  median grad-defect nan  [none] OK
+real dividing cubic, v on the oval           v=[-0.707  0.     0.707]  fraction of t with contacts 0.000  max|Re tau| 0.000  median grad-defect nan  [none] OK
+real dividing cubic, v between the branches  v=[0.447 0.    0.894]  fraction of t with contacts 0.599  max|Re tau| 1.826  median grad-defect 0.403  [contacts] OK
+real dividing cubic, v beyond the odd branch v=[0.894 0.    0.447]  fraction of t with contacts 0.603  max|Re tau| 0.489  median grad-defect 0.457  [contacts] OK
+all 22 cases as Lemma RH predicts

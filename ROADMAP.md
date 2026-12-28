@@ -1071,7 +1071,13 @@ them.*
        cone inside, it is good for free X as soon as a ray with a neighbour off the hyperplane
        carries infinitely many contacts; the omitted values there are handled at every order by
        Theorem LS_W⁺, since an identity at all orders would put X in a rational hyperplane.
-       Corollary H₀: under the same
+       *Since then (Lemma RH):* projecting from a real direction v of the hyperplane shows that
+       the contacts over v always form an arc, unless C′ is a plane through v, or is real and
+       hyperbolic with respect to v (and then dividing). So the real hyperplane case is good for
+       free X unless every relevant direction (rays with a neighbour off the hyperplane, points
+       where cones cross it) is of that kind; (S) plays no role there. In particular
+       **components without real points are good for free X**, and so are non-dividing real
+       components. Corollary H₀: under the same
        conditions Re(C′) meets −Trop(W) at a non-real point, the n = 4 case of the question left
        open in §4.4. Corollary H₂: one real point ξ with ±ξ ∈ Trop(W) is allowed, since its
        boundary term vanishes on the limit planes at ξ, unless every maximal cone meets all of
@@ -1088,27 +1094,33 @@ them.*
      * The degenerate ray contacts and the non-removable touchings of type (N) are no longer
        obstructions, and nor, for existence, are the local degeneracies at real points ξ with
        ξ ∉ Trop(W) or −ξ ∉ Trop(W).
-   * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"): a generically reduced
-     component is bad only if it lies in a real hyperplane, or is not real and fails (S), or is
-     real and dividing. In the first case, for free X, the hyperplane contains a maximal cone of
-     Trop(W) and no ray of it with a neighbour off it carries infinitely many contacts. In the
-     second, some real point ξ has ±ξ ∈ Trop(W) (with one such point, only if every maximal cone
-     meets every limit plane there, Corollary H₂). In the third, the component lies outside
-     Corollary H₄. There the local lemmas of §§2a–2b and the real-type rows are still the tools.
+   * *So, for n = 4* (`ASSEMBLY_E2.md` §3a, "Where n = 4 stands"), for free X: a generically
+     reduced component without real points is good. Another is bad only if it lies in a real
+     hyperplane and is exceptional for every relevant direction there, or lies in none and is
+     either not real and fails (S), or real and dividing. In the first case it is a non-real
+     plane through a real v₀ with every relevant direction on ℝv₀, a dividing real component
+     hyperbolic with respect to every relevant direction, or a real plane. In the second, some
+     real point ξ has ±ξ ∈ Trop(W) (with one such point, only if every maximal cone meets every
+     limit plane there, Corollary H₂). In the third, the component lies outside Corollary H₄.
+     There the local lemmas of §§2a–2b and the real-type rows are still the tools.
    * *Left for n = 4* (after Theorem H; the earlier lists are in the git history). Call a real
      branch of ℙ(C′) even if it lifts to a closed curve in S³, and say that C′ satisfies (S) if
      every real branch is even and has a lift that misses Trop(W). Components without real points
      satisfy (S).
-     1. *The real hyperplane case* (Corollary H′, Theorem LS_W⁺). For free X: a maximal cone of
-        Trop(W) inside the hyperplane H, and only finitely many contacts over each ray of H with
-        a neighbour off H. For a dividing real C′ in a real hyperplane, §2h.
-     2. *Non-real components failing (S).* Two or more real points ξ with ±ξ ∈ Trop(W), or one
+     1. *The real hyperplane case* (Lemma RH, Corollary H′). For free X, every relevant
+        direction of Trop(W) ∩ H exceptional: C′ a non-real plane through a real v₀ with all of
+        them on ℝv₀; or C′ real, dividing and hyperbolic with respect to all of them, the blind
+        spot (B) of Theorem P for curves one dimension up (the light cone with timelike relevant
+        rays); or C′ a real plane. For X not free, also the rational hyperplanes where (ν_W)
+        fails (Theorem LS_W).
+     2. *Non-real components failing (S), in no real hyperplane.* Two or more real points ξ
+        with ±ξ ∈ Trop(W), or one
         at which every maximal cone meets every limit plane of P_z (Corollary H₂). And at such
         points the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone
         of the sign condition containing ξ₀ in its span; a real tangent plane met by every cone;
         or flat stars in span(ξ₀, v_ρ) or with j_b = j₀.
-     3. *Dividing real components outside Corollary H₄.* An odd real branch (every real
-        component of odd degree has one, a real plane or a twisted cubic for instance), an even
+     3. *Dividing real components in no real hyperplane, outside Corollary H₄.* An odd real
+        branch (every real component of odd degree has one, a twisted cubic for instance), an even
         branch whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W).
         And none of the real-type charts: items 3, 4 and 7 of `ASSEMBLY_E2.md` §3, Lemma E₂χ, a
         non-degenerate non-real contact, a real branch of multiplicity ≥ 2.
@@ -1122,9 +1134,10 @@ them.*
        reads δ₊x = Σ (terms on one side), with x the class of the fibres over that half. Letting
        the test plane tend to the real tangent planes, as in Corollary H₂, gives one linear
        relation per branch. Comparing them is the next test.
-     * In case 1, a version of Lemma H inside the hyperplane, where F̂ maps onto the 2-sphere
-       S(H): if the class of a regular fibre of F̂ is not zero, those fibres cannot shrink to the
-       finitely many contacts over a ray, so some ray carries an arc.
+     * In case 1 the hyperbolic real components are the ones for which the curve case needed
+       Kronecker and Gallinaro (Theorem P(B) of `KRONECKER.md`): their real points, where R(ξ) is
+       the conormal of H, carry the real-type charts. The cones of Trop(W) inside H, whose
+       contacts form 2-dimensional families, are the other place to look.
 2. **The rigid items, by one reduction lemma.** State the common form of Lemmas EF, D2, D2₀ and
    HD. Constant leading data along a family give, by Ax's theorem, a rational subspace V with
    C′ + V = C′, along which W is fibred or flat. Then either the quotient problem in n − dim V
@@ -1177,14 +1190,16 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
 * *Where it stands.* By Theorem H and its corollaries the test is now global on each component,
   and only two kinds of component are left, both closed conditions (step 1 above, "Left for
   n = 4"):
-  * components in a real hyperplane that contains a maximal cone of Trop(W), with finitely many
-    contacts on its rays that have a neighbour off it (Corollary H′, Theorem LS_W⁺; for free X);
-  * non-real components with a real point ξ having ±ξ ∈ Trop(W), and dividing real components
-    whose real branches are odd, meet Trop(W) or link Γ. There the local lemmas and the
-    real-type rows are still the tools, and Lemma H adds a linear relation between the linking
-    numbers of their boundary loops. Non-dividing real components are good (Corollary H₃).
-  * Type (N), the strong form of RI for one component (§4.2), is settled for n = 4 except in that
-    real hyperplane case.
+  * components in a real hyperplane that are exceptional for every relevant direction there
+    (Lemma RH, Corollary H′; for free X): non-real planes through a real direction carrying all
+    of them, dividing real components hyperbolic with respect to all of them, real planes;
+  * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), and
+    dividing real components in no real hyperplane whose real branches are odd, meet Trop(W) or
+    link Γ. There the local lemmas and the real-type rows are still the tools, and Lemma H adds
+    a linear relation between the linking numbers of their boundary loops. Non-dividing real
+    components are good for free X (Corollaries H₃, H′).
+  * Type (N), the strong form of RI for one component (§4.2), is settled for n = 4 and free X
+    (Theorem H, Corollaries H₃ and H′), at generically reduced components.
 
 **In parallel: verification.** Independent checks, in order of how much rests on them:
 * Theorem W (A1, A3), GER and E_m (A2);
@@ -1215,9 +1230,10 @@ Lemma G_N on route B and chart completeness on route A.
   * a product with a free surface can be such a V only if every component of C_X is bad in the
     sense of Theorem M2_P, through the items of `ASSEMBLY_E2.md` §3. One bad component is not
     enough: some bad components carry no exponential points even when V has many (Lemma D2₀,
-    Example HD). For n = 4 a generically reduced bad component lies in a real hyperplane, is not
-    real with a real point ξ having ±ξ ∈ Trop(W), or is real and dividing (Theorem H and its
-    corollaries).
+    Example HD). For n = 4 and free X a generically reduced bad component has real points. It
+    lies in a real hyperplane and is a plane or a dividing real component hyperbolic with respect
+    to every relevant direction there; or it lies in none and is not real with a real point ξ
+    having ±ξ ∈ Trop(W), or real and dividing (Theorem H and its corollaries, Lemma RH).
 
 ## 8. Route B: no escape (WACP)
 
