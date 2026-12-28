@@ -1193,7 +1193,13 @@ them.*
        (Corollary H₅⁺):* at k ≥ 4 the third- and fourth-order real parts make it vanish; at
        k = 2 it is ±1 at every edge on Σ⁻, so there the relation has non-zero terms. Paired with
        the cycles c_q of Corollary H₂ the relation is an identity of linear functions of
-       q ∈ ∧²ℝ⁴, δ₁μ = ±Σ_j L_j, with L_j carried by the cones at the j-th point. In case 3 the
+       q ∈ ∧²ℝ⁴, δ₁μ = ±Σ_j L_j, with L_j carried by the cones at the j-th point. *A lead:* with
+       Corollary RP₀ the points that matter have s = 2, so Re T = R is rational and W is fibred
+       by curves in T_R-cosets; at such a point with ξ irrational, ±ξ ∈ Trop(W) puts ξ in the
+       relative interior of 2-cones, and only those with span in Re T + ℝh can give a term.
+       So the relation reads deg_{P_z}(F) = Σ ±(W_σ/δ₁)det(σ, p_z) over a few cones attached to
+       rational planes, for all z off the contacts; whether this identity of a piecewise-linear
+       positive function with a linear one can hold is the question. In case 3 the
        half relation reads δ₊x = Σ (terms on one side); at points of a real branch the two
        sides are conjugate halves with opposite classes, so the argument of Corollary H₂ gives
        nothing there.
