@@ -512,7 +512,9 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   (Corollary H₅). If every point where (S) fails is of that kind, Lemma H's relation gives the
   contradiction. *Since then (Corollary H₅⁺):* only edges on the half circle Σ⁻ of
   span(p, Re g₂(p)) through −Re g₂(p) matter; for k ≥ 4 generic third- and fourth-order terms
-  make the term vanish there too, and for k = 2 the loop winds once around each such edge.
+  make the term vanish there too, and for k = 2 the loop winds once around each such edge. And
+  the relation holds over ℤ, so the sum of the boundary classes is divisible by deg ℙ(C′) ≥ 2
+  (Corollary H₆).
   At such points the local lemmas (E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂κ⁺, E₂β, E₂π, E₂π′, Corollary W₈′,
   Theorem LS_W) still give charts, except when R_B = ℝr_B with every two-sided zero ray on ℝξ₀
   and every cone with the sign condition containing ξ₀ in its span; when R_B has dimension 2 and

@@ -1151,7 +1151,9 @@ them.*
         cuspidal branch, or a smooth one with Re g₂(p) = 0, or with k = 2 and an edge of Γ at
         ξ̂ on the half circle Σ⁻ of span(p, Re g₂(p)) from p through −Re g₂(p) to −p (there the
         boundary loop winds once around it), or with k ≥ 4 and the coefficient of Corollary
-        H₅⁺(b) vanishing at such an edge. For rational Re T, W is fibred by curves in cosets of
+        H₅⁺(b) vanishing at such an edge. The relation of Lemma H holds over ℤ, so the sum of the
+        boundary classes is divisible by δ₁ = deg ℙ(C′) ≥ 2 (Corollary H₆): the k = 2 edges
+        cannot occur alone. For rational Re T, W is fibred by curves in cosets of
         T_{Re T}, as in Lemma D2. With Gallinaro's theorem, s ≥ 1 at every real point smooth
         on C (Corollary GG₀: at s = 0 Corollary GG applies under (E), and Lemmas EF and CYL
         without it), so each real tangent plane lies in a rational hyperplane. By Corollary RP₀

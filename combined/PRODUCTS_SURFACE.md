@@ -3726,11 +3726,40 @@ D = {|τ| ≤ ε}. It is enough to show [b_ξ] = 0, since then x = 0, against Le
   (ε² at ±p), against ε⁴ (ε³) for the offset of their midline, so they pass on opposite sides.
   The boundary term is then Σ_r ±(meridian of the edge r), and Lemma H gives
   δ₁μ(q) = Σ ±W_σ det(σ, q) over these edges, an identity that the positivity of
-  deg_{P_z}(F) = sμ(p_z) does not contradict by itself.
+  deg_{P_z}(F) = sμ(p_z) does not contradict by itself. *But* the relation holds over ℤ, and
+  δ₁ = deg ℙ(C′) ≥ 2 must divide the sum of these meridians (Corollary H₆ below).
 * `num/h5plus_check.py` (§5) counts the windings exactly, as signed crossings of the loop with
   arcs of Π_h (roots of a trigonometric polynomial): ±1 at all six edges on Σ⁻ for k = 2, 0 at all
   of them for k = 4 and 6, 0 on the other half circle, for ε down to 10⁻⁶. With the coefficient
   of (b) tuned to 0 at one edge for k = 4, the winding there is 1.
+
+> **Corollary H₆ (the boundary terms are divisible by the degree) [P].** Let n = 4 and W free, and
+> let C′ be a component of C along which C is generically reduced, not real and in no real
+> hyperplane, with δ₁ := deg ℙ(C′). Suppose C′ is bad, and let b_ξ be the boundary loops of
+> Corollary H₅ at the real points where (S) fails (holomorphic lifts over small discs). Then
+> Σ_ξ [b_ξ] lies in δ₁·H₁(S³ ∖ Γ; ℤ).
+> * So if δ₁ ≥ 2 and some integral cycle c of Γ has Σ_ξ lk(b_ξ, c) ≢ 0 mod δ₁, X × W has
+>   infinitely many exponential points.
+> * At a smooth point of Corollary H₅⁺(c) (k = 2), [b_ξ] = Σ_r ε_r m_r, a sum of meridians of the
+>   edges on Σ⁻ with ε_r = ±1; at the points of Corollary H₅ and of H₅⁺(b), [b_ξ] = 0. For
+>   instance, if the total is a·m_e for one edge e with δ₁ ∤ a, C′ is good.
+
+*Proof.* As in Corollary H₅, A is a finite graph whose cycles are fibres. A fibre S_{z_k} in A has
+term I·m_e, for an edge e of S(P_k) and the local degree I of step 6 of Lemma H, and I ≠ 0 would
+give, by step 4 of Theorem H, a contradiction; that step does not use (S). So those terms vanish,
+and so do the terms of the real points where (S) holds. Steps 2–5 of Lemma H hold with integer
+coefficients: step 3 is an identity in H₁(Ŝ°; ℤ), and in step 4 the injectivity of
+H₁(Ŝ° ∖ A₁; ℤ) → H₁(Ŝ°; ℤ) holds because Ȟ¹(A₁; ℤ) = 0 for the forest A₁. So
+δ₁x = Σ_ξ [b_ξ] in H₁(S³ ∖ Γ; ℤ), with x the integral class of F̂(S_z). For the bullets:
+H₁(S³ ∖ Γ; ℤ) ≅ H¹(Γ; ℤ) is free, the meridian m_e pairs with a cycle c to its coefficient
+c(e), and every edge lies on a simple cycle, since a bridge would have c_q(e) = W_e det(e, q) = 0
+for every q. So a single meridian is not divisible by δ₁ ≥ 2. ∎
+
+* δ₁ ≥ 2 unless C′ is a plane, and a non-real plane in no real hyperplane has no real points
+  (Lemma RH, step 4). So for the bad components of item 2 of the n = 4 residue, the k = 2 edges
+  on Σ⁻ must occur with coefficients that every cycle of Γ sums to a multiple of the degree.
+* Paired with the cycles c_q this is δ₁μ(q) = Σ ε_r W_{e_r} det(e_r, q), the identity of
+  Corollary H₂'s linear function.
 
 > **Corollary GG₀ (a smooth real point with s = 0) [P, Gal].** In the setting of Theorem PS (X a
 > complete intersection, W free and schön, X × W rotund), let ξ₀ be a smooth real point of C at
