@@ -1079,9 +1079,13 @@ them.*
        **components without real points are good for free X**, and so are non-dividing real
        components. Corollary H₀: under the same
        conditions Re(C′) meets −Trop(W) at a non-real point, the n = 4 case of the question left
-       open in §4.4. Corollary H₂: one real point ξ with ±ξ ∈ Trop(W) is allowed, since its
-       boundary term vanishes on the limit planes at ξ, unless every maximal cone meets all of
-       them.
+       open in §4.4. Corollary H₂ (strengthened): near a real point the oriented planes P_z
+       reach each tangent limit plane (a plane P with ξ ∈ P ⊆ Re T) with both orientations,
+       while the linking pairing μ(q) = lk(x, c_q) is linear in q and positive at every P_z,
+       bounded below by w_σ(P_z) for a transverse cone σ. So a bad component has no maximal cone
+       transverse to a tangent limit plane at any real point, whatever (S) does and however
+       many points fail it. At a non-real tangent plane T this forces ±ξ ∈ Trop(W), with
+       Trop(W) the union of its cones in Re T and half-planes bounded by ℝξ.
      * Real components (Corollaries H₃, H₄). Conjugation maps a fibre onto the same great circle
        reversed. If the real locus does not divide the normalisation, a path off the contacts
        joins a fibre to its conjugate, so 2[S(P)] = 0 in the free group H₁(S³ ∖ Γ). So a
@@ -1100,8 +1104,8 @@ them.*
      either not real and fails (S), or real and dividing. In the first case it is a non-real
      plane through a real v₀ with every relevant direction on ℝv₀, a dividing real component
      hyperbolic with respect to every relevant direction, or a real plane. In the second, some
-     real point ξ has ±ξ ∈ Trop(W) (with one such point, only if every maximal cone meets every
-     limit plane there, Corollary H₂). In the third, the component lies outside Corollary H₄.
+     real point ξ has ±ξ ∈ Trop(W), and every maximal cone meets every tangent limit plane at
+     every real point (Corollary H₂). In the third, the component lies outside Corollary H₄.
      There the local lemmas of §§2a–2b and the real-type rows are still the tools.
    * *Left for n = 4* (after Theorem H; the earlier lists are in the git history). Call a real
      branch of ℙ(C′) even if it lifts to a closed curve in S³, and say that C′ satisfies (S) if
@@ -1113,27 +1117,32 @@ them.*
         spot (B) of Theorem P for curves one dimension up (the light cone with timelike relevant
         rays); or C′ a real plane. For X not free, also the rational hyperplanes where (ν_W)
         fails (Theorem LS_W).
-     2. *Non-real components failing (S), in no real hyperplane.* Two or more real points ξ
-        with ±ξ ∈ Trop(W), or one
-        at which every maximal cone meets every limit plane of P_z (Corollary H₂). And at such
-        points the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone
-        of the sign condition containing ξ₀ in its span; a real tangent plane met by every cone;
-        or flat stars in span(ξ₀, v_ρ) or with j_b = j₀.
-     3. *Dividing real components in no real hyperplane, outside Corollary H₄.* An odd real
-        branch (every real component of odd degree has one, a twisted cubic for instance), an even
-        branch whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W).
-        And none of the real-type charts: items 3, 4 and 7 of `ASSEMBLY_E2.md` §3, Lemma E₂χ, a
-        non-degenerate non-real contact, a real branch of multiplicity ≥ 2.
+     2. *Non-real components failing (S), in no real hyperplane,* with every tangent limit plane
+        at every real point met by every maximal cone (Corollary H₂). At a branch with a
+        non-real tangent plane T: ±ξ ∈ Trop(W), and Trop(W) is the union of its cones in Re T
+        and half-planes bounded by ℝξ. At a real T: every cone meets Re T. And at such points
+        the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone of the
+        sign condition containing ξ₀ in its span; a real tangent plane met by every cone; or
+        flat stars in span(ξ₀, v_ρ) or with j_b = j₀.
+     3. *Dividing real components in no real hyperplane, outside Corollaries H₄ and H₂.* An odd
+        real branch (every real component of odd degree has one, a twisted cubic for instance),
+        an even branch whose lifts meet Trop(W) or link Γ, or an isolated real point with
+        ±ξ ∈ Trop(W) and no transverse tangent limit plane. And none of the real-type charts:
+        items 3, 4 and 7 of `ASSEMBLY_E2.md` §3, Lemma E₂χ, a non-degenerate non-real contact, a
+        real branch of multiplicity ≥ 2.
      4. *(M):* weight 0 and the curvilinear items.
      5. *D2:* the degenerate cases of Proposition D2₀⁺, non-affine c̃ without a root, vertical
         boundary curves, hyperplane fibres in case B.
    * *Tools to try.*
      * In cases 2 and 3, steps 1–3 of Theorem H still apply, and so does the relation of Lemma
-       H, on all of the base in case 2 and on each half in case 3. So the boundary terms of the
-       parts of the real locus that fail (S) carry all the linking. In case 3 the half relation
-       reads δ₊x = Σ (terms on one side), with x the class of the fibres over that half. Letting
-       the test plane tend to the real tangent planes, as in Corollary H₂, gives one linear
-       relation per branch. Comparing them is the next test.
+       H, on all of the base in case 2 and on each half in case 3. Paired with the cycles c_q of
+       Corollary H₂ it is an identity of linear functions of q ∈ ∧²ℝ⁴: δ₁μ = ±Σ_j L_j in case
+       2, with L_j(q) = lk(b_j, c_q) carried by the cones at the j-th real point, which vanishes
+       on the planes through it. With the shape of Trop(W) that Corollary H₂ forces at each
+       point, evaluating at the plane through two of the points is the next test. In case 3 the
+       half relation reads δ₊x = Σ (terms on one side); at points of a real branch the two
+       sides are conjugate halves with opposite classes, so the argument of Corollary H₂ gives
+       nothing there.
      * In case 1 the hyperbolic real components are the ones for which the curve case needed
        Kronecker and Gallinaro (Theorem P(B) of `KRONECKER.md`): their real points, where R(ξ) is
        the conormal of H, carry the real-type charts. The cones of Trop(W) inside H, whose
@@ -1193,7 +1202,8 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
   * components in a real hyperplane that are exceptional for every relevant direction there
     (Lemma RH, Corollary H′; for free X): non-real planes through a real direction carrying all
     of them, dividing real components hyperbolic with respect to all of them, real planes;
-  * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), and
+  * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), and no
+    maximal cone transverse to a tangent limit plane at any real point (Corollary H₂), and
     dividing real components in no real hyperplane whose real branches are odd, meet Trop(W) or
     link Γ. There the local lemmas and the real-type rows are still the tools, and Lemma H adds
     a linear relation between the linking numbers of their boundary loops. Non-dividing real
@@ -1233,7 +1243,8 @@ Lemma G_N on route B and chart completeness on route A.
     Example HD). For n = 4 and free X a generically reduced bad component has real points. It
     lies in a real hyperplane and is a plane or a dividing real component hyperbolic with respect
     to every relevant direction there; or it lies in none and is not real with a real point ξ
-    having ±ξ ∈ Trop(W), or real and dividing (Theorem H and its corollaries, Lemma RH).
+    having ±ξ ∈ Trop(W) and every tangent limit plane met by every maximal cone, or real and
+    dividing (Theorem H and its corollaries, Lemma RH).
 
 ## 8. Route B: no escape (WACP)
 

@@ -102,11 +102,13 @@
       1-cycle, the fibre class stays torsion there, which the linking with the tropical cycle
       forbids. So for n = 4 a generically reduced component that is not real gives exponential
       points, without Gallinaro, unless it lies in a real hyperplane or a real point has
-      ±ξ ∈ Trop(W) (with one such point, only if every maximal cone meets every limit plane
-      there, Corollary H₂). A real component whose real locus does not divide its normalisation
-      is good unless it lies in a real hyperplane (Corollary H₃: conjugation reverses the great
-      circles), and a dividing one with small even real branches too (Corollary H₄). Corollary
-      H₀ gives contacts under the same conditions. `num/hrel_check.py`.
+      ±ξ ∈ Trop(W). Even then, it is good if some maximal cone is transverse to a tangent limit
+      plane at some real point (Corollary H₂: the planes P_z reach such a plane with both
+      orientations, against the linearity of the linking pairing; at a non-real tangent plane
+      only ±ξ ∈ Trop(W) prevents this). A real component whose real locus does not divide its
+      normalisation is good unless it lies in a real hyperplane (Corollary H₃: conjugation
+      reverses the great circles), and a dividing one with small even real branches too
+      (Corollary H₄). Corollary H₀ gives contacts under the same conditions. `num/hrel_check.py`.
     * *Since then:* **Lemma RH and Corollary H′ [P]** (§2i): in a real hyperplane H, projecting
       from a real direction v gives an arc of contacts over v, unless C′ is a plane through v or
       C′ is real and hyperbolic with respect to v (then dividing). So the real hyperplane case is
@@ -3394,35 +3396,60 @@ maximal cones cross H, and over the cones inside H.
 * The exception (ii) of §2h, and the example of Theorem LS_W, have maximal cones inside H; there
   the contacts on e₁ form an arc, as Lemma RH says they must.
 
-> **Corollary H₂ (one real point in Trop(W) both ways) [P].** Let n, W and C′ be as in Theorem H,
-> except that (S) fails at exactly one component of Ẑ_ℝ: a point z_* over a real direction ξ with
-> ξ, −ξ ∈ Trop(W). Suppose that some limit plane P_∞ of P_z, as z → z_*, satisfies
-> span σ ∩ P_∞ = 0 for some maximal cone σ of Trop(W). Then the conclusion of Theorem H holds.
+> **Corollary H₂ (a transverse tangent plane at a real point) [P].** Let n = 4 and W free, and
+> let C′ be a component of C along which C is generically reduced and which lies in no real
+> hyperplane. Let z_* ∈ Ẑ_ℝ lie over a real direction ξ, and if C′ is real suppose that it is
+> dividing and that z_* ∉ Ẑ(ℝ) (so ξ is an isolated real point). Let T be the tangent plane at
+> z_* of the branch of C′, and call a real 2-plane P with ξ ∈ P ⊆ Re T a *tangent limit plane*.
+> If some maximal cone σ of Trop(W) has span σ ∩ P = 0 for some tangent limit plane P, then X × W
+> has infinitely many exponential points, by Theorem E_m or Lemma W₈.
+> * Neither (S) nor the number of real points at which it fails plays a role.
+> * If T is not real, the hypothesis fails only if every maximal cone σ has ξ ∈ span σ or
+>   span σ ⊆ Re T, and then ξ and −ξ both lie in Trop(W). If T is real, it fails only if every
+>   maximal cone meets the real plane Re T outside 0.
 
-*Proof.* Suppose C′ is bad and lies in no real hyperplane. By steps 1–3 of Theorem H, which do
-not use (S), A is a compact finite graph off the real fibres, with finite projection. Run steps
-2–5 of Lemma H. A non-zero term at a fibre S_{z_k} ⊆ A would make F̂ locally onto along it (step 6
-of Lemma H), which step 4 of Theorem H excludes. The terms of the components of Ẑ_ℝ other than
-z_* vanish by (S).
-* **The term of z_*.** Take a small disc D ∋ z_* and a holomorphic lift ζ_* over it with
-  ζ_*(z_*) = ξ. Then F̂ζ̂_*(D) is a small disc around ξ, meeting Γ only at ξ, since its other
-  points are non-real points near the real fibre, off A. So the term of z_* is the local
-  intersection number at ξ of that disc with c_P. It is Σ_σ a_σW_σ det(σ, P), summed over the
-  cones σ of F that contain ξ, with integers a_σ and det(σ, P) taken for a fixed orientation of
-  σ: the coefficient of σ in c_P, read in that orientation, is W_σ det(σ, P).
-* **The relation.** So ±δ₁ deg_P(F) = Σ_σ a_σW_σ det(σ, P) for every P = P_{z₀} with
-  S_{z₀} ∩ A = ∅. Let z₀ tend to z_* along a direction with limit plane P_∞. Both sides are
-  continuous in P: deg_P(F) is the density of the push-forward of the cycle Σ_P of Lemma B.
-* **At the limit.** ξ ∈ P_∞ and ξ ∈ span σ for each cone σ in the sum, so the right side vanishes
-  at P_∞. The left side is at least δ₁w_σ(P_∞) > 0, for the cone σ of the hypothesis (Lemma L).
-  This is a contradiction. ∎
+*Proof.* Suppose C′ is bad.
+1. **One class near z_*.** By steps 1–3 of Theorem H, which use neither (S) nor non-reality,
+   π(A) is finite. Let U := Ẑ ∖ (Ẑ_ℝ ∪ π(A)) if C′ is not real, and U := Ẑ^± ∖ (Ẑ_ℝ ∪ π(A)) for
+   the half that contains z_* if C′ is real. U is connected, and contains a punctured disc around
+   z_*. Over a path in U the fibres miss A, so the great circles S(P_z), z ∈ U, oriented by the
+   fibres, all have one class x in H₁(S³ ∖ Γ).
+2. **A linear function.** For q ∈ ∧²ℝ⁴ let c_q be the 1-chain on Γ with coefficient W_σ det(σ, q)
+   on σ, in a fixed orientation of each σ. It is the cycle c_P of Lemma B of `RI_DIM2.md` when q
+   is the unit bivector of an oriented plane P, so by linearity it is always a cycle. Then
+   μ(q) := lk(x, c_q) is linear in q. For z ∈ U let p_z be the unit bivector of P_z, oriented as
+   S(P_z). By Lemma L there, sμ(p_z) = deg_{P_z}(F) for a universal sign s, and
+   deg_{P_z}(F) ≥ w_σ(P_z) for every maximal cone σ with span σ ∩ P_z = 0.
+3. **Both orientations of a tangent limit plane.** Take a coordinate t at z_* and a lift
+   ζ(t) = ξ + β(t), with β(t) in V := V_ℝ ⊗ ℂ for a real complement V_ℝ of ℝξ (rescale any lift
+   by a holomorphic function). Write β(t) = t^kw + O(t^{k+1}) with w ≠ 0, so T = span_ℂ(ξ, w).
+   The orientation of P_{z(t)} is that of ±(ξ ∧ Im β + Re β ∧ Im β), with a fixed sign.
+   * A tangent limit plane is P = span(ξ, Im(e^{iφ}w)) for some φ with Im(e^{iφ}w) ≠ 0. Take θ
+     with kθ = φ. At t = εe^{iθ} the bivector is ±ε^k ξ ∧ Im(e^{iφ}w) + O(ε^{k+1}). At
+     t = εe^{i(θ + π/k)}, where e^{ikθ} changes sign, it is the opposite.
+   * So, as ε → 0, p_{z(t)} tends to p_P along the first ray and to −p_P along the second, for
+     an orientation p_P of P.
+4. **Contradiction.** If span σ ∩ P = 0, the same holds for P_{z(t)} for small ε on both rays,
+   and w_σ(P_{z(t)}) → w_σ(P) > 0. By step 2, sμ(p_P) ≥ w_σ(P) and sμ(−p_P) ≥ w_σ(P). This
+   contradicts the linearity of μ. ∎
 
-* At a smooth point ξ with dim R(ξ) = 1, the limit planes are the planes span(ξ, d), for d in a
-  real plane complementary to ξ in the real tangent hyperplane Re T_ξC′. So the hypothesis fails
-  only if every maximal cone has ξ in its span or lies in Re T_ξC′. Where T_ξC′ is real, the limit
-  planes are mostly T_ξC′_ℝ, and the hypothesis fails only if every maximal cone meets it. That is
-  the exception "every cone meets the real tangent plane" of §§2a–2b, and here it is needed only
-  at a point with ±ξ ∈ Trop(W).
+* **The tangent limit planes.** Since Im(e^{iφ}w) runs through the plane span(Re w, Im w) as φ
+  varies, they are all 2-planes through ξ in Re T if T is not real (Re T is then the real tangent
+  hyperplane, and R = (Re T)^⊥), and the single plane Re T if T is real.
+  * *T not real.* span(ξ, d) meets span σ for every d in a plane complementary to ξ in Re T
+    exactly when ξ ∈ span σ or span σ ⊆ Re T. Suppose this holds for every σ. A cone σ ⊄ Re T
+    then has a ray ρ off Re T, and every cone at ρ has ξ and ρ in its span: the star of ρ lies
+    in the plane Π := span(ξ, ρ). By balancing it has cones on both sides of ρ in Π, and the same
+    holds at their rays off ℝξ. So Trop(W) contains the half-plane of Π bounded by ℝξ that
+    contains ρ, or all of Π. In particular ξ, −ξ ∈ Trop(W), and Trop(W) is the union of its cones
+    in Re T and of half-planes bounded by ℝξ.
+  * So at a real point satisfying (S), a branch with a non-real tangent plane always has a
+    transverse tangent limit plane. Such a point is never an obstruction.
+  * *T real.* The exception is "every cone meets the real tangent plane" of §§2a–2b.
+  * The earlier form of this corollary allowed only one real point failing (S), and used the
+    relation of Lemma H. The linear function μ does without it.
+  * No numerical check was made. The proof uses Lemma L, checked by `num/realpart/linkcheck.py`,
+    and the leading term of the planes P_z at a real point.
 
 **Real components.** If C′ is real, conjugation c: Ẑ → Ẑ maps A to itself, and it reverses the
 great circles: for ζ ∈ ν(z), F̂(e^{iθ}ζ̄/|ζ|) = Re(e^{−iθ}ζ)/|Re(e^{−iθ}ζ)|. So F̂ maps S_{c(z)}
@@ -3462,8 +3489,9 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
   * The boundary circle of a collar on the side of Ẑ⁺ maps near the lift ξ̂_Y of its branch, and
     the half-collar between them maps into a thin annulus that misses Γ.
   * So (δ₁/2)x = Σ_Y ±[ξ̂_Y] + (terms of the isolated real points) + (terms of the S_{z_k}).
-* **Conclusion.** The [ξ̂_Y] vanish by hypothesis, the isolated real points by (S), and the
-  fibre terms as in Corollary H₂. So x = 0, a contradiction. ∎
+* **Conclusion.** The [ξ̂_Y] vanish by hypothesis, and the isolated real points by (S). A
+  non-zero fibre term would make F̂ locally onto along its fibre (step 6 of Lemma H), which step 4
+  of Theorem H excludes. So x = 0, a contradiction. ∎
 
 * *Correction.* The first version of this section stated Lemma H and Theorem H for real
   components too, with a Corollary H₁ allowing one odd real branch. Both used the relation of
@@ -3480,34 +3508,40 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
     Either the contacts over one ray form an arc, where Lemma W₈ applies, or the contact set is a
     finite graph and Lemma H contradicts badness. The planar rulings, whose fibres lie in A, are
     excluded by the local-degree conclusion of Lemma H.
-  * *Not real, with real points.* Bad only if some real point ξ has ξ and −ξ both in Trop(W),
-    with one such point only if every maximal cone meets every limit plane there (Corollary
-    H₂); or, in a real hyperplane, if C′ is a plane through a real v₀ with every relevant
-    direction on ℝv₀ (Corollary H′, for free X). Elsewhere the local lemmas of §§2a–2b are still the
-    source of charts with density, but existence no longer depends on them.
+  * *Not real, with real points.* In no real hyperplane, bad only if (S) fails at some real
+    point (Theorem H) and no maximal cone is transverse to a tangent limit plane at any real
+    point (Corollary H₂). At a branch with a non-real tangent plane T this means that every
+    maximal cone has ξ in its span or lies in Re T, which needs ±ξ ∈ Trop(W). In a real
+    hyperplane, bad only if C′ is a plane through a real v₀ with every relevant direction on
+    ℝv₀ (Corollary H′, for free X). Elsewhere the local lemmas of §§2a–2b are still the source
+    of charts with density, but existence no longer depends on them.
   * *Real components.* A non-dividing one is good for free X, whatever its real points
     (Corollaries H₃ and H′). A dividing one is good if its real branches are even, with lifts
     off Trop(W) that are null-homologous in S³ ∖ Γ, and its isolated real points satisfy (S)
-    (Corollary H₄). This covers a real component whose real points form a small oval near a
+    (Corollary H₄), and also if an isolated real point has a transverse tangent limit plane
+    (Corollary H₂). This covers a real component whose real points form a small oval near a
     direction ξ₀ with ξ₀ ∉ Trop(W) or −ξ₀ ∉ Trop(W), which Lemma E₂χ did not reach. No Gallinaro
     theorem is used.
 * **What is left** (for existence, at generically reduced components, n = 4):
   * the real hyperplane case, for free X, with every relevant direction exceptional (Corollary
     H′): C′ a non-real plane through a real v₀ with every relevant direction on ℝv₀, or C′ real,
     dividing and hyperbolic with respect to every relevant direction, or C′ a real plane;
-  * (S) failing at a non-real component in no real hyperplane: two or more real points ξ with
-    ±ξ ∈ Trop(W), or one at which every maximal cone of Trop(W) meets every limit plane of P_z
-    (Corollary H₂);
+  * (S) failing at a non-real component in no real hyperplane, with every tangent limit plane at
+    every real point met by every maximal cone (Corollary H₂). At a non-real tangent plane T
+    this means Trop(W) = (its cones in Re T) ∪ (half-planes bounded by ℝξ), with ±ξ ∈ Trop(W);
+    at a real one, that every maximal cone meets Re T;
   * dividing real components in no real hyperplane, outside Corollary H₄: an odd real branch
     (as every real component of odd degree has, a twisted cubic for instance), an even branch
-    whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W). And none of
-    the real-type charts, of Lemma E₂χ, or of a real branch of multiplicity ≥ 2.
+    whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W) and no
+    transverse tangent limit plane. And none of the real-type charts, of Lemma E₂χ, or of a real
+    branch of multiplicity ≥ 2.
   * Even there, steps 1–4 of Theorem H still apply to a bad component. For C′ not real, step 5
     of Lemma H reads ±δ₁ deg_P(F) = Σ_Y (term of Y), over the components Y of Ẑ_ℝ that fail (S),
-    for every P = P_{z₀} off the contacts. At a real direction ξ that lies in F a term is a
-    combination of the det(σ, P) over the cones containing ξ, so it vanishes on the limit planes
-    at ξ, as in the proof of Corollary H₂. For C′ real and dividing, the half relation of
-    Corollary H₄ reads δ₊x = Σ (terms on the side of Ẑ⁺), with δ₊ + δ₋ = δ₁.
+    for every P = P_{z₀} off the contacts. At a real direction ξ that lies in F a term is the
+    local intersection number at ξ of a small disc around ξ with c_P, a combination
+    Σ a_σW_σ det(σ, P) over the cones σ ∋ ξ, so it vanishes on the planes through ξ. For C′ real
+    and dividing, the half relation of Corollary H₄ reads δ₊x = Σ (terms on the side of Ẑ⁺), with
+    δ₊ + δ₋ = δ₁.
 * `num/hrel_check.py` (§5) checks step 2 of Theorem H on a component without real points whose
   projection from e₁ is a real conic cone. The contacts over e₁ form a closed loop, the 1-cycle
   that Lemma H requires; the real covector moves along it; and Corollary FK1 gives exponential

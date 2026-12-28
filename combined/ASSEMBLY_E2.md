@@ -479,9 +479,14 @@ which C is generically reduced; otherwise it is of type (M), item 6.
     direction on ℝv₀.
   * Density: Theorem Z_m at the E_m points, and as for face contacts at the wall points.
 * **C′ not real, (S) failing, in no real hyperplane.** Some real point ξ has ±ξ ∈ Trop(W). (In
-  a real hyperplane the previous bullet applies, (S) or not.) If there is only one, C′ is
-  bad only if every maximal cone of Trop(W) meets every limit plane of P_z at ξ (Corollary H₂):
-  at a smooth point with dim R = 1, only if every cone has ξ in its span or lies in Re T_ξC′.
+  a real hyperplane the previous bullet applies, (S) or not.) C′ is bad only if, at every real
+  point and every branch, every maximal cone of Trop(W) meets every tangent limit plane (the
+  planes P with ξ ∈ P ⊆ Re T, T the tangent plane of the branch; Corollary H₂, any number of
+  such points). Near ξ the planes P_z reach a tangent limit plane with both orientations, and
+  the linking pairing with a transverse cone is linear and positive. At a branch with T not
+  real this means that every cone has ξ in its span or lies in Re T, which forces ±ξ ∈ Trop(W)
+  and makes Trop(W) the union of its cones in Re T and half-planes bounded by ℝξ; with T real,
+  that every cone meets Re T.
   At such points the local lemmas (E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂κ⁺, E₂β, E₂π, E₂π′, Corollary W₈′,
   Theorem LS_W) still give charts, except when R_B = ℝr_B with every two-sided zero ray on ℝξ₀
   and every cone with the sign condition containing ξ₀ in its span; when R_B has dimension 2 and
@@ -492,7 +497,8 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   real hyperplanes, conjugation maps a fibre of the circle bundle onto the same great circle with
   the opposite orientation, and the two fibres are joined off the contacts. In one, C′ has no
   exceptional direction.
-* **C′ real and dividing.** In a real hyperplane, good for free X unless it is hyperbolic with
+* **C′ real and dividing.** Good if an isolated real point has a transverse tangent limit plane
+  (Corollary H₂). In a real hyperplane, good for free X unless it is hyperbolic with
   respect to every relevant direction (Corollary H′; the light cone with timelike relevant rays,
   the blind spot (B) of Theorem P for curves one dimension up), or a real plane. Otherwise, good
   if every real branch is even with a lift off Trop(W) that is null-homologous in S³ ∖ Γ, and
@@ -512,9 +518,10 @@ So for n = 4 a generically reduced component is bad only through closed conditio
 * in a real hyperplane H (for free X): a non-real plane through a real v₀ with every relevant
   direction of Trop(W) ∩ H on ℝv₀, a dividing real component hyperbolic with respect to every
   relevant direction, or a real plane;
-* or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), or a
-  dividing real component whose real branches are odd, meet Trop(W) or link Γ, with degenerate
-  data of the local and real-type charts there.
+* or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W) and
+  every tangent limit plane at every real point met by every maximal cone, or a dividing real
+  component whose real branches are odd, meet Trop(W) or link Γ, with degenerate data of the
+  local and real-type charts there.
 
 Gallinaro's theorem is needed only at dividing real components outside Corollary H₄, with s = 0
 and none of the charts above.
