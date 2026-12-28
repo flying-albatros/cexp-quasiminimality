@@ -192,18 +192,19 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma TB (the boundary terms are bivectors through the real point) | [P] | 236 | 2. The Hermitian form of a bad component (approach C) |
-| Proposition HF (the Hermitian form of a bad component) | [P] | 261 | 2. The Hermitian form of a bad component (approach C) |
-| Corollary HF₁ (a decomposable boundary bivector) | [P] | 289 | 2. The Hermitian form of a bad component (approach C) |
-| Lemma HT (the sign of h_M at a real point) | [P] | 325 | 2. The Hermitian form of a bad component (approach C) |
-| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 364 | 2. The Hermitian form of a bad component (approach C) |
-| Lemma HF₂ (components that share a ruling) | [P] | 404 | 2. The Hermitian form of a bad component (approach C) |
-| Lemma FP (a surface has at most two fibration planes) | [P] | 423 | 3. Fibration planes (approach E) |
-| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 457 | 3. Fibration planes (approach E) |
-| Theorem KD (Kronecker sheets from the degree of χ) | [P] | 530 | 4. The degree of the coincidence character (item 1) |
-| Proposition KD₂ (the frozen tangent case) | [P] | 623 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 703 | 5. What is left, and where approach C stops |
-| Question MP (positivity of the leading count) | [C] | 728 | 5. What is left, and where approach C stops |
+| Lemma TB (the boundary terms are bivectors through the real point) | [P] | 237 | 2. The Hermitian form of a bad component (approach C) |
+| Proposition HF (the Hermitian form of a bad component) | [P] | 262 | 2. The Hermitian form of a bad component (approach C) |
+| Corollary HF₁ (a decomposable boundary bivector) | [P] | 290 | 2. The Hermitian form of a bad component (approach C) |
+| Lemma HT (the sign of h_M at a real point) | [P] | 326 | 2. The Hermitian form of a bad component (approach C) |
+| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 365 | 2. The Hermitian form of a bad component (approach C) |
+| Lemma HF₂ (components that share a ruling) | [P] | 405 | 2. The Hermitian form of a bad component (approach C) |
+| Lemma FP (a surface has at most two fibration planes) | [P] | 424 | 3. Fibration planes (approach E) |
+| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 458 | 3. Fibration planes (approach E) |
+| Theorem KD (Kronecker sheets from the degree of χ) | [P] | 531 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₃ (density on a rigid plane) | [P] | 623 | 4. The degree of the coincidence character (item 1) |
+| Proposition KD₂ (the frozen tangent case) | [P] | 676 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 756 | 5. What is left, and where approach C stops |
+| Question MP (positivity of the leading count) | [C] | 781 | 5. What is left, and where approach C stops |
 
 ## `combined/GOOD_FANS.md`
 

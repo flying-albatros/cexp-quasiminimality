@@ -169,7 +169,9 @@ Z_GK, ZR, ZI_K, ZI_KK, PCZ and others), except:
 * non-products: the Kronecker-type and log-scale charts on components in rational hyperplanes;
   end charts for e ≥ 3 in degenerate face cases;
 * the new n = 4 charts of Corollaries RP, RP₂, RP₀ and Lemma FC (only Proposition BC₂ᵢ has a
-  density statement so far);
+  density statement so far), and the points of Theorem KD and Proposition KD₂ when the
+  direction of the offset is constant (Corollary KD₃ of `combined/GLOBAL_N4.md` gives density
+  when it moves);
 * everything not yet shown to exist (§2).
 
 ## 4. Route B (only if route A stalls)

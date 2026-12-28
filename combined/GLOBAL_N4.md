@@ -17,7 +17,8 @@ and §1 says where each one breaks.
   and it finds the points without deciding which of them they tend to. It fails only in the
   frozen tangent case, where the offset has a constant direction tangent at w* to the bad set
   B of χ. Proposition KD₂ treats that case on polydiscs, with Ax's theorem. Item 1 is left only
-  with a double cancellation: the next-order offset also matches the curvature of B.
+  with a double cancellation: the next-order offset also matches the curvature of B. Corollary
+  KD₃ gives Zariski density when the direction of the offset moves.
 * §5, what is left. By Corollary KD₁, the global question for n = 4 is Question MP plus the
   doubly cancelling planes of item 1. Question MP asks for the positivity of the leading count;
   it is the analogue of Gallinaro's Lemma 7.9, and it is false without reducedness. Then item 3
@@ -614,6 +615,58 @@ independent of k.
     the only point of the fibre, and no earlier chart covers this plane.
   * Here Λ = {t₁ = 0}, and the offset z₁(u) = (ε₁/u₁, ε₂/u₂) is never on it. Theorem KD predicts
     two points on every sheet, and Newton's method finds exactly two on each.
+
+**Density.** Route A needs Zariski-dense exponential points. In the generic case of Theorem KD
+they follow from Lemma PL of `PRODUCTS_SURFACE.md` §4d, once the points are written as the
+integer values of one holomorphic map on one sheet.
+
+> **Corollary KD₃ (density on a rigid plane) [P].** In the setting of Theorem KD, rigid case,
+> suppose the direction [z_j] is not constant on ℙ(Π_ℂ). Then the exponential points of X × W
+> are Zariski dense in X × W.
+
+*Proof.*
+1. **A good cone.**
+   * [z_j] is not constant, so the homogeneous map z_j has rank 2: a map of rank ≤ 1 would have
+     a cone as image, hence a line.
+   * Choose a real ξ ∈ Θ with z_j(ξ) ∉ Λ ∪ {0}, at which [z_j] has non-zero derivative.
+   * Choose the cone K of Theorem KD so thin that the directions t_k/|t_k| (k ∈ K, |k| large)
+     lie in a contractible neighbourhood N ⊆ S³ of an embedded arc or a point, at positive
+     angle from Λ. Put 𝒟 := {t : 0 < |t| < ρ, t/|t| ∈ N}.
+2. **One sheet.**
+   * By step 2 of Theorem KD, 𝒟 misses G for ρ small. 𝒟 is contractible, so χ⁻¹(w*e^𝒟) is the
+     disjoint union of d sheets U₁, …, U_d, each mapped biholomorphically onto w*e^𝒟.
+   * Fix on each U_l a branch L_l of Log s′. 𝒟 is covered by a chain of O(log(1/|t|)) balls of
+     radius ≍ |t| from a base point to t, and on each, Im L_l varies by O(log(1/|t|)) (step 4 of
+     Theorem KD). So |L_l| = O((log|k|)²) at the points over D″_k.
+3. **The map.**
+   * On a conic neighbourhood 𝒰 of 2πiK, for |u| large, t(u) := z(u) − z₀ is injective. Indeed
+     z_j is a local biholomorphism there, [z_j] is injective near [ξ], and z_j(λu) = λ^{−j}z_j(u)
+     with λ near ℝ₊. Choose N and ρ so that 𝒟 ⊆ t(𝒰). Then t has a holomorphic inverse t⁻¹ on 𝒟.
+   * On U_l put 𝔪(s) := (t⁻¹(log(χ(s)/w*)) − L_l(s))/2πi. It is holomorphic, and definable in
+     ℝ_{an,exp}: t⁻¹ has a semialgebraic graph, and the logarithms are taken on fixed branches.
+   * For every s ∈ U_l the point y(s) := (u, z(u)), with u := 2πi𝔪(s) + L_l(s) = t⁻¹(·), lies in
+     X, and e^{z(u)} = χ(s). So y(s) is an exponential point exactly when 𝔪(s) ∈ ℤ². This is the
+     form Y(p(𝔪(s)), s) of Lemma PL, with ω₁, ω₂ = e₁, e₂ and p₁ = (0, 0, p″) for a fixed p″.
+4. **Many integer values.**
+   * The fixed points of Theorem KD in U_l are integer points of 𝔪. Choose l so that U_l contains
+     ≳ T² of them with |k| ≤ T, which is possible up to a factor 9d.
+   * On the sheet over D″_k, 𝔪 ∘ σ = (t⁻¹ − λ)/2πi + const, and D(𝔪 ∘ σ) = Dt⁻¹(I − DΦ)/2πi,
+     with |DΦ| = O(log|k|/|k|) as in step 5 of Theorem KD. So 𝔪 is a local biholomorphism at the
+     fixed points.
+   * By o-minimality, the isolated points of the fibres of 𝔪 are uniformly bounded in number, so
+     the fixed points take ≳ T² distinct integer values.
+   * These values have |𝔪| ≤ CT by step 2. So #(𝔪(U_l) ∩ ℤ² ∩ [−CT, CT]²) ≳ T², which is (PL2).
+5. **Lemma PL.**
+   * (PL3) is (E): dlog T_sW ∩ Π_ℂ = 0 at generic s.
+   * The proof of Lemma PL uses only that U is a connected open subset of W, with a fixed branch
+     of log s, on which 𝔪 is holomorphic and definable. So it applies to U_l and gives the
+     density. ∎
+
+* With Proposition KD₂ the same proof applies to frozen offsets with rank-2 t on polydisc-shaped
+  regions. It is not written out here: 𝒟 must then be a union of polydiscs that is contractible
+  and misses G.
+* In the hyperbola examples of §1.1 and §4, [z₁] = [ε₁/u₁ : ε₂/u₂] is not constant, so their
+  exponential points are Zariski dense.
 
 **The frozen tangent case.** Here the targets t_k approach 0 along ν, tangentially to B. A ball
 about t_k that misses B is then too small for step 5, but a polydisc long in the direction ν is
