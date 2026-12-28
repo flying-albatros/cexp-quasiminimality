@@ -3437,7 +3437,7 @@ maximal cones cross H, and over the cones inside H.
   * C′ real and dividing, exceptional for every relevant direction (hyperbolic with respect to
     those off ℙ(C′)): the blind spot (B) of Theorem P of `KRONECKER.md`, one dimension up. The
     light cone with timelike relevant rays is an example. No non-real contact lies over those
-    directions, and only the real-type charts of §§2a–2b and the cones inside H remain;
+    directions. *Since then:* the real-type rows settle it unless C′ is a plane (Corollary RT);
   * C′ a real plane, which Lemma RH excludes: its real locus is an odd branch, as in Corollary H₄.
 * The exception (ii) of §2h, and the example of Theorem LS_W, have maximal cones inside H; there
   the contacts on e₁ form an arc, as Lemma RH says they must.
@@ -3654,33 +3654,48 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
   non-zero fibre term would make F̂ locally onto along its fibre (step 6 of Lemma H), which step 4
   of Theorem H excludes. So x = 0, a contradiction. ∎
 
-> **Corollary RT (real components with a real arc) [P, Gal].** Let n = 4, X a complete
+> **Corollary RT (real components with a real arc) [P; Gal when s = 0].** Let n = 4, X a complete
 > intersection and W free and schön, with X × W free and rotund, as in Theorem PS. Let C′ be a
-> real component of C along which C is generically reduced, whose real locus contains an arc, and
-> which lies in no rational hyperplane. Then X × W has infinitely many exponential points, by
-> Corollary GG at a generic real point of C′ or by Lemmas D2 and CYL.
+> real component of C along which C is generically reduced, whose real locus contains an arc,
+> and which is not a plane, or is a plane in no rational hyperplane. Then X × W has infinitely
+> many exponential points, by the real-type rows of Theorem PS at a generic real point of C′ or
+> by Lemmas D2 and CYL. Gallinaro's theorem is used only when C′ lies in no rational hyperplane.
 
-*Proof.*
-1. **s = 0 at generic real points.** At a smooth real point ξ of C′ the real part of the row
-   space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (real type). If a rational q lay in R(ξ) for the
-   points of an open arc, one q would serve on a subarc, by Baire. Then q ⊥ T_ξC′ there, an
-   algebraic condition on ξ, so on all of C′, and C′ ⊆ q^⊥ ⊗ ℂ (Euler: ξ ∈ T_ξC′). So the points
-   of an arc where the row space contains a rational vector are countably many.
-2. **(E) or D2.** The real points where (E) fails form a closed set, since for each s the
-   condition is a rank condition. If it misses a point of the arc, it misses a subarc, which has
-   a point ξ₀ with s = 0 that is smooth on C with C reduced there. The real-type row with s = 0 of
-   Theorem PS (Corollary GG, which then needs only (E)) gives the points.
-3. Otherwise (E) fails on an arc, which is Zariski dense in C′, and Lemma D2 gives a rational R of
-   dimension r ≥ 1 with C′ + R_ℂ = C′ and W fibred by curves in cosets of T_R. r = 2 would make C′
-   the rational plane R_ℂ, which lies in a rational hyperplane. So r = 1, a curve in a coset of
-   the one-dimensional T_R is the coset, W is T_R-invariant, and Lemma CYL (with Theorem PCZ or
-   Lemma PL) gives the points. ∎
+*Proof.* Let s(ξ) be the dimension of the rational part of the row space at a smooth real point ξ.
+The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (real type).
+1. **The generic s.** If a rational q lay in R(ξ) for the points of an open arc, one q would
+   serve on a subarc, by Baire. Then q ⊥ T_ξC′ there, an algebraic condition on ξ, so on all of
+   C′, and C′ ⊆ q^⊥ ⊗ ℂ (Euler: ξ ∈ T_ξC′). Two independent such q would make C′ a plane. So
+   at all but countably many points of an arc, s = 0 if C′ lies in no rational hyperplane, and
+   s = 1 if it lies in one and is not a plane.
+2. **(E) fails on an arc.** Then Lemma D2 gives a rational R of dimension r ≥ 1 with
+   C′ + R_ℂ = C′ and W fibred by curves in cosets of T_R. r = 2 would make C′ the rational plane
+   R_ℂ. So r = 1, a curve in a coset of the one-dimensional T_R is the coset, W is
+   T_R-invariant, and Lemma CYL (with Theorem PCZ or Lemma PL) gives the points.
+3. **Otherwise** the set where (E) fails is closed (for each s it is a rank condition), so (E)
+   holds on a subarc. Take there a point ξ₀ with the generic s, smooth on C, with C reduced.
+   * *s = 0.* The real-type row with s = 0 of Theorem PS: Corollary GG, which needs only (E) and
+     Gallinaro's theorem.
+   * *s = 1, w* attained.* Corollary GG with Remark GG₁, without Gallinaro, at a component F of
+     χ⁻¹(w*) on which χ is a submersion somewhere, if h_F is not constant; at a fibre that is
+     non-reduced along every component, Proposition LSᵢ. Both need h_F non-constant, and (ν⁺)
+     for Theorem LS₂⁺ and Proposition UD, which Lemma NC gives at generic points for free X.
+   * *s = 1, w* omitted.* This is case (γ), and Theorem GC gives a coincidence curve in case (α)
+     of Theorem LS₂, where h_D is not constant by Lemma HD(c), or a corner with the sign
+     condition, where Theorem LS₂c applies, with (ν) replaced by (ν⁺) through Proposition UD.
+   * *Constant data.* h_F constant at ξ means L₂′(ξ) ∈ ℂR_F, with rank R_F ≥ 3. If that held
+     for the points of a subarc, then, as in Lemma HD(d), one F (one 1-dimensional subtorus,
+     by countability) would serve, the conormal planes ℂq + ℂL₂′(ξ) would lie in ℂR_F on all of
+     C′, and C′ + V = C′ for the line V := (R_F)^⊥ ⊗ ℂ: C′ would be a plane. The same holds for Θ
+     constant in case (β), by Lemma HD(d). So at a generic point of a subarc the data are not
+     constant. ∎
 
 * A real component without a real arc has Ẑ(ℝ) empty, so it is not dividing, and Corollary H₃
-  with Corollary H′ settles it for free X without Gallinaro. So among real components only those
-  in a rational hyperplane are left, where s ≥ 1 at every real point: the real-type rows with
-  s = 1 (and the rational planes of D2, s = 2).
-* Corollaries H₃ and H₄ remain the Gallinaro-free cases.
+  with Corollary H′ settles it for free X without Gallinaro. So among real components only planes
+  in a rational hyperplane are left: rational planes (D2, item 7 of `ASSEMBLY_E2.md` §3, s = 2)
+  and irrational planes in one rational hyperplane (s = 1 at every point, the rigid case of
+  §4b).
+* Corollaries H₃ and H₄ remain the Gallinaro-free cases off rational hyperplanes.
 
 * *Correction.* The first version of this section stated Lemma H and Theorem H for real
   components too, with a Corollary H₁ allowing one odd real branch. Both used the relation of
@@ -3716,10 +3731,10 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
     theorem is used.
 * **What is left** (for existence, at generically reduced components, n = 4):
   * the real hyperplane case, for free X, with every relevant direction exceptional (Corollary
-    H′): C′ real, dividing and hyperbolic with respect to every relevant direction, and (by
-    Corollary RT) the hyperplane rational, or C′ a rational plane. A non-real plane through a
-    real v₀ with every relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL), and
-    Lemma CYL then gives the points;
+    H′): C′ real and hyperbolic with respect to every relevant direction, which by Corollary RT
+    leaves only planes in a rational hyperplane. A non-real plane through a real v₀ with every
+    relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL), and Lemma CYL then
+    gives the points;
   * (S) failing at a non-real component in no real hyperplane, with every branch at every real
     point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ; at a
     smooth point the first non-real order k is even (Corollary H₂, Lemmas LIN and CYL). And some

@@ -1119,12 +1119,11 @@ them.*
         direction of Trop(W) ∩ H exceptional: C′ a non-real plane through a real v₀ with all of
         them on ℝv₀, which by Lemma RL (a slice of Trop(W) parallel to H is then a compact
         balanced graph after projecting along v₀) makes W invariant under T_{v₀}, so that Lemma
-        CYL applies; or C′ real, dividing and hyperbolic with
-        respect to all of them, in a rational hyperplane by Corollary RT, the blind
+        CYL applies; or C′ real, dividing and hyperbolic with respect to all of them, the blind
         spot (B) of Theorem P for curves one dimension up (the light cone with timelike relevant
-        rays), where the real-type rows with s = 1 are what is left (after Propositions UD and
-        UD_c, only the chains of coincidence cosets with Θ constant of Lemmas HD and DD); or C′
-        a rational plane (D2).
+        rays). By Corollary RT the real-type rows settle the latter unless C′ is a plane in a
+        rational hyperplane: a rational plane (D2) or an irrational one with s = 1 (the rigid
+        case of `PRODUCTS_SURFACE.md` §4b).
         For X not free, also the rational hyperplanes where (ν_W) fails (Theorem LS_W).
      2. *Non-real components failing (S), in no real hyperplane* (Theorem H covers (S)). A bad
         one has, by Corollary H₂ and Lemma LIN, only real tangent planes T at the branches of
@@ -1212,9 +1211,8 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
 * *Where it stands.* By Theorem H and its corollaries the test is now global on each component,
   and only two kinds of component are left, both closed conditions (step 1 above, "Left for
   n = 4"):
-  * real components in a rational hyperplane that are exceptional for every relevant direction
-    there (Lemma RH, Corollary H′, Corollary RT; for free X), with the real-type rows of s = 1
-    failing, and rational planes (D2);
+  * real planes in a rational hyperplane: rational planes (D2) and irrational planes with s = 1
+    (Corollary RT settles every other real component with a real arc);
   * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), whose
     real points have only real tangent planes, each met by the span of every maximal cone,
     and with a point where (S) fails whose second-order data are degenerate or which has a
@@ -1224,10 +1222,10 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
     components with a real arc off rational hyperplanes with Gallinaro's theorem (Corollary
     RT).
   * What finishing n = 4 still needs, in order: the boundary terms at the degenerate points of
-    the second kind (next order, cusps); the real-type rows with s = 1 at real components in a
-    rational hyperplane; and the (M) and D2 leftovers. None of these is a closed argument yet.
-    (The case deg X′ = 1 of Lemma CYL is now Lemma PL; dividing real components off rational
-    hyperplanes are Corollary RT.)
+    the second kind (next order, cusps); real planes in a rational hyperplane (the rigid case
+    with s = 1, and D2); and the (M) and D2 leftovers. None of these is a closed argument yet.
+    (The case deg X′ = 1 of Lemma CYL is now Lemma PL; real components with a real arc that are
+    not planes are Corollary RT.)
   * Type (N), the strong form of RI for one component (§4.2), is settled for n = 4 and free X
     (Theorem H, Corollaries H₃ and H′), at generically reduced components.
 
@@ -1261,11 +1259,10 @@ Lemma G_N on route B and chart completeness on route A.
     sense of Theorem M2_P, through the items of `ASSEMBLY_E2.md` §3. One bad component is not
     enough: some bad components carry no exponential points even when V has many (Lemma D2₀,
     Example HD). For n = 4 and free X a generically reduced bad component has real points. With
-    Gallinaro's theorem it is either a real component in a rational hyperplane, hyperbolic with
-    respect to every relevant direction there (or a rational plane), or a non-real component in
-    no real hyperplane whose real points have only real tangent planes and include a point where
-    (S) fails with degenerate second-order data or a cusp (Theorem H and its corollaries, Lemmas
-    RH, LIN, RL, Corollary RT).
+    Gallinaro's theorem it is either a real plane in a rational hyperplane, or a non-real
+    component in no real hyperplane whose real points have only real tangent planes and include
+    a point where (S) fails with degenerate second-order data or a cusp (Theorem H and its
+    corollaries, Lemmas RH, LIN, RL, Corollary RT).
 
 ## 8. Route B: no escape (WACP)
 

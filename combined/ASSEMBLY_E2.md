@@ -530,11 +530,11 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   the same holds on each half, with δ₁ replaced by the winding number of that half.
 
 So for n = 4 a generically reduced component is bad only through closed conditions:
-* in a rational hyperplane q^⊥ ⊗ ℂ (for free X): a dividing real component hyperbolic with
-  respect to every relevant direction, where s ≥ 1 at every real point, with the s = 1 real-type
-  rows failing (items 3 and 4), or a rational plane (D2, item 7). A non-real plane through v₀
-  with every relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL), and an
-  irrational real hyperplane leaves nothing, with Gallinaro (Corollary RT);
+* a real plane in a rational hyperplane: a rational plane (D2, item 7, s = 2) or an irrational
+  plane in one rational hyperplane (s = 1 at every point, the rigid case). Every other real
+  component with a real arc is good by the real-type rows (Corollary RT; Gallinaro only off
+  rational hyperplanes), one without is good by Corollary H₃, and a non-real plane through v₀
+  with every relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone,
   with a degenerate point where (S) fails (Corollary H₅). Dividing real components off rational
@@ -544,8 +544,10 @@ Gallinaro's theorem is needed only at dividing real components outside Corollary
 and none of the charts above. *Since then (Corollary RT):* there it settles them. For a real
 component with a real arc in no rational hyperplane, s = 0 at all but countably many points of
 an arc; where (E) holds, Corollary GG applies; where it fails on an arc, Lemma D2 gives r = 1,
-since r = 2 would make C′ a rational plane, and Lemma CYL applies. So among real components only
-those in a rational hyperplane are left (s ≥ 1 at every real point).
+since r = 2 would make C′ a rational plane, and Lemma CYL applies. In a rational hyperplane and
+not a plane, s = 1 at generic real points, and the s = 1 real-type rows apply without
+Gallinaro: constant data on an arc would make C′ a plane (Lemma HD(d) and its interior form).
+So among real components only planes in a rational hyperplane are left.
 
 > **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X free, W free, and C
 > generically reduced. Then the components of C are not all D2 components with r = 2. So if (E)
