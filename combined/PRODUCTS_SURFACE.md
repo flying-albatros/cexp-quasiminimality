@@ -3641,6 +3641,45 @@ R^⊥ ⊗ ℂ, against s = 0. So r = 1, W is T_R-invariant, and Lemma CYL gives 
 * For item 2 of the n = 4 residue: a bad non-real component in no real hyperplane has s ≥ 1 at
   every real point that is smooth on C. With Corollary H₂ and Lemma LIN its real tangent planes
   are real, so each Re T_ξ lies in a rational hyperplane.
+  *Since then (Corollary RP₀ below):* the points with s = 1 give exponential points too, without
+  Gallinaro, outside a line condition, so only s = 2 is left there.
+
+> **Corollary RP₀ (a smooth real point of real type with s = 1) [P].** Let n = 4, X and W as in
+> Corollary RT, and ξ₀ a smooth real point of C, at which C is reduced, with T := T_{ξ₀}C real
+> and Re T in exactly one rational hyperplane q^⊥ (real type, s = 1). The component through ξ₀
+> may be real or not. Then X × W has infinitely many exponential points, by Lemma CYL,
+> Corollary GG with Remark GG₁, Proposition LSᵢ, or Theorems LS₂(α), LS₂c (through Theorem GC
+> or Lemma TC), unless the condition (ν⁺) fails at every chart that these give. For free X that
+> needs ξ₀ on the real line of the chart's L-direction (Lemma NC(b)): ξ₀ ∈ ℝv_D at a coincidence
+> curve D in case (α), or ξ₀ ∈ ℝ(v_ρ − ζv_ρ′) with ζ real at a corner. No Gallinaro theorem is
+> used.
+
+*Proof.* This is the proof of Corollary RP at the single point ξ₀, with Re T in place of Q. The
+rows q, L₂′ span T^⊥ and can be taken real, so G lies in a real line and is dense in it, and an
+omitted w* is in case (γ).
+1. **(E) fails.** Lemma EF gives a rational R ⊆ ker L(ξ₀) = T of dimension r ≥ 1 along whose
+   cosets W is fibred. r = 2 would make T rational (s = 2), so r = 1, W is T_R-invariant, and
+   Lemma CYL applies.
+2. **w* omitted.** Theorem GC gives a coincidence curve in case (α), where Theorem LS₂(α)
+   applies (h_D non-constant by Lemma HD(c)), or a corner with the sign condition, where
+   Theorem LS₂c applies. Theorem LS₂⁺ and Propositions UD, UD_c replace (ν) by (ν⁺).
+3. **w* attained.** If a component F of χ^{−1}(w*) ∩ W has h_F non-constant, Remark GG₁ or
+   Proposition LSᵢ applies; its chart family has rank 2, since h_F is not constant, so (ν⁺)
+   holds there by Lemma NC(b). Otherwise every component is a coset of a T_v with q·v = 0 and
+   L₂′·v = 0, so v ∈ Re T ∩ ℚ⁴, which is 0 or a line ℚv₀ as Re T is not rational. If it is 0,
+   this is impossible. If it is ℚv₀, either W is T_{v₀}-invariant (Lemma CYL), or Lemma TC gives
+   a coincidence curve over ±v₀, in case (α) as L₂′·v₀ = 0, and Theorem LS₂(α) applies as in
+   step 5 of Corollary RP.
+4. **(ν⁺).** At the charts of steps 2 and 3 the family of Lemma NC has rank 2 unless ξ₀ lies on
+   the stated line. With rank 2, an identity at every order would put X in a rational
+   hyperplane (Lemma NC(b)). ∎
+
+* **For item 2 of the n = 4 residue.** At the real points of a bad non-real component in no real
+  hyperplane the tangent planes are real (Corollary H₂, Lemma LIN). So by Corollaries GG₀
+  [Gal] and RP₀, every real point smooth on C has s = 2 (Re T a rational plane), or s = 1 with
+  ξ₀ ∈ ℝv_D, a ray of Trop(W) up to sign, or ξ₀ ∈ ℝ(v_ρ − ζv_ρ′), in the span of a cone of
+  Trop(W). There the chart family of Lemma NC degenerates to the single direction ξ₀. Without
+  Gallinaro's theorem, also s = 0.
 
 **Real components.** If C′ is real, conjugation c: Ẑ → Ẑ maps A to itself, and it reverses the
 great circles: for ζ ∈ ν(z), F̂(e^{iθ}ζ̄/|ζ|) = Re(e^{−iθ}ζ)/|Re(e^{−iθ}ζ)|. So F̂ maps S_{c(z)}

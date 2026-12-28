@@ -1144,11 +1144,16 @@ them.*
         span σ ⊆ Re T + ℝ Re g₂(p). For rational Re T, W is fibred by curves in cosets of
         T_{Re T}, as in Lemma D2. With Gallinaro's theorem, s ≥ 1 at every real point smooth
         on C (Corollary GG₀: at s = 0 Corollary GG applies under (E), and Lemmas EF and CYL
-        without it), so each real tangent plane lies in a rational hyperplane. And at such points
-        the local lemmas give no chart: every
-        two-sided zero ray on ℝξ₀ with every cone of the sign condition containing ξ₀ in its
-        span; a real tangent plane met by every cone; or flat stars in span(ξ₀, v_ρ) or with
-        j_b = j₀.
+        without it), so each real tangent plane lies in a rational hyperplane. By Corollary RP₀
+        (no Gallinaro), a point with s = 1 gives exponential points through the real-type rows
+        (Theorem GC, Lemma TC, Theorems LS₂(α), LS₂c, Remark GG₁), unless ξ₀ lies on the real
+        line of every chart's L-direction (a ray ℝv_D of Trop(W), or ℝ(v_ρ − ζv_ρ′) in the span
+        of a cone), where the family of Lemma NC degenerates. So the smooth real points of a bad
+        one have s = 2, with Re T rational and W fibred by curves in T_{Re T}-cosets ((E) fails
+        there: the D2 structure at an isolated point), or lie on those lines. And at such points
+        the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone of the
+        sign condition containing ξ₀ in its span; a real tangent plane met by every cone; or flat
+        stars in span(ξ₀, v_ρ) or with j_b = j₀.
      3. ~~*Dividing real components in no real hyperplane, outside Corollaries H₄ and H₂.*~~
         *Since then (Corollary RT, with Gallinaro's theorem):* a real component with a real arc
         in no rational hyperplane is good. At generic real points s = 0, so Corollary GG needs
@@ -1233,11 +1238,12 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
   * non-real components in no real hyperplane with a real point ξ having ±ξ ∈ Trop(W), whose
     real points have only real tangent planes, each met by the span of every maximal cone,
     and with a point where (S) fails whose second-order data are degenerate or which has a
-    cuspidal branch (Corollaries H₂ and H₅, Lemma LIN). There the local lemmas are still the
-    tools, and Lemma H adds a linear relation between the linking numbers of their boundary
-    loops. Non-dividing real components are good for free X (Corollaries H₃, H′), and real
-    components with a real arc off rational hyperplanes with Gallinaro's theorem (Corollary
-    RT).
+    cuspidal branch (Corollaries H₂ and H₅, Lemma LIN). Their smooth real points have s = 2,
+    or s = 1 on the degenerate lines of Corollary RP₀, or (without Gallinaro) s = 0. There the
+    local lemmas are still the tools, and Lemma H adds a linear relation between the linking
+    numbers of their boundary loops. Non-dividing real components are good for free X
+    (Corollaries H₃, H′), and real components with a real arc off rational hyperplanes with
+    Gallinaro's theorem (Corollary RT).
   * What finishing n = 4 still needs, in order: the boundary terms at the degenerate points of
     the second kind (next order, cusps); the rigid rational real planes (constant coincidence
     value, or (E) failing); and the (M) and D2 leftovers. None of these is a closed argument

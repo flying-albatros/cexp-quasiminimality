@@ -555,6 +555,9 @@ So for n = 4 a generically reduced component is bad only through closed conditio
   whose branches at real points have real tangent planes met by the span of every maximal cone,
   with a degenerate point where (S) fails (Corollary H₅), and, with Gallinaro, s ≥ 1 at every
   real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and CYL otherwise).
+  By Corollary RP₀ (no Gallinaro), s = 1 there only on the degenerate lines of Lemma NC(b)
+  (ξ₀ on a ray of Trop(W) up to sign, or in the span of a cone); otherwise s = 2, with Re T
+  rational, W fibred by curves in T_{Re T}-cosets and (E) failing at ξ₀.
 
 Gallinaro's theorem is needed only at dividing real components outside Corollary H₄, with s = 0
 and none of the charts above, and in Corollary GG₀ at the real points of non-real components. *Since then (Corollary RT):* there it settles them. For a real
