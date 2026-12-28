@@ -1124,7 +1124,8 @@ them.*
         rays). By Corollary RT the real-type rows settle the latter unless C′ is a plane in a
         rational hyperplane: a rational plane (D2) or an irrational one with s = 1, which is
         left only when q·y tends to a constant along its end (the remark after Corollary RT).
-        For X not free, also the rational hyperplanes where (ν_W) fails (Theorem LS_W).
+        (For X not free, also the rational hyperplanes where (ν_W) fails, Theorem LS_W; but
+        X × W free includes X additively free, so this is outside the conjecture.)
      2. *Non-real components failing (S), in no real hyperplane* (Theorem H covers (S)). A bad
         one has, by Corollary H₂ and Lemma LIN, only real tangent planes T at the branches of
         its real points, each met by the span of every maximal cone, with even first non-real

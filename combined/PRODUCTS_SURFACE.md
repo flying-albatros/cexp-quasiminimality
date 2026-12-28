@@ -3573,7 +3573,8 @@ dimension 2, connected through codimension one (Cartwright–Payne), and spans �
 * **Then Lemma CYL (§1) applies** with R = ℚv: the exponential points of X × W are those of
   X′ × W′ lifted, with X′ the closure of the image of X modulo ℂv (a surface, by rotundity) and
   W′ = W/T_v a free curve. Theorem PCZ gives them when deg X′ ≥ 2, and Lemma PL of §1 when X′ is
-  an affine plane. Density in X × W is not claimed (the remark after Lemma CYL).
+  an affine plane. Density in X × W is Propositions Z_CYL and Z_CYL′ of §1, under their
+  conditions.
 * So in Corollary H₂ a branch with a non-real tangent plane is never an obstruction.
 
 > **Corollary H₅ (thin boundary loops at real tangent planes) [P].** Let n = 4 and W free, and
