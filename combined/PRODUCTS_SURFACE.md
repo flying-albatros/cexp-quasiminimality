@@ -4915,6 +4915,12 @@ near each of them for K large. ∎
     f^{−1}(0) is non-étale or has [n(ξ)] tangent to f(D) or f(D′) for every ξ (which needs
     [n] constant), and every coincidence curve has [κ] constant and different from every
     [n(ξ)] (or [n] exceptional), or n ≡ 0.
+* **Density.** In the rigid case ν does not depend on the sheet, so every sheet of Λ with
+  |p − Kξ₀| bounded gives a point, and for n = 4, Λ is a lattice plane with ξ₀ in its real span.
+  The proof of Theorem Z_BC₂ (§4d) then applies verbatim, with x = (t, γ) → (0, γ₁) in place of
+  case (b) of Theorem BC₂: the exponential points are Zariski dense in X × W under the analogue
+  of (BC-ND), that the Jacobian of the chart equations in the lattice coordinates (𝔪₁, 𝔪₂) is
+  invertible at the points.
 * `num/bc2i_check.py` (§5): X = {(y₁ − a)(y₂ − b) = ε₁} × {(y₃ − c)(y₄ − d) = ε₂}, a product of
   hyperbolas with the rigid plane span(e₂, e₄), and W = {w₁ = e^a + (w₃ − e^c)(1 + w₂),
   w₄ = B + w₂ + w₃}, whose fibre over w* = (e^a, e^c) is the curve w₁ = e^a, w₃ = e^c. Here
