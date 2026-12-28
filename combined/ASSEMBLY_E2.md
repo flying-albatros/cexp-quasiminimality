@@ -488,7 +488,10 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   and makes W invariant under the torus T_ξ (Lemma LIN, projecting Trop(W) along ξ), and then X × W
   reduces to a surface times a curve in n = 3, where Theorem PCZ gives the points (Lemma CYL),
   unless X maps onto a plane modulo ℂξ. With T real it means span σ ∩ Re T ≠ 0 for every
-  maximal cone σ; for rational Re T, W is then fibred by curves in cosets of T_{Re T}.
+  maximal cone σ; for rational Re T, W is then fibred by curves in cosets of T_{Re T}. At a smooth
+  point with T real and odd first non-real order k (Lemma E₂τ⁺) the planes through ξ in
+  Re T + ℝν_k are reached with both orientations too, and Lemma LIN applies again: only even k
+  is left there.
   At such points the local lemmas (E₂X, E₂ρ, E₂τ, E₂τ⁺, E₂κ⁺, E₂β, E₂π, E₂π′, Corollary W₈′,
   Theorem LS_W) still give charts, except when R_B = ℝr_B with every two-sided zero ray on ℝξ₀
   and every cone with the sign condition containing ξ₀ in its span; when R_B has dimension 2 and

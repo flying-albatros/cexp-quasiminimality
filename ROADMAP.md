@@ -1124,8 +1124,10 @@ them.*
      2. *Non-real components failing (S), in no real hyperplane,* whose branches at real points
         all have real tangent planes T with span σ ∩ Re T ≠ 0 for every maximal cone σ
         (Corollary H₂, Lemmas LIN and CYL; a non-real T is left only with W invariant
-        under T_ξ and X a plane modulo ℂξ). For rational Re T, W is then fibred by curves in
-        cosets of T_{Re T}, as in Lemma D2. And at such points
+        under T_ξ and X a plane modulo ℂξ). At a smooth point the first non-real order k of
+        Lemma E₂τ⁺ is even: for odd k the planes through ξ in Re T + ℝν_k are reached with both
+        orientations, and Lemma LIN applies. For rational Re T, W is fibred by curves in cosets
+        of T_{Re T}, as in Lemma D2. And at such points
         the local lemmas give no chart: every two-sided zero ray on ℝξ₀ with every cone of the
         sign condition containing ξ₀ in its span; a real tangent plane met by every cone; or
         flat stars in span(ξ₀, v_ρ) or with j_b = j₀.
