@@ -3612,6 +3612,23 @@ D = {|τ| ≤ ε}. It is enough to show [b_ξ] = 0, since then x = 0, against Le
 * `num/h5_check.py` (§5) checks steps 1–3: the loop has winding number 0 around every edge in
   the allowed positions, and 1 around an edge along −h.
 
+> **Corollary GG₀ (a smooth real point with s = 0) [P, Gal].** In the setting of Theorem PS (X a
+> complete intersection, W free and schön, X × W rotund), let ξ₀ be a smooth real point of C at
+> which the complex row space of L(ξ₀) contains no rational vector (s = 0), whatever dim R(ξ₀).
+> Then X × W has infinitely many exponential points.
+
+*Proof.* If (E) holds, this is Corollary GG, which then needs only (E) and (F) (the proof of
+Theorem PS). If (E) fails, Lemma EF gives a rational R ⊆ ker L(ξ₀) of dimension r ≥ 1 along
+whose cosets W is fibred. r = 2 would give R_ℂ = ker L(ξ₀), so the row space would be the rational
+R^⊥ ⊗ ℂ, against s = 0. So r = 1, W is T_R-invariant, and Lemma CYL gives the points. ∎
+
+* So, with Gallinaro's theorem, the real points matter only where s ≥ 1, that is, where T_ξC lies
+  in a rational hyperplane, and at singular points of C. The Gallinaro-free lemmas of §§2a–2b and
+  of this section remain the source of density and of the cases without Gallinaro.
+* For item 2 of the n = 4 residue: a bad non-real component in no real hyperplane has s ≥ 1 at
+  every real point that is smooth on C. With Corollary H₂ and Lemma LIN its real tangent planes
+  are real, so each Re T_ξ lies in a rational hyperplane.
+
 **Real components.** If C′ is real, conjugation c: Ẑ → Ẑ maps A to itself, and it reverses the
 great circles: for ζ ∈ ν(z), F̂(e^{iθ}ζ̄/|ζ|) = Re(e^{−iθ}ζ)/|Re(e^{−iθ}ζ)|. So F̂ maps S_{c(z)}
 onto S(P_z) with the orientation opposite to that of F̂(S_z).
@@ -3739,7 +3756,8 @@ The real part of the row space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (rea
     point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ; at a
     smooth point the first non-real order k is even (Corollary H₂, Lemmas LIN and CYL). And some
     point where (S) fails is singular, or has Re g₂(p) = 0 or a cone σ ∋ ξ with
-    span σ ⊆ Re T + ℝ Re g₂(p) (Corollary H₅);
+    span σ ⊆ Re T + ℝ Re g₂(p) (Corollary H₅). With Gallinaro's theorem, also s ≥ 1 at every
+    real point smooth on C: each Re T lies in a rational hyperplane (Corollary GG₀);
   * ~~dividing real components in no real hyperplane, outside Corollary H₄~~: *since then*
     Corollary RT settles them, with Gallinaro's theorem (Corollary GG at s = 0, or Lemmas D2 and
     CYL). Without Gallinaro, still: an odd real branch (as every real component of odd degree

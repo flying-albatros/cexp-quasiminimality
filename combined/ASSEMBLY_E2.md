@@ -370,7 +370,10 @@ only if every component of C is bad. A component is bad only through one of thes
    As C′ is not real here, this says C̄′ ⊆ C′ + ℂv₀. *Since then:* (P′) for (P) (Corollary W₈′,
    `PRODUCTS_SURFACE.md` §2h): such a real branch is a wall, so what is left is every such v₀ on
    ℝξ₀, or C′ in a rational hyperplane q^⊥ ⊗ ℂ with q·y tending to a constant along the end of X
-   over C′ and that value omitted on the boundary curves.
+   over C′ and that value omitted on the boundary curves. *Since then (Corollary GG₀,
+   `PRODUCTS_SURFACE.md` §2i):* with Gallinaro's theorem this item, and item 5, matter only at
+   points with s ≥ 1: at a smooth real point with no rational vector in the row space, Corollary
+   GG applies under (E), and Lemmas EF and CYL otherwise, whatever dim R.
 3. **Rational coincidences with omitted values.** *Since then:* for n = 4, at points that are not
    of real type (cases (α) and (β)), Lemma E₂ρ gives E_m charts with density unless (q-deg). So
    there the sub-items below matter only inside item 2. In real type (case (γ), s = 2) they
@@ -537,8 +540,8 @@ So for n = 4 a generically reduced component is bad only through closed conditio
   with every relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone,
-  with a degenerate point where (S) fails (Corollary H₅). Dividing real components off rational
-  hyperplanes are good with Gallinaro (Corollary RT).
+  with a degenerate point where (S) fails (Corollary H₅), and, with Gallinaro, s ≥ 1 at every
+  real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and CYL otherwise).
 
 Gallinaro's theorem is needed only at dividing real components outside Corollary H₄, with s = 0
 and none of the charts above. *Since then (Corollary RT):* there it settles them. For a real

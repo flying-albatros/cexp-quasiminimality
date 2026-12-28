@@ -1132,7 +1132,10 @@ them.*
         then Lemma CYL applies). By Corollary H₅ some point where (S) fails has a
         cuspidal branch, or a smooth one with Re g₂(p) = 0 or with a cone σ ∋ ξ such that
         span σ ⊆ Re T + ℝ Re g₂(p). For rational Re T, W is fibred by curves in cosets of
-        T_{Re T}, as in Lemma D2. And at such points the local lemmas give no chart: every
+        T_{Re T}, as in Lemma D2. With Gallinaro's theorem, s ≥ 1 at every real point smooth
+        on C (Corollary GG₀: at s = 0 Corollary GG applies under (E), and Lemmas EF and CYL
+        without it), so each real tangent plane lies in a rational hyperplane. And at such points
+        the local lemmas give no chart: every
         two-sided zero ray on ℝξ₀ with every cone of the sign condition containing ξ₀ in its
         span; a real tangent plane met by every cone; or flat stars in span(ξ₀, v_ρ) or with
         j_b = j₀.
