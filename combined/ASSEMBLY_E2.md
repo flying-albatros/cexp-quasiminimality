@@ -408,7 +408,7 @@ work: for existence, the local items 2–5 matter only at a component with a rea
 | 1. (N) | Good for free X (Theorem H, Lemma RH, Corollary H′). The contacts at non-real points carry a 1-cycle in the circle bundle of C′ (Lemma H), and in a real hyperplane they form an arc over a ray (Lemma RH). For X not free, bad only in a rational hyperplane crossed by no maximal cone of Trop(W), with an omitted value, c′ constant and (ν_W) failing at every ray of it with a neighbour off it |
 | 2. sign or invertibility data | R′ = 0 does not occur. A point not of real type is bad only if r vanishes on a ray, with (q-deg) (Lemma E₂ρ) and (P′): every zero ray with neighbours on both sides of r^⊥ lies on ℝξ₀, or C′ lies in the rational hyperplane r^⊥ ⊗ ℂ with q·y tending to a constant along the end of X over C′ and that value omitted on the boundary curves (Lemma E₂π, Corollary W₈′); and every cone with the sign condition (at most two, Lemma E₂X) has ξ₀ in its span |
 | 3. omitted rational coincidences | Off real type, Lemma E₂ρ gives E_m charts with density unless (q-deg), so this matters only inside item 2. In real type: (ν⁺) fails only on the special directions of Lemma NC(b); (u-dom) is needed only at corners with ζ ∉ ℝ (Proposition UD); case (α) never has h_D constant (Lemma HD(a)); in case (β), Θ is constant only at a coincidence coset, and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane of Trop(W) (Lemmas HD, DD). At isolated real points of non-real components, Lemmas E₂τ, E₂τ⁺, E₂τ′, E₂π, E₂π′ and Corollary W₈′ give charts unless ν_k lies on the image of a ray whose star lies in span(ξ₀, v_ρ) or is flat with j_b = j₀, or from which the projected branch is real with C′ in H_ρ ⊗ ℂ. At real components, Lemma E₂χ and Corollary W₅ give them unless no real tangent plane crosses a relint σ transversally and every non-real contact is degenerate. s = 2 components are rational planes, the rigid case of Theorem BC₂ |
-| 4. coincidence values in B | Off real type only inside item 2. In real type as in item 3 for the places; then for s = 1 only non-reduced fibres where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing (Proposition LSᵢ, Remark GG₁); for s = 2 only curves of χ⁻¹(w*) along which the leading direction of log(χ/w*) is constant and misses the frozen one (Proposition BC₂ᵢ), and at a rigid rational plane only in the frozen tangent case of Theorem KD (`GLOBAL_N4.md` §4) |
+| 4. coincidence values in B | Off real type only inside item 2. In real type as in item 3 for the places; then for s = 1 only non-reduced fibres where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing (Proposition LSᵢ, Remark GG₁); for s = 2 only curves of χ⁻¹(w*) along which the leading direction of log(χ/w*) is constant and misses the frozen one (Proposition BC₂ᵢ), and at a rigid rational plane only with the double cancellation of Proposition KD₂ (`GLOBAL_N4.md` §4) |
 | 5. (T) | Every branch at a real point is non-real. Lemma E₂β gives charts unless every branch has degenerate first-order data (r_B vanishing on a ray, or a real tangent line). Lemmas E₂τ⁺, E₂κ⁺, E₂π, E₂π′ and Corollary W₈′ then decide at every order, smooth or singular: a branch is bad only if every cone meets its real tangent plane, or each of its half-branches has its leading direction on the image of a ray whose star lies in span(ξ₀, v_ρ), or is flat with j_b = j₀, or from which it projects to a real half-branch with C′ in H_ρ ⊗ ℂ |
 | 6. (M) | Non-curvilinear components at any weight α ∈ (0, 1) with a simple initial root: Propositions UO and NP (for every n). Weight 0 and the curvilinear items as in §3 |
 | 7. D2 | r = 1 is existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and infinite if e^{−b₀} ∈ W′ (Proposition D2₀⁺), outside its degenerate cases: B = 0 at a multiple zero, and fibres of T_v-cosets in the zero direction (the remark after Proposition D2₀⁺). Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. Not every component is of this kind (Lemma G4) |
@@ -507,7 +507,9 @@ otherwise it is of type (M), item 6.
   constant coincidence value w*, Theorem KD gives deg χ exponential points on every lattice
   sheet, with no condition at the points of χ̄⁻¹(w*). It fails only in the frozen tangent case:
   the first non-zero term of the offset of X from the affine plane has a constant direction,
-  tangent at w* to the set B over which χ is not a covering by points of W.
+  tangent at w* to the set B over which χ is not a covering by points of W. Proposition KD₂
+  gives the points there too, unless the next-order offset also cancels the curvature of a
+  branch of B.
 * **What a bad component still satisfies.** Steps 1–3 of Theorem H apply to every bad component
   outside a real hyperplane, and step 4 to the fibres it contains. So, for C′ not real, the
   boundary loops at the components of Ẑ_ℝ that fail (S) carry all of the linking of Lemma H:
@@ -516,7 +518,7 @@ otherwise it is of type (M), item 6.
 
 So for n = 4 a generically reduced component is bad only through closed conditions:
 * a rational real plane (D2, item 7, s = 2) with a constant coincidence value (the end of X over
-  it asymptotic to an affine plane), in the frozen tangent case of Theorem KD, with no isolated
+  it asymptotic to an affine plane), with the double cancellation of Proposition KD₂, no isolated
   point of χ⁻¹(w*) in W (Corollary GG) and a constant leading direction along every coincidence
   curve (Proposition BC₂ᵢ, Theorem BC₂(b)); or a rational real plane without (E);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
@@ -558,8 +560,8 @@ point p of W let ℓ_i(p) be the dlog-tangent line of the fibre through p, so �
 
 * So for n = 4 the empty components of Lemma D2₀ never make up all of a generically reduced C.
   Whether the other kinds of bad component can fill C is the rest of the test. In the form left
-  after Theorem KD this is Question MP of `GLOBAL_N4.md` §5, plus the frozen tangent planes
-  (Corollary KD₁ there).
+  after Theorem KD this is Question MP of `GLOBAL_N4.md` §5, plus the doubly cancelling planes
+  of Proposition KD₂ (Corollary KD₁ there).
 
 ## 4. Non-products with surface fibres (Theorem M2_V)
 

@@ -34,3 +34,24 @@ Part 3. The points tend to P, where f is not etale: det Df along the solutions (
   k2 = 10000  |w2| =  0.004653   det Df =   0.00934   det Df / |w2| = 2.0075
   k2 = 1e+06  |w2| = 0.0004653   det Df = 0.0009309   det Df / |w2| = 2.00075
   k2 = 1e+08  |w2| =  4.653e-5   det Df =  9.306e-5   det Df / |w2| = 2.00007
+
+Part 4. Proposition KD2: a frozen tangent offset, outside Theorem KD.
+  X = {(y1 - a)(y2 - b)^2 = e1, (y3 - c)(y4 + tau y2 - d) = e2}, same W. The offset is
+  z1 = (0, e2/(u2 + tau u1)): direction [0 : 1], on Lambda = {t1 = 0}, so Theorem KD does
+  not apply. The transverse order is j' = 2 (e1/u1^2) and the branch {t1 = 0} is a line,
+  so e = j' = 2 < j' + 1 and Proposition KD2 predicts two points per sheet,
+  with w2 ~ +-sqrt(e1)/(2 pi i k2).
+  k2       k4       sign   |w2 2 pi i k2/sqrt(e1)| - 1    res X     res W
+  10       7        +1           0.0216              3.3e-59   4.0e-61
+  10       7        -1           -0.028              5.5e-60   2.1e-60
+  100      37       +1          0.00223              3.7e-57   1.8e-59
+  100      37       -1         -0.00277              1.8e-57   1.1e-59
+  1000     -400     +1         0.000225              1.9e-57   1.2e-58
+  1000     -400     -1        -0.000275              7.0e-55   2.5e-58
+  10000    30000    +1          2.26e-5              3.5e-53   1.7e-58
+  10000    30000    -1         -2.74e-5              5.4e-53   1.8e-57
+  1e+06    1e+06    +1          2.26e-7              3.5e-49   7.1e-56
+  1e+06    1e+06    -1         -2.74e-7              6.8e-49   5.7e-56
+  1e+09    -2e+09   +1         2.26e-10              2.0e-43   3.4e-52
+  1e+09    -2e+09   -1        -2.74e-10              8.2e-44   8.1e-52
+  worst residual 2.0e-43; box k2 = 300..315, k4 = -40..40 step 5: 272 sheets, 544 distinct points (prediction 544)

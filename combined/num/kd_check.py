@@ -100,3 +100,74 @@ for k2 in (10**2, 10**4, 10**6, 10**8):
     jac = 2 * w2 / ((1 + w2**2) * w4)
     print(f"  k2 = {k2:<6g} |w2| = {mp.nstr(abs(w2), 4):>9}   det Df = {mp.nstr(abs(jac), 4):>9}"
           f"   det Df / |w2| = {mp.nstr(abs(jac / w2), 6)}")
+
+
+print("\nPart 4. Proposition KD2: a frozen tangent offset, outside Theorem KD.")
+print("  X = {(y1 - a)(y2 - b)^2 = e1, (y3 - c)(y4 + tau y2 - d) = e2}, same W. The offset is")
+print("  z1 = (0, e2/(u2 + tau u1)): direction [0 : 1], on Lambda = {t1 = 0}, so Theorem KD does")
+print("  not apply. The transverse order is j' = 2 (e1/u1^2) and the branch {t1 = 0} is a line,")
+print("  so e = j' = 2 < j' + 1 and Proposition KD2 predicts two points per sheet,")
+print("  with w2 ~ +-sqrt(e1)/(2 pi i k2).")
+tau = mp.mpc('0.5', '0.3')
+
+
+def system2(v, k2, k4):
+    w2, w4 = v
+    y2 = mp.log(w2) + TWO_PI_I * k2
+    y4 = mp.log(w4) + TWO_PI_I * k4
+    return [1 + w2**2 - mp.exp(e1 / (y2 - b)**2), w4 * (1 + w2) - mp.exp(e2 / (y4 + tau * y2 - d))]
+
+
+def newton2(v, k2, k4, its=80):
+    v = [mp.mpc(x) for x in v]
+    for _ in range(its):
+        F = system2(v, k2, k4)
+        h = mp.mpf(10)**-30
+        J = mp.matrix(2, 2)
+        for jj in range(2):
+            vp = list(v); vp[jj] += h
+            Fp = system2(vp, k2, k4)
+            for i in range(2):
+                J[i, jj] = (Fp[i] - F[i]) / h
+        dv = mp.lu_solve(J, mp.matrix(F))
+        v = [v[0] - dv[0], v[1] - dv[1]]
+        if max(abs(dv[0]), abs(dv[1])) < mp.mpf(10)**-50:
+            break
+    return v
+
+
+print("  k2       k4       sign   |w2 2 pi i k2/sqrt(e1)| - 1    res X     res W")
+found, sheets, worst = 0, 0, mp.mpf(0)
+for (k2, k4) in [(10, 7), (100, 37), (1000, -400), (10**4, 3 * 10**4), (10**6, 10**6),
+                 (10**9, -2 * 10**9)]:
+    for sgn in (1, -1):
+        w20 = sgn * mp.sqrt(e1) / (TWO_PI_I * k2)
+        v = newton2([w20, 1 / (1 + w20)], k2, k4)
+        w2, w4 = v
+        y2 = mp.log(w2) + TWO_PI_I * k2
+        y4 = mp.log(w4) + TWO_PI_I * k4
+        y1 = a + e1 / (y2 - b)**2
+        y3 = c + e2 / (y4 + tau * y2 - d)
+        rX = max(abs((y1 - a) * (y2 - b)**2 - e1), abs((y3 - c) * (y4 + tau * y2 - d) - e2))
+        rW = max(abs(mp.exp(y1) - mp.exp(a) * (1 + mp.exp(y2)**2)),
+                 abs(mp.exp(y3) - mp.exp(c) * mp.exp(y4) * (1 + mp.exp(y2))))
+        worst = max(worst, rX, rW)
+        dev = abs(w2 * TWO_PI_I * k2 / mp.sqrt(e1)) - 1
+        print(f"  {k2:<8g} {k4:<8g} {sgn:+d}     {mp.nstr(dev, 3):>12}             "
+              f"{mp.nstr(rX, 2):>8}  {mp.nstr(rW, 2):>8}")
+for k2 in range(300, 316):
+    for k4 in range(-40, 41, 5):
+        sheets += 1
+        pts = []
+        for sgn in (1, -1):
+            w20 = sgn * mp.sqrt(e1) / (TWO_PI_I * k2)
+            v = newton2([w20, 1 / (1 + w20)], k2, k4)
+            w2, w4 = v
+            y2 = mp.log(w2) + TWO_PI_I * k2
+            res = max(abs(t) for t in system2(v, k2, k4))
+            if res < mp.mpf(10)**-40 and abs(mp.im(mp.log(w2))) < mp.pi:
+                if all(abs(y2 - q) > mp.mpf(10)**-10 for q in pts):
+                    pts.append(y2)
+        found += len(pts)
+print(f"  worst residual {mp.nstr(worst, 2)}; box k2 = 300..315, k4 = -40..40 step 5: {sheets}"
+      f" sheets, {found} distinct points (prediction {2 * sheets})")

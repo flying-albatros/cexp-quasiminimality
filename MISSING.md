@@ -51,8 +51,8 @@ outside explicit residues, and most of the test case n = 4, e = 2.
    * The whole-cone topology gives Theorem HQ there.
    * The degree of the coincidence character gives Theorem KD (`combined/GLOBAL_N4.md` §4). On a
      rational plane with (E) it finds the points without deciding which point of the fibre they
-     tend to. Corollary KD₁ then reduces n = 4 (C generically reduced) to Question MP plus the
-     frozen tangent planes of item 1.
+     tend to. With Proposition KD₂, Corollary KD₁ then reduces n = 4 (C generically reduced) to
+     Question MP plus the doubly cancelling planes of item 1.
 2. **Codimension e ≥ 3 (milestone M3).** Only almost every linear position of X is done
    (Theorems G, G_V; Corollary Mg_V), plus smooth real points with condition (E) [P, Gal]. Omitted
    coincidence values in codimension e ≥ 3 have no chart. A complexity measure that decreases
@@ -97,10 +97,14 @@ For free X, schön W and a generically reduced cone C, a component C′ of C is 
 exponential points unless it is one of the following (details: `combined/ASSEMBLY_E2.md` §3a,
 `combined/PRODUCTS_SURFACE.md` §§2i, 4b).
 1. **A rational real plane with a constant coincidence value** (q₁·y and q₂·y tend to constants
-   along the end of X, so the end is asymptotic to an affine plane), in the **frozen tangent
-   case** of Theorem KD (`combined/GLOBAL_N4.md` §4). There the first non-zero term of the offset
-   of X from that affine plane has a constant direction, tangent at w* to the set over which χ
-   is not a covering by points of W; otherwise Theorem KD gives ≍ R² points. In addition:
+   along the end of X, so the end is asymptotic to an affine plane), with a **double
+   cancellation** (Theorem KD, Proposition KD₂, `combined/GLOBAL_N4.md` §4):
+   * the first non-zero term of the offset of X from that affine plane has a constant direction
+     ν, tangent at w* to a branch Γ of the set over which χ is not a covering by points of W;
+   * the next-order transverse offset cancels the curvature of Γ, to one order beyond the
+     leading.
+
+   Otherwise these results give ≍ R² points. In addition:
    * the value is attained only along curves of χ⁻¹(w*) on which the leading direction of
      log(χ/w*) is constant and differs from the frozen next-order direction (Proposition
      BC₂ᵢ settles the rest), or
@@ -147,9 +151,9 @@ What would finish n = 4: show that no free rotund X × W can have *all* componen
 kinds, or exhibit one that does (a first candidate shape for a counterexample). Lemma G4 shows
 that the D2 planes alone cannot fill C. For item 3, what is left is the hyperplane configuration
 of Theorem HQ and the components without a generic real point (`combined/GLOBAL_N4.md` §4,
-with next steps). Item 1 is left only in the frozen tangent case (Theorem KD). By Corollary
-KD₁, a positive answer to Question MP (`combined/GLOBAL_N4.md` §5) would leave only cones on
-which every component carrying the leading count is a frozen tangent plane of item 1.
+with next steps). Item 1 is left only with the double cancellation of Proposition KD₂. By
+Corollary KD₁, a positive answer to Question MP (`combined/GLOBAL_N4.md` §5) would leave only
+cones on which every component carrying the leading count is such a plane.
 
 ## 3. Density: what is left
 
