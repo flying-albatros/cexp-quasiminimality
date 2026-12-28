@@ -14,6 +14,12 @@ Part 2: Lemma HT and Corollary HF1
   M = xi ^ m r = 1e-03  min -3.222e-10  max +3.233e-10  both signs
   M = xi ^ p r = 1e-02  min -3.515e-09  max -3.485e-09  one sign
   M = xi ^ p r = 1e-03  min -3.502e-13  max -3.498e-13  one sign
+  cusp, M = rank 4 r = 1e-02  min -2.205e-04  max +2.207e-04  both signs
+  cusp, M = rank 4 r = 1e-03  min -2.200e-06  max +2.200e-06  both signs
+  cusp, M = xi ^ m r = 1e-02  min -3.313e-11  max +3.274e-11  both signs
+  cusp, M = xi ^ m r = 1e-03  min -3.295e-16  max +3.291e-16  both signs
+  cusp, M = xi ^ p r = 1e-02  min +2.551e-13  max +2.650e-13  one sign
+  cusp, M = xi ^ p r = 1e-03  min +2.595e-19  max +2.605e-19  one sign
   generic curve, M = xi ^ p: min -0.328, max +101806.241 over |Re t|, |Im t| <= 6 (both signs)
   curve in span_C(xi, p, n_c): min +0.000e+00, max +5.554e+05; max |h - |g|^2 det_N| = 2.3e-10
 all checks passed

@@ -115,8 +115,8 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
      partly covered (Lemmas E₂′, TC, E₂β).
    * **Globally** (`combined/GLOBAL_N4.md` §2, Theorem HQ), such a component is of one of two
      kinds:
-     * every real point is singular on C′, or has Re g₂, Im g₂, Re g₃, Im g₃ on one line of the
-       normal plane;
+     * at every real point, every branch (of multiplicity m) has its Puiseux terms of orders
+       m + 1, …, 2m + 1 on one line of the normal plane;
      * C′ lies in a non-real hyperplane H, and E := H ∩ ℝ⁴ contains every real point of C′ and
        every real tangent plane. Then the boundary bivector M of Proposition HF is a multiple of
        the Plücker vector of E, and the stable degree of Trop(W) on the planes Re(ℂζ), ζ ∈ C′, is

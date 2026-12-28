@@ -18,8 +18,8 @@ file and line, section. Find a result here, then read only that part of the note
 | Theorem M2_P | [P] | 153 | 1. Statement |
 | Corollary M2g (almost every linear position) | [P] | 170 | 1. Statement |
 | Corollary M2g_ℝ (real X) | [P, Gal] | 212 | 1. Statement |
-| Lemma G4 (the planes of D2 cannot be all of C) | [P] | 532 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 583 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Lemma G4 (the planes of D2 cannot be all of C) | [P] | 531 | 3a. The residue for n = 4 |
+| Theorem M2_V | [P] | 582 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -196,10 +196,10 @@ file and line, section. Find a result here, then read only that part of the note
 | Proposition HF (the Hermitian form of a bad component) | [P] | 234 | 2. The Hermitian form of a bad component (approach C) |
 | Corollary HF₁ (a decomposable boundary bivector) | [P] | 262 | 2. The Hermitian form of a bad component (approach C) |
 | Lemma HT (the sign of h_M at a real point) | [P] | 298 | 2. The Hermitian form of a bad component (approach C) |
-| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 329 | 2. The Hermitian form of a bad component (approach C) |
-| Lemma HF₂ (components that share a ruling) | [P] | 368 | 2. The Hermitian form of a bad component (approach C) |
-| Lemma FP (a surface has at most two fibration planes) | [P] | 387 | 3. Fibration planes (approach E) |
-| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 421 | 3. Fibration planes (approach E) |
+| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 337 | 2. The Hermitian form of a bad component (approach C) |
+| Lemma HF₂ (components that share a ruling) | [P] | 377 | 2. The Hermitian form of a bad component (approach C) |
+| Lemma FP (a surface has at most two fibration planes) | [P] | 396 | 3. Fibration planes (approach E) |
+| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 430 | 3. Fibration planes (approach E) |
 
 ## `combined/GOOD_FANS.md`
 

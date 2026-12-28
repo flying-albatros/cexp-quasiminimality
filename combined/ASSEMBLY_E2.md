@@ -497,9 +497,8 @@ otherwise it is of type (M), item 6.
 * **The global constraint** (`GLOBAL_N4.md` §2). The relation of Lemma H, paired with all the
   cycles c_q, makes the Hermitian form ζ ↦ ⟨M, Re ζ ∧ Im ζ⟩ of the boundary bivector M have one
   sign on a bad C′ (Proposition HF).
-  * One real point, smooth on C′, with a real tangent plane T and generic second- and
-    third-order terms, then puts C′ in a non-real hyperplane H with H ∩ ℝ⁴ = Re T (Lemma HT,
-    Corollary HF₁, Theorem HQ).
+  * One branch at a real point, with a real tangent plane T and generic Puiseux terms, then puts
+    C′ in a non-real hyperplane H with H ∩ ℝ⁴ = Re T (Lemma HT, Corollary HF₁, Theorem HQ).
   * Then all the real points of C′ lie in Re T, with tangent planes Re T.
   * At most two rational planes occur as such Re T or as the D2 planes of items 2 and 5, over
     all components, unless W is invariant under a one-dimensional torus (Lemma FP,
@@ -518,7 +517,7 @@ So for n = 4 a generically reduced component is bad only through closed conditio
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone
   (by Theorem HQ of `GLOBAL_N4.md`: in a non-real hyperplane through one of them, or with no
-  real point that is smooth on C′ with generic second- and third-order terms),
+  branch at a real point with generic Puiseux terms),
   with a degenerate point where (S) fails (Corollary H₅; by Corollary H₅⁺ a cusp, h = 0, k = 2
   with an edge on the half circle Σ⁻, or k ≥ 4 with a vanishing coefficient). With Gallinaro,
   s ≥ 1 at every real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and

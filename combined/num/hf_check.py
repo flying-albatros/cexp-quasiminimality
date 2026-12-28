@@ -17,6 +17,8 @@ with p = e2 and g2, g3 in N (x) C, N = span(e3, e4), Re g2 along e3 + e4. So the
 Part 2 (Lemma HT, Corollary HF1). h_M(zeta) = <M, Re zeta ^ Im zeta>.
  * On a generic branch zeta(t) = xi + t p + t^2 g2 + t^3 g3: h_M changes sign on small circles
    |t| = r for M of rank 4 and for M = xi ^ m with m generic; it has one sign for M = xi ^ p.
+ * The same on a cusp zeta(t) = xi + t^2 p + t^3 g3 + t^4 g4 + t^5 g5 (multiplicity m = 2):
+   both signs at order r^2 (rank 4) and r^5 (M = xi ^ m), one sign for M = xi ^ p.
  * Globally on the cone over the rational curve [zeta(t)] (not in a hyperplane), h_{xi ^ p}
    takes both signs: by Corollary HF1 a constant sign would put the curve in a hyperplane.
  * With g2, g3 on one non-real line C n_c of N (x) C the curve lies in the non-real hyperplane
@@ -163,10 +165,10 @@ def hM(M, Z):
     return np.array([pair(M, wedge(x, y)) for x, y in zip(a, b)])
 
 
-def signs_on_circle(M, gs, r, npts=720):
+def signs_on_circle(M, gs, r, npts=720, m=1):
     th = np.linspace(0, 2 * np.pi, npts, endpoint=False)
     t = r * np.exp(1j * th)
-    Z = xi + t[:, None] * p + sum(t[:, None] ** j * g for j, g in gs.items())
+    Z = xi + t[:, None] ** m * p + sum(t[:, None] ** j * g for j, g in gs.items())
     v = hM(M, Z)
     return v.min(), v.max()
 
@@ -181,6 +183,16 @@ for name, M in [("rank 4", Mr), ("xi ^ m", Mm), ("xi ^ p", Mp)]:
         print("  M = %-6s r = %.0e  min %+.3e  max %+.3e  %s"
               % (name, r, lo, hi, "one sign" if lo * hi >= 0 else "both signs"))
     lo, hi = signs_on_circle(M, gs, 1e-3)
+    assert (lo * hi >= 0) == (name == "xi ^ p")
+
+gsc = {3: g3, 4: (0.3 * e[2] + 0.2 * e[3]) + 1j * (-0.5 * e[2] + 0.4 * e[3]),
+       5: (-0.1 * e[2] + 0.7 * e[3]) + 1j * (0.2 * e[2] + 0.3 * e[3])}
+for name, M in [("rank 4", Mr), ("xi ^ m", Mm), ("xi ^ p", Mp)]:
+    for r in (1e-2, 1e-3):
+        lo, hi = signs_on_circle(M, gsc, r, m=2)
+        print("  cusp, M = %-6s r = %.0e  min %+.3e  max %+.3e  %s"
+              % (name, r, lo, hi, "one sign" if lo * hi >= 0 else "both signs"))
+    lo, hi = signs_on_circle(M, gsc, 1e-3, m=2)
     assert (lo * hi >= 0) == (name == "xi ^ p")
 
 # global: the cone over [zeta(t)], t in C u {inf}

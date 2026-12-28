@@ -7,9 +7,9 @@ developed in §2.
   real bivector M ≠ 0, built from its real points, whose Hermitian form ζ ↦ ⟨M, Re ζ ∧ Im ζ⟩
   has one sign on C′ (Proposition HF).
 * Holomorphy on ℙ(C′) turns this into a global constraint. If M is decomposable, C′ lies in a
-  non-real hyperplane (Corollary HF₁). One real point with a real tangent plane and generic
-  second- and third-order terms makes M decomposable (Lemma HT). Together these give Theorem
-  HQ: such a bad component lies in a non-real hyperplane through that tangent plane.
+  non-real hyperplane (Corollary HF₁). One branch at a real point with a real tangent plane and
+  generic Puiseux terms, smooth or not, makes M decomposable (Lemma HT). Together these give
+  Theorem HQ: such a bad component lies in a non-real hyperplane through that tangent plane.
 * §3 adds Lemma FP from approach E: a free surface is fibred by curves in cosets of at most two
   rational 2-dimensional subtori, unless it is invariant under a one-dimensional one.
 * §4 says what is left and lists the next steps. `num/hf_check.py` (§5) checks Lemmas TB and HT
@@ -135,13 +135,13 @@ into a sign condition on a Hermitian form over the compact curve ℙ(C′), wher
 (§2).
 
 **Where it breaks.** The sign condition is decisive in two cases.
-* At a real point with a real tangent plane and generic second- and third-order terms, it makes
-  M decomposable (Lemma HT).
+* At a branch at a real point with a real tangent plane and generic Puiseux terms, it makes M
+  decomposable (Lemma HT).
 * For decomposable M, holomorphy puts C′ in a non-real hyperplane (Corollary HF₁).
 
 It stops at two configurations:
 * a component inside such a hyperplane, where the form is non-negative by construction;
-* a component all of whose real points are singular or degenerate, where a form of signature
+* a component all of whose branches at real points are degenerate, where a form of signature
   (2, 2) can be non-negative on the curve.
 
 Both need the local data again (§4).
@@ -296,50 +296,59 @@ sign with ξ_z ∉ F. Put b_z := F̂ζ_z(∂D_z). It misses Γ, since the fibres
   Proposition HF holds everywhere on ℙ(C′) at once.
 
 > **Lemma HT (the sign of h_M at a real point) [P].** Let M ∈ ∧²ℝ⁴ and ε ∈ {±1}, and let ξ be
-> a real direction at which a branch of C′ is smooth with real tangent plane T. Write the branch
-> as in Corollary H₅: ζ(τ) = ξ + τp + Σ_{j≥2} τ^j g_j, with p ∈ Re T ∩ ξ^⊥ and
-> g_j ∈ N ⊗ ℂ, N := (Re T)^⊥. Put φ(v) := ⟨M, ξ ∧ v⟩, extended ℂ-linearly. If εh_M(ζ(τ)) ≥ 0
-> for small τ, then
-> * φ(p) = 0, φ(g₂) = 0, φ(g₃) = 0, and ⟨M, p ∧ g₂⟩ = 0;
-> * if Re g₂, Im g₂, Re g₃, Im g₃ span N, then M ∧ ξ = 0, so M = ξ ∧ m for some m ∈ ℝ⁴.
+> a real direction at which a branch of C′, of multiplicity m ≥ 1, has a real tangent plane T.
+> * Take a lift of the branch in Puiseux form: ζ(τ) = ξ + τ^m p + Σ_{j>m} τ^j g_j, with
+>   p ∈ Re T ∩ ξ^⊥ and g_j ∈ N ⊗ ℂ, N := (Re T)^⊥. For m = 1 this is the graph form of
+>   Corollary H₅.
+> * Put φ(v) := ⟨M, ξ ∧ v⟩, extended ℂ-linearly.
+>
+> If εh_M(ζ(τ)) ≥ 0 for small τ, then:
+> * φ(p) = 0, φ(g_j) = 0 for m < j ≤ 2m + 1, and ⟨M, p ∧ g_{m+1}⟩ = 0;
+> * if the vectors Re g_j, Im g_j with m < j ≤ 2m + 1 span N, then M ∧ ξ = 0, so M = ξ ∧ m′ for
+>   some m′ ∈ ℝ⁴.
 
 *Proof.*
-1. **Expansion.** Write β(τ) := τp + g(τ) with g(τ) := Σ_{j≥2} τ^j g_j. Then
-   Re ζ ∧ Im ζ = ξ ∧ Im β + p ∧ Im(τ̄ g(τ)) + Re g ∧ Im g, so
-   h_M(ζ(τ)) = Im φ(β(τ)) + ⟨M, p ∧ Im(τ̄ g(τ))⟩ + ⟨M, Re g ∧ Im g⟩.
-2. **Orders.** Im(τ̄g(τ)) = |τ|² Im(τg₂) + O(|τ|⁴) and Re g ∧ Im g = O(|τ|⁴). So, with
-   ψ := ⟨M, p ∧ g₂⟩,
-   h_M(ζ(τ)) = φ(p) Im τ + Im(τ²φ(g₂)) + Im(τ³φ(g₃)) + |τ|² Im(τψ) + O(|τ|⁴).
-   Here φ(p) is real, as M, ξ and p are.
-3. **Signs.** On |τ| = r the terms of order r, r² and r³ are trigonometric polynomials in arg τ
-   with mean zero: frequency 1; frequency 2; frequencies 3 and 1.
-   * A non-zero trigonometric polynomial with mean zero takes negative values.
-   * So the first non-zero one among them would give εh_M < 0 for small r.
-   * Hence φ(p) = 0, then φ(g₂) = 0, then φ(g₃) = 0 and ψ = 0 (e^{3iθ} and e^{iθ} are
-     independent).
-4. **Spanning.** φ vanishes on ξ (as ξ ∧ ξ = 0), on p and, under the hypothesis, on N. So φ = 0
-   on ℝ⁴, that is, M ∧ ξ ∧ v = 0 for every v. Then M ∧ ξ = 0, and M = ξ ∧ m. ∎
+1. **The lift.** A lift of the branch, divided by its ξ-coordinate, is ξ + β(τ) with β valued in
+   (ξ^⊥)_ℂ and of order m. T = span_ℂ(ξ, w) for the leading coefficient w of β. As T is real, w
+   is a multiple of a real p, and a change of the parameter makes the p-component of β exactly
+   τ^m. The rest, γ(τ) := Σ_{j>m} τ^j g_j, is valued in N ⊗ ℂ.
+2. **Expansion.** Re ζ ∧ Im ζ = ξ ∧ Im β + p ∧ Im(τ̄^m γ) + Re γ ∧ Im γ, so
+   h_M(ζ(τ)) = Im φ(β(τ)) + ⟨M, p ∧ Im(τ̄^m γ)⟩ + ⟨M, Re γ ∧ Im γ⟩.
+3. **Orders.** The second term is |τ|^{2m} Im(τψ) + O(|τ|^{2m+2}), with ψ := ⟨M, p ∧ g_{m+1}⟩.
+   The third is O(|τ|^{2m+2}). φ(p) is real, as M, ξ and p are. So
+   h_M(ζ(τ)) = φ(p) Im(τ^m) + Σ_{m<j≤2m+1} Im(τ^j φ(g_j)) + |τ|^{2m} Im(τψ) + O(|τ|^{2m+2}).
+4. **Signs.** On |τ| = r the term of order r^j is a trigonometric polynomial in arg τ with mean
+   zero.
+   * For m ≤ j ≤ 2m it has the single frequency j. For j = 2m + 1 it has frequencies 2m + 1 and
+     1, which differ.
+   * A non-zero trigonometric polynomial with mean zero takes negative values, so the first
+     non-zero one would give εh_M < 0 for small r.
+   * Hence, order by order, φ(p) = 0, φ(g_j) = 0 for m < j ≤ 2m + 1, and ψ = 0.
+5. **Spanning.** φ vanishes on ξ (as ξ ∧ ξ = 0), on p and, under the hypothesis, on N. So φ = 0
+   on ℝ⁴, that is, M ∧ ξ ∧ v = 0 for every v. Then M ∧ ξ = 0, and M = ξ ∧ m′. ∎
 
-* The hypothesis of the second bullet fails only if Re g₂, Im g₂, Re g₃ and Im g₃ all lie on one
-  line of N. It holds at every point of Corollary H₅⁺(c) (k = 2 with (Im g₂)^⊥ ≠ 0) and of H₅⁺(b)
-  at ±p for k ≥ 4 ((Re g₃)^⊥ ≠ 0), since Re g₂ = h ≠ 0 there.
-* The lemma is local and does not need (S) to fail at ξ: it applies at every real point of a bad
-  component.
+* For a smooth branch (m = 1) the hypothesis of the second bullet fails only if Re g₂, Im g₂,
+  Re g₃ and Im g₃ all lie on one line of N. It holds at every point of Corollary H₅⁺(c) (k = 2
+  with (Im g₂)^⊥ ≠ 0), and at ±p in H₅⁺(b) for k ≥ 4 ((Re g₃)^⊥ ≠ 0), since Re g₂ = h ≠ 0 there.
+* For a cusp (m = 2) it asks that the terms of orders 3, 4 and 5 span N.
+* The lemma is local, branch by branch. It does not need (S) to fail at ξ, so it applies at
+  every real point of a bad component, crossings included.
 
 > **Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) [P].**
 > Let n = 4, W free, and C′ a component of C along which C is generically reduced, not real and
-> in no real hyperplane. Suppose C′ has a real point ξ that is a smooth point of C′ with real
-> tangent plane T, at which Re g₂, Im g₂, Re g₃, Im g₃ span N (notation of Lemma HT). Let
-> E := Re T. If C′ is bad, then:
+> in no real hyperplane. Suppose that at some real point ξ a branch of C′, of multiplicity m,
+> has a real tangent plane T, and that its Puiseux terms Re g_j, Im g_j, m < j ≤ 2m + 1, span N
+> (notation of Lemma HT). Let E := Re T. If C′ is bad, then:
 > * (a) the boundary bivector of Proposition HF is M = λ ξ ∧ p, λ ≠ 0: a multiple of the
 >   Plücker vector of E;
 > * (b) C′ lies in a non-real hyperplane H with H ∩ ℝ⁴ = E;
 > * (c) every real point of C′ lies in E, and every branch at a real point with a real tangent
 >   plane is tangent to E_ℂ;
 > * (d) deg_{P_ζ}(F) = (|λ|/δ₁) w_E(P_ζ) for ζ over U;
-> * (e) at every real point where a branch is smooth with real tangent plane, all g_j lie on the
->   non-real line H ∩ (N ⊗ ℂ). So Re g_j and Im g_j are independent whenever g_j ≠ 0: the first
->   non-real order k is the first j ≥ 2 with g_j ≠ 0, and h = Re g_k ≠ 0.
+> * (e) for every branch at a real point with a real tangent plane, all its Puiseux terms g_j lie
+>   on the non-real line H ∩ (N ⊗ ℂ). So Re g_j and Im g_j are independent whenever g_j ≠ 0. For
+>   a smooth branch, the first non-real order k is the first j ≥ 2 with g_j ≠ 0, and
+>   h = Re g_k ≠ 0.
 
 *Proof.*
 * By Proposition HF, εh_M ≥ 0 on C′ and M ≠ 0. By Lemma HT at ξ, M = ξ ∧ m, which is
@@ -353,9 +362,9 @@ sign with ξ_z ∉ F. Put b_z := F̂ζ_z(∂D_z). It misses Γ, since the fibres
   * A non-zero γn on a non-real line ℂn has Re(γn), Im(γn) independent. ∎
 
 * **What it says for item 3 of the n = 4 residue** (`MISSING.md` §2.4). There, every real point
-  of a bad component has a real tangent plane (Corollary H₂, Lemma LIN). One real point, smooth
-  on C′, with generic second- and third-order terms is enough to force (a)–(e). So either every
-  real point is singular on C′ or degenerate in the sense of Lemma HT, or the component lies in a
+  of a bad component has a real tangent plane (Corollary H₂, Lemma LIN). One branch at a real
+  point with generic Puiseux terms, smooth or not, is enough to force (a)–(e). So either every
+  branch at every real point is degenerate in the sense of Lemma HT, or the component lies in a
   non-real hyperplane whose real trace E contains all its real points and all their tangent
   planes.
 * With Gallinaro's theorem, (c) and Corollary GG₀ give s ≥ 1 at every smooth real point. So E
@@ -452,9 +461,9 @@ torus T_R. A free surface admits few such fibrations. This generalises the proof
 **Item 3 after this note.** Let C′ be a bad non-real component in no real hyperplane, with real
 points (all with real tangent planes, by Corollary H₂ and Lemma LIN). Then one of the following
 holds.
-* **(α) No generic real point.** Every real point of C′ is singular on C′, or has Re g₂, Im g₂,
-  Re g₃, Im g₃ on one line of N. This is a closed condition at each real point. The constraints
-  φ(p) = φ(g₂) = φ(g₃) = ⟨M, p ∧ g₂⟩ = 0 of Lemma HT still hold at the smooth ones.
+* **(α) No generic real point.** At every real point, every branch, of multiplicity m say, has
+  its Puiseux terms Re g_j, Im g_j, m < j ≤ 2m + 1, on one line of N. This is a closed condition
+  at each branch. The linear constraints of Lemma HT on M still hold at every branch.
 * **(β) The hyperplane configuration** of Theorem HQ.
   * C′ lies in a non-real hyperplane H, and E = H ∩ ℝ⁴ contains every real point and every real
     tangent plane.
@@ -472,18 +481,17 @@ holds.
   again: D2 with r = 2 at points of a non-real component, and the boundary charts.
 * The integral relation of Corollary H₆, which pairs with all cycles of Γ and not just the
   c_q, was not used, and might still constrain (β).
-* In case (α), Lemma HT only gives linear conditions on M at each point. A rank-4 M is not
-  excluded, because a form of signature (2, 2) can be non-negative on a curve (for instance on
-  curves close to a positive 2-plane).
+* In case (α), Lemma HT only gives linear conditions on M at each branch. A rank-4 M is not
+  excluded by them, because a form of signature (2, 2) can be non-negative on a curve (for
+  instance on curves close to a positive 2-plane).
 
 **Next steps.**
 1. Case (β) with E rational: W fibred over a curve B ⊆ (ℂ^×)⁴/T_E, and π(C′) a non-real line in
    ℂ⁴/E_ℂ. Write the leading system at a contact of π(X) × B. The data have the form of
    Proposition D2₀⁺, but at a non-real component, where the coincidence value moves with the
    non-real line.
-2. Extend Lemma HT to singular branches, ζ(τ) = ξ + τ^m p + ⋯. The same expansion gives
-   φ(p) = 0 and conditions at the next orders, and would reduce (α) to the non-generic smooth
-   points.
+2. In case (α), push Lemma HT to higher orders. The term of order 2m + 2 has frequency 0 and
+   can be positive, so the next conditions are inequalities, not equations.
 3. Use the full integral relation (Corollary H₆) in case (β), where every term is a sum of
    meridians at edges in the plane E's star.
 4. Item 1 (constant coincidence values) is untouched by §§2–3. The example of §1.1 is the
@@ -510,6 +518,9 @@ holds.
   * for M = ξ ∧ m with m generic, at order r³ (the term ψ of Lemma HT).
 
   For M = ξ ∧ p it has one sign, at order r⁴.
+* *A cusp* (m = 2): ζ(t) = ξ + t²p + t³g₃ + t⁴g₄ + t⁵g₅. Here h_M takes both signs at order r²
+  for M of rank 4 and at order r⁵ for M = ξ ∧ m, the term ψ = ⟨M, p ∧ g₃⟩ of Lemma HT. For
+  M = ξ ∧ p it has one sign, at order r⁶.
 * *Global.* On the cone over the rational curve [ζ(t)], which lies in no hyperplane, h_{ξ∧p}
   takes both signs. With g₂, g₃ on one non-real line ℂn_c of N ⊗ ℂ the curve lies in the
   non-real hyperplane span_ℂ(ξ, p, n_c). There h_{ξ∧p} = |g(t)/n_c|² det_N(Re n_c, Im n_c) ≥ 0,
