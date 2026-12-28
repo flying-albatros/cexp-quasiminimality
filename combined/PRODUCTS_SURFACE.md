@@ -3654,6 +3654,34 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
   non-zero fibre term would make F̂ locally onto along its fibre (step 6 of Lemma H), which step 4
   of Theorem H excludes. So x = 0, a contradiction. ∎
 
+> **Corollary RT (real components with a real arc) [P, Gal].** Let n = 4, X a complete
+> intersection and W free and schön, with X × W free and rotund, as in Theorem PS. Let C′ be a
+> real component of C along which C is generically reduced, whose real locus contains an arc, and
+> which lies in no rational hyperplane. Then X × W has infinitely many exponential points, by
+> Corollary GG at a generic real point of C′ or by Lemmas D2 and CYL.
+
+*Proof.*
+1. **s = 0 at generic real points.** At a smooth real point ξ of C′ the real part of the row
+   space is R(ξ) = (Re T_ξC′)^⊥, of dimension 2 (real type). If a rational q lay in R(ξ) for the
+   points of an open arc, one q would serve on a subarc, by Baire. Then q ⊥ T_ξC′ there, an
+   algebraic condition on ξ, so on all of C′, and C′ ⊆ q^⊥ ⊗ ℂ (Euler: ξ ∈ T_ξC′). So the points
+   of an arc where the row space contains a rational vector are countably many.
+2. **(E) or D2.** The real points where (E) fails form a closed set, since for each s the
+   condition is a rank condition. If it misses a point of the arc, it misses a subarc, which has
+   a point ξ₀ with s = 0 that is smooth on C with C reduced there. The real-type row with s = 0 of
+   Theorem PS (Corollary GG, which then needs only (E)) gives the points.
+3. Otherwise (E) fails on an arc, which is Zariski dense in C′, and Lemma D2 gives a rational R of
+   dimension r ≥ 1 with C′ + R_ℂ = C′ and W fibred by curves in cosets of T_R. r = 2 would make C′
+   the rational plane R_ℂ, which lies in a rational hyperplane. So r = 1, a curve in a coset of
+   the one-dimensional T_R is the coset, W is T_R-invariant, and Lemma CYL (with Theorem PCZ or
+   Lemma PL) gives the points. ∎
+
+* A real component without a real arc has Ẑ(ℝ) empty, so it is not dividing, and Corollary H₃
+  with Corollary H′ settles it for free X without Gallinaro. So among real components only those
+  in a rational hyperplane are left, where s ≥ 1 at every real point: the real-type rows with
+  s = 1 (and the rational planes of D2, s = 2).
+* Corollaries H₃ and H₄ remain the Gallinaro-free cases.
+
 * *Correction.* The first version of this section stated Lemma H and Theorem H for real
   components too, with a Corollary H₁ allowing one odd real branch. Both used the relation of
   step 3 of Lemma H with a single fibre class, which needs Ẑ ∖ Ẑ_ℝ connected. For a dividing
@@ -3688,19 +3716,20 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
     theorem is used.
 * **What is left** (for existence, at generically reduced components, n = 4):
   * the real hyperplane case, for free X, with every relevant direction exceptional (Corollary
-    H′): C′ real, dividing and hyperbolic with respect to every relevant direction, or C′ a real
-    plane. A non-real plane through a real v₀ with every relevant direction on ℝv₀ makes W
-    invariant under T_{v₀} (Lemma RL), and Lemma CYL then gives the points;
+    H′): C′ real, dividing and hyperbolic with respect to every relevant direction, and (by
+    Corollary RT) the hyperplane rational, or C′ a rational plane. A non-real plane through a
+    real v₀ with every relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL), and
+    Lemma CYL then gives the points;
   * (S) failing at a non-real component in no real hyperplane, with every branch at every real
     point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ; at a
     smooth point the first non-real order k is even (Corollary H₂, Lemmas LIN and CYL). And some
     point where (S) fails is singular, or has Re g₂(p) = 0 or a cone σ ∋ ξ with
     span σ ⊆ Re T + ℝ Re g₂(p) (Corollary H₅);
-  * dividing real components in no real hyperplane, outside Corollary H₄: an odd real branch
-    (as every real component of odd degree has, a twisted cubic for instance), an even branch
-    whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W) and no
-    transverse tangent limit plane. And none of the real-type charts, of Lemma E₂χ, or of a real
-    branch of multiplicity ≥ 2.
+  * ~~dividing real components in no real hyperplane, outside Corollary H₄~~: *since then*
+    Corollary RT settles them, with Gallinaro's theorem (Corollary GG at s = 0, or Lemmas D2 and
+    CYL). Without Gallinaro, still: an odd real branch (as every real component of odd degree
+    has, a twisted cubic for instance), an even branch whose lifts meet Trop(W) or link Γ, or an
+    isolated real point with ±ξ ∈ Trop(W) and no transverse tangent limit plane.
   * Even there, steps 1–4 of Theorem H still apply to a bad component. For C′ not real, step 5
     of Lemma H reads ±δ₁ deg_P(F) = Σ_Y (term of Y), over the components Y of Ẑ_ℝ that fail (S),
     for every P = P_{z₀} off the contacts. At a real direction ξ that lies in F a term is the

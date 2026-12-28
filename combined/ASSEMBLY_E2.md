@@ -518,7 +518,10 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   meet Trop(W) or link Γ; an isolated real point with ±ξ ∈ Trop(W)) the real-type rows apply:
   Corollary GG [Gal] for s = 0, the charts of items 3, 4 and 7, Remark GG₁, Theorem GC and
   Theorem BC₂. So do Lemma E₂χ, the non-real contacts (Corollary W₅, Lemma W₈), and the real
-  branches of multiplicity m ≥ 2 (Lemmas E₂κ, E₂κ⁺, E₂π, E₂π′, Corollary W₈′).
+  branches of multiplicity m ≥ 2 (Lemmas E₂κ, E₂κ⁺, E₂π, E₂π′, Corollary W₈′). *Since then
+  (Corollary RT):* with Gallinaro's theorem, every real component with a real arc in no
+  rational hyperplane is good: s = 0 at generic real points, so Corollary GG needs only (E), and
+  where (E) fails on an arc Lemma D2 gives r = 1 and Lemma CYL applies.
 * **What a bad component still satisfies.** Steps 1–3 of Theorem H apply to every bad component
   outside a real hyperplane, and step 4 to the fibres it contains. So, for C′ not real, the
   boundary loops at the components of Ẑ_ℝ that fail (S) carry all of the linking of Lemma H:
@@ -526,17 +529,22 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   the same holds on each half, with δ₁ replaced by the winding number of that half.
 
 So for n = 4 a generically reduced component is bad only through closed conditions:
-* in a real hyperplane H (for free X): a dividing real component hyperbolic with respect to
-  every relevant direction, or a real plane (a non-real plane through v₀ with every relevant
-  direction on ℝv₀ makes W invariant under T_{v₀}, Lemma RL, and is good by Lemma CYL);
+* in a rational hyperplane q^⊥ ⊗ ℂ (for free X): a dividing real component hyperbolic with
+  respect to every relevant direction, where s ≥ 1 at every real point, with the s = 1 real-type
+  rows failing (items 3 and 4), or a rational plane (D2, item 7). A non-real plane through v₀
+  with every relevant direction on ℝv₀ makes W invariant under T_{v₀} (Lemma RL), and an
+  irrational real hyperplane leaves nothing, with Gallinaro (Corollary RT);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone,
-  with a degenerate point where (S) fails (Corollary H₅), or a dividing real
-  component whose real branches are odd, meet Trop(W) or link Γ, with degenerate data of the
-  local and real-type charts there.
+  with a degenerate point where (S) fails (Corollary H₅). Dividing real components off rational
+  hyperplanes are good with Gallinaro (Corollary RT).
 
 Gallinaro's theorem is needed only at dividing real components outside Corollary H₄, with s = 0
-and none of the charts above.
+and none of the charts above. *Since then (Corollary RT):* there it settles them. For a real
+component with a real arc in no rational hyperplane, s = 0 at all but countably many points of
+an arc; where (E) holds, Corollary GG applies; where it fails on an arc, Lemma D2 gives r = 1,
+since r = 2 would make C′ a rational plane, and Lemma CYL applies. So among real components only
+those in a rational hyperplane are left (s ≥ 1 at every real point).
 
 > **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X free, W free, and C
 > generically reduced. Then the components of C are not all D2 components with r = 2. So if (E)
