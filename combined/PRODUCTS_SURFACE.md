@@ -2246,6 +2246,39 @@ leave no freedom at all.
 4. **Conclusion.** At a zero, y(w) ∈ X, e^{y′} ∈ W′ and G(e^{y′}, e^z) = 0, so e^y ∈ W. The zeros
    are distinct and tend to infinity in a fixed direction of the w-plane. ∎
 
+* **The degenerate cases [P].** Write f₁ := ⟨n, β₁⟩, homogeneous of degree −1 on R_ℂ, and, if it
+  vanishes identically, f_j for the first non-zero term of degree −j of ψ(y′(z)) (it collects
+  ⟨n, β_j⟩ and the curvature of log W′ applied to lower terms).
+  * *Some f_j ≢ 0, for free W.* If ψ(y′(z)) vanished to every order on X near C′, then
+    e^{π(y)} ∈ W′ on X near C′, so the algebraic set π(X) would lie in the analytic curve log W′.
+    By the Ax–Lindemann theorem for exp (an algebraic curve with algebraic image is a translate
+    of a rational line), W′ would be a coset of a subtorus, and W would not be free.
+  * *A multiple zero.* Let f₁ have a zero direction ζ₁ of order m ≥ 2, at which C is smooth and
+    equal to C′, so f₁(ζ₁ + sζ₂) = A′s^m + O(s^{m+1}) with A′ ≠ 0. With t = τw^{1−1/m}, step 1
+    reads w^{−2}(A′τ^m + B + o(1)) = 0. For B ≠ 0 it has m simple roots τ₀, and Σ is
+    z(w) = wζ₁ + w^{1−1/m}τ(w)ζ₂, still asymptotic to the direction ζ₁. In step 2 the exponents
+    gain sublinear terms τ₀(λ·ζ₂)w^{1−1/m}. They move the zeros of step 3 by o(|w|) and do not
+    affect the dominance of the edge terms, which is linear in |w|. So the simple zero is not
+    needed; only B = 0 at a multiple zero is left. (For a first non-zero f_j, j ≥ 2, the same
+    scaling t = τw^{1−1/m} applies, with B from the next degree.) `num/d2mult_check.py` (§5)
+    checks a double zero.
+  * *No zero.* If f_j has no zero direction off the finitely many directions where C is singular
+    or meets another component, then on every compact set Θ of good directions
+    |ψ(y′(z))| ≥ c_Θ|z|^{−j}, so e^{y′} ∉ W′ there: C′ carries no exponential points with
+    y/|y| ∈ Θ, as in Lemma D2₀(b). This is an empty component, not a missing chart. A rational
+    function of degree −j on ℙ(R_ℂ) has j more poles than zeros, so this happens when the zeros
+    of its numerator all fall on the singular directions, for instance when f₁ reduces to 1/ℓ.
+  * *W′ singular at w′₀.* Use a branch of log W′ at −b₀ and its tangent line for n. On a
+    singular branch ψ is replaced by a Puiseux equation, whose correction is o(|z|^{−j}), and
+    t(w) is holomorphic in w^{−1/m′}; steps 2–4 are unchanged.
+  * *All μ_λ equal.* Then the support of G(w′₀, ·) lies on a line orthogonal to ζ₁, so ζ₁ is a
+    complex multiple of a rational v ∈ R and the fibre over w′₀ is a union of T_v-cosets. On Σ,
+    F = e^{μw}(Σ_λ a_λ + O(1/|w|)) has no zeros for large |w| unless Σ_λ a_λ = 0, and then the
+    next term of the expansion decides.
+  * So for n = 4 the D2₀ components with e^{−b₀} ∈ W′ are good, or empty near all good
+    directions, except when B = 0 at a multiple zero or the fibre over w′₀ is made of T_v-cosets
+    in the direction of the zero.
+
 * **The dichotomy for n = 4.** With Lemma D2₀(b): when C′ = R_ℂ and c̃ is constant, C′ carries no
   exponential points if e^{−b₀} ∉ W′, and infinitely many if e^{−b₀} ∈ W′, under the conditions
   above. So for n = 4 the two-scale core is closed for existence. Density is not claimed.
@@ -2269,7 +2302,10 @@ leave no freedom at all.
   C′ = R_ℂ (all of n = 4), Lemma D2₀ shows that such a component carries no exponential points,
   unless e^{−b₀} ∈ W′, and then Proposition D2₀⁺ gives infinitely many. What is left is n ≥ 5
   with π(C′) ≠ 0, where the quotient has Kronecker freedom, and the degenerate cases of
-  Proposition D2₀⁺ (no simple zero direction, a singular point of W′).
+  Proposition D2₀⁺ (no simple zero direction, a singular point of W′). *Since then (the
+  degenerate cases after Proposition D2₀⁺):* multiple zeros with B ≠ 0 and singular points of
+  W′ go through; no zero at the first non-vanishing order makes C′ empty near its good
+  directions; left are B = 0 at a multiple zero and coset fibres in the direction of the zero.
 * Non-affine c̃ (degrees ≥ 3) without a root of the limit system; rays of R whose boundary curves
   are vertical, or the absence of rays in R.
 * Hyperplane fibres in case B, and components C′ with small real locus, where Lemma D2(b) is not
@@ -5940,6 +5976,16 @@ step and δ moves by ω̄ per step.
   (A-coefficients 0.53 at ±p and −2.3, 0.56, −0.21, −11.0 inside) and k = 6: windings 0 at all
   edges. Control: k = 4 with the coefficient of (b) set to 0 at the edge (0.8, −0.5): winding 1
   there for every ε.
+
+**Proposition D2₀⁺ at a double zero (`num/d2mult_check.py`, output `num/d2mult_check.out`).**
+* **Setting.** X = {y₁D₁(z) = P(z), y₂D₂(z) = Q(z)}, z = (y₃, y₄), with fixed coprime complex
+  cubics D₁, D₂ and quadratics P, Q solved from PD₂ + QD₁ = (z₃ − z₄)²E (coefficient error
+  3·10⁻⁵¹), so f₁ = ⟨(1, 1), β₁⟩ has the double zero ζ₁ = (1, 1). W = {s₁ + s₂ = 2,
+  s₁ + s₃ + s₄ = 0}. B = 0.021 − 0.004i ≠ 0, τ² = −BD₁D₂(ζ₁)/(4E(ζ₁)). mpmath, 50 digits.
+* **Points.** From the leading-order zeros of 1 + e^{w+t} + e^{w−t}, t = ±τw^{1/2},
+  w ≈ 2πij for j = 20, …, 1280, Newton on e^{y₁} + e^{y₂} = 2, e^{y₁} + e^{z₃} + e^{z₄} = 0
+  converges for both signs, with residuals ≤ 5·10⁻⁴⁸, |y′| ≈ 0.15/|z| and t/w^{1/2} → ±τ
+  (error 1.7·10⁻³ at |z| = 123, 2.2·10⁻⁴ at |z| = 8044, about |z|^{−1/2}).
 
 **Two rational characters (`num/s2_check.py`, output `num/s2_check.out`).**
 * **Setting.** The rigid example of §4b in ℂ⁴, with q₁ = e₁, q₂ = e₂ and ξ₀ = (0, 0, 1, 2).

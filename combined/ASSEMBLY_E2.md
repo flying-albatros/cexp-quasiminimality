@@ -439,7 +439,9 @@ only if every component of C is bad. A component is bad only through one of thes
    for r ≥ 2: c̃ constant along the R-orbits (the two-scale core; when C′ = R_ℂ, as for all
    n = 4, Lemma D2₀ shows that C′ then carries no exponential points unless e^{−b₀} ∈ W′, so the
    other components of C must give them; and if e^{−b₀} ∈ W′, Proposition D2₀⁺ gives infinitely
-   many, away from its degenerate cases; so for n = 4 only those cases are left),
+   many, away from its degenerate cases; so for n = 4 only those cases are left, and of them,
+   by the remark after Proposition D2₀⁺, only B = 0 at a multiple zero and fibres of T_v-cosets
+   in the zero direction; with no zero at the first non-vanishing order C′ is empty),
    non-affine c̃ without a root, vertical boundary curves, hyperplane fibres.
 8. ~~**W not schön**, wherever a row uses regular ends~~. *Since then (Lemma NS):* only E_m-type
    contacts whose direction is forced onto a lower-dimensional cone of a log resolution of W.

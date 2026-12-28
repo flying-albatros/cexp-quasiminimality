@@ -1180,7 +1180,11 @@ them.*
         Theorem GC, Lemma TC; Corollary GG, Theorem BC₂ and Proposition BC₂ᵢ for s = 2), so
         only their own leftovers remain; and the curvilinear items.
      5. *D2:* the degenerate cases of Proposition D2₀⁺, non-affine c̃ without a root, vertical
-        boundary curves, hyperplane fibres in case B.
+        boundary curves, hyperplane fibres in case B. *Since then* (the remark after Proposition
+        D2₀⁺): a multiple zero with B ≠ 0 and a singular point of W′ go through, no zero at the
+        first non-vanishing order makes the component empty near its good directions, and only
+        B = 0 at a multiple zero and fibres of T_v-cosets in the zero direction are left of
+        Proposition D2₀⁺.
    * *Tools to try.*
      * In case 2, the boundary terms of Lemma H at the degenerate points are what is left: the
        winding of the nearly retraced loop of Corollary H₅ around the edges at ξ, decided at the
