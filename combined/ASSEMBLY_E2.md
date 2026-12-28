@@ -478,8 +478,8 @@ which C is generically reduced; otherwise it is of type (M), item 6.
     is bad in a real hyperplane only if it is a plane through a real v₀ with every relevant
     direction on ℝv₀. Then the slice of Trop(W) by {φ = 1}, projected along v₀, is a compact
     balanced graph, so it has no edges: every cone off H has v₀ in its span, W is invariant
-    under T_{v₀} (Lemmas RL, LIN), and Lemma CYL gives the points unless X maps onto a plane
-    modulo ℂv₀.
+    under T_{v₀} (Lemmas RL, LIN), and Lemma CYL gives the points (Lemma PL when X maps onto a
+    plane modulo ℂv₀).
   * Density: Theorem Z_m at the E_m points, and as for face contacts at the wall points.
 * **C′ not real, (S) failing, in no real hyperplane.** Some real point ξ has ±ξ ∈ Trop(W). (In
   a real hyperplane the previous bullet applies, (S) or not.) C′ is bad only if, at every real
@@ -489,8 +489,8 @@ which C is generically reduced; otherwise it is of type (M), item 6.
   the linking pairing with a transverse cone is linear and positive. At a branch with T not
   real this means that every cone has ξ in its span or lies in Re T. That forces ±ξ ∈ Trop(W)
   and makes W invariant under the torus T_ξ (Lemma LIN, projecting Trop(W) along ξ), and then X × W
-  reduces to a surface times a curve in n = 3, where Theorem PCZ gives the points (Lemma CYL),
-  unless X maps onto a plane modulo ℂξ. With T real it means span σ ∩ Re T ≠ 0 for every
+  reduces to a surface times a curve in n = 3, where Theorem PCZ gives the points (Lemma CYL;
+  Lemma PL if X maps onto a plane modulo ℂξ). With T real it means span σ ∩ Re T ≠ 0 for every
   maximal cone σ; for rational Re T, W is then fibred by curves in cosets of T_{Re T}. At a smooth
   point with T real and odd first non-real order k (Lemma E₂τ⁺) the planes through ξ in
   Re T + ℝν_k are reached with both orientations too, and Lemma LIN applies again: only even k
@@ -528,10 +528,10 @@ which C is generically reduced; otherwise it is of type (M), item 6.
 So for n = 4 a generically reduced component is bad only through closed conditions:
 * in a real hyperplane H (for free X): a dividing real component hyperbolic with respect to
   every relevant direction, or a real plane (a non-real plane through v₀ with every relevant
-  direction on ℝv₀ needs W invariant under T_{v₀}, Lemma RL, and X a plane modulo ℂv₀);
+  direction on ℝv₀ makes W invariant under T_{v₀}, Lemma RL, and is good by Lemma CYL);
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
-  whose branches at real points have real tangent planes met by the span of every maximal cone
-  (or W invariant under T_ξ with X mapping onto a plane modulo ℂξ), or a dividing real
+  whose branches at real points have real tangent planes met by the span of every maximal cone,
+  with a degenerate point where (S) fails (Corollary H₅), or a dividing real
   component whose real branches are odd, meet Trop(W) or link Γ, with degenerate data of the
   local and real-type charts there.
 

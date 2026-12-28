@@ -251,8 +251,8 @@ fibred by curves in cosets of exp(R).
 > * X′ × W′ ⊆ ℂ^{n−r} × (ℂ^×)^{n−r} is a free rotund product with dim X′ + dim W′ = n − r.
 >
 > So existence for X × W follows from existence for X′ × W′. In particular, for a surface W
-> (r = 1), X′ is a hypersurface and W′ a free curve, and Theorem PC (for deg X′ ≥ 2) or
-> Gallinaro's theorem (deg X′ = 1) gives exponential points.
+> (r = 1), X′ is a hypersurface and W′ a free curve, and Theorem PCZ (for deg X′ ≥ 2) or Lemma PL
+> below (deg X′ = 1) gives exponential points.
 
 *Proof.*
 * **Exponential points.** W is a union of T_R-cosets, so e^y ∈ W iff [π](e^y) = e^{π(y)} ∈ W′.
@@ -270,7 +270,46 @@ fibred by curves in cosets of exp(R).
 *Correction (deg X′ = 1).* Gallinaro's theorem gives an exponential point of X′ × W′, and the
 lift needs one in π(X). That is automatic when π|_X is finite, that is, when C_X ∩ ker π = 0, so
 that π(X) = X′. Otherwise it needs the points of X′ × W′ to avoid the proper closed set
-X′ ∖ π(X), which Theorem PCZ gives for deg X′ ≥ 2 and which is not checked for an affine plane X′.
+X′ ∖ π(X), which Theorem PCZ gives for deg X′ ≥ 2. *Since then:* Lemma PL below gives it for an
+affine hyperplane X′ and a curve W′, so Lemma CYL holds as stated for r = 1.
+
+> **Lemma PL (an affine hyperplane times a curve) [P].** Let n′ ≥ 2, X′ = {a·y = c} ⊆ ℂ^{n′} a
+> free affine hyperplane (a not a multiple of a rational vector), and W′ ⊆ (ℂ^×)^{n′} a free
+> irreducible curve. Then the exponential points of X′ × W′ lie in no proper Zariski-closed
+> subset Y of X′, so infinitely many lie off Y.
+
+*Proof.* The valuation vectors v_P of the punctures P of W′ span ℝ^{n′}, since W′ is free, and
+Σ_P m_Pv_P = 0 with m_P > 0. Near P write w = u^{v_P}e^{g(u)}, g holomorphic, so that the
+logarithms of w are v_P log u + g(u) + 2πik, k ∈ ℤ^{n′}. Let Y = {f = 0}, f ≠ 0 of degree d.
+1. **a not a complex multiple of a real vector.** Take P with A := a·v_P ≠ 0 and put α := a/A,
+   so Im α ≠ 0. For k with (Im α)·k < −M, M large, the equation
+   AL + a·g(e^L) + 2πia·k = c has a unique root L_k within distance 1 of
+   L₀(k) := (c − a·g(0))/A − 2πiα·k (a contraction, as Re L₀(k) = const + 2π(Im α)·k).
+   * y_k := v_PL_k + g(e^{L_k}) + 2πik is an exponential point on X′, and
+     y_k = c₀ + 2πiM(k) + O(e^{2π(Im α)·k}), with c₀ a constant and M(k) := k − (α·k)v_P, the
+     projection onto a^⊥ along v_P.
+   * M(ℝ^{n′}) has real dimension n′ − 1, and M(ℝ^{n′}) + iM(ℝ^{n′}) = M(ℂ^{n′}) = a^⊥ has real
+     dimension 2(n′ − 1). So it is a maximal totally real subspace, and F(x) := f(c₀ + 2πiM(x))
+     is a polynomial on ℝ^{n′} that is not identically 0.
+   * Suppose y_k ∈ Y for all but finitely many such k. Take e ∈ ℤ^{n′} with (Im α)·e < 0. Along
+     k₀ + me, m → ∞, |F(k₀ + me)| ≤ C(1 + m)^{d−1}e^{−cm} → 0, so this polynomial in m is 0, and
+     F(k₀) = 0. So F vanishes on the lattice points of an open half-space, and F ≡ 0: a
+     contradiction.
+2. **a = λa_ℝ with a_ℝ real.** Then X′ = {a_ℝ·y = c′}, and a_ℝ·ℤ^{n′} is dense in ℝ, since a_ℝ is
+   not a multiple of a rational vector. The function h := a_ℝ·log|w| is harmonic on W′ and not
+   constant (a_ℝ·v_P ≠ 0 for some P), and tends to +∞ and to −∞ at punctures, since the a_ℝ·v_P
+   take both signs. So {h = Re c′} contains an arc on which dh ≠ 0, and there the holomorphic
+   F := a_ℝ·ℓ(w), for a branch ℓ of log, has Im F strictly monotone, covering an interval I.
+   * For each k with Im c′ − 2πa_ℝ·k ∈ I there is a unique w_k on the arc with
+     F(w_k) + 2πia_ℝ·k = c′, and y_k := ℓ(w_k) + 2πik is an exponential point on X′. These k fill a
+     slab {a_ℝ·k ∈ J}, and y_k = y* + 2πik_⊥ + O(1), with k_⊥ the component of k in a_ℝ^⊥.
+   * Write f(y* + z) = F̃(z) on a^⊥, with top part F̃_d. a_ℝ^⊥ is maximal totally real in a^⊥, so
+     F̃_d(e) ≠ 0 for some unit e ∈ a_ℝ^⊥. By density of a_ℝ·ℤ^{n′}, the slab has lattice points k
+     with |k| → ∞ and k_⊥/|k_⊥| → e. For them f(y_k) = (2πi)^dF̃_d(k_⊥) + O(|k|^{d−1}) ≠ 0. ∎
+
+* `num/pl_check.py` (§5) follows both cases on W′ = {(u, 1 − u, u² + u + 3)}: 70 points of case A
+  near u = 0 and 17 of case B over one level arc, with residuals ≤ 10⁻³⁸, the error
+  |y_k − c₀ − 2πiM(k)| at most |u_k|, and a fixed quadric of X′ ≥ 21 at all of them.
 
 *Remark (density).* Lemma CYL transfers existence, not density. Over an exponential point y′ of
 X′ × W′, the exponential points of X × W have T_R-coordinates s_R = e^{y_R}, with y_R an algebraic
@@ -3393,7 +3432,8 @@ maximal cones cross H, and over the cones inside H.
   exceptional. By Lemma RH this means one of:
   * C′ a non-real plane through a real v₀ (its only real point is [v₀]), with every relevant
     direction on ℝv₀. The example after Corollary H₀ has this shape, with a fan that is a plane.
-    *Since then:* by Lemma RL below W is then invariant under T_{v₀}, and Lemma CYL applies;
+    *Since then:* by Lemma RL below W is then invariant under T_{v₀}, and Lemma CYL (with Lemma
+    PL) gives the points;
   * C′ real and dividing, exceptional for every relevant direction (hyperbolic with respect to
     those off ℙ(C′)): the blind spot (B) of Theorem P of `KRONECKER.md`, one dimension up. The
     light cone with timelike relevant rays is an example. No non-real contact lies over those
@@ -3407,7 +3447,7 @@ maximal cones cross H, and over the cones inside H.
 > Trop(W) ∩ H (Corollary H′) lies on one line ℝv₀. Then every maximal cone of Trop(W) lies in H
 > or has v₀ in its span. So, by Lemma LIN below (with E = H), v₀ is a multiple of a primitive
 > integral vector and W is invariant under T_{v₀}, and Lemma CYL of §1 gives infinitely many
-> exponential points, unless X maps onto a plane modulo ℂv₀.
+> exponential points.
 
 *Proof.* Let φ be a linear form with ker φ = H, and F the support of Trop(W), with its weights.
 1. **The slice.** S₊ := F ∩ {φ = 1} has a vertex p_a := a/φ(a) for each ray a with φ(a) > 0, and
@@ -3528,11 +3568,9 @@ dimension 2, connected through codimension one (Cartwright–Payne), and spans �
 
 * **Then Lemma CYL (§1) applies** with R = ℚv: the exponential points of X × W are those of
   X′ × W′ lifted, with X′ the closure of the image of X modulo ℂv (a surface, by rotundity) and
-  W′ = W/T_v a free curve. Theorem PCZ gives them when deg X′ ≥ 2; for deg X′ = 1 Lemma CYL cites
-  Gallinaro's theorem, which gives a point but no count over the image of X. Density in X × W
-  is not claimed (the remark after Lemma CYL).
-* So in Corollary H₂ a branch with a non-real tangent plane is an obstruction only if W is
-  invariant under T_ξ and X maps onto a plane modulo ℂξ.
+  W′ = W/T_v a free curve. Theorem PCZ gives them when deg X′ ≥ 2, and Lemma PL of §1 when X′ is
+  an affine plane. Density in X × W is not claimed (the remark after Lemma CYL).
+* So in Corollary H₂ a branch with a non-real tangent plane is never an obstruction.
 
 > **Corollary H₅ (thin boundary loops at real tangent planes) [P].** Let n = 4 and W free, and
 > let C′ be a component of C along which C is generically reduced, not real and in no real
@@ -3652,13 +3690,12 @@ Take z ∉ Ẑ_ℝ ∪ π(A).
   * the real hyperplane case, for free X, with every relevant direction exceptional (Corollary
     H′): C′ real, dividing and hyperbolic with respect to every relevant direction, or C′ a real
     plane. A non-real plane through a real v₀ with every relevant direction on ℝv₀ makes W
-    invariant under T_{v₀} (Lemma RL), and is left only when X maps onto a plane modulo ℂv₀;
+    invariant under T_{v₀} (Lemma RL), and Lemma CYL then gives the points;
   * (S) failing at a non-real component in no real hyperplane, with every branch at every real
     point having a real tangent plane T, and span σ ∩ Re T ≠ 0 for every maximal cone σ; at a
     smooth point the first non-real order k is even (Corollary H₂, Lemmas LIN and CYL). And some
     point where (S) fails is singular, or has Re g₂(p) = 0 or a cone σ ∋ ξ with
-    span σ ⊆ Re T + ℝ Re g₂(p) (Corollary H₅). Or W invariant under T_ξ, with X mapping onto a
-    plane modulo ℂξ;
+    span σ ⊆ Re T + ℝ Re g₂(p) (Corollary H₅);
   * dividing real components in no real hyperplane, outside Corollary H₄: an odd real branch
     (as every real component of odd degree has, a twisted cubic for instance), an even branch
     whose lifts meet Trop(W) or link Γ, or an isolated real point with ±ξ ∈ Trop(W) and no
@@ -5398,6 +5435,15 @@ step and δ moves by ω̄ per step.
   lightlike v; the dividing cubic inside its oval and on it.
 * **R(ζ).** At sampled contacts the unit gradient of g stays 0.32–0.71 (median) away from the
   complex multiples of real vectors, so R(ζ) = ℝe₄* there, as Lemma W₈ needs.
+
+**Lemma PL (`num/pl_check.py`, output `num/pl_check.out`).**
+* **Setting.** W′ = {(u, 1 − u, u² + u + 3)} ⊆ (ℂ^×)³, mpmath at 40 digits.
+* **Case A.** a = (1, 0.5 + 0.3i, −0.2 + 0.7i), c = 0.4 − 0.1i, puncture u = 0. For the 70 lattice
+  points k with (Im a)·k ≤ −2 in a box, findroot solves for L; residuals of a·y = c and of
+  e^y ∈ W′ are ≤ 1.9·10⁻³⁹, and |y_k − (c₀ + 2πiM(k))| ≤ 1.0·|u_k|.
+* **Case B.** a = (1 + 0.5i)(1, √2, π/3), c = 0.2 + 0.9i. 17 lattice points of the slab
+  |a_ℝ·k − t₀| ≤ 0.03 give points over the level arc near u = 0.5, residuals ≤ 7.7·10⁻³⁹.
+* A fixed quadric of X′ stays ≥ 21 in absolute value at all of them.
 
 **Corollary H₅ (`num/h5_check.py`, output `num/h5_check.out`).**
 * **Setting.** ξ = e₁, p = e₂, N = span(e₃, e₄); the loop γ(θ) = Re β(εe^{iθ}) of the proof, with

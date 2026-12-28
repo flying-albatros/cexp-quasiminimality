@@ -1088,7 +1088,7 @@ them.*
        Trop(W) the union of its cones in Re T and half-planes bounded by ℝξ; projecting along ξ
        (purity and connectivity of tropicalisations) then makes W invariant under the torus T_ξ
        (Lemma LIN), and X × W reduces to a surface times a curve in n = 3, good by Theorem PCZ
-       (Lemma CYL; unless X is a plane modulo ℂξ). So only real tangent planes are left at
+       (Lemma CYL, with Lemma PL for an affine plane). So only real tangent planes are left at
        the real points of a bad component.
      * Real components (Corollaries H₃, H₄). Conjugation maps a fibre onto the same great circle
        reversed. If the real locus does not divide the normalisation, a path off the contacts
@@ -1119,7 +1119,7 @@ them.*
         direction of Trop(W) ∩ H exceptional: C′ a non-real plane through a real v₀ with all of
         them on ℝv₀, which by Lemma RL (a slice of Trop(W) parallel to H is then a compact
         balanced graph after projecting along v₀) makes W invariant under T_{v₀}, so that Lemma
-        CYL applies unless X is a plane modulo ℂv₀; or C′ real, dividing and hyperbolic with
+        CYL applies; or C′ real, dividing and hyperbolic with
         respect to all of them, the blind
         spot (B) of Theorem P for curves one dimension up (the light cone with timelike relevant
         rays); or C′ a real plane (a D2 component if rational, real type otherwise). For X not
@@ -1127,8 +1127,8 @@ them.*
      2. *Non-real components failing (S), in no real hyperplane* (Theorem H covers (S)). A bad
         one has, by Corollary H₂ and Lemma LIN, only real tangent planes T at the branches of
         its real points, each met by the span of every maximal cone, with even first non-real
-        order k at smooth branches (a non-real T or an odd k forces W invariant under T_ξ, and is
-        left only when X is a plane modulo ℂξ). By Corollary H₅ some point where (S) fails has a
+        order k at smooth branches (a non-real T or an odd k forces W invariant under T_ξ, and
+        then Lemma CYL applies). By Corollary H₅ some point where (S) fails has a
         cuspidal branch, or a smooth one with Re g₂(p) = 0 or with a cone σ ∋ ξ such that
         span σ ⊆ Re T + ℝ Re g₂(p). For rational Re T, W is fibred by curves in cosets of
         T_{Re T}, as in Lemma D2. And at such points the local lemmas give no chart: every
@@ -1222,9 +1222,8 @@ contacts, item 1 of `ASSEMBLY_E2.md` §3) are part of the same test.
     (Corollaries H₃, H′).
   * What finishing n = 4 still needs, in order: the boundary terms at the degenerate points of
     the second kind (next order, cusps); the real-type and Gallinaro rows at dividing and
-    hyperbolic real components and at real planes; the case deg X′ = 1 of Lemma CYL, which
-    Lemmas LIN and RL now reach; and the (M) and D2 leftovers. None of these is a closed
-    argument yet.
+    hyperbolic real components and at real planes; and the (M) and D2 leftovers. None of these
+    is a closed argument yet. (The case deg X′ = 1 of Lemma CYL is now Lemma PL.)
   * Type (N), the strong form of RI for one component (§4.2), is settled for n = 4 and free X
     (Theorem H, Corollaries H₃ and H′), at generically reduced components.
 
