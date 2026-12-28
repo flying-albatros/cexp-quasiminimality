@@ -136,7 +136,9 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
      * C′ lies in a non-real hyperplane H, and E := H ∩ ℝ⁴ contains every real point of C′ and
        every real tangent plane. Then the boundary bivector M of Proposition HF is a multiple of
        the Plücker vector of E, and the stable degree of Trop(W) on the planes Re(ℂζ), ζ ∈ C′, is
-       that of the plane E.
+       that of the plane E. If E is rational with W fibred over T_E (as Gallinaro's theorem
+       gives), ℙ(C′) meets the line ℙ(E_ℂ) only at real points, each singular or of contact
+       order ≥ 3, so deg ℙ(C′) ≥ 3 (Proposition HQ₂).
 
      In particular every point of Corollary H₅⁺(c) is generic, so a component with one has the
      second kind. By Corollary FP₁, the rational planes E (s = 2) and the rational planes of

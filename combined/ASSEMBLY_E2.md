@@ -500,6 +500,9 @@ otherwise it is of type (M), item 6.
   * One branch at a real point, with a real tangent plane T and generic Puiseux terms, then puts
     C′ in a non-real hyperplane H with H ∩ ℝ⁴ = Re T (Lemma HT, Corollary HF₁, Theorem HQ).
   * Then all the real points of C′ lie in Re T, with tangent planes Re T.
+  * If Re T is rational and W is fibred over T_{Re T}, the fibres' tropical curves force a
+    contact unless ℙ(C′) meets ℙ((Re T)_ℂ) only at real points, each singular or of contact
+    order ≥ 3 (Proposition HQ₂). So no conic is left there.
   * At most two rational planes occur as such Re T or as the D2 planes of items 2 and 5, over
     all components, unless W is invariant under a one-dimensional torus (Lemma FP,
     Corollary FP₁).

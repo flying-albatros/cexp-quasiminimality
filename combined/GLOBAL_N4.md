@@ -9,7 +9,10 @@ and §1 says where each one breaks.
 * §2 (approach C). The relation of Lemma H, paired with all the cycles c_q, gives a bad component
   a real bivector M ≠ 0 whose Hermitian form has one sign on C′ (Proposition HF). With
   holomorphy, a bad component with one generic real point lies in a non-real hyperplane through
-  its tangent plane there (Corollary HF₁, Lemma HT, Theorem HQ).
+  its tangent plane there (Corollary HF₁, Lemma HT, Theorem HQ). When W is fibred over that
+  plane, the tropical curves of the fibres force a contact unless the component meets the plane
+  only at real points of contact order ≥ 3 or singular ones (Proposition HQ₂). So no conic is
+  left there.
 * §3 (approach E). Lemma FP: a free surface is fibred by curves in cosets of at most two rational
   2-dimensional subtori, unless it is invariant under a one-dimensional one.
 * §4. Theorem KD: on a rigid rational plane with (E) (item 1), the degree of χ gives deg χ
@@ -23,8 +26,9 @@ and §1 says where each one breaks.
   doubly cancelling planes of item 1. Question MP asks for the positivity of the leading count;
   it is the analogue of Gallinaro's Lemma 7.9, and it is false without reducedness. Then item 3
   after §2, and the next steps.
-* §6, numerics: `num/hf_check.py` checks Lemmas TB and HT and Corollary HF₁, and
-  `num/kd_check.py` checks Theorem KD and Proposition KD₂.
+* §6, numerics: `num/hf_check.py` checks Lemmas TB and HT and Corollary HF₁,
+  `num/kd_check.py` checks Theorem KD and Proposition KD₂, and `num/hq2_check.py` the image
+  lemma of Proposition HQ₂.
 
 **The target.** Let X ⊆ ℂ⁴ be an irreducible surface and W ⊆ (ℂ^×)⁴ a free irreducible surface,
 with X × W free and rotund. The target is that X × W has infinitely many exponential points. By
@@ -415,6 +419,89 @@ it is over U′ and over U″ by the hypotheses on ℓ. So x′ = [F̂(S_ℓ)] =
   M_i/δ_i is one bivector. If one of them satisfies Theorem HQ with a plane E, every bivector M_j
   is a multiple of s_E. This is the only cross-component information that the circle bundles
   give: summing the relations over components adds nothing else (§1.3).
+
+**The hyperplane configuration seen from E.** In case (b) of Theorem HQ, suppose E is rational
+and W is fibred by curves in T_E-cosets: this is what Gallinaro's theorem gives (the remark after
+Theorem HQ). Then every contact of C′ can be read off the affine plane curve
+D := ℙ(C′) ∖ ℙ(E_ℂ) through real-linear maps, and the tropical curves of the fibres of W force
+contacts unless ℙ(C′) meets ℙ(E_ℂ) in a special way.
+
+> **Proposition HQ₂ (the hyperplane configuration meets E only at real flexes) [P].** Let n = 4,
+> W free and not invariant under a one-dimensional subtorus. Let C′ be a component of C along
+> which C is generically reduced, not real, not a plane, and in no real hyperplane. Suppose C′
+> lies in a non-real hyperplane H such that E := H ∩ ℝ⁴ is a rational plane and W is fibred by
+> curves in T_E-cosets.
+>
+> Then X × W has infinitely many exponential points, by Theorem E_m at a contact (step 1 of
+> Theorem H), if ℙ(C′) meets the line ℙ(E_ℂ) of the plane ℙ(H) at a point that is
+> * (a) not real, or
+> * (b) real, smooth on ℙ(C′), with intersection multiplicity 2 (a simple tangency).
+>
+> So if C′ is bad, then ℙ(C′) ∩ ℙ(E_ℂ) consists of real points. At each of them ℙ(C′) is
+> singular, or meets ℙ(E_ℂ) with multiplicity at least 3; in particular deg ℙ(C′) ≥ 3.
+
+*Proof.*
+1. **Coordinates.** Write ℂ⁴ = E_ℂ ⊕ ℂ² and π for the projection to the second factor, so
+   H = E_ℂ ⊕ ℂq for some q ∈ ℂ² with Re q, Im q independent. In the coordinates (ζ_E, w) of H,
+   with ζ = (ζ_E, wq), C′ = {P(ζ_E, w) = 0} for a homogeneous P of degree δ₁.
+   * Off E_ℂ, ζ = (wη, wq) with η ∈ D := {P(η, 1) = 0}, an affine plane curve whose points at
+     infinity are the points of ℙ(C′) ∩ ℙ(E_ℂ).
+2. **The fibres.** π maps every cone of Trop(W) to a ray of the tropical curve Trop(B) of the base,
+   or to 0, since W is fibred by curves in T_E-cosets. Let ρ = ℝ₊v be a ray of Trop(B). Take a
+   point p″ of the base over the field of Puiseux series, with valuation v.
+   * The fibre over p″ is a curve in T_E. Its tropical curve T_ρ ⊆ E is a non-empty balanced
+     1-dimensional complex (structure theorem), and T_ρ × {v} ⊆ Trop(W).
+   * A non-empty balanced complex in ℝ² has unbounded edges, and the weighted sum of their
+     directions is 0. So T_ρ has unbounded edges u_i + ℝ₊r_i in at least two directions.
+   * If all r_i were ±r, the generic fibre would have tropical curve ℝr, so it would be a union
+     of T_r-cosets, and W would be T_r-invariant. So some r_i is not parallel to a given line.
+   * For t large, the point (u_i + tr_i, v) lies in the relative interior of a maximal cone σ of
+     Trop(W), with span σ ⊇ (r_i, 0).
+3. **Contacts.** Let w_ρ ∈ ℂ be the number with Re(w_ρq) = v, and R_ρ(η) := Re(w_ρη) ∈ E.
+   * For a > 0, Re(aw_ρη, aw_ρq) = a(R_ρ(η), v). So every η ∈ D with R_ρ(η) on the far part of
+     an unbounded edge of T_ρ gives a contact ζ := (w_ρη, w_ρq) with Re ζ ∈ relint σ.
+   * ζ is not on a ruling in span_ℂσ: there π(ζ) ∈ ℂv, while π(ζ) = w_ρq ∉ ℂv, as q is not a
+     complex multiple of a real vector.
+   * C′ spans H, since it is not a plane. H does not contain span_ℂσ, which contains a vector
+     (u, v) with v ≠ 0 real.
+   * The η with R_ρ(η) on such an edge form a real curve in D, so infinitely many rulings carry
+     such contacts, and some are off the special rulings. Step 1 of Theorem H then gives
+     Theorem E_m.
+   * It remains to find η ∈ D with R_ρ(η) far out on an unbounded edge of T_ρ.
+4. **(a) A non-real point at infinity.** A branch of D at a non-real point [e] of ℙ(E_ℂ) has the
+   form η = τ^N e + o(|τ|^N) for large τ in a punctured neighbourhood of ∞.
+   * τ ↦ Re(w_ρτ^N e) is N-to-1 onto ℝ² and |Re(w_ρτ^N e)| ≍ |τ|^N, since w_ρe is not a complex
+     multiple of a real vector.
+   * So R_ρ has winding number ±N around every point x with |x| large, on circles |τ| = r with
+     r^N ≍ |x|, and winding number 0 on |τ| = r₀ fixed.
+   * Hence R_ρ(D) contains the exterior of a disc, which meets every unbounded edge of T_ρ.
+5. **(b) A simple tangency at a real point.** Let [ξ] ∈ ℙ(E) be a smooth point of ℙ(C′) with
+   intersection multiplicity 2. Take coordinates η = (η₁, η₂) with ξ = e₁.
+   * Near [ξ], ℙ(C′) is w/η₁ = κ′(η₂/η₁)² + O((η₂/η₁)³) with κ′ ≠ 0. So the branch of D is
+     η₂ = s, η₁ = ks² + O(|s|), with k := 1/κ′, for large s.
+   * Write w_ρs = Y + iτ with Y, τ real and g := k/w_ρ. Then R_ρ(η) = (X, Y) with
+     X = Re(g(Y + iτ)²) + O(|Y| + |τ| + 1) = −Re(g)τ² − 2Im(g)Yτ + O(Y² + |τ| + 1).
+   * *If Re g ≠ 0:* for fixed Y, X(τ) → −sign(Re g)·∞ as τ → ±∞, and X(τ) is continuous. So R_ρ(D)
+     contains every (X, Y) with sign(Re g)X ≤ −C(Y² + 1). This is the complement of a parabolic
+     region about the half-line ℝ₊ sign(Re g)ξ.
+   * *If Re g = 0:* for |Y| ≥ C, X(τ) runs over all of ℝ. So R_ρ(D) contains {|Y| ≥ C}.
+   * In both cases every unbounded edge of T_ρ not parallel to ξ eventually enters R_ρ(D). Also
+     an edge in the direction −sign(Re g)ξ does, when Re g ≠ 0. By step 2 such an edge exists.
+6. **The last sentence.** At a real point the tangent plane of a branch of C′ is E_ℂ (Theorem
+   HQ(c), for the real tangent planes that item 3 has). So ℙ(C′) is tangent to ℙ(E_ℂ) there,
+   with multiplicity at least 2. If C′ is bad, (a) and (b) exclude multiplicity exactly 2 at a
+   smooth point. Since the multiplicities add up to deg ℙ(C′), and a point of multiplicity ≥ 3
+   or a singular point of a curve of degree 2 is impossible (a conic is smooth and meets a
+   tangent line with multiplicity 2), deg ℙ(C′) ≥ 3. ∎
+
+* **What it says for item 3.** In case (b) of Theorem HQ, with Gallinaro's theorem, a bad
+  component is a plane curve of degree ≥ 3 in ℙ(H). It meets the line ℙ(E_ℂ) only at real
+  points, each a singular point or a flex-type tangency of order ≥ 3. In particular no conic is
+  left in case (b).
+* Under these conditions R_ρ(D) misses the far parts of the edges of T_ρ only through the
+  geometry of the real branches at infinity. That is a condition on finitely many Puiseux
+  coefficients, for every ray ρ of Trop(B) at once.
+* `num/hq2_check.py` (§6.3) checks the image claims of steps 4 and 5.
 
 ## 3. Fibration planes (approach E)
 
@@ -811,6 +898,8 @@ holds.
   * With Gallinaro's theorem E is rational, and W is fibred by curves in T_E-cosets (and E is one
     of the at most two planes of Corollary FP₁), unless every real point is on a degenerate line
     of Lemma NC(b).
+  * Then, by Proposition HQ₂, ℙ(C′) is a plane curve of degree ≥ 3 in ℙ(H). It meets ℙ(E_ℂ) only
+    at real points, each singular on ℙ(C′) or of contact order ≥ 3 with ℙ(E_ℂ).
 
 **Where C stops.**
 * Proposition HF uses the relation of Lemma H only through the cycles c_q, plus positivity. In
@@ -832,7 +921,10 @@ holds.
 2. In case (α), push Lemma HT to higher orders. The term of order 2m + 2 has frequency 0 and
    can be positive, so the next conditions are inequalities, not equations.
 3. Use the full integral relation (Corollary H₆) in case (β), where every term is a sum of
-   meridians at edges in the plane E's star.
+   meridians at edges in the plane E's star. Also push the far-field argument of Proposition HQ₂
+   to contact order ≥ 3 and to singular real points. There R_ρ(D) near infinity is given by
+   finitely many Puiseux coefficients, and the badness condition says that no edge of any T_ρ
+   enters it.
 4. Item 1 under double cancellation (Proposition KD₂). The fixed point then moves at log scale
    towards the branch Γ of B, and a two-scale chart in the style of Proposition D2₀⁺, along Γ,
    should give the points.
@@ -890,4 +982,16 @@ w₂ = ±(ε₁/2πik₂)^{1/2}, w₄ = 1/(1 + w₂).
   * For six sheets from (10, 7) to (10⁹, −2·10⁹) there are two points each, with
     w₂·2πik₂/ε₁^{1/2} → ±1 (error 3·10⁻¹⁰ at k₂ = 10⁹) and residuals at most 2·10⁻⁴³.
   * On the 272 sheets 300 ≤ k₂ ≤ 315, −40 ≤ k₄ ≤ 40 (step 5) there are exactly 544 points.
+
+### 6.3 `num/hq2_check.py` (output `num/hq2_check.out`)
+
+The image of an affine curve D under R(η) = Re(wη), with w = 0.7 − 1.1i (steps 4 and 5 of
+Proposition HQ₂). For eight ray directions and L = 10², …, 10⁵, Newton's method, run from many
+starting points, decides whether the point at distance L along the ray lies in R(D).
+* *(a)* η = se + c + O(1/s) with e = (1, 0.4 + 0.9i) not real: every ray is hit at every L.
+* *(b)* η = (ks² + (0.3 + 0.2i)s + 0.4, s) with k/w = 0.6 + 0.8i: every ray is hit at every L
+  except the half-line at 0°, the predicted excluded direction sign(Re(k/w))·e₁, which is hit
+  at no L.
+* For η = (ks², s) the image is exactly the complement of the region
+  sign(Re g)X > |g|²Y²/|Re g|, g = k/w. On a 21 × 15 grid of points there are no mismatches.
 

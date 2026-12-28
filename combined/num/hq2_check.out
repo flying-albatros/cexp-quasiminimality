@@ -1,0 +1,20 @@
+(a) eta = s e + c + O(1/s), e non-real:
+  ray direction     0.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction    45.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction    90.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   135.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   180.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   225.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   270.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   315.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+(b) Re(k/w) = +0.600: the excluded half-line should be at 0 deg
+    eta = (k s^2 + (0.3+0.2i) s + 0.4, s):
+  ray direction     0.0 deg:  hit at L = 100:n 1000:n 10000:n 100000:n
+  ray direction    45.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction    90.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   135.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   180.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   225.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   270.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+  ray direction   315.0 deg:  hit at L = 100:y 1000:y 10000:y 100000:y
+    exact parabola eta = (k s^2, s): image = complement of the parabolic region sign(Re g) X > |g|^2 Y^2/|Re g|, g = k/w;  mismatches on a 21 x 15 grid: 0
