@@ -206,11 +206,11 @@ file and line, section. Find a result here, then read only that part of the note
 | Theorem KD (Kronecker sheets from the degree of χ) | [P] | 839 | 4. The degree of the coincidence character (item 1) |
 | Proposition KD₂ (the frozen tangent case) | [P] | 934 | 4. The degree of the coincidence character (item 1) |
 | Corollary KD₄ (rigid rational planes are good) | [P] | 1021 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₃ (density on a rigid plane) | [P] | 1041 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₅ (rigid rational planes for every n) | [P] | 1105 | 4. The degree of the coincidence character (item 1) |
-| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1150 | 5. The test case n = 4, and what is left |
-| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1192 | 5. The test case n = 4, and what is left |
-| Question MP (positivity of the leading count) | [C] | 1211 | 5. The test case n = 4, and what is left |
+| Corollary KD₃ (density on a rational plane with (E)) | [P] | 1041 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₅ (rigid rational planes for every n) | [P] | 1114 | 4. The degree of the coincidence character (item 1) |
+| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1159 | 5. The test case n = 4, and what is left |
+| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1202 | 5. The test case n = 4, and what is left |
+| Question MP (positivity of the leading count) | [C] | 1221 | 5. The test case n = 4, and what is left |
 
 ## `combined/GOOD_FANS.md`
 

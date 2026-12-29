@@ -146,9 +146,11 @@ Z_GK, ZR, ZI_K, ZI_KK, PCZ and others), except:
   (D-free), (Seg), (ν₁) failing;
 * non-products: the Kronecker-type and log-scale charts on components in rational hyperplanes;
   end charts for e ≥ 3 in degenerate face cases;
-* the new n = 4 charts of Corollaries RP, RP₂, RP₀ and Lemma FC (only Proposition BC₂ᵢ has a
-  density statement so far). On rigid rational planes with (E) density holds for free X, for
-  every n (Corollaries KD₃ and KD₅ of `combined/GLOBAL_N4.md`);
+* the new n = 4 charts of Corollaries RP, RP₀ and Lemma FC, and those of Corollary RP₂ whose
+  moving coincidence value stays in the bad set of χ (the coset case with E_κ ⊆ B, and the
+  chart of Theorem LS₂(α) there). On rational planes with (E) density holds for free X when the
+  coincidence value is constant, for every n, or leaves the bad set somewhere (Corollaries KD₃
+  and KD₅ of `combined/GLOBAL_N4.md`);
 * everything not yet shown to exist (§2).
 
 ## 4. Route B (only if route A stalls)

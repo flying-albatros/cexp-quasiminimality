@@ -1038,21 +1038,26 @@ the points of Theorem KD and Proposition KD₂, once these are written as the in
 one holomorphic map. The map is built on the end of X rather than on W, so no inverse of the
 offset is needed, and Ax's theorem uses the rank of the offset map, whatever it is.
 
-> **Corollary KD₃ (density on a rigid plane) [P].** In the setting of Theorem KD, in the rigid
-> case, let X be free. Then the exponential points of X × W are Zariski dense in X × W.
+> **Corollary KD₃ (density on a rational plane with (E)) [P].** In the setting of Theorem KD,
+> let X be free, and suppose that the case is rigid, or that e^{z₀(ξ)} ∉ B for some real
+> ξ ∈ Θ. Then the exponential points of X × W are Zariski dense in X × W.
 
-*Proof.* Put t(u) := z(u) − z₀, and let r be its generic rank. Then r ≥ 1, since a constant z
-would put an open subset of X, hence X, in an affine plane.
+*Proof.* In the rigid case put w* := e^{z₀} and t(u) := z(u) − z₀. Otherwise fix such a ξ, put
+w* := e^{z₀(ξ)} and t(u) := z(u) − z₀(ξ), and use, in place of Theorem KD, the fixed points of
+its remark on the non-rigid case, for a cone K so narrow that e^{z₀(η)} ∉ B for η ∈ K; there
+r_k is bounded below. Let r be the generic rank of t. Then r ≥ 1, since a constant z would put
+an open subset of X, hence X, in an affine plane.
 1. **A simply connected end.** Take ξ, K and k₀ as in Theorem KD, or as in Proposition KD₂ if
    the offset is frozen. Fix η₀ ∈ ℝ² ∖ ℝξ, and for ε > 0 small and R large put
    U₀ := {2πiλ(ξ + wη₀) : λ, w ∈ ℂ, |arg λ| < ε, |λ| > R, |w| < ε}.
    * U₀ is the biholomorphic image of a product of two simply connected sets, so it is simply
      connected. It contains 2πik for k in an open cone K′ ⊆ K around ξ with |k| large, together
      with the ball of radius ε|k|/C about 2πik.
-   * t(U₀) misses G. Without frozen offset, t(u) = z_j(u) + O(|u|^{−j−1}) stays at an angle
-     ≥ c > 0 from Λ. With frozen offset every D_l is non-zero on U₀, since its leading term is
-     non-zero at 2πiξ and homogeneous; and the other branches of G, and 0, are avoided as in
-     step 2 of Proposition KD₂.
+   * w*e^{t(U₀)} misses B. In the non-rigid case z(u) = z₀([u]) + O(|u|^{−1}), and [u] stays
+     near [ξ] for ε small. In the rigid case t(U₀) misses G: without frozen offset,
+     t(u) = z_j(u) + O(|u|^{−j−1}) stays at an angle ≥ c > 0 from Λ; with frozen offset every
+     D_l is non-zero on U₀, since its leading term is non-zero at 2πiξ and homogeneous, and the
+     other branches of G, and 0, are avoided as in step 2 of Proposition KD₂.
    * So u ↦ w*e^{t(u)} maps U₀ into (ℂ^×)² ∖ B, over which χ is a d-sheeted covering. As U₀ is
      simply connected, there are holomorphic σ₁, …, σ_d: U₀ → W with χ(σ_l(u)) = w*e^{t(u)}.
      Fix a branch L_l of Log s′ ∘ σ_l on U₀.
@@ -1073,7 +1078,8 @@ would put an open subset of X, hence X, in an affine plane.
    * Choose l so that ≳ T² of them, with |k| ≤ T, lie on σ_l. Each exponential point arises
      from at most 9 pairs (k, sheet).
    * Near such a point L_l differs from λ_{k,l′} ∘ t by a constant. So |DL_l| = O(log|k|/|k|),
-     by the derivative bounds of step 4 of Theorem KD, or of step 3 of Proposition KD₂ with
+     by the derivative bounds of step 4 of Theorem KD (in the non-rigid case with r_k bounded
+     below), or of step 3 of Proposition KD₂ with
      |∂A| = O(|k|^{−j−1}) and |∂D_i| = O(|k|^{−e_i−1}). So D𝔪_l = (I − DL_l)/2πi is invertible,
      and the point is isolated in its fibre of 𝔪_l.
    * By o-minimality the fibres of 𝔪_l have at most N₀ isolated points each. So the set M of
@@ -1099,6 +1105,9 @@ would put an open subset of X, hence X, in an affine plane.
 
 * It uses neither (E) beyond d ≥ 1 nor condition (PL3) of Lemma PL. The rank of the offset
   enters only through Ax's theorem, and freeness of X replaces it when the rank is 1.
+* With a moving coincidence value (Corollary RP₂), the second case covers step 3 of that proof
+  (w*(Π) Zariski dense) and case (i) of its step 4 unless the coset E_κ lies in B. Left without
+  density there: E_κ ⊆ B in case (i), and case (ii), the chart of Theorem LS₂(α).
 * In the hyperbola examples of §1.1 and §4, and in the examples of `num/kd_check.py`, the
   exponential points are therefore Zariski dense.
 
@@ -1183,8 +1192,9 @@ y = (u, v) and s = (s′, s″), with u, s′ the first n − 2 coordinates, so 
     exponential point would have s₄ = e^{y₄} = 1, so s₁ = 0. So the cases with X not free that
     `PRODUCTS_SURFACE.md` treats (Theorem H, Corollary H′) lie outside EAC.
 * **Density** is not claimed. Theorem M2_P(2) gives it at density-good components, and
-  Corollary KD₃ on every rigid plane with (E). The charts of Corollaries RP, RP₂, RP₀ and Lemma
-  FC have no density statement yet (`MISSING.md` §3).
+  Corollary KD₃ on every rigid plane with (E) and on most planes with a moving coincidence
+  value. The charts of Corollaries RP, RP₀, Lemma FC and part of Corollary RP₂ have no density
+  statement yet (`MISSING.md` §3).
 
 **The leading count.** Components of the two kinds that carry the count of order R² (§1.1)
 give points. The bad ones carry nothing.
@@ -1243,8 +1253,9 @@ Theorem HR). Items 2 and 5 occur, and can carry no points (Lemma D2₀), but the
    of `BOUNDARY_EAC.md`. What must be checked is that the charts used at the other points (the
    singular points of ℙ(C) that are not local complete intersections) see only X.
 4. Density for n = 4. A density form of Theorem N4 needs density at every kind of good
-   component, since the proof does not say which one is good. Rigid planes are done (Corollary
-   KD₃); the charts of Corollaries RP, RP₂, RP₀ and Lemma FC are not.
+   component, since the proof does not say which one is good. Rigid planes are done, and planes
+   with a moving coincidence value that leaves the bad set of χ (Corollary KD₃). The charts of
+   Corollaries RP, RP₀, Lemma FC, and of Corollary RP₂ with the value in the bad set, are not.
 5. n ≥ 5: the analogue of Theorem HR, where N has dimension n − 2 and the slices T_v are again
    balanced graphs in E, and of Lemma G4 and Corollary RP₂. Rigid rational (n − 2)-planes are
    done (Corollary KD₅).
