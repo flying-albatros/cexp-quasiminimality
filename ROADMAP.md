@@ -260,8 +260,7 @@ O(1/K).
   real-type rows (Corollaries RT, RP, RP₂, RP₀, Lemma FC, Proposition BC₂ᵢ). They give Theorem
   N4 of `combined/GLOBAL_N4.md` [P, Gal]: for X a free complete intersection, W schön and C
   generically reduced, X × W has infinitely many exponential points. Left for n = 4: C not
-  generically reduced, W not schön, X not free or not a complete intersection
-  (`MISSING.md` §2.4).
+  generically reduced, W not schön, X not a complete intersection (`MISSING.md` §2.4).
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.

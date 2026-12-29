@@ -208,8 +208,8 @@ file and line, section. Find a result here, then read only that part of the note
 | Proposition KD₂ (the frozen tangent case) | [P] | 985 | 4. The degree of the coincidence character (item 1) |
 | Corollary KD₄ (rigid rational planes are good) | [P] | 1072 | 4. The degree of the coincidence character (item 1) |
 | Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1089 | 5. The test case n = 4, and what is left |
-| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1122 | 5. The test case n = 4, and what is left |
-| Question MP (positivity of the leading count) | [C] | 1141 | 5. The test case n = 4, and what is left |
+| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1131 | 5. The test case n = 4, and what is left |
+| Question MP (positivity of the leading count) | [C] | 1150 | 5. The test case n = 4, and what is left |
 
 ## `combined/GOOD_FANS.md`
 

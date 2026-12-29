@@ -41,8 +41,9 @@ W schön and a generically reduced cone [P, Gal] (§2.4).
    has many elsewhere (Lemma D2₀, Example HD in `combined/PRODUCTS_SURFACE.md`). A global
    argument is needed that finds *some* good component. For n = 4 it is done when X is a free
    complete intersection, W is schön and C is generically reduced (Theorem N4 of
-   `combined/GLOBAL_N4.md`, [P, Gal]). For n = 4 what is left is C not generically reduced, W
-   not schön, and X not free or not a complete intersection (§2.4); for n ≥ 5 all of it.
+   `combined/GLOBAL_N4.md`, [P, Gal]; X free is part of X × W free). For n = 4 what is left is
+   C not generically reduced, W not schön, and X not a complete intersection (§2.4); for n ≥ 5
+   all of it.
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
@@ -128,7 +129,8 @@ reduced: items 1 and 3 are empty, and the planes of items 2 and 5 cannot make up
 Items 2 and 5 still occur, as components that may carry no points. What is left for n = 4:
 * C not generically reduced (item 4);
 * W not schön;
-* X not free (with X × W free), or X not a complete intersection, which the charts use.
+* X not a complete intersection, which the charts of Theorem PS use. (X not free does not
+  arise: freeness of X × W, in the sense of Bays–Kirby's Definition 7.1, includes it.)
 
 ## 3. Density: what is left
 

@@ -1087,9 +1087,9 @@ KD₂ applies. In both cases the count of step 6 of Theorem KD gives the bound. 
 ## 5. The test case n = 4, and what is left
 
 > **Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) [P, Gal].** Let
-> X ⊆ ℂ⁴ be a free irreducible surface that is a complete intersection, and W ⊆ (ℂ^×)⁴ a free
-> schön surface, with X × W free and rotund. Suppose that the cone C of X at infinity is
-> generically reduced. Then X × W has infinitely many exponential points.
+> X ⊆ ℂ⁴ be an irreducible surface that is a complete intersection, and W ⊆ (ℂ^×)⁴ a schön
+> surface, with X × W free and rotund (so X and W are free). Suppose that the cone C of X at
+> infinity is generically reduced. Then X × W has infinitely many exponential points.
 
 *Proof.* Suppose not. Then every component of C is bad. By the classification of `MISSING.md`
 §2.4 (`ASSEMBLY_E2.md` §3a, with Theorem M2_P), every component is then of items 1–5 there.
@@ -1112,6 +1112,15 @@ KD₂ applies. In both cases the count of step 6 of Theorem KD gives the bound. 
 * **The hypotheses.** That X is a complete intersection and W is schön comes from the charts
   (Theorem PS). Freeness of X and generic reducedness of C are also used in the global steps
   (Theorem HR, Corollary KD₄, Lemma G4).
+  * Freeness of X is part of the freeness of X × W. In Bays–Kirby (Definition 7.1; EAC is
+    their Definition 10.3), V is free if no relation Σ r_jx_j = c with r ∈ ℤⁿ ∖ 0 holds on
+    π₁(V) and none of the form Π y_j^{r_j} = c on π₂(V).
+  * Without the first condition EAC would fail at once. For X = {y₄ = 0, y₃ = y₁² + y₂²} and
+    W = {s₄ = 1 + s₁, s₃ = 1 + s₂}, the variety X × W is rotund: for a rational Q of dimension
+    1, 2 or 3 the images of X and W modulo Q have total dimension at least 3, 2 or 1 (W is a
+    product of two free curves, fibred only over span(e₁, e₄) and span(e₂, e₃)). But an
+    exponential point would have s₄ = e^{y₄} = 1, so s₁ = 0. So the cases with X not free that
+    `PRODUCTS_SURFACE.md` treats (Theorem H, Corollary H′) lie outside EAC.
 * **Density** is not claimed. Theorem M2_P(2) gives it at density-good components, and
   Corollary KD₃ on a rigid plane whose offset has a moving direction. In the frozen tangent case
   of Proposition KD₂ it is not written out (the remark after Corollary KD₃).
@@ -1167,8 +1176,11 @@ Theorem HR). Items 2 and 5 occur, and can carry no points (Lemma D2₀), but the
    while X × W has ≍ R^{5/3} points, so an argument there must see the lower-order counts.
 2. W not schön. Theorem H then uses the fan refined by the resolution rays of Lemma NS; check
    which steps of Theorem HR and of the classification use schönness.
-3. X not free (with X × W free), and X not a complete intersection, where the charts need
-   another linearisation.
+3. X not a complete intersection. Choose Φ₁, Φ₂ in I(X) whose top forms are generic in the
+   initial ideal; then X′ = Z(Φ₁, Φ₂) ⊇ X is a complete intersection that equals X near every
+   point at infinity where the cone of X is a local complete intersection, as in Proposition C2
+   of `BOUNDARY_EAC.md`. What must be checked is that the charts used at the other points (the
+   singular points of ℙ(C) that are not local complete intersections) see only X.
 4. Density for n = 4 in the frozen tangent case and at the points of Theorem HR. Then n ≥ 5:
    the analogue of Theorem HR, where N has dimension n − 2 and the slices T_v are again
    balanced graphs in E, and the analogue of Proposition KD₂ on rational (n − 2)-planes.
