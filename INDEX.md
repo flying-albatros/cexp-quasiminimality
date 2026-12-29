@@ -18,8 +18,8 @@ file and line, section. Find a result here, then read only that part of the note
 | Theorem M2_P | [P] | 153 | 1. Statement |
 | Corollary M2g (almost every linear position) | [P] | 170 | 1. Statement |
 | Corollary M2g_ℝ (real X) | [P, Gal] | 212 | 1. Statement |
-| Lemma G4 (the planes of D2 cannot be all of C) | [P] | 536 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 589 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Lemma G4 (the planes of D2 cannot be all of C) | [P] | 541 | 3a. The residue for n = 4 |
+| Theorem M2_V | [P] | 594 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -192,24 +192,25 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma TB (the boundary terms are bivectors through the real point) | [P] | 249 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Proposition HF (the Hermitian form of a bad component) | [P] | 274 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Corollary HF₁ (a decomposable boundary bivector) | [P] | 302 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Lemma HT (the sign of h_M at a real point) | [P] | 338 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 377 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Lemma HF₂ (components that share a ruling) | [P] | 419 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Proposition HQ₂ (contacts from the slices parallel to a real tangent plane) | [P] | 439 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Proposition HQ₄ (the far field when the first normal term is real) | [P] | 579 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Theorem HR (a bad component has no real point) | [P] | 679 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Lemma FP (a surface has at most two fibration planes) | [P] | 732 | 3. Fibration planes (approach E) |
-| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 766 | 3. Fibration planes (approach E) |
-| Theorem KD (Kronecker sheets from the degree of χ) | [P] | 838 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₃ (density on a rigid plane) | [P] | 929 | 4. The degree of the coincidence character (item 1) |
-| Proposition KD₂ (the frozen tangent case) | [P] | 985 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₄ (rigid rational planes are good) | [P] | 1072 | 4. The degree of the coincidence character (item 1) |
-| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1089 | 5. The test case n = 4, and what is left |
-| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1131 | 5. The test case n = 4, and what is left |
-| Question MP (positivity of the leading count) | [C] | 1150 | 5. The test case n = 4, and what is left |
+| Lemma TB (the boundary terms are bivectors through the real point) | [P] | 250 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Proposition HF (the Hermitian form of a bad component) | [P] | 275 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Corollary HF₁ (a decomposable boundary bivector) | [P] | 303 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Lemma HT (the sign of h_M at a real point) | [P] | 339 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 378 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Lemma HF₂ (components that share a ruling) | [P] | 420 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Proposition HQ₂ (contacts from the slices parallel to a real tangent plane) | [P] | 440 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Proposition HQ₄ (the far field when the first normal term is real) | [P] | 580 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Theorem HR (a bad component has no real point) | [P] | 680 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Lemma FP (a surface has at most two fibration planes) | [P] | 733 | 3. Fibration planes (approach E) |
+| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 767 | 3. Fibration planes (approach E) |
+| Theorem KD (Kronecker sheets from the degree of χ) | [P] | 839 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₃ (density on a rigid plane) | [P] | 930 | 4. The degree of the coincidence character (item 1) |
+| Proposition KD₂ (the frozen tangent case) | [P] | 986 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₄ (rigid rational planes are good) | [P] | 1073 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₅ (rigid rational planes for every n) | [P] | 1088 | 4. The degree of the coincidence character (item 1) |
+| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1128 | 5. The test case n = 4, and what is left |
+| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1170 | 5. The test case n = 4, and what is left |
+| Question MP (positivity of the leading count) | [C] | 1189 | 5. The test case n = 4, and what is left |
 
 ## `combined/GOOD_FANS.md`
 
@@ -360,18 +361,18 @@ file and line, section. Find a result here, then read only that part of the note
 | Theorem BC₂ (boundary charts for s = 2) |  | 4632 | 4b. Two rational characters (s = 2): boundary charts |
 | Remark (the rigid case) |  | 4669 | 4b. Two rational characters (s = 2): boundary charts |
 | Proposition BC₂ᵢ (a curve in the fibre of χ) | [P] | 4698 | 4b. Two rational characters (s = 2): boundary charts |
-| Theorem PS (surfaces, imaginary regime) |  | 4758 | 4c. Assembly: every smooth real point gives a chart |
-| Lemma PL (density from a lattice plane) | [P] | 4837 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Theorem Z_BC₂ (density at the s = 2 boundary charts) | [P] | 4877 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_RO₂ (density at RO₂ points) | [P] | 4916 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Lemma ND_P (the Puiseux criterion) | [P] | 4987 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Corollary RD₂ (density from one ray) | [P] | 5027 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_LS₂ (density on rays of s = 1 log-scale points) | [P] | 5041 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Lemma UF (windows) | [P] | 5136 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Lemma RK (rank of the relation lattice) | [P] | 5162 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_LS₂c (spiralling corner rays) | [P] | 5186 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_LS₂β (drifting sheets) | [P] | 5223 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_LS₂ι (irrational ξ₀) | [P] | 5313 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Theorem PS (surfaces, imaginary regime) |  | 4759 | 4c. Assembly: every smooth real point gives a chart |
+| Lemma PL (density from a lattice plane) | [P] | 4838 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Theorem Z_BC₂ (density at the s = 2 boundary charts) | [P] | 4878 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_RO₂ (density at RO₂ points) | [P] | 4917 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Lemma ND_P (the Puiseux criterion) | [P] | 4988 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Corollary RD₂ (density from one ray) | [P] | 5028 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_LS₂ (density on rays of s = 1 log-scale points) | [P] | 5042 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Lemma UF (windows) | [P] | 5137 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Lemma RK (rank of the relation lattice) | [P] | 5163 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_LS₂c (spiralling corner rays) | [P] | 5187 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_LS₂β (drifting sheets) | [P] | 5224 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_LS₂ι (irrational ξ₀) | [P] | 5314 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
 
 ## `combined/PROP_D.md`
 

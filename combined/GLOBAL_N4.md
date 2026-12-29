@@ -28,7 +28,8 @@ outside expert. §1 assesses the approaches A–E; none of them finishes n = 4 o
   frozen tangent case, where the offset has a constant direction tangent at w* to the bad set
   B of χ. Proposition KD₂ treats that case, with Ax's theorem, on polydiscs in coordinates
   adapted to the nearest branch of B. It needs no further condition, so item 1 is empty
-  (Corollary KD₄). Corollary KD₃ gives Zariski density when the direction of the offset moves.
+  (Corollary KD₄). The same proofs work for every n (Corollary KD₅). Corollary KD₃ gives
+  Zariski density when the direction of the offset moves.
 * §5: Theorem N4 and what it rests on; the leading count (Corollary KD₁) and Question MP, its
   positivity (the analogue of Gallinaro's Lemma 7.9, false without reducedness), which Theorem
   N4 does not need; the next steps, outside the hypotheses of Theorem N4.
@@ -1083,6 +1084,44 @@ KD₂ applies. In both cases the count of step 6 of Theorem KD gives the bound. 
 * So item 1 of the n = 4 residue is empty for free X. With Corollary RP₂ for a moving
   coincidence value, every rational plane with (E) along which C is generically reduced gives
   exponential points (X a complete intersection, as in Corollary RT).
+
+> **Corollary KD₅ (rigid rational planes for every n) [P].** Let n ≥ 4, X ⊆ ℂⁿ a free
+> irreducible variety of dimension n − 2, and W ⊆ (ℂ^×)ⁿ a free surface. Let Π ⊆ ℝⁿ be a
+> rational (n − 2)-plane such that Π_ℂ is a component of C along which C is generically
+> reduced. Suppose that (E) holds at Π, that is, χ := (s^{q₁}, s^{q₂}) is dominant on W for a
+> basis q₁, q₂ of Π^⊥ ∩ ℤⁿ, and that the coincidence value is constant on Π. Then there is
+> c > 0 such that X × W has at least cR^{n−2} exponential points y with |y| ≤ R, for all large R.
+
+*Proof.* The proofs of Theorem KD, Proposition KD₂ and Corollary KD₄ use n = 4 only through
+the dimension of Π. Change coordinates by GL_n(ℤ) so that e₁, …, e_{n−2} span Π ∩ ℤⁿ, and write
+y = (u, v) and s = (s′, s″), with u, s′ the first n − 2 coordinates, so that χ = s″.
+* Θ is a compact connected neighbourhood in ℙ(Π_ℂ) ≅ ℙ^{n−3} of a real point, avoiding the
+  proper Zariski-closed set where ℙ(C) is singular or not reduced. The end of X over U_Θ is
+  again the graph of z = Σ z_m, by the same argument.
+* The unknown t of the fixed point stays in ℂ², since χ takes values in (ℂ^×)². So the bad set
+  B, the germ G and its tangent cone Λ, the sheets, the Łojasiewicz bound, Borel–Carathéodory,
+  the adapted polydisc and Brouwer's theorem are as before. Only λ_{k,l} = Log s′ ∘ σ_{k,l} now
+  has n − 2 components, still of size O(log|k|), and |Dz| = O(|u|^{−j−1}) as before.
+* The lattice points k range over ℤ^{n−2} ∩ K. In step 6 of Theorem KD, k − k̂ ∈ {−1, 0, 1}^{n−2},
+  so each exponential point arises from at most 3^{n−2} pairs (k, sheet), and the lattice points
+  of K with |k| ≤ R/7 number ≍ R^{n−2}.
+* Where the proofs choose a real ξ off finitely many directions, the directions to avoid are now
+  the real points of a proper analytic subset of Θ. A homogeneous holomorphic function that
+  vanishes at 2πiη for η in an open set of real directions vanishes identically, as iℝ^{n−2} is
+  totally real in ℂ^{n−2}. In the last sentence of Theorem KD, if [z_j] is not constant, the ξ
+  with z_j(ξ) = 0 or [z_j(ξ)] ∈ ℙ(Λ) form such a subset.
+* Step 1 of Proposition KD₂ is unchanged. Z is the closure of the projection of X to the
+  v-plane ℂ², and if some D_l ≡ 0, Ax's theorem puts X in a rational affine hyperplane. ∎
+
+* **Where it applies.** For n ≥ 5, let C′ be a real component (C̄′ = C′) with s = 2 on a
+  non-empty open subset U of the smooth part of its real locus, which is a real manifold of
+  dimension n − 2. The row space of L(ξ) is rational for ξ ∈ U, and it varies continuously.
+  A connected countable metric space is a point, so it is locally constant on U. Hence so is
+  the tangent plane, and C′ is a rational plane. So at a component with s = 2 and a constant
+  coincidence value, the omitted and the exceptional coincidence values of items 3 and 4 of
+  `ASSEMBLY_E2.md` §3 are left for no free X.
+* **What does not generalise here.** A moving coincidence value (Corollary RP₂ uses n = 4 in its
+  last step), Theorem HR and Lemma G4.
 
 ## 5. The test case n = 4, and what is left
 

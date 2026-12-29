@@ -92,7 +92,8 @@ Route B (§4) is a fallback.
 * **Products X × W, W a free surface** (Theorem M2_P, `combined/ASSEMBLY_E2.md` §3). A product is
   missed only if *every* component of the cone C at infinity is bad, through:
   degenerate contacts; degenerate sign or invertibility data; rational coincidence values
-  that are omitted (degenerate boundary data) or exceptional; iterated tangent cones with
+  that are omitted (degenerate boundary data) or exceptional, on rational planes only when the
+  coincidence value moves (Corollary KD₅ of `combined/GLOBAL_N4.md`); iterated tangent cones with
   degenerate data; non-reduced components without a simple initial root (M); the D2 cases
   (non-rotund limits with a 2-dimensional rational kernel); contacts forced onto
   lower-dimensional cones of a log resolution of W.

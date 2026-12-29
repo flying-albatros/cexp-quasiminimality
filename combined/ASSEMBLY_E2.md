@@ -354,7 +354,9 @@ says how far each is narrowed for n = 4.
 3. **Rational coincidences with omitted values** (real type; the charts of Theorem LS₂ and its
    variants, `PRODUCTS_SURFACE.md` §4).
    * Existence: Proposition UD (§4a there), and at corners with ζ ∉ ℝ Proposition UD_c, give the
-     chart unless (CC) fails, the boundary data are constant, or the BC₂ data degenerate. Failure
+     chart unless (CC) fails, the boundary data are constant, or the BC₂ data degenerate. On a
+     rational plane with (E) and a constant coincidence value nothing is left for free X, for
+     every n (Corollary KD₅ of `GLOBAL_N4.md`). Failure
      of (ν) alone is Theorem LS₂⁺. For free X, (ν⁺) fails at no point of an open set of real
      points of a real-type component (Lemma NC). Constant boundary data means h_D constant in
      case (α) and Θ := κe^{−kh_D/λ} constant in case (β) (Lemma HD). Case (α) then needs n ≥ 5
@@ -375,7 +377,10 @@ says how far each is narrowed for n = 4.
      non-constant are Corollary GG without Gallinaro (Remark GG₁).
    * s = 2: only curves F in positive-dimensional fibres of χ in W are left. Proposition BC₂ᵢ
      (§4b there) gives the chart where the leading direction [g] of log(χ/w*) along F meets the
-     frozen direction [ν], an isolated condition.
+     frozen direction [ν], an isolated condition. On a rational plane with a constant
+     coincidence value nothing is left for free X, for every n (Corollary KD₅ of
+     `GLOBAL_N4.md`), and for n = 4 a moving value is Corollary RP₂. A component with s = 2 on
+     an open set of real points is such a plane (the remark after Corollary KD₅).
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
    contacts at the last level.
 6. **(M)** non-curvilinear non-reduced components whose weighted initial systems have no simple
