@@ -559,9 +559,10 @@ point p of W let ℓ_i(p) be the dlog-tangent line of the fibre through p, so �
   component has r ∈ {1, 2}. ∎
 
 * So for n = 4 the empty components of Lemma D2₀ never make up all of a generically reduced C.
-  Whether the other kinds of bad component can fill C is the rest of the test. In the form left
-  after Theorem KD this is Question MP of `GLOBAL_N4.md` §5, plus the doubly cancelling planes
-  of Proposition KD₂ (Corollary KD₁ there).
+  By Theorem HR of `GLOBAL_N4.md` the only other bad components (W schön) are the rational
+  planes with (E) of item 1, with the double cancellation of Proposition KD₂. So the rest of the
+  test is a cone made of rational planes, at least one of them doubly cancelling (Corollary HR₁
+  there).
 
 ## 4. Non-products with surface fibres (Theorem M2_V)
 
