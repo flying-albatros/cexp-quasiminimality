@@ -204,13 +204,13 @@ file and line, section. Find a result here, then read only that part of the note
 | Lemma FP (a surface has at most two fibration planes) | [P] | 733 | 3. Fibration planes (approach E) |
 | Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 767 | 3. Fibration planes (approach E) |
 | Theorem KD (Kronecker sheets from the degree of χ) | [P] | 839 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₃ (density on a rigid plane) | [P] | 930 | 4. The degree of the coincidence character (item 1) |
-| Proposition KD₂ (the frozen tangent case) | [P] | 986 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₄ (rigid rational planes are good) | [P] | 1073 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₅ (rigid rational planes for every n) | [P] | 1088 | 4. The degree of the coincidence character (item 1) |
-| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1128 | 5. The test case n = 4, and what is left |
-| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1170 | 5. The test case n = 4, and what is left |
-| Question MP (positivity of the leading count) | [C] | 1189 | 5. The test case n = 4, and what is left |
+| Proposition KD₂ (the frozen tangent case) | [P] | 934 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₄ (rigid rational planes are good) | [P] | 1021 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₃ (density on a rigid plane) | [P] | 1041 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₅ (rigid rational planes for every n) | [P] | 1105 | 4. The degree of the coincidence character (item 1) |
+| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1150 | 5. The test case n = 4, and what is left |
+| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1192 | 5. The test case n = 4, and what is left |
+| Question MP (positivity of the leading count) | [C] | 1211 | 5. The test case n = 4, and what is left |
 
 ## `combined/GOOD_FANS.md`
 

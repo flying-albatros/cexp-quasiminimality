@@ -28,8 +28,8 @@ outside expert. §1 assesses the approaches A–E; none of them finishes n = 4 o
   frozen tangent case, where the offset has a constant direction tangent at w* to the bad set
   B of χ. Proposition KD₂ treats that case, with Ax's theorem, on polydiscs in coordinates
   adapted to the nearest branch of B. It needs no further condition, so item 1 is empty
-  (Corollary KD₄). The same proofs work for every n (Corollary KD₅). Corollary KD₃ gives
-  Zariski density when the direction of the offset moves.
+  (Corollary KD₄). Corollary KD₃ gives Zariski density there, with a map built on the end of X
+  and Ax's theorem. The same proofs work for every n (Corollary KD₅).
 * §5: Theorem N4 and what it rests on; the leading count (Corollary KD₁) and Question MP, its
   positivity (the analogue of Gallinaro's Lemma 7.9, false without reducedness), which Theorem
   N4 does not need; the next steps, outside the hypotheses of Theorem N4.
@@ -923,58 +923,6 @@ independent of k.
   * Here Λ = {t₁ = 0}, and the offset z₁(u) = (ε₁/u₁, ε₂/u₂) is never on it. Theorem KD predicts
     two points on every sheet, and Newton's method finds exactly two on each.
 
-**Density.** Route A needs Zariski-dense exponential points. In the generic case of Theorem KD
-they follow from Lemma PL of `PRODUCTS_SURFACE.md` §4d, once the points are written as the
-integer values of one holomorphic map on one sheet.
-
-> **Corollary KD₃ (density on a rigid plane) [P].** In the setting of Theorem KD, rigid case,
-> suppose the direction [z_j] is not constant on ℙ(Π_ℂ). Then the exponential points of X × W
-> are Zariski dense in X × W.
-
-*Proof.*
-1. **A good cone.**
-   * [z_j] is not constant, so the homogeneous map z_j has rank 2: a map of rank ≤ 1 would have
-     a cone as image, hence a line.
-   * Choose a real ξ ∈ Θ with z_j(ξ) ∉ Λ ∪ {0}, at which [z_j] has non-zero derivative.
-   * Choose the cone K of Theorem KD so thin that the directions t_k/|t_k| (k ∈ K, |k| large)
-     lie in a contractible neighbourhood N ⊆ S³ of an embedded arc or a point, at positive
-     angle from Λ. Put 𝒟 := {t : 0 < |t| < ρ, t/|t| ∈ N}.
-2. **One sheet.**
-   * By step 2 of Theorem KD, 𝒟 misses G for ρ small. 𝒟 is contractible, so χ⁻¹(w*e^𝒟) is the
-     disjoint union of d sheets U₁, …, U_d, each mapped biholomorphically onto w*e^𝒟.
-   * Fix on each U_l a branch L_l of Log s′. 𝒟 is covered by a chain of O(log(1/|t|)) balls of
-     radius ≍ |t| from a base point to t, and on each, Im L_l varies by O(log(1/|t|)) (step 4 of
-     Theorem KD). So |L_l| = O((log|k|)²) at the points over D″_k.
-3. **The map.**
-   * On a conic neighbourhood 𝒰 of 2πiK, for |u| large, t(u) := z(u) − z₀ is injective. Indeed
-     z_j is a local biholomorphism there, [z_j] is injective near [ξ], and z_j(λu) = λ^{−j}z_j(u)
-     with λ near ℝ₊. Choose N and ρ so that 𝒟 ⊆ t(𝒰). Then t has a holomorphic inverse t⁻¹ on 𝒟.
-   * On U_l put 𝔪(s) := (t⁻¹(log(χ(s)/w*)) − L_l(s))/2πi. It is holomorphic, and definable in
-     ℝ_{an,exp}: t⁻¹ has a semialgebraic graph, and the logarithms are taken on fixed branches.
-   * For every s ∈ U_l the point y(s) := (u, z(u)), with u := 2πi𝔪(s) + L_l(s) = t⁻¹(·), lies in
-     X, and e^{z(u)} = χ(s). So y(s) is an exponential point exactly when 𝔪(s) ∈ ℤ². This is the
-     form Y(p(𝔪(s)), s) of Lemma PL, with ω₁, ω₂ = e₁, e₂ and p₁ = (0, 0, p″) for a fixed p″.
-4. **Many integer values.**
-   * The fixed points of Theorem KD in U_l are integer points of 𝔪. Choose l so that U_l contains
-     ≳ T² of them with |k| ≤ T, which is possible up to a factor 9d.
-   * On the sheet over D″_k, 𝔪 ∘ σ = (t⁻¹ − λ)/2πi + const, and D(𝔪 ∘ σ) = Dt⁻¹(I − DΦ)/2πi,
-     with |DΦ| = O(log|k|/|k|) as in step 5 of Theorem KD. So 𝔪 is a local biholomorphism at the
-     fixed points.
-   * By o-minimality, the isolated points of the fibres of 𝔪 are uniformly bounded in number, so
-     the fixed points take ≳ T² distinct integer values.
-   * These values have |𝔪| ≤ CT by step 2. So #(𝔪(U_l) ∩ ℤ² ∩ [−CT, CT]²) ≳ T², which is (PL2).
-5. **Lemma PL.**
-   * (PL3) is (E): dlog T_sW ∩ Π_ℂ = 0 at generic s.
-   * The proof of Lemma PL uses only that U is a connected open subset of W, with a fixed branch
-     of log s, on which 𝔪 is holomorphic and definable. So it applies to U_l and gives the
-     density. ∎
-
-* With Proposition KD₂ the same proof applies to frozen offsets with rank-2 t on polydisc-shaped
-  regions. It is not written out here: 𝒟 must then be a union of polydiscs that is contractible
-  and misses G.
-* In the hyperbola examples of §1.1 and §4, [z₁] = [ε₁/u₁ : ε₂/u₂] is not constant, so their
-  exponential points are Zariski dense.
-
 **The frozen tangent case.** Here the targets t_k approach 0 along ν, tangentially to B. A ball
 about t_k that misses B is then too small for step 5. A polydisc is not, if it is taken in
 coordinates adapted to the branch of B nearest to t_k. Along the branch the error of step 5 is
@@ -1085,12 +1033,82 @@ KD₂ applies. In both cases the count of step 6 of Theorem KD gives the bound. 
   coincidence value, every rational plane with (E) along which C is generically reduced gives
   exponential points (X a complete intersection, as in Corollary RT).
 
+**Density.** Route A needs Zariski-dense exponential points. On a rigid plane they follow from
+the points of Theorem KD and Proposition KD₂, once these are written as the integer values of
+one holomorphic map. The map is built on the end of X rather than on W, so no inverse of the
+offset is needed, and Ax's theorem uses the rank of the offset map, whatever it is.
+
+> **Corollary KD₃ (density on a rigid plane) [P].** In the setting of Theorem KD, in the rigid
+> case, let X be free. Then the exponential points of X × W are Zariski dense in X × W.
+
+*Proof.* Put t(u) := z(u) − z₀, and let r be its generic rank. Then r ≥ 1, since a constant z
+would put an open subset of X, hence X, in an affine plane.
+1. **A simply connected end.** Take ξ, K and k₀ as in Theorem KD, or as in Proposition KD₂ if
+   the offset is frozen. Fix η₀ ∈ ℝ² ∖ ℝξ, and for ε > 0 small and R large put
+   U₀ := {2πiλ(ξ + wη₀) : λ, w ∈ ℂ, |arg λ| < ε, |λ| > R, |w| < ε}.
+   * U₀ is the biholomorphic image of a product of two simply connected sets, so it is simply
+     connected. It contains 2πik for k in an open cone K′ ⊆ K around ξ with |k| large, together
+     with the ball of radius ε|k|/C about 2πik.
+   * t(U₀) misses G. Without frozen offset, t(u) = z_j(u) + O(|u|^{−j−1}) stays at an angle
+     ≥ c > 0 from Λ. With frozen offset every D_l is non-zero on U₀, since its leading term is
+     non-zero at 2πiξ and homogeneous; and the other branches of G, and 0, are avoided as in
+     step 2 of Proposition KD₂.
+   * So u ↦ w*e^{t(u)} maps U₀ into (ℂ^×)² ∖ B, over which χ is a d-sheeted covering. As U₀ is
+     simply connected, there are holomorphic σ₁, …, σ_d: U₀ → W with χ(σ_l(u)) = w*e^{t(u)}.
+     Fix a branch L_l of Log s′ ∘ σ_l on U₀.
+2. **The map.** Put 𝔪_l(u) := (u − L_l(u))/2πi. For u ∈ U₀, y(u) := (u, z(u)) lies in X, and
+   e^{z(u)} = w*e^{t(u)} = χ(σ_l(u)), the second component of σ_l(u). So y(u) is an exponential
+   point with e^{y(u)} = σ_l(u) exactly when 𝔪_l(u) ∈ ℤ².
+   * 𝔪_l is definable in ℝ_{an,exp}. z has a semialgebraic graph over the semialgebraic set U₀,
+     exp is applied to the bounded t(u), and the graph of σ_l is a connected component of a
+     definable set. Im L_l is bounded on U₀. A definable map from a definable connected and
+     simply connected set to S¹, here s′/|s′|, has a bounded lift. Along the curves of a
+     definable family its winding is bounded by the number of monotone pieces, which is
+     uniformly bounded, and finitely many cells of a cell decomposition cover U₀.
+   * |Re L_l| = |log|s′|| = O(log|u|), by the Łojasiewicz bound of step 4 of Theorem KD. So
+     |𝔪_l(u)| ≤ C₁|u| on U₀.
+3. **Many integer values.** For k ∈ K′ ∩ ℤ² with |k| ≥ k₀, the d exponential points of Theorem
+   KD (or of Proposition KD₂) have u = 2πik + O(log|k|) ∈ U₀. Each lies on some sheet σ_l,
+   since σ₁(u), …, σ_d(u) are all the points of χ⁻¹(w*e^{t(u)}).
+   * Choose l so that ≳ T² of them, with |k| ≤ T, lie on σ_l. Each exponential point arises
+     from at most 9 pairs (k, sheet).
+   * Near such a point L_l differs from λ_{k,l′} ∘ t by a constant. So |DL_l| = O(log|k|/|k|),
+     by the derivative bounds of step 4 of Theorem KD, or of step 3 of Proposition KD₂ with
+     |∂A| = O(|k|^{−j−1}) and |∂D_i| = O(|k|^{−e_i−1}). So D𝔪_l = (I − DL_l)/2πi is invertible,
+     and the point is isolated in its fibre of 𝔪_l.
+   * By o-minimality the fibres of 𝔪_l have at most N₀ isolated points each. So the set M of
+     values of 𝔪_l at these points has #(M ∩ [−C₁T, C₁T]²) ≳ T².
+4. **Counting.** Let G ∈ ℂ[y, s^{±1}] vanish at all exponential points, and put
+   Ψ(u) := G(y(u), σ_l(u)), holomorphic and definable on U₀. As in step 2 of Lemma PL of
+   `PRODUCTS_SURFACE.md`, if Ψ ≢ 0 then A := 𝔪_l(Ψ⁻¹(0)) ∩ ℝ² is definable of dimension ≤ 1, so
+   #(A ∩ ℤ² ∩ [−T, T]²) = O(T). But A ⊇ M, against step 3. So Ψ ≡ 0.
+5. **Ax.** Take an open U₁ ⊆ U₀ on which t has constant rank r and connected fibres, and put
+   𝒮 := {(y(u), σ_l(u)) : u ∈ U₁}. Then G vanishes on 𝒮, and it is enough that 𝒮 is Zariski
+   dense in X × W, which has dimension 4.
+   * f := v − z₀ is a pair of polynomials in y, and on 𝒮, f = t(u) and e^f = s″/w*, a pair of
+     characters in s.
+   * f₁, f₂ are ℚ-linearly independent modulo constants on U₁: a relation m·t ≡ c would put an
+     open subset of X, hence X, in the rational affine hyperplane {m·v = c + m·z₀}.
+   * As functions of u, f has rank r. Ax's theorem with the rank term (*On Schanuel's
+     conjectures*, Thm 3) gives tr.deg ℂ(f, e^f) ≥ 2 + r on 𝒮.
+   * f, e^f and s are constant along the fibres of t in U₁: σ_l(u) lies in the finite set
+     χ⁻¹(w*e^{t(u)}), which is constant on a fibre, and the fibre is connected. If r = 1, some
+     u_i is not constant on a generic fibre, so it is transcendental over the functions constant
+     on the fibres (restrict an algebraic relation to a generic fibre).
+   * So tr.deg ℂ(y, s)|_𝒮 ≥ (2 + r) + (2 − r) = 4, and the Zariski closure of 𝒮 is X × W. ∎
+
+* It uses neither (E) beyond d ≥ 1 nor condition (PL3) of Lemma PL. The rank of the offset
+  enters only through Ax's theorem, and freeness of X replaces it when the rank is 1.
+* In the hyperbola examples of §1.1 and §4, and in the examples of `num/kd_check.py`, the
+  exponential points are therefore Zariski dense.
+
 > **Corollary KD₅ (rigid rational planes for every n) [P].** Let n ≥ 4, X ⊆ ℂⁿ a free
 > irreducible variety of dimension n − 2, and W ⊆ (ℂ^×)ⁿ a free surface. Let Π ⊆ ℝⁿ be a
 > rational (n − 2)-plane such that Π_ℂ is a component of C along which C is generically
 > reduced. Suppose that (E) holds at Π, that is, χ := (s^{q₁}, s^{q₂}) is dominant on W for a
 > basis q₁, q₂ of Π^⊥ ∩ ℤⁿ, and that the coincidence value is constant on Π. Then there is
-> c > 0 such that X × W has at least cR^{n−2} exponential points y with |y| ≤ R, for all large R.
+> c > 0 such that X × W has at least cR^{n−2} exponential points y with |y| ≤ R, for all large R,
+> and they are Zariski dense in X × W.
 
 *Proof.* The proofs of Theorem KD, Proposition KD₂ and Corollary KD₄ use n = 4 only through
 the dimension of Π. Change coordinates by GL_n(ℤ) so that e₁, …, e_{n−2} span Π ∩ ℤⁿ, and write
@@ -1111,7 +1129,11 @@ y = (u, v) and s = (s′, s″), with u, s′ the first n − 2 coordinates, so 
   totally real in ℂ^{n−2}. In the last sentence of Theorem KD, if [z_j] is not constant, the ξ
   with z_j(ξ) = 0 or [z_j(ξ)] ∈ ℙ(Λ) form such a subset.
 * Step 1 of Proposition KD₂ is unchanged. Z is the closure of the projection of X to the
-  v-plane ℂ², and if some D_l ≡ 0, Ax's theorem puts X in a rational affine hyperplane. ∎
+  v-plane ℂ², and if some D_l ≡ 0, Ax's theorem puts X in a rational affine hyperplane.
+* Density, as in Corollary KD₃. 𝔪_l now takes values in ℂ^{n−2}. In step 4 the set A is
+  definable of dimension ≤ n − 3, as a complex hypersurface contains no open subset of ℝ^{n−2},
+  so a cell decomposition gives O(T^{n−3}) lattice points on it, against ≳ T^{n−2} in M. In
+  step 5 the fibres of t have dimension n − 2 − r, and tr.deg ≥ (2 + r) + (n − 2 − r) = n. ∎
 
 * **Where it applies.** For n ≥ 5, let C′ be a real component (C̄′ = C′) with s = 2 on a
   non-empty open subset U of the smooth part of its real locus, which is a real manifold of
@@ -1161,8 +1183,8 @@ y = (u, v) and s = (s′, s″), with u, s′ the first n − 2 coordinates, so 
     exponential point would have s₄ = e^{y₄} = 1, so s₁ = 0. So the cases with X not free that
     `PRODUCTS_SURFACE.md` treats (Theorem H, Corollary H′) lie outside EAC.
 * **Density** is not claimed. Theorem M2_P(2) gives it at density-good components, and
-  Corollary KD₃ on a rigid plane whose offset has a moving direction. In the frozen tangent case
-  of Proposition KD₂ it is not written out (the remark after Corollary KD₃).
+  Corollary KD₃ on every rigid plane with (E). The charts of Corollaries RP, RP₂, RP₀ and Lemma
+  FC have no density statement yet (`MISSING.md` §3).
 
 **The leading count.** Components of the two kinds that carry the count of order R² (§1.1)
 give points. The bad ones carry nothing.
@@ -1220,9 +1242,12 @@ Theorem HR). Items 2 and 5 occur, and can carry no points (Lemma D2₀), but the
    point at infinity where the cone of X is a local complete intersection, as in Proposition C2
    of `BOUNDARY_EAC.md`. What must be checked is that the charts used at the other points (the
    singular points of ℙ(C) that are not local complete intersections) see only X.
-4. Density for n = 4 in the frozen tangent case and at the points of Theorem HR. Then n ≥ 5:
-   the analogue of Theorem HR, where N has dimension n − 2 and the slices T_v are again
-   balanced graphs in E, and the analogue of Proposition KD₂ on rational (n − 2)-planes.
+4. Density for n = 4. A density form of Theorem N4 needs density at every kind of good
+   component, since the proof does not say which one is good. Rigid planes are done (Corollary
+   KD₃); the charts of Corollaries RP, RP₂, RP₀ and Lemma FC are not.
+5. n ≥ 5: the analogue of Theorem HR, where N has dimension n − 2 and the slices T_v are again
+   balanced graphs in E, and of Lemma G4 and Corollary RP₂. Rigid rational (n − 2)-planes are
+   done (Corollary KD₅).
 
 ## 6. Numerical checks
 
