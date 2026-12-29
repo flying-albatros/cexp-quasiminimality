@@ -13,11 +13,14 @@ and §1 says where each one breaks.
   term is not real. The far field closes this. The slices of Trop(W) parallel to the tangent
   plane E of a real branch are balanced graphs, and the planes of the nearby rulings are graphs
   over E. A sign change of their tilt along an arc gives a contact unless the normal Puiseux
-  data are degenerate (Proposition HQ₂). So a bad component has no generic real point, all its
-  real branches have a real first normal direction, and at leading order the second normal
-  coordinate is a real power of the first (Corollary HQ₃). The criterion holds to all orders,
-  and its part (f) settles the extreme case where the normal curve is the complexification of
-  a real curve, up to edges parallel to the real point.
+  data are degenerate (Proposition HQ₂). For a real first normal direction, the ratio ψ of the
+  two normal coordinates decides: along each arc the criterion is linear in the edge
+  direction, so the edges that give contacts fill a half-plane (Proposition HQ₄). So a bad
+  component has no generic real point, all its real branches have a real first normal
+  direction, and where the first normal coordinate is real the second is real to m further
+  orders. At a real point with a rational tangent plane, ±ξ ∈ Trop(W), so (S) fails there
+  (Corollary HQ₃). An example after HQ₄ shows that the far field at one real point cannot
+  decide more.
 * §3 (approach E). Lemma FP: a free surface is fibred by curves in cosets of at most two rational
   2-dimensional subtori, unless it is invariant under a one-dimensional one.
 * §4. Theorem KD: on a rigid rational plane with (E) (item 1), the degree of χ gives deg χ
@@ -32,8 +35,8 @@ and §1 says where each one breaks.
   it is the analogue of Gallinaro's Lemma 7.9, and it is false without reducedness. Then item 3
   after §2, and the next steps.
 * §6, numerics: `num/hf_check.py` checks Lemmas TB and HT and Corollary HF₁,
-  `num/kd_check.py` checks Theorem KD and Proposition KD₂, and `num/hq2_check.py` the
-  far-field equations of Proposition HQ₂.
+  `num/kd_check.py` checks Theorem KD and Proposition KD₂, `num/hq2_check.py` the
+  far-field equations of Proposition HQ₂, and `num/hq4_check.py` the signs of Proposition HQ₄.
 
 **The target.** Let X ⊆ ℂ⁴ be an irreducible surface and W ⊆ (ℂ^×)⁴ a free irreducible surface,
 with X × W free and rotund. The target is that X × W has infinitely many exponential points. By
@@ -559,12 +562,155 @@ span σ meets E, π(σ) is 0, a ray or a line for every cone σ.
   decided by r_ξ and by xF′ − F, which vanishes only for F linear, that is for κ a line.
 * With E rational, (a) makes (c) and (f) usable at every v ∈ π(Trop W) ∖ 0. In (f), T_v then
   has an unbounded edge with r_ξ f_l ε_j^l < 0, so (f) fails only if every such edge is parallel
-  to ξ.
+  to ξ. Proposition HQ₄ treats those edges, and the cases between (e) and (f).
 * (c) applies to v ∈ V ∩ ℝn as well. In (e) that gives a second condition: with w ∉ ℝn, the
   roles of the two coordinates are exchanged, and θ_* is a zero of Im(c′e^{ik′θ}) at which
   Im(ce^{ikθ}) ≠ 0.
 * `num/hq2_check.py` (§6.3) solves the equations of steps 3–5 at 60 or 80 digits in the cases
   (c)–(f), for a cusp, and for an edge parallel to ξ.
+
+**The far field when the first normal term is real.** By Proposition HQ₂(d) only branches with
+g_k = cn remain. Then the second normal coordinate divided by the first is a holomorphic function
+ψ, and the sign in HQ₂(b) is the sign of Im ψ along the arc, times signs that are known. Along
+the arcs the leading term of Im ψ is linear in the edge direction. So the edges that give a
+contact at one arc fill an open half-plane of E, and the edges parallel to ξ have arcs of
+their own.
+
+> **Proposition HQ₄ (the far field when the first normal term is real) [P].** In the setting of
+> Proposition HQ₂, let g_k = cn with c ∈ ℂ^× and n ∈ N real. Take n′ ∈ N with (n, n′) a basis
+> and write γ = γ₁n + γ₂n′. Then γ₂ ≢ 0, as C′ lies in no real hyperplane; let k′ > k be its
+> order. So ψ := γ₂/γ₁ = ψ_dτ^d + O(τ^{d+1}), with d := k′ − k and ψ_d ≠ 0, is holomorphic at 0.
+> * For a zero θ_j of Im(ce^{ikθ}), let h_j⁰ be the half-branch of {Im γ₁ = 0} tangent to θ_j,
+>   and ε_j the sign of ce^{ikθ_j}. Call θ_j *usable* if sin mθ_j ≠ 0. For usable θ_j and
+>   r ∈ E put
+>   Λ_j(r, ρ) := r_p Im ψ − (d/k) r_ξ ρ^m sin(mθ_j) Re ψ, at the point of h_j⁰ of modulus ρ.
+>   Then Λ_j(r, ρ) = ρ^{e_j}(ℓ_j(r) + O(ρ)) for some e_j ≤ m + d and a linear form ℓ_j ≠ 0
+>   on E.
+> * For a zero θ′ of Im(ce^{i(k−m)θ}), let h′ be the half-branch of {Im(τ̄^mγ₁) = 0} tangent
+>   to θ′. Call θ′ usable if sin mθ′ ≠ 0, and let Z′ ∈ {0, ±1} be the sign of
+>   Im(τ̄^mγ₂)/Im(τ^m) on h′ near 0.
+>
+> Let v = an + a′n′ with a′ ≠ 0, put α := a/a′ and w := n, and let u + ℝ₊r be an unbounded edge
+> of T_v.
+> * (a) Then γ_v = γ₂/a′ and γ_w = γ₁ − αγ₂, and on {A_w = 0}
+>   A_v = R Im ψ/(a′|1 − αψ|²), where R := (r_p − r_ξτ̄^m)γ_w is real.
+>   If Im ψ ≡ 0 on a half-branch of {A_w = 0} tangent to a θ with sin mθ ≠ 0, then
+>   r ∈ Re(ℂζ(τ)) for every τ on it, and X × W has infinitely many exponential points, by
+>   Theorem E_m or Lemma W₈.
+> * (b) Let r_p ≠ 0, θ_j usable and ℓ_j(r) ≠ 0. On the half-branch h_j of {A_w = 0} tangent to
+>   θ_j, A_v/Im τ^m has near 0 the sign of ε_j a′ sin(mθ_j) ℓ_j(r). So Proposition HQ₂(b)
+>   applies if this is positive. Moreover ℓ_j(ξ) = 0 if and only if Im ψ vanishes to an order
+>   less than m + d on h_j⁰.
+> * (c) Let r = r_ξξ with r_ξ ≠ 0, and θ′ usable. If Z′ = 0, (a) applies. Otherwise A_v/Im τ^m
+>   has near 0 the sign of −r_ξ a′ Z′ on the half-branch of {A_w = 0} tangent to θ′, so
+>   Proposition HQ₂(b) applies if r_ξ a′ Z′ < 0.
+> * (d) Suppose that (a)–(c) give no points, for any v ∉ ℝn and any edge. Then:
+>   * (i) at every usable θ_j, Im ψ vanishes to order at least m + d on h_j⁰. So ψ_de^{idθ_j}
+>     is real. Let σ_j be the sign of ε_jψ_de^{idθ_j}: the sign of Re γ₂ on h_j⁰;
+>   * (ii) if E is rational, then ξ and −ξ lie in Trop(W), so (S) fails at ξ. Precisely, for
+>     every v ∈ π(Trop W) ∖ ℝn and every usable θ_j, T_v has an unbounded edge in the direction
+>     −sign(a′) σ_j ξ;
+>   * (iii) if E is rational and some θ′ is usable, the σ_j are all equal to one sign σ, and
+>     σZ′ < 0 for every usable θ′.
+> * (e) In the case of Proposition HQ₂(f), if l is odd and the usable θ_j include zeros of both
+>   signs ε_j, X × W has infinitely many exponential points.
+
+*Proof.* Usable zeros exist, as in step 7 of Proposition HQ₂: the 2k zeros θ_j are spaced by
+π/k < π/m.
+1. **(a).** From n′ = (v − an)/a′, γ = (γ₂/a′)v + (γ₁ − αγ₂)n. Where A_w = 0 and τ ≠ 0, R is
+   real and γ_w ≠ 0, so A_v = Im(Rγ_v/γ_w) = R Im φ with φ := ψ/(a′(1 − αψ)). Here
+   Im(ψ(1 − αψ̄)) = Im ψ, so Im φ = Im ψ/(a′|1 − αψ|²).
+   * If Im ψ ≡ 0 on such a half-branch h, then A_v = A_w = 0 there, that is
+     Im((r_p − r_ξτ̄^m)γ(τ)) = 0. For Im τ^m ≠ 0 this says r ∈ Re(ℂζ(τ)). Indeed, with
+     ω = r_ξ − iy and y := (r_p − r_ξ Re τ^m)/Im τ^m, Re(ωζ) = r_ξ Re ζ + y Im ζ has ξ- and
+     p-components r_ξ and r_p. Its N-component is
+     (r_ξ Im τ^m Re γ + (r_p − r_ξ Re τ^m) Im γ)/Im τ^m = Im((r_p − r_ξτ̄^m)γ)/Im τ^m.
+   * So −ω_τζ(τ), τ ∈ h, are infinitely many non-real points of C′ on distinct rulings, with
+     real part −r. Here r ∈ Trop(W), as the limit of (u + tr, v)/t, so r spans a ray of the fan
+     or lies in the relative interior of a maximal cone σ. In the first case step 2 of Theorem H
+     gives Lemma W₈, since C′ lies in no real hyperplane. In the second, all but finitely many
+     of these points are off the special rulings and off span_ℂσ, and step 1 of Theorem H gives
+     Theorem E_m.
+2. **Two arcs with the same sign of Im ψ.** Let μ := r_p − r_ξτ̄^m, and let θ_* be a zero of
+   Im(ce^{ikθ}) if r_p ≠ 0, of Im(ce^{i(k−m)θ}) if r_p = 0. Both Im(μγ₁) and
+   Im(μγ₁(1 − αψ)) have leading term ρ^q Im(c″e^{iκθ}) for some c″ ≠ 0, as in step 4 of
+   Proposition HQ₂ (κ = k, resp. κ = k − m). So for small ρ each vanishes at exactly one point
+   of the circle |τ| = ρ near θ_*, at angles θ₀(ρ) and θ_α(ρ). *Claim:*
+   Im ψ(ρe^{iθ₀}) = (1 + O(ρ^d)) Im ψ(ρe^{iθ_α}).
+   * Near these points μγ₁ ≠ 0. Put Θ := arg(μγ₁). Then ∂_θΘ = κ + O(ρ), since arg γ₁ has
+     θ-derivative k + O(ρ), and arg μ has θ-derivative O(ρ^m) if r_p ≠ 0 and −m if r_p = 0.
+   * Im(ψ^j) is Im ψ times a polynomial in Re ψ and Im ψ. So arg(1 − αψ) = Im log(1 − αψ) =
+     −g Im ψ, with g = α + O(|ψ|) real-analytic.
+   * So Θ(θ_α) − g Im ψ(θ_α) = Θ(θ₀), both being the same multiple of π. By the mean value
+     theorem θ_α − θ₀ = g Im ψ(θ_α)/∂_θΘ, at some intermediate angle, and
+     Im ψ(θ_α) − Im ψ(θ₀) = (θ_α − θ₀) Re(τψ′), at another. Since Re(τψ′) = O(ρ^d), the claim
+     follows.
+3. **(b).** Let s := r_ξ/r_p. Take α = 0 first, and let θ_s(ρ) be the angle of the zero of
+   Im((1 − sτ̄^m)γ₁) near θ_j, so that θ₀ (s = 0) is that of h_j⁰.
+   * arg(1 − sτ̄^m) = s Im τ^m + O(ρ^{2m}), and θ_s, θ₀ = θ_j + O(ρ). As in step 2,
+     θ_s − θ₀ = −(s/k) ρ^m sin(mθ_j) + O(ρ^{m+1}).
+   * Re(τψ′) = d Re ψ + O(ρ^{d+1}) at θ₀, and ∂²_θ Im ψ = O(ρ^d). So, by Taylor's formula,
+     r_p Im ψ(ρe^{iθ_s}) = Λ_j(r, ρ) + O(ρ^{m+d+1}) = ρ^{e_j}(ℓ_j(r) + o(1)).
+   * Here Im ψ and Re ψ, restricted to h_j⁰, are real-analytic in ρ. The second is
+     ρ^d(Re(ψ_de^{idθ_j}) + O(ρ)), the first ρ^d(Im(ψ_de^{idθ_j}) + O(ρ)). If Im ψ has order
+     e < m + d on h_j⁰, then e_j = e and ℓ_j is a non-zero multiple of r_p, so ℓ_j(ξ) = 0.
+     Otherwise ψ_de^{idθ_j} is real and non-zero, e_j = m + d, and
+     ℓ_j(ξ) = −(d/k) sin(mθ_j) ψ_de^{idθ_j} ≠ 0. So ℓ_j ≠ 0, as stated.
+   * For general α, step 2 (with μ = r_p(1 − sτ̄^m)) gives Im ψ on h_j the sign of ℓ_j(r)/r_p.
+     On h_j, R = r_pcτ^k(1 + o(1)) is real, of sign sign(r_p)ε_j, and
+     Im τ^m = ρ^m(sin mθ_j + o(1)). By (a), A_v/Im τ^m has the sign of
+     ε_jℓ_j(r)/(a′ sin mθ_j).
+4. **(c).** On h′, t := τ̄^mγ₁ is real, of the sign ε′ of ce^{i(k−m)θ′}, and ψ = τ̄^mγ₂/t, so
+   Im ψ = Im(τ̄^mγ₂)/t. If Z′ = 0, Im ψ ≡ 0 on h′, so by step 2 also on the half-branch h of
+   {A_w = 0} tangent to θ′, and (a) applies. Otherwise, by step 2, Im ψ has on h the sign
+   ε′ sign(Im(τ̄^mγ₂)) that it has on h′. On h, R = −r_ξτ̄^mγ₁(1 − αψ) has the sign −r_ξε′, and
+   Im τ^m has the sign it has on h′. So by (a), A_v/Im τ^m has the sign of −r_ξ a′ Z′.
+5. **(d).**
+   * (i): by Proposition HQ₂(a) some v ∈ V lies off ℝn, and T_v has unbounded edges with
+     r_p > 0 and with r_p < 0. If Im ψ has order less than m + d on h_j⁰, ℓ_j is a non-zero
+     multiple of r_p, and (b) gives points at one of these edges. So the order is at least
+     m + d > d, and the coefficient Im(ψ_de^{idθ_j}) of ρ^d vanishes. On h_j⁰, γ₁ is real of
+     sign ε_j, and Re γ₂ = γ₁ Re ψ.
+   * (ii): π(Trop W) = Trop(B) (step 2 of Proposition HQ₂) is a balanced one-dimensional fan. It
+     contains V ∖ 0, which lies in no line, so it has rays on both sides of ℝn. For v on one of
+     them and usable θ_j, Proposition HQ₂(a) gives T_v an unbounded edge u + ℝ₊r with
+     ε_j a′ sin(mθ_j) ℓ_j(r) > 0. By (b), r_p = 0. With (i),
+     ℓ_j(ξ) = −(d/k) sin(mθ_j) ψ_de^{idθ_j}, so r is a positive multiple of −sign(a′)σ_jξ. As the
+     limit of (u + tr, v)/t, r lies in Trop(W). Taking v on both sides of ℝn gives ±ξ ∈ Trop(W),
+     and (S) fails at ξ by its definition (ξ ∉ F or −ξ ∉ F).
+   * (iii): if σ_j ≠ σ_{j′}, then by (ii) T_v has unbounded edges along ξ and along −ξ. At a
+     usable θ′, Z′ ≠ 0 since (a) gives no points, so one of the two edges has r_ξ a′ Z′ < 0, and
+     (c) gives points. So all σ_j equal one σ. The edge −sign(a′)σξ of (ii) gives no points by
+     (c) only if σZ′ ≤ 0, and Z′ ≠ 0.
+6. **(e).** By HQ₂(f) with v := n′, κ = {sn + G(s)n′} with G real, so γ₂ = G(γ₁). On h_j⁰, γ₁
+   and so γ are real. Hence, for r = ±p, h_j⁰ is the half-branch of {A_w = 0} tangent to θ_j
+   for every v, and Im ψ ≡ 0 on it: (a) gives points if some T_v has an unbounded edge along
+   ±p. Now let v ∉ ℝn. Then κ = {s̃n + F(s̃)v}, with F(s̃) = (g_l/a′)s̃^l + O(s̃^{l+1}), where
+   g_l s^l is the leading term of G. By HQ₂(f), an unbounded edge of T_v with r_p ≠ 0 gives
+   points unless r_ξ g_l ε_j^l/a′ ≥ 0 at every usable θ_j. For l odd and ε_j of both signs
+   this forces r_ξ = 0. So T_v has no unbounded edge with r_p ≠ 0, and by Proposition HQ₂(a)
+   it is a union of lines parallel to ξ. Then V ⊆ ℝn, against Proposition HQ₂(a). ∎
+
+* **What it settles.** The criterion of Proposition HQ₂(b) has, along each arc, a leading term
+  linear in the edge direction. So for v ∉ ℝn the edges with r_p ≠ 0 that give a contact at θ_j
+  are those in the open half-plane {ε_j a′ sin(mθ_j) ℓ_j > 0}; the edges along ±ξ have the arcs
+  h′. Proposition HQ₂(e) is the case where Im ψ has order d on h_j⁰ (then ℓ_j(ξ) = 0), and
+  HQ₂(f) the case Im ψ ≡ 0 there.
+* (d)(i) does not use the rationality of E. Without it, the italic statement in step 2 of
+  Proposition HQ₂ still gives: for v ∈ V ∖ ℝn and usable θ_j, T_v has an unbounded edge in
+  the direction −sign(a′)σ_jξ, or it is a union of lines parallel to ker ℓ_j.
+* **Where the far field at one real point stops.** Let m = 1, γ₁ = iτ² and γ₂ = γ₁⁴, a real
+  curve with l = 4. The θ_j = ±π/4, ±3π/4 are all usable, with ε_j = (−1)^j for
+  θ_j = (jπ − π/2)/2. Im ψ ≡ 0 on h_j⁰, and every σ_j = 1. The θ′ = ±π/2 are usable, and
+  Z′ = −1 at both. So (i)–(iii) hold, with σ = 1.
+  * Suppose that for v ∈ π(Trop W) with a′ > 0 the unbounded edges of T_v are −ξ (weight 2)
+    and ξ ± p, and for a′ < 0 their negatives. Then no arc of Proposition HQ₂(b) gives a contact:
+    the half-planes of (b) are {r_ξ < 0} for a′ > 0, and (c) needs r_ξa′ > 0.
+  * Edges along ±p must be absent, since γ is real on h_j⁰. Slices along ℝn must be unions of
+    lines parallel to ξ: otherwise the last remark after Proposition HQ₂ (HQ₂(c) at v ∈ ℝn)
+    gives points, at the zeros θ = jπ/8 of Im(e^{8iθ}) with j odd, where cos 2θ ≠ 0.
+  * `num/hq4_check.py` (§6.4) confirms these signs. So the far field at a single real point
+    does not exclude this. What is left needs several real points or a global input.
 
 > **Corollary HQ₃ (the normal terms of a bad component) [P].** Let n = 4, W free and not
 > invariant under a one-dimensional subtorus, and C′ bad, as in the setting of this section. At
@@ -572,33 +718,40 @@ span σ meets E, π(σ) is 0, a ray or a line for every cone σ.
 > * (a) a real tangent plane T, and every span σ meets E := Re T;
 > * (b) a first non-zero normal term g_k (notation of Lemma HT) of the form cn, with c ∈ ℂ and
 >   n ∈ N real;
-> * (c) for λ and c′τ^{k′} as in Proposition HQ₂(e): Im(c′e^{ik′θ}) = 0 at every θ with
->   Im(ce^{ikθ}) = 0 and sin mθ ≠ 0;
-> * (d) its terms Re g_j, Im g_j, m < j ≤ 2m + 1, on one line of N.
+> * (c) in the notation of Proposition HQ₄: at every zero θ_j of Im(ce^{ikθ}) with
+>   sin mθ_j ≠ 0, Im ψ vanishes to order at least m + d on h_j⁰. That is, Im γ₂ = O(|τ|^{k′+m})
+>   on the half-branch where γ₁ is real. In particular Im(c′e^{ik′θ_j}) = 0, for c′τ^{k′} the
+>   leading term of γ₂;
+> * (d) its terms Re g_j, Im g_j, m < j ≤ 2m + 1, on one line of N;
+> * (e) if E is rational: ξ, −ξ ∈ Trop(W), and (ii)–(iii) of Proposition HQ₄(d) hold.
 >
 > So the hyperplane configuration of Theorem HQ does not occur: a bad component has no generic
-> real point.
+> real point. And (S) fails at every real point of a bad component at which some branch has a
+> rational tangent plane.
 
-*Proof.* (a) is Corollary H₂ with Lemma LIN, since W is not invariant under T_ξ. (b) and (c) are
-Proposition HQ₂(d) and (e). For (d), if the terms span N, Theorem HQ applies at this branch. By
-its part (e) g_k lies on the non-real line H ∩ (N ⊗ ℂ), so Re g_k and Im g_k are independent,
-against (b). ∎
+*Proof.* (a) is Corollary H₂ with Lemma LIN, since W is not invariant under T_ξ. (b) is
+Proposition HQ₂(d). (c) and (e) are Proposition HQ₄(d), since a bad component gets no points
+from Theorem E_m or Lemma W₈, so none from HQ₄(a)–(c). On h_j⁰, Im γ₂ = γ₁ Im ψ with
+|γ₁| ≍ |τ|^k, and c′e^{ik′θ_j} = (ce^{ikθ_j}) ψ_de^{idθ_j} is real. For (d), if the terms span N,
+Theorem HQ applies at this branch. By its part (e) g_k lies on the non-real line H ∩ (N ⊗ ℂ), so
+Re g_k and Im g_k are independent, against (b). The last sentence is (e) and the definition of
+(S) (ξ ∉ F or −ξ ∉ F). ∎
 
-* **What (c) says.** The zeros θ_j = (jπ − arg c)/k of Im(ce^{ikθ}) are 2k equally spaced
-  angles. Those with sin mθ_j = 0 form at most one class of j modulo k/gcd(k, m) ≥ 2. If
-  k/gcd(k, m) ≥ 3, two consecutive zeros satisfy (c), so k divides k′ and c′c^{−k′/k} is real
-  for a suitable root. That is, λ(γ) = f·(cτ^k)^{k′/k} + O(τ^{k′+1}) with f real: at leading
-  order the second normal coordinate is a real power series in the first. If k = 2 gcd(k, m),
-  (c) gives k | 2k′ and the analogous phase condition.
+* **What (c) says.** On the half-branch where the first normal coordinate γ₁ is real, the
+  second is real to m orders beyond its first. The first of these conditions,
+  Im(c′e^{ik′θ_j}) = 0, already constrains the phases. The zeros θ_j = (jπ − arg c)/k of
+  Im(ce^{ikθ}) are 2k equally spaced angles. Those with sin mθ_j = 0 form at most one class of
+  j modulo k/gcd(k, m) ≥ 2. If k/gcd(k, m) ≥ 3, two consecutive zeros satisfy (c), so k divides
+  k′ and c′c^{−k′/k} is real for a suitable root. That is, γ₂ = f·(cτ^k)^{k′/k} + O(τ^{k′+1})
+  with f real: at leading order the second normal coordinate is a real power series in the
+  first. If k = 2 gcd(k, m), (c) gives k | 2k′ and the analogous phase condition.
 * Beyond (c), a bad component satisfies the failure of Proposition HQ₂(b) for every slice
   direction v, every unbounded edge of T_v and every arc h_j. When γ lies on the
-  complexification of a real curve κ, HQ₂(f) turns this into a condition on the edges: for
-  every v ∉ T₀κ, every unbounded edge of T_v with r_p ≠ 0 has r_ξ f_l ε_j^l ≥ 0 at every usable
-  arc. Since ε_j alternates with j, for l odd and usable arcs of both signs ε_j, this forces
-  every such edge to be parallel to p.
+  complexification of a real curve κ, Proposition HQ₄(e) excludes l odd with usable arcs of
+  both signs ε_j. For l even, (i)–(iii) of HQ₄(d) can hold: see the example after HQ₄.
 * The global information enters through Theorem HQ: with (e) it turns one generic real branch
   into a non-real leading normal term, which the far field turns into points.
-* What is left of item 3 is case (α) of §5, with (b) and (c) added.
+* What is left of item 3 is case (α) of §5, with (b), (c) and (e) added.
 
 ## 3. Fibration planes (approach E)
 
@@ -986,9 +1139,14 @@ real point, which is case (α) below; the hyperplane configuration of Theorem HQ
 * **(α) No generic real point.** At every real point, every branch, of multiplicity m say, has a
   real tangent plane T, a first non-zero normal term g_k = c n with c ∈ ℂ and n ∈ N real, and its
   terms Re g_j, Im g_j, m < j ≤ 2m + 1, on one line of N (the line ℝn if k ≤ 2m + 1). By
-  Corollary HQ₃(c), at leading order the coordinate λ(γ) transverse to n is a real multiple of a
-  power of the coordinate along n. These are closed conditions at each branch. The linear
-  constraints of Lemma HT on M still hold at every branch.
+  Corollary HQ₃(c), on the arcs where the coordinate γ₁ along n is real, the transverse
+  coordinate γ₂ is real to m orders beyond its first; at leading order it is a real multiple of
+  a power of γ₁. These are closed conditions at each branch. The linear constraints of Lemma HT
+  on M still hold at every branch.
+* If the tangent plane E of some branch at ξ is rational, then ±ξ ∈ Trop(W), so (S) fails at
+  ξ, and the slices T_v and the signs σ_j, Z′ satisfy (ii)–(iii) of Proposition HQ₄(d)
+  (Corollary HQ₃(e)). The example after Proposition HQ₄ satisfies all of these at one real
+  point.
 
 **Where C stops.**
 * Proposition HF uses the relation of Lemma H only through the cycles c_q, plus positivity. In
@@ -1002,15 +1160,16 @@ real point, which is case (α) below; the hyperplane configuration of Theorem HQ
   instance on curves close to a positive 2-plane).
 
 **Next steps.**
-1. The far field between Proposition HQ₂(e) and (f). Criterion (b) asks for the sign of
-   A_v/Im τ^m on the arcs h_j, which depend only on the slope s := r_ξ/r_p of the edge. In
-   (c)–(e) the leading term of A_v/(r_p Im τ^m) on h_j is a constant, and in (f) it is linear in
-   s. In both cases the edges that give a contact at h_j fill an open half-plane of directions,
-   apart from ±ξ. With E rational, (a) then gives a contact unless the only edges of T_v there
-   are parallel to ξ, and edges parallel to ξ have their own arcs, tangent to the zeros of
-   Im(be^{i(k_w−m)θ}). Not yet done: show that the leading term along h_j is always a polynomial
-   ψ_j(s) in s, and treat the cases where ψ_j has degree ≥ 2, which need cancellations at
-   several orders between (e) and (f), together with the edges parallel to ξ.
+1. The far field at the real points where (S) fails. Along each arc the criterion of
+   Proposition HQ₂(b) is linear in the edge direction (Proposition HQ₄), so no cancellation of
+   higher degree occurs. With E rational it gives points unless ±ξ ∈ Trop(W) and the sign
+   conditions of HQ₄(d) hold, and the example after HQ₄ shows that one real point cannot
+   decide more. Still to do:
+   * combine several real points, each with its own plane E and its own slices of Trop(W);
+   * irrational E, where by the remark after HQ₄ a slice can be a union of lines parallel to
+     ker ℓ_j;
+   * the zeros θ_j, θ′ that are not usable, whose arcs are tangent to the rays where τ^m is real;
+   * the slices along ℝn.
 2. In case (α), push Lemma HT to higher orders. The term of order 2m + 2 has frequency 0 and
    can be positive, so the next conditions are inequalities, not equations.
 3. Use the full integral relation (Corollary H₆) in case (α).
@@ -1093,3 +1252,20 @@ with e the order of A_v on h_j.
   t_ρρ^{e−m} converges, so |t_ρ| grows like ρ^{m−e}. Where the sign is −, the zero of G gives
   t_ρ < 0, so this arc gives no contact with that edge, as (b) says. In (f) the sign is −sign r_ξ
   at every arc, since f₂ = 1.3 > 0 and l = 2. The residuals are at most 10⁻⁶⁷.
+
+### 6.4 `num/hq4_check.py` (output `num/hq4_check.out`)
+
+Parts (b) and (c) of Proposition HQ₄, at 80 digits. For a slice v = an + a′n′ (basis (v, n)),
+an edge direction r and a usable zero, the half-branch of {A_w = 0} is found as in §6.3 for
+ρ = 10⁻¹, …, 10⁻⁴, and the sign of A_v/Im τ^m on it is compared with the predicted sign. That
+is sign(ε_j a′ sin(mθ_j) Λ_j(r, ρ)) for r_p ≠ 0, with Λ_j evaluated on h_j⁰ at ρ = 10⁻¹², and
+−sign(r_ξ a′ Z′) for r = ±ξ. Where the sign is +, the contact of Proposition HQ₂(b) is solved
+and checked. Slices v = (0.6, 1) and (0.3, −1), so a′ takes both signs.
+* *E1:* m = 1, γ₁ = u², ψ = 1.3u² + 0.9iu³ with u = (0.7 + 0.4i)^{1/2}τ. Here Im ψ has order
+  m + d = 3 on h_j⁰ for j even, so ℓ_j has both coordinates non-zero, and Im ψ ≡ 0 for j odd.
+* *E2:* m = 2, k = 3, γ₁ = u³, ψ = 0.8u − 1.1iu² with u = (0.5 − 0.9i)^{1/3}τ. At the usable
+  zero with u real, Im ψ has order 2 < m + d = 3, a case beyond Proposition HQ₂(e).
+* *E3:* the example after Proposition HQ₄. With the edges −ξ, ξ ± p for a′ > 0 and their
+  negatives for a′ < 0, every sign is −: no arc gives a contact. The other edges give +.
+* All 136 runs give the predicted sign at every ρ, and every contact solved has residual at
+  most 10⁻⁵².

@@ -505,6 +505,9 @@ otherwise it is of type (M), item 6.
     branch: at every real point every branch is degenerate in the sense of Lemma HT, has a real
     first normal direction, and at leading order its second normal coordinate is a real power
     of the first (Corollary HQ₃).
+  * For a real first normal direction the far-field criterion is linear in the edge direction
+    along each arc (Proposition HQ₄). With Re T rational it forces ±ξ ∈ Trop(W): (S) fails at
+    every real point with a rational tangent plane (Corollary HQ₃(e)).
   * At most two rational planes occur as such Re T or as the D2 planes of items 2 and 5, over
     all components, unless W is invariant under a one-dimensional torus (Lemma FP,
     Corollary FP₁).
@@ -529,7 +532,8 @@ So for n = 4 a generically reduced component is bad only through closed conditio
 * or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
   whose branches at real points have real tangent planes met by the span of every maximal cone
   (by Corollary HQ₃ of `GLOBAL_N4.md`: with no branch at a real point with generic Puiseux
-  terms, and every first normal Puiseux term a complex multiple of a real vector),
+  terms, every first normal Puiseux term a complex multiple of a real vector, and ±ξ ∈ Trop(W)
+  at every real point ξ with a rational tangent plane),
   with a degenerate point where (S) fails (Corollary H₅; by Corollary H₅⁺ a cusp, h = 0, k = 2
   with an edge on the half circle Σ⁻, or k ≥ 4 with a vanishing coefficient). With Gallinaro,
   s ≥ 1 at every real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and

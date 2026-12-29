@@ -49,8 +49,9 @@ outside explicit residues, and most of the test case n = 4, e = 2.
        (Question MP, `combined/GLOBAL_N4.md` §5). It fails without reducedness, while points
        still exist. It is sufficient but not necessary: components good through ray contacts
        carry none of it.
-   * The whole-cone topology gives Theorem HQ there, and with the far field of Proposition HQ₂
-     it excludes generic real points on bad components (Corollary HQ₃).
+   * The whole-cone topology gives Theorem HQ there, and with the far field of Propositions HQ₂
+     and HQ₄ it excludes generic real points on bad components, and real points with a rational
+     tangent plane at which (S) holds (Corollary HQ₃).
    * The degree of the coincidence character gives Theorem KD (`combined/GLOBAL_N4.md` §4). On a
      rational plane with (E) it finds the points without deciding which point of the fibre they
      tend to. With Proposition KD₂, Corollary KD₁ then reduces n = 4 (C generically reduced) to
@@ -139,11 +140,15 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
      branch with generic terms would put C′ in a non-real hyperplane, whose normal terms are not
      of this form (Theorem HQ(e)). So the hyperplane configuration of Theorem HQ does not occur.
      Proposition HQ₂(b) is an all-orders criterion: the sign of one function along the arcs
-     where the tilt of the ruling planes points at the slice. Its part (f) treats the opposite
-     extreme, normal Puiseux series on the complexification of a real curve in the normal plane.
-     There it gives points unless every usable edge of the slices is parallel to the real point.
-     What is left lies between the two: cancellations at several orders, and slices whose
-     usable edges are all parallel to the real point (next steps in `combined/GLOBAL_N4.md` §5).
+     where the tilt of the ruling planes points at the slice. For a real first normal direction
+     that sign is the sign of Im ψ, ψ the ratio of the two normal coordinates, and along each
+     arc its leading term is linear in the edge direction (Proposition HQ₄). So where the first
+     normal coordinate is real, the second is real to m further orders. If the tangent plane E
+     is rational, ±ξ ∈ Trop(W): (S) fails at every real point with a rational tangent plane
+     (Corollary HQ₃(e)), and sign conditions on the slices hold (HQ₄(d)). An example after
+     HQ₄ satisfies all of them, so the far field at one real point stops there. What is left:
+     several real points together, irrational E, arcs tangent to the rays where τ^m is real,
+     and slices along the first normal direction (next steps in `combined/GLOBAL_N4.md` §5).
 
      In particular every point of Corollary H₅⁺(c) is generic, so a component with one has the
      second kind. By Corollary FP₁, the rational planes E (s = 2) and the rational planes of
@@ -158,7 +163,8 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
 What would finish n = 4: show that no free rotund X × W can have *all* components of C of these
 kinds, or exhibit one that does (a first candidate shape for a counterexample). Lemma G4 shows
 that the D2 planes alone cannot fill C. For item 3, what is left is the components without a
-generic real point, whose real branches all have a real first normal direction (Corollary HQ₃,
+generic real point, whose real branches all have a real first normal direction, and at which
+(S) fails at every real point with a rational tangent plane (Corollary HQ₃,
 `combined/GLOBAL_N4.md` §5, with next steps). Item 1 is left only with the double cancellation
 of Proposition KD₂. By Corollary KD₁, a positive answer to Question MP (`combined/GLOBAL_N4.md`
 §5) would leave only cones on which every component carrying the leading count is such a
