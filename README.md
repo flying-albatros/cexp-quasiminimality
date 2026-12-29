@@ -38,7 +38,7 @@ Route A (exponential-algebraic closedness, Bays–Kirby), in `combined/`:
 | `PRODUCTS_SURFACE.md` | Products with a surface (e = 2): all the charts, and the n = 4 global argument (§2i) |
 | `SURFACE_FIBRES.md` | Non-products with surface fibres |
 | `ASSEMBLY_E2.md` | Milestone M2 (e = 2): Theorems M2_P, M2_V, their residues, the n = 4 residue (§3a) |
-| `GLOBAL_N4.md` | The global step for n = 4: assessment of global approaches; the Hermitian form of a bad component; the far field at a real point and Theorem HR (a bad component has no real point), reducing n = 4 to cones of rational planes (Corollary HR₁); Kronecker sheets from the degree of χ (Theorem KD); the positivity question MP |
+| `GLOBAL_N4.md` | The global step for n = 4: assessment of global approaches; the Hermitian form of a bad component; the far field at a real point and Theorem HR (a bad component has no real point); Kronecker sheets from the degree of χ on rigid planes (Theorem KD, Proposition KD₂ in adapted coordinates); Theorem N4, the test case n = 4 for a generically reduced cone; the positivity question MP |
 | `BRIDGE.md` | Route B ⇒ the conjecture for existential sets (with `lean/Combined/`) |
 | `num/` | Numerical checks; each `X_check.py` has its output `X_check.out` |
 

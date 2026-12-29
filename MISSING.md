@@ -29,8 +29,8 @@ Write e := n − dim π₁(V), where π₁ is the projection to ℂⁿ. Known be
 n ≤ 2, e = 0, dim π₁(V) = 1 (with conditions), and V = linear space × variety. New here, at paper
 level [P]: products X × W with W a curve (existence and density, every n), every V with
 dim π₂(V) = 1, the "real-part regime" for almost every linear position of X, e = 1 and e = 2
-outside explicit residues, and the test case n = 4, e = 2 up to cones made of rational planes
-(`MISSING.md` §2.4).
+outside explicit residues, and the test case n = 4, e = 2 for X a free complete intersection,
+W schön and a generically reduced cone [P, Gal] (§2.4).
 
 ## 1. The main gaps, in order of importance
 
@@ -39,10 +39,10 @@ outside explicit residues, and the test case n = 4, e = 2 up to cones made of ra
    proved class by class, never in general. It cannot be proved one component of the cone at
    infinity at a time: some degenerate components carry no exponential points at all while V
    has many elsewhere (Lemma D2₀, Example HD in `combined/PRODUCTS_SURFACE.md`). A global
-   argument is needed that finds *some* good component. For n = 4 (X free, W schön, C
-   generically reduced) it is reduced to cones made of rational real planes, among them a
-   plane of item 1 of §2.4 with the double cancellation (Corollary HR₁ of
-   `combined/GLOBAL_N4.md`).
+   argument is needed that finds *some* good component. For n = 4 it is done when X is a free
+   complete intersection, W is schön and C is generically reduced (Theorem N4 of
+   `combined/GLOBAL_N4.md`, [P, Gal]). For n = 4 what is left is C not generically reduced, W
+   not schön, and X not free or not a complete intersection (§2.4); for n ≥ 5 all of it.
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
@@ -57,8 +57,9 @@ outside explicit residues, and the test case n = 4, e = 2 up to cones made of ra
      Theorem H this empties item 3 of §2.4.
    * The degree of the coincidence character gives Theorem KD (`combined/GLOBAL_N4.md` §4). On a
      rational plane with (E) it finds the points without deciding which point of the fibre they
-     tend to. With Proposition KD₂ only the doubly cancelling planes of item 1 are left, and
-     with Theorem HR and Lemma G4 this is Corollary HR₁.
+     tend to. Proposition KD₂ treats a frozen offset on polydiscs adapted to the bad set of χ,
+     so item 1 of §2.4 is empty (Corollary KD₄). With Theorem HR and Lemma G4 this gives
+     Theorem N4.
 2. **Codimension e ≥ 3 (milestone M3).** Only almost every linear position of X is done
    (Theorems G, G_V; Corollary Mg_V), plus smooth real points with condition (E) [P, Gal]. Omitted
    coincidence values in codimension e ≥ 3 have no chart. A complexity measure that decreases
@@ -99,24 +100,14 @@ Route B (§4) is a fallback.
   coincidences without (ED).
 
 ### 2.4 The test case: products X × W with n = 4 (the current front)
-For free X, schön W and a generically reduced cone C, a component C′ of C is known to give
-exponential points unless it is one of the following (details: `combined/ASSEMBLY_E2.md` §3a,
-`combined/PRODUCTS_SURFACE.md` §§2i, 4b).
-1. **A rational real plane with a constant coincidence value** (q₁·y and q₂·y tend to constants
-   along the end of X, so the end is asymptotic to an affine plane), with a **double
-   cancellation** (Theorem KD, Proposition KD₂, `combined/GLOBAL_N4.md` §4):
-   * the first non-zero term of the offset of X from that affine plane has a constant direction
-     ν, tangent at w* to a branch Γ of the set over which χ is not a covering by points of W;
-   * the next-order transverse offset cancels the curvature of Γ, to one order beyond the
-     leading.
-
-   Otherwise these results give ≍ R² points. In addition:
-   * the value is attained only along curves of χ⁻¹(w*) on which the leading direction of
-     log(χ/w*) is constant and differs from the frozen next-order direction (Proposition
-     BC₂ᵢ settles the rest), or
-   * it is omitted, and every isolated point of the fibre is non-étale or has the frozen
-     direction tangent to the boundary, and every coincidence curve has a constant leading
-     direction (Theorem BC₂ and the remarks after Proposition BC₂ᵢ).
+For X a free complete intersection (as the charts of Theorem PS need), schön W and a
+generically reduced cone C, a component C′ of C is known to give exponential points unless it is
+one of the following (details: `combined/ASSEMBLY_E2.md` §3a, `combined/PRODUCTS_SURFACE.md`
+§§2i, 4b).
+1. *Empty* for free X. A rational real plane with (E) and a constant coincidence value gives
+   ≍ R² points (Theorem KD, Proposition KD₂ and Corollary KD₄ of `combined/GLOBAL_N4.md` §4): the
+   degree of χ, on polydiscs adapted to the bad set of χ when the offset is frozen. With a
+   moving coincidence value, Corollary RP₂ of `combined/PRODUCTS_SURFACE.md` applies.
 2. **A rational real plane where (E) fails** (W fibred by curves in cosets of the plane's torus):
    the two-scale core of Proposition D2₀⁺ with B = 0 at a multiple zero, or with the fibre a union
    of torus cosets in the zero direction. (With no zero at the first non-vanishing order the
@@ -131,15 +122,13 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
 5. **The rest of D2:** non-affine first-order data without a root, vertical boundary curves,
    hyperplane fibres in case B.
 
-What would finish n = 4. By Corollary HR₁ of `combined/GLOBAL_N4.md`, if X × W (X free, W
-schön, C generically reduced) has only finitely many exponential points, then every component
-of C is a rational real plane: of items 2 or 5, where (E) fails, or of item 1, with the double
-cancellation; and at least one is of item 1 (Lemma G4). So n = 4 is finished, under these
-hypotheses, by item 1 under the double cancellation, or by showing that no free rotund X × W
-has such a cone. By Corollary FP₁ the planes of items 2 and 5 are at most two, unless W is
-invariant under a one-dimensional torus (then Lemma CYL gives the points), and two force W to
-be a product of curves up to isogeny. Outside these hypotheses: W not schön, and C not
-generically reduced (item 4).
+Where n = 4 stands. By Theorem N4 of `combined/GLOBAL_N4.md` [P, Gal], X × W has infinitely
+many exponential points when X is a free complete intersection, W is schön and C is generically
+reduced: items 1 and 3 are empty, and the planes of items 2 and 5 cannot make up C (Lemma G4).
+Items 2 and 5 still occur, as components that may carry no points. What is left for n = 4:
+* C not generically reduced (item 4);
+* W not schön;
+* X not free (with X × W free), or X not a complete intersection, which the charts use.
 
 ## 3. Density: what is left
 
@@ -178,7 +167,8 @@ Every [P] result. In order of how much rests on it:
 4. Theorems PC and PCZ; Theorem PS and the surface charts; the K-adic charts of
    `combined/CURVE_FIBRES.md`; the n = 4 global argument (Lemma H, Theorem H and its corollaries,
    `combined/PRODUCTS_SURFACE.md` §2i; Theorem HR with Propositions HQ₂ and HQ₄, which empty
-   item 3 of §2.4, `combined/GLOBAL_N4.md` §2).
+   item 3 of §2.4, Proposition KD₂ and Corollary KD₄, which empty item 1, and Theorem N4,
+   `combined/GLOBAL_N4.md` §§2, 4, 5).
 5. On route B, `proof_side/LEMMA_G.md` §4 (a specialist's check).
 
 Also to confirm with an expert: that the classes "hypersurface × free curve" for n ≥ 3 are new

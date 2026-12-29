@@ -1,9 +1,10 @@
-# A global argument for n = 4, e = 2: the far field, and no real point on a bad component
+# A global argument for n = 4, e = 2: the far field, rigid planes, and the test case
 
-**State (for the next session).** For n = 4 (X free, W schön, C generically reduced) the
-global question is reduced to cones made of rational real planes, with a doubly cancelling
-plane of item 1 among them (Corollary HR₁). Item 3 of the residue is empty (Theorem HR). §1
-assesses the approaches A–E; none of them finishes n = 4 on its own.
+**State (for the next session).** For n = 4, X a free complete intersection, W schön and C
+generically reduced, X × W has infinitely many exponential points (Theorem N4 [P, Gal], §5).
+Items 1 and 3 of the residue are empty (Corollary KD₄, Theorem HR), and the D2 planes of items 2
+and 5 cannot make up C (Lemma G4). Like every [P] result here, this has not been checked by an
+outside expert. §1 assesses the approaches A–E; none of them finishes n = 4 on its own.
 * §1.1 identifies the count of order R² in B_R, the mass on C of the tropical current of Trop(W).
   Bad non-real components and planes without (E) carry none of it, and rational planes with (E)
   do. (The earlier claim that it vanishes on the product of hyperbolas was wrong. It vanishes in
@@ -18,23 +19,23 @@ assesses the approaches A–E; none of them finishes n = 4 on its own.
   the sign depends on the slice v only through the side of the real normal line on which v
   lies (Proposition HQ₄). Balancing at the rays of E puts the slices with an edge in a given
   direction on both sides, so one of them gives a contact. Hence a bad component has no real
-  point (Theorem HR), and n = 4 reduces to rational planes (Corollary HR₁).
+  point (Theorem HR).
 * §3 (approach E). Lemma FP: a free surface is fibred by curves in cosets of at most two rational
   2-dimensional subtori, unless it is invariant under a one-dimensional one.
 * §4. Theorem KD: on a rigid rational plane with (E) (item 1), the degree of χ gives deg χ
   exponential points on every lattice sheet. It needs no condition at the points of χ̄⁻¹(w*),
   and it finds the points without deciding which of them they tend to. It fails only in the
   frozen tangent case, where the offset has a constant direction tangent at w* to the bad set
-  B of χ. Proposition KD₂ treats that case on polydiscs, with Ax's theorem. Item 1 is left only
-  with a double cancellation: the next-order offset also matches the curvature of B. Corollary
-  KD₃ gives Zariski density when the direction of the offset moves.
-* §5, what is left: the doubly cancelling planes of item 1, on cones made of rational planes.
-  Question MP, the positivity of the leading count (the analogue of Gallinaro's Lemma 7.9,
-  false without reducedness), is no longer needed for n = 4. Then the next steps.
+  B of χ. Proposition KD₂ treats that case, with Ax's theorem, on polydiscs in coordinates
+  adapted to the nearest branch of B. It needs no further condition, so item 1 is empty
+  (Corollary KD₄). Corollary KD₃ gives Zariski density when the direction of the offset moves.
+* §5: Theorem N4 and what it rests on; the leading count (Corollary KD₁) and Question MP, its
+  positivity (the analogue of Gallinaro's Lemma 7.9, false without reducedness), which Theorem
+  N4 does not need; the next steps, outside the hypotheses of Theorem N4.
 * §6, numerics: `num/hf_check.py` checks Lemmas TB and HT and Corollary HF₁,
-  `num/kd_check.py` checks Theorem KD and Proposition KD₂, `num/hq2_check.py` the
-  far-field equations of Proposition HQ₂, and `num/hq4_check.py` the signs of Proposition HQ₄
-  that Theorem HR uses.
+  `num/kd_check.py` Theorem KD and Proposition KD₂ (also under a double cancellation),
+  `num/hq2_check.py` the far-field equations of Proposition HQ₂, and `num/hq4_check.py` the
+  signs of Proposition HQ₄ that Theorem HR uses.
 
 **The target.** Let X ⊆ ℂ⁴ be an irreducible surface and W ⊆ (ℂ^×)⁴ a free irreducible surface,
 with X × W free and rotund. The target is that X × W has infinitely many exponential points. By
@@ -93,8 +94,8 @@ Trop(W), and each component contributes in its own way.
   deg χ = deg_Π(F) points near each point of the lattice 2πi(Π ∩ ℤ⁴).
   * This is positive exactly when (E) holds. So the planes of items 2 and 5 contribute 0, and
     those of item 1 do not.
-  * Theorem KD (§4) shows that the contribution of an item-1 plane is realised, unless its
-    offset is frozen and tangent to the bad set of χ.
+  * Theorem KD and Proposition KD₂ (§4) show that the contribution of an item-1 plane is
+    realised (Corollary KD₄).
 * *Example.* Let X = {y₁y₂ = 1, y₃y₄ = 1} and W = W₁ × W₂, with W₁ = {(w₁ − 1)(w₂ − 1) = 1} in
   (w₁, w₂) and W₂ the same curve in (w₃, w₄). Then X × W is free and rotund, a product of two
   rotund n = 2 problems.
@@ -217,8 +218,9 @@ four rational planes with w* = (1, 1) omitted. Theorem KD (§4) rules it out.
   gives ≍ R² exponential points at every plane where (E) holds, for any free W.
 * By Lemma FP, (E) fails at no more than two of the four planes, unless W is invariant under a
   one-dimensional subtorus, and then Lemma CYL applies.
-* So this X gives infinitely many exponential points with every free W. A counterexample with
-  item-1 planes needs offsets of constant direction tangent to the bad set of χ.
+* So this X gives infinitely many exponential points with every free W. By Corollary KD₄ the
+  same holds for offsets of constant direction tangent to the bad set of χ: no plane of item 1
+  is bad.
 
 ### 1.6 Choice
 
@@ -722,22 +724,6 @@ not, suppose that C′ is bad, and let ξ be a real point of C′.
 * `num/hq4_check.py` shows the mechanism: at a fixed arc and edge, the slices with a′ > 0 and
   a′ < 0 have opposite signs, and the contact is solved at the slices with the positive one.
 
-> **Corollary HR₁ (n = 4 is reduced to rational planes) [P].** Let n = 4, X free, W schön, X × W
-> free and rotund, and C generically reduced. If X × W has only finitely many exponential points,
-> then every component of C is a rational real plane; every one at which (E) holds has the
-> double cancellation of Proposition KD₂ (item 1 of `MISSING.md` §2.4); and there is at least
-> one such.
-
-*Proof.* Every component is bad. By the classification of `MISSING.md` §2.4
-(`ASSEMBLY_E2.md` §3a), a bad component is of items 1–5 there. Item 4 is excluded by generic
-reducedness and item 3 by Theorem HR, so every component is a rational real plane: of item 1,
-or of items 2 and 5, where (E) fails. By Lemma G4 not all are of items 2 and 5. By Theorem KD
-and Proposition KD₂ every component of item 1 has the double cancellation. ∎
-
-* So the global question for n = 4 is now item 1 under double cancellation, on cones made of
-  rational real planes only, at least one of them with (E). Lemma FP and Corollary FP₁ bound
-  the planes of items 2 and 5 by two, unless W is invariant under a one-dimensional torus.
-
 ## 3. Fibration planes (approach E)
 
 Several items of the residue force W to be fibred by curves in cosets of a 2-dimensional
@@ -919,10 +905,9 @@ independent of k.
   * The leading-direction conditions of Theorem BC₂(b) and Proposition BC₂ᵢ are not needed.
   * The coincidence value may be omitted or attained.
   * The only condition is on the direction of the offset at w*.
-* **What it does not replace.** Corollary GG counts an isolated point of χ⁻¹(w*) in W with its
-  local degree, whatever the offset does. Theorem BC₂(b) and Proposition BC₂ᵢ still apply in the
-  frozen tangent case, when a coincidence curve has a moving leading direction. So item 1 is left
-  only where all of them fail at once.
+* **The frozen tangent case.** Proposition KD₂ removes the condition on the direction of the
+  offset, with polydiscs adapted to the bad set of χ. So on a rigid plane with (E) no condition
+  is left (Corollary KD₄).
 * **The non-rigid case.** If z₀ is not constant and e^{z₀(ξ)} ∉ B for some real ξ ∈ Θ, the same
   proof applies with t_k := z(2πik) − z₀(ξ), and r_k is bounded below. This is Corollary GG at
   s = 2 again.
@@ -990,111 +975,168 @@ integer values of one holomorphic map on one sheet.
   exponential points are Zariski dense.
 
 **The frozen tangent case.** Here the targets t_k approach 0 along ν, tangentially to B. A ball
-about t_k that misses B is then too small for step 5, but a polydisc long in the direction ν is
-not, because the error of step 5 is small across ν. The fully degenerate case, where the targets
-lie on B, does not occur for free X, by Ax's theorem.
+about t_k that misses B is then too small for step 5. A polydisc is not, if it is taken in
+coordinates adapted to the branch of B nearest to t_k. Along the branch the error of step 5 is
+the derivative of the offset times log|k|, that is |k|^{−j−1} log|k|. Across it the error is
+the derivative of the distance to the branch times log|k|, which is that distance times
+O(log|k|/|k|). The fully degenerate case, where the targets lie on B, does not occur for free
+X, by Ax's theorem.
 
 > **Proposition KD₂ (the frozen tangent case) [P].** In the setting of Theorem KD, in the rigid
-> case, let X be free and the offset frozen: z_j = νφ with ν ∈ Λ ∖ 0. Write t = aν + bμ in
-> linear coordinates, and let j′ ≤ ∞ be the order of b(z − z₀).
-> * For each branch Γ_i of G tangent to ν write Γ_i = {b = g_i(a)}, with g_i a Puiseux series
->   of order m_i > 1 (m_i := ∞ if g_i ≡ 0).
-> * The *vertical distance* D_i(u) := b(z(u) − z₀) − g_i(a(z(u) − z₀)) is holomorphic on U_Θ
->   for each determination of g_i, and it is not identically 0. Let e_i be its order.
->
-> If e_i < min(j′, jm_i) + 1 for every i and every determination, the conclusion of Theorem KD
-> holds. This fails only if, for some i, j′ = jm_i < ∞ and e_i ≥ j′ + 1: the leading terms of
-> the transverse offset and of the curvature of Γ_i cancel, and so does the next order.
+> case, let X be free and the offset frozen: z_j = νφ with ν ∈ Λ ∖ 0. Then the conclusion of
+> Theorem KD holds, with polydiscs in place of the balls. There are an open cone K ⊆ Π around
+> a real ξ ∈ Θ and k₀ with the following property. For every k ∈ ℤ² ∩ K with |k| ≥ k₀, X × W
+> has d exponential points y = (u, z(u)), one in each sheet of χ over w*e^{Q_k} for a
+> neighbourhood Q_k of t_k := z(2πik) − z₀, with u = 2πik + O(log|k|). Each exponential point
+> arises from at most 9 pairs (k, sheet).
+> * *Notation.* Write t = aν + bμ in linear coordinates, and A(u) := a(z(u) − z₀), so that
+>   A = φ + O(|u|^{−j−1}). Each branch of G tangent to ν is {b = g(a)}, for a Puiseux series g
+>   of order > 1 or g ≡ 0. Over a sector of the a-plane these branches are the graphs of
+>   finitely many holomorphic determinations g₁, …, g_N.
+> * The *vertical distances* D_l(u) := b(z(u) − z₀) − g_l(A(u)) are holomorphic where A(u)
+>   lies in that sector, and none is identically 0. Let e_l be the order of D_l: its leading
+>   term is homogeneous of degree −e_l.
 
-*Proof.* As for Theorem KD, with these changes.
-1. **D_i ≢ 0.**
-   * Otherwise e^{z(U_Θ)} ⊆ w*e^{Γ_i} ⊆ B. Let Z be the Zariski closure of the projection of X
-     to the v-plane. U_Θ gives an open subset of X, so z has generic rank dim Z there.
+*Proof.* As for Theorem KD, with these changes. C₁, C₂, … are constants independent of k.
+1. **D_l ≢ 0.**
+   * Otherwise z(u) − z₀ ∈ G for u in an open set, so e^{z(u)} ∈ B̄ there. By analytic
+     continuation this holds on U_Θ, which is connected for Θ connected.
+   * Let Z be the Zariski closure of the projection of X to the v-plane. U_Θ gives an open
+     subset of X, so z has generic rank dim Z there.
    * If dim Z = 2, z(U_Θ) has interior and does not lie in a curve.
    * If dim Z = 1, exp maps an open subset of Z into the curve B̄, hence all of Z, by analytic
      continuation. Then Ax's theorem (Ax–Lindemann; Ax 1971) shows that the smallest rational
      affine subspace c + L_ℂ containing Z has exp(c + L_ℂ) ⊆ B̄, so dim L ≤ 1.
    * In both remaining cases X lies in the rational affine hyperplane {v ∈ c + L_ℂ} (or in an
      affine plane), against freeness.
-2. **Sizes.** Here a(z(u) − z₀) = φ(u) + O(|u|^{−j−1}), and D_i has a leading term of degree −e_i.
-   Choose the cone K so that, on its real directions, φ and the leading terms of the D_i do not
-   vanish. Then, for k ∈ K:
-   * a_k ≍ |k|^{−j} and δ_i(k) := |D_i(2πik)| ≍ |k|^{−e_i};
-   * |g_i′(a)| ≍ |k|^{−j(m_i−1)} for |a − a_k| ≤ |a_k|/2;
-   * the branches of G not tangent to ν are at distance ≍ |k|^{−j} from t_k.
-3. **The polydisc.** Put ρ_b := c·min_i δ_i(k) and ρ_a := c·min(|a_k|, min_i δ_i(k)/|g_i′(a_k)|),
-   with c > 0 small, and let D_k := {|a − a_k| < ρ_a, |b − b_k| < ρ_b}.
-   * On D_k, |b − g_i(a)| ≥ δ_i − ρ_b − 2|g_i′(a_k)|ρ_a ≥ δ_i/2. So D_k misses every Γ_i, and the
-     other branches, since its diameter is o(|k|^{−j}).
-   * Its distance to G is ≳ |k|^{−max e_i}. Steps 3 and 4 of Theorem KD then apply to D_k in
-     place of the ball, with Borel–Carathéodory and Cauchy in each variable: |∂_aλ| ≲ log|k|/ρ_a
-     and |∂_bλ| ≲ log|k|/ρ_b on the polydisc of half the radii.
-4. **The fixed point.** Let P_k be the closed polydisc of radii ρ_a/(log|k|)² and ρ_b/(log|k|)².
-   On it λ varies by O(1/log|k|). The map Φ of step 5 of Theorem KD moves:
-   * the a-coordinate by O(|k|^{−j−1}log|k|), which is less than ρ_a/(log|k|)². For
-     ρ_a ≍ |k|^{−e_i+j(m_i−1)} this needs e_i < jm_i + 1.
-   * the b-coordinate by O(|k|^{−j′−1}log|k|) (by 0 if j′ = ∞), which is less than
-     ρ_b/(log|k|)² ≍ |k|^{−max e_i}/(log|k|)². This needs e_i < j′ + 1.
+2. **Sizes.** A homogeneous holomorphic function that vanishes at the points 2πiη for η in an
+   open set of real directions vanishes identically, because iℝ² is totally real in ℂ².
+   * Choose a real ξ ∈ Θ at which φ and the leading terms of all D_l are non-zero.
+   * Choose the closed cone K about ξ so narrow that they stay non-zero on K ∖ 0, and the
+     values a_k := A(2πik) lie in the sector of the g_l.
+   * Then, for k ∈ K and |k| large, |a_k| ≍ |k|^{−j} and |D_l(2πik)| ≍ |k|^{−e_l}.
+   * By Cauchy's estimates on balls of radius ≍ |k|, |∇A| ≤ C₁|k|^{−j−1} and
+     |∇D_l| ≤ C₁|k|^{−e_l−1} on the ball of radius |k|/C₁ about 2πik.
+   * The branches of G not tangent to ν, and the point 0, are at distance ≍ |k|^{−j} from t_k,
+     as in step 2 of Theorem KD.
+3. **The adapted polydisc.** Fix k, and let i be an index with |D_i(2πik)| = min_l |D_l(2πik)|.
+   * Put δ := b − g_i(a), a holomorphic coordinate on {|a − a_k| < |a_k|/2}, and
+     δ_k := D_i(2πik), the δ-coordinate of t_k. For c > 0 small let Q_k be the polydisc
+     |a − a_k| < c|a_k|, |δ − δ_k| < c|δ_k| in the coordinates (a, δ).
+   * Q_k misses the branch {δ = 0} of G, as |δ| ≥ (1 − c)|δ_k| on it.
+   * It misses the other branches tangent to ν. For l ≠ i, g_i − g_l is βa^{m′}(1 + O(|a|^{1/p}))
+     with β ≠ 0. So on Q_k, (g_i − g_l)(a) differs from (g_i − g_l)(a_k) = D_l(2πik) − δ_k by at
+     most C₂c|D_l(2πik) − δ_k| ≤ 2C₂c|D_l(2πik)|, the last because |δ_k| ≤ |D_l(2πik)|. Hence
+     |b − g_l(a)| = |δ + (g_i − g_l)(a)| ≥ (1 − c − 2C₂c)|D_l(2πik)| ≥ |δ_k|/2.
+   * Its diameter is O(c|k|^{−j}), so for c small it misses the other branches and 0.
+   * So dist(Q_k, G) ≥ C₃|k|^{−E}, with E := max(j, e₁, …, e_N). Steps 3 and 4 of Theorem KD
+     apply to Q_k in place of the ball, since Q_k is simply connected and t ↦ w*e^t is injective
+     on it. They give d sheets σ_{k,l}, and λ_{k,l} := Log s′ ∘ σ_{k,l} with
+     |λ_{k,l} − λ_{k,l}(t_k)| ≤ C₄ log|k|, |∂_aλ_{k,l}| ≤ C₄ log|k|/(c|a_k|) and
+     |∂_δλ_{k,l}| ≤ C₄ log|k|/(c|δ_k|) on the polydisc of a quarter of the radii, by
+     Borel–Carathéodory and Cauchy in each of the variables a, δ.
+4. **The fixed point.**
+   * Let P_k be the closed polydisc of radii c|a_k|/(log|k|)² and c|δ_k|/(log|k|)² about t_k in
+     the coordinates (a, δ). On it λ_{k,l} varies by O(1/log|k|), so |λ_{k,l}| ≤ C₅ log|k|.
+   * Put Φ(t) := z(2πik + λ_{k,l}(t)) − z₀ for t ∈ P_k, as in Theorem KD. Since
+     δ = b − g_i(a), the coordinates of Φ(t) are A(2πik + λ_{k,l}(t)) and D_i(2πik + λ_{k,l}(t)).
+   * By step 2, |A(2πik + λ) − a_k| ≤ C₆|k|^{−j−1} log|k|. This is less than c|a_k|/(log|k|)².
+   * Also |D_i(2πik + λ) − δ_k| ≤ C₆|k|^{−e_i−1} log|k|. This is less than c|δ_k|/(log|k|)²,
+     because |δ_k| ≍ |k|^{−e_i}.
+   * So Φ maps P_k into itself, and Brouwer's theorem gives a fixed point. Steps 5 and 6 of
+     Theorem KD conclude as before. ∎
 
-   Both hold under the hypothesis, so Brouwer's theorem applies, and step 6 counts as before.
-5. **The last sentence.**
-   * Without cancellation, e_i = min(j′, jm_i), and the hypothesis holds.
-   * The leading terms of b(z − z₀) and g_i(a(z − z₀)) have degrees −j′ and −jm_i, so they can
-     cancel only if j′ = jm_i. ∎
+* **Why linear coordinates do not suffice.** Let j′ be the order of b(z − z₀). In the
+  coordinates (a, b) the error of step 5 across ν is |k|^{−j′−1} log|k|. The distance of t_k to
+  a branch {b = g(a)} of order m is |k|^{−e}. If the leading terms of b(z − z₀) and of
+  g(A) cancel, and so does the next order (j′ = jm and e ≥ j′ + 1), the error is the larger
+  of the two. In the coordinates (a, δ) the error across the branch is the derivative of D
+  itself, so no cancellation matters.
+* **What it replaces.** On a rigid rational plane with (E), Theorem KD and Proposition KD₂ need
+  no condition at the points of χ̄⁻¹(w*) and none on the offset (Corollary KD₄). Corollary GG,
+  Theorem BC₂ and Proposition BC₂ᵢ are not needed there.
+* **Example and check** (`num/kd_check.py`, Parts 4 and 5).
+  * Part 4. X = {(y₁ − a)(y₂ − b)² = ε₁, (y₃ − c)(y₄ + τy₂ − d) = ε₂}, with the W of the
+    example above. The offset is z₁ = (0, ε₂/(u₂ + τu₁)). Its direction is [0 : 1], which lies
+    on Λ = {t₁ = 0}, so Theorem KD does not apply. The branch {t₁ = 0} is a line, and e = 2.
+    Newton's method finds exactly two points per sheet, 544 on 272 sheets.
+  * Part 5, a double cancellation. W₅ = {w₁ = e^a(1 + w₂ + κ(w₄ − 1)²), w₃ = e^c w₄(1 + w₂)},
+    with deg χ = 3. X₅ is the graph y₃ = c + ε₂/(y₄ − d),
+    y₁ = a + κ(y₃ − c)² + κ(y₃ − c)³ + ε₁/(y₂ − b)⁴ over (y₂, y₄), a free complete
+    intersection. The boundary curve {w₂ = 0} gives the branch Γ = {t₁ = g(t₂)} of G, with
+    g(t) = log(1 + κ(e^t − 1)²) = κt² + κt³ + O(t⁴). So j = 1, j′ = jm = 2 and e = 4.
+  * Newton's method finds exactly three points per sheet, 816 on 272 sheets. On the sheet
+    through the boundary point (w₂, w₄) = (0, 1), w₂ ≈ D(2πik) ≍ |k|⁻⁴. This is far below the
+    error |k|⁻³ log|k| of linear coordinates.
 
-* **What is left of item 1.** Item 1 is left only with a double cancellation:
-  * the offset is frozen along a direction ν tangent at w* to a branch Γ of the bad set;
-  * the next-order transverse offset of X cancels the curvature of Γ, to one order beyond the
-    leading.
+> **Corollary KD₄ (rigid rational planes are good) [P].** Let n = 4, X free and W free, and let
+> Π_ℂ be a component of C along which C is generically reduced, with Π a rational plane. Suppose
+> (E) holds at Π and the coincidence value is constant on Π (the rigid case, item 1 of
+> `MISSING.md` §2.4). Then there is c > 0 such that X × W has at least cR² exponential points
+> y with |y| ≤ R, for all large R.
 
-  This is a closed condition on the Taylor data of X at infinity and of B at w*, of high
-  codimension.
-* **What a finer chart would see.** Under double cancellation the targets come within
-  O(|k|^{−j′−1}) of Γ, which is the size of the error of step 5. Then log s′ is no longer
-  bounded relative to that distance, and the fixed point moves at log scale towards Γ. The points
-  should still exist there, by the two-scale mechanism of Proposition D2₀⁺, but this is not
-  proved.
-* **Example and check** (`num/kd_check.py`, Part 4). X = {(y₁ − a)(y₂ − b)² = ε₁,
-  (y₃ − c)(y₄ + τy₂ − d) = ε₂}, with the W of the example above.
-  * The offset is z₁ = (0, ε₂/(u₂ + τu₁)). Its direction is [0 : 1], which lies on
-    Λ = {t₁ = 0}, so Theorem KD does not apply.
-  * Here j′ = 2 (the term ε₁/u₁²), and the branch {t₁ = 0} is a line (m = ∞), so e = 2 < 3.
-  * Proposition KD₂ predicts two points per sheet, and Newton's method finds exactly 544 on 272
-    sheets.
+*Proof.* Take for Θ a connected compact neighbourhood in ℙ(Π_ℂ) of a real arc, avoiding the
+finitely many points where ℙ(C) is singular or not reduced. If the offset is not frozen,
+Theorem KD applies at a real point of Θ, by its last sentence. If it is frozen, Proposition
+KD₂ applies. In both cases the count of step 6 of Theorem KD gives the bound. ∎
 
-## 5. What is left
+* So item 1 of the n = 4 residue is empty for free X. With Corollary RP₂ for a moving
+  coincidence value, every rational plane with (E) along which C is generically reduced gives
+  exponential points (X a complete intersection, as in Corollary RT).
 
-**Item 1 after this note.** By Theorem KD and Proposition KD₂, a rigid rational plane with (E)
-is left only with a double cancellation. The offset z_j is frozen along a direction ν tangent at
-w* to a branch Γ of the bad set B of χ, and the next-order transverse offset cancels the
-curvature of Γ to one order beyond the leading. In addition Corollary GG, Theorem BC₂(b) and
-Proposition BC₂ᵢ must fail there: χ⁻¹(w*) has no isolated point in W, and every coincidence curve
-has a constant leading direction.
+## 5. The test case n = 4, and what is left
 
-**The global picture.** Components of the two kinds that carry the count of order R² (§1.1) are
-almost always good. The bad ones carry nothing.
+> **Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) [P, Gal].** Let
+> X ⊆ ℂ⁴ be a free irreducible surface that is a complete intersection, and W ⊆ (ℂ^×)⁴ a free
+> schön surface, with X × W free and rotund. Suppose that the cone C of X at infinity is
+> generically reduced. Then X × W has infinitely many exponential points.
 
-> **Corollary KD₁ (where the leading count sits, n = 4) [P].** Let n = 4, X free, W schön and C
-> generically reduced, with X × W rotund. Say that a component C′ of C *carries leading count*
-> if
+*Proof.* Suppose not. Then every component of C is bad. By the classification of `MISSING.md`
+§2.4 (`ASSEMBLY_E2.md` §3a, with Theorem M2_P), every component is then of items 1–5 there.
+* Item 4 consists of non-reduced components, and C is generically reduced.
+* Item 3 is empty, by Theorem HR with Theorem H, and by Lemma CYL when W is invariant under a
+  one-dimensional subtorus.
+* Item 1 is empty, by Corollary KD₄.
+* So every component is a rational real plane at which (E) fails: a D2 component, of items 2
+  and 5. If one of them has r = 1, W is invariant under a one-dimensional subtorus, and Lemma
+  CYL gives the points. Otherwise all of them have r = 2, against Lemma G4. ∎
+
+* **What it rests on.**
+  * The classification of §2.4: the charts of `PRODUCTS_SURFACE.md` and their assembly in
+    Theorem M2_P. Gallinaro's Theorem 8.8 enters only through Corollary RT, at real components
+    with a real arc in no rational hyperplane; hence the label Gal.
+  * The global steps: Theorem H and Corollary H′ (`PRODUCTS_SURFACE.md` §2i), Theorem HR (§2),
+    Corollary KD₄ (§4) and Lemma G4 (`ASSEMBLY_E2.md` §3).
+  * All of these are [P]: written out here, and not checked by an outside expert. So Theorem N4
+    is a claim to be checked, not a result of the literature.
+* **The hypotheses.** That X is a complete intersection and W is schön comes from the charts
+  (Theorem PS). Freeness of X and generic reducedness of C are also used in the global steps
+  (Theorem HR, Corollary KD₄, Lemma G4).
+* **Density** is not claimed. Theorem M2_P(2) gives it at density-good components, and
+  Corollary KD₃ on a rigid plane whose offset has a moving direction. In the frozen tangent case
+  of Proposition KD₂ it is not written out (the remark after Corollary KD₃).
+
+**The leading count.** Components of the two kinds that carry the count of order R² (§1.1)
+give points. The bad ones carry nothing.
+
+> **Corollary KD₁ (where the leading count sits, n = 4) [P].** Let n = 4, X a free complete
+> intersection, W schön and C generically reduced, with X × W rotund. Say that a component C′
+> of C *carries leading count* if
 > * C′ = Π_ℂ for a rational plane Π at which (E) holds, or
 > * C′ is not a real plane and has a contact ζ off its special rulings, with Re ζ ∈ relint σ for
 >   a maximal cone σ of Trop(W) and ζ on no ruling in span_ℂ σ.
 >
 > The components of items 2 and 5 of the residue carry no leading count. If some component
-> carries leading count, X × W has infinitely many exponential points, unless every such
-> component is a plane of item 1 with the double cancellation of Proposition KD₂.
+> carries leading count, X × W has infinitely many exponential points.
 
 *Proof.*
 * **Items 2 and 5.** These components are rational planes at which (E) fails (Corollary FP₁(a)).
-* **A component that carries leading count** is therefore not in items 2 or 5. It is not in
-  item 3, which is empty by Theorem HR, nor in item 4, since C is generically reduced. So by the
-  classification of `MISSING.md` §2.4 it gives exponential points, or it is a plane of item 1.
-* **A plane of item 1** is a rigid rational plane with (E). Theorem KD and Proposition KD₂ give
-  points there unless the double cancellation holds. ∎
+* **A component that carries leading count** is therefore not in items 2 or 5. Items 1 and 3
+  are empty (Corollary KD₄, Theorem HR), and it is not in item 4, since C is generically
+  reduced. So by the classification of `MISSING.md` §2.4 it gives exponential points. ∎
 
-By Corollary HR₁ the global question for n = 4 is the doubly cancelling planes of item 1, on
-cones made of rational real planes. The following positivity is not needed for it.
+Theorem N4 does not need the following positivity. It would find the points through the
+leading count, which is the form a global argument for n ≥ 5 could take.
 
 > **Question MP (positivity of the leading count) [C].** Let n = 4, let X × W be free and
 > rotund with W not invariant under a one-dimensional subtorus, and let C be generically
@@ -1109,27 +1151,27 @@ cones made of rational real planes. The following positivity is not needed for i
   a component gives points (Theorem HR, and the classification of `MISSING.md` §2.4), but not
   necessarily through a contact that carries leading count.
 * A positive answer is sufficient, not necessary. A component can be good without carrying
-  leading count: through ray contacts (Lemma W₈), whose contact set has measure 0. For n = 4
-  existence, Corollary HR₁ gives what a positive answer, with Corollary KD₁, would have given.
+  leading count: through ray contacts (Lemma W₈), whose contact set has measure 0.
 
-**Item 3 after this note.** Empty: a non-real component in no real hyperplane, along which C is
-generically reduced, gives points (Theorem HR with Theorem H, and Lemma CYL when W is invariant
-under a one-dimensional subtorus).
-* The proof uses the far field at one real point and the balancing of Trop(W), in the slices
-  parallel to the tangent plane and at the rays of that plane. The Hermitian form of
-  Proposition HF and the conditions of Lemma HT and Corollary H₆ were not needed in the end.
+**The residue after this note.** Items 1 and 3 of `MISSING.md` §2.4 are empty (Corollary KD₄,
+Theorem HR). Items 2 and 5 occur, and can carry no points (Lemma D2₀), but they cannot make up C
+(Lemma G4). Item 4 consists of the components along which C is not reduced.
+* The proof of Theorem HR uses the far field at one real point and the balancing of Trop(W),
+  in the slices parallel to the tangent plane and at the rays of that plane. The Hermitian form
+  of Proposition HF and the conditions of Lemma HT and Corollary H₆ were not needed in the end.
+* The proof of Proposition KD₂ uses the degree of χ and polydiscs adapted to the bad set of χ.
+  The double cancellation that the linear coordinates seemed to require does not matter.
 
 **Next steps.**
-1. Item 1 under double cancellation (Proposition KD₂), now the only configuration left for n = 4
-   under the hypotheses of Corollary HR₁. The fixed point then moves at log scale towards the
-   branch Γ of B, and a two-scale chart in the style of Proposition D2₀⁺, along Γ, should give
-   the points.
-2. Cones made only of rational real planes, with at least one doubly cancelling plane with (E)
-   and at most two planes of items 2 and 5 (Corollary FP₁): use the global structure of such a
-   cone (degree, Lemma G4's argument) to exclude it or to find a good plane.
-3. Outside the hypotheses of Corollary HR₁: W not schön, and C not generically reduced (item 4).
-4. Density of the points found by Theorem HR, and the analogue of Theorem HR for n ≥ 5, where
-   N has dimension n − 2 and the slices T_v are again balanced graphs in E.
+1. C not generically reduced (item 4). In the last example of §1.1 the leading count vanishes
+   while X × W has ≍ R^{5/3} points, so an argument there must see the lower-order counts.
+2. W not schön. Theorem H then uses the fan refined by the resolution rays of Lemma NS; check
+   which steps of Theorem HR and of the classification use schönness.
+3. X not free (with X × W free), and X not a complete intersection, where the charts need
+   another linearisation.
+4. Density for n = 4 in the frozen tangent case and at the points of Theorem HR. Then n ≥ 5:
+   the analogue of Theorem HR, where N has dimension n − 2 and the slices T_v are again
+   balanced graphs in E, and the analogue of Proposition KD₂ on rational (n − 2)-planes.
 
 ## 6. Numerical checks
 
@@ -1179,10 +1221,22 @@ w₂ = ±(ε₁/2πik₂)^{1/2}, w₄ = 1/(1 + w₂).
   point P, where Theorem BC₂(a) does not apply.
 * *Part 4,* Proposition KD₂. X = {(y₁ − a)(y₂ − b)² = ε₁, (y₃ − c)(y₄ + τy₂ − d) = ε₂}, with
   τ = 0.5 + 0.3i and the same W. The offset is frozen along [0 : 1] ∈ Λ, so Theorem KD does not
-  apply, and Proposition KD₂ does, with e = j′ = 2.
+  apply, and Proposition KD₂ does, with e = j′ = 2 and a line as branch.
   * For six sheets from (10, 7) to (10⁹, −2·10⁹) there are two points each, with
     w₂·2πik₂/ε₁^{1/2} → ±1 (error 3·10⁻¹⁰ at k₂ = 10⁹) and residuals at most 2·10⁻⁴³.
   * On the 272 sheets 300 ≤ k₂ ≤ 315, −40 ≤ k₄ ≤ 40 (step 5) there are exactly 544 points.
+* *Part 5,* Proposition KD₂ under a double cancellation, at 120 digits. X₅ and W₅ are those of
+  the example after Proposition KD₂, with κ = 0.9 + 0.2i: j = 1, j′ = jm = 2 and e = 4, so the
+  linear coordinates of §4 would need e < 3. Newton's method is started at the boundary sheet
+  (w₂, w₄) = (D(2πik), e^{t₂}) and at the two regular points of χ⁻¹(w*), the roots of
+  κw₄² − κw₄ − 1 with w₂ = −κ(w₄ − 1)².
+  * For six sheets from (10, 7) to (10⁸, −5·10⁷) there are three distinct points each, with
+    |Im Log w₂| < π and residuals at most 5·10⁻¹¹³.
+  * On the boundary sheet |w₂/D(2πik) − 1| → 0 (1.8·10⁻⁷ at (10⁸, −5·10⁷)), and
+    |w₂| = 2.4·10⁻³⁵ there, against |k|⁻³ log|k| = 1.3·10⁻²³. So the point lies at distance
+    ≍ |k|⁻⁴ from Γ, well inside the error of linear coordinates, as the adapted polydisc allows.
+  * On the 272 sheets 300 ≤ k₂ ≤ 315, 240 ≤ k₄ ≤ 320 (step 5) there are exactly 816 points,
+    three per sheet, as deg χ = 3 predicts.
 
 ### 6.3 `num/hq2_check.py` (output `num/hq2_check.out`)
 

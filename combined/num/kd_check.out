@@ -55,3 +55,21 @@ Part 4. Proposition KD2: a frozen tangent offset, outside Theorem KD.
   1e+09    -2e+09   +1         2.26e-10              2.0e-43   3.4e-52
   1e+09    -2e+09   -1        -2.74e-10              8.2e-44   8.1e-52
   worst residual 2.0e-43; box k2 = 300..315, k4 = -40..40 step 5: 272 sheets, 544 distinct points (prediction 544)
+
+Part 5. Proposition KD2 under a double cancellation: the adapted coordinates.
+  W5 = {w1 = e^a (1 + w2 + kap (w4 - 1)^2), w3 = e^c w4 (1 + w2)}, deg chi = 3. The fibre
+  over w* is two regular points and the boundary point P = (w2, w4) = (0, 1). The image of
+  {w2 = 0} gives the branch Gamma = {t1 = g(t2)}, g(t) = log(1 + kap (e^t - 1)^2), of order
+  m = 2. X5: y3 = c + e2/(y4 - d), y1 = a + kap (y3 - c)^2 + kap (y3 - c)^3 + e1/(y2 - b)^4.
+  The offset is frozen along nu = [0 : 1] (j = 1), j' = jm = 2, and the distance
+  D = t1 - g(t2) of the targets to Gamma has order e = 4 >= j' + 1. On the sheet at P,
+  w2 ~ D(2 pi i k): the targets lie at distance |k|^-4 from Gamma, below the error
+  |k|^-3 log|k| of linear coordinates.
+  k2        k4        |w2|        |w2/D(2 pi i k) - 1|   |k|^-3 log|k|   res X    res W   other two sheets: res
+  10        7            1.06e-7         0.659             0.00138    2.4e-122 1.3e-120   1.8e-119
+  100       80          1.11e-11         0.129             2.31e-6    1.5e-122 1.2e-119   2.7e-118
+  1000      -700        1.28e-15        0.0145             3.91e-9    1.3e-122 2.0e-118   2.5e-117
+  10000     30000       8.74e-20        0.0028            3.28e-13    1.9e-122 1.0e-116   1.4e-116
+  1e+06     1e+06        9.7e-28       3.59e-5            5.01e-18    2.1e-122 2.0e-115   1.7e-114
+  1e+08     -5e+07      2.44e-35       1.76e-7            1.33e-23    4.0e-122 8.6e-114   4.9e-113
+  worst residual 4.9e-113; box k2 = 300..315, k4 = 240..320 step 5: 272 sheets, 816 distinct points (prediction 3 per sheet: 816)

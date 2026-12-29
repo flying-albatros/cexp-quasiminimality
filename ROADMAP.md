@@ -19,7 +19,8 @@ and the status of each class of varieties. What is still missing is listed in
 * **Route A (existence and density).** Settled at paper level: products X × W with W a free
   curve (every n, existence and density); every free rotund V with dim π₂(V) = 1; the
   real-part regime for almost every linear position of X; codimension e = n − dim π₁(V) ≤ 2
-  outside explicit residues (milestones M1, M2); most of the test case n = 4, e = 2. Open:
+  outside explicit residues (milestones M1, M2); the test case n = 4, e = 2 for a generically
+  reduced cone (X a free complete intersection, W schön; [P, Gal]). Open:
   chart completeness in general (a global argument), e ≥ 3, the residues, some density cases,
   and independent verification.
 * **Route B (no escape).** WACP for two unknowns [P]; N ≥ 3 open.
@@ -211,7 +212,7 @@ O(1/K).
 | e = 0 (π₁ dominant) | [lit] | [lit] | [lit] |
 | X × W, W a free curve | [P] Theorem E at a puncture | [P] Theorem PC | [P] Theorem PCZ |
 | Non-products, curve fibres (e = 1) | [P] Theorem M1 outside (N0)–(N6) | [P] Theorem M1 outside (N0)–(N6) | [P] same |
-| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled up to cones made of rational planes (Corollary HR₁; `MISSING.md` §2.4) | [P] at non-degenerate charts |
+| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled [P, Gal] for X a free complete intersection, W schön and C generically reduced (Theorem N4; `MISSING.md` §2.4) | [P] at non-degenerate charts |
 | Non-products, surface fibres | [P] Theorem M2_V outside its residue | [P] Theorem M2_V outside its residue | [P] at non-degenerate charts; a.e. position (Corollary Mg_V) |
 | e ≥ 3 | [P] a.e. position (Theorems G, G_V) | [P, Gal] smooth real points with (E) | [P] a.e. position (Corollary Mg_V) |
 
@@ -248,17 +249,19 @@ O(1/K).
 * **M1 (e ≤ 1), done [P]:** Theorem M1 (`combined/ASSEMBLY_E1.md`), residue (N0)–(N6) there.
 * **M2 (e = 2), done [P]:** Theorems M2_P, M2_V (`combined/ASSEMBLY_E2.md`), residues §§3, 4.2
   there; density for a.e. linear position (Corollaries M2g, M2g_ℝ, Mg_V).
-* **Step 1, the global step for e = 2, first test n = 4 (in progress).** Show that a free rotund
-  X × W with n = 4 cannot be bad at every component of C, or write down one that is. The tools
+* **Step 1, the global step for e = 2, first test n = 4 (done for generically reduced C).** Show
+  that a free rotund X × W with n = 4 cannot be bad at every component of C. The tools
   are the circle-bundle argument (Lemma H, Theorem H and Corollaries H′, H₂–H₆, Lemmas RH, RL,
   LIN; `combined/PRODUCTS_SURFACE.md` §2i), the far field at a real point (Propositions HQ₂,
   HQ₄ and Theorem HR of `combined/GLOBAL_N4.md`: a non-real component in no real hyperplane is
   good; the note also assesses counting, Gallinaro's method and deformation as global routes,
   and has the Hermitian form of Proposition HF and Theorem HQ), Lemma FP, the degree of the
-  coincidence character on rigid planes (Theorem KD, Proposition KD₂) and the real-type rows
-  (Corollaries RT, RP, RP₂, RP₀, Lemma FC, Proposition BC₂ᵢ). By Corollary HR₁ what is left
-  (X free, W schön, C generically reduced) is cones made of rational real planes with a doubly
-  cancelling plane of item 1 among them: `MISSING.md` §2.4.
+  coincidence character on rigid planes (Theorem KD, Proposition KD₂, Corollary KD₄) and the
+  real-type rows (Corollaries RT, RP, RP₂, RP₀, Lemma FC, Proposition BC₂ᵢ). They give Theorem
+  N4 of `combined/GLOBAL_N4.md` [P, Gal]: for X a free complete intersection, W schön and C
+  generically reduced, X × W has infinitely many exponential points. Left for n = 4: C not
+  generically reduced, W not schön, X not free or not a complete intersection
+  (`MISSING.md` §2.4).
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.
@@ -275,7 +278,8 @@ to be degenerate at every direction and contact at infinity: not a product with 
 Theorem M1; for e = 2 with every component of C_X bad in the sense of Theorems M2_P or M2_V. One
 bad component is not enough, since some bad components are empty while V has many points
 elsewhere (Lemma D2₀, Example HD). For n = 4 the possible bad components are listed in
-`MISSING.md` §2.4.
+`MISSING.md` §2.4; for a generically reduced cone they cannot make up C (Theorem N4 of
+`combined/GLOBAL_N4.md`).
 
 ## 8. Route B: no escape (WACP)
 
