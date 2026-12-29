@@ -397,9 +397,9 @@ a maximal cone of −Trop(W), unless the row space of L(ξ₀) contains enough r
 > * If R = 0, the hypothesis always holds.
 > * If R = ℝr, it is the **sign condition (r·v₁)(r·v₂) < 0**.
 > * If dim R = 2 (the real type below), it never holds. If moreover C is real near ξ₀ (type (T1)
->   below), Re ω ≡ 0 near ξ₀ to all orders. *Correction:* the first version claimed this from
->   dim R = 2 alone. At an isolated real point of a non-real component whose tangent plane is
->   real, the second order can decide (Lemma E₂τ below). At a cone with L(ξ₀)V_σ
+>   below), Re ω ≡ 0 near ξ₀ to all orders. This needs C real near ξ₀, not only dim R = 2: at an
+>   isolated real point of a non-real component whose tangent plane is real, the second order
+>   can decide (Lemma E₂τ below). At a cone with L(ξ₀)V_σ
 >   singular, which the notation excludes, Lemma E₂χ (§2g) finds contacts in the real-part
 >   regime near 2πiξ₀, for n = 4, even when C is real near ξ₀.
 >
@@ -845,7 +845,7 @@ they differ decides, in the same way.
 
 **What this leaves of the imaginary regime.**
 * Theorem E₂ needs only a smooth real point whose row space is not real. So the charts of §§3–4b
-  are needed only in two situations:
+  are needed only in three situations:
   * **(T1) Real type.** The component of C through ξ₀ is defined over ℝ, and its real points have
     full dimension n − 2.
   * **(T2) A rank-one real part with every sign change through r^⊥.** R = ℝr, but every maximal
@@ -853,7 +853,7 @@ they differ decides, in the same way.
     ray of Lemma B and its neighbours (all in q^⊥, Lemma C) carry every sign change.
     For n = 4, Lemma E₂ρ gives E_m charts in (T2) too, unless (q-deg), and Lemma
     E₂π (§2b) shrinks (q-deg) to (P).
-  * *Correction:* the list also needs **(T3) a real tangent plane at an isolated real point.**
+  * **(T3) A real tangent plane at an isolated real point.**
     dim R(ξ₀) = 2, but the component is not real near ξ₀. Corollary GG applies there [Gal], and
     for n = 4 Lemma E₂τ gives E_m charts unless ν_I degenerates. By Lemma E₂τ⁺,
     unless ν_k lies on π_T of a ray or every cone meets T_ℝ; and by Lemma E₂π, in the first
@@ -873,8 +873,8 @@ they differ decides, in the same way.
     against the Gauss image of Σ. So the corner chart can fail at every ξ only if that Gauss
     image lies in the closed "bad" cones {r : (r·v_ρ)(r·v_{ρ_j}) ≥ 0 for all corners j} of every
     coincidence curve D. That forces D·D < 0 for each D (Corollary BC), and it always happens
-    when Σ is a plane. *Superseded:* Theorem GC (§4a) shows the bad set is contained in
-    N_q ∪ ⋃v_{D_i}^⊥, so under (E) a good corner, or case (α), exists at every ξ.
+    when Σ is a plane. But by Theorem GC (§4a) the bad set is contained in N_q ∪ ⋃v_{D_i}^⊥, so
+    under (E) a good corner, or case (α), exists at every ξ.
   * *s = 2:* Theorem BC₂.
 * **Higher-dimensional W.** Lemma E₂ and its proof hold verbatim for dim W = m, with σ an
   m-dimensional cone and Gordan's alternative in ℝ^m. The condition is that no non-zero real
