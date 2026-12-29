@@ -1,142 +1,74 @@
 E1: m=1, k=2, d=2, psi = 1.3 u^2 + 0.9i u^3
-  v=(+0.6,+1) R-arc -0.260 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc -0.260 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc -0.260 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc -0.260 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +1.311 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +1.311 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +1.311 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +1.311 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +2.882 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +2.882 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +2.882 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +2.882 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +4.453 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +4.453 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +4.453 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +4.453 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) X-arc -0.519 r=(+1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) X-arc -0.519 r=(-1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) X-arc +2.622 r=(+1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) X-arc +2.622 r=(-1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc -0.260 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc -0.260 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc -0.260 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc -0.260 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +1.311 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +1.311 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +1.311 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +1.311 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +2.882 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +2.882 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +2.882 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +2.882 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +4.453 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +4.453 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +4.453 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +4.453 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) X-arc -0.519 r=(+1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) X-arc -0.519 r=(-1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) X-arc +2.622 r=(+1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) X-arc +2.622 r=(-1.0,+0) predicted -1, signs -1 -1 -1 -1
-  40 runs as predicted (from rho = 1e-2 on), 0 not; contact residuals <= 3e-68
+  R-arc -0.260 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc -0.260 r=(-1.0,+1): kappa predicted -1; found --------------------
+  R-arc -0.260 r=(+3.0,-1): kappa predicted -1; found --------------------
+  R-arc -0.260 r=(-0.5,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +1.311 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +1.311 r=(-1.0,+1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +1.311 r=(+3.0,-1): kappa predicted -1; found --------------------
+  R-arc +1.311 r=(-0.5,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +2.882 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +2.882 r=(-1.0,+1): kappa predicted -1; found --------------------
+  R-arc +2.882 r=(+3.0,-1): kappa predicted -1; found --------------------
+  R-arc +2.882 r=(-0.5,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +4.453 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +4.453 r=(-1.0,+1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +4.453 r=(+3.0,-1): kappa predicted -1; found --------------------
+  R-arc +4.453 r=(-0.5,-1): kappa predicted +1; found ++++++++++++++++++++
+  X-arc -0.519 r=(+1.0,+0): kappa predicted -1; found --------------------
+  X-arc -0.519 r=(-1.0,+0): kappa predicted +1; found ++++++++++++++++++++
+  X-arc +2.622 r=(+1.0,+0): kappa predicted -1; found --------------------
+  X-arc +2.622 r=(-1.0,+0): kappa predicted +1; found ++++++++++++++++++++
+  20 (arc, edge) pairs as predicted, 0 not; 192 contacts solved, residuals <= 5e-65
 E2: m=2, k=3, d=1, psi = 0.8 u - 1.1i u^2
-  v=(+0.6,+1) R-arc +0.355 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +0.355 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +0.355 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +0.355 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +1.402 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +1.402 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +1.402 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +1.402 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +2.449 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +2.449 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +2.449 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +2.449 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +3.496 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +3.496 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +3.496 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +3.496 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +4.543 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +4.543 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +4.543 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +4.543 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +5.591 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +5.591 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +5.591 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +5.591 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) X-arc +1.064 r=(+1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) X-arc +1.064 r=(-1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) X-arc +4.205 r=(+1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) X-arc +4.205 r=(-1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +0.355 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +0.355 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +0.355 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +0.355 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +1.402 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +1.402 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +1.402 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +1.402 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +2.449 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +2.449 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +2.449 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +2.449 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +3.496 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +3.496 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +3.496 r=(+3.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +3.496 r=(-0.5,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +4.543 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +4.543 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +4.543 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +4.543 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +5.591 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +5.591 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +5.591 r=(+3.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +5.591 r=(-0.5,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) X-arc +1.064 r=(+1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) X-arc +1.064 r=(-1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) X-arc +4.205 r=(+1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) X-arc +4.205 r=(-1.0,+0) predicted -1, signs -1 -1 -1 -1
-  56 runs as predicted (from rho = 1e-2 on), 0 not; contact residuals <= 1e-72
-E3: m=1, gamma1 = i tau^2, gamma2 = gamma1^4 (the example after HQ4)
-  v=(+0.6,+1) R-arc -0.785 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc -0.785 r=(+1.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc -0.785 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc -0.785 r=(-1.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +0.785 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +0.785 r=(+1.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +0.785 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +0.785 r=(-1.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +2.356 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +2.356 r=(+1.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +2.356 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +2.356 r=(-1.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +3.927 r=(+1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +3.927 r=(+1.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) R-arc +3.927 r=(-1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) R-arc +3.927 r=(-1.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) X-arc -1.571 r=(+1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) X-arc -1.571 r=(-1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.6,+1) X-arc +1.571 r=(+1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.6,+1) X-arc +1.571 r=(-1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc -0.785 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc -0.785 r=(+1.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc -0.785 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc -0.785 r=(-1.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +0.785 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +0.785 r=(+1.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +0.785 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +0.785 r=(-1.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +2.356 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +2.356 r=(+1.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +2.356 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +2.356 r=(-1.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +3.927 r=(+1.0,+1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +3.927 r=(+1.0,-1) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) R-arc +3.927 r=(-1.0,+1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) R-arc +3.927 r=(-1.0,-1) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) X-arc -1.571 r=(+1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) X-arc -1.571 r=(-1.0,+0) predicted +1, signs +1 +1 +1 +1
-  v=(+0.3,-1) X-arc +1.571 r=(+1.0,+0) predicted -1, signs -1 -1 -1 -1
-  v=(+0.3,-1) X-arc +1.571 r=(-1.0,+0) predicted +1, signs +1 +1 +1 +1
-  40 runs as predicted (from rho = 1e-2 on), 0 not; contact residuals <= 4e-53
+  R-arc +0.355 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +0.355 r=(-1.0,+1): kappa predicted -1; found --------------------
+  R-arc +0.355 r=(+3.0,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +0.355 r=(-0.5,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +1.402 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +1.402 r=(-1.0,+1): kappa predicted -1; found --------------------
+  R-arc +1.402 r=(+3.0,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +1.402 r=(-0.5,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +2.449 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +2.449 r=(-1.0,+1): kappa predicted -1; found --------------------
+  R-arc +2.449 r=(+3.0,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +2.449 r=(-0.5,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +3.496 r=(+1.0,+1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +3.496 r=(-1.0,+1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +3.496 r=(+3.0,-1): kappa predicted -1; found --------------------
+  R-arc +3.496 r=(-0.5,-1): kappa predicted -1; found --------------------
+  R-arc +4.543 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +4.543 r=(-1.0,+1): kappa predicted -1; found --------------------
+  R-arc +4.543 r=(+3.0,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +4.543 r=(-0.5,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +5.591 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +5.591 r=(-1.0,+1): kappa predicted -1; found --------------------
+  R-arc +5.591 r=(+3.0,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +5.591 r=(-0.5,-1): kappa predicted +1; found ++++++++++++++++++++
+  X-arc +1.064 r=(+1.0,+0): kappa predicted -1; found --------------------
+  X-arc +1.064 r=(-1.0,+0): kappa predicted +1; found ++++++++++++++++++++
+  X-arc +4.205 r=(+1.0,+0): kappa predicted -1; found --------------------
+  X-arc +4.205 r=(-1.0,+0): kappa predicted +1; found ++++++++++++++++++++
+  28 (arc, edge) pairs as predicted, 0 not; 280 contacts solved, residuals <= 1e-70
+E3: m=1, gamma1 = i tau^2, gamma2 = gamma1^4
+  R-arc -0.785 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc -0.785 r=(+1.0,-1): kappa predicted -1; found --------------------
+  R-arc -0.785 r=(-1.0,+1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc -0.785 r=(-1.0,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +0.785 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +0.785 r=(+1.0,-1): kappa predicted -1; found --------------------
+  R-arc +0.785 r=(-1.0,+1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +0.785 r=(-1.0,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +2.356 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +2.356 r=(+1.0,-1): kappa predicted -1; found --------------------
+  R-arc +2.356 r=(-1.0,+1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +2.356 r=(-1.0,-1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +3.927 r=(+1.0,+1): kappa predicted -1; found --------------------
+  R-arc +3.927 r=(+1.0,-1): kappa predicted -1; found --------------------
+  R-arc +3.927 r=(-1.0,+1): kappa predicted +1; found ++++++++++++++++++++
+  R-arc +3.927 r=(-1.0,-1): kappa predicted +1; found ++++++++++++++++++++
+  X-arc -1.571 r=(+1.0,+0): kappa predicted +1; found ++++++++++++++++++++
+  X-arc -1.571 r=(-1.0,+0): kappa predicted -1; found --------------------
+  X-arc +1.571 r=(+1.0,+0): kappa predicted +1; found ++++++++++++++++++++
+  X-arc +1.571 r=(-1.0,+0): kappa predicted -1; found --------------------
+  20 (arc, edge) pairs as predicted, 0 not; 200 contacts solved, residuals <= 4e-46

@@ -211,7 +211,7 @@ O(1/K).
 | e = 0 (π₁ dominant) | [lit] | [lit] | [lit] |
 | X × W, W a free curve | [P] Theorem E at a puncture | [P] Theorem PC | [P] Theorem PCZ |
 | Non-products, curve fibres (e = 1) | [P] Theorem M1 outside (N0)–(N6) | [P] Theorem M1 outside (N0)–(N6) | [P] same |
-| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 mostly settled (`MISSING.md` §2.4) | [P] at non-degenerate charts |
+| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled up to cones made of rational planes (Corollary HR₁; `MISSING.md` §2.4) | [P] at non-degenerate charts |
 | Non-products, surface fibres | [P] Theorem M2_V outside its residue | [P] Theorem M2_V outside its residue | [P] at non-degenerate charts; a.e. position (Corollary Mg_V) |
 | e ≥ 3 | [P] a.e. position (Theorems G, G_V) | [P, Gal] smooth real points with (E) | [P] a.e. position (Corollary Mg_V) |
 
@@ -251,13 +251,14 @@ O(1/K).
 * **Step 1, the global step for e = 2, first test n = 4 (in progress).** Show that a free rotund
   X × W with n = 4 cannot be bad at every component of C, or write down one that is. The tools
   are the circle-bundle argument (Lemma H, Theorem H and Corollaries H′, H₂–H₆, Lemmas RH, RL,
-  LIN; `combined/PRODUCTS_SURFACE.md` §2i), its global form (Proposition HF, Theorem HQ, with
-  the far field of Propositions HQ₂, HQ₄ and Corollary HQ₃, Lemma FP; `combined/GLOBAL_N4.md`,
-  which also assesses counting, Gallinaro's method and deformation as global routes), the
-  degree of the coincidence character on rigid planes (Theorem KD, Proposition KD₂ and
-  Corollary KD₁ there, which reduce the step to Question MP plus doubly cancelling planes) and
-  the real-type rows (Corollaries RT, RP, RP₂, RP₀, Lemma FC, Proposition BC₂ᵢ). What is left
-  is `MISSING.md` §2.4.
+  LIN; `combined/PRODUCTS_SURFACE.md` §2i), the far field at a real point (Propositions HQ₂,
+  HQ₄ and Theorem HR of `combined/GLOBAL_N4.md`: a non-real component in no real hyperplane is
+  good; the note also assesses counting, Gallinaro's method and deformation as global routes,
+  and has the Hermitian form of Proposition HF and Theorem HQ), Lemma FP, the degree of the
+  coincidence character on rigid planes (Theorem KD, Proposition KD₂) and the real-type rows
+  (Corollaries RT, RP, RP₂, RP₀, Lemma FC, Proposition BC₂ᵢ). By Corollary HR₁ what is left
+  (X free, W schön, C generically reduced) is cones made of rational real planes with a doubly
+  cancelling plane of item 1 among them: `MISSING.md` §2.4.
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.

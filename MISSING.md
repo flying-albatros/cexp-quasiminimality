@@ -29,7 +29,8 @@ Write e := n − dim π₁(V), where π₁ is the projection to ℂⁿ. Known be
 n ≤ 2, e = 0, dim π₁(V) = 1 (with conditions), and V = linear space × variety. New here, at paper
 level [P]: products X × W with W a curve (existence and density, every n), every V with
 dim π₂(V) = 1, the "real-part regime" for almost every linear position of X, e = 1 and e = 2
-outside explicit residues, and most of the test case n = 4, e = 2.
+outside explicit residues, and the test case n = 4, e = 2 up to cones made of rational planes
+(`MISSING.md` §2.4).
 
 ## 1. The main gaps, in order of importance
 
@@ -38,24 +39,26 @@ outside explicit residues, and most of the test case n = 4, e = 2.
    proved class by class, never in general. It cannot be proved one component of the cone at
    infinity at a time: some degenerate components carry no exponential points at all while V
    has many elsewhere (Lemma D2₀, Example HD in `combined/PRODUCTS_SURFACE.md`). A global
-   argument is needed that finds *some* good component. For n = 4 it is reduced to the
-   configurations of §2.4.
+   argument is needed that finds *some* good component. For n = 4 (X free, W schön, C
+   generically reduced) it is reduced to cones made of rational real planes, among them a
+   plane of item 1 of §2.4 with the double cancellation (Corollary HR₁ of
+   `combined/GLOBAL_N4.md`).
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
-       components of items 2, 3 and 5 of §2.4 carry none of it, and the rational planes with (E)
+       components of items 2 and 5 of §2.4 carry none of it, and the rational planes with (E)
        carry deg χ points per lattice point.
      * Its positivity, the analogue of Gallinaro's Lemma 7.9, is open for generically reduced C
-       (Question MP, `combined/GLOBAL_N4.md` §5). It fails without reducedness, while points
-       still exist. It is sufficient but not necessary: components good through ray contacts
-       carry none of it.
-   * The whole-cone topology gives Theorem HQ there, and with the far field of Propositions HQ₂
-     and HQ₄ it excludes generic real points on bad components, and real points with a rational
-     tangent plane at which (S) holds (Corollary HQ₃).
+       (Question MP, `combined/GLOBAL_N4.md` §5), and no longer needed for n = 4. It fails
+       without reducedness, while points still exist.
+   * The far field at a real point, with the balancing of Trop(W) in the slices parallel to its
+     tangent plane and at the rays of that plane, shows that a non-real component in no real
+     hyperplane with a real point gives points (Propositions HQ₂, HQ₄, Theorem HR). With
+     Theorem H this empties item 3 of §2.4.
    * The degree of the coincidence character gives Theorem KD (`combined/GLOBAL_N4.md` §4). On a
      rational plane with (E) it finds the points without deciding which point of the fibre they
-     tend to. With Proposition KD₂, Corollary KD₁ then reduces n = 4 (C generically reduced) to
-     Question MP plus the doubly cancelling planes of item 1.
+     tend to. With Proposition KD₂ only the doubly cancelling planes of item 1 are left, and
+     with Theorem HR and Lemma G4 this is Corollary HR₁.
 2. **Codimension e ≥ 3 (milestone M3).** Only almost every linear position of X is done
    (Theorems G, G_V; Corollary Mg_V), plus smooth real points with condition (E) [P, Gal]. Omitted
    coincidence values in codimension e ≥ 3 have no chart. A complexity measure that decreases
@@ -118,57 +121,25 @@ exponential points unless it is one of the following (details: `combined/ASSEMBL
    the two-scale core of Proposition D2₀⁺ with B = 0 at a multiple zero, or with the fibre a union
    of torus cosets in the zero direction. (With no zero at the first non-vanishing order the
    component is empty, which is allowed but not enough on its own.)
-3. **A non-real component in no real hyperplane at which (S) fails**, all of whose tangent
-   planes at real points are real and met by the span of every maximal cone of Trop(W)
-   (Corollary H₂, Lemma LIN), and with:
-   * every real point smooth on C either of type s = 2 (its tangent plane rational, W fibred by
-     curves in the cosets of its torus) or on a degenerate line of Lemma NC(b) (Corollaries GG₀
-     [Gal] and RP₀); without Gallinaro's theorem, also s = 0;
-   * some point where (S) fails that is a cusp, or has Re g₂(p) = 0, or has first non-real order
-     k = 2 with an edge of Trop(W) on the half circle Σ⁻, or k ≥ 4 with a vanishing third- or
-     fourth-order coefficient (Corollaries H₅, H₅⁺);
-   * the boundary loops of Lemma H at the points where (S) fails summing to δ₁ times an
-     integral class of S³ ∖ Γ, δ₁ = deg ℙ(C′) (Corollary H₆).
-   * Real points that are singular on C (cusps, crossings with other components) are only
-     partly covered (Lemmas E₂′, TC, E₂β).
-   * **Globally** (`combined/GLOBAL_N4.md` §2, Corollary HQ₃): at every real point, every branch
-     (of multiplicity m) has its first non-zero normal Puiseux term a complex multiple cn of a
-     real vector n of the normal plane, and its terms of orders m + 1, …, 2m + 1 on one line of
-     the normal plane. At leading order, the normal coordinate transverse to n is a real
-     multiple of a power of the one along n. A branch without these properties gives points,
-     through the balanced slices of Trop(W) parallel to its tangent plane (Proposition HQ₂). A
-     branch with generic terms would put C′ in a non-real hyperplane, whose normal terms are not
-     of this form (Theorem HQ(e)). So the hyperplane configuration of Theorem HQ does not occur.
-     Proposition HQ₂(b) is an all-orders criterion: the sign of one function along the arcs
-     where the tilt of the ruling planes points at the slice. For a real first normal direction
-     that sign is the sign of Im ψ, ψ the ratio of the two normal coordinates, and along each
-     arc its leading term is linear in the edge direction (Proposition HQ₄). So where the first
-     normal coordinate is real, the second is real to m further orders. If the tangent plane E
-     is rational, ±ξ ∈ Trop(W): (S) fails at every real point with a rational tangent plane
-     (Corollary HQ₃(e)), and sign conditions on the slices hold (HQ₄(d)). An example after
-     HQ₄ satisfies all of them, so the far field at one real point stops there. What is left:
-     several real points together, irrational E, arcs tangent to the rays where τ^m is real,
-     and slices along the first normal direction (next steps in `combined/GLOBAL_N4.md` §5).
-
-     In particular every point of Corollary H₅⁺(c) is generic, so a component with one has the
-     second kind. By Corollary FP₁, the rational planes E (s = 2) and the rational planes of
-     items 2 and 5 are at most two in all, unless W is invariant under a one-dimensional torus;
-     two force W to be a product of curves up to isogeny.
+3. *Empty.* A non-real component in no real hyperplane gives points: by Theorem H if it has no
+   real point, by Theorem HR of `combined/GLOBAL_N4.md` if it has one (the far field at a real
+   point, with the balancing of Trop(W) in the slices parallel to the tangent plane and at the
+   rays of that plane), and by Lemma CYL if W is invariant under a one-dimensional subtorus.
 4. **Non-reduced components (M):** no simple initial root at any weight; the blind case of
    Corollary KS₂ at a multiple root of g; non-real reduced normals; sign failures at every
    corner.
 5. **The rest of D2:** non-affine first-order data without a root, vertical boundary curves,
    hyperplane fibres in case B.
 
-What would finish n = 4: show that no free rotund X × W can have *all* components of C of these
-kinds, or exhibit one that does (a first candidate shape for a counterexample). Lemma G4 shows
-that the D2 planes alone cannot fill C. For item 3, what is left is the components without a
-generic real point, whose real branches all have a real first normal direction, and at which
-(S) fails at every real point with a rational tangent plane (Corollary HQ₃,
-`combined/GLOBAL_N4.md` §5, with next steps). Item 1 is left only with the double cancellation
-of Proposition KD₂. By Corollary KD₁, a positive answer to Question MP (`combined/GLOBAL_N4.md`
-§5) would leave only cones on which every component carrying the leading count is such a
-plane.
+What would finish n = 4. By Corollary HR₁ of `combined/GLOBAL_N4.md`, if X × W (X free, W
+schön, C generically reduced) has only finitely many exponential points, then every component
+of C is a rational real plane: of items 2 or 5, where (E) fails, or of item 1, with the double
+cancellation; and at least one is of item 1 (Lemma G4). So n = 4 is finished, under these
+hypotheses, by item 1 under the double cancellation, or by showing that no free rotund X × W
+has such a cone. By Corollary FP₁ the planes of items 2 and 5 are at most two, unless W is
+invariant under a one-dimensional torus (then Lemma CYL gives the points), and two force W to
+be a product of curves up to isogeny. Outside these hypotheses: W not schön, and C not
+generically reduced (item 4).
 
 ## 3. Density: what is left
 
@@ -206,7 +177,8 @@ Every [P] result. In order of how much rests on it:
 3. The density theorems Z_m, ZI, ZR.
 4. Theorems PC and PCZ; Theorem PS and the surface charts; the K-adic charts of
    `combined/CURVE_FIBRES.md`; the n = 4 global argument (Lemma H, Theorem H and its corollaries,
-   `combined/PRODUCTS_SURFACE.md` §2i).
+   `combined/PRODUCTS_SURFACE.md` §2i; Theorem HR with Propositions HQ₂ and HQ₄, which empty
+   item 3 of §2.4, `combined/GLOBAL_N4.md` §2).
 5. On route B, `proof_side/LEMMA_G.md` §4 (a specialist's check).
 
 Also to confirm with an expert: that the classes "hypersurface × free curve" for n ≥ 3 are new

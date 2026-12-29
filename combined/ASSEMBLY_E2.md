@@ -499,18 +499,16 @@ otherwise it is of type (M), item 6.
   sign on a bad C′ (Proposition HF).
   * One branch at a real point, with a real tangent plane T and generic Puiseux terms, then puts
     C′ in a non-real hyperplane H with H ∩ ℝ⁴ = Re T (Lemma HT, Corollary HF₁, Theorem HQ).
-  * Then the first normal Puiseux term of that branch is not a multiple of a real vector. Seen
-    from Re T, the planes of the nearby rulings then meet a balanced slice of Trop(W) parallel
-    to Re T in a contact, and Theorem E_m applies (Proposition HQ₂). So a bad C′ has no such
-    branch: at every real point every branch is degenerate in the sense of Lemma HT, has a real
-    first normal direction, and at leading order its second normal coordinate is a real power
-    of the first (Corollary HQ₃).
-  * For a real first normal direction the far-field criterion is linear in the edge direction
-    along each arc (Proposition HQ₄). With Re T rational it forces ±ξ ∈ Trop(W): (S) fails at
-    every real point with a rational tangent plane (Corollary HQ₃(e)).
-  * At most two rational planes occur as such Re T or as the D2 planes of items 2 and 5, over
-    all components, unless W is invariant under a one-dimensional torus (Lemma FP,
-    Corollary FP₁).
+  * The far field at a real point decides without the Hermitian form. Seen from E := Re T, the
+    planes of the nearby rulings meet a balanced slice of Trop(W) parallel to E in a contact,
+    and Theorem E_m applies, unless the first normal Puiseux term is a multiple of a real
+    vector n (Proposition HQ₂). If it is, the sign of the criterion depends on the slice only
+    through its side of ℝn (Proposition HQ₄), and balancing at the rays of E gives slices with
+    an edge in the same direction on both sides. So a non-real C′ in no real hyperplane with a
+    real point is good (Theorem HR), and with Theorem H every non-real C′ in no real hyperplane
+    is good.
+  * At most two rational planes occur as the D2 planes of items 2 and 5, over all components,
+    unless W is invariant under a one-dimensional torus (Lemma FP, Corollary FP₁).
 * **Rigid rational planes** (`GLOBAL_N4.md` §4). On a rational real plane with (E) and a
   constant coincidence value w*, Theorem KD gives deg χ exponential points on every lattice
   sheet, with no condition at the points of χ̄⁻¹(w*). It fails only in the frozen tangent case:
@@ -519,30 +517,23 @@ otherwise it is of type (M), item 6.
   gives the points there too, unless the next-order offset also cancels the curvature of a
   branch of B.
 * **What a bad component still satisfies.** Steps 1–3 of Theorem H apply to every bad component
-  outside a real hyperplane, and step 4 to the fibres it contains. So, for C′ not real, the
-  boundary loops at the components of Ẑ_ℝ that fail (S) carry all of the linking of Lemma H:
-  ±δ₁ deg_P = Σ (their terms), for every plane P_{z₀} off the contacts. For C′ real and dividing,
-  the same holds on each half, with δ₁ replaced by the winding number of that half.
+  outside a real hyperplane, and step 4 to the fibres it contains. Such a component is real, by
+  Theorem HR. If it is dividing, the boundary loops at the components of Ẑ_ℝ that fail (S) carry
+  all of the linking of Lemma H on each half: ±w deg_P = Σ (their terms), w the winding number
+  of that half, for every plane P_{z₀} off the contacts.
 
-So for n = 4 a generically reduced component is bad only through closed conditions:
-* a rational real plane (D2, item 7, s = 2) with a constant coincidence value (the end of X over
-  it asymptotic to an affine plane), with the double cancellation of Proposition KD₂, no isolated
-  point of χ⁻¹(w*) in W (Corollary GG) and a constant leading direction along every coincidence
-  curve (Proposition BC₂ᵢ, Theorem BC₂(b)); or a rational real plane without (E);
-* or, off real hyperplanes, a non-real component with real points ξ having ±ξ ∈ Trop(W), all of
-  whose branches at real points have real tangent planes met by the span of every maximal cone
-  (by Corollary HQ₃ of `GLOBAL_N4.md`: with no branch at a real point with generic Puiseux
-  terms, every first normal Puiseux term a complex multiple of a real vector, and ±ξ ∈ Trop(W)
-  at every real point ξ with a rational tangent plane),
-  with a degenerate point where (S) fails (Corollary H₅; by Corollary H₅⁺ a cusp, h = 0, k = 2
-  with an edge on the half circle Σ⁻, or k ≥ 4 with a vanishing coefficient). With Gallinaro,
-  s ≥ 1 at every real point smooth on C (Corollary GG₀: Corollary GG under (E), Lemmas EF and
-  CYL otherwise). By Corollary RP₀ (no Gallinaro), s = 1 there only on the degenerate lines of
-  Lemma NC(b) (ξ₀ on a ray of Trop(W) up to sign, or in the span of a cone); otherwise s = 2,
-  with Re T rational, W fibred by curves in T_{Re T}-cosets and (E) failing at ξ₀.
+So for n = 4 a generically reduced component is bad only if it is a rational real plane: a
+plane (D2, item 7, s = 2) with a constant coincidence value (the end of X over it asymptotic to
+an affine plane), with the double cancellation of Proposition KD₂, no isolated point of
+χ⁻¹(w*) in W (Corollary GG) and a constant leading direction along every coincidence curve
+(Proposition BC₂ᵢ, Theorem BC₂(b)); or a rational real plane without (E). Non-real components
+off real hyperplanes are good (Theorem HR of `GLOBAL_N4.md`, with Theorem H). With Lemma G4, if
+X × W has only finitely many exponential points, C is made of such planes and at least one of
+them has (E) (Corollary HR₁ of `GLOBAL_N4.md`).
 
 Gallinaro's theorem is used only in Corollary RT, at real components with a real arc in no
-rational hyperplane, and in Corollary GG₀, at the real points of non-real components.
+rational hyperplane, and in Corollary GG₀, at the real points of non-real components. Theorem
+HR of `GLOBAL_N4.md` treats non-real components without it.
 
 > **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X free, W free, and C
 > generically reduced. Then the components of C are not all D2 components with r = 2. So if (E)
