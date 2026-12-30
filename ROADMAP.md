@@ -20,7 +20,7 @@ and the status of each class of varieties. What is still missing is listed in
   curve (every n, existence and density); every free rotund V with dim π₂(V) = 1; the
   real-part regime for almost every linear position of X; codimension e = n − dim π₁(V) ≤ 2
   outside explicit residues (milestones M1, M2); the test case n = 4, e = 2 for a generically
-  reduced cone (X a free complete intersection, W schön; [P, Gal]). Open:
+  reduced cone (X and W free; [P, Gal]). Open:
   chart completeness in general (a global argument), e ≥ 3, the residues, some density cases,
   and independent verification.
 * **Route B (no escape).** WACP for two unknowns [P]; N ≥ 3 open.
@@ -212,7 +212,7 @@ O(1/K).
 | e = 0 (π₁ dominant) | [lit] | [lit] | [lit] |
 | X × W, W a free curve | [P] Theorem E at a puncture | [P] Theorem PC | [P] Theorem PCZ |
 | Non-products, curve fibres (e = 1) | [P] Theorem M1 outside (N0)–(N6) | [P] Theorem M1 outside (N0)–(N6) | [P] same |
-| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled [P, Gal] for X a free complete intersection, W schön and C generically reduced (Theorem N4; `MISSING.md` §2.4) | [P] at non-degenerate charts |
+| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled [P, Gal] for X and W free and C generically reduced (Theorem N4, with the linkage of `combined/NONCI_N4.md` when X is not a complete intersection and the snc charts of `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md` when W is not schön; `MISSING.md` §2.4) | [P] at non-degenerate charts |
 | Non-products, surface fibres | [P] Theorem M2_V outside its residue | [P] Theorem M2_V outside its residue | [P] at non-degenerate charts; a.e. position (Corollary Mg_V) |
 | e ≥ 3 | [P] a.e. position (Theorems G, G_V) | [P, Gal] smooth real points with (E) | [P] a.e. position (Corollary Mg_V) |
 
@@ -258,9 +258,11 @@ O(1/K).
   and has the Hermitian form of Proposition HF and Theorem HQ), Lemma FP, the degree of the
   coincidence character on rigid planes (Theorem KD, Proposition KD₂, Corollary KD₄) and the
   real-type rows (Corollaries RT, RP, RP₂, RP₀, Lemma FC, Proposition BC₂ᵢ). They give Theorem
-  N4 of `combined/GLOBAL_N4.md` [P, Gal]: for X a free complete intersection, W schön and C
-  generically reduced, X × W has infinitely many exponential points. Left for n = 4: C not
-  generically reduced, W not schön, X not a complete intersection (`MISSING.md` §2.4).
+  N4 of `combined/GLOBAL_N4.md` [P, Gal]: for X and W free and C generically reduced, X × W has
+  infinitely many exponential points (for X not a complete intersection through the generic
+  linkage of `combined/NONCI_N4.md`, for W not schön through the snc charts of
+  `combined/NONSCHON_N4.md` and `combined/SNC_REAL.md`). Left for n = 4: C not generically
+  reduced (`MISSING.md` §2.4).
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.

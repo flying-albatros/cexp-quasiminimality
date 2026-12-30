@@ -2859,8 +2859,9 @@ theorem. For a contact of corank one its conditions can be read off the contact.
 > with Y = 0). Then X × W has infinitely many exponential points, at the wall contacts ±ζ(s) of
 > Lemma W₈ for suitable small s, unless C′ lies in the real hyperplane H_ρ ⊗ ℂ and either every
 > neighbour of ρ lies in H_ρ, or H_ρ = q^⊥ is rational, c′ is constant on C′ and e^{−c′} is
-> omitted by s^q on Γ_ρ. (In the last case Theorem LS_W gives the points under
-> (ν_W).)
+> omitted by s^q on Γ_ρ. (In the last case Theorem LS_W gives the points under (ν_W). For free
+> X the last case does not occur: Theorem LS_W⁺ applies at a contact of the arc off the finitely
+> many rulings of C′ in the spans of the cones at ρ, Proposition WL(d) of `NONSCHON_N4.md`.)
 
 *Proof.*
 1. **Contacts.** Replacing ζ(s) by −ζ(s) if a_ϵ < 0, the ζ(s) are contacts on ρ. They are not
@@ -3022,9 +3023,13 @@ log scale.
   §3(c)) a boundary curve E_i has, near each of its points, the form s = u^{v_i}h with h a unit,
   and at a crossing E_i ∩ E_j the form u_i^{v_i}u_j^{v_j}h, which is (a) of
   `FACE_KRONECKER.md` §1 and the corner of (LSW1). The map E_i° → (ℂ^×)⁴/T_{v_i}, γ := [s/u^{v_i}],
-  is well defined, and its tropicalization is the star of v_i, balanced. So both results hold at
-  the resolution rays of Lemma NS, with W̃ for W̄. The lower cones of a log resolution are then
-  part of the degenerate ray contacts below, at components with or without real points.
+  is well defined, and its tropicalization is balanced, with rays the images of the vectors of
+  the divisors crossing E_i (Lemma SK(c) of `NONSCHON_N4.md`; it is a point when E_i is vertical,
+  Lemma DB of `SNC_REAL.md`). So Lemma W₈ holds per boundary divisor, with (i) read on the
+  corners of the divisor (Lemma WD of `NONSCHON_N4.md`), and Theorem LS_W at independent corners.
+  An omitted value can also sit at a dependent corner, a node of the boundary over one ray, with
+  no maximal cone in q^⊥; Theorem LSD there gives points at it, with no condition when the
+  character is not constant on either branch.
 * **What is left of type (N)** (components without real points, generically reduced). By
   Corollary W₆′, Lemma W₇ and the remarks above:
   * C′ in a rational real hyperplane q^⊥ ⊗ ℂ, every maximal cone on one side of q^⊥, and the
@@ -3258,6 +3263,10 @@ maximal cones cross H, and over the cones inside H.
   * Its (ii) needs H = q^⊥ rational and e^{−c′} omitted by s^q on Γ_ρ. An omitted value of
     ℂ^× is the value at a puncture of order q·v_P = 0 (step 1 of Theorem LS_W), so a maximal cone
     cone(v₀, v_P) lies in H. Without one, Lemma W₈ applies at some contact of the arc.
+    This step uses W schön. For W not schön the omitted value can sit at a dependent corner of
+    an snc compactification, with no maximal cone in H; then Theorem LSD of `NONSCHON_N4.md`
+    gives the points, except for X not free when the character is constant on one branch and
+    (ν_P) fails (Theorem HS(b) there). For free X the corollary holds for every free W.
   * Otherwise, along an arc, (ii) forces c′ to be constant, as in §2h. Theorem LS_W⁺ then
     applies for free X at a contact of the arc off the finitely many rulings of C′ in the spans
     of the cones at v₀.

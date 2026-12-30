@@ -15,9 +15,9 @@ an explicit residue.
   (Definition G₂, §1). The rows marked [Gal] use Gallinaro's Theorem 8.8, as Corollary GG does.
 * **Corollary M2g [P] (almost every linear position).** Let W be free and schön, and X₀ free, with
   a generically reduced cone. For almost every g ∈ GL_n(ℂ), the exponential points of (gX₀) × W
-  are Zariski dense. Schön can be dropped (Lemma NS, `END_ROUCHE_GENERAL.md`
-  §3(c)), since for almost every g the contact directions avoid the lower-dimensional cones of a
-  log resolution of W.
+  are Zariski dense. Schön can be dropped (Lemma NS, `END_ROUCHE_GENERAL.md` §3(c); Lemma RF
+  of `SNC_REAL.md`), since for almost every g the contact directions avoid the finitely many
+  rays of the resolution fan Σ̃.
   * For n ≤ 4, gC has no real points for almost every g, and this is Corollary G_Z.
   * For n ≥ 5 the real points of gC are not negligible. There Theorem E₂(a) supplies E_m charts
     at smooth real points, and Theorem Z_m gives density.
@@ -33,8 +33,9 @@ an explicit residue.
   * non-curvilinear non-reduced components;
   * (E) failing with first-order data constant along the R-orbits;
   * real-type data at the end of the tangent-cone iteration;
-  * degenerate contacts in the real-part regime, and contact directions forced onto a
-    lower-dimensional cone of a log resolution (all that is left of non-schön W, by Lemma NS).
+  * degenerate contacts in the real-part regime, and wall contacts at an interior ray of the
+    resolution fan Σ̃ (all that is left of non-schön W: Theorem PSR, Propositions TE and TD of
+    `SNC_REAL.md`; for n = 4 and X free they give points, by Lemma PIN of `NONSCHON_N4.md`).
     For n = 4, by Theorem H and its corollaries, only, for free X, non-real planes
     and dividing real components in a real hyperplane, hyperbolic with respect to every relevant
     direction (Lemma RH, Corollary H′), non-real components in no real hyperplane with a real
@@ -156,12 +157,12 @@ an explicit residue.
 > * (2) If some component of C is density-good, the exponential points of V are Zariski dense
 >   in V.
 >
-> Rows marked [Gal] are conditional on Gallinaro's Theorem 8.8. Rows that use Theorem PS, GC or
-> E₂(b), or regular ends at all cones, need W schön, or, by Lemma NS
-> (`END_ROUCHE_GENERAL.md` §3(c)), an snc compactification W̃. Corners and
-> boundary curves are read on W̃, and Lemma Q and Theorem GC hold there. The E_m-type rows need
-> only that the contact direction avoids the lower-dimensional cones of W̃'s boundary complex,
-> which holds for almost every linear position.
+> Rows marked [Gal] are conditional on Gallinaro's Theorem 8.8. The rows that use Theorem PS
+> hold for every free W, with corners, boundary curves and coincidence divisors read on an snc
+> compactification W̃ (Theorem PSR, Lemma QR, Theorem GCR and Proposition TD of `SNC_REAL.md`).
+> The E_m-type rows, Theorem E₂(b) and regular ends hold with Trop(W) given the fan structure
+> Σ̃ of W̃ (Lemma RF, Proposition TE there). At the finitely many interior rays of Σ̃ they have
+> the exceptions listed after Proposition TE, which almost every linear position avoids.
 
 *Proof.* Each row is the cited result; §2 checks the hypotheses branch by branch. Density at one
 chart suffices: a polynomial that vanishes at all exponential points vanishes at those of the
@@ -307,14 +308,14 @@ chart, hence on V. ∎
   Proposition Z_CYL′ at ramified branches with a log-Puiseux expansion (all rays of type (c1)),
   except end-type rays with Re γ₀ ≠ 0.
 * r ≥ 2, case B: Proposition D2_B, with density, under (B2).
-* r ≥ 2, case A: Theorem RO₂ at a ray of Trop(W) in R with a horizontal boundary curve. Lemma RO
+* r ≥ 2, case A: Theorem RO₂ at a divisor E of an snc compactification with v_E ∈ R, horizontal
+  over W′; such an E always exists (Lemma OD and Proposition TD of `SNC_REAL.md`). Lemma RO
   gives the root when c̃ is affine with a ∉ ℝ², and Proposition Z_RO₂ gives density at rational
   ξ₀.
 * Left: c̃ constant along the orbits (for C′ = R_ℂ, as for n = 4, Lemma D2₀ and Proposition D2₀⁺
   settle existence: no points if e^{−b₀} ∉ W′, infinitely many if e^{−b₀} ∈ W′, up to degenerate
-  cases), non-affine c̃ without a root, vertical boundary curves,
-  hyperplane fibres in case B, and r = 1 density at ramified end-type rays with Re γ₀ ≠ 0
-  (degenerate E_m contacts).
+  cases), non-affine c̃ without a root, hyperplane fibres in case B, and r = 1 density at
+  ramified end-type rays with Re γ₀ ≠ 0 (degenerate E_m contacts).
 
 ### 2.6 What the check found
 * **Density at r = 1 (Lemma CYL).** Theorem PS's table has no density entry there, since Lemma
@@ -341,8 +342,11 @@ only if every component of C is bad. A component is bad only through one of thes
 says how far each is narrowed for n = 4.
 1. **(N)** degenerate contacts: non-isolated, at non-regular ends, or face contacts without (b),
    (E) or (F)/w* ∉ B. This is (S1) of `PRODUCTS_SURFACE.md` §2. Contacts on the lower cones of
-   a log resolution of W count here: Corollary W₆′, Lemma W₈ and Theorem LS_W hold at resolution
-   rays as at rays of Trop(W), on the snc compactification of Lemma NS.
+   a log resolution of W count here. On the snc compactification of Lemma NS, Corollary W₆′
+   holds at resolution rays as at rays of Trop(W), Lemma W₈ holds per boundary divisor, also
+   when its boundary curve is a coset (Lemma WD of `NONSCHON_N4.md`), and Theorem LS_W holds at
+   independent corners; at a dependent corner (a node of the boundary over one ray) Theorem LSD
+   there replaces it. For n = 4 and X free none of these is an obstruction (Lemma PIN there).
 2. **(S), (S′)** degenerate sign or invertibility data: L′V_σ singular at every admissible cone,
    or r vanishing on a ray at every real point. For R′ = 0 the first can happen only if a ray of
    Trop(W) lies in ker L′ (Lemma EI, `PRODUCTS_SURFACE.md` §2a). On a real-type component that
@@ -395,7 +399,8 @@ says how far each is narrowed for n = 4.
 7. **D2** r = 1 density when every good ray is end-type with Re γ₀ ≠ 0 at a ramified point, or
    ramified without a log-Puiseux expansion (Propositions Z_CYL and Z_CYL′ cover the rest). For
    r ≥ 2: c̃ constant along the R-orbits (the two-scale core, Lemma D2₀ and Proposition D2₀⁺),
-   non-affine c̃ without a root, vertical boundary curves, hyperplane fibres.
+   non-affine c̃ without a root, hyperplane fibres (for every free W, Proposition TD of
+   `SNC_REAL.md`).
 
 I know no product in the residue, and I do not show that it is empty. By Corollary M2g it is a
 null set in the space of linear positions, for every X₀ with a generically reduced cone and every
@@ -412,11 +417,11 @@ work: for existence, the local items 2–5 matter only at a component with a rea
 |---|---|
 | 1. (N) | Good for free X (Theorem H, Lemma RH, Corollary H′). The contacts at non-real points carry a 1-cycle in the circle bundle of C′ (Lemma H), and in a real hyperplane they form an arc over a ray (Lemma RH). For X not free, bad only in a rational hyperplane crossed by no maximal cone of Trop(W), with an omitted value, c′ constant and (ν_W) failing at every ray of it with a neighbour off it |
 | 2. sign or invertibility data | R′ = 0 does not occur. A point not of real type is bad only if r vanishes on a ray, with (q-deg) (Lemma E₂ρ) and (P′): every zero ray with neighbours on both sides of r^⊥ lies on ℝξ₀, or C′ lies in the rational hyperplane r^⊥ ⊗ ℂ with q·y tending to a constant along the end of X over C′ and that value omitted on the boundary curves (Lemma E₂π, Corollary W₈′); and every cone with the sign condition (at most two, Lemma E₂X) has ξ₀ in its span |
-| 3. omitted rational coincidences | Off real type, Lemma E₂ρ gives E_m charts with density unless (q-deg), so this matters only inside item 2. In real type: (ν⁺) fails only on the special directions of Lemma NC(b); (u-dom) is needed only at corners with ζ ∉ ℝ (Proposition UD); case (α) never has h_D constant (Lemma HD(a)); in case (β), Θ is constant only at a coincidence coset, and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane of Trop(W) (Lemmas HD, DD). At isolated real points of non-real components, Lemmas E₂τ, E₂τ⁺, E₂τ′, E₂π, E₂π′ and Corollary W₈′ give charts unless ν_k lies on the image of a ray whose star lies in span(ξ₀, v_ρ) or is flat with j_b = j₀, or from which the projected branch is real with C′ in H_ρ ⊗ ℂ. At real components, Lemma E₂χ and Corollary W₅ give them unless no real tangent plane crosses a relint σ transversally and every non-real contact is degenerate. s = 2 components are rational planes, the rigid case of Theorem BC₂ |
+| 3. omitted rational coincidences | Off real type, Lemma E₂ρ gives E_m charts with density unless (q-deg), so this matters only inside item 2. In real type: (ν⁺) fails only on the special directions of Lemma NC(b); (u-dom) is needed only at corners with ζ ∉ ℝ (Proposition UD); case (α) never has h_D constant, and some corner or coincidence divisor of an snc compactification always carries a chart, for every free W (Theorem GCR of `SNC_REAL.md`); in case (β), Θ is constant only at a coincidence coset, and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane of Trop(W) (Lemmas HD, DD). At isolated real points of non-real components, Lemmas E₂τ, E₂τ⁺, E₂τ′, E₂π, E₂π′ and Corollary W₈′ give charts unless ν_k lies on the image of a ray whose star lies in span(ξ₀, v_ρ) or is flat with j_b = j₀, or from which the projected branch is real with C′ in H_ρ ⊗ ℂ. At real components, Lemma E₂χ and Corollary W₅ give them unless no real tangent plane crosses a relint σ transversally and every non-real contact is degenerate. s = 2 components are rational planes, the rigid case of Theorem BC₂ |
 | 4. coincidence values in B | Off real type only inside item 2. In real type as in item 3 for the places; then for s = 1 only non-reduced fibres where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing (Proposition LSᵢ, Remark GG₁); for s = 2 only curves of χ⁻¹(w*) along which the leading direction of log(χ/w*) is constant and misses the frozen one (Proposition BC₂ᵢ); at a rational plane none for free X (Corollary KD₄ of `GLOBAL_N4.md` §4 for a constant coincidence value, Corollary RP₂ for a moving one) |
 | 5. (T) | Every branch at a real point is non-real. Lemma E₂β gives charts unless every branch has degenerate first-order data (r_B vanishing on a ray, or a real tangent line). Lemmas E₂τ⁺, E₂κ⁺, E₂π, E₂π′ and Corollary W₈′ then decide at every order, smooth or singular: a branch is bad only if every cone meets its real tangent plane, or each of its half-branches has its leading direction on the image of a ray whose star lies in span(ξ₀, v_ρ), or is flat with j_b = j₀, or from which it projects to a real half-branch with C′ in H_ρ ⊗ ℂ |
 | 6. (M) | Non-curvilinear components at any weight α ∈ (0, 1) with a simple initial root: Propositions UO and NP (for every n). Weight 0 and the curvilinear items as in §3 |
-| 7. D2 | r = 1 is existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and infinite if e^{−b₀} ∈ W′ (Proposition D2₀⁺), outside its degenerate cases: B = 0 at a multiple zero, and fibres of T_v-cosets in the zero direction (the remark after Proposition D2₀⁺). Left: those cases, non-affine c̃ without a root, vertical boundary curves, hyperplane fibres in case B. Not every component is of this kind (Lemma G4) |
+| 7. D2 | r = 1 is existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and infinite if e^{−b₀} ∈ W′ (Proposition D2₀⁺), outside its degenerate cases: B = 0 at a multiple zero, and fibres of T_v-cosets in the zero direction (the remark after Proposition D2₀⁺). Left: those cases, non-affine c̃ without a root, hyperplane fibres in case B, for every free W (Proposition TD of `SNC_REAL.md`). Not every component is of this kind (Lemma G4) |
 
 **Where n = 4 stands.** Let C′ be a component of C along which C is generically reduced;
 otherwise it is of type (M), item 6.
@@ -527,27 +532,40 @@ otherwise it is of type (M), item 6.
   all of the linking of Lemma H on each half: ±w deg_P = Σ (their terms), w the winding number
   of that half, for every plane P_{z₀} off the contacts.
 
-So for n = 4 (X a free complete intersection, W schön) a component along which C is generically
-reduced is bad only if it is a rational real plane without (E): a D2 plane of items 2 and 5 of
-`MISSING.md` §2.4. Non-real components off real hyperplanes are good (Theorem HR of
-`GLOBAL_N4.md`, with Theorem H), and so are rational planes with (E) (Corollary KD₄ there and
-Corollary RP₂). With Lemma G4 this gives Theorem N4 of `GLOBAL_N4.md` [P, Gal]: if C is
-generically reduced, X × W has infinitely many exponential points.
+So for n = 4 (X free, W free) a component along which C is generically reduced is bad only if
+it is a rational real plane without (E): a D2 plane of items 2 and 5 of `MISSING.md` §2.4.
+Non-real components off real hyperplanes are good (Theorem HR of `GLOBAL_N4.md`, with Theorem
+H), and so are rational planes with (E) (Corollary KD₄ there and Corollary RP₂).
+* This analysis is written for a complete intersection and schön W. For any irreducible X it
+  holds through a generic linkage Y = X ∪ X^L (Proposition TRX of `NONCI_N4.md`, whose table
+  checks each statement used).
+* For W not schön it holds on an snc compactification W̃: Theorem N4S of `NONSCHON_N4.md` for
+  the non-real components, the real non-dividing ones and the rational planes, and Corollary
+  N4R of `SNC_REAL.md` for the real components with a real arc. Proposition TRS of
+  `NONCI_N4.md` combines the two.
+
+With Lemma G4 this gives Theorem N4 of `GLOBAL_N4.md` [P, Gal]: if C is generically reduced,
+X × W has infinitely many exponential points.
 
 Gallinaro's theorem is used only in Corollary RT, at real components with a real arc in no
 rational hyperplane, and in Corollary GG₀, at the real points of non-real components. Theorem
 HR of `GLOBAL_N4.md` treats non-real components without it.
 
-> **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X free, W free, and C
+> **Lemma G4 (the planes of D2 cannot be all of C) [P].** Let n = 4, X ⊆ ℂ⁴ an irreducible free
+> surface (not necessarily a complete intersection), W free, and C, the cone scheme of X,
 > generically reduced. Then the components of C are not all D2 components with r = 2. So if (E)
 > fails on an open set of real points at every component, and every component is of real type,
 > some component has r = 1, and Lemma CYL gives infinitely many exponential points.
 
 *Proof.* Suppose every component C_i is a D2 component with r = 2, so C_i = (R_i)_ℂ for a rational
 plane R_i, minimal as in Lemma D2, and W is fibred by free curves in T_{R_i}-cosets. At a generic
-point p of W let ℓ_i(p) be the dlog-tangent line of the fibre through p, so ℓ_i(p) ⊆ (R_i)_ℂ.
-* *One plane.* If all R_i are equal, C = (R_1)_ℂ, so d₁d₂ = deg C = 1. Then X is an affine plane
-  parallel to (R_1)_ℂ, which lies in a rational hyperplane: X is not free (Lemma D2₀(d)).
+point p of W let ℓ_i(p) be the dlog-tangent line of the fibre through p, so ℓ_i(p) ⊆ (R_i)_ℂ. By
+Lemma CSX of `NONCI_N4.md`, ℙ(C) = X̄ ∩ H_∞ as schemes, so the degrees of its components, with
+their multiplicities, add up to deg X̄.
+* *One plane.* If all R_i are equal, ℙ(C) is the line ℙ((R₁)_ℂ) with multiplicity 1, so
+  deg X̄ = 1 and X̄ is a plane (a non-degenerate irreducible k-fold in ℙ^m has degree
+  ≥ m − k + 1; Harris, *Algebraic geometry, a first course*, Corollary 18.12). So X is an affine
+  plane parallel to (R₁)_ℂ, which lies in a rational hyperplane: X is not free.
 * *Two planes meeting in a line.* If R_i ∩ R_j = ℚv, either ℓ_i = ℓ_j generically, and this line
   lies in ℂv, so the fibres are cosets of T_v, against minimality; or dlog T_pW = ℓ_i + ℓ_j lies
   in (R_i + R_j)_ℂ for generic p, and W lies in a coset of the proper subtorus T_{R_i+R_j}.
@@ -556,14 +574,18 @@ point p of W let ℓ_i(p) be the dlog-tangent line of the fibre through p, so �
   * For such a W, (E) fails at a plane R_ℂ only for R = R_i or R = R_j. Indeed dlog T_pW is the
     sum of the tangent lines of W′ and W″, which span the two factors as p moves. So L must kill
     one factor for L∘dlog to have rank ≤ 1.
-  * So C = (R_i)_ℂ ∪ (R_j)_ℂ, and d₁d₂ = 2. One equation of X is then linear, so C lies in a
-    hyperplane. But (R_i)_ℂ + (R_j)_ℂ = ℂ⁴.
+  * So ℙ(C)_red is the union of the two disjoint lines ℙ((R_i)_ℂ) and ℙ((R_j)_ℂ). That is
+    impossible: X̄ ∩ H_∞ is connected, by the Enriques–Severi–Zariski argument on the
+    normalisation (Hartshorne III, Exercise 11.3; `NONCI_N4.md` §4).
+    Equivalently, deg X̄ = 2 puts X̄ in a hyperplane, so ℙ(C) would lie in a plane of ℙ³, while
+    the two lines span ℙ³.
 * In every case there is a contradiction. The second statement follows, since for n = 4 a D2
   component has r ∈ {1, 2}. ∎
 
 * So for n = 4 the empty components of Lemma D2₀ never make up all of a generically reduced C.
   By Theorem HR and Corollary KD₄ of `GLOBAL_N4.md` there are no other bad components along
-  which C is generically reduced (X a free complete intersection, W schön). So the test case
+  which C is generically reduced (X free, W free; through Propositions TRX and TRS of
+  `NONCI_N4.md` when X is not a complete intersection or W is not schön). So the test case
   holds for generically reduced C (Theorem N4 there).
 
 ## 4. Non-products with surface fibres (Theorem M2_V)

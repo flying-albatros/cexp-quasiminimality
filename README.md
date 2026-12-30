@@ -39,6 +39,9 @@ Route A (exponential-algebraic closedness, Bays–Kirby), in `combined/`:
 | `SURFACE_FIBRES.md` | Non-products with surface fibres |
 | `ASSEMBLY_E2.md` | Milestone M2 (e = 2): Theorems M2_P, M2_V, their residues, the n = 4 residue (§3a) |
 | `GLOBAL_N4.md` | The global step for n = 4: assessment of global approaches; the Hermitian form of a bad component; the far field at a real point and Theorem HR (a bad component has no real point); Kronecker sheets from the degree of χ on rigid planes (Theorem KD, Proposition KD₂ in adapted coordinates); Theorem N4, the test case n = 4 for a generically reduced cone; the positivity question MP |
+| `NONCI_N4.md` | The test case n = 4 for every irreducible X: the cone scheme as the hyperplane section at infinity, generic linkage Y = X ∪ X^L, charts of Y that see only X, branch-locality at non-lci points, and the transfer of the classification (Propositions TRX, TRS) |
+| `NONSCHON_N4.md` | W not schön, n = 4: the skeleton of an snc compactification, wall contacts at coset divisors (Lemma WD), node charts at dependent corners (Theorem LSD), pinned contacts (Lemma PIN), Theorems H and HR on an snc model (Theorem HS), Proposition RPS, Theorem N4S |
+| `SNC_REAL.md` | W not schön: the resolution fan, the E₂ family, omitted values and good corners on an snc compactification (Lemma QR, Theorem GCR), the real-type rows (Theorem PSR, Corollary N4R) and the D2 machinery (Proposition TD) |
 | `BRIDGE.md` | Route B ⇒ the conjecture for existential sets (with `lean/Combined/`) |
 | `num/` | Numerical checks; each `X_check.py` has its output `X_check.out` |
 

@@ -163,6 +163,10 @@ y(w, k) = Vw + E log g(e^w) + 2πik ∈ exp⁻¹(W). Then apply the proof of GER
     occur: composing A with a real map that preserves span σ moves −Re ζ₀ freely in relint σ.
   * So Theorem G (`GOOD_FANS.md`) and Corollary G_Z (`DENSITY_EM.md`) hold for every irreducible
     W with Trop W good, schön or not.
+  * For n = 4 and X free such contacts give points all the same: they are movable into the
+    relative interior of a 2-dimensional cone, or they form an arc of pinned contacts, at which
+    the wall chart at a boundary divisor of coset type applies (Lemmas PIN and WD of
+    `NONSCHON_N4.md`).
 * **Corners.** The corner charts of `PRODUCTS_SURFACE.md` (Lemma C, Lemma Q, Theorems GC, LS₂c,
   BC₂, E⁺₂, E⁺⁺₂) use a regular corner of a boundary curve. By (a), every crossing point of an
   snc compactification is one.

@@ -1,7 +1,9 @@
 # A global argument for n = 4, e = 2: the far field, rigid planes, and the test case
 
-**State (for the next session).** For n = 4, X a free complete intersection, W schön and C
-generically reduced, X × W has infinitely many exponential points (Theorem N4 [P, Gal], §5).
+**State (for the next session).** For n = 4, X free (any irreducible surface, through the
+generic linkage of `NONCI_N4.md`), W free (through the snc compactifications of
+`NONSCHON_N4.md` and `SNC_REAL.md`) and C generically reduced, X × W has infinitely many
+exponential points (Theorem N4 [P, Gal], §5).
 Items 1 and 3 of the residue are empty (Corollary KD₄, Theorem HR), and the D2 planes of items 2
 and 5 cannot make up C (Lemma G4). Like every [P] result here, this has not been checked by an
 outside expert. §1 assesses the approaches A–E; none of them finishes n = 4 on its own.
@@ -1031,7 +1033,9 @@ KD₂ applies. In both cases the count of step 6 of Theorem KD gives the bound. 
 
 * So item 1 of the n = 4 residue is empty for free X. With Corollary RP₂ for a moving
   coincidence value, every rational plane with (E) along which C is generically reduced gives
-  exponential points (X a complete intersection, as in Corollary RT).
+  exponential points (for any irreducible X; Corollary RP₂ is applied through the linkage of
+  `NONCI_N4.md`, Theorem KD and Corollary KD₄ to X itself; for every free W by Proposition RPS
+  of `NONSCHON_N4.md`).
 
 **Density.** Route A needs Zariski-dense exponential points. On a rigid plane they follow from
 the points of Theorem KD and Proposition KD₂, once these are written as the integer values of
@@ -1157,12 +1161,20 @@ y = (u, v) and s = (s′, s″), with u, s′ the first n − 2 coordinates, so 
 ## 5. The test case n = 4, and what is left
 
 > **Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) [P, Gal].** Let
-> X ⊆ ℂ⁴ be an irreducible surface that is a complete intersection, and W ⊆ (ℂ^×)⁴ a schön
-> surface, with X × W free and rotund (so X and W are free). Suppose that the cone C of X at
-> infinity is generically reduced. Then X × W has infinitely many exponential points.
+> X ⊆ ℂ⁴ and W ⊆ (ℂ^×)⁴ be irreducible surfaces, with X × W free and rotund (so X and W are
+> free). Suppose that the cone C of X at infinity, the scheme of the ideal of top forms of I(X),
+> is generically reduced. Then X × W has infinitely many exponential points.
 
 *Proof.* Suppose not. Then every component of C is bad. By the classification of `MISSING.md`
 §2.4 (`ASSEMBLY_E2.md` §3a, with Theorem M2_P), every component is then of items 1–5 there.
+The classification is written for X a complete intersection and W schön.
+* If X is not a complete intersection, it is applied to a generic linkage Y = X ∪ X^L, at limit
+  points off the residual, where Y = X (Proposition TRX of `NONCI_N4.md`).
+* If W is not schön, it is read on an snc compactification of W: Theorems HS and N4S and
+  Proposition RPS of `NONSCHON_N4.md`, Theorem PSR and Corollary N4R of `SNC_REAL.md`, and
+  Proposition TRS of `NONCI_N4.md` for both changes at once.
+
+Then:
 * Item 4 consists of non-reduced components, and C is generically reduced.
 * Item 3 is empty, by Theorem HR with Theorem H, and by Lemma CYL when W is invariant under a
   one-dimensional subtorus.
@@ -1173,15 +1185,25 @@ y = (u, v) and s = (s′, s″), with u, s′ the first n − 2 coordinates, so 
 
 * **What it rests on.**
   * The classification of §2.4: the charts of `PRODUCTS_SURFACE.md` and their assembly in
-    Theorem M2_P. Gallinaro's Theorem 8.8 enters only through Corollary RT, at real components
-    with a real arc in no rational hyperplane; hence the label Gal.
+    Theorem M2_P. Gallinaro's Theorem 8.8 enters only through Corollary RT (Corollary N4R(a) of
+    `SNC_REAL.md` for non-schön W), at real components with a real arc in no rational
+    hyperplane; hence the label Gal.
+  * For X not a complete intersection, the linkage of `NONCI_N4.md` (Lemmas CSX, LCI, GL, SX,
+    MV, BLX and Propositions TRX, TRS). For W not schön, the snc charts of `NONSCHON_N4.md`
+    (Lemmas SK, WD, PIN, Theorem LSD, Proposition WL, Theorem HS, Proposition RPS) and of
+    `SNC_REAL.md` (Lemmas RF, QR, Theorems GCR, PSR, Proposition TD).
   * The global steps: Theorem H and Corollary H′ (`PRODUCTS_SURFACE.md` §2i), Theorem HR (§2),
     Corollary KD₄ (§4) and Lemma G4 (`ASSEMBLY_E2.md` §3).
   * All of these are [P]: written out here, and not checked by an outside expert. So Theorem N4
     is a claim to be checked, not a result of the literature.
-* **The hypotheses.** That X is a complete intersection and W is schön comes from the charts
-  (Theorem PS). Freeness of X and generic reducedness of C are also used in the global steps
-  (Theorem HR, Corollary KD₄, Lemma G4).
+* **The hypotheses.** The charts (Theorem PS) are written for X a complete intersection and W
+  schön. For any irreducible X they are applied to a generic linkage Y = X ∪ X^L, and every
+  chart that the proof uses has its limit point off ℙ(C_{X^L}), so it gives points of X
+  (`NONCI_N4.md` §5); this needs C generically reduced (Remark NL there). For any free W they
+  hold on an snc compactification, with two new chart types: wall contacts at divisors of coset
+  or point type, and node charts at dependent corners (`NONSCHON_N4.md`, `SNC_REAL.md`).
+  Freeness of X and generic reducedness of C are also used in the global steps (Theorem HR,
+  Corollary KD₄, Lemma G4).
   * Freeness of X is part of the freeness of X × W. In Bays–Kirby (Definition 7.1; EAC is
     their Definition 10.3), V is free if no relation Σ r_jx_j = c with r ∈ ℤⁿ ∖ 0 holds on
     π₁(V) and none of the form Π y_j^{r_j} = c on π₂(V).
@@ -1199,8 +1221,8 @@ y = (u, v) and s = (s′, s″), with u, s′ the first n − 2 coordinates, so 
 **The leading count.** Components of the two kinds that carry the count of order R² (§1.1)
 give points. The bad ones carry nothing.
 
-> **Corollary KD₁ (where the leading count sits, n = 4) [P].** Let n = 4, X a free complete
-> intersection, W schön and C generically reduced, with X × W rotund. Say that a component C′
+> **Corollary KD₁ (where the leading count sits, n = 4) [P].** Let n = 4, X free, W free and C
+> generically reduced, with X × W rotund. Say that a component C′
 > of C *carries leading count* if
 > * C′ = Π_ℂ for a rational plane Π at which (E) holds, or
 > * C′ is not a real plane and has a contact ζ off its special rulings, with Re ζ ∈ relint σ for
@@ -1213,7 +1235,9 @@ give points. The bad ones carry nothing.
 * **Items 2 and 5.** These components are rational planes at which (E) fails (Corollary FP₁(a)).
 * **A component that carries leading count** is therefore not in items 2 or 5. Items 1 and 3
   are empty (Corollary KD₄, Theorem HR), and it is not in item 4, since C is generically
-  reduced. So by the classification of `MISSING.md` §2.4 it gives exponential points. ∎
+  reduced. So by the classification of `MISSING.md` §2.4 (through Propositions TRX and TRS of
+  `NONCI_N4.md` if X is not a complete intersection or W is not schön) it gives exponential
+  points. ∎
 
 Theorem N4 does not need the following positivity. It would find the points through the
 leading count, which is the form a global argument for n ≥ 5 could take.
@@ -1244,19 +1268,16 @@ Theorem HR). Items 2 and 5 occur, and can carry no points (Lemma D2₀), but the
 
 **Next steps.**
 1. C not generically reduced (item 4). In the last example of §1.1 the leading count vanishes
-   while X × W has ≍ R^{5/3} points, so an argument there must see the lower-order counts.
-2. W not schön. Theorem H then uses the fan refined by the resolution rays of Lemma NS; check
-   which steps of Theorem HR and of the classification use schönness.
-3. X not a complete intersection. Choose Φ₁, Φ₂ in I(X) whose top forms are generic in the
-   initial ideal; then X′ = Z(Φ₁, Φ₂) ⊇ X is a complete intersection that equals X near every
-   point at infinity where the cone of X is a local complete intersection, as in Proposition C2
-   of `BOUNDARY_EAC.md`. What must be checked is that the charts used at the other points (the
-   singular points of ℙ(C) that are not local complete intersections) see only X.
-4. Density for n = 4. A density form of Theorem N4 needs density at every kind of good
+   while X × W has ≍ R^{5/3} points, so an argument there must see the lower-order counts. For X
+   not a complete intersection, the linkage of `NONCI_N4.md` still works along non-reduced
+   components at which ℙ(C) is generically a local complete intersection; along the others
+   (for instance a first-order neighbourhood of a line) no complete intersection containing X
+   separates X from its residual (Remark NL there).
+2. Density for n = 4. A density form of Theorem N4 needs density at every kind of good
    component, since the proof does not say which one is good. Rigid planes are done, and planes
    with a moving coincidence value that leaves the bad set of χ (Corollary KD₃). The charts of
    Corollaries RP, RP₀, Lemma FC, and of Corollary RP₂ with the value in the bad set, are not.
-5. n ≥ 5: the analogue of Theorem HR, where N has dimension n − 2 and the slices T_v are again
+3. n ≥ 5: the analogue of Theorem HR, where N has dimension n − 2 and the slices T_v are again
    balanced graphs in E, and of Lemma G4 and Corollary RP₂. Rigid rational (n − 2)-planes are
    done (Corollary KD₅).
 

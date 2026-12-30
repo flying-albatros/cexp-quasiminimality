@@ -29,8 +29,8 @@ Write e := n − dim π₁(V), where π₁ is the projection to ℂⁿ. Known be
 n ≤ 2, e = 0, dim π₁(V) = 1 (with conditions), and V = linear space × variety. New here, at paper
 level [P]: products X × W with W a curve (existence and density, every n), every V with
 dim π₂(V) = 1, the "real-part regime" for almost every linear position of X, e = 1 and e = 2
-outside explicit residues, and the test case n = 4, e = 2 for X a free complete intersection,
-W schön and a generically reduced cone [P, Gal] (§2.4).
+outside explicit residues, and the test case n = 4, e = 2 for every free X and W with a
+generically reduced cone [P, Gal] (§2.4).
 
 ## 1. The main gaps, in order of importance
 
@@ -39,11 +39,17 @@ W schön and a generically reduced cone [P, Gal] (§2.4).
    proved class by class, never in general. It cannot be proved one component of the cone at
    infinity at a time: some degenerate components carry no exponential points at all while V
    has many elsewhere (Lemma D2₀, Example HD in `combined/PRODUCTS_SURFACE.md`). A global
-   argument is needed that finds *some* good component. For n = 4 it is done when X is a free
-   complete intersection, W is schön and C is generically reduced (Theorem N4 of
-   `combined/GLOBAL_N4.md`, [P, Gal]; X free is part of X × W free). For n = 4 what is left is
-   C not generically reduced, W not schön, and X not a complete intersection (§2.4); for n ≥ 5
-   all of it.
+   argument is needed that finds *some* good component. For n = 4 it is done when the cone C of
+   X is generically reduced, for every irreducible X and every free W (Theorem N4 of
+   `combined/GLOBAL_N4.md`, [P, Gal]; X free is part of X × W free).
+   * When X is not a complete intersection, the charts are applied to a complete intersection
+     Y = X ∪ X^L obtained by generic linkage, at limit points off the residual X^L
+     (`combined/NONCI_N4.md`).
+   * When W is not schön, they are read on an snc compactification of W, with two new chart
+     types: wall contacts at divisors of coset or point type, and node charts at dependent
+     corners (`combined/NONSCHON_N4.md`, `combined/SNC_REAL.md`).
+
+   For n = 4 what is left is C not generically reduced (§2.4); for n ≥ 5 all of it.
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
@@ -96,16 +102,28 @@ Route B (§4) is a fallback.
   coincidence value moves (Corollary KD₅ of `combined/GLOBAL_N4.md`); iterated tangent cones with
   degenerate data; non-reduced components without a simple initial root (M); the D2 cases
   (non-rotund limits with a 2-dimensional rational kernel); contacts forced onto
-  lower-dimensional cones of a log resolution of W.
+  lower-dimensional cones of a log resolution of W. For n = 4 and X free the last are no
+  obstruction: Lemma WD, Theorem LSD and Lemma PIN of `combined/NONSCHON_N4.md` give points
+  there, at boundary divisors of coset or point type and at dependent corners of the
+  resolution. What is left of non-schön W in general is the wall contacts at the interior rays
+  of the resolution fan Σ̃ (rays inside a 2-cone of Trop(W); the configurations listed after
+  Proposition TE of `combined/SNC_REAL.md`).
 * **Non-products with surface fibres** (Theorem M2_V, `combined/ASSEMBLY_E2.md` §4.2): the same
   kinds, plus (TRI) or (TR) failing, real type without a transverse crossing, and omitted
   coincidences without (ED).
 
 ### 2.4 The test case: products X × W with n = 4 (the current front)
-For X a free complete intersection (as the charts of Theorem PS need), schön W and a
-generically reduced cone C, a component C′ of C is known to give exponential points unless it is
-one of the following (details: `combined/ASSEMBLY_E2.md` §3a, `combined/PRODUCTS_SURFACE.md`
-§§2i, 4b).
+For X free, W free and a generically reduced cone C, a component C′ of C is known to give
+exponential points unless it is one of the following (details: `combined/ASSEMBLY_E2.md` §3a,
+`combined/PRODUCTS_SURFACE.md` §§2i, 4b). C is the cone scheme of X, cut out by the top forms of
+I(X).
+* The charts of Theorem PS are written for complete intersections. For any irreducible X they
+  are applied to a generic linkage Y = X ∪ X^L, whose cone is C + C_{X^L}, and only at limit
+  points off ℙ(C_{X^L}), where Y = X (Propositions TRX and TRS of `combined/NONCI_N4.md`).
+* For W not schön they are read on an snc compactification W̃: Theorem HS, Proposition RPS and
+  Theorem N4S of `combined/NONSCHON_N4.md`; Theorem PSR, Proposition TD and Corollary N4R of
+  `combined/SNC_REAL.md`.
+
 1. *Empty* for free X. A rational real plane with (E) and a constant coincidence value gives
    ≍ R² points (Theorem KD, Proposition KD₂ and Corollary KD₄ of `combined/GLOBAL_N4.md` §4): the
    degree of χ, on polydiscs adapted to the bad set of χ when the offset is frozen. With a
@@ -121,17 +139,28 @@ one of the following (details: `combined/ASSEMBLY_E2.md` §3a, `combined/PRODUCT
 4. **Non-reduced components (M):** no simple initial root at any weight; the blind case of
    Corollary KS₂ at a multiple root of g; non-real reduced normals; sign failures at every
    corner.
-5. **The rest of D2:** non-affine first-order data without a root, vertical boundary curves,
-   hyperplane fibres in case B.
+5. **The rest of D2** (for every free W, Proposition TD of `combined/SNC_REAL.md`): non-affine
+   first-order data without a root, hyperplane fibres in case B. A divisor in R horizontal over
+   the quotient curve always exists on a suitable snc compactification (Lemma OD there).
 
 Where n = 4 stands. By Theorem N4 of `combined/GLOBAL_N4.md` [P, Gal], X × W has infinitely
-many exponential points when X is a free complete intersection, W is schön and C is generically
-reduced: items 1 and 3 are empty, and the planes of items 2 and 5 cannot make up C (Lemma G4).
-Items 2 and 5 still occur, as components that may carry no points. What is left for n = 4:
-* C not generically reduced (item 4);
-* W not schön;
-* X not a complete intersection, which the charts of Theorem PS use. (X not free does not
-  arise: freeness of X × W, in the sense of Bays–Kirby's Definition 7.1, includes it.)
+many exponential points when X and W are free and C is generically reduced: items 1 and 3 are
+empty, and the planes of items 2 and 5 cannot make up C (Lemma G4, with deg X̄ or the
+connectedness of X̄ ∩ H_∞ in place of a product of degrees). Items 2 and 5 still occur, as
+components that may carry no points.
+* X need not be a complete intersection. Generic linkage gives a complete intersection
+  Y = X ∪ X^L whose charts see only X off the finite set ℙ(C) ∩ ℙ(C_{X^L}). No chart that the
+  proof needs sits at a point of that set, not even where ℙ(C) is not a local complete
+  intersection (`combined/NONCI_N4.md`, Lemmas GL, SX, MV, BLX and Proposition TRX).
+* W need not be schön. Theorems H and HR, Theorem KD, Corollary RP₂ and Lemma G4 do not use
+  schönness. The ray lemmas hold on an snc compactification, with Lemma WD at divisors of coset
+  or point type and Theorem LSD at dependent corners (Theorem N4S, Lemma PIN of
+  `combined/NONSCHON_N4.md`). The real-type rows hold there too, Theorem GCR replacing Theorem
+  GC (Theorem PSR and Corollary N4R of `combined/SNC_REAL.md`). Proposition TRS of
+  `combined/NONCI_N4.md` checks that the two changes combine.
+
+What is left for n = 4: C not generically reduced (item 4). (X not free does not arise: freeness
+of X × W, in the sense of Bays–Kirby's Definition 7.1, includes it.)
 
 ## 3. Density: what is left
 
@@ -172,7 +201,10 @@ Every [P] result. In order of how much rests on it:
    `combined/CURVE_FIBRES.md`; the n = 4 global argument (Lemma H, Theorem H and its corollaries,
    `combined/PRODUCTS_SURFACE.md` §2i; Theorem HR with Propositions HQ₂ and HQ₄, which empty
    item 3 of §2.4, Proposition KD₂ and Corollary KD₄, which empty item 1, and Theorem N4,
-   `combined/GLOBAL_N4.md` §§2, 4, 5).
+   `combined/GLOBAL_N4.md` §§2, 4, 5). For X not a complete intersection, the linkage of
+   `combined/NONCI_N4.md` (Lemma GL and Propositions TRX, TRS with their tables). For W not
+   schön, Lemmas SK, WD, PIN, Theorem LSD and Theorem HS of `combined/NONSCHON_N4.md`, and
+   Lemma QR and Theorem GCR of `combined/SNC_REAL.md`.
 5. On route B, `proof_side/LEMMA_G.md` §4 (a specialist's check).
 
 Also to confirm with an expert: that the classes "hypersurface × free curve" for n ≥ 3 are new

@@ -1,0 +1,70 @@
+Part A. The cone scheme of X (exact arithmetic)
+  Groebner basis of I(X): 3 elements, top degrees [2, 2, 2]
+  every top of the basis lies in (T1, T2, T3): True
+  in(I) has no linear form: True; dim in(I)_2 = 3, so in(I) needs 3 generators
+  the top forms vanish on the three planes A^-1 span(u_w, e4): True
+  Hilbert function of C[y]/in(I), k = 0..6:           [1, 4, 7, 10, 13, 16, 19]
+  Hilbert function of the three planes (evaluation): [1, 4, 7, 10, 13, 16, 19]
+  equal, and = 3k + 1: in(I) is the radical ideal of the three planes: True
+  vertex p = [A^-1 e4] = [-1/11, -3/11, -2/11, 5/11]
+  all gradients of T1, T2, T3 vanish at p (embedding dimension 3): True
+  in x-coordinates the top forms do not involve x4: True
+  so at p the ideal is homogeneous in three local coordinates and needs 3 generators: p is in N (Lemma LCI)
+  Jacobian rank at a generic point of each plane: [2, 2, 2]
+
+  Linkage by two quadrics (Lemma GL, d1 = d2 = 2)
+  F1, F2 vanish on the residual plane {M_top(x) w = 0}, w = c1 x c2: True
+  the residual plane contains p: True
+  rank of [residual plane, plane_w] for the three planes (3 = they meet in the line p): [3, 3, 3]
+  gcd of the 2x2 minors of (grad F1, grad F2) on each line (lam, mu coordinates):
+     (99, [(lam, 2)])
+     (3, [(lam, 2)])
+     (3, [(lam, 2)])
+  only lam = 0, the vertex p: Sigma = N = {p}, D_infinity is empty
+
+  Linkage by two cubics (d1 = d2 = 3): D_infinity moves, N = {p} stays
+   choice 1:
+     line 0: order of vanishing at p (lam = 0): 2; D-points lam/mu = -6.184523+0.000000i, 0.222382+0.000000i
+     line 1: order of vanishing at p (lam = 0): 2; D-points lam/mu = -0.552293-0.864344i, -0.084950+0.027175i
+     line 2: order of vanishing at p (lam = 0): 2; D-points lam/mu = -0.552293+0.864344i, -0.084950-0.027175i
+   choice 2:
+     line 0: order of vanishing at p (lam = 0): 2; D-points lam/mu = -9.159405+0.000000i, -0.008788+0.000000i
+     line 1: order of vanishing at p (lam = 0): 2; D-points lam/mu = -0.498756+0.598479i, -0.026940-0.204511i
+     line 2: order of vanishing at p (lam = 0): 2; D-points lam/mu = -0.498756-0.598479i, -0.026940+0.204511i
+
+Part B. E_m charts of Y x W (50 digits)
+  W = {s3 = al0 + al1 s1 + al2 s2, s4 = be0 + be1 s1 + be2 s2}, a generic plane (schoen);
+  the cone sigma = cone(e1, e2), where W is the graph (s3, s4) = g(s1, s2), g(0) != 0.
+  Y = {Phi1 = Phi2 = 0}, Phi_i = sum_j c_ij m_j with complex c; Y = X u X^L, where X^L is the affine plane M(x) w = 0, w = c1 x c2.
+  the residual direction satisfies the plane equations (residual 2.74e-47)
+  Columns: |y|; max |Phi_i(y)|/(1+|x|^2) (on Y); max |m_j(y)|/(1+|x|^2), j = 1, 2, 3 (on X);
+  equations of X^L/(1+|x|); |e^y - W| (on W); sin of the angle between [y] and [zeta].
+  C_X plane, w = exp(2 pi i/3): |det(a, b, e1, e2)| = 0.0909 (the contact is isolated);
+    contact zeta = ['(-0.3606 + 0.1761j)', '(-0.3606 - 0.7206j)', '(-9.772e-52 + 0.3523j)', '(0.0 - 0.2562j)']
+    K=   200 |y|=   203.71  Y  1.6e-50  X  2.5e-51  X^L     15.0  W  2.4e-49  angle     0.03
+    K=  2000 |y|=   1999.5  Y  6.0e-51  X  1.2e-51  X^L     15.0  W  1.1e-48  angle 0.000947
+    K= 20000 |y|=  19994.0  Y  7.8e-52  X  2.5e-52  X^L     15.0  W  6.3e-48  angle 0.000138
+  C_X plane, w = exp(-2 pi i/3): |det(a, b, e1, e2)| = 0.0909 (the contact is isolated);
+    contact zeta = ['(-0.3606 - 0.1761j)', '(-0.3606 + 0.7206j)', '(1.52e-51 - 0.3523j)', '(-1.737e-51 + 0.2562j)']
+    K=   200 |y|=   190.81  Y  3.0e-45  X  1.1e-45  X^L      9.5  W  9.1e-50  angle   0.0291
+    K=  2000 |y|=   1986.6  Y  3.3e-51  X  1.2e-51  X^L      9.5  W  1.3e-48  angle  0.00566
+    K= 20000 |y|=  19981.0  Y  1.5e-51  X  7.6e-52  X^L      9.5  W  9.6e-48  angle  0.00066
+  residual plane C_{X^L}: |det(a, b, e1, e2)| = 68.6 (the contact is isolated);
+    contact zeta = ['(-0.4862 - 0.2929j)', '(-0.5408 + 0.2175j)', '(-1.625e-51 - 0.561j)', '(1.625e-51 - 0.1525j)']
+    K=   200 |y|=   199.92  Y  2.6e-48  X     0.65  X^L  1.5e-47  W  2.9e-49  angle   0.0113
+    K=  2000 |y|=   2004.0  Y  4.1e-51  X     0.64  X^L  1.8e-50  W  2.1e-48  angle 0.000455
+    K= 20000 |y|=  19999.0  Y  2.6e-51  X     0.64  X^L  1.4e-50  W  3.5e-47  angle 0.000301
+
+  Branch-locality at the non-lci point p (Lemma BLX): contacts zeta_t = zeta + i t v0/|v0|
+  on the plane w = exp(2 pi i/3). Re zeta_t = Re zeta, so zeta_t is a contact, and
+  [zeta_t] -> p as t -> infinity.
+    t=   0  dist([zeta_t], p)=   0.973  K=     2000  Y  6.0e-51  X  1.2e-51  X^L     15.0  W  1.1e-48  angle 0.000947
+    t=   3  dist([zeta_t], p)=   0.308  K=    32000  Y  2.2e-50  X  4.0e-51  X^L      6.9  W  7.5e-48  angle 0.000207
+    t=  10  dist([zeta_t], p)=  0.0968  K=   242000  Y  4.8e-52  X  9.6e-53  X^L      2.1  W  8.5e-47  angle  3.09e-5
+    t=  30  dist([zeta_t], p)=  0.0324  K=  1922000  Y  9.0e-53  X  1.6e-53  X^L     0.68  W  1.9e-45  angle  2.01e-6
+    t= 100  dist([zeta_t], p)= 0.00973  K= 20402000  Y  5.1e-39  X  8.0e-40  X^L      0.2  W  1.6e-44  angle  6.05e-7
+    t= 300  dist([zeta_t], p)= 0.00324  K=181202000  Y  9.5e-44  X  1.5e-44  X^L    0.067  W  2.4e-43  angle  3.65e-8
+  The same contacts on the residual plane, for comparison:
+    t=   0  dist([zeta_t], p)=   0.941  K=     2000  Y  4.1e-51  X     0.64  X^L  1.8e-50  W  2.1e-48  angle 0.000455
+    t=  10  dist([zeta_t], p)=  0.0937  K=   242000  Y  3.8e-52  X    0.012  X^L  1.3e-50  W  2.6e-47  angle  7.39e-6
+    t= 100  dist([zeta_t], p)= 0.00941  K= 20402000  Y  2.3e-42  X  0.00013  X^L  6.4e-40  W  1.5e-44  angle  1.33e-7
