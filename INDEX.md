@@ -15,11 +15,11 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Theorem M2_P | [P] | 154 | 1. Statement |
-| Corollary M2g (almost every linear position) | [P] | 171 | 1. Statement |
-| Corollary M2g_ℝ (real X) | [P, Gal] | 213 | 1. Statement |
-| Lemma G4 (the planes of D2 cannot be all of C) | [P] | 554 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 616 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Theorem M2_P | [P] | 157 | 1. Statement |
+| Corollary M2g (almost every linear position) | [P] | 174 | 1. Statement |
+| Corollary M2g_ℝ (real X) | [P, Gal] | 216 | 1. Statement |
+| Lemma G4 (the planes of D2 cannot be all of C) | [P] | 580 | 3a. The residue for n = 4 |
+| Theorem M2_V | [P] | 664 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -38,6 +38,28 @@ file and line, section. Find a result here, then read only that part of the note
 | Proposition C1 |  | 366 | 8.1 Both limit problems are "affine × variety", and non-degeneracy is rotundity |
 | Proposition C2 |  | 417 | 8.2 Theorem GK without the complete-intersection hypothesis |
 | Lemma AX |  | 453 | 8.3 Coincidences along families |
+
+## `combined/BRANCHES_M.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Lemma BI (branches at infinity) | [P] | 55 | 1. Branches at infinity |
+| Lemma ROT (the rotations of a sheet) | [P] | 145 | 1. Branches at infinity |
+| Theorem BP (a branch of positive weight) | [P] | 175 | 2. The branch chart at positive weight |
+| Lemma RIZ (Rouché at an isolated zero, with a parameter) | [P] | 253 | 3. Isolated roots |
+| Lemma BIR (branches and weighted initial systems) | [P] | 270 | 3. Isolated roots |
+| Proposition IR (isolated roots of any multiplicity) | [P] | 314 | 3. Isolated roots |
+| Corollary ZB (density at BP points) | [P] | 367 | 4. Density at branch charts |
+| Lemma NF (normal form on a branch) | [P] | 442 | 5. Branches of weight ≤ 0: the Kronecker and log-scale charts on a branch |
+| Theorem B0 (the Kronecker chart on a branch) | [P, Gal] | 475 | 5. Branches of weight ≤ 0: the Kronecker and log-scale charts on a branch |
+| Corollary RTB (real non-reduced components with a branch of weight ≤ 0) |  | 505 | 5. Branches of weight ≤ 0: the Kronecker and log-scale charts on a branch |
+| Proposition LSB (the log-scale charts on a branch) | [P] | 557 | 5. Branches of weight ≤ 0: the Kronecker and log-scale charts on a branch |
+| Lemma KSB (the branches at a root of g) | [P] | 609 | 6. The blind case of Corollary KS₂ at a multiple root of g |
+| Lemma HL (the image of Trop(W) off the ray half-lines) | [P] | 676 | 7. Where Theorem BP is blind; non-real reduced normals |
+| Corollary BPB (when Theorem BP applies) | [P] | 694 | 7. Where Theorem BP is blind; non-real reduced normals |
+| Corollary NRN (non-real reduced normals) | [P] | 720 | 7. Where Theorem BP is blind; non-real reduced normals |
+| Proposition SO (a transverse Puiseux term decides the side) | [P] | 768 | 8. Leading vectors on a ray half-line: the second order |
+| Proposition SO₂ (curvilinear components at a zero ray) | [P] | 795 | 8. Leading vectors on a ray half-line: the second order |
 
 ## `combined/CHART_COMPLETENESS.md`
 
@@ -192,25 +214,25 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma TB (the boundary terms are bivectors through the real point) | [P] | 252 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Proposition HF (the Hermitian form of a bad component) | [P] | 277 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Corollary HF₁ (a decomposable boundary bivector) | [P] | 305 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Lemma HT (the sign of h_M at a real point) | [P] | 341 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 380 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Lemma HF₂ (components that share a ruling) | [P] | 422 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Proposition HQ₂ (contacts from the slices parallel to a real tangent plane) | [P] | 442 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Proposition HQ₄ (the far field when the first normal term is real) | [P] | 582 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Theorem HR (a bad component has no real point) | [P] | 682 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Lemma FP (a surface has at most two fibration planes) | [P] | 735 | 3. Fibration planes (approach E) |
-| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 769 | 3. Fibration planes (approach E) |
-| Theorem KD (Kronecker sheets from the degree of χ) | [P] | 841 | 4. The degree of the coincidence character (item 1) |
-| Proposition KD₂ (the frozen tangent case) | [P] | 936 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₄ (rigid rational planes are good) | [P] | 1023 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₃ (density on a rational plane with (E)) | [P] | 1045 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₅ (rigid rational planes for every n) | [P] | 1118 | 4. The degree of the coincidence character (item 1) |
-| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1163 | 5. The test case n = 4, and what is left |
-| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1224 | 5. The test case n = 4, and what is left |
-| Question MP (positivity of the leading count) | [C] | 1245 | 5. The test case n = 4, and what is left |
+| Lemma TB (the boundary terms are bivectors through the real point) | [P] | 259 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Proposition HF (the Hermitian form of a bad component) | [P] | 284 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Corollary HF₁ (a decomposable boundary bivector) | [P] | 312 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Lemma HT (the sign of h_M at a real point) | [P] | 348 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 387 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Lemma HF₂ (components that share a ruling) | [P] | 429 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Proposition HQ₂ (contacts from the slices parallel to a real tangent plane) | [P] | 449 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Proposition HQ₄ (the far field when the first normal term is real) | [P] | 589 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Theorem HR (a bad component has no real point) | [P] | 689 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Lemma FP (a surface has at most two fibration planes) | [P] | 742 | 3. Fibration planes (approach E) |
+| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 776 | 3. Fibration planes (approach E) |
+| Theorem KD (Kronecker sheets from the degree of χ) | [P] | 848 | 4. The degree of the coincidence character (item 1) |
+| Proposition KD₂ (the frozen tangent case) | [P] | 943 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₄ (rigid rational planes are good) | [P] | 1030 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₃ (density on a rational plane with (E)) | [P] | 1052 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₅ (rigid rational planes for every n) | [P] | 1125 | 4. The degree of the coincidence character (item 1) |
+| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1170 | 5. The test case n = 4, and what is left |
+| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1231 | 5. The test case n = 4, and what is left |
+| Question MP (positivity of the leading count) | [C] | 1252 | 5. The test case n = 4, and what is left |
 
 ## `combined/GOOD_FANS.md`
 
@@ -255,6 +277,61 @@ file and line, section. Find a result here, then read only that part of the note
 | Theorem OD |  | 121 | 4. What is forced in the top case: odd degree |
 | Corollary OD |  | 138 | 4. What is forced in the top case: odd degree |
 | Conjecture RI (real-part intersection) |  | 172 | 5. The conjecture this range reduces to |
+
+## `combined/MULT_GLOBAL.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Lemma MS (a component of multiplicity m) | [P] | 70 | 0. Setting and the local structure at a multiple component |
+| Lemma EM (Theorem E_m at a multiple component) | [P] | 138 | 1. Contacts in a maximal cone: Theorem E_m at any multiplicity |
+| Proposition BS (a multiple ray contact splits into a corner) | [P] | 203 | 2. Ray contacts at a multiple component: the root leaves the face |
+| Corollary BS₂ (multiple ray contacts) | [P] | 280 | 2. Ray contacts at a multiple component: the root leaves the face |
+| Proposition BW (the wall case at m = 2) | [P] | 342 | 2. Ray contacts at a multiple component: the root leaves the face |
+| Lemma TM (what transfers verbatim) | [P] | 417 | 3. Theorems H and HR at every multiplicity |
+| Theorem HM (Theorem H at every multiplicity) | [P] | 443 | 3. Theorems H and HR at every multiplicity |
+| Corollary HM₁ (the other global statements) | [P] | 469 | 3. Theorems H and HR at every multiplicity |
+| Theorem HRM (Theorem HR at every multiplicity) | [P] | 493 | 3. Theorems H and HR at every multiplicity |
+| Lemma ME (the end of X over a multiple plane) | [P] | 533 | 4. Rational planes with (E) at multiplicity m |
+| Corollary KDB (bounded branches) | [P] | 580 | 4. Rational planes with (E) at multiplicity m |
+| Proposition KE (the corner chart of an escaping branch) | [P] | 616 | 4. Rational planes with (E) at multiplicity m |
+| Proposition KO (an oscillating branch) | [P] | 676 | 4. Rational planes with (E) at multiplicity m |
+| Theorem KDM (rational planes with (E) at multiplicity m) | [P] | 757 | 4. Rational planes with (E) at multiplicity m |
+| Corollary N4M (Theorem N4 without generic reducedness, conditional) | [P, Gal] | 930 | 6. What Theorem N4 without generic reducedness needs |
+| Theorem N4MR (Theorem N4 for every cone, up to a residue) | [P, Gal] | 980 | 6. What Theorem N4 without generic reducedness needs |
+
+## `combined/MULT_PLANES.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Lemma EC (condition (E) at a component of any multiplicity) | [P] | 69 | 1. (E) at components of any multiplicity, and Lemma G4m |
+| Lemma G4m (the D2 planes cannot make up C unless C = m·Π_ℂ) | [P] | 108 | 1. (E) at components of any multiplicity, and Lemma G4m |
+| Proposition SP (the structure of C = m·Π_ℂ) | [P] | 157 | 2. The structure of C = m·Π_ℂ |
+| Lemma FW (the fibres of W over W′) | [P] | 237 | 3a. The fibres of W |
+| Proposition DBM (Proposition D2_B at a non-reduced plane) | [P] | 295 | 3b. Proposition D2_B at non-reduced planes |
+| Lemma LF (line fibres) | [P] | 323 | 3c. Line fibres |
+| Proposition VD (varying directions) | [P] | 351 | 3c. Line fibres |
+| Proposition CD (a constant direction) | [P] | 382 | 3d. A constant direction |
+| Question OV (omitted values catch the quotient points) | [C] | 433 | 3d. A constant direction |
+| Theorem NR (non-reduced D2 planes, case B) | [P] | 447 | 3e. Case B, assembled |
+| Proposition PN (pinned sheets) | [P] | 490 | 4. Pinned ends at a non-reduced D2 plane |
+| Corollary PN₁ (Lemma D2₀ and Proposition D2₀⁺ on a pinned sheet) | [P] | 537 | 4. Pinned ends at a non-reduced D2 plane |
+| Proposition PN₂ (the R-orbit chart on a pinned sheet) | [P] | 603 | 4. Pinned ends at a non-reduced D2 plane |
+| Example CI (a complete intersection with C = 3·Π_ℂ, (E) failing, leading count 0) | [P] | 702 | 5. The twisted cubic times a line, and a complete intersection with C = 3·Π_ℂ |
+
+## `combined/MULT_UNPINNED.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Lemma UP₁ (the expansion on a sheet) | [P] | 71 | 1. The end of X over Π_ℂ on a sheet |
+| Lemma UP₂ (quotient tails at a zero direction) | [P] | 114 | 2. The quotient tails Σ_k |
+| Lemma UP₃ (edge directions) | [P] | 190 | 3. The fibre condition along a tail (Proposition UP) |
+| Proposition UP (the unpinned chart along a quotient tail) | [P] | 198 | 3. The fibre condition along a tail (Proposition UP) |
+| Corollary UP₄ (exponential points at an unpinned zero direction) | [P] | 291 | 3. The fibre condition along a tail (Proposition UP) |
+| Proposition UPC (the two-scale count) | [P] | 318 | 4. The two-scale count |
+| Proposition UP_ℝ (the chart at a real zero direction) | [P] | 362 | 5. Real zero directions, and the basic example |
+| Lemma UPB (the basic example) | [P] | 402 | 5. Real zero directions, and the basic example |
+| Lemma UPZ (zero directions exist) | [P] | 456 | 6. Zero directions exist; the corollary for C = m·Π_ℂ; the degenerate cases |
+| Corollary UP₅ (C = m·Π_ℂ) | [P] | 485 | 6. Zero directions exist; the corollary for C = m·Π_ℂ; the degenerate cases |
 
 ## `combined/NONCI_N4.md`
 
@@ -329,78 +406,78 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary Z⁺₂′ (density at E⁺₂ points without (NT)) | [P] | 1609 | 2c. Non-reduced real components (Theorem E⁺₂, Corollaries Z⁺₂ and KS₂) |
 | Corollary Z_KS₂ (density at KS₂ points) | [P, conditional on Gallinaro's Theorem 8.8] | 1679 | 2c. Non-reduced real components (Theorem E⁺₂, Corollaries Z⁺₂ and KS₂) |
 | Lemma D2 (structure) | [P] | 1781 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
-| Proposition D2_B (case B: two curve products) | [P] | 1809 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
-| Theorem RO₂ (the R-orbit chart) | [P] | 1858 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
-| Lemma RO (the limit system has a root) | [P] | 1892 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
-| Lemma D2₀ | [P] | 1972 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
-| Proposition D2₀⁺ (the two-scale core when e^{−b₀} ∈ W′) | [P] | 2010 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
-| Lemma E⁺⁺₂ (a corner exists) | [P] | 2150 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
-| Theorem E⁺⁺₂ (a non-curvilinear multiple real component) | [P] | 2162 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
-| Corollary Z⁺⁺₂ (density) | [P] | 2203 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
-| Corollary Z⁺⁺₂′ (without (NT⁺⁺)) | [P] | 2219 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
-| Proposition UO (unequal orders) | [P] | 2246 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
-| Proposition NP (weighted initial systems) | [P] | 2298 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
-| Lemma W₄ (a ray contact is pushed into a maximal cone) | [P] | 2394 | 2f. Contacts on a ray in the real-part regime (Lemma W₄, n = 4) |
-| Corollary W₄′ (components without real points, n = 4) | [P] | 2442 | 2f. Contacts on a ray in the real-part regime (Lemma W₄, n = 4) |
-| Corollary W₅ (components with real points) | [P] | 2514 | 2g. Real components in the real-part regime (Corollary W₅, Lemma E₂χ, n = 4) |
-| Lemma E₂χ (a real tangent plane crossing a cone) | [P] | 2535 | 2g. Real components in the real-part regime (Corollary W₅, Lemma E₂χ, n = 4) |
-| Lemma W₆ (local images of the real-part map) | [P] | 2617 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
-| Corollary W₆′ (what is left of type (N), n = 4) | [P] | 2655 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
-| Proposition W₆ (removable touchings) | [P] | 2686 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
-| Lemma W₇ (the hyperplane case) | [P] | 2729 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
-| Lemma W₈ (degenerate ray contacts are wall contacts) | [P] | 2769 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
-| Corollary W₈′ (a real projection is a wall) | [P] | 2855 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
-| Theorem LS_W (the log-scale chart at a wall corner) | [P] | 2910 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
-| Theorem LS_W⁺ (all orders, X free) | [P] | 2979 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
-| Lemma H (Hopf torsion relative to the contacts) | [P] | 3095 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary H₀ (weak RI at components with real points, n = 4) | [P] | 3141 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Theorem H (n = 4) | [P] | 3154 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Lemma RH (rays in a real hyperplane) | [P] | 3209 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary H′ (the real hyperplane case) | [P] | 3241 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Lemma RL (relevant directions on one line) | [P] | 3306 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary H₂ (a transverse tangent plane at a real point) | [P] | 3338 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Lemma LIN (a degenerate real point forces a lineality) | [P] | 3407 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary H₅ (thin boundary loops at real tangent planes) | [P] | 3437 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary H₅⁺ (the loop at edges in span(p, h)) | [P] | 3480 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary H₆ (the boundary terms are divisible by the degree) | [P] | 3530 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary GG₀ (a smooth real point with s = 0) | [P, Gal] | 3558 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary RP₀ (a smooth real point of real type with s = 1) | [P] | 3577 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary H₃ (non-dividing real components) | [P] | 3621 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary H₄ (dividing real components with small branches) | [P] | 3638 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary RT (real components with a real arc) |  | 3659 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Lemma FC (fibres of cosets end on coincidence curves) | [P] | 3716 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary RP (irrational real planes) | [P] | 3754 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Corollary RP₂ (rational planes with a moving coincidence value) | [P] | 3811 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
-| Lemma B |  | 3945 | 3. Omitted coincidence values |
-| Theorem LS₂ |  | 3974 | 4. Theorem LS₂: the log-scale chart at a boundary curve |
-| Lemma HD (constant boundary data) | [P] | 4039 | 4. Theorem LS₂: the log-scale chart at a boundary curve |
-| Proposition LSᵢ (non-reduced fibres of the coincidence character) | [P] | 4179 | 4. Theorem LS₂: the log-scale chart at a boundary curve |
-| Lemma C |  | 4221 | 4a. The corner chart |
-| Theorem LS₂c (corner chart) |  | 4234 | 4a. The corner chart |
-| Corollary BC (when a corner works) |  | 4289 | 4a. The corner chart |
-| Lemma DD (coincidence curves are not positive) | [P] | 4312 | 4a. The corner chart |
-| Lemma Q (an omitted value splits the tropical surface) |  | 4334 | 4a. The corner chart |
-| Theorem GC (good corners in case (γ)) |  | 4357 | 4a. The corner chart |
-| Theorem LS₂⁺ (cancellation) | [P] | 4433 | 4a. The corner chart |
-| Proposition UD (the balance without (u-dom)) | [P] | 4459 | 4a. The corner chart |
-| Proposition UD_c (a corner with ζ ∉ ℝ, at every order) | [P] | 4507 | 4a. The corner chart |
-| Lemma NC (a coincidence does not hold to all orders) | [P] | 4546 | 4a. The corner chart |
-| Lemma P (local form) |  | 4623 | 4b. Two rational characters (s = 2): boundary charts |
-| Theorem BC₂ (boundary charts for s = 2) |  | 4641 | 4b. Two rational characters (s = 2): boundary charts |
-| Remark (the rigid case) |  | 4678 | 4b. Two rational characters (s = 2): boundary charts |
-| Proposition BC₂ᵢ (a curve in the fibre of χ) | [P] | 4707 | 4b. Two rational characters (s = 2): boundary charts |
-| Theorem PS (surfaces, imaginary regime) |  | 4768 | 4c. Assembly: every smooth real point gives a chart |
-| Lemma PL (density from a lattice plane) | [P] | 4847 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Theorem Z_BC₂ (density at the s = 2 boundary charts) | [P] | 4887 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_RO₂ (density at RO₂ points) | [P] | 4926 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Lemma ND_P (the Puiseux criterion) | [P] | 4997 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Corollary RD₂ (density from one ray) | [P] | 5037 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_LS₂ (density on rays of s = 1 log-scale points) | [P] | 5051 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Lemma UF (windows) | [P] | 5146 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Lemma RK (rank of the relation lattice) | [P] | 5172 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_LS₂c (spiralling corner rays) | [P] | 5196 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_LS₂β (drifting sheets) | [P] | 5233 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
-| Proposition Z_LS₂ι (irrational ξ₀) | [P] | 5323 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition D2_B (case B: two curve products) | [P] | 1811 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
+| Theorem RO₂ (the R-orbit chart) | [P] | 1864 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
+| Lemma RO (the limit system has a root) | [P] | 1898 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
+| Lemma D2₀ | [P] | 1978 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
+| Proposition D2₀⁺ (the two-scale core when e^{−b₀} ∈ W′) | [P] | 2016 | 2d. (E) failing with dim R ≥ 2 (Lemma D2, Proposition D2_B, Theorem RO₂) |
+| Lemma E⁺⁺₂ (a corner exists) | [P] | 2160 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
+| Theorem E⁺⁺₂ (a non-curvilinear multiple real component) | [P] | 2176 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
+| Corollary Z⁺⁺₂ (density) | [P] | 2217 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
+| Corollary Z⁺⁺₂′ (without (NT⁺⁺)) | [P] | 2233 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
+| Proposition UO (unequal orders) | [P] | 2260 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
+| Proposition NP (weighted initial systems) | [P] | 2312 | 2e. Non-curvilinear non-reduced real components (Theorem E⁺⁺₂) |
+| Lemma W₄ (a ray contact is pushed into a maximal cone) | [P] | 2408 | 2f. Contacts on a ray in the real-part regime (Lemma W₄, n = 4) |
+| Corollary W₄′ (components without real points, n = 4) | [P] | 2456 | 2f. Contacts on a ray in the real-part regime (Lemma W₄, n = 4) |
+| Corollary W₅ (components with real points) | [P] | 2528 | 2g. Real components in the real-part regime (Corollary W₅, Lemma E₂χ, n = 4) |
+| Lemma E₂χ (a real tangent plane crossing a cone) | [P] | 2549 | 2g. Real components in the real-part regime (Corollary W₅, Lemma E₂χ, n = 4) |
+| Lemma W₆ (local images of the real-part map) | [P] | 2631 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
+| Corollary W₆′ (what is left of type (N), n = 4) | [P] | 2669 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
+| Proposition W₆ (removable touchings) | [P] | 2700 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
+| Lemma W₇ (the hyperplane case) | [P] | 2743 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
+| Lemma W₈ (degenerate ray contacts are wall contacts) | [P] | 2783 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
+| Corollary W₈′ (a real projection is a wall) | [P] | 2869 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
+| Theorem LS_W (the log-scale chart at a wall corner) | [P] | 2924 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
+| Theorem LS_W⁺ (all orders, X free) | [P] | 2993 | 2h. Degenerate ray contacts (Lemma W₆, Corollary W₆′, Proposition W₆, n = 4) |
+| Lemma H (Hopf torsion relative to the contacts) | [P] | 3109 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary H₀ (weak RI at components with real points, n = 4) | [P] | 3155 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Theorem H (n = 4) | [P] | 3168 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Lemma RH (rays in a real hyperplane) | [P] | 3223 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary H′ (the real hyperplane case) | [P] | 3255 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Lemma RL (relevant directions on one line) | [P] | 3320 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary H₂ (a transverse tangent plane at a real point) | [P] | 3352 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Lemma LIN (a degenerate real point forces a lineality) | [P] | 3421 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary H₅ (thin boundary loops at real tangent planes) | [P] | 3451 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary H₅⁺ (the loop at edges in span(p, h)) | [P] | 3494 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary H₆ (the boundary terms are divisible by the degree) | [P] | 3544 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary GG₀ (a smooth real point with s = 0) | [P, Gal] | 3572 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary RP₀ (a smooth real point of real type with s = 1) | [P] | 3591 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary H₃ (non-dividing real components) | [P] | 3635 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary H₄ (dividing real components with small branches) | [P] | 3652 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary RT (real components with a real arc) |  | 3673 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Lemma FC (fibres of cosets end on coincidence curves) | [P] | 3730 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary RP (irrational real planes) | [P] | 3768 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Corollary RP₂ (rational planes with a moving coincidence value) | [P] | 3825 | 2i. The contact set carries a cycle (Lemma H, Theorem H, n = 4) |
+| Lemma B |  | 3959 | 3. Omitted coincidence values |
+| Theorem LS₂ |  | 3988 | 4. Theorem LS₂: the log-scale chart at a boundary curve |
+| Lemma HD (constant boundary data) | [P] | 4053 | 4. Theorem LS₂: the log-scale chart at a boundary curve |
+| Proposition LSᵢ (non-reduced fibres of the coincidence character) | [P] | 4193 | 4. Theorem LS₂: the log-scale chart at a boundary curve |
+| Lemma C |  | 4235 | 4a. The corner chart |
+| Theorem LS₂c (corner chart) |  | 4248 | 4a. The corner chart |
+| Corollary BC (when a corner works) |  | 4303 | 4a. The corner chart |
+| Lemma DD (coincidence curves are not positive) | [P] | 4326 | 4a. The corner chart |
+| Lemma Q (an omitted value splits the tropical surface) |  | 4348 | 4a. The corner chart |
+| Theorem GC (good corners in case (γ)) |  | 4371 | 4a. The corner chart |
+| Theorem LS₂⁺ (cancellation) | [P] | 4447 | 4a. The corner chart |
+| Proposition UD (the balance without (u-dom)) | [P] | 4473 | 4a. The corner chart |
+| Proposition UD_c (a corner with ζ ∉ ℝ, at every order) | [P] | 4521 | 4a. The corner chart |
+| Lemma NC (a coincidence does not hold to all orders) | [P] | 4560 | 4a. The corner chart |
+| Lemma P (local form) |  | 4637 | 4b. Two rational characters (s = 2): boundary charts |
+| Theorem BC₂ (boundary charts for s = 2) |  | 4655 | 4b. Two rational characters (s = 2): boundary charts |
+| Remark (the rigid case) |  | 4692 | 4b. Two rational characters (s = 2): boundary charts |
+| Proposition BC₂ᵢ (a curve in the fibre of χ) | [P] | 4721 | 4b. Two rational characters (s = 2): boundary charts |
+| Theorem PS (surfaces, imaginary regime) |  | 4782 | 4c. Assembly: every smooth real point gives a chart |
+| Lemma PL (density from a lattice plane) | [P] | 4861 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Theorem Z_BC₂ (density at the s = 2 boundary charts) | [P] | 4901 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_RO₂ (density at RO₂ points) | [P] | 4940 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Lemma ND_P (the Puiseux criterion) | [P] | 5011 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Corollary RD₂ (density from one ray) | [P] | 5051 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_LS₂ (density on rays of s = 1 log-scale points) | [P] | 5065 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Lemma UF (windows) | [P] | 5160 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Lemma RK (rank of the relation lattice) | [P] | 5186 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_LS₂c (spiralling corner rays) | [P] | 5210 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_LS₂β (drifting sheets) | [P] | 5247 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
+| Proposition Z_LS₂ι (irrational ξ₀) | [P] | 5337 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
 
 ## `combined/PROP_D.md`
 

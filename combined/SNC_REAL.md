@@ -657,7 +657,8 @@ the free curve W′ := closure of [π](W), and C′ + R_ℂ = C′.
 
 * **What is left of D2**, for every free W: c̃ constant along the R-orbits (Lemma D2₀ and
   Proposition D2₀⁺: for n = 4 empty components unless e^{−b₀} ∈ W′, and then points outside
-  their degenerate cases B = 0 at a multiple zero and coset fibres in the zero direction);
+  the degenerate case of coset fibres in the zero direction, by Corollary PN₁ of
+  `MULT_PLANES.md`);
   non-affine c̃ without a root of the limit system; hyperplane fibres in case B; density at RO₂
   points. "Vertical boundary curves" is no longer on the list. c̃ depends on the direction v_E
   only through the scaling η ↦ η·|v_E|/|v|, so the choice of E does not matter for the first
@@ -740,8 +741,9 @@ Items 1 and 2 are new; 3 and 4 are the old items, shortened.
    Proposition WL(a) of `NONSCHON_N4.md`. Contacts in the relative interior of 2-cones of Σ̃ are
    Corollary W₅R.
 3. **D2, for every free W**: c̃ constant along the R-orbits, in the degenerate cases of
-   Proposition D2₀⁺ (B = 0 at a multiple zero; coset fibres in the zero direction); non-affine c̃
-   without a root; hyperplane fibres in case B; density at RO₂ points. Vertical boundary curves
+   Proposition D2₀⁺ (coset fibres in the zero direction); non-affine c̃ without a root; in case B
+   line fibres of a constant rational direction (Question OV of `MULT_PLANES.md`); density at
+   RO₂ points. Vertical boundary curves
    and the absence of rays in R are not obstructions (Lemma OD, Proposition TD(d)).
 4. **s = 2, w* omitted**: the transversality conditions of Theorem BC₂, read on Ŵ. For n = 4
    these components are rational planes, treated by Corollaries KD₄ and RP₂, so this is not

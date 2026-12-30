@@ -1,0 +1,55 @@
+==============================================================================
+Part A: exact checks
+==============================================================================
+A1 new X: Groebner basis: [y2**3 + 2*sqrt(2)*y3**2 + 2*sqrt(2)*y3 + 2*sqrt(2)*y4**2, y1 + sqrt(2)*y2/2]
+   top forms: [y2**3, y1 + sqrt(2)*y2/2]
+   ideal of top forms == (y2 + sqrt2*y1, y1^3): True
+   the top forms are a regular sequence (Z has dim 2): Z(y2+sqrt2 y1, y1^3) = {y1=y2=0}, length 3
+A1 old X {y2=y1^2, y3=y1^3}: top forms of Groebner basis: [y1**2, y1*y2, -y1*y3 + y2**2]
+   degree-1 top forms: []
+   tops of the given equations: [-y1**2, -y1**3] -> Z = {y1 = 0}, of dimension 3: not a complete intersection in the notes' sense
+A2 restriction of X to a random plane is a polynomial in y1 of degree 3 with 3 roots -> deg X = 3
+A3 singular values of [1, y1, y2, y3, y4] on 12 points of X: [8.404859 7.00785  3.273141 2.458729 0.      ]
+   null vector (normalised, coefficient of y2 = 1): [-0.        -0.j  1.41421356-0.j  1.        -0.j  0.        -0.j
+  0.        +0.j] = (0, sqrt2, 1, 0, 0): not a multiple of a rational vector
+A4 invariance of y2 + sqrt2*y1 needs u2 + sqrt2*u1 = 0, i.e. u1 = u2 = 0 for rational u
+   Q(y + s u) - Q(y) = 0 identically forces [{u3: 0, u4: 0}]
+A5 (E) at Pi: det of d(log w1, log w2)/d(w1, w3) on W = 0 (rank 1: W' = {w2 = w1 + 2} is a curve, Pi in R(W))
+   W free: w1, w1 + 2, w3, w1 + w3 are pairwise non-associate irreducibles, so no monomial in them is constant
+   T_u-invariance would need w2 - w1 = 2 and w4 - w1 - w3 = 0 to be stable under w -> lam^u w: forces u = 0 (checked by hand in MULT_PLANES.md 5)
+   fibre over w' = (w1, w1 + 2): {w4 = w1 + w3}, a free line in (C^x)^2; punctures at w3 -> 0 (e3), w4 -> 0 (e4), w3, w4 -> oo (-e3-e4)
+A6 fibre conic minus (y1^3 + 1/4): 0 -> smooth irreducible conic iff y1^3 != -1/4
+
+==============================================================================
+Part B: numerics
+==============================================================================
+B1 zeros of g with |Im y| <= 60.0: Newton found 47, argument principle 47, (1 + sqrt2) T / pi = 46.11
+   Re y of the zeros lies in [-0.654, 0.834]
+   five zeros: ['-0.653598+0.000000i', '0.774946+3.003503i', '-0.508861+4.652565i', '-0.316151+8.651180i', '0.602158+9.629042i']
+B2' fibre over y1 = -0.6536+0.0000i: R = 100: n/R = 0.7600; R = 400: n/R = 0.7700; R = 1600: n/R = 0.7688 (two ends: 2 x 0.3842 = 0.7685)
+B2' fibre over y1 = 0.7749+3.0035i: R = 100: n/R = 0.7600; R = 400: n/R = 0.7675; R = 1600: n/R = 0.7688 (two ends: 2 x 0.3842 = 0.7685)
+B2 R =   25: fibres reached   5, N(R) =      88, N/R^(5/3) = 0.4117, N/R^2 = 0.1408
+B2 R =   50: fibres reached   9, N(R) =     328, N/R^(5/3) = 0.4833, N/R^2 = 0.1312
+B2 R =  100: fibres reached  15, N(R) =    1072, N/R^(5/3) = 0.4976, N/R^2 = 0.1072
+B2 R =  200: fibres reached  25, N(R) =    3528, N/R^(5/3) = 0.5158, N/R^2 = 0.0882
+B2 R =  400: fibres reached  41, N(R) =   11278, N/R^(5/3) = 0.5194, N/R^2 = 0.0705
+B2 R =  800: fibres reached  67, N(R) =   36548, N/R^(5/3) = 0.5301, N/R^2 = 0.0571
+B2 R = 1600: fibres reached 105, N(R) =  116702, N/R^(5/3) = 0.5332, N/R^2 = 0.0456
+   fitted exponent of N(R) on R = 100 ... 1600: 1.6906  (5/3 = 1.6667)
+   local exponent log(N(50)/N(25))/log 2 = 1.8981
+   local exponent log(N(100)/N(50))/log 2 = 1.7085
+   local exponent log(N(200)/N(100))/log 2 = 1.7185
+   local exponent log(N(400)/N(200))/log 2 = 1.6766
+   local exponent log(N(800)/N(400))/log 2 = 1.6963
+   local exponent log(N(1600)/N(800))/log 2 = 1.6750
+B3 explicit exponential points (polished on the full 4 x 4 system at 50 digits):
+   y1 = (-0.6535977121 - 3.17463661e-146j), k =  3: |y| = 18.638258, y3 = (9.174036451 + 9.174737959j), max residual = 2.19e-47
+   y1 = (-0.6535977121 + 1.504110656e-174j), k =  7: |y| = 43.74876, y3 = (21.74081655 + 21.7411448j), max residual = 1.6e-49
+   y1 = (-0.6535977121 - 3.17463661e-146j), k = 15: |y| = 94.005439, y3 = (46.87373484 + 46.87388898j), max residual = 3.94e-31
+   y1 = (0.7749457551 + 3.003502773j), k =  3: |y| = 18.921941, y3 = (8.66022798 + 8.551991592j), max residual = 2.01e-49
+   y1 = (0.7749457551 + 3.003502773j), k =  7: |y| = 43.843961, y3 = (21.51399055 + 21.48946375j), max residual = 7.64e-49
+   y1 = (0.7749457551 + 3.003502773j), k = 15: |y| = 94.046637, y3 = (46.7670589 + 46.75802581j), max residual = 3.94e-31
+   y1 = (-0.5088610092 + 4.652564638j), k =  3: |y| = 21.65673, y3 = (10.31858977 + 6.905008515j), max residual = 1.99e-49
+   y1 = (-0.5088610092 + 4.652564638j), k =  7: |y| = 44.921963, y3 = (22.15303023 + 20.66222089j), max residual = 1.43e-42
+   y1 = (-0.5088610092 + 4.652564638j), k = 15: |y| = 94.533284, y3 = (47.05497877 + 46.36170381j), max residual = 3.94e-31
+   9 points found

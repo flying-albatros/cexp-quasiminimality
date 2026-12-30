@@ -1,0 +1,59 @@
+zeta1 = (-0.914967 - 0.566392j) (-1.50856 - 0.375431j)  (real up to a scalar? False )
+
+edge (0, 0)-(1, 0): nu = (-0.91497 - 0.56639j), edge direction phi = 1.0165 (good arc |phi| < pi: True), j of sign -1
+  k=  0 j=   -20  |z|=  204.992  |w/w0 - 1|=    0.104  Re<r*,y'>= -8.8671  |y2-y1-2pi i k|= 0.000282  res=5.5e-40
+  k=  0 j=   -80  |z|=  858.041  |w/w0 - 1|=   0.0473  Re<r*,y'>= -18.397  |y2-y1-2pi i k|=  2.05e-8  res=7.05e-39
+  k=  0 j=  -320  |z|=   3489.0  |w/w0 - 1|=   0.0225  Re<r*,y'>= -37.323  |y2-y1-2pi i k|= 1.24e-16  res=9.88e-33
+  k=  0 j= -1280  |z|=  14050.0  |w/w0 - 1|=    0.011  Re<r*,y'>= -75.106  |y2-y1-2pi i k|= 4.82e-33  res=3.91e-37
+  k=  1 j=   -20: no convergence
+  k=  1 j=   -80: no convergence
+  k=  1 j=  -320  |z|=  3590.23  |w/w0 - 1|=    0.177  Re<r*,y'>=  -37.33  |y2-y1-2pi i k|= 1.23e-16  res=2.26e-39
+  k=  1 j= -1280  |z|=  14238.1  |w/w0 - 1|=   0.0854  Re<r*,y'>= -75.226  |y2-y1-2pi i k|= 4.27e-33  res=1.31e-38
+  k= -2 j=   -20  |z|=  140.313  |w/w0 - 1|=    0.738  Re<r*,y'>= -5.8173  |y2-y1-2pi i k|=  0.00597  res=2.78e-40
+  k= -2 j=   -80  |z|=  747.025  |w/w0 - 1|=     0.44  Re<r*,y'>= -16.456  |y2-y1-2pi i k|=  1.43e-7  res=5.54e-40
+  k= -2 j=  -320  |z|=  3302.82  |w/w0 - 1|=    0.246  Re<r*,y'>= -36.109  |y2-y1-2pi i k|= 4.16e-16  res=1.28e-38
+  k= -2 j= -1280  |z|=  13696.1  |w/w0 - 1|=    0.131  Re<r*,y'>= -74.267  |y2-y1-2pi i k|= 1.11e-32  res=3.92e-38
+  k=  5 j=   -20: no convergence
+  k=  5 j=   -80  |z|=  538.916  |w/w0 - 1|=    0.542  Re<r*,y'>=  13.745  |y2-y1-2pi i k|=     14.5  res=5.79e-39
+  k=  5 j=  -320: no convergence
+  k=  5 j= -1280: no convergence
+
+edge (0, 0)-(0, 1): nu = (-1.5086 - 0.37543j), edge direction phi = -1.8147 (good arc |phi| < pi: True), j of sign +1
+  k=  0 j=    20  |z|=  151.346  |w/w0 - 1|=   0.0415  Re<r*,y'>= -5.3603  |y2-y1-2pi i k|=  0.00937  res=1.15e-39
+  k=  0 j=    80  |z|=  601.309  |w/w0 - 1|=   0.0266  Re<r*,y'>=  -10.83  |y2-y1-2pi i k|=  3.96e-5  res=3.51e-32
+  k=  0 j=   320  |z|=  2418.13  |w/w0 - 1|=   0.0155  Re<r*,y'>= -21.869  |y2-y1-2pi i k|= 6.36e-10  res=2.07e-35
+  k=  0 j=  1280  |z|=  9719.67  |w/w0 - 1|=  0.00833  Re<r*,y'>=   -44.0  |y2-y1-2pi i k|= 1.56e-19  res=2.79e-38
+  k=  1 j=    20  |z|=  216.125  |w/w0 - 1|=    0.332  Re<r*,y'>= -7.3094  |y2-y1-2pi i k|=  0.00134  res=7.27e-40
+  k=  1 j=    80  |z|=  718.008  |w/w0 - 1|=    0.159  Re<r*,y'>= -12.693  |y2-y1-2pi i k|=  6.14e-6  res=2.72e-34
+  k=  1 j=   320  |z|=  2635.28  |w/w0 - 1|=   0.0781  Re<r*,y'>= -23.697  |y2-y1-2pi i k|= 1.02e-10  res=1.05e-38
+  k=  1 j=  1280  |z|=  10135.3  |w/w0 - 1|=   0.0388  Re<r*,y'>=  -45.81  |y2-y1-2pi i k|= 2.55e-20  res=3.33e-38
+  k= -2 j=    20  |z|=  159.923  |w/w0 - 1|=    0.537  Re<r*,y'>= -3.2618  |y2-y1-2pi i k|=   0.0745  res=1.23e-39
+  k= -2 j=    80  |z|=  528.537  |w/w0 - 1|=    0.322  Re<r*,y'>= -7.8561  |y2-y1-2pi i k|= 0.000775  res=2.29e-39
+  k= -2 j=   320  |z|=  2141.99  |w/w0 - 1|=    0.172  Re<r*,y'>=  -18.57  |y2-y1-2pi i k|=  1.72e-8  res=1.73e-32
+  k= -2 j=  1280  |z|=  9042.02  |w/w0 - 1|=   0.0882  Re<r*,y'>= -40.555  |y2-y1-2pi i k|= 4.88e-18  res=7.34e-38
+  k=  5 j=    20: no convergence
+  k=  5 j=    80  |z|=  1629.55  |w/w0 - 1|=     1.13  Re<r*,y'>= -24.666  |y2-y1-2pi i k|= 3.88e-11  res=1.19e-38
+  k=  5 j=   320  |z|=  3829.25  |w/w0 - 1|=    0.429  Re<r*,y'>= -32.432  |y2-y1-2pi i k|= 1.64e-14  res=2.35e-39
+  k=  5 j=  1280  |z|=  12185.5  |w/w0 - 1|=     0.21  Re<r*,y'>=  -53.66  |y2-y1-2pi i k|= 9.92e-24  res=1.39e-38
+
+edge (1, 0)-(0, 1): nu = (-0.59359 + 0.19096j), edge direction phi = 1.882 (good arc |phi| < pi: True), j of sign -1
+  k=  0 j=   -20  |z|=   365.76  |w/w0 - 1|=   0.0405  Re<r*,y'>= -8.2092  |y2-y1-2pi i k|= 0.000544  res=1.03e-39
+  k=  0 j=   -80  |z|=  1508.84  |w/w0 - 1|=   0.0101  Re<r*,y'>= -16.646  |y2-y1-2pi i k|=  1.18e-7  res=1.54e-38
+  k=  0 j=  -320  |z|=  6081.15  |w/w0 - 1|=  0.00253  Re<r*,y'>= -33.406  |y2-y1-2pi i k|= 6.21e-15  res=4.71e-38
+  k=  0 j= -1280  |z|=  24370.4  |w/w0 - 1|= 0.000632  Re<r*,y'>= -66.869  |y2-y1-2pi i k|= 1.82e-29  res=9.67e-38
+  k=  1 j=   -20: no convergence
+  k=  1 j=   -80: no convergence
+  k=  1 j=  -320  |z|=  6421.31  |w/w0 - 1|=     0.35  Re<r*,y'>= -43.078  |y2-y1-2pi i k|= 3.91e-19  res=4.46e-38
+  k=  1 j= -1280  |z|=  24963.0  |w/w0 - 1|=    0.169  Re<r*,y'>= -76.412  |y2-y1-2pi i k|= 1.31e-33  res=9.67e-38
+  k= -2 j=   -20  |z|=  238.794  |w/w0 - 1|=    0.965  Re<r*,y'>= 0.99434  |y2-y1-2pi i k|=     2.09  res=6.1e-40
+  k= -2 j=   -80  |z|=  1194.08  |w/w0 - 1|=    0.883  Re<r*,y'>= -0.9238  |y2-y1-2pi i k|=    0.585  res=2.23e-39
+  k= -2 j=  -320  |z|=   5635.3  |w/w0 - 1|=    0.559  Re<r*,y'>= -15.665  |y2-y1-2pi i k|=  3.15e-7  res=1.49e-38
+  k= -2 j= -1280  |z|=  23456.7  |w/w0 - 1|=    0.303  Re<r*,y'>= -48.537  |y2-y1-2pi i k|= 1.67e-21  res=2.12e-37
+  k=  5 j=   -20: no convergence
+  k=  5 j=   -80: no convergence
+  k=  5 j=  -320: no convergence
+  k=  5 j= -1280: no convergence
+
+count (Proposition UPC): one edge, k in [-K, K], j of the right sign with |j| <= J
+  K=3, J=40: 149 solutions, 68 failures, 149 distinct points, all with |y| <= 422.43
+  K=6, J=160: 654 solutions, 334 failures, 654 distinct points, all with |y| <= 1734.1

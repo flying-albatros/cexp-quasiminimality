@@ -1,0 +1,111 @@
+====================================================================================================
+Part 1: ray contact on e1, corner points by root splitting (Proposition BS(a))
+====================================================================================================
+
+contact t = 0.7: Re zeta0 = -0.235767 e1 (a0 = 0.235767), a = (1.52297 + 0.381757j), phi = (0, -1.5297, -1.2884, 2.0)
+  phi(e3) = -1.2884, phi(e4) = 2.0, phi(-e3-e4) = -0.71156  (sum 0: balancing)
+  cone(e1,e3)      root 0: Re beta =   0.965197  (outer side)
+      K = 1e2: no convergence (Could not find root within given toleran)
+      K = 1e3: no convergence (Could not find root within given toleran)
+      K = 1e4: no convergence (Could not find root within given toleran)
+  cone(e1,e3)      root 1: Re beta =  -0.965197  (corner side)
+      K = 1e2: Re w2/K^(1/2) =  -0.8868915, |w2 - w2_pred|/K^(1/2) =     0.255, |u2| =  0.000141, Re w1/K = -0.256456, residual = 2.8e-44
+      K = 1e3: Re w2/K^(1/2) =  -0.9511022, |w2 - w2_pred|/K^(1/2) =    0.0972, |u2| =  8.67e-14, Re w1/K = -0.226989, residual = 4.8e-41
+      K = 1e4: Re w2/K^(1/2) =  -0.9589625, |w2 - w2_pred|/K^(1/2) =    0.0691, |u2| =  2.25e-42, Re w1/K = -0.232458, residual = 4.0e-37
+      K = 1e5: Re w2/K^(1/2) =  -0.9634565, |w2 - w2_pred|/K^(1/2) =    0.0178, |u2| = 4.82e-133, Re w1/K = -0.234501, residual = 1.2e-33
+      K = 1e6: Re w2/K^(1/2) =  -0.9646268, |w2 - w2_pred|/K^(1/2) =   0.00407, |u2| = 1.17e-419, Re w1/K = -0.235364, residual = 2.8e-30
+      K = 1e7: Re w2/K^(1/2) =  -0.9650185, |w2 - w2_pred|/K^(1/2) =  0.000876, |u2| = 4.81e-1326, Re w1/K = -0.235638, residual = 9.2e-27
+  cone(e1,e4)      root 0: Re beta =  -0.621797  (corner side)
+      K = 1e2: Re w2/K^(1/2) =  -0.6279708, |w2 - w2_pred|/K^(1/2) =     0.389, |u2| =   0.00187, Re w1/K = -0.294609, residual = 6.9e-44
+      K = 1e3: Re w2/K^(1/2) =   -0.626994, |w2 - w2_pred|/K^(1/2) =    0.0334, |u2| =   2.45e-9, Re w1/K = -0.252284, residual = 9.6e-41
+      K = 1e4: Re w2/K^(1/2) =  -0.6231264, |w2 - w2_pred|/K^(1/2) =    0.0479, |u2| =  8.67e-28, Re w1/K = -0.239868, residual = 2.2e-37
+      K = 1e5: Re w2/K^(1/2) =  -0.6222535, |w2 - w2_pred|/K^(1/2) =   0.00511, |u2| =  3.49e-86, Re w1/K = -0.237006, residual = 1.4e-34
+      K = 1e6: Re w2/K^(1/2) =  -0.6219405, |w2 - w2_pred|/K^(1/2) =   0.00593, |u2| = 7.85e-271, Re w1/K = -0.23615, residual = 4.1e-30
+      K = 1e7: Re w2/K^(1/2) =  -0.6218428, |w2 - w2_pred|/K^(1/2) =    0.0013, |u2| = 9.68e-855, Re w1/K = -0.235887, residual = 1.5e-26
+  cone(e1,e4)      root 1: Re beta =   0.621797  (outer side)
+      K = 1e2: no convergence (Could not find root within given toleran)
+      K = 1e3: no convergence (Could not find root within given toleran)
+      K = 1e4: Re w2/K^(1/2) =    1.750205, |w2 - w2_pred|/K^(1/2) =      1.13, |u2| =  1.02e+76, Re w1/K = -0.233468, residual = 2.3e-37
+  cone(e1,-e3-e4)  root 0: Re beta =    1.74769  (outer side)
+      K = 1e2: no convergence (Could not find root within given toleran)
+      K = 1e3: no convergence (Could not find root within given toleran)
+      K = 1e4: no convergence (Could not find root within given toleran)
+  cone(e1,-e3-e4)  root 1: Re beta =   -1.74769  (corner side)
+      K = 1e2: Re w2/K^(1/2) =   -1.327603, |w2 - w2_pred|/K^(1/2) =      1.01, |u2| =   1.72e-6, Re w1/K = -0.284007, residual = 5.8e-45
+      K = 1e3: Re w2/K^(1/2) =   -1.711791, |w2 - w2_pred|/K^(1/2) =     0.152, |u2| =   3.1e-24, Re w1/K = -0.228213, residual = 1.0e-41
+      K = 1e4: Re w2/K^(1/2) =   -1.744152, |w2 - w2_pred|/K^(1/2) =    0.0509, |u2| =  1.79e-76, Re w1/K = -0.232804, residual = 8.4e-38
+      K = 1e5: Re w2/K^(1/2) =   -1.747066, |w2 - w2_pred|/K^(1/2) =    0.0104, |u2| = 1.16e-240, Re w1/K = -0.2348, residual = 5.7e-34
+      K = 1e6: Re w2/K^(1/2) =   -1.747377, |w2 - w2_pred|/K^(1/2) =    0.0151, |u2| = 1.33e-759, Re w1/K = -0.235438, residual = 2.5e-30
+      K = 1e7: Re w2/K^(1/2) =   -1.747608, |w2 - w2_pred|/K^(1/2) =    0.0014, |u2| = 8.04e-2401, Re w1/K = -0.235664, residual = 1.0e-26
+
+contact t = 2.1: Re zeta0 = -1.08075 e1 (a0 = 1.08075), a = (4.4858 - 2.25851j), phi = (0, 1.0097, -1.7264, 2.0)
+  phi(e3) = -1.7264, phi(e4) = 2.0, phi(-e3-e4) = -0.27358  (sum 0: balancing)
+  cone(e1,e3)      root 0: Re beta =   -1.26295  (corner side)
+      K = 1e2: Re w2/K^(1/2) =   -1.203286, |w2 - w2_pred|/K^(1/2) =      0.12, |u2| =   5.95e-6, Re w1/K = -1.0254, residual = 2.3e-44
+      K = 1e3: Re w2/K^(1/2) =   -1.243503, |w2 - w2_pred|/K^(1/2) =    0.0244, |u2| =  8.36e-18, Re w1/K = -1.06295, residual = 2.3e-40
+      K = 1e4: Re w2/K^(1/2) =   -1.257413, |w2 - w2_pred|/K^(1/2) =     0.054, |u2| =  2.46e-55, Re w1/K = -1.07611, residual = 3.6e-37
+      K = 1e5: Re w2/K^(1/2) =   -1.261308, |w2 - w2_pred|/K^(1/2) =     0.012, |u2| = 5.99e-174, Re w1/K = -1.07932, residual = 4.2e-33
+      K = 1e6: Re w2/K^(1/2) =    -1.26243, |w2 - w2_pred|/K^(1/2) =  0.000555, |u2| = 5.41e-549, Re w1/K = -1.08031, residual = 1.5e-30
+      K = 1e7: Re w2/K^(1/2) =   -1.262783, |w2 - w2_pred|/K^(1/2) =   0.00145, |u2| = 5.55e-1735, Re w1/K = -1.08061, residual = 1.9e-26
+  cone(e1,e3)      root 1: Re beta =    1.26295  (outer side)
+      K = 1e2: no convergence (Could not find root within given toleran)
+      K = 1e3: no convergence (Could not find root within given toleran)
+      K = 1e4: no convergence (Could not find root within given toleran)
+  cone(e1,e4)      root 0: Re beta =    1.09019  (outer side)
+      K = 1e2: no convergence (Could not find root within given toleran)
+      K = 1e3: Re w2/K^(1/2) =    8.491703, |w2 - w2_pred|/K^(1/2) =      7.43, |u2| = 4.18e+116, Re w1/K = -1.04179, residual = 6.3e-41
+      K = 1e4: no convergence (Could not find root within given toleran)
+  cone(e1,e4)      root 1: Re beta =   -1.09019  (corner side)
+      K = 1e2: Re w2/K^(1/2) =   -1.110777, |w2 - w2_pred|/K^(1/2) =     0.196, |u2| =    1.5e-5, Re w1/K = -1.08144, residual = 2.4e-44
+      K = 1e3: Re w2/K^(1/2) =    -1.09725, |w2 - w2_pred|/K^(1/2) =     0.204, |u2| =  8.53e-16, Re w1/K = -1.08302, residual = 1.9e-40
+      K = 1e4: Re w2/K^(1/2) =   -1.093317, |w2 - w2_pred|/K^(1/2) =    0.0395, |u2| =  3.29e-48, Re w1/K = -1.08321, residual = 4.7e-38
+      K = 1e5: Re w2/K^(1/2) =   -1.091234, |w2 - w2_pred|/K^(1/2) =     0.016, |u2| = 1.36e-150, Re w1/K = -1.0817, residual = 1.5e-33
+      K = 1e6: Re w2/K^(1/2) =   -1.090525, |w2 - w2_pred|/K^(1/2) =    0.0027, |u2| = 2.46e-474, Re w1/K = -1.08106, residual = 6.7e-30
+      K = 1e7: Re w2/K^(1/2) =   -1.090294, |w2 - w2_pred|/K^(1/2) =   0.00121, |u2| = 4.3e-1498, Re w1/K = -1.08085, residual = 5.5e-26
+  cone(e1,-e3-e4)  root 0: Re beta =   -7.96975  (corner side)
+      K = 1e2: Re w2/K^(1/2) =   -5.093273, |w2 - w2_pred|/K^(1/2) =      5.97, |u2| =  7.59e-23, Re w1/K = -0.780581, residual = 3.3e-44
+      K = 1e3: Re w2/K^(1/2) =   -7.709488, |w2 - w2_pred|/K^(1/2) =      3.27, |u2| = 1.32e-106, Re w1/K = -1.02345, residual = 2.8e-40
+      K = 1e4: Re w2/K^(1/2) =   -8.178525, |w2 - w2_pred|/K^(1/2) =      1.13, |u2| = 6.47e-356, Re w1/K = -1.07775, residual = 8.2e-37
+      K = 1e5: Re w2/K^(1/2) =   -8.072087, |w2 - w2_pred|/K^(1/2) =     0.267, |u2| = 2.58e-1109, Re w1/K = -1.08183, residual = 5.6e-34
+      K = 1e6: Re w2/K^(1/2) =   -8.003873, |w2 - w2_pred|/K^(1/2) =     0.088, |u2| = 9.16e-3477, Re w1/K = -1.08122, residual = 7.2e-31
+      K = 1e7: Re w2/K^(1/2) =   -7.980768, |w2 - w2_pred|/K^(1/2) =    0.0246, |u2| = 3.43e-10961, Re w1/K = -1.08091, residual = 3.3e-26
+  cone(e1,-e3-e4)  root 1: Re beta =    7.96975  (outer side)
+      K = 1e2: no convergence (Could not find root within given toleran)
+      K = 1e3: no convergence (Could not find root within given toleran)
+      K = 1e4: no convergence (Could not find root within given toleran)
+
+====================================================================================================
+Part 2: interior contact of multiplicity 2 at cone(e1, e3) (Lemma EM)
+====================================================================================================
+
+contact z' = ((0.0 + 1.077j), -1, (0.0 - 0.4j)), Re omega0 = (-0.71392, -1)
+  root 0:
+    K = 1e2: K^(1/2) |omega_K - omega0(theta_K)| =  0.7838769 (predicted 0.8076222), Re omega_K = (-0.64826, -1.0436), residual = 8.9e-44
+    K = 1e3: K^(1/2) |omega_K - omega0(theta_K)| =  0.8271838 (predicted 0.8361351), Re omega_K = (-0.70463, -1.0115), residual = 2.1e-40
+    K = 1e4: K^(1/2) |omega_K - omega0(theta_K)| =  0.8308766 (predicted 0.8338467), Re omega_K = (-0.71094, -1.0046), residual = 6.1e-37
+    K = 1e5: K^(1/2) |omega_K - omega0(theta_K)| =  0.8325986 (predicted 0.8335517), Re omega_K = (-0.71292, -1.0016), residual = 7.2e-34
+    K = 1e6: K^(1/2) |omega_K - omega0(theta_K)| =  0.8332647 (predicted 0.8335675), Re omega_K = (-0.71361, -1.0005), residual = 2.2e-30
+    K = 1e7: K^(1/2) |omega_K - omega0(theta_K)| =  0.8334716 (predicted 0.8335675), Re omega_K = (-0.71382, -1.0002), residual = 2.5e-27
+  root 1:
+    K = 1e2: K^(1/2) |omega_K - omega0(theta_K)| =   0.844249 (predicted 0.8076222), Re omega_K = (-0.70646, -0.95161), residual = 6.9e-44
+    K = 1e3: K^(1/2) |omega_K - omega0(theta_K)| =  0.8463619 (predicted 0.8361351), Re omega_K = (-0.72431, -0.9808), residual = 1.7e-40
+    K = 1e4: K^(1/2) |omega_K - omega0(theta_K)| =  0.8369448 (predicted 0.8338467), Re omega_K = (-0.71716, -0.99493), residual = 3.9e-37
+    K = 1e5: K^(1/2) |omega_K - omega0(theta_K)| =  0.8345177 (predicted 0.8335517), Re omega_K = (-0.71489, -0.9985), residual = 9.1e-34
+    K = 1e6: K^(1/2) |omega_K - omega0(theta_K)| =  0.8338716 (predicted 0.8335675), Re omega_K = (-0.71423, -0.99951), residual = 4.0e-30
+    K = 1e7: K^(1/2) |omega_K - omega0(theta_K)| =  0.8336635 (predicted 0.8335675), Re omega_K = (-0.71402, -0.99985), residual = 2.4e-27
+
+contact z' = ((0.0 + 1.6401j), -1, (0.0 - 1.3j)), Re omega0 = (-1.9181, -1)
+  root 0:
+    K = 1e2: K^(1/2) |omega_K - omega0(theta_K)| =   2.204215 (predicted 2.341404), Re omega_K = (-1.8502, -1.0851), residual = 7.5e-44
+    K = 1e3: K^(1/2) |omega_K - omega0(theta_K)| =   2.207216 (predicted 2.246396), Re omega_K = (-1.8923, -1.0354), residual = 1.1e-39
+    K = 1e4: K^(1/2) |omega_K - omega0(theta_K)| =   2.231634 (predicted 2.24392), Re omega_K = (-1.91, -1.0111), residual = 4.9e-36
+    K = 1e5: K^(1/2) |omega_K - omega0(theta_K)| =    2.23959 (predicted 2.243461), Re omega_K = (-1.9155, -1.0036), residual = 2.6e-32
+    K = 1e6: K^(1/2) |omega_K - omega0(theta_K)| =   2.242202 (predicted 2.243424), Re omega_K = (-1.9173, -1.0011), residual = 2.9e-29
+    K = 1e7: K^(1/2) |omega_K - omega0(theta_K)| =   2.243055 (predicted 2.243442), Re omega_K = (-1.9178, -1.0004), residual = 1.1e-25
+  root 1:
+    K = 1e2: K^(1/2) |omega_K - omega0(theta_K)| =   2.453491 (predicted 2.341404), Re omega_K = (-2.008, -0.8646), residual = 2.4e-43
+    K = 1e3: K^(1/2) |omega_K - omega0(theta_K)| =   2.284143 (predicted 2.246396), Re omega_K = (-1.9424, -0.9641), residual = 1.4e-39
+    K = 1e4: K^(1/2) |omega_K - omega0(theta_K)| =   2.256068 (predicted 2.24392), Re omega_K = (-1.9258, -0.98844), residual = 7.4e-36
+    K = 1e5: K^(1/2) |omega_K - omega0(theta_K)| =   2.247318 (predicted 2.243461), Re omega_K = (-1.9206, -0.9964), residual = 2.5e-32
+    K = 1e6: K^(1/2) |omega_K - omega0(theta_K)| =   2.244645 (predicted 2.243424), Re omega_K = (-1.9189, -0.99888), residual = 2.1e-29
+    K = 1e7: K^(1/2) |omega_K - omega0(theta_K)| =   2.243828 (predicted 2.243442), Re omega_K = (-1.9183, -0.99964), residual = 1.3e-25

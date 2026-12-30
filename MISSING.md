@@ -49,7 +49,10 @@ generically reduced cone [P, Gal] (§2.4).
      types: wall contacts at divisors of coset or point type, and node charts at dependent
      corners (`combined/NONSCHON_N4.md`, `combined/SNC_REAL.md`).
 
-   For n = 4 what is left is C not generically reduced (§2.4); for n ≥ 5 all of it.
+   For n = 4 what is left is C not generically reduced (§2.4). There Theorem N4MR of
+   `combined/MULT_GLOBAL.md` [P, Gal] (X a free complete intersection, W schön) leaves an
+   explicit list of closed conditions, one kind per kind of component, none known to occur at
+   every component of one product. For n ≥ 5 all of it.
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
@@ -57,7 +60,10 @@ generically reduced cone [P, Gal] (§2.4).
        carry deg χ points per lattice point.
      * Its positivity, the analogue of Gallinaro's Lemma 7.9, is open for generically reduced C
        (Question MP, `combined/GLOBAL_N4.md` §5), and no longer needed for n = 4. It fails
-       without reducedness, while points still exist.
+       without reducedness, while points still exist: Example CI of `combined/MULT_PLANES.md` is
+       a free complete intersection with W schön, C = 3·Π_ℂ, (E) failing, leading count 0, and
+       ≍ R^{5/3} exponential points in B_R; at a D2 plane with unpinned ends the count is
+       ≫ R^{1+θ} (Proposition UPC of `combined/MULT_UNPINNED.md`).
    * The far field at a real point, with the balancing of Trop(W) in the slices parallel to its
      tangent plane and at the rays of that plane, shows that a non-real component in no real
      hyperplane with a real point gives points (Propositions HQ₂, HQ₄, Theorem HR). With
@@ -128,20 +134,57 @@ I(X).
    ≍ R² points (Theorem KD, Proposition KD₂ and Corollary KD₄ of `combined/GLOBAL_N4.md` §4): the
    degree of χ, on polydiscs adapted to the bad set of χ when the offset is frozen. With a
    moving coincidence value, Corollary RP₂ of `combined/PRODUCTS_SURFACE.md` applies.
-2. **A rational real plane where (E) fails** (W fibred by curves in cosets of the plane's torus):
-   the two-scale core of Proposition D2₀⁺ with B = 0 at a multiple zero, or with the fibre a union
-   of torus cosets in the zero direction. (With no zero at the first non-vanishing order the
-   component is empty, which is allowed but not enough on its own.)
+2. **A rational real plane where (E) fails** (W fibred by curves in cosets of the plane's torus).
+   * *Generically reduced along the plane:* the quotient y′ is pinned (Lemma D2₀), and the
+     two-scale core of Proposition D2₀⁺ is left only with the fibre a union of torus cosets in
+     the zero direction. The order of the zero does not matter, by the Weierstrass preparation
+     theorem (Corollary PN₁ of `combined/MULT_PLANES.md`). (With no zero at the first
+     non-vanishing order the component is empty, which is allowed but not enough on its own.)
+   * *Not reduced along the plane:* the ends of X over good directions are pinned and unpinned
+     sheets. Pinned sheets carry Lemma D2₀ and Proposition D2₀⁺ sheet by sheet (Proposition PN,
+     Corollary PN₁ there), and a moving pinned value gives points when e^{β₀} meets W′ at a
+     non-real direction (Proposition PN₂ there). Unpinned sheets (y′ ≍ |z|^θ, 0 < θ < 1) give
+     ≫ R^{1+θ} points: the quotient condition is one equation with a free lattice index (Corollary
+     UP₄, Propositions UP, UP_ℝ, UPC of `combined/MULT_UNPINNED.md`). Left: the degenerate
+     sheets, (U1)–(U3) or (T5) failing at every puncture, and the degenerate cases of PN₁, PN₂.
+   * *A cone made of such planes* is C = m·Π_ℂ for one plane, m = deg X ≥ 2 (Lemma G4m of
+     `combined/MULT_PLANES.md`; no complete-intersection or reducedness hypothesis). It gives
+     points outside (Δ0)–(Δ3) of Corollary UP₅ of `combined/MULT_UNPINNED.md`, and when π(X) is
+     a curve outside Question OV (Theorem NR of `combined/MULT_PLANES.md`).
 3. *Empty.* A non-real component in no real hyperplane gives points: by Theorem H if it has no
    real point, by Theorem HR of `combined/GLOBAL_N4.md` if it has one (the far field at a real
    point, with the balancing of Trop(W) in the slices parallel to the tangent plane and at the
    rays of that plane), and by Lemma CYL if W is invariant under a one-dimensional subtorus.
-4. **Non-reduced components (M):** no simple initial root at any weight; the blind case of
-   Corollary KS₂ at a multiple root of g; non-real reduced normals; sign failures at every
-   corner.
+4. **Other components of multiplicity m ≥ 2 (M).**
+   * *Non-real, or real without a real arc* (`combined/MULT_GLOBAL.md`): good unless some ray of
+     Trop(W) carries a blind arc of their contacts (C′ not curvilinear, the next-order invariant
+     a ≡ 0 on C′, the exceptions (E1)–(E3) of Corollary BS₂, or (E2) at m = 2 with an omitted
+     constant value, Proposition BW), by Theorems HM, HRM and Corollary HM₁. Theorem E_m needs
+     only an isolated root (Lemma EM).
+   * *Real with a real arc, not a rational plane* (`combined/BRANCHES_M.md`): near a generic
+     real direction X is a union of branches, Puiseux graphs over C′ of weight α_b < 1 (Lemma
+     BI). A branch of positive weight gives points at every corner where N_σ^{−1}Im Ω_b lies in
+     the open quadrant (Theorem BP): no simple, or even isolated, initial root is needed. A
+     branch of weight ≤ 0 gives points by Theorem B0 [Gal], or at an omitted rational
+     coincidence by Proposition LSB. Left, as closed identities along an arc of C′_ℝ, (A1)–(A2)
+     (every branch of weight ≤ 0 with a constant coincidence value and a degenerate next order)
+     or (B1)–(B2) (every branch of positive weight blind: an improper normal projection, or
+     every rotated leading vector on a ray half-line with the second order failing,
+     Propositions SO, SO₂); §9 there.
+   * *Rational planes with (E)* (`combined/MULT_GLOBAL.md`): the end of X is m branches with
+     Puiseux exponents < 1, and the plane is good unless every branch is of kinds (R1)–(R3) of
+     Theorem KDM (a bounded branch with moving coincidence value in the bad set of χ, an escaping
+     branch with real direction on the image of a ray, an oscillating branch in the frozen
+     rank-one case).
 5. **The rest of D2** (for every free W, Proposition TD of `combined/SNC_REAL.md`): non-affine
-   first-order data without a root, hyperplane fibres in case B. A divisor in R horizontal over
-   the quotient curve always exists on a suitable snc compactification (Lemma OD there).
+   first-order data without a root (on pinned sheets: moving pinned values whose exponential
+   misses W′ at every non-real direction, Proposition PN₂ of `combined/MULT_PLANES.md`). In case
+   B, line fibres give points when their direction varies (Proposition VD there) or is constant
+   and irrational (Proposition DBM there, with density); with a constant rational direction v
+   they give points unless ℝv carries a ray of the generic fibre of W → W′ and the omitted values
+   of one character catch every quotient point (Proposition CD, Question OV there). A divisor in
+   R horizontal over the quotient curve always exists on a suitable snc compactification (Lemma
+   OD of `combined/SNC_REAL.md`).
 
 Where n = 4 stands. By Theorem N4 of `combined/GLOBAL_N4.md` [P, Gal], X × W has infinitely
 many exponential points when X and W are free and C is generically reduced: items 1 and 3 are
@@ -159,8 +202,18 @@ components that may carry no points.
   GC (Theorem PSR and Corollary N4R of `combined/SNC_REAL.md`). Proposition TRS of
   `combined/NONCI_N4.md` checks that the two changes combine.
 
-What is left for n = 4: C not generically reduced (item 4). (X not free does not arise: freeness
-of X × W, in the sense of Bays–Kirby's Definition 7.1, includes it.)
+What is left for n = 4: C not generically reduced. For X a free complete intersection and W
+schön, Theorem N4MR of `combined/MULT_GLOBAL.md` [P, Gal] says that X × W has infinitely many
+exponential points unless
+* C = m·Π_ℂ for one rational plane without (E), m = deg X ≥ 2, with every sheet and puncture in
+  (Δ0)–(Δ3) of Corollary UP₅ of `combined/MULT_UNPINNED.md`, every pinned sheet degenerate, and,
+  when π(X) is a curve, Question OV of `combined/MULT_PLANES.md` answered yes; or
+* some component is not a rational plane without (E), and every component is a reduced D2 plane
+  or in the residue of items 2 (non-reduced planes) and 4 above.
+
+The non-reduced charts have not been combined with the linkage of `combined/NONCI_N4.md` or the
+snc charts for non-schön W. (X not free does not arise: freeness of X × W, in the sense of
+Bays–Kirby's Definition 7.1, includes it.)
 
 ## 3. Density: what is left
 
@@ -169,8 +222,20 @@ Z_GK, ZR, ZI_K, ZI_KK, PCZ and others), except:
 * aligned resonances in rank ≥ 2 (failures of Theorem ZR);
 * K-adic rays failing (ND), reduced to the genericity condition (OP3) and the non-vanishing (Q);
   the LS_V′ (iii)/(iv) charts;
-* Rouché charts at initial components of multiplicity ≥ 2;
-* E⁺-type charts whose edge polynomial has only multiple roots;
+* Rouché charts at initial components of multiplicity ≥ 2, except the (M) end charts of
+  products: Corollary ZB of `combined/BRANCHES_M.md` gives density at every point of Theorem BP
+  under (NT_b), or for free X, so Corollaries Z⁺⁺₂ and Z⁺⁺₂′ hold at isolated roots of any
+  multiplicity;
+* E⁺-type charts whose edge polynomial has only multiple roots, except Theorem E⁺₂ for products,
+  where Corollaries Z⁺₂ and Z⁺₂′ hold at multiple edge roots (Corollary ZB);
+* the (M) charts on branches of `combined/BRANCHES_M.md` (Propositions SO and SO₂, Theorem B0
+  and Proposition LSB), and the global charts at components of multiplicity ≥ 2 of
+  `combined/MULT_GLOBAL.md` (Lemma EM, Corollary BS₂, Propositions BW, KE, KO; Corollary KD₃
+  holds on the bounded branches of a rational plane outside (R1));
+* at non-reduced D2 planes: the points of Propositions UP, UP_ℝ, UPC of
+  `combined/MULT_UNPINNED.md` (not attempted), and in case B the line fibres of
+  `combined/MULT_PLANES.md` §3 with varying direction without (DV), or with a constant rational
+  direction, where over each quotient point the exponential points lie on finitely many lines;
 * s = 1 log-scale points at the real corner charts at irrational directions, and the conditions
   (D-free), (Seg), (ν₁) failing;
 * non-products: the Kronecker-type and log-scale charts on components in rational hyperplanes;
@@ -204,7 +269,11 @@ Every [P] result. In order of how much rests on it:
    `combined/GLOBAL_N4.md` §§2, 4, 5). For X not a complete intersection, the linkage of
    `combined/NONCI_N4.md` (Lemma GL and Propositions TRX, TRS with their tables). For W not
    schön, Lemmas SK, WD, PIN, Theorem LSD and Theorem HS of `combined/NONSCHON_N4.md`, and
-   Lemma QR and Theorem GCR of `combined/SNC_REAL.md`.
+   Lemma QR and Theorem GCR of `combined/SNC_REAL.md`. For C not generically reduced, Theorem BP
+   and Lemma BI of `combined/BRANCHES_M.md`; Lemmas EM, ME, Proposition BS, Corollary BS₂,
+   Theorems HM, HRM, KDM and N4MR of `combined/MULT_GLOBAL.md`; Lemma G4m, Proposition PN,
+   Corollary PN₁, Proposition PN₂ and Theorem NR of `combined/MULT_PLANES.md`; Proposition UP
+   and Corollary UP₄ of `combined/MULT_UNPINNED.md`.
 5. On route B, `proof_side/LEMMA_G.md` §4 (a specialist's check).
 
 Also to confirm with an expert: that the classes "hypersurface × free curve" for n ≥ 3 are new

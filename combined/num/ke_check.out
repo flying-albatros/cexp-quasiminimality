@@ -1,0 +1,21 @@
+kappa = R*(cos t, sin t) rounded, t = 0.6; rho_pm = Re(pm sqrt(2 pi i g(kappa_hat))(1, h))
+
+branch -: rho = (-1.86542, -2.07848)
+  |kappa| = 1e2: iterations =   5, Re y_v/|kappa|^(1/2) = (-1.86304, -2.00573), |u - 2 pi i kappa|/|kappa|^(1/2) = 0.2196, res X = 9.7e-42, res W = 1.4e-39
+  |kappa| = 1e3: iterations =   3, Re y_v/|kappa|^(1/2) = (-1.86504, -2.05591), |u - 2 pi i kappa|/|kappa|^(1/2) = 0.06948, res X = 5.5e-42, res W = 1.4e-38
+  |kappa| = 1e4: iterations =   2, Re y_v/|kappa|^(1/2) = (-1.86539, -2.07145), |u - 2 pi i kappa|/|kappa|^(1/2) = 0.02197, res X = 1.2e-41, res W = 5.6e-37
+  |kappa| = 1e5: iterations =   2, Re y_v/|kappa|^(1/2) = (-1.86542, -2.07626), |u - 2 pi i kappa|/|kappa|^(1/2) = 0.006948, res X = 1.3e-41, res W = 1.5e-36
+  |kappa| = 1e6: iterations =   2, Re y_v/|kappa|^(1/2) = (-1.86542, -2.07778), |u - 2 pi i kappa|/|kappa|^(1/2) = 0.002197, res X = 5.7e-42, res W = 4.6e-35
+  |kappa| = 1e7: iterations =   2, Re y_v/|kappa|^(1/2) = (-1.86542, -2.07826), |u - 2 pi i kappa|/|kappa|^(1/2) = 0.0006948, res X = 9.6e-42, res W = 4.0e-34
+  |kappa| = 1e8: iterations =   2, Re y_v/|kappa|^(1/2) = (-1.86542, -2.07841), |u - 2 pi i kappa|/|kappa|^(1/2) = 0.0002197, res X = 4.4e-42, res W = 2.3e-33
+  |kappa| = 1e9: iterations =   2, Re y_v/|kappa|^(1/2) = (-1.86542, -2.07846), |u - 2 pi i kappa|/|kappa|^(1/2) = 6.948e-5, res X = 1.0e-41, res W = 1.4e-32
+
+branch +: rho = (1.86542, 2.07848)
+  |kappa| = 1e2: iterations =  24, Re y_v/|kappa|^(1/2) = (1.91103, 2.22589), |u - 2 pi i kappa|/|kappa|^(1/2) = 2.197, res X = 9.9e-44, res W = 8.1e-33
+  |kappa| = 1e3: iterations =  18, Re y_v/|kappa|^(1/2) = (1.87887, 2.12368), |u - 2 pi i kappa|/|kappa|^(1/2) = 2.113, res X = 1.3e-47, res W = 7.4e-33
+  |kappa| = 1e4: iterations =  15, Re y_v/|kappa|^(1/2) = (1.86961, 2.09267), |u - 2 pi i kappa|/|kappa|^(1/2) = 2.089, res X = 6.3e-63, res W = 3.4e-34
+  |kappa| = 1e5: iterations =  13, Re y_v/|kappa|^(1/2) = (1.86675, 2.08296), |u - 2 pi i kappa|/|kappa|^(1/2) = 2.082, res X = 3.4e-105, res W = 2.0e-35
+  |kappa| = 1e6: iterations =  11, Re y_v/|kappa|^(1/2) = (1.86584, 2.0799), |u - 2 pi i kappa|/|kappa|^(1/2) = 2.08, res X = 1.1e-242, res W = 1.2e-34
+  |kappa| = 1e7: iterations =  10, Re y_v/|kappa|^(1/2) = (1.86556, 2.07893), |u - 2 pi i kappa|/|kappa|^(1/2) = 2.079, res X = 4.6e-674, res W = 9.0e-36
+  |kappa| = 1e8: iterations =   9, Re y_v/|kappa|^(1/2) = (1.86547, 2.07862), |u - 2 pi i kappa|/|kappa|^(1/2) = 2.079, res X = 1.7e-2041, res W = 7.0e-36
+  |kappa| = 1e9: iterations =   8, Re y_v/|kappa|^(1/2) = (1.86544, 2.07853), |u - 2 pi i kappa|/|kappa|^(1/2) = 2.079, res X = 1.3e-6365, res W = 5.4e-35

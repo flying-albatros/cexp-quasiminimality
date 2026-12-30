@@ -1,0 +1,35 @@
+(P1) e = 1: c = 1 + e (pinned value on W')
+  zeta1 = ((0.266064 - 0.135914j), (2.3028 - 1.31548j)), Im(zeta1_4/zeta1_3) = -0.414735
+  j =    -5: |z| =   251.2218, |y' - (0,1)| =  0.009253, |y'-(0,1)|*|z|^(1/e) =  2.3245, |t/w^(1/2)| =  0.9362, |t/w| =   0.0963, angle(z, zeta1) =  0.00405, residual = 1.49e-51
+  j =   -10: |z| =   532.2979, |y' - (0,1)| =  0.004369, |y'-(0,1)|*|z|^(1/e) =  2.3259, |t/w^(1/2)| = 0.64447, |t/w| =   0.0456, angle(z, zeta1) =  0.00192, residual = 1.09e-51
+  j =   -20: |z| =   1093.493, |y' - (0,1)| =  0.002128, |y'-(0,1)|*|z|^(1/e) =  2.3265, |t/w^(1/2)| = 0.45008, |t/w| =   0.0222, angle(z, zeta1) = 0.000933, residual = 2.76e-51
+  j =   -40: |z| =   2215.984, |y' - (0,1)| =   0.00105, |y'-(0,1)|*|z|^(1/e) =  2.3268, |t/w^(1/2)| = 0.31632, |t/w| =    0.011, angle(z, zeta1) = 0.000461, residual = 1.34e-51
+  j =   -80: |z| =   4461.014, |y' - (0,1)| = 0.0005216, |y'-(0,1)|*|z|^(1/e) =  2.3269, |t/w^(1/2)| = 0.22299, |t/w| =  0.00545, angle(z, zeta1) = 0.000229, residual = 8.58e-52
+  j =  -160: |z| =     8951.1, |y' - (0,1)| =   0.00026, |y'-(0,1)|*|z|^(1/e) =   2.327, |t/w^(1/2)| = 0.15744, |t/w| =  0.00272, angle(z, zeta1) = 0.000114, residual = 1.34e-51
+  j =  -320: |z| =   17931.28, |y' - (0,1)| = 0.0001298, |y'-(0,1)|*|z|^(1/e) =   2.327, |t/w^(1/2)| = 0.11124, |t/w| =  0.00136, angle(z, zeta1) =  5.69e-5, residual = 1.34e-51
+  j =  -640: |z| =   35891.66, |y' - (0,1)| =  6.484e-5, |y'-(0,1)|*|z|^(1/e) =   2.327, |t/w^(1/2)| = 0.078632, |t/w| = 0.000678, angle(z, zeta1) =  2.84e-5, residual = 8.35e-52
+(P1) control: c = 1 + e + 0.1 (pinned value off W')
+  zeta1 = ((0.266064 - 0.135914j), (2.3028 - 1.31548j)), Im(zeta1_4/zeta1_3) = -0.414735
+  j =    -5: no convergence (Could not find root within given tolerance. (0.009)
+  j =   -10: no convergence (Could not find root within given tolerance. (0.009)
+  j =   -20: no convergence (Could not find root within given tolerance. (0.009)
+  j =   -40: no convergence (Could not find root within given tolerance. (0.009)
+  j =   -80: no convergence (Could not find root within given tolerance. (0.009)
+(P2) e = 2: c = 1 + e (pinned value on W')
+  predicted |tau0| = |t/w^(1/2)| limit = (1 + 1/e)|L1(zeta1)|^(1/2)/|L1(zeta1)(l1 - l2)| = 8.0167937
+  zeta1 = ((-0.995045 - 0.369453j), (5.57234 - 2.71672j)), Im(zeta1_4/zeta1_3) = 4.22681
+  j =     5: |z| =   245.3794, |y' - (0,1)| =    0.1473, |y'-(0,1)|*|z|^(1/e) =  2.3077, |t/w^(1/2)| =  8.8847, |t/w| =     1.55, angle(z, zeta1) =   0.0349, residual = 6.68e-52
+  j =    10: |z| =   445.2307, |y' - (0,1)| =    0.1108, |y'-(0,1)|*|z|^(1/e) =  2.3374, |t/w^(1/2)| =  8.6361, |t/w| =     1.09, angle(z, zeta1) =   0.0258, residual = 1.34e-51
+  j =    20: |z| =   837.3886, |y' - (0,1)| =   0.08156, |y'-(0,1)|*|z|^(1/e) =    2.36, |t/w^(1/2)| =  8.4552, |t/w| =    0.767, angle(z, zeta1) =   0.0188, residual = 1.35e-51
+  j =    40: |z| =   1610.448, |y' - (0,1)| =   0.05922, |y'-(0,1)|*|z|^(1/e) =  2.3766, |t/w^(1/2)| =  8.3262, |t/w| =    0.538, angle(z, zeta1) =   0.0135, residual = 1.43e-51
+  j =    80: |z| =   3140.187, |y' - (0,1)| =   0.04262, |y'-(0,1)|*|z|^(1/e) =  2.3885, |t/w^(1/2)| =   8.235, |t/w| =    0.377, angle(z, zeta1) =  0.00966, residual = 2.83e-51
+  j =   160: |z| =   6176.154, |y' - (0,1)| =    0.0305, |y'-(0,1)|*|z|^(1/e) =  2.3969, |t/w^(1/2)| =  8.1707, |t/w| =    0.265, angle(z, zeta1) =  0.00688, residual = 6.68e-52
+  j =   320: |z| =   12214.58, |y' - (0,1)| =   0.02174, |y'-(0,1)|*|z|^(1/e) =  2.4029, |t/w^(1/2)| =  8.1254, |t/w| =    0.187, angle(z, zeta1) =  0.00489, residual = 2.7e-51
+  j =   640: |z| =   24243.86, |y' - (0,1)| =   0.01546, |y'-(0,1)|*|z|^(1/e) =  2.4071, |t/w^(1/2)| =  8.0935, |t/w| =    0.131, angle(z, zeta1) =  0.00347, residual = 1.89e-51
+(P2) control: c = 1 + e + 0.1 (pinned value off W')
+  zeta1 = ((-0.995045 - 0.369453j), (5.57234 - 2.71672j)), Im(zeta1_4/zeta1_3) = 4.22681
+  j =     5: no convergence (Could not find root within given tolerance. (0.009)
+  j =    10: no convergence (Could not find root within given tolerance. (0.009)
+  j =    20: no convergence (Could not find root within given tolerance. (0.009)
+  j =    40: no convergence (Could not find root within given tolerance. (0.009)
+  j =    80: no convergence (Could not find root within given tolerance. (0.009)

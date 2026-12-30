@@ -77,7 +77,7 @@ fibred by curves in cosets of exp(R).
 * **Rotundity.** For a rational M′: ℂ^{n−r} → ℂ^k, apply rotundity of X × W to M′∘π. This gives
   dim M′(X′) + dim [M′](W′) ≥ k. ∎
 
-*Correction (deg X′ = 1).* Gallinaro's theorem gives an exponential point of X′ × W′, and the
+*The case deg X′ = 1.* Gallinaro's theorem gives an exponential point of X′ × W′, and the
 lift needs one in π(X). That is automatic when π|_X is finite, that is, when C_X ∩ ker π = 0, so
 that π(X) = X′. Otherwise it needs the points of X′ × W′ to avoid the proper closed set
 X′ ∖ π(X), which Theorem PCZ gives for deg X′ ≥ 2. Lemma AH below gives it for an
@@ -1779,8 +1779,10 @@ Notation: π: ℂⁿ → ℂⁿ/R_ℂ ≅ ℂ^{n−r} and [π] are the quotient 
 unimodular change of coordinates, R = 0 ⊕ ℚ^r, y = (y′, z) and s = (s′, s_R).
 
 > **Lemma D2 (structure) [P].** Let C′ be an irreducible component of C whose real points are
-> Zariski dense in it. Suppose (E) fails at the smooth real points of C′ in a non-empty open
-> subset of C′_ℝ. Then there is a rational R ⊆ ℚⁿ of dimension r ≥ 1 with these properties.
+> Zariski dense in it. Suppose (E) fails at the smooth real points of C′_red in a non-empty open
+> subset of C′_ℝ, with L(ξ) a matrix whose kernel is T_ξC′_red (Lemma EC of `MULT_PLANES.md`;
+> for C reduced along C′ this is the matrix of rows ∇F_i(ξ)). Then there is a rational R ⊆ ℚⁿ
+> of dimension r ≥ 1 with these properties.
 > * (a) W is fibred by curves in cosets of T_R. That is, W′ := [π](W) is a free curve in
 >   (ℂ^×)^{n−r}, and for generic w′ ∈ W′ each component of W_{w′} := {s_R : (w′, s_R) ∈ W} is a
 >   curve that lies in no coset of a proper subtorus of T_R.
@@ -1832,9 +1834,13 @@ unimodular change of coordinates, R = 0 ⊕ ℚ^r, y = (y′, z) and s = (s′, 
    contains a dense open subset of X′ × W′, and Z contains a dense open subset of the irreducible
    X × W. Hence Z = X × W. ∎
 
-* (B2) fails when generic fibres of X have hyperplane components. Theorem PC still applies to a
-  hyperplane fibre {μ·z = c} with μ ∉ ℝ·ℚ^r, but the rational μ occur on a countable union of
-  closed sets, which the countable set of exponential points of X′ × W′ might fill. Not pursued.
+* (B2) fails when generic fibres of X have hyperplane components. For n = 4 the fibres are then
+  unions of lines (Lemma LF of `MULT_PLANES.md`). Theorem PCZ, or Corollary PCZ₁, applies to a
+  line fibre {μ·z = c} with μ ∉ ℂ·ℚ^r (for μ ∈ ℂ·ℚ^r the line is rational, and the fibre problem
+  asks a character to take a value on a curve). Varying directions give points (Proposition VD
+  there: only finitely many rational directions can carry omitted values, Lemma FW(c)); a
+  constant irrational direction gives density (Proposition DBM there); a constant rational one
+  is Proposition CD and Question OV there.
 * Existence needs only one base point in 𝒢.
 
 **The R-orbit chart.** Now drop case B. Let ρ be a ray of Trop(W) with primitive vector v := v_ρ,
@@ -2058,9 +2064,11 @@ leave no freedom at all.
     z(w) = wζ₁ + w^{1−1/m}τ(w)ζ₂, still asymptotic to the direction ζ₁. In step 2 the exponents
     gain sublinear terms τ₀(λ·ζ₂)w^{1−1/m}. They move the zeros of step 3 by o(|w|) and do not
     affect the dominance of the edge terms, which is linear in |w|. So the simple zero is not
-    needed; only B = 0 at a multiple zero is left. (For a first non-zero f_j, j ≥ 2, the same
-    scaling t = τw^{1−1/m} applies, with B from the next degree.) `num/d2mult_check.py` (§5)
-    checks a double zero.
+    needed. When B = 0 the next terms decide, and the Weierstrass preparation theorem in (t/w,
+    w^{−1}) always gives zeros t(w) = o(|w|) of ψ (Corollary PN₁(d) of `MULT_PLANES.md`): the order
+    of the zero and the value of B do not matter. (For a first non-zero f_j, j ≥ 2, the same scaling
+    t = τw^{1−1/m} applies, with B from the next degree.) `num/d2mult_check.py` (§5) checks a double
+    zero.
   * *No zero.* If f_j has no zero direction off the finitely many directions where C is singular
     or meets another component, then on every compact set Θ of good directions
     |ψ(y′(z))| ≥ c_Θ|z|^{−j}, so e^{y′} ∉ W′ there: C′ carries no exponential points with
@@ -2075,8 +2083,8 @@ leave no freedom at all.
     F = e^{μw}(Σ_λ a_λ + O(1/|w|)) has no zeros for large |w| unless Σ_λ a_λ = 0, and then the
     next term of the expansion decides.
   * So for n = 4 the D2₀ components with e^{−b₀} ∈ W′ are good, or empty near all good
-    directions, except when B = 0 at a multiple zero or the fibre over w′₀ is made of T_v-cosets
-    in the direction of the zero.
+    directions, except when the fibre over w′₀ is made of T_v-cosets in the direction of the
+    zero.
 
 * **The dichotomy for n = 4.** With Lemma D2₀(b): when C′ = R_ℂ and c̃ is constant, C′ carries no
   exponential points if e^{−b₀} ∉ W′, and infinitely many if e^{−b₀} ∈ W′, under the conditions
@@ -2104,11 +2112,13 @@ leave no freedom at all.
   Proposition D2₀⁺ (no simple zero direction, a singular point of W′). In the
   degenerate cases after Proposition D2₀⁺, multiple zeros with B ≠ 0 and singular points of
   W′ go through; no zero at the first non-vanishing order makes C′ empty near its good
-  directions; left are B = 0 at a multiple zero and coset fibres in the direction of the zero.
-* Non-affine c̃ (degrees ≥ 3) without a root of the limit system; rays of R whose boundary curves
-  are vertical, or the absence of rays in R.
-* Hyperplane fibres in case B, and components C′ with small real locus, where Lemma D2(b) is not
-  available.
+  directions; left are coset fibres in the direction of the zero (Corollary PN₁ of
+  `MULT_PLANES.md` covers zeros of any order, and the pinned sheets of non-reduced planes).
+* Non-affine c̃ (degrees ≥ 3) without a root of the limit system. Rays of R with vertical
+  boundary curves are no obstruction: some divisor in R is horizontal on a suitable snc
+  compactification (Lemma OD of `SNC_REAL.md`).
+* In case B, line fibres of a constant rational direction (Question OV of `MULT_PLANES.md`), and
+  components C′ with small real locus, where Lemma D2(b) is not available.
 * Density at RO₂ points. The approximants involve log g(0, w) along D_ρ, which is not algebraic, so
   the vertex argument of Theorem Z_m does not apply as it stands.
 
@@ -2158,6 +2168,10 @@ Lemma X_e supplies the corner.
 * Hence every point of ℝ² off the images of the rays, and off the images of the cones on which
   S_ξ is not injective (these are lines), lies in the interior of S_ξ(σ) for some maximal σ with
   N_σ(ξ) invertible. ∎
+
+* The lines can be replaced by the closed half-lines S_ξ(ℝ_{≥0}v_ρ) of the rays (Lemma HL of
+  `BRANCHES_M.md`). Theorem E⁺⁺₂ below holds at every isolated root of (#), of any multiplicity,
+  with Rouché at positive local degree (Proposition IR there).
 
 > **Theorem E⁺⁺₂ (a non-curvilinear multiple real component) [P].** Assume (E⁺⁺₂1), (TQ) and
 > c ≢ 0 on C′. Let ξ̂₀ ∈ C′_ℝ be generic, ω₀ a simple root of (#) at ξ̂₀, and σ a maximal cone of

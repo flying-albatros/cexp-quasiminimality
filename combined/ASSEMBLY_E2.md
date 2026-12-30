@@ -99,12 +99,15 @@ an explicit residue.
 | (S), real type, s = 1, w* omitted | (E), (ν), h_D non-constant, automatic for n = 4 and schön W by Lemma HD(a) (Theorem GC, then LS₂c or LS₂(α); for non-schön W on an snc compactification, Lemma NS) | rank ker L ∩ ℤⁿ ≥ 2, with (BC-ND) (Lemma PL; LS₂c in case (γ)); or ξ₀ rational and, on one ray, t ∉ ℚ or (ρ_c) at LS₂c, or (ρ) at LS₂(α) (Proposition Z_LS₂) |
 | (S), real type, s = 2, w* omitted | the transversality conditions of Theorem BC₂ | a sheet plane through ξ₀ and (BC-ND) (Theorem Z_BC₂) |
 | (T) | a non-degenerate contact of the tangent-cone quotient Q₁ (Lemma TC), for instance for almost every linear position when Q₁ has no real points | always at the resulting E_m contact (Theorem Z_m) |
-| (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | a simple edge root and (NT) (Corollary Z⁺₂), or a simple edge root and X free (Corollary Z⁺₂′) |
-| (M), curvilinear, (c) holds (for m = 2: θ* ≤ 0) | (E) and (F) or a non-exceptional value (Corollary KS₂) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary Z_KS₂) [Gal] |
-| (M), non-curvilinear: F₁, F₂ of the same order m ≥ 2 along C′ = Z(S₁, S₂), (TQ), c ≢ 0 | a simple root ω₀ of (#) with Im ω₀ off the image lines of the rays, and the normal projection proper on Trop(W) and injective on some cone (Theorem E⁺⁺₂, Lemma E⁺⁺₂, W schön) | (NT⁺⁺) (Corollary Z⁺⁺₂) |
-| (M), non-curvilinear: F₁, F₂ of orders 2 ≤ m₁ < m₂ along C′, (TQ), c₂ ≢ 0 | a simple root line λ₁ of Q₁ and a corner with N^{−1}Im(r₀λ₁) in the open positive quadrant (Proposition UO) | X free (as Corollary Z⁺⁺₂′) |
-| (M), non-curvilinear, any orders (also c ≡ 0, or (TQ) failing) | a weight α ∈ (0, 1) whose initial system has a simple root W₀ ≠ 0, and a corner with N^{−1}Im W₀ in the open positive quadrant (Proposition NP) | X free (as Corollary Z⁺⁺₂′) |
-| (M), non-curvilinear, weight 0 | a simple root w₀ of the weight-0 system G, (E) for L = ∇S(ξ₀), and (F) or a non-exceptional value (Corollary KS₂⁺) [Gal] | as Corollaries Z_KS₂ and Z_KS₂′ [Gal] |
+| (M), real C′, a branch b of weight α ∈ (0, 1) (Lemma BI of `BRANCHES_M.md`; X irreducible) | a corner σ, regular or snc, with N_σ invertible and N_σ^{−1}Im Ω_b in the open positive quadrant (Theorem BP); by Lemma HL and Corollary BPB such a corner exists unless (B1) or (B2) of `BRANCHES_M.md` §9 | (NT_b) (Corollary ZB(a)), or X free (Corollary ZB(b)) |
+| (M), as above, Im Ω_b on a ray half-line | a non-zero transverse Puiseux term of exponent > max(0, 2α − 1) and a star that is not S-flat (Proposition SO); curvilinear with F₂ real: α > 1/2, H_b ≠ 0 and r non-zero on a neighbour (Proposition SO₂) | not treated |
+| (M), curvilinear, real C′, F₂ real, θ* > 0 | some corner with the sign condition and N(ξ̂) invertible (Theorem E⁺₂; Corollary E⁺₂′) | an edge root, simple or not, and (NT) (Corollary Z⁺₂), or X free (Corollary Z⁺₂′), via Corollary ZB |
+| (M), curvilinear, r = ∇F₂ not real up to a scalar | a rotated leading vector off the ray half-lines, which holds unless arg(εω_b) ∈ {φ_ρ} for every ε ∈ R_b (Corollary NRN(b), Theorem BP) | as in the first row |
+| (M), non-curvilinear: F₁, F₂ of the same order m ≥ 2 along C′ = Z(S₁, S₂), (TQ), c ≢ 0 | a root ω₀ of (#), isolated (automatic under (TQ)) of any multiplicity, with Im ω₀ off the image half-lines of the rays, and the normal projection proper on Trop(W) and injective on some cone (Theorem E⁺⁺₂, Lemma E⁺⁺₂, Proposition IR, Lemma HL; W schön) | (NT⁺⁺) (Corollary Z⁺⁺₂), or X free (Corollary Z⁺⁺₂′), at roots of any multiplicity (Corollary ZB) |
+| (M), non-curvilinear: F₁, F₂ of orders 2 ≤ m₁ < m₂ along C′, (TQ), c₂ ≢ 0 | an isolated root line λ₁ of Q₁ and a corner with N^{−1}Im(r₀λ₁) in the open positive quadrant (Proposition UO, Proposition IR(b)) | X free (as Corollary Z⁺⁺₂′) |
+| (M), non-curvilinear, any orders (also c ≡ 0, or (TQ) failing) | a weight α ∈ (0, 1) whose initial system has an isolated root W₀ ≠ 0 of any multiplicity, and a corner with N^{−1}Im W₀ in the open positive quadrant (Proposition NP, Lemma BIR); without an isolated root, the first row | X free (as Corollary Z⁺⁺₂′) |
+| (M), weight ≤ 0 (curvilinear with (c), or non-curvilinear weight 0) | a branch of weight ≤ 0 with (E) and (F) or a non-exceptional value (Theorem B0, which contains Corollaries KS₂ and KS₂⁺ at roots of any multiplicity) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary Z_KS₂) [Gal]; otherwise Corollary Z_KS₂′, not re-proved on a branch |
+| (M), weight ≤ 0, C′ in a rational hyperplane, s = 1, w*_b omitted | (ν_b), automatic when e₁ < 1, for instance at a root of g of multiplicity μ ≥ 2 with n₀ ≠ 0 and q ∉ ℂ∇F₂ (Lemma KSB); then Theorem GC and Proposition LSB | not treated |
 | (S), (E) failing on an open set of real points of a real-type C′, r = 1 | always (Lemma CYL with Theorem PC) | a good ray of X′ × W′ along which the branch is unramified (U), with Theorem Z_m's hypotheses when the ray is end-type with Re γ₀ ≠ 0 (Proposition Z_CYL); or ramified with a log-Puiseux expansion, except at end-type rays with Re γ₀ ≠ 0 (Proposition Z_CYL′; automatic at rays of type (c1)) |
 | same, r ≥ 2, case B | (B2) (Proposition D2_B) | (B2) (Proposition D2_B) |
 | same, r ≥ 2, case A | a non-degenerate root of the RO₂ limit system, for instance by Lemma RO (Theorem RO₂) | rational ξ₀, (RO-D) and (RO-w) (Proposition Z_RO₂) |
@@ -277,27 +280,42 @@ chart, hence on V. ∎
   of C′. Theorem W in the quotient gives one for almost every linear position when Q₁ has no real
   points. Otherwise the argument iterates, and it ends either at a cone without real points or
   at real-type data at first order.
+* **(M), the branches** (`BRANCHES_M.md` §1). Near a generic real point of C′, X is the union of
+  m_{C′} Puiseux graphs over C′ (Lemma BI), each with a weight α_b < 1 and a leading vector
+  Ω_b. This replaces the initial systems below: their roots are the leading vectors of branches,
+  and every isolated root is one (Lemma BIR).
+  * α_b > 0: Theorem BP gives points at every corner with N_σ^{−1}Im Ω_b in the open quadrant,
+    and Corollary ZB gives density under (NT_b), or for free X. Such a corner exists unless the
+    projection is improper or every rotated Im(εΩ_b) lies on the image half-line of a ray
+    (Lemma HL, Corollary BPB); then Propositions SO and SO₂ decide at the second order.
+  * α_b ≤ 0: Theorem B0 [Gal] on the branch equation of Lemma NF, and at an omitted rational
+    coincidence Proposition LSB, with first coincidence exponent e₁ ∈ (0, 1].
 * **(M) curvilinear.**
   * θ* > 0: Theorem E⁺₂ gives points at a corner with the sign condition, and Corollary Z⁺₂
     density under (NT). Without (NT), Corollary Z⁺₂′ gives density for free X, through the face
-    case of Theorem Z_m with intermediate terms (Proposition Z_m′, `DENSITY_EM.md` §5).
-  * The blind case: Corollary KS₂ [Gal]. Density is Corollary Z_KS₂, under (I) and at a simple
-    root w₀ of g. The KS₂ limit system is a smooth family over ε near A_{w₀}, so Theorem ZI
-    applies with L := (g′(w₀)ℓ₁; ℓ₂). Without (I), or at multiple roots, Corollary Z_KS₂′ gives
-    density by the limit-set argument of Theorem Z_GK, unless the coincidence is rigid.
+    case of Theorem Z_m with intermediate terms (Proposition Z_m′, `DENSITY_EM.md` §5). Both hold
+    at multiple edge roots (Corollary ZB). A non-real reduced normal is covered by Theorem BP
+    unless the arguments of the edge roots satisfy the identity of Corollary NRN(b).
+  * The blind case: Corollary KS₂ [Gal], and at roots of any multiplicity Theorem B0. Density is
+    Corollary Z_KS₂, under (I) and at a simple root w₀ of g. The KS₂ limit system is a smooth
+    family over ε near A_{w₀}, so Theorem ZI applies with L := (g′(w₀)ℓ₁; ℓ₂). Without (I), or at
+    multiple roots, Corollary Z_KS₂′ gives density by the limit-set argument of Theorem Z_GK,
+    unless the coincidence is rigid. With an omitted rational coincidence at a root of
+    multiplicity μ ≥ 2 and n₀ ≠ 0, the branches drift at exponent 1/μ (Lemma KSB), and
+    Proposition LSB applies without a next-order condition when q ∉ ℂ∇F₂.
   * For m = 2 the two cases are exhaustive (Lemma E⁺₂(d)).
 * **(M) non-curvilinear** (both F_i singular along C′).
   * *Same order m with (TQ) and c ≢ 0:* Theorem E⁺⁺₂ (`PRODUCTS_SURFACE.md` §2e). The leading
     system (#) is square and homogeneous at the scale K^{1−1/m}, and Lemma E⁺⁺₂ finds the corner
-    by the degree argument, so no sign condition is needed. Density is Corollary Z⁺⁺₂ under
-    (NT⁺⁺).
+    by the degree argument, so no sign condition is needed. Under (TQ) every root of (#) is
+    isolated, and simplicity is not needed (Proposition IR). Density is Corollary Z⁺⁺₂ under
+    (NT⁺⁺), at roots of any multiplicity (Corollary ZB).
   * *Unequal orders*, (TQ) failing, or c ≡ 0 on C′. Unequal orders with (TQ) and c₂ ≢ 0 are
-    Proposition UO (`PRODUCTS_SURFACE.md` §2e), at a simple root
-    line of the lower-order form, with density as in Corollary Z⁺⁺₂′ for free X. More generally,
-    Proposition NP covers every weight α ∈ (0, 1) whose initial system has a simple non-zero root,
-    which includes c ≡ 0 for m ≥ 3 and (TQ) failing, and Corollary KS₂⁺ [Gal] covers weight 0
-    (bounded normal displacement), as Corollary KS₂ does for curvilinear components. Left:
-    leading forms with no simple initial root at any weight.
+    Proposition UO (`PRODUCTS_SURFACE.md` §2e), at an isolated root line of the lower-order form,
+    with density as in Corollary Z⁺⁺₂′ for free X. More generally, Proposition NP covers every
+    weight α ∈ (0, 1) whose initial system has an isolated non-zero root, and Corollary KS₂⁺
+    [Gal] covers weight 0 at isolated roots of G (Proposition IR). Without an isolated root at
+    any weight, the branches of the first bullet take over (Theorems BP and B0).
 
 ### 2.5 (E) failing (D2)
 * Lemma D2: on a real-type component where (E) fails on an open set of real points, one rational
@@ -314,8 +332,10 @@ chart, hence on V. ∎
   ξ₀.
 * Left: c̃ constant along the orbits (for C′ = R_ℂ, as for n = 4, Lemma D2₀ and Proposition D2₀⁺
   settle existence: no points if e^{−b₀} ∉ W′, infinitely many if e^{−b₀} ∈ W′, up to degenerate
-  cases), non-affine c̃ without a root, hyperplane fibres in case B, and r = 1 density at
-  ramified end-type rays with Re γ₀ ≠ 0 (degenerate E_m contacts).
+  cases), non-affine c̃ without a root, in case B line fibres of a constant rational direction
+  (Proposition CD and Question OV of `MULT_PLANES.md`; varying and irrational directions are
+  Propositions VD and DBM there), and r = 1 density at ramified end-type rays with Re γ₀ ≠ 0
+  (degenerate E_m contacts).
 
 ### 2.6 What the check found
 * **Density at r = 1 (Lemma CYL).** Theorem PS's table has no density entry there, since Lemma
@@ -387,20 +407,26 @@ says how far each is narrowed for n = 4.
      an open set of real points is such a plane (the remark after Corollary KD₅).
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
    contacts at the last level.
-6. **(M)** non-curvilinear non-reduced components whose weighted initial systems have no simple
-   root at any weight α ∈ [0, 1) (Theorem E⁺⁺₂, Propositions UO and NP and Corollary KS₂⁺ cover
-   the rest), or with weight 0, (F) failing and w* ∈ B (under (F), Lemmas EF and CYL replace (E);
-   the system then has the form of `PRODUCTS_SURFACE.md` §3, and the s ≥ 1 rows apply as at a
-   smooth point, by the remark after Corollary KS₂⁺); non-real reduced normals; sign failures at
-   every corner; the blind case with an omitted rational coincidence at a multiple root of g (the
-   remark after Corollary KS₂); density at KS₂ points at rigid coincidences ((H4) of Theorem
-   Z_GK failing). Density without (NT) or (NT⁺⁺) is Corollaries Z⁺₂′ and Z⁺⁺₂′ for free X, and at
-   KS₂ points without (I) or at multiple roots of g it is Corollary Z_KS₂′, by limit sets.
+6. **(M)** real non-reduced components that are not rational planes, where every branch at
+   infinity is blind (`BRANCHES_M.md` §9): either every branch of weight ≤ 0 lies over a
+   rational hyperplane with a constant coincidence value w*_b, attained with only non-reduced
+   fibre components or omitted with e₁ = 1 and (ν_b) failing (at a multiple root of g this needs
+   n₀ = 0 or q ∈ ℂ∇F₂); or all branches have positive weight and, along an arc, the normal
+   projection is improper or injective on no maximal cone, or every rotated leading vector lies
+   on the image half-line of a ray and Proposition SO (and SO₂ in the curvilinear real case)
+   fails there. Non-real reduced normals leave only the argument identity of Corollary NRN(b).
+   Weight 0 with (F) failing and w* ∈ B is as before (under (F), Lemmas EF and CYL replace (E);
+   the branch equation then has the form of `PRODUCTS_SURFACE.md` §3, and the s ≥ 1 rows apply,
+   by Lemma NF and Corollary RTB). Density at KS₂ points at rigid coincidences ((H4) of Theorem
+   Z_GK failing), and at the points of Propositions SO, SO₂ and LSB, is open. Density at the
+   points of Theorem BP is Corollary ZB, under (NT_b) or for free X; at KS₂ points without (I)
+   or at multiple roots of g it is Corollary Z_KS₂′, by limit sets.
 7. **D2** r = 1 density when every good ray is end-type with Re γ₀ ≠ 0 at a ramified point, or
    ramified without a log-Puiseux expansion (Propositions Z_CYL and Z_CYL′ cover the rest). For
-   r ≥ 2: c̃ constant along the R-orbits (the two-scale core, Lemma D2₀ and Proposition D2₀⁺),
-   non-affine c̃ without a root, hyperplane fibres (for every free W, Proposition TD of
-   `SNC_REAL.md`).
+   r ≥ 2: c̃ constant along the R-orbits (the two-scale core, Lemma D2₀, Proposition D2₀⁺ and,
+   at non-reduced planes, Corollary PN₁ of `MULT_PLANES.md`), non-affine c̃ without a root, line
+   fibres in case B with a constant rational direction (Question OV there) and their density
+   (for every free W, Proposition TD of `SNC_REAL.md`).
 
 I know no product in the residue, and I do not show that it is empty. By Corollary M2g it is a
 null set in the space of linear positions, for every X₀ with a generically reduced cone and every
@@ -420,11 +446,11 @@ work: for existence, the local items 2–5 matter only at a component with a rea
 | 3. omitted rational coincidences | Off real type, Lemma E₂ρ gives E_m charts with density unless (q-deg), so this matters only inside item 2. In real type: (ν⁺) fails only on the special directions of Lemma NC(b); (u-dom) is needed only at corners with ζ ∉ ℝ (Proposition UD); case (α) never has h_D constant, and some corner or coincidence divisor of an snc compactification always carries a chart, for every free W (Theorem GCR of `SNC_REAL.md`); in case (β), Θ is constant only at a coincidence coset, and then a neighbouring coincidence curve takes over unless all of them form a chain of cosets sweeping a half-plane of Trop(W) (Lemmas HD, DD). At isolated real points of non-real components, Lemmas E₂τ, E₂τ⁺, E₂τ′, E₂π, E₂π′ and Corollary W₈′ give charts unless ν_k lies on the image of a ray whose star lies in span(ξ₀, v_ρ) or is flat with j_b = j₀, or from which the projected branch is real with C′ in H_ρ ⊗ ℂ. At real components, Lemma E₂χ and Corollary W₅ give them unless no real tangent plane crosses a relint σ transversally and every non-real contact is degenerate. s = 2 components are rational planes, the rigid case of Theorem BC₂ |
 | 4. coincidence values in B | Off real type only inside item 2. In real type as in item 3 for the places; then for s = 1 only non-reduced fibres where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing (Proposition LSᵢ, Remark GG₁); for s = 2 only curves of χ⁻¹(w*) along which the leading direction of log(χ/w*) is constant and misses the frozen one (Proposition BC₂ᵢ); at a rational plane none for free X (Corollary KD₄ of `GLOBAL_N4.md` §4 for a constant coincidence value, Corollary RP₂ for a moving one) |
 | 5. (T) | Every branch at a real point is non-real. Lemma E₂β gives charts unless every branch has degenerate first-order data (r_B vanishing on a ray, or a real tangent line). Lemmas E₂τ⁺, E₂κ⁺, E₂π, E₂π′ and Corollary W₈′ then decide at every order, smooth or singular: a branch is bad only if every cone meets its real tangent plane, or each of its half-branches has its leading direction on the image of a ray whose star lies in span(ξ₀, v_ρ), or is flat with j_b = j₀, or from which it projects to a real half-branch with C′ in H_ρ ⊗ ℂ |
-| 6. (M) | Non-curvilinear components at any weight α ∈ (0, 1) with a simple initial root: Propositions UO and NP (for every n). Weight 0 and the curvilinear items as in §3 |
-| 7. D2 | r = 1 is existence-good (Lemma CYL). For r = 2, C′ = R_ℂ, and the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and infinite if e^{−b₀} ∈ W′ (Proposition D2₀⁺), outside its degenerate cases: B = 0 at a multiple zero, and fibres of T_v-cosets in the zero direction (the remark after Proposition D2₀⁺). Left: those cases, non-affine c̃ without a root, hyperplane fibres in case B, for every free W (Proposition TD of `SNC_REAL.md`). Not every component is of this kind (Lemma G4) |
+| 6. (M) | At a real non-reduced component that is not a rational plane, every branch of positive weight gives points unless its rotated leading vectors lie on ray half-lines (Theorem BP, Lemma HL, Corollary BPB) and the second order fails (Propositions SO, SO₂); every branch of weight ≤ 0 gives points unless C′ lies in a rational hyperplane with a constant w*_b and (A1) or (A2) of `BRANCHES_M.md` §9 (Theorem B0, Corollary RTB, Proposition LSB, Lemma KSB). Simplicity of roots is never needed (Proposition IR). Rational planes as in §3. Non-real components, and real ones without a real arc, are good outside blind arcs of ray contacts at every multiplicity (Theorems HM, HRM, Corollary HM₁ of `MULT_GLOBAL.md`: a ray contact splits into m roots, one of which leaves the face on the corner side by balancing); rational planes with (E) are good unless every branch of X over the plane is of kinds (R1)–(R3) (Theorem KDM there) |
+| 7. D2 | r = 1 is existence-good (Lemma CYL). For r = 2, C′ = R_ℂ. Reduced along C′ (y′ pinned): the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and infinite if e^{−b₀} ∈ W′ (Proposition D2₀⁺, at a zero of any order: Corollary PN₁ of `MULT_PLANES.md`), outside fibres of T_v-cosets in the zero direction. Non-reduced along C′: on the pinned sheets the same holds sheet by sheet (Proposition PN, Corollary PN₁ there), and a moving pinned value gives points when e^{β₀} meets W′ at a non-real direction (Proposition PN₂ there); on the unpinned sheets (y′ ≍ \|z\|^θ, 0 < θ < 1) the plane is good, with ≫ R^{1+θ} points, unless (U1)–(U3) of Corollary UP₄ or (T5) of Proposition UP_ℝ fail (`MULT_UNPINNED.md`). Left: those cases, non-affine c̃ without a root, and in case B line fibres of a constant rational direction (Question OV of `MULT_PLANES.md`), for every free W (Proposition TD of `SNC_REAL.md`). Not every component is of this kind when C is generically reduced (Lemma G4); a cone made of D2 planes is C = m·Π_ℂ, m = deg X ≥ 2 (Lemma G4m of `MULT_PLANES.md`) |
 
 **Where n = 4 stands.** Let C′ be a component of C along which C is generically reduced;
-otherwise it is of type (M), item 6.
+otherwise it is of type (M), item 6, and is treated at the end of this subsection.
 * **The condition (S).** Call a real branch of ℙ(C′) even if it lifts to a closed curve in S³
   (an isolated real point always does). C′ satisfies (S) if every real branch is even and has a
   lift that misses Trop(W); at an isolated real point ξ this means ξ ∉ Trop(W) or
@@ -587,6 +613,28 @@ their multiplicities, add up to deg X̄.
   which C is generically reduced (X free, W free; through Propositions TRX and TRS of
   `NONCI_N4.md` when X is not a complete intersection or W is not schön). So the test case
   holds for generically reduced C (Theorem N4 there).
+
+**Components of multiplicity m ≥ 2.**
+* *Non-real and real non-dividing components* (`MULT_GLOBAL.md`). Theorem E_m needs only an
+  isolated root (Lemma EM). At a ray contact the root splits into m roots, one of which reaches
+  the corner side by balancing (Proposition BS, Corollary BS₂, Proposition BW). So these
+  components are good unless some ray of Trop(W) carries a blind arc of their contacts
+  (Theorems HM, HRM, Corollary HM₁).
+* *Rational planes with (E)* (`MULT_GLOBAL.md`). The end of X is m branches with Puiseux
+  exponents < 1, and the plane is good unless every branch is degenerate in one of three ways
+  (Theorem KDM, with Propositions KE and KO).
+* *Real components with a real arc that are not rational planes* (`BRANCHES_M.md`). The branches
+  of X at infinity (Lemma BI) give points by Theorem BP, Theorem B0 [Gal] or Proposition LSB,
+  outside (A1), (A2), (B1), (B2) of its §9.
+* *Rational planes without (E)* (`MULT_PLANES.md`, `MULT_UNPINNED.md`). Pinned sheets give points
+  by Corollary PN₁ and Proposition PN₂, unpinned sheets by Corollary UP₄ and Proposition UP_ℝ,
+  outside their degenerate cases. A cone made of such planes is a single plane C = m·Π_ℂ with
+  m = deg X ≥ 2 (Lemma G4m). Then Corollary UP₅ gives points outside (Δ0)–(Δ3), and Theorem NR
+  in case B outside Question OV.
+
+Theorem N4MR of `MULT_GLOBAL.md` [P, Gal] puts these together, for X a free complete
+intersection and W schön: X × W has infinitely many exponential points unless every component
+of C is in one of these residues, with an explicit list.
 
 ## 4. Non-products with surface fibres (Theorem M2_V)
 

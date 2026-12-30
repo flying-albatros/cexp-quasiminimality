@@ -1,0 +1,34 @@
+307 quotient points with |Im y1| <= 400
+(CR) constant rational direction e4, omitted value -w1:
+   |Im y1| = 1.36842e-58: Re(y1^3 - y1) =     0.37438733, distance of y1^3 - y1 to i pi (2Z + 1) = 3.16382
+   |Im y1| =    15.683: Re(y1^3 - y1) =     -615.70195, distance of y1^3 - y1 to i pi (2Z + 1) = 615.705
+   |Im y1| =   31.1403: Re(y1^3 - y1) =      1890.6002, distance of y1^3 - y1 to i pi (2Z + 1) = 1890.6
+   |Im y1| =   47.0499: Re(y1^3 - y1) =     -5447.3273, distance of y1^3 - y1 to i pi (2Z + 1) = 5447.33
+   |Im y1| =     62.28: Re(y1^3 - y1) =      7425.3629, distance of y1^3 - y1 to i pi (2Z + 1) = 7425.36
+   |Im y1| =   78.4195: Re(y1^3 - y1) =     -14603.788, distance of y1^3 - y1 to i pi (2Z + 1) = 14603.8
+   |Im y1| =   93.4183: Re(y1^3 - y1) =      16185.365, distance of y1^3 - y1 to i pi (2Z + 1) = 16185.4
+   |Im y1| =   109.795: Re(y1^3 - y1) =     -26982.126, distance of y1^3 - y1 to i pi (2Z + 1) = 26982.1
+   |Im y1| =   124.555: Re(y1^3 - y1) =      27429.627, distance of y1^3 - y1 to i pi (2Z + 1) = 27429.6
+   |Im y1| =   141.179: Re(y1^3 - y1) =     -40633.757, distance of y1^3 - y1 to i pi (2Z + 1) = 40633.8
+   |Im y1| =   155.687: Re(y1^3 - y1) =      40017.024, distance of y1^3 - y1 to i pi (2Z + 1) = 40017.0
+   |Im y1| =   172.584: Re(y1^3 - y1) =     -52060.547, distance of y1^3 - y1 to i pi (2Z + 1) = 52060.5
+   minimum over all 307 quotient points of that distance: 3.16382 (bad points: none)
+   |Re(y1^3 - y1)| >= 661.943 for |Im y1| > 50: e^{y1^3} tends to 0 or oo, the omitted value -e^{y1} stays bounded
+   point y1 = (-0.65359771 - 1.3684189e-58j), k = 0: residual 2.3e-42
+   point y1 = (-0.65359771 - 1.3684189e-58j), k = 5: residual 2.3e-42
+   point y1 = (0.77494576 + 3.0035028j), k = 0: residual 1.99e-40
+   point y1 = (0.77494576 + 3.0035028j), k = 5: residual 1.99e-40
+   point y1 = (-0.50886101 + 4.6525646j), k = 0: residual 1.33e-40
+   point y1 = (-0.50886101 + 4.6525646j), k = 5: residual 1.33e-40
+(VD) varying direction (-y1, 1):
+   g(0) = -2.0  g(-1) = 1.74537 -> the exceptional directions do not occur over quotient points
+   y1 = (-0.65359771 - 1.3684189e-58j): zeros of h with |y4| <= 50, 100, 200: [15, 31, 63]
+   y1 = (0.77494576 + 3.0035028j): zeros of h with |y4| <= 50, 100, 200: [61, 120, 242]
+   y1 = (-0.50886101 + 4.6525646j): zeros of h with |y4| <= 50, 100, 200: [82, 164, 330]
+   point y1 = (0.77494576 + 3.0035028j), y4 = (2.5622293 + 8.3128178j): residual 4.59e-41
+   point y1 = (0.77494576 + 3.0035028j), y4 = (4.0686897 + 9.219572j): residual 3.67e-40
+   point y1 = (0.77494576 + 3.0035028j), y4 = (5.6122982 + 10.142614j): residual 5.86e-42
+   point y1 = (0.77494576 + 3.0035028j), y4 = (7.1630466 + 11.060885j): residual 5.86e-42
+   point y1 = (0.77494576 + 3.0035028j), y4 = (8.7138939 + 11.977364j): residual 4.7e-38
+   point y1 = (0.77494576 + 3.0035028j), y4 = (10.264454 + 12.893597j): residual 5.86e-42
+   point y1 = (-0.50886101 + 4.6525646j), y4 = (-0.53194144 - 7.9227814j): residual 7.0e-42

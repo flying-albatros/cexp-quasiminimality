@@ -9,8 +9,8 @@ and 5 cannot make up C (Lemma G4). Like every [P] result here, this has not been
 outside expert. §1 assesses the approaches A–E; none of them finishes n = 4 on its own.
 * §1.1 identifies the count of order R² in B_R, the mass on C of the tropical current of Trop(W).
   Bad non-real components and planes without (E) carry none of it, and rational planes with (E)
-  do. (The earlier claim that it vanishes on the product of hyperbolas was wrong. It vanishes in
-  the non-reduced example given there instead.)
+  do. It vanishes on the non-reduced complete intersection of the last example there, which
+  still has ≍ R^{5/3} exponential points.
 * §2. The relation of Lemma H, paired with all the cycles c_q, gives a bad component a real
   bivector M ≠ 0 whose Hermitian form has one sign on C′ (Proposition HF). With holomorphy, a
   bad component with one generic real point lies in a non-real hyperplane through its tangent
@@ -108,20 +108,27 @@ Trop(W), and each component contributes in its own way.
     points in B_R. They are exactly the Kronecker sheets, one per lattice point of each plane.
     So the count of order R² does not vanish here. At each plane the offset (1/y_a, 1/y_b) has a
     moving direction, so Theorem KD applies.
-* *Where the leading count does vanish while points exist.* Let X = {y₂ = y₁², y₃ = y₁³} and
-  W = {w₂ = w₁ + 2, w₄ = w₁ + w₃}.
-  * X is free and invariant only under translation by ℂe₄, and W is free and not
-    T_{e₄}-invariant. So X × W is free and rotund.
-  * C = 3·Π_ℂ with Π = span(e₃, e₄), which is not reduced. W is fibred by curves in
-    T_Π-cosets, so (E) fails and the leading count is 0.
-  * The exponential points are y = (t, t², t³, s) with e^{t²} = e^t + 2 and
-    s ∈ Log(e^t + e^{t³}) + 2πiℤ. For each large k ∈ ℤ the first equation has, by a contraction
-    argument, a root near each square root of 2πik (with t² = 2πik + t + o(1) when Re t > 0,
-    and t² = 2πik + log 2 + o(1) when Re t < 0). Jensen's formula bounds the roots with |t| ≤ r
-    by Cr².
-  * So the exponential points with |y| ≤ R number ≍ R^{2/3}·R = R^{5/3} = o(R²).
+* *Where the leading count does vanish while points exist* (Example CI of `MULT_PLANES.md`).
+  Let X = {y₂ = −√2·y₁, y₁³ = y₃² + y₄² + y₃} and W = {w₂ = w₁ + 2, w₄ = w₁ + w₃}.
+  * X is a free complete intersection: its top forms y₂ + √2y₁ and y₁³ form a regular sequence,
+    so C = Z(y₂ + √2y₁, y₁³) = 3·Π_ℂ with Π = span(e₃, e₄), which is not reduced. W is free,
+    schön (a line arrangement complement), and not invariant under any one-dimensional
+    subtorus, and X has no rational translation invariance, so X × W is rotund.
+  * W is fibred by lines in T_Π-cosets over W′ = {w₂ = w₁ + 2}, so (E) fails and the leading
+    count is 0.
+  * π(X) is the free line {y₂ = −√2y₁}, and the fibres are the conics
+    (y₃ + 1/2)² + y₄² = y₁³ + 1/4. So Proposition D2_B applies: the exponential points are
+    Zariski dense.
+  * The quotient points are the zeros of e^{−√2y₁} − e^{y₁} − 2, about (1 + √2)T/π with
+    |Im y₁| ≤ T. A point with |y| ≤ R has |y₁| ≲ R^{2/3}, and each fibre carries about 0.77·R
+    points with |y| ≤ R. So there are ≍ R^{2/3}·R = R^{5/3} = o(R²) exponential points in B_R
+    (numerically N(R)/R^{5/3} = 0.50 … 0.53 for R = 100 … 1600, `num/ciex_check.py`).
+  * The twisted cubic times a line, X₀ = {y₂ = y₁², y₃ = y₁³}, with the same W, also has
+    C = 3·Π_ℂ, (E) failing and ≍ R^{5/3} points, but it is not a complete intersection: its cone
+    ideal is (y₁², y₁y₂, y₂² − y₁y₃), with no linear form, so no two forms cut out C.
 
-So rotundity alone does not make the leading count positive. For linear X the positivity is
+So rotundity alone does not make the leading count positive: Example CI satisfies every
+hypothesis of Theorem N4 except generic reducedness. For linear X the positivity is
 Gallinaro's Lemma 7.9. For X with a generically reduced cone it is open (Question MP, §5). A
 counting argument would need, besides that positivity, a lower bound for a count whose leading
 term can fail to be realised. No such theorem exists for exponential sums restricted to an
@@ -1248,10 +1255,14 @@ leading count, which is the form a global argument for n ≥ 5 could take.
 
 * For linear X the corresponding positivity, of the mixed pseudo-volume, is Gallinaro's
   Lemma 7.9 (§1.2).
-* Without reducedness the answer is no: in the last example of §1.1, C = 3·Π_ℂ with (E)
-  failing, and X × W still has ≍ R^{5/3} exponential points.
+* Without reducedness the answer is no: in the last example of §1.1 (a free complete
+  intersection with W schön), C = 3·Π_ℂ with (E) failing, and X × W still has ≍ R^{5/3}
+  exponential points. For a D2 plane with unpinned ends the count is ≫ R^{1+θ}, θ ∈ (0, 1), from
+  two lattice indices at the scales R and R^θ (Proposition UPC of `MULT_UNPINNED.md`).
 * Lemma G4 answers it when every component is a rational plane: the planes of items 2 and 5
-  cannot make up C, so some plane has (E). It is open when some component is not a plane. Such
+  cannot make up a generically reduced C, so some plane has (E). Without reducedness they make
+  up C only as C = m·Π_ℂ, m ≥ 2 (Lemma G4m of `MULT_PLANES.md`). It is open when some component
+  is not a plane. Such
   a component gives points (Theorem HR, and the classification of `MISSING.md` §2.4), but not
   necessarily through a contact that carries leading count.
 * A positive answer is sufficient, not necessary. A component can be good without carrying
@@ -1259,7 +1270,9 @@ leading count, which is the form a global argument for n ≥ 5 could take.
 
 **The residue after this note.** Items 1 and 3 of `MISSING.md` §2.4 are empty (Corollary KD₄,
 Theorem HR). Items 2 and 5 occur, and can carry no points (Lemma D2₀), but they cannot make up C
-(Lemma G4). Item 4 consists of the components along which C is not reduced.
+(Lemma G4). Item 4 consists of the components along which C is not reduced; Theorem N4MR of
+`MULT_GLOBAL.md` reduces them, for X a free complete intersection and W schön, to an explicit
+residue.
 * The proof of Theorem HR uses the far field at one real point and the balancing of Trop(W),
   in the slices parallel to the tangent plane and at the rays of that plane. The Hermitian form
   of Proposition HF and the conditions of Lemma HT and Corollary H₆ were not needed in the end.
@@ -1267,8 +1280,11 @@ Theorem HR). Items 2 and 5 occur, and can carry no points (Lemma D2₀), but the
   The double cancellation that the linear coordinates seemed to require does not matter.
 
 **Next steps.**
-1. C not generically reduced (item 4). In the last example of §1.1 the leading count vanishes
-   while X × W has ≍ R^{5/3} points, so an argument there must see the lower-order counts. For X
+1. C not generically reduced (item 4). Theorem N4MR of `MULT_GLOBAL.md` leaves closed conditions
+   at each kind of component: blind arcs of ray contacts at non-real ones, (A1)–(B2) of
+   `BRANCHES_M.md` at real ones, degenerate branches (R1)–(R3) at rational planes with (E), and
+   degenerate sheets at D2 planes, with Question OV when C = m·Π_ℂ and π(X) is a curve. Each
+   needs a next-order argument; none is known to occur at every component of one product. For X
    not a complete intersection, the linkage of `NONCI_N4.md` still works along non-reduced
    components at which ℙ(C) is generically a local complete intersection; along the others
    (for instance a first-order neighbourhood of a line) no complete intersection containing X
