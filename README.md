@@ -52,7 +52,8 @@ Route A (exponential-algebraic closedness, Bays–Kirby), in `combined/`:
 | `num/` | Numerical checks; each `X_check.py` has its output `X_check.out` |
 
 Route B (no escape, Wilkie) and the fragments, in `proof_side/`: `N2_WACP.md`, `LEMMA_G.md`,
-`BADPOINT.md`, `LOCKING.md` (WACP for two unknowns), `NGEQ3.md`, `PINNING.md` (N ≥ 3),
+`BADPOINT.md`, `LOCKING.md` (WACP for two unknowns), `WACP_FAILS.md` (WACP_N is false for N ≥ 6;
+speeds are not linear for N ≥ 3; a weaker criterion), `NGEQ3.md`, `PINNING.md` (N ≥ 3),
 `PROOF_ATTEMPT.md` (Theorem N), `FORMAL_STATUS.md`. Attempts at a counterexample, all of which
 failed, in `disproof_side/` (`REPORT.md`, `ATTEMPTS.md` with Theorem B, `num/`). These two
 directories come from two earlier sessions, one asked to prove the conjecture and one asked to

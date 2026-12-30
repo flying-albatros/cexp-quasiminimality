@@ -8,7 +8,8 @@
 * **Analytic inputs, by hand.** The analytic inputs (implicit function theorem, irreducible
   components of analytic sets) are standard and used by hand in §2.
 * **WACP is a hypothesis.** The bridge proves no case of WACP. It shows exactly what each case of
-  WACP would buy.
+  WACP would buy. WACP(f) holds for N ≤ 2 [P] and is false for some f with N = 6 (Corollary NW2 of
+  `proof_side/WACP_FAILS.md`). The Bridge Theorem applies to each f for which it holds.
 
 **Why this note exists.**
 * `proof_side/` works on **no escape** (Wilkie's WACP).
@@ -17,10 +18,9 @@
 * The bridge says these are the same object: an escape point of a witness, approached along a
   generic segment, *is* a failure of WACP.
 
-It also corrects `proof_side/N2_WACP.md` §5, which says that even a complete WACP(N = 2) "gives
-no class of formulas for which quasiminimality follows". For existential formulas it does
-(Corollaries 1–2 below). That claim was about Wilkie's Theorem-1 route to the *whole*
-conjecture. The proof side's own `PROOF_ATTEMPT.md` §4.1 already uses WACP this way for N = 1.
+Through Wilkie's Theorem 1, WACP(N = 2) alone gives no class of formulas for which quasiminimality
+follows (`proof_side/N2_WACP.md` §5). For existential formulas the Bridge gives one (Corollaries
+1–2 below). The proof side's own `PROOF_ATTEMPT.md` §4.1 already uses WACP this way for N = 1.
 
 ---
 
@@ -135,8 +135,11 @@ several quantified variables it is the **Reduction Lemma** of §4.
   one-variable loophole closes at depth 1.
   * Example: the test case H = e^{e^y} + e^y − e^{x+c} − x − c of `ATTEMPTS.md`.
   * Example: every e^{xy} system with an inequation.
-* *Complexity c:* WACP(c + 1) suffices. So the whole one-variable fragment is the union over N of
-  consequences of WACP(N). No new idea beyond WACP is needed for it.
+* *Complexity c:* WACP(f) suffices for the systems f with c + 1 unknowns that arise in Corollary 2.
+  For c ≥ 5 the hypothesis of Corollary 2, WACP for **all** f ∈ E_{1+c+1}^{c+1}, is false for some
+  K (Corollary NW2 of `proof_side/WACP_FAILS.md`). Whether WACP(f) holds for the special systems
+  that come from one quantified variable is not known. No escape in almost every direction is
+  enough (Proposition WB there).
 
 ## 4. Several quantified variables: the Reduction Lemma (not checked)
 

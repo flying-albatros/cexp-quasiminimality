@@ -188,4 +188,5 @@ about joint cluster sets.
   `N2_WACP.md` corresponds exactly to repeated passages near zeros and poles of b. But I have
   not been able to control the folds.
 * Even if the Bad-point Lemma is proved, it gives WACP only for N = 2, not the full conjecture.
-  The speed method itself is dimension-free, though, and may be the right tool for general N.
+  The speed criterion itself is dimension-free, but linear speed fails for N ≥ 3 (Theorem SP of
+  `WACP_FAILS.md`).

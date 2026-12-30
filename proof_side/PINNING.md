@@ -7,9 +7,10 @@ the exact conservation laws along the path *pin* it. Contents:
 * an analysis of why pinning alone does **not** finish N = 2. A drift mechanism (winding around
   excluded points) needs the time-based potential argument of `Assembly.lean`;
 * a precise identification of what "sliding along a bad stratum" means for N ≥ 3, and a
-  program for it.
+  machine-checked gluing estimate around moving cluster centres.
 
-It contains **no proof for N ≥ 3**.
+It contains **no proof for N ≥ 3**. The speed hypothesis that such a proof would need is false for
+N ≥ 3 (Theorem SP of `WACP_FAILS.md`), and WACP_N itself is false for N ≥ 6 (Theorem NW there).
 
 ---
 
@@ -115,8 +116,8 @@ near a fold, two solutions nearly collide, and the speed of each is genuinely un
 (like 1/√(t − t₀)).
 
 **Assessment of §5.** Pinning splits the sliding problem into an algebraic part (mechanism 1) and a
-dynamical part (mechanism 2). Mechanism 2 cannot be removed by changing charts. §6 proposes how to
-control it.
+dynamical part (mechanism 2). Mechanism 2 cannot be removed by changing charts. §6 controls its
+gluing, but the speed of the centres is not linear for N ≥ 3.
 
 ## 6. Cluster centres: making the gluing tight (one step machine-checked)
 
@@ -140,34 +141,27 @@ then |d/dt g(x(t), c(t))| ≤ C + C_c + 6εM(C + 2C_c). Moreover |g − log‖x�
 (`abs_mcG_sub_log_le`).
 
 This is exactly the **tight** matching that `NGEQ3.md` §7.2 showed to be necessary. Combined with
-`Potential.lean` (bounded potential derivative ⇒ no escape), it would give WACP_N from the
-following hypothesis.
+`Potential.lean` (bounded potential derivative ⇒ no escape), it gives WACP_N whenever the
+following hypothesis holds.
 
-> **Cluster Speed Hypothesis (CSH_N), conjectural.** For a system in E_{n+N}^N, a generic segment,
-> and t near r, the solutions with ‖W‖ ≥ R satisfy the following. Away from finitely many levels
-> of nested clusters, each solution has linear speed. Each cluster, of diameter ≤ ε, has a centre
-> moving with linear speed outside the clusters of the next level. Clusters of one level are
-> 6ε-separated.
+> **Cluster Speed Hypothesis (CSH_N), true for N = 2, false for N ≥ 3.** For
+> a system in E_{n+N}^N, a generic segment, and t near r, the solutions with ‖W‖ ≥ R satisfy the
+> following. Away from finitely many levels of nested clusters, each solution has linear speed. Each
+> cluster, of diameter ≤ ε, has a centre moving with linear speed outside the clusters of the next
+> level. Clusters of one level are 6ε-separated.
 
 For N = 2, CSH holds with fixed centres, by the Speed Lemma and `Assembly.lean`. The clusters are
 the solutions inside the excluded balls, and their centres can be replaced by the fixed lattice
 points.
 
-**What is open in CSH_N.**
-1. *Speed of cluster centres.* The residue formula expresses c′(t) through ∂_tG on the distinguished
-   boundary of D, where the Jacobian is non-degenerate. A bound |c′| ≤ C‖c‖ needs the leading-order
-   size of ∂_tG there compared with the cluster's own scale. This is a "next-level Speed Lemma" for
-   the system restricted to the degenerate stratum, and it is where the induction on strata (§5,
-   mechanism 1) must enter.
-2. *Changes of cluster membership.* A solution can enter or leave a cluster when it crosses ∂D. The
-   centre then jumps by O(ε), and the potential jumps by O(ε/‖W‖). One needs these jumps to happen
-   only while the path is outside the transition annulus, or to be summable.
-3. *Nesting.* Clusters of clusters need nested potentials g(g(…)). The estimate composes, with
-   constants growing with the depth, so the depth must be bounded. That follows from bounded
-   multiplicity of solutions at generic parameters, but this is not checked.
-4. *Arithmetic inputs for N ≥ 3:* property 1 or special convergence (`NGEQ3.md` §3(i), route (A)).
+**CSH_N is false for N ≥ 3** (Theorem SP of `WACP_FAILS.md` [P]). For the system
+w₁(w₂ − z w₃) = 1, e^{w₂} = e^{w₃} = d, the solutions at a given time are at mutual distance at
+least 2π. So every cluster is a single solution, which is its own centre. When w₂ − z w₃ comes close
+to 0, its logarithmic speed is ≈ |w₃|·‖W‖, which is unbounded. The residue formula for the centre
+gives no better bound, since the leading-order size of ∂_tG on the boundary of the cluster's
+polydisc is not controlled by ‖W‖.
 
-**Net effect on the N ≥ 3 problem.** The analytic obstruction found in `NGEQ3.md` §7.2 (gluing
-mismatch × speed = O(‖W‖)) is **removed** by cluster centres: the mismatch drops to O(ε/‖W‖), and
-this step is machine-checked. What remains is CSH_N, a speed statement about cluster centres, plus
-the arithmetic inputs. That is still a serious open problem. **There is still no proof for N ≥ 3.**
+**Net effect on the N ≥ 3 problem.** The gluing mismatch of `NGEQ3.md` §7.2 is removed by cluster
+centres: it drops to O(ε/‖W‖), and this step is machine-checked. But the speed of the centres is not
+linear, so for N ≥ 3 the method gives no escape only for systems in which such near misses are
+excluded by other means. What is left is stated in `WACP_FAILS.md` §7.

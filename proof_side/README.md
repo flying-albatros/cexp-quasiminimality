@@ -1,16 +1,17 @@
 # Toward quasiminimality of ℂ_exp: what is proved, what is formalised, where the gap is
 
-**Latest.** The N = 2 chain downstream of the Speed Lemma is now fully machine-checked.
-`CexpQM/Assembly.lean` proves: linear speed off finitely many excluded points on finitely many walls
-h = x^k e^{lx} implies no escape. `CexpQM/ShiftLemma.lean` proves the algebra of the corner-chart
-Speed Lemma. `LEMMA_G.md` writes out Lemma G (toroidal asymptotics) in full, and records two
-corrections to `BADPOINT.md`. See `FORMAL_STATUS.md` for the step-by-step status, and `NGEQ3.md`
-for N ≥ 3 (no proof there). `PINNING.md` adds a conservation-law view: a machine-checked
-pinning lemma, a pinning proof of N = 1, and a reformulation of the N ≥ 3 core as an algebraic
-hypothesis about initial forms. Steps 1–3 of `N2_WACP.md` were re-checked against Wilkie's paper.
-`PINNING.md` §6 and `CexpQM/MovingCenter.lean` remove the N ≥ 3 gluing obstruction, using potentials
-centred on moving cluster centres. The open core is now the Cluster Speed Hypothesis. Nothing here
-proves Zilber's conjecture.
+**State of route B.**
+* *N = 2.* WACP₂ is proved at paper level: Steps 1–3 of `N2_WACP.md`, `LEMMA_G.md`, the Speed Lemma
+  of `BADPOINT.md` §3 with `LOCKING.md`, and Assembly. The part downstream of the Speed Lemma is
+  machine-checked (`CexpQM/Assembly.lean`, `CexpQM/ShiftLemma.lean`). By Proposition JT of
+  `N2_WACP.md` §5 it also holds in the form that Wilkie's proof uses.
+* *General N.* WACP_N is **false** for every N ≥ 6, and linear speed fails for every N ≥ 3
+  (`WACP_FAILS.md`, Theorems NW and SP [P]). So Wilkie's criterion cannot be applied as it stands.
+  This does not refute the conjecture. `WACP_FAILS.md` §7 states a weaker hypothesis that would
+  still imply it. `NGEQ3.md` and `PINNING.md` record which parts of the N = 2 proof carry over.
+
+`FORMAL_STATUS.md` has the step-by-step status of the formalisation. Nothing here proves Zilber's
+conjecture.
 
 **Claim:** every subset of ℂ definable with parameters in ℂ_exp = (ℂ; +, ·, exp) is countable
 or co-countable. This is Zilber's quasiminimality conjecture (1997). It is **still open**. As of
@@ -19,13 +20,10 @@ does not contain one.
 
 See `PROOF_ATTEMPT.md` for a partial result (Theorem N: one existential
 quantifier over an arbitrary quantifier-free matrix, for three classes of "anchor" equations)
-and its Lean support in `CexpQM/Components.lean`. See `N2_WACP.md` for an attack on Wilkie's
-WACP for N = 2. It reduces the problem to one "locked oscillatory" case, which remains open.
-Its Lean support is `CexpQM/ExpGeneric.lean`. `LOCKING.md` adds a speed method: a short new proof
-of Wilkie's N = 1 case, and a reduction of the open N = 2 case to a local Bad-point Lemma.
-Its Lean support is `CexpQM/Speed.lean`. `BADPOINT.md` proposes a proof of that lemma, and of the
-whole residual case, which would give WACP(N = 2). It is unverified, and it depends on a
-sketched uniform-asymptotics lemma. Its Lean support is `CexpQM/LogTranscendence.lean`.
+and its Lean support in `CexpQM/Components.lean`. The N = 2 argument is spread over `N2_WACP.md`
+(reduction to one "locked oscillatory" case; Lean: `CexpQM/ExpGeneric.lean`), `LOCKING.md` (the
+speed method and a short proof of Wilkie's N = 1 case; Lean: `CexpQM/Speed.lean`), `BADPOINT.md`
+(the remaining case; Lean: `CexpQM/LogTranscendence.lean`) and `LEMMA_G.md` (the asymptotics).
 
 What this project does:
 
@@ -109,11 +107,11 @@ points below are heuristics I worked out; they are not formalised.
    Weak Analytic Continuation Property (WACP), then ℂ_exp is quasiminimal (even for L_{∞,ω}).*
    WACP says: along a generic line, a branch of non-singular zeros of an exponential-polynomial
    system cannot escape to ∞ at a finite time. Wilkie proves this for N = 1 and for "diagonal"
-   systems (using the valuation inequality). **The general N-equation case is the missing
-   piece.**
+   systems (using the valuation inequality). For N ≥ 6 WACP_N is
+   false (`WACP_FAILS.md`), so this criterion needs the weaker hypothesis stated there (§7).
 
 Both routes need the same thing: control of solutions of *systems* of exponential equations.
-Either show they exist (EAC), or show they cannot escape to infinity along generic paths (WACP).
+Either show they exist (EAC), or show they do not escape to infinity along almost all paths.
 That is exactly the step that one-equation methods like Boxall's cannot reach.
 
 ## Building

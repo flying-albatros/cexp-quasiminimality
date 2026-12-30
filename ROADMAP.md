@@ -23,7 +23,8 @@ and the status of each class of varieties. What is still missing is listed in
   reduced cone (X and W free; [P, Gal]). Open:
   chart completeness in general (a global argument), e ≥ 3, the residues, some density cases,
   and independent verification.
-* **Route B (no escape).** WACP for two unknowns [P]; N ≥ 3 open.
+* **Route B (no escape).** WACP_N holds for two unknowns [P] and is false for every N ≥ 6 [P], so
+  Wilkie's criterion cannot be applied as it stands. A weaker criterion remains (§8).
 
 ## 1. The goal and the two reductions
 
@@ -49,7 +50,8 @@ and the status of each class of varieties. What is still missing is listed in
 continuous branch of non-singular solutions of an exponential-polynomial system f(λ(t), w) = 0
 of N equations, then w(t) does not tend to ∞ as t → r. Wilkie proved N = 1. "Generic" is over a
 countable real-closed field K that Wilkie fixes once; for arbitrary parameters WACP is needed
-over a K containing them (#F1).
+over a K containing them (#F1). **WACP_N is false for every N ≥ 6 and every K** (Theorem NW of
+`proof_side/WACP_FAILS.md` [P]). This does not refute quasiminimality; what survives is in §8.
 
 Both routes are governed by the same asymptotics: solutions leave compact sets only through the
 ends of the varieties involved, where initial (tropical) systems take over.
@@ -239,10 +241,10 @@ O(1/K).
 | B3 | Cancellation analysis of the Speed Lemma (`proof_side/BADPOINT.md` §3) | [P] (#B2, #B3; β = 1 in `LOCKING.md`) |
 | B4 | Wilkie's valuation picture | a consistency question, not a gap (#B4) |
 | B5 | The J-trick: WACP_N in Wilkie's form follows from WACP_N, for every N | [P] (Proposition JT, `proof_side/N2_WACP.md` §5) |
-| B6 | Special convergence for N ≥ 3 | [C] (`proof_side/NGEQ3.md` §5(A): QWACP for mixed systems) |
-| B7 | Cluster Speed Hypothesis (`proof_side/PINNING.md` §6) | [C]; needs Lemma G_N |
+| B6 | WACP_N for N ≥ 6 | **false** [P] (Theorem NW, `proof_side/WACP_FAILS.md`); N = 3, 4, 5 [C] |
+| B7 | Linear speed, the Cluster Speed Hypothesis and QWACP(N, 0) for N ≥ 3 | **false** [P] (Theorem SP there); the asymptotic charts exist for every N (Lemma GN) |
 | B8 | Reduction Lemma, staged case (`combined/BRIDGE.md` §4) | [C], only on the direct Bridge route |
-| B9 | Assembly | [lit] Wilkie, given WACP_N for every N |
+| B9 | Assembly | not available from WACP_N, by B6; [P] from no escape in almost every direction (Proposition RW), which is [C] (Question WG) |
 
 ### 7.3 Milestones
 
@@ -271,7 +273,7 @@ O(1/K).
   **K-adic Newton polygon in two variables** for the higher-order items.
 * **M3 (e ≥ 3):** the global step in general, and omitted coincidences in codimension ≥ 3.
 * **In parallel: verification** in the order of `MISSING.md` §5.
-* **Route B** (B5–B7) only if route A stalls.
+* **Route B**: only Question WG (§8), if route A stalls.
 
 ### 7.4 What a counterexample would need
 
@@ -302,14 +304,22 @@ elsewhere (Lemma D2₀, Example HD). For n = 4 the possible bad components are l
      except in three configurations, each excluded. So |x′/x| ≤ C away from excluded points.
   3. *Confinement and Assembly [L]:* each visit near an excluded point changes log|x| by
      O(δ/|x|) and costs time ≥ δ/(C|x|), so log|x| stays bounded.
-* **N ≥ 3 [C].** Moving cluster centres remove the gluing obstruction; what remains is the
-  Cluster Speed Hypothesis (centres of nearly colliding solutions move with linear speed)
-  and Property 1 for N ≥ 3.
+* **N ≥ 3** (`proof_side/WACP_FAILS.md`).
+  * *Speed.* For N ≥ 3 the speed x′/x is unbounded: two coordinates pinned at lattice points can
+    nearly satisfy an algebraic relation at some time, with no lower bound on the error (Theorem SP
+    [P]).
+  * *Escape.* For N ≥ 6 a cyclic system of three such mechanisms has a branch that escapes along a
+    generic segment (Theorem NW [P]). So the Analytic Continuation Property fails for every K
+    (Corollary NW1), and already with one parameter for some K (Corollary NW2).
+  * *What survives.* The back-and-forth may choose the direction of each new coordinate. So it is
+    enough that no branch escapes in almost every direction (Proposition RW [P], Question WG [C]).
 
 ## 9. What does not work
 
 * **Pure valuation counting** cannot finish WACP₂: a "staircase" path satisfies every counting
   constraint. Speeds, which use the equations, are needed.
+* **WACP_N for every N**, by any method: it is false for N ≥ 6 (Theorem NW). In particular induction
+  on N, tropical tracking at bounded speed and potentials close to log‖w‖ cannot work.
 * **Convex sweeps** cannot prove RI for matroid fans (`combined/GOOD_FANS.md` Remark S); hence
   Lemma T handles non-convex sheet functions.
 * **Topology alone** cannot prove RI: a closed symmetric cone can meet every plane and miss a fan.

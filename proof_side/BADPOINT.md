@@ -194,5 +194,5 @@ So L(t) − L(t₀) ≤ C(r − t₀) + C₁ + C₂(r − t₀) stays bounded. T
      Confinement suggests they cannot matter, but I have not reconciled the two pictures.
 
 Even if every step holds, this gives WACP only for N = 2, which is not Zilber's conjecture. The
-speed and confinement method has no obvious dependence on N. For general N, the analogues of
-Lemma G (toroidal resolution in N dimensions) and of Steps 1–3 would be the work.
+speed and confinement method does not extend: linear speed fails for every N ≥ 3, and WACP_N is
+false for every N ≥ 6 (Theorems SP and NW of `WACP_FAILS.md`).

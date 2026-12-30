@@ -15,9 +15,9 @@ Everything in `CexpQM/` builds with `lake build`. It contains no `sorry` and use
 | **Assembly** (`BADPOINT.md` §5): linear speed off finitely many excluded points on finitely many walls h = x^k e^{lx} ⇒ no escape | `Assembly.lean` (`not_tendsto_of_linear_speed_off_walls`) | **done**. No inverse-function theorem is needed: a dichotomy lemma shows that bad points cluster into η-clumps that are 13η apart |
 | Speed Lemma, corner charts (`BADPOINT.md` §3(a)): shift lemma, speed from domination | `ShiftLemma.lean` | **done** (the algebra). The analytic input (monomialisation) is Lemma G |
 | Speed Lemma, wall charts (`BADPOINT.md` §3(b)) | `LogTranscendence.lean` for β ≠ 1 | partly: the β = 1 residue argument on a Riemann surface is not formalised |
-| N ≥ 3 interface: potential form (QWACP ⇒ WACP) and the gluing estimate (`NGEQ3.md` §7) | `Potential.lean` | **done** (abstract; the tight potentials it calls for are not constructed) |
+| N ≥ 3 interface: potential form (QWACP ⇒ WACP) and the gluing estimate (`NGEQ3.md` §7) | `Potential.lean` | **done** (abstract; for N ≥ 3 the potentials it calls for do not exist in general, by Theorem SP of `WACP_FAILS.md`) |
 | Pinning ⇒ no escape: a continuous path that is always ε-close to a 3ε-separated set stays near one point (`PINNING.md` §2) | `Pinning.lean` | **done** |
-| Tight gluing around a moving cluster centre (`PINNING.md` §6) | `MovingCenter.lean` (`mcG_hasDerivWithinAt_bound`, `abs_mcG_sub_log_le`) | **done** (the local estimate; the Cluster Speed Hypothesis it needs is open) |
+| Tight gluing around a moving cluster centre (`PINNING.md` §6) | `MovingCenter.lean` (`mcG_hasDerivWithinAt_bound`, `abs_mcG_sub_log_le`) | **done** (the local estimate; the Cluster Speed Hypothesis it needs is false for N ≥ 3, by Theorem SP of `WACP_FAILS.md`) |
 | Lemma G: uniform toroidal / Puiseux asymptotics at infinity | written out in `LEMMA_G.md` | **out of reach** for Lean: Mathlib has no Newton–Puiseux theory over function fields, no Abhyankar lemma, no toroidal geometry |
 | Steps 1–3 of `N2_WACP.md` (valuation arguments in an ultrapower) | — | **out of reach**: needs the Abhyankar valuation inequality, ultrapowers of valued fields, Wilkie's lemma |
 | Weak Schanuel (Kirby, from Ax's theorem); LD/D̃-genericity | — | **out of reach**: Ax's theorem is not in Mathlib |

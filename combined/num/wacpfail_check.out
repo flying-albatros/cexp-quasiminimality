@@ -1,0 +1,19 @@
+Part 1: N = 3, speed is not linear
+  p= 10: |w1| at s0-ds = 10.0, at s0 = 2.203e+4, ds = 0.00155, gain in log|w| = 5.835
+  p= 20: |w1| at s0-ds = 20.0, at s0 = 4.852e+8, ds = 0.000393, gain in log|w| = 15.15
+  p= 40: |w1| at s0-ds = 40.0, at s0 = 2.354e+17, ds = 9.89e-5, gain in log|w| = 34.47
+
+Part 2: N = 6, start n_0 = 1000; planned lattice numbers 1000.0, 1131539.0, 1.4078525e+12, 2.3039122e+24, 6.003221e+48
+  xi = -0.1749999999999858794507933, -0.185, -0.180000047098505587879898
+  stage 1: slot 0 from 1000.0 to 2.3039121920839364209e+24, planned 2.3039121920839364209e+24, difference 9.3e-126
+     end s = -7.7372e-10, steps 6246, max|u| = 1.4476e+25, min|F| = 0.5, min|Q|/b^2 = 2.095e+4, min|R|/a = 0.4519
+     max|Jacobian - 1| = 1.43e-13, residual 2.6e-308, other slots moved by 0.0
+  stage 2: slot 1 from 1131539.0 to 6.0032210211509277046e+48, planned 6.0032210211509277046e+48, difference 2.4e-248
+     end s = -5.3475e-19, steps 11884, max|u| = 3.7719e+49, min|F| = 0.5, min|Q|/b^2 = 5.654e+7, min|R|/a = 1.49
+     max|Jacobian - 1| = 1.44e-25, residual 1.4e-282, other slots moved by 0.0
+
+Part 2: N = 6, start n_0 = 3000; planned lattice numbers 3000.0, 10180457.0, 1.1396001e+14, 1.5095815e+28
+  xi = -0.1750000000000007472568363, -0.185, -0.1800000084933293804837782
+  stage 1: slot 0 from 3000.0 to 1.5095815144951298479e+28, planned 1.5095815144951298479e+28, difference 5.6e-145
+     end s = -2.8671e-11, steps 7122, max|u| = 9.485e+28, min|F| = 0.5, min|Q|/b^2 = 1.418e+5, min|R|/a = 0.9237
+     max|Jacobian - 1| = 2.9e-15, residual 3.1e-303, other slots moved by 0.0

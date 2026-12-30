@@ -22,8 +22,9 @@ Two published theorems reduce the conjecture to statements about exponential equ
   dimension n, in a family defined over a countable field K and at a parameter generic over K,
   has Zariski-dense exponential points (points (y, e^y) ∈ V). This splits into **existence**
   (EAC) and **density**. This project works on route A.
-* **Route B (Wilkie 2024).** Show "no escape" (WACP_N) for every number N of unknowns. Done here
-  for N ≤ 2 at paper level; N ≥ 3 is open.
+* **Route B (Wilkie 2024).** Show "no escape" (WACP_N) for every number N of unknowns. This is not
+  possible: WACP_N is false for every N ≥ 6 (Theorem NW of `proof_side/WACP_FAILS.md` [P]). It
+  holds for N ≤ 2 at paper level. Only a weakened form of the route is left (§4).
 
 Write e := n − dim π₁(V), where π₁ is the projection to ℂⁿ. Known before this project [lit]:
 n ≤ 2, e = 0, dim π₁(V) = 1 (with conditions), and V = linear space × variety. New here, at paper
@@ -96,7 +97,7 @@ generically reduced cone [P, Gal] (§2.4).
 4. **Density** at some charts (§3).
 5. **Independent verification** of the [P] results (§5). Until then none of it is a proof.
 
-Route B (§4) is a fallback.
+Route B (§4) survives only in a weakened form.
 
 ## 2. Existence: what is left, class by class
 
@@ -311,10 +312,19 @@ Z_GK, ZR, ZI_K, ZI_KK, PCZ and others), except:
   the transfer of the density theorems through the linkage;
 * everything not yet shown to exist (§2).
 
-## 4. Route B (only if route A stalls)
+## 4. Route B (weakened form)
 
-* WACP_N for N ≥ 3: special convergence (QWACP for mixed systems) and the Cluster Speed
-  Hypothesis, which needs Lemma G_N, toroidal asymptotics in N dimensions [C].
+WACP_N for every N, the hypothesis of Wilkie's criterion, is false (Theorem NW and Corollary NW1 of
+`proof_side/WACP_FAILS.md` [P]). This does not refute quasiminimality. What is left:
+* **No escape in almost every direction** [C]: Question WG of `proof_side/WACP_FAILS.md` §7. For a
+  good segment λ, a new generic coordinate a and a system f, are the directions ω for which some
+  branch of f escapes along (λ, a + tω) a meagre set? A positive answer for all f and all
+  countable K implies the conjecture (Proposition RW there [P]). The case m = 0 alone gives the
+  Bridge for f (Proposition WB there [P]). Nothing is proved for non-triangular f with N ≥ 3
+  unknowns.
+* WACP_N for N = 3, 4, 5 [C] (Question NE there). It would extend the fragments that come through
+  the Bridge, not prove the conjecture. Linear speed, the tool for N = 2, fails for every N ≥ 3
+  (Theorem SP there [P]).
 * The Reduction Lemma in its staged case, needed only on the direct Bridge route [C].
 
 ## 5. What must be checked by someone else
@@ -339,7 +349,9 @@ Every [P] result. In order of how much rests on it:
    and Corollary UP₄ of `combined/MULT_UNPINNED.md`. For n ≥ 5, Lemma FPₙ, Theorem SR,
    Proposition D2_A with Lemmas REG and FT, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ and Theorem Nₙ
    (`combined/GLOBAL_N5.md`).
-5. On route B, `proof_side/LEMMA_G.md` §4 (a specialist's check).
+5. On route B: Theorem NW of `proof_side/WACP_FAILS.md`, which refutes the hypothesis of a published
+   criterion (first Lemma ST, one stage of the escaping path, then the choice of integers in §5);
+   Propositions RW and JT; and `proof_side/LEMMA_G.md` §4 (a specialist's check).
 
 Also to confirm with an expert: that the classes "hypersurface × free curve" for n ≥ 3 are new
 (ROADMAP §1).

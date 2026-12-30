@@ -174,9 +174,8 @@ holds up, it completes WACP(N = 2). It is unverified.
 * The ingredients (T3), (T4) and (T6) are published. Steps 1–5 and the ε-lemma (T7) are new
   here and unrefereed.
 * Even a complete WACP(N = 2) would only give Zilber's conjecture for formulas whose systems
-  have at most two unknowns. The full conjecture needs every N, presumably by an induction that
-  combines this reduction with the o-minimal valuation inequality, which is Wilkie's route for
-  diagonal systems.
+  have at most two unknowns. Wilkie's criterion needs every N, and WACP_N is false for N ≥ 6
+  (Theorem NW of `WACP_FAILS.md`), so no induction on N can extend this reduction to all N.
 
 ## 5. What WACP(N = 2) would buy, re-checked against Wilkie's proofs of Theorems 1–2
 

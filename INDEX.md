@@ -607,8 +607,24 @@ file and line, section. Find a result here, then read only that part of the note
 | Statement | Label | Line | Section |
 |---|---|---|---|
 | Theorem R |  | 65 | 2. The reduction theorem |
-| Lemma DG (definable analytic sets bound the LD-dimension) | [P] | 204 | 5. What WACP(N = 2) would buy, re-checked against Wilkie's proofs of Theorems 1–2 |
-| Proposition JT (the J-trick costs nothing) | [P] | 220 | 5. What WACP(N = 2) would buy, re-checked against Wilkie's proofs of Theorems 1–2 |
+| Lemma DG (definable analytic sets bound the LD-dimension) | [P] | 203 | 5. What WACP(N = 2) would buy, re-checked against Wilkie's proofs of Theorems 1–2 |
+| Proposition JT (the J-trick costs nothing) | [P] | 219 | 5. What WACP(N = 2) would buy, re-checked against Wilkie's proofs of Theorems 1–2 |
+
+## `proof_side/WACP_FAILS.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Theorem SP (superlinear speed at N = 3) | [P] | 24 | 1. N = 3: the speed is not linear |
+| Theorem NW (WACP fails) | [P] | 70 | 2. The counterexample for N = 6 |
+| Lemma ST (one stage) | [P] | 105 | 3. One stage |
+| Lemma GP (real-generic ⇒ generic segment) | [P] | 209 | 4. Genericity |
+| Corollary NW1 (ACP fails) | [P] | 285 | 6. Consequences |
+| Corollary NW2 (one parameter) | [P] | 293 | 6. Consequences |
+| Lemma GN (monomial charts in every dimension) | [P] | 317 | 6. Consequences |
+| Question NE | [C] | 340 | 7. What is left of route B |
+| Proposition RW (repaired criterion) | [P] | 349 | 7. What is left of route B |
+| Question WG (no escape in almost every direction) | [C] | 362 | 7. What is left of route B |
+| Proposition WB (the Bridge in almost every direction) | [P] | 372 | 7. What is left of route B |
 
 ## `disproof_side/ATTEMPTS.md`
 

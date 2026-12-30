@@ -136,9 +136,10 @@ them.
 
 1. **Several existential variables, or nested exp in the anchor.** CL for an anchor *system* in
    m unknowns, or for a single nested term (which unfolds into a system), needs Wilkie's WACP
-   for N ≥ 2 equations. Wilkie proves N = 1 and sketches "diagonal" (triangular) systems; the
-   general case is open. By Wilkie's Theorems 1–3, **the general WACP for exponential
-   polynomials would prove the whole conjecture.**
+   for N ≥ 2 equations. Wilkie proves N = 1 and sketches "diagonal" (triangular) systems, and
+   N = 2 is done here (`N2_WACP.md`, `BADPOINT.md`). By Wilkie's Theorems 1–3 the general WACP
+   for exponential polynomials would prove the whole conjecture, but **it is false for N ≥ 6**
+   (`WACP_FAILS.md`), so a weaker hypothesis is needed.
 2. **Why the N = 1 argument does not simply extend.** Wilkie's proof counts value-group rank
    plus residue transcendence degree, in an ultrapower, against the transcendence degree (≤ N)
    imposed by the equations. For N ≥ 2, escaping solutions can generate *immediate*
@@ -155,12 +156,13 @@ them.
 3. **The other route.** Bays–Kirby: exponential-algebraic closedness (EAC) ⇒ quasiminimality.
    Known cases of EAC (Marker, Brownawell–Masser, Gallinaro) do not cover general varieties.
    Both routes need control of *systems* of exponential equations: either that solutions exist
-   (EAC), or that they cannot escape to ∞ along generic paths (WACP).
+   (EAC), or that they do not escape to ∞ along almost all paths.
 
 ## 5. Assessment
 
 Theorem N extends the unconditional knowledge in a real way: arbitrary quantifier-free matrices
 under one quantifier, for three natural anchor classes. Its core is verified by machine. But
-the gap to the full conjecture is exactly the open problem experts have identified: no-escape
-(WACP) for systems of N ≥ 2 exponential equations, or equivalently strong forms of EAC. I don't
-see how to close it with current tools, and I won't claim otherwise.
+the gap to the full conjecture is the control of *systems* of exponential equations: strong forms
+of EAC, or no escape along almost all paths. No escape along every generic path (WACP) is false for
+N ≥ 6 (`WACP_FAILS.md`). I don't see how to close the gap with current tools, and I won't claim
+otherwise.
