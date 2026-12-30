@@ -1,0 +1,22 @@
+Part 1: the data at xi0 = e5
+  F(xi0) = ['(0.0 + 0.0j)', '(0.0 + 0.0j)']  L(xi0) = [['1.0', '0.0', '(0.0 + 1.0j)', '0.0', '0.0'], ['0.0', '1.0', '0.0', '(0.0 + 1.0j)', '0.0']]
+  singular values of (Re l1, Im l1, Re l2, Im l2): ['1.0', '1.0', '1.0', '1.0'] (rank 4: R(xi0) = 0)
+  det L(xi0) V = 0 (singular: Theorem E2 does not apply at sigma)
+  slice C ∩ (xi0 + span sigma): F(a, 0, b, 0, 1) = [a + I*b, a**2]  solutions: [{a: 0, b: 0}]
+  Groebner basis: [a + I*b, b**2]  -> quotient basis {1, b}: multiplicity 2 (Iso_sigma)
+  C ∩ {y5 = 0}: [{y1: 0, y2: 0}] (dimension 2 < 3: C is the closure of a graph, irreducible and reduced)
+
+Part 2: contacts near p0 = 2 pi i e5 with Re zeta = -eps (e1 + 2 e3) in -relint sigma
+  eps = 0.1    |F(zeta)| = 2.9e-42   |zeta - p0| = 0.3163     Re zeta = ['-0.1', '0.0', '-0.2', '0.0', '0.0']  det L(zeta)V = (-1.257 + 2.513j)
+  eps = 0.01   |F(zeta)| = 9.1e-44   |zeta - p0| = 0.03162    Re zeta = ['-0.01', '0.0', '-0.02', '0.0', '0.0']  det L(zeta)V = (-0.1257 + 0.2513j)
+  eps = 0.001  |F(zeta)| = 6.2e-44   |zeta - p0| = 0.003162   Re zeta = ['-0.001', '0.0', '-0.002', '0.0', '0.0']  det L(zeta)V = (-0.01257 + 0.02513j)
+  (det != 0: each contact is a simple, hence isolated, root of w -> F(V w + 2 pi i theta))
+
+Part 3: exponential points of X x W, X = {F1 = 1, F2 = 2}, from the contact eps = 0.1
+  (the sheet offset delta = y - K zeta0 is bounded, of size ~ |L|^2/|det L(zeta0)V|)
+  K = 1000   converged True  |F(y) - x| = 6.5e-36  |e^y - W| = 1.4e-38  |y/K - zeta0| = 0.0162    K|y/K - zeta0| = 16.21    Re(w)/K = (-0.094105, -0.20973)
+  K = 10000  converged True  |F(y) - x| = 2.1e-33  |e^y - W| = 9.9e-37  |y/K - zeta0| = 0.004     K|y/K - zeta0| = 39.97    Re(w)/K = (-0.097822, -0.20179)
+  K = 100000 converged True  |F(y) - x| = 8.0e-32  |e^y - W| = 1.4e-35  |y/K - zeta0| = 0.000418  K|y/K - zeta0| = 41.79    Re(w)/K = (-0.099786, -0.1998)
+  K = 1000000 converged True  |F(y) - x| = 9.4e-30  |e^y - W| = 1.4e-34  |y/K - zeta0| = 2.43e-5   K|y/K - zeta0| = 24.35    Re(w)/K = (-0.099984, -0.19999)
+  K = 10000000 converged True  |F(y) - x| = 1.1e-27  |e^y - W| = 8.7e-34  |y/K - zeta0| = 2.27e-6   K|y/K - zeta0| = 22.69    Re(w)/K = (-0.1, -0.2)
+  (Re w -> -oo in the cone of sigma: the points go to the regular end s1, s3 -> 0)

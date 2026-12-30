@@ -212,7 +212,7 @@ O(1/K).
 | e = 0 (π₁ dominant) | [lit] | [lit] | [lit] |
 | X × W, W a free curve | [P] Theorem E at a puncture | [P] Theorem PC | [P] Theorem PCZ |
 | Non-products, curve fibres (e = 1) | [P] Theorem M1 outside (N0)–(N6) | [P] Theorem M1 outside (N0)–(N6) | [P] same |
-| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled [P, Gal] for X and W free and C generically reduced (Theorem N4, with the linkage of `combined/NONCI_N4.md` when X is not a complete intersection and the snc charts of `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md` when W is not schön); for C not generically reduced, X a free complete intersection and W schön, an explicit residue (Theorem N4MR of `combined/MULT_GLOBAL.md`); `MISSING.md` §2.4 | [P] at non-degenerate charts; n = 4 [P, Gal] for X a complete intersection, W schön and C generically reduced, except cylindrical W outside Propositions Z_CYL, Z_CYL′ and planar-walled components (Theorem N4_Z of `combined/DENSITY_N4.md`; `MISSING.md` §2.4) |
+| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled [P, Gal] for X and W free and C generically reduced (Theorem N4, with the linkage of `combined/NONCI_N4.md` when X is not a complete intersection and the snc charts of `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md` when W is not schön); for C not generically reduced, X a free complete intersection and W schön, an explicit residue (Theorem N4MR of `combined/MULT_GLOBAL.md`); `MISSING.md` §2.4; for n ≥ 5, for X a complete intersection, C generically reduced and W schön, the residue of Theorem Nₙ [P, Gal] (`combined/GLOBAL_N5.md`; `MISSING.md` §2.3) | [P] at non-degenerate charts; n = 4 [P, Gal] for X a complete intersection, W schön and C generically reduced, except cylindrical W outside Propositions Z_CYL, Z_CYL′ and planar-walled components (Theorem N4_Z of `combined/DENSITY_N4.md`; `MISSING.md` §2.4) |
 | Non-products, surface fibres | [P] Theorem M2_V outside its residue | [P] Theorem M2_V outside its residue | [P] at non-degenerate charts; a.e. position (Corollary Mg_V) |
 | e ≥ 3 | [P] a.e. position (Theorems G, G_V) | [P, Gal] smooth real points with (E) | [P] a.e. position (Corollary Mg_V) |
 
@@ -263,7 +263,9 @@ O(1/K).
   linkage of `combined/NONCI_N4.md`, for W not schön through the snc charts of
   `combined/NONSCHON_N4.md` and `combined/SNC_REAL.md`). Left for n = 4: C not generically
   reduced, where Theorem N4MR of `combined/MULT_GLOBAL.md` leaves an explicit residue
-  (`MISSING.md` §2.4).
+  (`MISSING.md` §2.4). For n ≥ 5 the n = 4 global tools do not transfer; `combined/GLOBAL_N5.md`
+  (Lemma FPₙ, Theorem SR, Proposition D2_A, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ, Theorem Nₙ) reduces
+  the step to non-real components, s = 1 cylinders and cylinder configurations.
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.

@@ -1,0 +1,136 @@
+Part 0: Example SR_5
+  lines of D through (a, b, 1): [(-1, -2), (-1, 1/2), (-1, 3), (2, -2), (2, 1/2), (2, 3), (3, -2), (3, 1/2), (3, 3)]  count = 9  = d1*d2 = 9
+  F1, F2 at y3 = 0: y1**3 , 2*y2**3 (no line of D in {y3 = 0})
+  rank of (y1, y2, y3, F1, F2) in the monomial basis: 5 (5: X free)
+  singular values of [dlog T_pW, 4 points]: ['5.76', '2.09', '1.44', '1.04', '0.394'] (rank 5: W free)
+  smallest singular value of the common-vector system: 0.3481 (> 0: W not invariant under a one-dimensional subtorus)
+  max |det L(xi) dlog T_sW| over 3 components x 3 points: 0 ((E) fails)
+  degree-2 parts of Phi_1, Phi_2: 0, 0  (c = 0: Theorem RO_2 has c~ constant)
+
+Part 1: Lemma FT data at the puncture t -> oo
+  e = 3, alpha = A(v_P) = [4, -6]  DA(v_P) = [[4, 0, -16], [0, 11, 7]]  rank = 2
+  phi* = 5 pi/6: cos(3 phi*) = 2.85e-61, b(e3) = (-87.0624, 38.0898), det(alpha, b) = -370.015
+  phi* = 7 pi/6: cos(3 phi*) = -4.0e-61, b(e3) = (87.0624, -38.0898), det(alpha, b) = 370.015
+
+Part 2: exponential points of X x W at the puncture t -> oo, sheets k = (0, 0, k3)
+  Lemma FT(b) predicts ties at arg L = phi* + s1/rho, rho = |L|, where s1 is a breakpoint
+  of the upper envelope of the lines l_lambda(s) = sigma0 (lambda.a) s + lambda.b(k).
+  k3 =  1, phi* = 5 pi/6, rho =   50: predicted ties {'40': '-7.2552', '50': '-2.1161'}
+     tie 40: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-7.427, -7.4268]; max third/second term 7.6e-89338
+        max |Phi(y)| = 0.0, max rel. residual on W = 9.3e-56, min |z|/|y'| = 9290.0, max Re L = -39.144
+     tie 50: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-2.4926, -2.4925]; max third/second term 9.7e-53502
+        max |Phi(y)| = 0.0, max rel. residual on W = 1.0e-55, min |z|/|y'| = 9487.0, max Re L = -42.016
+  k3 =  1, phi* = 5 pi/6, rho =  200: predicted ties {'40': '-7.2552', '50': '-2.1161'}
+     tie 40: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-7.2911, -7.2911]; max third/second term 7.6e-1567342
+        max |Phi(y)| = 0.0, max rel. residual on W = 8.3e-54, min |z|/|y'| = 1.621e+5, max Re L = -169.45
+     tie 50: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-2.2088, -2.2088]; max third/second term 6.9e-1015009
+        max |Phi(y)| = 0.0, max rel. residual on W = 1.5e-53, min |z|/|y'| = 1.623e+5, max Re L = -172.09
+  k3 =  1, phi* = 5 pi/6, rho =  800: predicted ties {'40': '-7.2552', '50': '-2.1161'}
+     tie 40: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-7.2637, -7.2637]; max third/second term 1.8e-25557883
+        max |Phi(y)| = 0.0, max rel. residual on W = 4.7e-52, min |z|/|y'| = 2.647e+6, max Re L = -689.16
+     tie 50: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-2.1392, -2.1392]; max third/second term 4.3e-16913345
+        max |Phi(y)| = 0.0, max rel. residual on W = 1.1e-51, min |z|/|y'| = 2.647e+6, max Re L = -691.75
+  k3 =  1, phi* = 7 pi/6, rho =   50: predicted ties {'54': '-4.1717'}
+     tie 54: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-4.0542, -4.0542]; max third/second term 4.7e-46867
+        max |Phi(y)| = 0.0, max rel. residual on W = 2.2e-55, min |z|/|y'| = 1.167e+4, max Re L = -45.175
+  k3 =  1, phi* = 7 pi/6, rho =  200: predicted ties {'54': '-4.1717'}
+     tie 54: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-4.1403, -4.1403]; max third/second term 1.5e-669454
+        max |Phi(y)| = 0.0, max rel. residual on W = 2.0e-53, min |z|/|y'| = 1.711e+5, max Re L = -175.24
+  k3 =  1, phi* = 7 pi/6, rho =  800: predicted ties {'54': '-4.1717'}
+     tie 54: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-4.1638, -4.1638]; max third/second term 6.4e-10391026
+        max |Phi(y)| = 0.0, max rel. residual on W = 7.9e-52, min |z|/|y'| = 2.683e+6, max Re L = -694.89
+  k3 = -1, phi* = 5 pi/6, rho =   50: predicted ties {'54': '4.1717'}
+     tie 54: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [4.0542, 4.0542]; max third/second term 4.7e-46867
+        max |Phi(y)| = 0.0, max rel. residual on W = 2.2e-55, min |z|/|y'| = 1.167e+4, max Re L = -45.175
+  k3 = -1, phi* = 5 pi/6, rho =  200: predicted ties {'54': '4.1717'}
+     tie 54: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [4.1403, 4.1403]; max third/second term 1.5e-669454
+        max |Phi(y)| = 0.0, max rel. residual on W = 2.0e-53, min |z|/|y'| = 1.711e+5, max Re L = -175.24
+  k3 = -1, phi* = 5 pi/6, rho =  800: predicted ties {'54': '4.1717'}
+     tie 54: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [4.1638, 4.1638]; max third/second term 6.4e-10391026
+        max |Phi(y)| = 0.0, max rel. residual on W = 7.9e-52, min |z|/|y'| = 2.683e+6, max Re L = -694.89
+  k3 = -1, phi* = 7 pi/6, rho =   50: predicted ties {'40': '7.2552', '50': '2.1161'}
+     tie 40: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [7.4267, 7.4269]; max third/second term 8.3e-89339
+        max |Phi(y)| = 0.0, max rel. residual on W = 7.7e-56, min |z|/|y'| = 9290.0, max Re L = -39.144
+     tie 50: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [2.4925, 2.4926]; max third/second term 9.7e-53502
+        max |Phi(y)| = 0.0, max rel. residual on W = 1.0e-55, min |z|/|y'| = 9487.0, max Re L = -42.016
+  k3 = -1, phi* = 7 pi/6, rho =  200: predicted ties {'40': '7.2552', '50': '2.1161'}
+     tie 40: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [7.2911, 7.2911]; max third/second term 4.6e-1567342
+        max |Phi(y)| = 0.0, max rel. residual on W = 8.3e-54, min |z|/|y'| = 1.621e+5, max Re L = -169.45
+     tie 50: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [2.2088, 2.2088]; max third/second term 6.9e-1015009
+        max |Phi(y)| = 0.0, max rel. residual on W = 1.5e-53, min |z|/|y'| = 1.623e+5, max Re L = -172.09
+  k3 = -1, phi* = 7 pi/6, rho =  800: predicted ties {'40': '7.2552', '50': '2.1161'}
+     tie 40: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [7.2637, 7.2637]; max third/second term 1.6e-25557883
+        max |Phi(y)| = 0.0, max rel. residual on W = 4.7e-52, min |z|/|y'| = 2.647e+6, max Re L = -689.16
+     tie 50: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [2.1392, 2.1392]; max third/second term 4.3e-16913345
+        max |Phi(y)| = 0.0, max rel. residual on W = 1.1e-51, min |z|/|y'| = 2.647e+6, max Re L = -691.75
+  k3 =  2, phi* = 5 pi/6, rho =   50: predicted ties {'40': '-14.51', '50': '-4.2322'}
+     tie 40: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-15.342, -15.342]; max third/second term 1.9e-150838
+        max |Phi(y)| = 0.0, max rel. residual on W = 6.2e-56, min |z|/|y'| = 8089.0, max Re L = -33.896
+     tie 50: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-5.7571, -5.757]; max third/second term 1.2e-83601
+        max |Phi(y)| = 0.0, max rel. residual on W = 1.1e-55, min |z|/|y'| = 8877.0, max Re L = -40.264
+  k3 =  2, phi* = 5 pi/6, rho =  200: predicted ties {'40': '-14.51', '50': '-4.2322'}
+     tie 40: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-14.662, -14.662]; max third/second term 1.2e-3048330
+        max |Phi(y)| = 0.0, max rel. residual on W = 6.4e-54, min |z|/|y'| = 1.576e+5, max Re L = -165.42
+     tie 50: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-4.6057, -4.6057]; max third/second term 2.0e-1920268
+        max |Phi(y)| = 0.0, max rel. residual on W = 1.6e-53, min |z|/|y'| = 1.584e+5, max Re L = -170.86
+  k3 =  2, phi* = 5 pi/6, rho =  800: predicted ties {'40': '-14.51', '50': '-4.2322'}
+     tie 40: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-14.545, -14.545]; max third/second term 8.7e-50799932
+        max |Phi(y)| = 0.0, max rel. residual on W = 7.6e-52, min |z|/|y'| = 2.629e+6, max Re L = -685.43
+     tie 50: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-4.3248, -4.3248]; max third/second term 1.3e-33373257
+        max |Phi(y)| = 0.0, max rel. residual on W = 4.8e-52, min |z|/|y'| = 2.63e+6, max Re L = -690.65
+  k3 =  2, phi* = 7 pi/6, rho =   50: predicted ties {'54': '-8.3435'}
+     tie 54: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-7.9155, -7.9154]; max third/second term 1.2e-107133
+        max |Phi(y)| = 0.0, max rel. residual on W = 2.3e-55, min |z|/|y'| = 1.327e+4, max Re L = -46.636
+  k3 =  2, phi* = 7 pi/6, rho =  200: predicted ties {'54': '-8.3435'}
+     tie 54: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-8.2206, -8.2206]; max third/second term 6.6e-1392669
+        max |Phi(y)| = 0.0, max rel. residual on W = 4.0e-53, min |z|/|y'| = 1.76e+5, max Re L = -177.16
+  k3 =  2, phi* = 7 pi/6, rho =  800: predicted ties {'54': '-8.3435'}
+     tie 54: 7 zeros (of 7 tie values m); rho(arg L - phi*) in [-8.3117, -8.3117]; max third/second term 1.3e-20996231
+        max |Phi(y)| = 0.0, max rel. residual on W = 1.4e-51, min |z|/|y'| = 2.701e+6, max Re L = -696.94
+
+Part 3: the sheet k = 0 (kappa = 0, where b(kappa) = 0 and Lemma FT does not apply)
+
+k = 0, m near +-10: sheet k = (0, 0, 0), 8 tie values m, 10 distinct zeros with Re L < -2
+   zeros by tie: {'40': 8, '50': 2};  max |Phi(y)| = 0;  max relative residual on W = 2.41e-59
+   L = (-2.031119333 - 1.350695048j)      arg L/pi = -0.8132  |z|/|y'| =     23.75  third/second term =  7.7e-07  tie 50
+   L = (-2.031119333 + 1.350695048j)      arg L/pi =  0.8132  |z|/|y'| =     23.75  third/second term =  7.7e-07  tie 50
+   L = (-2.055419141 - 1.581824763j)      arg L/pi = -0.7912  |z|/|y'| =     25.29  third/second term =  2.2e-10  tie 40
+   L = (-2.141143597 + 1.597864672j)      arg L/pi =  0.7959  |z|/|y'| =     27.05  third/second term =  2.8e-10  tie 40
+   L = (-2.141143597 - 1.597864672j)      arg L/pi = -0.7959  |z|/|y'| =     27.05  third/second term =  2.8e-10  tie 40
+   L = (-2.220254675 + 1.614768488j)      arg L/pi =  0.7998  |z|/|y'| =     28.75  third/second term =  3.5e-10  tie 40
+   L = (-2.220254675 - 1.614768488j)      arg L/pi = -0.7998  |z|/|y'| =     28.75  third/second term =  3.5e-10  tie 40
+   L = (-2.293819946 + 1.632194529j)      arg L/pi =  0.8031  |z|/|y'| =     30.40  third/second term =  4.6e-10  tie 40
+   L = (-2.293819946 - 1.632194529j)      arg L/pi = -0.8031  |z|/|y'| =     30.40  third/second term =  4.6e-10  tie 40
+   L = (-2.362665282 + 1.649915774j)      arg L/pi =  0.8060  |z|/|y'| =     32.01  third/second term =  6.1e-10  tie 40
+
+k = 0, m near +-100: sheet k = (0, 0, 0), 8 tie values m, 22 distinct zeros with Re L < -2
+   zeros by tie: {'40': 8, '50': 8, '54': 6};  max |Phi(y)| = 0;  max relative residual on W = 1.51e-58
+   L = (-3.419152209 - 2.053068988j)      arg L/pi = -0.8279  |z|/|y'| =     64.24  third/second term =  2.0e-07  tie 54
+   L = (-3.44854825 + 2.066941796j)       arg L/pi =  0.8281  |z|/|y'| =     65.34  third/second term =  2.3e-07  tie 54
+   L = (-4.108597296 - 2.367122389j)      arg L/pi = -0.8336  |z|/|y'| =     92.24  third/second term =  2.5e-04  tie 50
+   L = (-4.122028729 + 2.374627422j)      arg L/pi =  0.8336  |z|/|y'| =     92.86  third/second term =  2.5e-04  tie 50
+   L = (-4.148623556 - 2.389508368j)      arg L/pi = -0.8337  |z|/|y'| =     94.09  third/second term =  2.7e-04  tie 50
+   L = (-4.689619346 + 2.720239048j)      arg L/pi =  0.8327  |z|/|y'| =    121.47  third/second term =  1.4e-05  tie 40
+   L = (-4.704880811 - 2.728797769j)      arg L/pi = -0.8327  |z|/|y'| =    122.27  third/second term =  1.5e-05  tie 40
+   L = (-4.735107451 + 2.745770322j)      arg L/pi =  0.8327  |z|/|y'| =    123.87  third/second term =  1.5e-05  tie 40
+
+k = 0, m near +-1000: sheet k = (0, 0, 0), 8 tie values m, 22 distinct zeros with Re L < -2
+   zeros by tie: {'40': 8, '50': 8, '54': 6};  max |Phi(y)| = 0;  max relative residual on W = 3.39e-57
+   L = (-7.412825181 - 4.287673507j)      arg L/pi = -0.8331  |z|/|y'| =    305.32  third/second term =  2.5e-08  tie 54
+   L = (-7.418993869 + 4.291238951j)      arg L/pi =  0.8331  |z|/|y'| =    305.83  third/second term =  2.4e-08  tie 54
+   L = (-8.799076101 - 5.07452513j)       arg L/pi = -0.8335  |z|/|y'| =    429.57  third/second term =  5.0e-07  tie 50
+   L = (-8.802004904 + 5.076218662j)      arg L/pi =  0.8335  |z|/|y'| =    429.86  third/second term =  4.9e-07  tie 50
+   L = (-8.807856671 - 5.079602337j)      arg L/pi = -0.8335  |z|/|y'| =    430.43  third/second term =  4.9e-07  tie 50
+   L = (-10.0624581 + 5.816737913j)       arg L/pi =  0.8332  |z|/|y'| =    562.42  third/second term =  1.2e-11  tie 40
+   L = (-10.06581387 - 5.818673209j)      arg L/pi = -0.8332  |z|/|y'| =    562.80  third/second term =  1.2e-11  tie 40
+   L = (-10.07251871 + 5.822539937j)      arg L/pi =  0.8332  |z|/|y'| =    563.55  third/second term =  1.1e-11  tie 40
+
+k = 0, m near +-10000: sheet k = (0, 0, 0), 8 tie values m, 20 distinct zeros with Re L < -2
+   zeros by tie: {'40': 8, '50': 8, '54': 4};  max |Phi(y)| = 0;  max relative residual on W = 1.56e-56
+   L = (-15.97859534 - 9.229761695j)      arg L/pi = -0.8333  |z|/|y'| =   1417.63  third/second term =  4.5e-18  tie 54
+   L = (-15.97992694 + 9.230530113j)      arg L/pi =  0.8333  |z|/|y'| =   1417.87  third/second term =  4.5e-18  tie 54
+   L = (-18.9498182 - 10.93814339j)       arg L/pi = -0.8334  |z|/|y'| =   1993.15  third/second term =  1.9e-14  tie 50
+   L = (-18.95044963 + 10.93850803j)      arg L/pi =  0.8334  |z|/|y'| =   1993.28  third/second term =  1.9e-14  tie 50
+   L = (-21.68564337 - 12.52353955j)      arg L/pi = -0.8333  |z|/|y'| =   2610.85  third/second term =  2.9e-24  tie 40
+   L = (-21.68708944 + 12.52437421j)      arg L/pi =  0.8333  |z|/|y'| =   2611.20  third/second term =  2.8e-24  tie 40
+   L = (-21.6878124 - 12.52479151j)       arg L/pi = -0.8333  |z|/|y'| =   2611.37  third/second term =  2.8e-24  tie 40

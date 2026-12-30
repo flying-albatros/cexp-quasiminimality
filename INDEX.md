@@ -18,8 +18,8 @@ file and line, section. Find a result here, then read only that part of the note
 | Theorem M2_P | [P] | 157 | 1. Statement |
 | Corollary M2g (almost every linear position) | [P] | 174 | 1. Statement |
 | Corollary M2g_ℝ (real X) | [P, Gal] | 216 | 1. Statement |
-| Lemma G4 (the planes of D2 cannot be all of C) | [P] | 580 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 664 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Lemma G4 (the planes of D2 cannot be all of C) | [P] | 590 | 3a. The residue for n = 4 |
+| Theorem M2_V | [P] | 687 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -244,9 +244,26 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary KD₄ (rigid rational planes are good) | [P] | 1030 | 4. The degree of the coincidence character (item 1) |
 | Corollary KD₃ (density on a rational plane with (E)) | [P] | 1052 | 4. The degree of the coincidence character (item 1) |
 | Corollary KD₅ (rigid rational planes for every n) | [P] | 1125 | 4. The degree of the coincidence character (item 1) |
-| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1170 | 5. The test case n = 4, and what is left |
-| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1234 | 5. The test case n = 4, and what is left |
-| Question MP (positivity of the leading count) | [C] | 1255 | 5. The test case n = 4, and what is left |
+| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1173 | 5. The test case n = 4, and what is left |
+| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1237 | 5. The test case n = 4, and what is left |
+| Question MP (positivity of the leading count) | [C] | 1258 | 5. The test case n = 4, and what is left |
+
+## `combined/GLOBAL_N5.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Lemma FPₙ (two minimal fibration subspaces span ℝⁿ) | [P] | 90 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
+| Example M05 (five minimal fibration subspaces, n = 5) |  | 156 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
+| Theorem SR (one cylinder direction) | [P] | 188 | 3. Cylindrical components share one direction (Theorem SR) |
+| Example SR₅ (every component cylindrical, n = 5) | [P] | 260 | 3. Cylindrical components share one direction (Theorem SR) |
+| Lemma REG (regular directions) | [P] | 319 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
+| Proposition D2_A (a chart at a puncture of W′, r = 2, case A) | [P] | 369 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
+| Lemma FT (ties at the far end of a puncture) | [P] | 440 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
+| Lemma E₂ᶠ (contacts from isolated fibres) | [P] | 513 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
+| Corollary E₂ᶠ₅ (real points with R = 0, n = 5) | [P] | 570 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
+| Corollary RTₙ (real components off rational hyperplanes) | [P, Gal] | 618 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
+| Corollary RPₙ (rational (n − 2)-planes with (E)) | [P] | 647 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
+| Theorem Nₙ (products with a surface, n ≥ 5, generically reduced cone) | [P, Gal] | 720 | 7. Theorem Nₙ and the precise residue |
 
 ## `combined/GOOD_FANS.md`
 

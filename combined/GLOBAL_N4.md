@@ -1162,8 +1162,11 @@ y = (u, v) and s = (s′, s″), with u, s′ the first n − 2 coordinates, so 
   the tangent plane, and C′ is a rational plane. So at a component with s = 2 and a constant
   coincidence value, the omitted and the exceptional coincidence values of items 3 and 4 of
   `ASSEMBLY_E2.md` §3 are left for no free X.
-* **What does not generalise here.** A moving coincidence value (Corollary RP₂ uses n = 4 in its
-  last step), Theorem HR and Lemma G4.
+* **What does not generalise here.** Theorem HR and Lemma G4. The analogue of Lemma G4 is false
+  for every n ≥ 5: there are free rotund products whose cone consists of cylinders over one
+  fibration subspace, with every chart of `ASSEMBLY_E2.md` §1 blind (Example SR₅ of
+  `GLOBAL_N5.md`). A moving coincidence value does generalise: Corollary RPₙ there replaces
+  Lemma NC(b) in the last step of Corollary RP₂ by Lemma NC(c).
 
 ## 5. The test case n = 4, and what is left
 
@@ -1298,9 +1301,15 @@ residue.
    at such a component (a ray of Trop(W) inside the rational hyperplane). The model case is a
    rational quadric cone definite on a rational hyperplane. Density at the charts for X not a
    complete intersection, W not schön, or C not generically reduced is not treated.
-3. n ≥ 5: the analogue of Theorem HR, where N has dimension n − 2 and the slices T_v are again
-   balanced graphs in E, and of Lemma G4 and Corollary RP₂. Rigid rational (n − 2)-planes are
-   done (Corollary KD₅).
+3. n ≥ 5: see `GLOBAL_N5.md`. The far field of Theorem HR does not transfer (for n ≥ 5 a
+   branch through a real point generically has no contacts near it, and the linking argument of
+   Corollary H₂ has no analogue); Lemma E₂ᶠ there uses the whole family of rulings at a real
+   point instead. Lemma G4 is replaced by Theorem SR and the chart of Proposition D2_A there,
+   Corollary RP₂ by Corollary RPₙ, and the s = 0 case of Corollary RT by Corollary RTₙ. Rigid
+   rational (n − 2)-planes are done (Corollary KD₅). The residue is Theorem Nₙ there: non-real
+   components, s = 1 cylinders, and cylinder configurations not covered by Proposition D2_A. For
+   density, Lemma TS and Proposition ZS of `DENSITY_N4.md` need their analogue for
+   (n − 2)-dimensional cones in an affine lattice of rank n − 1.
 
 ## 6. Numerical checks
 

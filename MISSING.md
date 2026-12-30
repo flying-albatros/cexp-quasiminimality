@@ -52,7 +52,12 @@ generically reduced cone [P, Gal] (§2.4).
    For n = 4 what is left is C not generically reduced (§2.4). There Theorem N4MR of
    `combined/MULT_GLOBAL.md` [P, Gal] (X a free complete intersection, W schön) leaves an
    explicit list of closed conditions, one kind per kind of component, none known to occur at
-   every component of one product. For n ≥ 5 all of it.
+   every component of one product. For n ≥ 5, for X a complete intersection with C generically
+   reduced and W schön, Theorem Nₙ of `combined/GLOBAL_N5.md` [P, Gal] narrows it to three kinds
+   of components (§2.3): non-real components with degenerate contacts and bad real points, real
+   components in one rational hyperplane that are cylinders with constant s = 1 data, and
+   cylindrical (D2) components. The n = 4 global steps (Theorems H, HR, Lemma G4) do not
+   generalise, and the analogue of Lemma G4 is false for every n ≥ 5 (Example SR₅ there).
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
@@ -73,6 +78,15 @@ generically reduced cone [P, Gal] (§2.4).
      tend to. Proposition KD₂ treats a frozen offset on polydiscs adapted to the bad set of χ,
      so item 1 of §2.4 is empty (Corollary KD₄). With Theorem HR and Lemma G4 this gives
      Theorem N4.
+   * For n ≥ 5 (`combined/GLOBAL_N5.md`): two distinct minimal fibration subspaces of a free
+     surface span ℝⁿ (Lemma FPₙ), so if every component of C is cylindrical, all share one
+     direction R and C = π⁻¹(D) (Theorem SR). Such configurations exist for every n ≥ 5 with every
+     chart of `combined/ASSEMBLY_E2.md` §1 blind (Example SR₅). A chart at a puncture of the
+     quotient curve, with the quotient sheet fixed and a one-variable exponential sum whose terms
+     tie along explicit arcs, finds their points in case A with dim R = 2 when the puncture is a
+     regular direction of X and a rank condition holds (Proposition D2_A, Lemma FT); it finds
+     those of Example SR₅. Real components in no rational hyperplane are good or cylindrical
+     (Corollary RTₙ [P, Gal]), and rational (n − 2)-planes with (E) are good (Corollary RPₙ).
 2. **Codimension e ≥ 3 (milestone M3).** Only almost every linear position of X is done
    (Theorems G, G_V; Corollary Mg_V), plus smooth real points with condition (E) [P, Gal]. Omitted
    coincidence values in codimension e ≥ 3 have no chart. A complexity measure that decreases
@@ -114,6 +128,30 @@ Route B (§4) is a fallback.
   resolution. What is left of non-schön W in general is the wall contacts at the interior rays
   of the resolution fan Σ̃ (rays inside a 2-cone of Trop(W); the configurations listed after
   Proposition TE of `combined/SNC_REAL.md`).
+* **Products for n ≥ 5** (X a complete intersection, C generically reduced, W schön; Theorem Nₙ
+  of `combined/GLOBAL_N5.md` [P, Gal]). The product is missed only if every component C′ of C is
+  of one of these kinds.
+  1. *Non-real* (C′_ℝ not Zariski dense), with every contact degenerate and every smooth real
+     point bad. At a smooth real point with R = 0, or R = ℝr at a cone where r changes sign,
+     badness needs (Iso_σ) to fail: ξ is not isolated in C ∩ (ξ + span_ℂσ) (Lemma E₂ᶠ). For
+     n = 5 and R = 0 this happens only on a ray of Trop(W) whose deletion disconnects the ray
+     graph (Corollary E₂ᶠ₅). Whether a non-real component always has a non-degenerate contact
+     is open.
+  2. *Real, in exactly one rational hyperplane, not a plane*, with (E) and constant s = 1 data
+     on an open set of real points; then C′ + V = C′ for a rational V with 1 ≤ dim V ≤ n − 3
+     (Lemma HD(d)), not necessarily a fibration subspace of W.
+  3. *Cylindrical*: C′ + R_ℂ = C′ for a minimal fibration subspace R of W with dim R ≥ 2; (E)
+     fails on C′. If every component is cylindrical, one R serves all, 2 ≤ dim R ≤ n − 3 and
+     C = π⁻¹(D) (Theorem SR), and the product is missed only if: in case A with dim R = 2, every
+     puncture P of the quotient curve W′ has v_P irregular for X or degenerate tie data; in case
+     A with dim R ≥ 3, always so far (no chart is written); in case B, (B2) of Proposition D2_B
+     fails; and Theorem RO₂ does not apply.
+
+  Real components in no rational hyperplane are good unless cylindrical (Corollary RTₙ), and
+  rational (n − 2)-planes with (E) are good for free X (Corollary RPₙ, with Corollary KD₅). Left
+  also: mixed configurations, in which cylindrical components with different R, or components of
+  kinds 1 and 2, make up C (Theorem SR only says that cylinders with different R meet in
+  dimension ≤ n − 4).
 * **Non-products with surface fibres** (Theorem M2_V, `combined/ASSEMBLY_E2.md` §4.2): the same
   kinds, plus (TRI) or (TR) failing, real type without a transverse crossing, and omitted
   coincidences without (ED).
@@ -261,7 +299,11 @@ Z_GK, ZR, ZI_K, ZI_KK, PCZ and others), except:
   ZG); every rational plane with (E) for free X, including the coset case of Corollary RP₂ with
   E_κ ⊆ B (Proposition CS, Corollary ZP). On rational planes with (E) density also holds for
   every n when the coincidence value is constant or leaves the bad set somewhere (Corollaries
-  KD₃ and KD₅ of `combined/GLOBAL_N4.md`);
+  KD₃ and KD₅ of `combined/GLOBAL_N4.md`); for n ≥ 5 the moving values of Corollary RPₙ of
+  `combined/GLOBAL_N5.md` that stay in the bad set of χ are open;
+* n ≥ 5: the chart at a puncture of the quotient curve (Proposition D2_A of
+  `combined/GLOBAL_N5.md`); the points of Lemma E₂ᶠ there are Zariski dense whenever Theorem Z_m
+  applies;
 * the new charts for X not a complete intersection or W not schön (`combined/NONCI_N4.md`,
   `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md`): Lemma WD, Lemma PIN and Theorem LSD, and
   the transfer of the density theorems through the linkage;
@@ -293,7 +335,9 @@ Every [P] result. In order of how much rests on it:
    and Lemma BI of `combined/BRANCHES_M.md`; Lemmas EM, ME, Proposition BS, Corollary BS₂,
    Theorems HM, HRM, KDM and N4MR of `combined/MULT_GLOBAL.md`; Lemma G4m, Proposition PN,
    Corollary PN₁, Proposition PN₂ and Theorem NR of `combined/MULT_PLANES.md`; Proposition UP
-   and Corollary UP₄ of `combined/MULT_UNPINNED.md`.
+   and Corollary UP₄ of `combined/MULT_UNPINNED.md`. For n ≥ 5, Lemma FPₙ, Theorem SR,
+   Proposition D2_A with Lemmas REG and FT, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ and Theorem Nₙ
+   (`combined/GLOBAL_N5.md`).
 5. On route B, `proof_side/LEMMA_G.md` §4 (a specialist's check).
 
 Also to confirm with an expert: that the classes "hypersurface × free curve" for n ≥ 3 are new

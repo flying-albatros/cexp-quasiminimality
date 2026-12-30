@@ -1,0 +1,32 @@
+(1) rank of M_i . dlog T_pW at 5 random points (1 = fibration subspace)
+   R1 (forget b) [1, 1, 1, 1, 1]
+      image relation residual |lambda + mu - 1| or variant: 0.0
+   R2 (forget a) [1, 1, 1, 1, 1]
+      image relation residual |lambda + mu - 1| or variant: 0.0
+   R3 (forget oo) [1, 1, 1, 1, 1]
+      image relation residual |lambda + mu - 1| or variant: 0.0
+   R4 (forget 0) [1, 1, 1, 1, 1]
+      image relation residual |lambda + mu - 1| or variant: 0.0
+   R5 (forget 1) [1, 1, 1, 1, 1]
+      image relation residual |lambda + mu - 1| or variant: 1.18e-41
+(2) span of dlog tangents along one fibre (rank 3 = minimal)
+   R1 (forget b) rank of dlog tangents along fibre: 3  fibre residual 0.0
+   R2 (forget a) rank of dlog tangents along fibre: 3  fibre residual 0.0
+   R3 (forget oo) rank of dlog tangents along fibre: 3  fibre residual 8.12e-42
+   R4 (forget 0) rank of dlog tangents along fibre: 3  fibre residual 2.87e-42
+   R5 (forget 1) rank of dlog tangents along fibre: 3  fibre residual 5.74e-42
+(3) pairwise R_i + R_j and R_i cap R_j; distinct lines l_{R_i}(p)
+   R1 (forget b)   R2 (forget a)   dim sum = 5, dim intersection = 1
+   R1 (forget b)   R3 (forget oo)  dim sum = 5, dim intersection = 1
+   R1 (forget b)   R4 (forget 0)   dim sum = 5, dim intersection = 1
+   R1 (forget b)   R5 (forget 1)   dim sum = 5, dim intersection = 1
+   R2 (forget a)   R3 (forget oo)  dim sum = 5, dim intersection = 1
+   R2 (forget a)   R4 (forget 0)   dim sum = 5, dim intersection = 1
+   R2 (forget a)   R5 (forget 1)   dim sum = 5, dim intersection = 1
+   R3 (forget oo)  R4 (forget 0)   dim sum = 5, dim intersection = 1
+   R3 (forget oo)  R5 (forget 1)   dim sum = 5, dim intersection = 1
+   R4 (forget 0)   R5 (forget 1)   dim sum = 5, dim intersection = 1
+   min over pairs of sigma_2/sigma_1 for (l_i, l_j) at a random p: 0.13283 (> 0: distinct lines)
+(4) freeness and no one-dimensional invariance
+   rank of [dlog T_pW over 4 points] = 5 (5: W in no coset of a subtorus)
+   smallest singular value of the common-vector system: 0.25749 (> 0: no vector in every dlog T_pW, so no invariant subtorus)

@@ -374,7 +374,12 @@ says how far each is narrowed for n = 4.
    sign-changing cone σ iff span σ ∩ r^⊥ ⊆ ker L′. With Gallinaro's theorem (Corollary GG₀,
    `PRODUCTS_SURFACE.md` §2i) this item and item 5 matter only at points with s ≥ 1: at a smooth
    real point with no rational vector in the row space, Corollary GG applies under (E), and
-   Lemmas EF and CYL otherwise, whatever dim R.
+   Lemmas EF and CYL otherwise, whatever dim R. At a single smooth real point, the invertibility
+   of L′V_σ can be replaced by (Iso_σ): ξ is isolated in C ∩ (ξ + span_ℂσ) (Lemma E₂ᶠ of
+   `GLOBAL_N5.md`; Theorem E_m needs only an isolated root). On an open set of real points the
+   two conditions agree, so this matters at the real points of non-real components. For n = 5
+   and R′ = 0, (S) at a point needs ±ξ on a ray of Trop(W) whose deletion disconnects the graph
+   of rays and maximal cones (Corollary E₂ᶠ₅ there).
 3. **Rational coincidences with omitted values** (real type; the charts of Theorem LS₂ and its
    variants, `PRODUCTS_SURFACE.md` §4).
    * Existence: Proposition UD (§4a there), and at corners with ζ ∉ ℝ Proposition UD_c, give the
@@ -401,10 +406,10 @@ says how far each is narrowed for n = 4.
      non-constant are Corollary GG without Gallinaro (Remark GG₁).
    * s = 2: only curves F in positive-dimensional fibres of χ in W are left. Proposition BC₂ᵢ
      (§4b there) gives the chart where the leading direction [g] of log(χ/w*) along F meets the
-     frozen direction [ν], an isolated condition. On a rational plane with a constant
-     coincidence value nothing is left for free X, for every n (Corollary KD₅ of
-     `GLOBAL_N4.md`), and for n = 4 a moving value is Corollary RP₂. A component with s = 2 on
-     an open set of real points is such a plane (the remark after Corollary KD₅).
+     frozen direction [ν], an isolated condition. On a rational plane with a constant coincidence
+     value nothing is left for free X, for every n (Corollary KD₅ of `GLOBAL_N4.md`), and a moving
+     value is Corollary RP₂ for n = 4 and Corollary RPₙ of `GLOBAL_N5.md` for every n. A component
+     with s = 2 on an open set of real points is such a plane (the remark after Corollary KD₅).
 5. **(T)** iterated tangent cones that end in real-type data at first order, and degenerate
    contacts at the last level.
 6. **(M)** real non-reduced components that are not rational planes, where every branch at
@@ -426,7 +431,12 @@ says how far each is narrowed for n = 4.
    r ≥ 2: c̃ constant along the R-orbits (the two-scale core, Lemma D2₀, Proposition D2₀⁺ and,
    at non-reduced planes, Corollary PN₁ of `MULT_PLANES.md`), non-affine c̃ without a root, line
    fibres in case B with a constant rational direction (Question OV there) and their density
-   (for every free W, Proposition TD of `SNC_REAL.md`).
+   (for every free W, Proposition TD of `SNC_REAL.md`). For n ≥ 5 (`GLOBAL_N5.md` §§2–4): the
+   cylinder directions are minimal fibration subspaces, two of which span ℝⁿ (Lemma FPₙ); if
+   every component is a cylinder they share one R and C = π⁻¹(D) (Theorem SR), which happens
+   with every chart of §1 blind (Example SR₅); in case A with r = 2, Proposition D2_A with Lemma
+   FT gives points at a puncture P of W′ with v_P regular for X and non-degenerate tie data.
+   Left there: punctures with v_P ∈ Σ_X or degenerate ties, and case A with r ≥ 3.
 
 I know no product in the residue, and I do not show that it is empty. By Corollary M2g it is a
 null set in the space of linear positions, for every X₀ with a generically reduced cone and every
@@ -635,6 +645,19 @@ their multiplicities, add up to deg X̄.
 Theorem N4MR of `MULT_GLOBAL.md` [P, Gal] puts these together, for X a free complete
 intersection and W schön: X × W has infinitely many exponential points unless every component
 of C is in one of these residues, with an explicit list.
+
+### 3b. The residue for n ≥ 5
+
+For n ≥ 5, X a complete intersection with generically reduced cone and W schön, Theorem Nₙ of
+`GLOBAL_N5.md` [P, Gal] narrows §3: a product without infinitely many exponential points has
+every component non-real with degenerate contacts and bad real points (items 1, 2 and 5 at
+those points, with Lemma E₂ᶠ), real in one rational hyperplane with constant s = 1 data (a
+cylinder along a rational V of dimension ≤ n − 3, items 3 and 4), or cylindrical (item 7 with
+r ≥ 2). Real components in no rational hyperplane are good or cylindrical (Corollary RTₙ), and
+rational (n − 2)-planes with (E) are good for free X (Corollary RPₙ). The global steps of §3a
+(Theorems H and HR, Lemma G4) are specific to n = 4; Theorem SR replaces Lemma G4 only for
+configurations in which every component is cylindrical, and then leaves the one-direction
+cylinders of item 7 (`GLOBAL_N5.md` §7).
 
 ## 4. Non-products with surface fibres (Theorem M2_V)
 
