@@ -343,7 +343,8 @@ assembled in `LEMMA_G.md` §6, with the clarifications #B2 and #B3.**
   (#B1), Lemma G (#B5) and the β = 1 wall case (#B3).
 * WACP(N = 2) for f ∈ E_{n+2}² is therefore [P]. It is still unrefereed by a specialist, and
   Lemma G §4 most needs one.
-* Wilkie's form with the J-trick (ROADMAP B5) and N ≥ 3 remain [C].
+* Not covered by this review: Wilkie's form with the J-trick (Proposition JT, `N2_WACP.md` §5). N ≥ 3
+  remains [C].
 
 ---
 

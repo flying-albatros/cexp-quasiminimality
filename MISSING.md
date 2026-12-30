@@ -313,7 +313,6 @@ Z_GK, ZR, ZI_K, ZI_KK, PCZ and others), except:
 
 ## 4. Route B (only if route A stalls)
 
-* WACP₂ in Wilkie's own form, with the extra polynomial unknown (the "J-trick") [C].
 * WACP_N for N ≥ 3: special convergence (QWACP for mixed systems) and the Cluster Speed
   Hypothesis, which needs Lemma G_N, toroidal asymptotics in N dimensions [C].
 * The Reduction Lemma in its staged case, needed only on the direct Bridge route [C].

@@ -191,16 +191,43 @@ This is a later addition, from re-reading `2306.14562`.
     weak-Schanuel step (T6) uses.
   * Weak Schanuel also gives td(λ(r), e^{λ(r)} / C₀) = 2n. That justifies d ∈ E₀ in Step 3.
 * **The J-trick.** In the proof of Theorem 2, a definable function given by N implicit variables
-  is continued by applying WACP to f* = (f, w_{N+1}·J − 1). So it needs WACP for **N exponential
-  unknowns plus one polynomial unknown**. For N = 1 this system is diagonal, and Wilkie's
-  Proposition covers it.
-* So WACP(N = 2) is directly useful only once it is extended in two ways:
-  * to "2 exponential + 1 polynomial unknown". The surface analysis of `BADPOINT.md` is unchanged,
-    because the polynomial unknown is algebraic over (W, E);
-  * to excluding a singular limit, J → 0 with W bounded, at a generic endpoint.
+  is continued by applying WACP to f* = (f, w_{N+1}·J − 1), which has N exponential unknowns and
+  one polynomial unknown. This costs nothing: by Proposition JT below, no escape for f implies no
+  escape for f*, for every N. So WACP(N = 2) holds in the form that Wilkie's proof uses.
 * **No direct quasiminimality corollary.** Theorem 1's back-and-forth uses ACP for **every**
   definable function. Near a generic point, every such function is a coordinate of an implicit
   solution of some system over E, but **N is unbounded**. Wilkie's [W3] characterisation iterates
   one-variable implicit functions with composition, and that does not stay triangular. So even a
-  complete WACP(N = 2) gives no class of formulas for which quasiminimality follows. The
-  conjecture needs all N, as Wilkie says ("this is a very special case").
+  complete WACP(N = 2) gives, by this route, no class of formulas for which quasiminimality
+  follows. (Through `combined/BRIDGE.md` it does.) Wilkie's criterion needs all N.
+
+> **Lemma DG (definable analytic sets bound the LD-dimension) [P].** Let U ⊆ ℂ^k be an open box with
+> vertices in K, and A ⊆ U a closed analytic subset of U that is ∅-definable in R^RE_K, of dimension
+> d. Then every p ∈ A has LD-dimension at most d.
+
+*Proof.* Induction on d. Let A° be the set of points near which A is the graph, over an open set in
+some d′ ≤ d of the coordinates, of a continuous function of these coordinates. It is ∅-definable.
+Such a function is holomorphic: the projection of A to the d′ coordinates is there a homeomorphism,
+so the function is holomorphic off a proper analytic subset, and Riemann's extension theorem
+applies. Conversely, at a regular point of A the tangent space projects isomorphically to some
+coordinate plane. So A° is the set of regular points, and A ∖ A° is a closed analytic subset,
+∅-definable and of smaller dimension.
+* If p ∉ A°, apply the induction hypothesis to A ∖ A°.
+* If p ∈ A°, the other coordinates of p are the values at (p_i)_{i ∈ I}, |I| = d′, of holomorphic
+  functions on a box with vertices in K whose graph is ∅-definable. So they lie in
+  LD((p_i)_{i ∈ I}). ∎
+
+> **Proposition JT (the J-trick costs nothing) [P].** Let f ∈ E_{n+N}^N, J = det ∂f/∂w and
+> f* = (f, w_{N+1}·J − 1), and let λ be D̃-generic on [0, 1]. If no branch of non-singular zeros of
+> f escapes along λ, then none of f* does.
+
+*Proof.* A branch for f* is (γ, 1/J), with γ a branch of non-singular zeros of f. Suppose
+‖(γ, 1/J)(t)‖ → ∞ as t → r. By hypothesis ‖γ(t)‖ ↛ ∞, so there are t_k → r with γ(t_k) → w* ∈ ℂ^N.
+Then 1/J → ∞ along t_k, so J(p) = 0 at p := (λ(r), w*).
+
+Let U ∋ p be a box with vertices in K, and A the closure in U of {f = 0, J ≠ 0} ∩ U. It is
+∅-definable, since exp on a bounded box is. It is the union of the irreducible components of
+{f = 0} ∩ U on which J ≢ 0, and near points with J ≠ 0 it is a manifold of dimension n. So A is
+analytic of pure dimension n, and A ∩ {J = 0} is analytic of dimension at most n − 1. It contains
+p, as p is the limit of the points (λ(t_k), γ(t_k)). By Lemma DG the LD-dimension of p is at most
+n − 1. But the n coordinates of λ(r) are LD-independent, a contradiction. ∎

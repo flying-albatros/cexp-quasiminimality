@@ -238,7 +238,7 @@ O(1/K).
 | B2 | Lemma G (`proof_side/LEMMA_G.md`) | [P], checked structurally (#B5); a specialist's check of §4 advisable |
 | B3 | Cancellation analysis of the Speed Lemma (`proof_side/BADPOINT.md` §3) | [P] (#B2, #B3; β = 1 in `LOCKING.md`) |
 | B4 | Wilkie's valuation picture | a consistency question, not a gap (#B4) |
-| B5 | WACP₂ in Wilkie's form (the J-trick) | [C] |
+| B5 | The J-trick: WACP_N in Wilkie's form follows from WACP_N, for every N | [P] (Proposition JT, `proof_side/N2_WACP.md` §5) |
 | B6 | Special convergence for N ≥ 3 | [C] (`proof_side/NGEQ3.md` §5(A): QWACP for mixed systems) |
 | B7 | Cluster Speed Hypothesis (`proof_side/PINNING.md` §6) | [C]; needs Lemma G_N |
 | B8 | Reduction Lemma, staged case (`combined/BRIDGE.md` §4) | [C], only on the direct Bridge route |
@@ -303,8 +303,8 @@ elsewhere (Lemma D2₀, Example HD). For n = 4 the possible bad components are l
   3. *Confinement and Assembly [L]:* each visit near an excluded point changes log|x| by
      O(δ/|x|) and costs time ≥ δ/(C|x|), so log|x| stays bounded.
 * **N ≥ 3 [C].** Moving cluster centres remove the gluing obstruction; what remains is the
-  Cluster Speed Hypothesis (centres of nearly colliding solutions move with linear speed),
-  Property 1 for N ≥ 3 and the J-trick.
+  Cluster Speed Hypothesis (centres of nearly colliding solutions move with linear speed)
+  and Property 1 for N ≥ 3.
 
 ## 9. What does not work
 

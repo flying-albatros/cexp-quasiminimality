@@ -607,6 +607,8 @@ file and line, section. Find a result here, then read only that part of the note
 | Statement | Label | Line | Section |
 |---|---|---|---|
 | Theorem R |  | 65 | 2. The reduction theorem |
+| Lemma DG (definable analytic sets bound the LD-dimension) | [P] | 204 | 5. What WACP(N = 2) would buy, re-checked against Wilkie's proofs of Theorems 1–2 |
+| Proposition JT (the J-trick costs nothing) | [P] | 220 | 5. What WACP(N = 2) would buy, re-checked against Wilkie's proofs of Theorems 1–2 |
 
 ## `disproof_side/ATTEMPTS.md`
 

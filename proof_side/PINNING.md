@@ -165,8 +165,7 @@ points.
 3. *Nesting.* Clusters of clusters need nested potentials g(g(…)). The estimate composes, with
    constants growing with the depth, so the depth must be bounded. That follows from bounded
    multiplicity of solutions at generic parameters, but this is not checked.
-4. *Arithmetic inputs for N ≥ 3:* property 1 or special convergence (`NGEQ3.md` §3(i), route (A)),
-   and the J-trick's extra polynomial unknown (`N2_WACP.md` §5).
+4. *Arithmetic inputs for N ≥ 3:* property 1 or special convergence (`NGEQ3.md` §3(i), route (A)).
 
 **Net effect on the N ≥ 3 problem.** The analytic obstruction found in `NGEQ3.md` §7.2 (gluing
 mismatch × speed = O(‖W‖)) is **removed** by cluster centres: the mismatch drops to O(ε/‖W‖), and
