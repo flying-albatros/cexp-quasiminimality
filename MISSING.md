@@ -157,10 +157,12 @@ Route B (§4) is a fallback.
   coincidences without (ED).
 
 ### 2.4 The test case: products X × W with n = 4 (the current front)
-For X free, W free and a generically reduced cone C, a component C′ of C is known to give
-exponential points unless it is one of the following (details: `combined/ASSEMBLY_E2.md` §3a,
-`combined/PRODUCTS_SURFACE.md` §§2i, 4b). C is the cone scheme of X, cut out by the top forms of
-I(X).
+For X and W free, a component C′ of C is known to give exponential points unless it is one of
+the following (details: `combined/ASSEMBLY_E2.md` §3a, `combined/PRODUCTS_SURFACE.md` §§2i, 4b).
+C is the cone scheme of X, cut out by the top forms of I(X). Items 1, 3 and 5 and the first
+bullet of item 2 concern components along which C is generically reduced. The rest of item 2,
+and item 4, concern the others, with X a complete intersection and W schön where
+`combined/MULT_GLOBAL.md` is cited.
 * The charts of Theorem PS are written for complete intersections. For any irreducible X they
   are applied to a generic linkage Y = X ∪ X^L, whose cone is C + C_{X^L}, and only at limit
   points off ℙ(C_{X^L}), where Y = X (Propositions TRX and TRS of `combined/NONCI_N4.md`).
