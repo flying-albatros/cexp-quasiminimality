@@ -1,0 +1,22 @@
+1. Quadric cone, exact: Re and Im of f(-v0 + i eta) for symbolic v0, eta
+   Re f = -e1**2 - e2**2 - e3**2 + v1**2 + v2**2 + v3**2    Im f = -2*e1*v1 - 2*e2*v2 - 2*e3*v3
+   so every contact over -v0 has v0.eta = 0: the arc lies in the plane v0^perp cap H,
+   which is rational when v0 is. dim Q(gamma) = 2 for every rational v0.
+
+2. Sampled arcs over -v0
+   quadric v0 = (1.0, 2.0, 0.0): 25 points; singular values 11.17, 0.3671, 5.735e-41
+           plane normal (in y1, y2, y3) = (-0.5, -1.0, 8.848222e-41)
+   quartic v0 = (1.0, 2.0, 0.0): 25 points; singular values 8.918, 0.3495, 0.0009032
+   quadric v0 = (2.0, -1.0, 3.0): 25 points; singular values 18.7, 0.6143, 5.811e-41
+           plane normal (in y1, y2, y3) = (0.66666667, -0.33333333, 1.0)
+   quartic v0 = (2.0, -1.0, 3.0): 25 points; singular values 14.27, 0.5596, 0.00755
+   quadric v0 = (1.0, 1.0, 0.0): 25 points; singular values 7.061, 0.3777, 6.108e-41
+           plane normal (in y1, y2, y3) = (1.0, 1.0, 7.0276248e-41)
+   quartic v0 = (1.0, 1.0, 0.0): 25 points; singular values 4.619, 0.313, 3.924e-41
+           plane normal (in y1, y2, y3) = (1.0, 1.0, -4.3399738e-41)
+   The quadric arcs are planar, with normal v0 (third singular value 0): dim Q(gamma) = 2.
+   The quartic arcs over (1, 2, 0) and (2, -1, 3) are not planar: Q(gamma) = Q e4, dim 1, and
+   Proposition ZW(b) applies (Case B). Over (1, 1, 0) the arc found lies in the rational
+   plane eta1 + eta2 = 0: there z2 = conj(z1), so f(-v0 + i eta) is real and only Re f = 0
+   remains. Special data can force dim Q(gamma) = 2 for other arcs than quadric ones.
+OK

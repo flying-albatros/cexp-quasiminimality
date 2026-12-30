@@ -202,6 +202,13 @@ components that may carry no points.
   GC (Theorem PSR and Corollary N4R of `combined/SNC_REAL.md`). Proposition TRS of
   `combined/NONCI_N4.md` checks that the two changes combine.
 
+Density. For X a free complete intersection and W schön, with C generically reduced, the
+exponential points are Zariski dense (Theorem N4_Z of `combined/DENSITY_N4.md` [P, Gal]) except
+possibly when W is invariant under a one-dimensional subtorus and Propositions Z_CYL and Z_CYL′
+fail at every good ray, or when every component is a plane without (E) or *planar-walled*: not of
+real type, in a rational hyperplane crossed by no cone of Trop(W) at a non-exceptional
+direction, with the imaginary parts of every wall arc in a rational plane (§3).
+
 What is left for n = 4: C not generically reduced. For X a free complete intersection and W
 schön, Theorem N4MR of `combined/MULT_GLOBAL.md` [P, Gal] says that X × W has infinitely many
 exponential points unless
@@ -236,15 +243,28 @@ Z_GK, ZR, ZI_K, ZI_KK, PCZ and others), except:
   `combined/MULT_UNPINNED.md` (not attempted), and in case B the line fibres of
   `combined/MULT_PLANES.md` §3 with varying direction without (DV), or with a constant rational
   direction, where over each quotient point the exponential points lie on finitely many lines;
-* s = 1 log-scale points at the real corner charts at irrational directions, and the conditions
-  (D-free), (Seg), (ν₁) failing;
+* s = 1 log-scale points at isolated real points of components that are not of real type (real
+  corner charts at an irrational ξ₀, and (D-free), (Seg), (ν₁) failing). On components of real
+  type these charts are density-good for n = 4 (Corollary ZS₁ of `combined/DENSITY_N4.md`: the
+  direction moves in an open set, and Lemma TS replaces the ray and segment counts), and
+  Theorem N4_Z does not need them at isolated real points;
 * non-products: the Kronecker-type and log-scale charts on components in rational hyperplanes;
   end charts for e ≥ 3 in degenerate face cases;
-* the new n = 4 charts of Corollaries RP, RP₀ and Lemma FC, and those of Corollary RP₂ whose
-  moving coincidence value stays in the bad set of χ (the coset case with E_κ ⊆ B, and the
-  chart of Theorem LS₂(α) there). On rational planes with (E) density holds for free X when the
-  coincidence value is constant, for every n, or leaves the bad set somewhere (Corollaries KD₃
-  and KD₅ of `combined/GLOBAL_N4.md`);
+* n = 4: arcs of wall contacts (Lemma W₈, Theorem LS_W⁺) whose imaginary parts lie in a rational
+  plane, as for every ray at a rational quadric cone definite on a rational hyperplane: the
+  canonical sheets then lie in finitely many lattice planes, the (PL3) question of Lemma PL
+  (Proposition ZW and the planar-walled components of Theorem N4_Z, `combined/DENSITY_N4.md`).
+  The other n = 4 charts that Theorem N4 can end at, for X a complete intersection and W schön,
+  are density-good: Theorem E_m (Theorem Z_m); wall arcs with a rational relation of rank ≤ 1
+  (Proposition ZW, through Theorem ZI or the thin-slab count of Lemma TS and Proposition ZS);
+  the charts of Corollaries RP, RP₀ and Lemma FC on components of real type (Corollaries ZS₁ and
+  ZG); every rational plane with (E) for free X, including the coset case of Corollary RP₂ with
+  E_κ ⊆ B (Proposition CS, Corollary ZP). On rational planes with (E) density also holds for
+  every n when the coincidence value is constant or leaves the bad set somewhere (Corollaries
+  KD₃ and KD₅ of `combined/GLOBAL_N4.md`);
+* the new charts for X not a complete intersection or W not schön (`combined/NONCI_N4.md`,
+  `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md`): Lemma WD, Lemma PIN and Theorem LSD, and
+  the transfer of the density theorems through the linkage;
 * everything not yet shown to exist (§2).
 
 ## 4. Route B (only if route A stalls)

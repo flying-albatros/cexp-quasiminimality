@@ -1,0 +1,18 @@
+w* = (kap, (0.29177164 - 0.22744905j)); |w*_2 - a| = 0.7398, |w*_2 + 1| = 1.312 (w* off the other components of B)
+sheets k in [60, 67] x [42, 49]: 64 sheets, 64 points found (d = 1)
+  max over the box of |a* - a_k|/|a_k| * |k|/log|k| = 0.12222   (so a* is in Q_k)
+  max |b* - b_k| = 0.030859  (< rho0/4 = 0.125)
+  max Lipschitz constant of Phi at t*, times |k|/log|k| = 0.097796
+  max spread of the fixed points from 6 random starts in P_k = 7.12e-42
+  max |u - 2 pi i k|/log|k| = 1.5988
+  max X-residual 2.47e-48, max distance of e^y from W 2.95e-42
+  minimal distance between points of different sheets: 6.284
+
+5. Rank test for Corollary ZP (monomials of degree <= 2 in y1..y4, w1..w4)
+  45 monomials; 80 exponential points (sheets k with 20 <= k1 <= 400, k2/k1 in [0.4, 1.3]), 80 random points of X x W
+  numerical rank on exponential points: 33 (gap sigma_{r+1}/sigma_r = 5.38e-14, sigma_r/sigma_1 = 1.84e-30)
+  numerical rank on random points:      33 (gap 3.21e-43)
+  expected: 45 - dim I(X x W)_{<=2} = 45 - 12 = 33 (the 2 equations of X, w3 - kap - (w4 - a) w1, and w2 - 1 - w1 - w4 times 1, y_i, w_i)
+  sigma_r/sigma_1 is small because w3 = kap e^a with |a| ~ 1/|k| makes some quadrics nearly
+  vanish on the points; it is still about 10^13 times the next singular value.
+OK

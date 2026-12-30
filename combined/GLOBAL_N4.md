@@ -1220,10 +1220,13 @@ Then:
     product of two free curves, fibred only over span(e₁, e₄) and span(e₂, e₃)). But an
     exponential point would have s₄ = e^{y₄} = 1, so s₁ = 0. So the cases with X not free that
     `PRODUCTS_SURFACE.md` treats (Theorem H, Corollary H′) lie outside EAC.
-* **Density** is not claimed. Theorem M2_P(2) gives it at density-good components, and
-  Corollary KD₃ on every rigid plane with (E) and on most planes with a moving coincidence
-  value. The charts of Corollaries RP, RP₀, Lemma FC and part of Corollary RP₂ have no density
-  statement yet (`MISSING.md` §3).
+* **Density.** For X a complete intersection and W schön, Theorem N4_Z of `DENSITY_N4.md` gives
+  Zariski density, except when W is invariant under a one-dimensional subtorus and Propositions
+  Z_CYL, Z_CYL′ fail, or when every component is a plane without (E) or planar-walled. Its proof
+  follows the component types: Theorem ZI [Gal] at real-type components in no rational
+  hyperplane, Corollaries ZS₁ and ZG at real-type components in a rational hyperplane (the
+  charts of Corollaries RP, RP₀ and Lemma FC), Corollary ZP at rational planes with (E), and
+  Theorem Z_m and Proposition ZW at the end points of Theorems H, HR and Corollaries H₃, H′.
 
 **The leading count.** Components of the two kinds that carry the count of order R² (§1.1)
 give points. The bad ones carry nothing.
@@ -1289,10 +1292,12 @@ residue.
    components at which ℙ(C) is generically a local complete intersection; along the others
    (for instance a first-order neighbourhood of a line) no complete intersection containing X
    separates X from its residual (Remark NL there).
-2. Density for n = 4. A density form of Theorem N4 needs density at every kind of good
-   component, since the proof does not say which one is good. Rigid planes are done, and planes
-   with a moving coincidence value that leaves the bad set of χ (Corollary KD₃). The charts of
-   Corollaries RP, RP₀, Lemma FC, and of Corollary RP₂ with the value in the bad set, are not.
+2. Density for n = 4: the planar-walled components of Theorem N4_Z (`DENSITY_N4.md`), where a
+   wall arc has its imaginary parts in a rational plane P and the canonical sheets lie in lattice
+   planes parallel to P. Either a version of Lemma PL's (PL3) for these sheets, or another chart
+   at such a component (a ray of Trop(W) inside the rational hyperplane). The model case is a
+   rational quadric cone definite on a rational hyperplane. Density at the charts for X not a
+   complete intersection, W not schön, or C not generically reduced is not treated.
 3. n ≥ 5: the analogue of Theorem HR, where N has dimension n − 2 and the slices T_v are again
    balanced graphs in E, and of Lemma G4 and Corollary RP₂. Rigid rational (n − 2)-planes are
    done (Corollary KD₅).

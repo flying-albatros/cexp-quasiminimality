@@ -165,6 +165,20 @@ file and line, section. Find a result here, then read only that part of the note
 | Proposition ZR′ (Ax–Schanuel criterion) |  | 271 | 5. Resonant directions: Theorem ZR |
 | Theorem ZI_K |  | 337 | 5b. Non-products: the K-adic charts (Theorem ZI_K) |
 
+## `combined/DENSITY_N4.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Proposition CS (a coincidence value moving in a bad coset) | [P] | 49 | 1. Rational planes with (E): a moving value on a bad coset |
+| Corollary ZP (density at every rational plane with (E)) | [P] | 136 | 1. Rational planes with (E): a moving value on a bad coset |
+| Lemma TS (thin slabs carry few points of a 2-dimensional definable set) | [P] | 185 | 2. Thin slabs of sheets (Lemma TS, Proposition ZS) |
+| Proposition ZS (density from a slab of sheets) | [P] | 288 | 2. Thin slabs of sheets (Lemma TS, Proposition ZS) |
+| Lemma CH (the charts persist on an open set of directions and offsets) | [P] | 369 | 3. Real-type components with s = 1 |
+| Corollary ZS₁ (density at the rigid s = 1 real-type charts) | [P] | 445 | 3. Real-type components with s = 1 |
+| Corollary ZG (a moving coincidence value at s = 1) | [P] | 451 | 3. Real-type components with s = 1 |
+| Proposition ZW (density along an arc of wall contacts) | [P] | 519 | 4. Wall contacts and the other end points |
+| Theorem N4_Z (density for the test case n = 4) | [P, Gal] | 648 | 5. The density form of Theorem N4 |
+
 ## `combined/END_ROUCHE_GENERAL.md`
 
 | Statement | Label | Line | Section |
@@ -231,8 +245,8 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary KD₃ (density on a rational plane with (E)) | [P] | 1052 | 4. The degree of the coincidence character (item 1) |
 | Corollary KD₅ (rigid rational planes for every n) | [P] | 1125 | 4. The degree of the coincidence character (item 1) |
 | Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1170 | 5. The test case n = 4, and what is left |
-| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1231 | 5. The test case n = 4, and what is left |
-| Question MP (positivity of the leading count) | [C] | 1252 | 5. The test case n = 4, and what is left |
+| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1234 | 5. The test case n = 4, and what is left |
+| Question MP (positivity of the leading count) | [C] | 1255 | 5. The test case n = 4, and what is left |
 
 ## `combined/GOOD_FANS.md`
 

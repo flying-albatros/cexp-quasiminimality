@@ -1,0 +1,37 @@
+(b) fraction of sector lattice points whose slab offset frac(-sigma) lies in [s1, s2]
+  T =   500  #points =    58210  L[0.20,0.30]: 0.1001 L[0.50,0.52]: 0.0200 Q[0.20,0.30]: 0.0972 Q[0.50,0.52]: 0.0175
+  T =  1000  #points =   232338  L[0.20,0.30]: 0.1000 L[0.50,0.52]: 0.0200 Q[0.20,0.30]: 0.0979 Q[0.50,0.52]: 0.0181
+  T =  2000  #points =   928324  L[0.20,0.30]: 0.1000 L[0.50,0.52]: 0.0200 Q[0.20,0.30]: 0.0986 Q[0.50,0.52]: 0.0185
+  T =  4000  #points =  3711224  L[0.20,0.30]: 0.1000 L[0.50,0.52]: 0.0200 Q[0.20,0.30]: 0.0990 Q[0.50,0.52]: 0.0190
+
+(a) fraction of lattice points with ||sigma(x) + c|| < eta, max and min over 50 shifts c
+  T = 1000  L  eta = 0.050   2 eta = 0.1000   min 0.0999   max 0.1001
+  T = 1000  L  eta = 0.010   2 eta = 0.0200   min 0.0199   max 0.0201
+  T = 1000  Q  eta = 0.050   2 eta = 0.1000   min 0.0930   max 0.1147
+  T = 1000  Q  eta = 0.010   2 eta = 0.0200   min 0.0173   max 0.0280
+  T = 1000  R  eta = 0.050   2 eta = 0.1000   min 0.0000   max 0.3344
+  T = 1000  R  eta = 0.010   2 eta = 0.0200   min 0.0000   max 0.3344
+  T = 2000  L  eta = 0.050   2 eta = 0.1000   min 0.1000   max 0.1000
+  T = 2000  L  eta = 0.010   2 eta = 0.0200   min 0.0200   max 0.0200
+  T = 2000  Q  eta = 0.050   2 eta = 0.1000   min 0.0951   max 0.1101
+  T = 2000  Q  eta = 0.010   2 eta = 0.0200   min 0.0181   max 0.0254
+  T = 2000  R  eta = 0.050   2 eta = 0.1000   min 0.0000   max 0.3338
+  T = 2000  R  eta = 0.010   2 eta = 0.0200   min 0.0000   max 0.3338
+  T = 4000  L  eta = 0.050   2 eta = 0.1000   min 0.1000   max 0.1000
+  T = 4000  L  eta = 0.010   2 eta = 0.0200   min 0.0200   max 0.0200
+  T = 4000  Q  eta = 0.050   2 eta = 0.1000   min 0.0966   max 0.1070
+  T = 4000  Q  eta = 0.010   2 eta = 0.0200   min 0.0187   max 0.0237
+  T = 4000  R  eta = 0.050   2 eta = 0.1000   min 0.0000   max 0.3336
+  T = 4000  R  eta = 0.010   2 eta = 0.0200   min 0.0000   max 0.3336
+  Q, eta = 0.05: max relative deviation from 2 eta at T = 1000, 2000, 4000: 0.147, 0.101, 0.070
+  Q, eta = 0.01: max relative deviation from 2 eta at T = 1000, 2000, 4000: 0.400, 0.272, 0.184
+  (Q) converges slowly: near directions where the slope of sigma along x2 is a rational
+  with small denominator, windows are not equidistributed (the set Bad(M, eta) of step 2).
+  (R): for eta < 1/6 the best shift catches a third of all lattice points, whatever eta.
+
+(w) windows of length rho = 2000 along x2 at norm ~ 1e10 (so the curvature term rho^2/|x|
+    is below eta, as in step 4): hits of ||sigma(l, x2)|| < eta = 0.01, versus 2 eta rho;
+    windows whose slope is within 0.005 of (1/m)Z for some m <= 20 are skipped (Bad(M, eta))
+  L: 400 windows, 0 skipped; |hits/rho - 2 eta|: mean 0.0003, 90% quantile 0.0005, max 0.0010
+  Q: 400 windows, 40 skipped; |hits/rho - 2 eta|: mean 0.0008, 90% quantile 0.0015, max 0.0200
+OK
