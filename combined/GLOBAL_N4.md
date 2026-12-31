@@ -1253,6 +1253,9 @@ give points. The bad ones carry nothing.
   `NONCI_N4.md` if X is not a complete intersection or W is not schön) it gives exponential
   points. ∎
 
+For X a complete intersection and W schön, Corollary STR₄ of `STRUCTURE_QUOTIENT.md` proves
+Theorem N4 without Gallinaro's theorem, so with label [P].
+
 Theorem N4 does not need the following positivity, which finds the points through the leading
 count.
 

@@ -24,14 +24,14 @@ checked by an outside expert.
   L(ξ)V_σ invertible. At generic real points this is Theorem E₂ again; it matters at real points
   of non-real components. Corollary E₂ᶠ₅: for n = 5 a real point with R = 0 is bad only on a ray
   of Trop(W) that disconnects the ray graph.
-* §6. Corollary RTₙ (real components off rational hyperplanes are good or cylindrical) [P, Gal]
+* §6. Corollary RTₙ (real components off rational hyperplanes are good or cylindrical) [P]
   and Corollary RPₙ (every rational (n − 2)-plane with (E) is good, for free X), for every n ≥ 4.
-* §7. Theorem Nₙ [P, Gal]: the residue for n ≥ 5, component by component, with the global
-  constraint of Theorem SR. Non-real components are cylindrical for n = 5 (Theorem NMP of
-  `POSITIVE_MASS.md`), and for n ≥ 6 cylindrical or exceptional in the sense of Question EX
-  there. Corollary Nₙ^ℝ: if every component is real and lies in no rational
-  hyperplane or is a rational plane, only the one-direction cylinder configurations are left,
-  and among them case A with r = 2 is settled by Proposition D2_A at a good puncture.
+* §7. Theorem Nₙ [P]: the residue for n ≥ 5, component by component, with the global
+  constraint of Theorem SR: real components are cylindrical, non-real ones are cylindrical
+  for n = 5 (Theorem NMP of `POSITIVE_MASS.md`), and for n ≥ 6 cylindrical or exceptional in the
+  sense of Question EX there. Corollary Nₙ^ℝ: for n = 5, or if all components are real, only the
+  one-direction cylinder configurations are left, and among them case A with r = 2 is settled by
+  Proposition D2_A at a good puncture.
 * §8. Numerics: `num/fpn_check.py`, `num/d2a_check.py`, `num/e2f_check.py`.
 
 **Notation.** As in `PRODUCTS_SURFACE.md` §§1, 2d and `ASSEMBLY_E2.md` §1. A *rational subspace*
@@ -619,7 +619,7 @@ non-empty open subset U of Ω(C′) is Zariski dense in C′.
 * For n ≥ 5, R(ξ) = (Re T_ξC′)^⊥ = (T_ξC′ ∩ ℝⁿ)^⊥ has dimension 2 at ξ ∈ Ω(C′) (real type), as for
   n = 4. s(ξ) := dim_ℚ(row space of L(ξ) ∩ ℚⁿ) ∈ {0, 1, 2}.
 
-> **Corollary RTₙ (real components off rational hyperplanes) [P, Gal].** Let n ≥ 4, X a complete
+> **Corollary RTₙ (real components off rational hyperplanes) [P].** Let n ≥ 4, X a complete
 > intersection and W free and schön, with X × W free and rotund. Let C′ be a component of C
 > along which C is generically reduced, with C′_ℝ Zariski dense in C′, and lying in no rational
 > hyperplane. Then X × W has infinitely many exponential points, unless (E) fails on all of C′.
@@ -639,12 +639,10 @@ non-empty open subset U of Ω(C′) is Zariski dense in C′.
    W fibred by curves in T_R-cosets. If r = 1, W is T_R-invariant (Lemma FPₙ(a)) and Lemma CYL,
    with Theorem PCZ or Lemma AH, gives the points. r = n − 2 would make C′ = R_ℂ, which lies in a
    rational hyperplane; r ≤ n − 2 always (Lemma D2). So 2 ≤ r ≤ n − 3.
-3. **Otherwise** (E) holds on a dense open subset of Ω(C′), and by step 1 there is ξ₀ in it with
-   s(ξ₀) = 0. There C is smooth and reduced (ξ₀ ∈ Ω(C′)), so (CI) holds, and (F) holds since no
-   rational vector lies in the row space. Corollary GG (`BOUNDARY_EAC.md` §6.2), which needs only
-   (E), (F) and Gallinaro's theorem, gives the points. This is step 3, case s = 0, of Corollary
-   RT, where n = 4 is not used. ∎
+3. **Otherwise** (E) holds on C′, and Theorem RC(a) of `STRUCTURE_QUOTIENT.md` gives the points. ∎
 
+* Theorem RC(a) replaces Corollary GG of `BOUNDARY_EAC.md` (Gallinaro's theorem) here. It needs
+  neither W schön nor X × W rotund.
 * For n = 4 the residue is empty: r ≤ n − 3 = 1. That is step 2 of Corollary RT. For n ≥ 5 it is
   the cylinder case of §§3–4, now possibly at a component in no rational hyperplane.
 
@@ -701,12 +699,8 @@ RP₂ and mark the changes.
   is the failure of (E): Lemma D2 with R ⊆ Π, a cylindrical component (§§3–4).
 * Density is as for RP₂: Corollary KD₅ gives it for a constant w*, step 3 as in the remark after
   Proposition KD₂ of `GLOBAL_N4.md`; case 4(ii) has no density statement.
-* **Real components in one rational hyperplane** (s = 1 at generic real points, not a plane) are
-  not settled here for n ≥ 5. The s = 1 rows of Corollary RT (Remark GG₁, Proposition LSᵢ,
-  Theorems GC, LS₂, LS₂c) do not use n = 4, but the non-constancy of h_D in case (α) does (Lemma
-  HD(c)). By Lemma HD(d), which holds for every n, the data are constant on an open set of real
-  points only if C′ + V = C′ for a rational V ≠ 0 of dimension ≤ n − 3, with v_ρ ∈ V in case (α).
-  Such a V need not be a fibration subspace of W.
+* **Real components in one rational hyperplane** (s = 1 at generic real points, not a plane) with
+  (E) give points for free X and every n: Theorem RC(b) of `STRUCTURE_QUOTIENT.md`.
 
 ## 7. Theorem Nₙ and the precise residue
 
@@ -721,17 +715,13 @@ Kinds of components, for n ≥ 5 (C′ a component of C, C generically reduced a
   what Lemma D2 gives when (E) fails on an open set of real points;
 * *non-real*: C′_ℝ is not Zariski dense in C′.
 
-> **Theorem Nₙ (products with a surface, n ≥ 5, generically reduced cone) [P, Gal].** Let n ≥ 5,
+> **Theorem Nₙ (products with a surface, n ≥ 5, generically reduced cone) [P].** Let n ≥ 5,
 > X ⊆ ℂⁿ an irreducible complete intersection of dimension n − 2 whose cone C is generically
 > reduced, and W ⊆ (ℂ^×)ⁿ a schön surface, with X × W free and rotund. Suppose X × W has only
 > finitely many exponential points. Then:
 > * **(A)** W is invariant under no one-dimensional subtorus.
-> * **(B)** Every real component C′ is of one of two kinds:
->   * (B1) cylindrical, with 2 ≤ r ≤ n − 2 (r = n − 2 exactly when C′ = R_ℂ is a rational plane);
->   * (B2) s(C′) = 1, C′ is not a plane, (E) holds on a dense open subset of Ω(C′), and the s = 1
->     data are constant on a non-empty open subset of Ω(C′) (h_F constant at an attained value,
->     or h_D constant on the coincidence curve of Theorem GC at an omitted one). Then
->     C′ + V = C′ for a rational V ≠ 0 with dim V ≤ n − 3 (Lemma HD(d)).
+> * **(B)** Every real component C′ is cylindrical, with 2 ≤ r ≤ n − 2 (r = n − 2 exactly when
+>   C′ = R_ℂ is a rational plane).
 > * **(C)** Every non-real component C′ is cylindrical, or it is an exceptional cone in the sense
 >   of Question EX of `POSITIVE_MASS.md`: (E) holds on C′, but μ_F(C′) = 0. Exceptional cones do not
 >   exist for n = 5. For n ≥ 6, (E) fails at every smooth real point of an exceptional C′.
@@ -750,29 +740,20 @@ Kinds of components, for n ≥ 5 (C′ a component of C, C generically reduced a
    with C′ + R_ℂ = C′; r = 1 is excluded by (A) and Lemma FPₙ(a); so C′ is cylindrical, and
    r ≤ n − 2 with equality iff C′ = R_ℂ. Otherwise (E) holds on a dense open subset of Ω(C′).
    * s(C′) = 0: Corollary RTₙ gives points.
-   * s(C′) = 2: C′ is a rational (n − 2)-plane, and Corollary RPₙ gives points (X is free, as
-     X × W is).
-   * s(C′) = 1: at a generic point of Ω(C′) the s = 1 rows of step 3 of Corollary RT apply. That
-     step uses n = 4 only through Lemma HD(c) (non-constancy of h_D) and through the conclusion
-     "C′ would be a plane" for constant data; Remark GG₁, Proposition LSᵢ, Theorems GC, LS₂,
-     LS₂c, LS₂⁺, Propositions UD, UD_c and Lemma NC(c) do not use it. So the rows give points
-     unless the data are constant on an open set, and then Lemma HD(d), and the same argument for
-     h_F in step 3 of Corollary RT, give C′ + V = C′ with V = (R_F)^⊥ ⊗ ℂ or (R_D)^⊥ ⊗ ℂ, rational
-     and non-zero. dim V = n − 2 would make C′ = V a rational plane, where s = 2.
+   * s(C′) = 1: Theorem RC(b) of `STRUCTURE_QUOTIENT.md` gives points (X is free, as X × W is).
+   * s(C′) = 2: C′ is a rational (n − 2)-plane, and Corollary RPₙ gives points.
 3. **(C).** If (E) fails on C′, it is cylindrical by Lemma RDE(b) of `POSITIVE_MASS.md`. Otherwise
    Theorem NMP there gives points if μ_F(C′) ≠ 0, which holds for n = 5 (Theorem PM(b)) and, for
    every n, if (E) holds at a smooth real point (Corollary SRP).
 4. **(D)** is Theorem SR, with (A) for r ≥ 2; in case A with r = 2, Lemma REG (π(C) = D has
    codimension 2), Proposition D2_A and Lemma FT; in case B, Proposition D2_B; and Theorem RO₂. ∎
 
-> **Corollary Nₙ^ℝ (all components real, off rational hyperplanes or rational planes)
-> [P, Gal].** In the setting of Theorem Nₙ, suppose every component of C is real, and either lies
-> in no rational hyperplane or is a rational (n − 2)-plane. Then X × W has infinitely many
-> exponential points, unless the configuration of Theorem Nₙ(D) occurs: one R ∈ 𝓡_min(W) with
-> 2 ≤ r ≤ n − 3, C = π⁻¹(D), (E) failing on C, and the conditions listed in (D).
+> **Corollary Nₙ^ℝ (no exceptional components) [P].** In the setting of Theorem Nₙ, suppose that n =
+> 5, or that every component of C is real. Then X × W has infinitely many exponential points, unless
+> the configuration of Theorem Nₙ(D) occurs: one R ∈ 𝓡_min(W) with 2 ≤ r ≤ n − 3, C = π⁻¹(D), (E)
+> failing on C, and the conditions listed in (D).
 
-*Proof.* Under the hypothesis no component has s(C′) = 1, so by Theorem Nₙ(B) every component is
-cylindrical, and Theorem Nₙ(D) applies. ∎
+*Proof.* By Theorem Nₙ(B), (C) every component is cylindrical, and Theorem Nₙ(D) applies. ∎
 
 **The residue ℛₙ, stated as current state.** For n ≥ 5, X a complete intersection with
 generically reduced cone, W schön, X × W free and rotund, a product without infinitely many
@@ -780,9 +761,7 @@ exponential points must have every component of C in the following list, with th
 constraint (D).
 1. *Exceptional cones*, only for n ≥ 6: non-real components on which (E) holds and that carry no
    tropical mass (Question EX of `POSITIVE_MASS.md`). None is known.
-2. *Real components in one rational hyperplane* with constant s = 1 data: cylinders C′ + V = C′
-   along a rational V, 1 ≤ dim V ≤ n − 3, not necessarily a fibration subspace of W.
-3. *Cylindrical components* (D2 with r ≥ 2). If all components are cylindrical they share one R
+2. *Cylindrical components* (D2 with r ≥ 2). If all components are cylindrical they share one R
    (Theorem SR), and the configuration is bad only if: in case A with r = 2, every puncture of W′
    is irregular for X or has degenerate tie data (Lemma FT); in case A with r ≥ 3, the fibre
    condition is r − 1 equations in the one quotient variable and the r − 2 fibre coordinates of
@@ -791,11 +770,11 @@ constraint (D).
    finds the points of that example.
 
 * **What would finish n ≥ 5 for this class** (X a complete intersection, C generically reduced, W
-  schön): (i) for n ≥ 6, a negative answer to Question EX; (ii) the s = 1 cylinders of item 2; (iii)
-  the D2_A chart for r ≥ 3 and for the degenerate punctures (v_P ∈ Σ_X, or rank DA(v_P) ≤ 1), where
-  the tie is decided by the linear terms m_λKλ̃ or later Puiseux terms; (iv) mixed configurations,
-  where cylindrical components with different R, or with components of items 1–2, make up C. Theorem
-  SR excludes only the configurations in which all components are cylindrical with different R.
+  schön): (i) for n ≥ 6, a negative answer to Question EX; (ii) charts for the one-direction
+  cylinder configurations C = π⁻¹(D): case A with r ≥ 3, and the degenerate punctures of case A with
+  r = 2 (v_P ∈ Σ_X, or rank DA(v_P) ≤ 1), where the tie is decided by the linear terms m_λKλ̃ or
+  later Puiseux terms; case B with (B2) failing. If Question EX has a negative answer, no other
+  configuration is left, for every n (Theorem STR of `STRUCTURE_QUOTIENT.md`).
 * **Where rotundity is used.** In Lemma D2(c) (case A or B), in Proposition D2_B, and through
   freeness of X in Corollaries RPₙ, KD₅ and Theorem SR(d). Lemma FPₙ and Theorem SR use only that
   W is free. Rotundity of X × W does not exclude the configurations of Theorem Nₙ(D): Example SR₅

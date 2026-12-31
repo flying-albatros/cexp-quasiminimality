@@ -54,11 +54,12 @@ generically reduced cone [P, Gal] (§2.4).
    `combined/MULT_GLOBAL.md` [P, Gal] (X a free complete intersection, W schön) leaves an
    explicit list of closed conditions, one kind per kind of component, none known to occur at
    every component of one product. For n ≥ 5, for X a complete intersection with C generically
-   reduced and W schön, Theorem Nₙ of `combined/GLOBAL_N5.md` [P, Gal] narrows it to three kinds
-   of components (§2.3): exceptional non-real cones (only for n ≥ 6, none known), real
-   components in one rational hyperplane that are cylinders with constant s = 1 data, and
-   cylindrical (D2) components. The n = 4 global steps (Theorems H, HR, Lemma G4) do not
-   generalise, and the analogue of Lemma G4 is false for every n ≥ 5 (Example SR₅ there).
+   reduced and W schön, Theorem Nₙ of `combined/GLOBAL_N5.md` [P] narrows it to two kinds of
+   components (§2.3): cylindrical (D2) components, and exceptional non-real cones (only for n ≥ 6,
+   none known). For n = 5 this is a structure theorem (Theorem STR of
+   `combined/STRUCTURE_QUOTIENT.md`): C = π⁻¹(D) for one fibration subspace R of W. The n = 4 global
+   steps (Theorems H, HR, Lemma G4) do not generalise, and the analogue of Lemma G4 is false for
+   every n ≥ 5 (Example SR₅ there).
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
@@ -88,7 +89,7 @@ generically reduced cone [P, Gal] (§2.4).
      tie along explicit arcs, finds their points in case A with dim R = 2 when the puncture is a
      regular direction of X and a rank condition holds (Proposition D2_A, Lemma FT); it finds
      those of Example SR₅. Real components in no rational hyperplane are good or cylindrical
-     (Corollary RTₙ [P, Gal]), and rational (n − 2)-planes with (E) are good (Corollary RPₙ).
+     (Corollary RTₙ [P]), and rational (n − 2)-planes with (E) are good (Corollary RPₙ).
 2. **Codimension e ≥ 3 (milestone M3).** Only almost every linear position of X is done
    (Theorems G, G_V; Corollary Mg_V), plus smooth real points with condition (E) [P, Gal]. Omitted
    coincidence values in codimension e ≥ 3 have no chart. A complexity measure that decreases
@@ -131,7 +132,7 @@ Route B (§4) survives only in a weakened form.
   of the resolution fan Σ̃ (rays inside a 2-cone of Trop(W); the configurations listed after
   Proposition TE of `combined/SNC_REAL.md`).
 * **Products for n ≥ 5** (X a complete intersection, C generically reduced, W schön; Theorem Nₙ
-  of `combined/GLOBAL_N5.md` [P, Gal]). The product is missed only if every component C′ of C is
+  of `combined/GLOBAL_N5.md` [P]). The product is missed only if every component C′ of C is
   of one of these kinds.
   1. *Exceptional* (only for n ≥ 6): non-real (C′_ℝ not Zariski dense), with (E), but carrying no
      mass of the tropical current of Trop(W). Whether such cones exist is Question EX of
@@ -139,21 +140,16 @@ Route B (§4) survives only in a weakened form.
      real point cylindrical along a fibration subspace R of dimension 3 and C′ → ℂ⁶/R_ℂ
      dominant. All other non-real components give points or are cylindrical (Theorems PM and
      NMP there), so for n = 5 this kind is empty.
-  2. *Real, in exactly one rational hyperplane, not a plane*, with (E) and constant s = 1 data
-     on an open set of real points; then C′ + V = C′ for a rational V with 1 ≤ dim V ≤ n − 3
-     (Lemma HD(d)), not necessarily a fibration subspace of W.
-  3. *Cylindrical*: C′ + R_ℂ = C′ for a minimal fibration subspace R of W with dim R ≥ 2; (E)
+  2. *Cylindrical*: C′ + R_ℂ = C′ for a minimal fibration subspace R of W with dim R ≥ 2; (E)
      fails on C′. If every component is cylindrical, one R serves all, 2 ≤ dim R ≤ n − 3 and
      C = π⁻¹(D) (Theorem SR), and the product is missed only if: in case A with dim R = 2, every
      puncture P of the quotient curve W′ has v_P irregular for X or degenerate tie data; in case
      A with dim R ≥ 3, always so far (no chart is written); in case B, (B2) of Proposition D2_B
      fails; and Theorem RO₂ does not apply.
 
-  Real components in no rational hyperplane are good unless cylindrical (Corollary RTₙ), and
-  rational (n − 2)-planes with (E) are good for free X (Corollary RPₙ, with Corollary KD₅). Left
-  also: mixed configurations, in which cylindrical components with different R, or components of
-  kinds 1 and 2, make up C (Theorem SR only says that cylinders with different R meet in
-  dimension ≤ n − 4).
+  Real components with (E) give points for free X (Theorem RC of `combined/STRUCTURE_QUOTIENT.md`,
+  Corollary RPₙ). So the only mixed configurations left contain an exceptional cone (Theorem STR
+  there).
 * **Non-products with surface fibres** (Theorem M2_V, `combined/ASSEMBLY_E2.md` §4.2): the same
   kinds, plus (TRI) or (TR) failing, real type without a transverse crossing, and omitted
   coincidences without (ED).
@@ -350,7 +346,8 @@ Every [P] result. In order of how much rests on it:
    and Corollary UP₄ of `combined/MULT_UNPINNED.md`. For n ≥ 5, Lemma FPₙ, Theorem SR,
    Proposition D2_A with Lemmas REG and FT, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ and Theorem Nₙ
    (`combined/GLOBAL_N5.md`), and all of `combined/POSITIVE_MASS.md`, above all Lemmas SMP and HI,
-   Propositions NRP, FF and PF, and Theorem LSₙ.
+   Propositions NRP, FF and PF, and Theorem LSₙ; and Lemmas AS and LOC and Theorem RC of
+   `combined/STRUCTURE_QUOTIENT.md`.
 5. On route B: Theorem NW of `proof_side/WACP_FAILS.md`, which refutes the hypothesis of a published
    criterion (first Lemma ST, one stage of the escaping path, then the choice of integers in §5);
    Propositions RW and JT; and `proof_side/LEMMA_G.md` §4 (a specialist's check).

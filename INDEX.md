@@ -19,7 +19,7 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary M2g (almost every linear position) | [P] | 174 | 1. Statement |
 | Corollary M2g_ℝ (real X) | [P, Gal] | 216 | 1. Statement |
 | Lemma G4 (the planes of D2 cannot be all of C) | [P] | 590 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 690 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Theorem M2_V | [P] | 687 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -246,7 +246,7 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary KD₅ (rigid rational planes for every n) | [P] | 1126 | 4. The degree of the coincidence character (item 1) |
 | Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1174 | 5. The test case n = 4, and what is left |
 | Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1238 | 5. The test case n = 4, and what is left |
-| Question MP (positivity of the leading count) | [P] | 1259 | 5. The test case n = 4, and what is left |
+| Question MP (positivity of the leading count) | [P] | 1262 | 5. The test case n = 4, and what is left |
 
 ## `combined/GLOBAL_N5.md`
 
@@ -261,9 +261,10 @@ file and line, section. Find a result here, then read only that part of the note
 | Lemma FT (ties at the far end of a puncture) | [P] | 443 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
 | Lemma E₂ᶠ (contacts from isolated fibres) | [P] | 516 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
 | Corollary E₂ᶠ₅ (real points with R = 0, n = 5) | [P] | 574 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
-| Corollary RTₙ (real components off rational hyperplanes) | [P, Gal] | 622 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
-| Corollary RPₙ (rational (n − 2)-planes with (E)) | [P] | 651 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
-| Theorem Nₙ (products with a surface, n ≥ 5, generically reduced cone) | [P, Gal] | 724 | 7. Theorem Nₙ and the precise residue |
+| Corollary RTₙ (real components off rational hyperplanes) | [P] | 622 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
+| Corollary RPₙ (rational (n − 2)-planes with (E)) | [P] | 649 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
+| Theorem Nₙ (products with a surface, n ≥ 5, generically reduced cone) | [P] | 718 | 7. Theorem Nₙ and the precise residue |
+| Corollary Nₙ^ℝ (no exceptional components) | [P] | 751 | 7. Theorem Nₙ and the precise residue |
 
 ## `combined/GOOD_FANS.md`
 
@@ -601,6 +602,16 @@ file and line, section. Find a result here, then read only that part of the note
 | Theorem PSR (the real-type rows of Theorem PS for free W) |  | 497 | 5. The real-type rows for every free W (Theorem PSR, Corollary N4R) |
 | Lemma OD (a divisor in R over the base curve) | [P] | 602 | 6. The D2 machinery for free W (Proposition TD, Lemma OD) |
 | Proposition TD (the D2 machinery for free W) | [P] | 626 | 6. The D2 machinery for free W (Proposition TD, Lemma OD) |
+
+## `combined/STRUCTURE_QUOTIENT.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Lemma AS (L·log\|s\| is onto) | [P] | 29 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
+| Theorem RC (real components) | [P] | 67 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
+| Lemma LOC (where the solutions sit) | [P] | 104 | 2. Real components in one rational hyperplane |
+| Theorem STR (structure) | [P] | 209 | 3. The structure theorem |
+| Corollary STR₄ (n = 4 without Gallinaro's theorem) | [P] | 230 | 3. The structure theorem |
 
 ## `combined/SURFACE_FIBRES.md`
 

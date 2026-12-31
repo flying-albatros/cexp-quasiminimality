@@ -1,0 +1,14 @@
+Part 1: location L1, fibre a coset of T_v with v in Lin(C')
+  real part of the second row on the fibre itself: xi2 (0 + 5) = 11.18, never 0
+  K = 1e2   z = ab = (-1.00657 - 0.013215j), log|b|/log K = 1.667, residuals 3e-95, 8e-119
+  K = 1e4   z = ab = (-1.00793 + 0.0123048j), log|b|/log K = 1.342, residuals 1e-93, 2e-116
+  K = 1e8   z = ab = (-0.998036 + 0.0143029j), log|b|/log K = 1.172, residuals 9e-94, 9e-113
+  K = 1e16  z = ab = (-0.989707 + 0.00992116j), log|b|/log K = 1.086, residuals 8e-94, 1e-104
+  K = 1e24  z = ab = (-0.997299 - 0.0143197j), log|b|/log K = 1.058, residuals 7e-93, 3e-96
+Part 2: location L2, an omitted value and a corner with lambda(v_a) lambda(v_b) < 0
+  theta = -lambda_a/lambda_b = 2.1457; predicted slope of log|a| in log K: -1/(1+theta) = -0.3179
+  K = 1e4   log|a| = -4.277, log|b| = -7.684, residual 3e-115
+  K = 1e8   log|a| = -7.207, log|b| = -13.965, residual 9e-105, slope -0.3181
+  K = 1e16  log|a| = -13.063, log|b| = -26.529, residual 7e-103, slope -0.3179
+  K = 1e24  log|a| = -18.919, log|b| = -39.094, residual 2e-95, slope -0.3179
+  K = 1e32  log|a| = -24.775, log|b| = -51.659, residual 6e-87, slope -0.3179
