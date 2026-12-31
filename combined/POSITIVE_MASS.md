@@ -703,7 +703,7 @@ complete intersection of a hyperplane and a quadric, and the first part applies.
 
 * So for n = 5 rotundity and reducedness do not force a positive leading count, and the obstruction
   is exactly the normal form of Theorem SR(c). There the points come from the quotient
-  (Proposition D2_A of `GLOBAL_N5.md`).
+  (Proposition D2_A of `GLOBAL_N5.md`, Theorems QA and QB of `STRUCTURE_QUOTIENT.md`).
 * For n = 4 Corollary MP₄₅(a) and Theorem NMP give another proof that non-real components are no
   obstruction (Theorem HR, Theorem H), without linking numbers.
 

@@ -1296,12 +1296,12 @@ residue.
 1. C not generically reduced (item 4). Theorem N4MR of `MULT_GLOBAL.md` leaves closed conditions
    at each kind of component: blind arcs of ray contacts at non-real ones, (A1)–(B2) of
    `BRANCHES_M.md` at real ones, degenerate branches (R1)–(R3) at rational planes with (E), and
-   degenerate sheets at D2 planes, with Question OV when C = m·Π_ℂ and π(X) is a curve. Each
-   needs a next-order argument; none is known to occur at every component of one product. For X
-   not a complete intersection, the linkage of `NONCI_N4.md` still works along non-reduced
-   components at which ℙ(C) is generically a local complete intersection; along the others
-   (for instance a first-order neighbourhood of a line) no complete intersection containing X
-   separates X from its residual (Remark NL there).
+   degenerate sheets at D2 planes (if all components are such planes there are points, Corollary QM₄
+   of `STRUCTURE_QUOTIENT.md`). Each needs a next-order argument; none is known to occur at every
+   component of one product. For X not a complete intersection, the linkage of `NONCI_N4.md` still
+   works along non-reduced components at which ℙ(C) is generically a local complete intersection;
+   along the others (for instance a first-order neighbourhood of a line) no complete intersection
+   containing X separates X from its residual (Remark NL there).
 2. Density for n = 4: the planar-walled components of Theorem N4_Z (`DENSITY_N4.md`), where a
    wall arc has its imaginary parts in a rational plane P and the canonical sheets lie in lattice
    planes parallel to P. Either a version of Lemma PL's (PL3) for these sheets, or another chart
@@ -1311,10 +1311,11 @@ residue.
 3. n ≥ 5: see `GLOBAL_N5.md`. The far field of Theorem HR does not transfer (for n ≥ 5 a
    branch through a real point generically has no contacts near it, and the linking argument of
    Corollary H₂ has no analogue); Lemma E₂ᶠ there uses the whole family of rulings at a real
-   point instead. Lemma G4 is replaced by Theorem SR and the chart of Proposition D2_A there,
+   point instead. Lemma G4 is replaced by Theorem SR there and Theorems QA, QB of
+   `STRUCTURE_QUOTIENT.md`,
    Corollary RP₂ by Corollary RPₙ, and the s = 0 case of Corollary RT by Corollary RTₙ. Rigid
-   rational (n − 2)-planes are done (Corollary KD₅). The residue is Theorem Nₙ there: non-real
-   components, s = 1 cylinders, and cylinder configurations not covered by Proposition D2_A. For
+   rational (n − 2)-planes are done (Corollary KD₅). The residue is Theorem Nₙ there: empty
+   for n = 5; for n ≥ 6 exceptional cones, and cylinder configurations in case A with dim R ≥ 3. For
    density, Lemma TS and Proposition ZS of `DENSITY_N4.md` need their analogue for
    (n − 2)-dimensional cones in an affine lattice of rank n − 1.
 

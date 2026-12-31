@@ -30,8 +30,9 @@ Write e := n − dim π₁(V), where π₁ is the projection to ℂⁿ. Known be
 n ≤ 2, e = 0, dim π₁(V) = 1 (with conditions), and V = linear space × variety. New here, at paper
 level [P]: products X × W with W a curve (existence and density, every n), every V with
 dim π₂(V) = 1, the "real-part regime" for almost every linear position of X, e = 1 and e = 2
-outside explicit residues, and the test case n = 4, e = 2 for every free X and W with a
-generically reduced cone [P, Gal] (§2.4).
+outside explicit residues, the test case n = 4, e = 2 for every free X and W with a
+generically reduced cone [P, Gal] (§2.4), and existence for n = 5, e = 2 for X a complete
+intersection with generically reduced cone and W schön (§2.3).
 
 ## 1. The main gaps, in order of importance
 
@@ -54,12 +55,13 @@ generically reduced cone [P, Gal] (§2.4).
    `combined/MULT_GLOBAL.md` [P, Gal] (X a free complete intersection, W schön) leaves an
    explicit list of closed conditions, one kind per kind of component, none known to occur at
    every component of one product. For n ≥ 5, for X a complete intersection with C generically
-   reduced and W schön, Theorem Nₙ of `combined/GLOBAL_N5.md` [P] narrows it to two kinds of
-   components (§2.3): cylindrical (D2) components, and exceptional non-real cones (only for n ≥ 6,
-   none known). For n = 5 this is a structure theorem (Theorem STR of
-   `combined/STRUCTURE_QUOTIENT.md`): C = π⁻¹(D) for one fibration subspace R of W. The n = 4 global
-   steps (Theorems H, HR, Lemma G4) do not generalise, and the analogue of Lemma G4 is false for
-   every n ≥ 5 (Example SR₅ there).
+   reduced and W schön, it is done for n = 5 (Corollary STQ₅ of `combined/STRUCTURE_QUOTIENT.md`
+   [P]). For n ≥ 6 two configurations are left (Theorem STQ there; §2.3): an exceptional non-real
+   cone among the components of C (none known), and C = π⁻¹(D) for one fibration subspace R of W
+   with 3 ≤ dim R ≤ n − 3 and π(X) dense. The proof is a structure theorem (Theorem STR there:
+   all-bad products are one-direction cylinders) and a quotient theorem (Theorems QA and QB there:
+   they have points after all). The n = 4 global steps (Theorems H, HR, Lemma G4) do not generalise,
+   and the analogue of Lemma G4 is false for every n ≥ 5 (Example SR₅ of `combined/GLOBAL_N5.md`).
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
@@ -83,13 +85,14 @@ generically reduced cone [P, Gal] (§2.4).
      Theorem N4.
    * For n ≥ 5 (`combined/GLOBAL_N5.md`): two distinct minimal fibration subspaces of a free
      surface span ℝⁿ (Lemma FPₙ), so if every component of C is cylindrical, all share one
-     direction R and C = π⁻¹(D) (Theorem SR). Such configurations exist for every n ≥ 5 with every
-     chart of `combined/ASSEMBLY_E2.md` §1 blind (Example SR₅). A chart at a puncture of the
-     quotient curve, with the quotient sheet fixed and a one-variable exponential sum whose terms
-     tie along explicit arcs, finds their points in case A with dim R = 2 when the puncture is a
-     regular direction of X and a rank condition holds (Proposition D2_A, Lemma FT); it finds
-     those of Example SR₅. Real components in no rational hyperplane are good or cylindrical
-     (Corollary RTₙ [P]), and rational (n − 2)-planes with (E) are good (Corollary RPₙ).
+     direction R and C = π⁻¹(D) (Theorem SR). Such configurations exist for every
+     n ≥ 5 with every chart of `combined/ASSEMBLY_E2.md` §1 blind at each single component (Example
+     SR₅). In case A with dim R = 2 their points come from the exponential sums on the logarithm of
+     the quotient curve: if these had no zeros, the leading function would be harmonic for the
+     tropical current of the curve, hence 0 (Theorem QA of `combined/STRUCTURE_QUOTIENT.md`). In
+     case B the values omitted by a character cannot catch all quotient points (Theorems OVA, QB
+     there). Real components in no rational hyperplane are good or cylindrical (Corollary RTₙ [P]),
+     and rational (n − 2)-planes with (E) are good (Corollary RPₙ).
 2. **Codimension e ≥ 3 (milestone M3).** Only almost every linear position of X is done
    (Theorems G, G_V; Corollary Mg_V), plus smooth real points with condition (E) [P, Gal]. Omitted
    coincidence values in codimension e ≥ 3 have no chart. A complexity measure that decreases
@@ -132,8 +135,8 @@ Route B (§4) survives only in a weakened form.
   of the resolution fan Σ̃ (rays inside a 2-cone of Trop(W); the configurations listed after
   Proposition TE of `combined/SNC_REAL.md`).
 * **Products for n ≥ 5** (X a complete intersection, C generically reduced, W schön; Theorem Nₙ
-  of `combined/GLOBAL_N5.md` [P]). The product is missed only if every component C′ of C is
-  of one of these kinds.
+  of `combined/GLOBAL_N5.md` [P]). The product is missed only if n ≥ 6 and every component
+  C′ of C is of one of these kinds.
   1. *Exceptional* (only for n ≥ 6): non-real (C′_ℝ not Zariski dense), with (E), but carrying no
      mass of the tropical current of Trop(W). Whether such cones exist is Question EX of
      `combined/POSITIVE_MASS.md`; none is known. The first case is n = 6, with a tangent cone at a
@@ -141,15 +144,18 @@ Route B (§4) survives only in a weakened form.
      dominant. All other non-real components give points or are cylindrical (Theorems PM and
      NMP there), so for n = 5 this kind is empty.
   2. *Cylindrical*: C′ + R_ℂ = C′ for a minimal fibration subspace R of W with dim R ≥ 2; (E)
-     fails on C′. If every component is cylindrical, one R serves all, 2 ≤ dim R ≤ n − 3 and
-     C = π⁻¹(D) (Theorem SR), and the product is missed only if: in case A with dim R = 2, every
-     puncture P of the quotient curve W′ has v_P irregular for X or degenerate tie data; in case
-     A with dim R ≥ 3, always so far (no chart is written); in case B, (B2) of Proposition D2_B
-     fails; and Theorem RO₂ does not apply.
+     fails on C′. If every component is cylindrical, one R serves all and C = π⁻¹(D) (Theorem SR).
+     Then the product has points if dim R = 2 or if π(X) is a hypersurface (Theorems QA, QB of
+     `combined/STRUCTURE_QUOTIENT.md`). Left: 3 ≤ dim R ≤ n − 3 and π(X) dense, so n ≥ 6. What is
+     needed there is Question QW of that note: a good contact of a weighted initial cone of X
+     with the product of the fans of the quotient curve and of the fibre curve, or a substitute
+     when its mass vanishes or sits on real directions. The first case is n = 6, dim R = 3.
 
   Real components with (E) give points for free X (Theorem RC of `combined/STRUCTURE_QUOTIENT.md`,
-  Corollary RPₙ). So the only mixed configurations left contain an exceptional cone (Theorem STR
-  there).
+  Corollary RPₙ). So the only mixed
+  configurations left contain an exceptional cone (Theorem STR there). X not a complete
+  intersection, C not generically reduced, and W not schön are not treated for n ≥ 5, except when
+  (Q) alone applies: Theorems QA and QB need none of these hypotheses.
 * **Non-products with surface fibres** (Theorem M2_V, `combined/ASSEMBLY_E2.md` §4.2): the same
   kinds, plus (TRI) or (TR) failing, real type without a transverse crossing, and omitted
   coincidences without (ED).
@@ -181,14 +187,15 @@ and item 4, concern the others, with X a complete intersection and W schön wher
    * *Not reduced along the plane:* the ends of X over good directions are pinned and unpinned
      sheets. Pinned sheets carry Lemma D2₀ and Proposition D2₀⁺ sheet by sheet (Proposition PN,
      Corollary PN₁ there), and a moving pinned value gives points when e^{β₀} meets W′ at a
-     non-real direction (Proposition PN₂ there). Unpinned sheets (y′ ≍ |z|^θ, 0 < θ < 1) give
-     ≫ R^{1+θ} points: the quotient condition is one equation with a free lattice index (Corollary
-     UP₄, Propositions UP, UP_ℝ, UPC of `combined/MULT_UNPINNED.md`). Left: the degenerate
-     sheets, (U1)–(U3) or (T5) failing at every puncture, and the degenerate cases of PN₁, PN₂.
+     non-real direction (Proposition PN₂ there). Unpinned sheets (y′ ≍ |z|^θ, 0 < θ < 1) give points
+     if their leading coefficient has no constant direction (Corollary QU of
+     `combined/STRUCTURE_QUOTIENT.md`), and otherwise ≫ R^{1+θ} points outside degenerate cases: the
+     quotient condition is one equation with a free lattice index (Corollary UP₄, Propositions UP,
+     UP_ℝ, UPC of `combined/MULT_UNPINNED.md`). Left: unpinned sheets of constant direction with
+     (U1)–(U3) or (T5) failing at every puncture, and the degenerate cases of PN₁, PN₂.
    * *A cone made of such planes* is C = m·Π_ℂ for one plane, m = deg X ≥ 2 (Lemma G4m of
-     `combined/MULT_PLANES.md`; no complete-intersection or reducedness hypothesis). It gives
-     points outside (Δ0)–(Δ3) of Corollary UP₅ of `combined/MULT_UNPINNED.md`, and when π(X) is
-     a curve outside Question OV (Theorem NR of `combined/MULT_PLANES.md`).
+     `combined/MULT_PLANES.md`; no complete-intersection or reducedness hypothesis). It
+     always gives points (Corollary QM₄ of `combined/STRUCTURE_QUOTIENT.md`).
 3. *Empty.* A non-real component in no real hyperplane gives points: by Theorem H if it has no
    real point, by Theorem HR of `combined/GLOBAL_N4.md` if it has one (the far field at a real
    point, with the balancing of Trop(W) in the slices parallel to the tangent plane and at the
@@ -216,13 +223,10 @@ and item 4, concern the others, with X a complete intersection and W schön wher
      rank-one case).
 5. **The rest of D2** (for every free W, Proposition TD of `combined/SNC_REAL.md`): non-affine
    first-order data without a root (on pinned sheets: moving pinned values whose exponential
-   misses W′ at every non-real direction, Proposition PN₂ of `combined/MULT_PLANES.md`). In case
-   B, line fibres give points when their direction varies (Proposition VD there) or is constant
-   and irrational (Proposition DBM there, with density); with a constant rational direction v
-   they give points unless ℝv carries a ray of the generic fibre of W → W′ and the omitted values
-   of one character catch every quotient point (Proposition CD, Question OV there). A divisor in
-   R horizontal over the quotient curve always exists on a suitable snc compactification (Lemma
-   OD of `combined/SNC_REAL.md`).
+   misses W′ at every non-real direction, Proposition PN₂ of `combined/MULT_PLANES.md`). When all of
+   C is one such plane there are always points (Corollary QM₄). A divisor in R horizontal over the
+   quotient curve always exists on a suitable snc compactification (Lemma OD of
+   `combined/SNC_REAL.md`).
 
 Where n = 4 stands. By Theorem N4 of `combined/GLOBAL_N4.md` [P, Gal], X × W has infinitely
 many exponential points when X and W are free and C is generically reduced: items 1 and 3 are
@@ -249,12 +253,8 @@ direction, with the imaginary parts of every wall arc in a rational plane (§3).
 
 What is left for n = 4: C not generically reduced. For X a free complete intersection and W
 schön, Theorem N4MR of `combined/MULT_GLOBAL.md` [P, Gal] says that X × W has infinitely many
-exponential points unless
-* C = m·Π_ℂ for one rational plane without (E), m = deg X ≥ 2, with every sheet and puncture in
-  (Δ0)–(Δ3) of Corollary UP₅ of `combined/MULT_UNPINNED.md`, every pinned sheet degenerate, and,
-  when π(X) is a curve, Question OV of `combined/MULT_PLANES.md` answered yes; or
-* some component is not a rational plane without (E), and every component is a reduced D2 plane
-  or in the residue of items 2 (non-reduced planes) and 4 above.
+exponential points unless some component is not a rational plane without (E), and every component is
+a reduced D2 plane or in the residue of items 2 (non-reduced planes) and 4 above.
 
 The non-reduced charts have not been combined with the linkage of `combined/NONCI_N4.md` or the
 snc charts for non-schön W. (X not free does not arise: freeness of X × W, in the sense of
@@ -301,9 +301,10 @@ Z_GK, ZR, ZI_K, ZI_KK, PCZ and others), except:
   every n when the coincidence value is constant or leaves the bad set somewhere (Corollaries
   KD₃ and KD₅ of `combined/GLOBAL_N4.md`); for n ≥ 5 the moving values of Corollary RPₙ of
   `combined/GLOBAL_N5.md` that stay in the bad set of χ are open;
-* n ≥ 5: the chart at a puncture of the quotient curve (Proposition D2_A of
-  `combined/GLOBAL_N5.md`); the points of Lemma E₂ᶠ there are Zariski dense whenever Theorem Z_m
-  applies;
+* n ≥ 5: the points of Theorems QA and QB of `combined/STRUCTURE_QUOTIENT.md` (QA does not locate
+  them; QB finds infinitely many, not a dense set), and the chart at a puncture of the quotient
+  curve (Proposition D2_A of `combined/GLOBAL_N5.md`); the points of Lemma E₂ᶠ there are Zariski
+  dense whenever Theorem Z_m applies;
 * the new charts for X not a complete intersection or W not schön (`combined/NONCI_N4.md`,
   `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md`): Lemma WD, Lemma PIN and Theorem LSD, and
   the transfer of the density theorems through the linkage;
@@ -346,8 +347,10 @@ Every [P] result. In order of how much rests on it:
    and Corollary UP₄ of `combined/MULT_UNPINNED.md`. For n ≥ 5, Lemma FPₙ, Theorem SR,
    Proposition D2_A with Lemmas REG and FT, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ and Theorem Nₙ
    (`combined/GLOBAL_N5.md`), and all of `combined/POSITIVE_MASS.md`, above all Lemmas SMP and HI,
-   Propositions NRP, FF and PF, and Theorem LSₙ; and Lemmas AS and LOC and Theorem RC of
-   `combined/STRUCTURE_QUOTIENT.md`.
+   Propositions NRP, FF and PF, and Theorem LSₙ; and, in
+   `combined/STRUCTURE_QUOTIENT.md`, Lemmas AS and LOC and Theorem RC, then the quotient theorems:
+   Lemma LBT and Theorem QA (the Wronskian bound and the use of Lemma SMP), and Theorem OVA (the
+   case division, and van der Waerden's theorem in cases I–III) with Theorem QB.
 5. On route B: Theorem NW of `proof_side/WACP_FAILS.md`, which refutes the hypothesis of a published
    criterion (first Lemma ST, one stage of the escaping path, then the choice of integers in §5);
    Propositions RW and JT; and `proof_side/LEMMA_G.md` §4 (a specialist's check).

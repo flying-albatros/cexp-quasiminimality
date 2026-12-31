@@ -1,7 +1,10 @@
 # Unpinned D2 planes (case A): the two-scale core at a non-reduced rational plane, n = 4
 
 **State.** Existence and the lower count; density is not attempted. The pinned ends and case B
-are in `MULT_PLANES.md`. Main findings:
+are in `MULT_PLANES.md`. Existence without any condition is Theorem QA of `STRUCTURE_QUOTIENT.md`
+when C = m·Π_ℂ, or when some unpinned sheet has a leading coefficient a of varying direction
+(Corollaries QM₄, QU there). The charts here locate the points and count them, and they are needed
+when a has constant direction and Π_ℂ is not all of C. Main findings:
 * At a rational plane Π_ℂ ⊆ C where (E) fails and y′ is unpinned (y′ ≍ |z|^θ, 0 < θ < 1), the
   quotient condition e^{y′} ∈ W′ near a puncture P of W′ is ONE equation
   q(z) = ⟨n_P, y′⟩ − ⟨n_P, ℓ_P(u)⟩ = 2πik, k ∈ ℤ, with u exponentially small. Each level set
@@ -16,10 +19,10 @@ are in `MULT_PLANES.md`. Main findings:
 * Real zero directions (as for rational X and W′) need a tropical condition (T5) on the fibre
   equation G(u, s_Π) along the tail (Proposition UP_ℝ); the basic example X = {y₃ = y₁², y₄ = y₂²}
   satisfies it for every k ≠ 0 (Lemma UPB).
-* Degenerate residue (Corollary UP₅, §6): (Δ1) a(ζ₁) = 0 with ⟨r*, y′⟩ bounded on the tails,
-  (Δ2) real ζ₁ with (T5) failing, (Δ3) all zeros of ⟨n, a⟩ at bad directions (branch directions
-  of X → Π_ℂ). The example of `GLOBAL_N4.md` §1.1 is of type (Δ3); there, as at two punctures of
-  the basic example, explicit tails still give points (remark after Lemma UPB).
+* Where the charts degenerate (Corollary UP₅, §6): (Δ1) a(ζ₁) = 0 with ⟨r*, y′⟩ bounded on the
+  tails, (Δ2) real ζ₁ with (T5) failing, (Δ3) all zeros of ⟨n, a⟩ at bad directions (branch
+  directions of X → Π_ℂ). The example of `GLOBAL_N4.md` §1.1 is of type (Δ3); there, as at two
+  punctures of the basic example, explicit tails still give points (remark after Lemma UPB).
 
 ## 0. Setting and notation
 

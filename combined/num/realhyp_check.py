@@ -1,4 +1,4 @@
-"""Checks for combined/STRUCTURE_QUOTIENT.md, Theorem RH (section 1).
+"""Checks for combined/STRUCTURE_QUOTIENT.md, Theorem RC(b) (section 2).
 
 X = {y1 l(y) = 1, Q(y) + mu.y + c2 = 0} in C^5, C' = {y1 = 0, Q = 0} real, in the one rational
 hyperplane y1 = 0, coincidence value w* = 1 of chi = s1.

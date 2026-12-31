@@ -1,0 +1,18 @@
+Part 1: points over the compact part of W' when (Tie) fails at every puncture
+  leaf along e_1: Re A/Re tau = (0.707107, -1.73205), spread 0.0
+  leaf along e_2: Re A/Re tau = (-0.732051, -3.4641), spread 0.0
+  leaf along e_3: Re A/Re tau = (0.707107, 2.41421), spread 0.0
+  K = 1e+01: 3 points; t = (3.21996 - 0.284935j), dist to punctures 1.67, residual 1.8e-88; t = (-0.300862 - 0.151075j), dist to punctures 0.715, residual 1.2e-108; t = (-0.0839048 - 0.102596j), dist to punctures 0.868, residual 6.4e-109
+  K = 1e+02: 4 points; t = (1.64357 + 1.38095j), dist to punctures 0.983, residual 2.2e-106; t = (-3.71108 - 1.82743j), dist to punctures 3.28, residual 1.2e-90; t = (2.02388 - 0.35805j), dist to punctures 0.824, residual 7.3e-108; t = (5.52068 - 0.410699j), dist to punctures 3.91, residual 6.2e-108
+  K = 1e+04: 3 points; t = (-0.112104 - 0.102143j), dist to punctures 0.851, residual 4.9e-103; t = (5.49969 - 0.436012j), dist to punctures 3.89, residual 1.6e-103; t = (-3.07061 - 1.49758j), dist to punctures 2.57, residual 9.4e-103
+  K = 1e+08: 3 points; t = (2.69896 - 0.432912j), dist to punctures 1.3, residual 5.0e-95; t = (-1.63455 - 0.748711j), dist to punctures 1.04, residual 3.9e-95; t = (-2.97381 - 1.4478j), dist to punctures 2.46, residual 5.0e-94
+  K = 1e+16: 3 points; t = (-0.32645 - 0.151891j), dist to punctures 0.703, residual 1.5e-78; t = (-2.28095 - 1.08968j), dist to punctures 1.71, residual 7.7e-80; t = (-1.65012 - 0.757036j), dist to punctures 1.05, residual 6.8e-79
+Part 2: omitted value -1 of s3; e^{y3} + 1 at the quotient points, k2 = 1..8
+  k2 = 1: |s1| = 0.00186744, |e^{y3}+1| = 0.00373836, ratio to 2 k2 |s1| = 1.00093400556, Re y4 = -5.589108, residual 1.9e-104
+  k2 = 2: |s1| = 3.48734e-6, |e^{y3}+1| = 1.39494e-5, ratio to 2 k2 |s1| = 1.00000523103, Re y4 = -11.180071, residual 7.6e-110
+  k2 = 3: |s1| = 6.51241e-9, |e^{y3}+1| = 3.90745e-8, ratio to 2 k2 |s1| = 1.00000001628, Re y4 = -17.057796, residual 2.4e-110
+  k2 = 4: |s1| = 1.21616e-11, |e^{y3}+1| = 9.72925e-11, ratio to 2 k2 |s1| = 1.00000000004, Re y4 = -23.0533, residual 1.6e-110
+  k2 = 5: |s1| = 2.2711e-14, |e^{y3}+1| = 2.2711e-13, ratio to 2 k2 |s1| = 1.0, Re y4 = -29.113341, residual 6.5e-111
+  k2 = 6: |s1| = 4.24115e-17, |e^{y3}+1| = 5.08938e-16, ratio to 2 k2 |s1| = 1.0, Re y4 = -35.214205, residual 7.3e-111
+  k2 = 7: |s1| = 7.92011e-20, |e^{y3}+1| = 1.10881e-18, ratio to 2 k2 |s1| = 1.0, Re y4 = -41.34324, residual 8.2e-111
+  k2 = 8: |s1| = 1.47903e-22, |e^{y3}+1| = 2.36646e-21, ratio to 2 k2 |s1| = 1.0, Re y4 = -47.492894, residual 6.9e-112

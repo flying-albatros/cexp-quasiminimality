@@ -1840,7 +1840,8 @@ unimodular change of coordinates, R = 0 ⊕ ℚ^r, y = (y′, z) and s = (s′, 
   asks a character to take a value on a curve). Varying directions give points (Proposition VD
   there: only finitely many rational directions can carry omitted values, Lemma FW(c)); a
   constant irrational direction gives density (Proposition DBM there); a constant rational one
-  is Proposition CD and Question OV there.
+  gives points too (Proposition CD there, with Theorem OVA of `STRUCTURE_QUOTIENT.md`). For every n
+  and r existence without (B2) is Theorem QB of `STRUCTURE_QUOTIENT.md`, if dim π(C) ≤ n − r − 2.
 * Existence needs only one base point in 𝒢.
 
 **The R-orbit chart.** Now drop case B. Let ρ be a ray of Trop(W) with primitive vector v := v_ρ,
@@ -2117,8 +2118,10 @@ leave no freedom at all.
 * Non-affine c̃ (degrees ≥ 3) without a root of the limit system. Rays of R with vertical
   boundary curves are no obstruction: some divisor in R is horizontal on a suitable snc
   compactification (Lemma OD of `SNC_REAL.md`).
-* In case B, line fibres of a constant rational direction (Question OV of `MULT_PLANES.md`), and
-  components C′ with small real locus, where Lemma D2(b) is not available.
+* Components C′ with small real locus, where Lemma D2(b) is not available.
+* If C = π⁻¹(D), D of codimension 2, points exist in case A with r = 2 and in case B, with no
+  further condition (Theorems QA and QB of `STRUCTURE_QUOTIENT.md`). So the cases above matter only
+  when C has other components, or in case A with r ≥ 3.
 * Density at RO₂ points. The approximants involve log g(0, w) along D_ρ, which is not algebraic, so
   the vertex argument of Theorem Z_m does not apply as it stands.
 
@@ -4788,15 +4791,16 @@ near each of them for K large. ∎
 >
 > | Case at ξ₀ (R = real part of the row space of L(ξ₀)) | Chart | Conditions |
 > |---|---|---|
-> | R = 0 (possible for n ≥ 5) | Theorem E₂(a): E_m near ξ₀ | some maximal σ with L(ξ₀)V_σ invertible |
-> | R = ℝr, r not rational | Theorem E₂(b) | r vanishes on no ray; L(ξ₀)V_σ invertible at a σ with the sign condition |
-> | R = ℝq, q rational (s = 1, non-real type): w* attained | Corollary GG | (E) |
-> | same, w* omitted | Theorem LS₂(α) or (β) at a coincidence curve | (E), (ν), h_D non-constant (in (β) after normalising κ ≡ 1, that is, Θ non-constant: Lemma HD) |
-> | R real of dimension 2 (real type), s = 0 | Corollary GG (Gallinaro's theorem for ker L × W) | (E) |
-> | real type, s = 1, w* attained | Corollary GG | (E) |
-> | real type, s = 1, w* omitted (case γ) | Theorem GC, then LS₂c or LS₂(α) | (E), (ν), h_D non-constant (automatic for n = 4 and schön W, Lemma HD(a)) |
-> | real type, s = 2, w* attained | Corollary GG | (E) |
-> | real type, s = 2, w* omitted | Theorem BC₂ | its transversality conditions |
+> | R = 0 (possible for n ≥ 5) | Theorem E₂(a): E_m near ξ₀ | some maximal σ with L(ξ₀)V_σ
+> invertible | | R = ℝr, r not rational | Theorem E₂(b) | r vanishes on no ray; L(ξ₀)V_σ invertible
+> at a σ with the sign condition | | R = ℝq, q rational (s = 1, non-real type): w* attained |
+> Corollary GG | (E) | | same, w* omitted | Theorem LS₂(α) or (β) at a coincidence curve | (E), (ν),
+> h_D non-constant (in (β) after normalising κ ≡ 1, that is, Θ non-constant: Lemma HD) | | R real of
+> dimension 2 (real type), s = 0 | Corollary GG (Gallinaro's theorem for ker L × W) | (E) | | real
+> type, s = 1, w* attained | Corollary GG | (E) | | real type, s = 1, w* omitted (case γ) | Theorem
+> GC, then LS₂c or LS₂(α) | (E), (ν), h_D non-constant (automatic for n = 4 and schön W, Lemma
+> HD(a)) | | real type, s = 2, w* attained | Corollary GG | (E) | | real type, s = 2, w* omitted |
+> Theorem BC₂ | its transversality conditions |
 
 By Lemma E₂ρ (§2a), for n = 4, at a point with R = ℝr, rational or not, where r
 vanishes on some ray, E_m charts with density exist unless (q-deg). This adds a chart to the

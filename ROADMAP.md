@@ -214,7 +214,7 @@ O(1/K).
 | e = 0 (π₁ dominant) | [lit] | [lit] | [lit] |
 | X × W, W a free curve | [P] Theorem E at a puncture | [P] Theorem PC | [P] Theorem PCZ |
 | Non-products, curve fibres (e = 1) | [P] Theorem M1 outside (N0)–(N6) | [P] Theorem M1 outside (N0)–(N6) | [P] same |
-| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled [P, Gal] for X and W free and C generically reduced (Theorem N4, with the linkage of `combined/NONCI_N4.md` when X is not a complete intersection and the snc charts of `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md` when W is not schön); for C not generically reduced, X a free complete intersection and W schön, an explicit residue (Theorem N4MR of `combined/MULT_GLOBAL.md`); `MISSING.md` §2.4; for n ≥ 5, for X a complete intersection, C generically reduced and W schön, the residue of Theorem Nₙ [P] (`combined/GLOBAL_N5.md`; for n = 5 only one-direction cylinder configurations, Theorem STR of `combined/STRUCTURE_QUOTIENT.md`; `MISSING.md` §2.3) | [P] at non-degenerate charts; n = 4 [P, Gal] for X a complete intersection, W schön and C generically reduced, except cylindrical W outside Propositions Z_CYL, Z_CYL′ and planar-walled components (Theorem N4_Z of `combined/DENSITY_N4.md`; `MISSING.md` §2.4) |
+| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled [P, Gal] for X and W free and C generically reduced (Theorem N4, with the linkage of `combined/NONCI_N4.md` when X is not a complete intersection and the snc charts of `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md` when W is not schön); for C not generically reduced, X a free complete intersection and W schön, an explicit residue (Theorem N4MR of `combined/MULT_GLOBAL.md`); `MISSING.md` §2.4; for X a complete intersection, C generically reduced and W schön, n = 5 is settled [P] (Corollary STQ₅ of `combined/STRUCTURE_QUOTIENT.md`), and for n ≥ 6 there is the residue of Theorem STQ there (`MISSING.md` §2.3) | [P] at non-degenerate charts; n = 4 [P, Gal] for X a complete intersection, W schön and C generically reduced, except cylindrical W outside Propositions Z_CYL, Z_CYL′ and planar-walled components (Theorem N4_Z of `combined/DENSITY_N4.md`; `MISSING.md` §2.4) |
 | Non-products, surface fibres | [P] Theorem M2_V outside its residue | [P] Theorem M2_V outside its residue | [P] at non-degenerate charts; a.e. position (Corollary Mg_V) |
 | e ≥ 3 | [P] a.e. position (Theorems G, G_V) | [P, Gal] smooth real points with (E) | [P] a.e. position (Corollary Mg_V) |
 
@@ -269,7 +269,9 @@ O(1/K).
   (Lemma FPₙ, Theorem SR, Proposition D2_A, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ, Theorem Nₙ) and
   `combined/POSITIVE_MASS.md` (Theorems PM, NMP) and `combined/STRUCTURE_QUOTIENT.md` (Theorems RC,
   STR) reduce the step to one-direction cylinder configurations C = π⁻¹(D), and for n ≥ 6 also to
-  exceptional cones (Question EX).
+  exceptional cones (Question EX). The quotient theorems QA and QB of
+  `combined/STRUCTURE_QUOTIENT.md` give points for these configurations, except when π(X) is dense
+  and dim R ≥ 3 (Question QW). So this class is done for n = 5 (Corollary STQ₅).
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.
@@ -283,11 +285,12 @@ If quasiminimality fails, uncountably many free rotund V have exponential points
 Zariski dense (Bays–Kirby). By the results above such a V, at a K-generic parameter, would have
 to be degenerate at every direction and contact at infinity: not a product with a free curve
 (Theorems PC, PCZ); for e ≤ 1 a non-product with every component of C_X in the residue of
-Theorem M1; for e = 2 with every component of C_X bad in the sense of Theorems M2_P or M2_V. One
-bad component is not enough, since some bad components are empty while V has many points
-elsewhere (Lemma D2₀, Example HD). For n = 4 the possible bad components are listed in
-`MISSING.md` §2.4; for a generically reduced cone they cannot make up C (Theorem N4 of
-`combined/GLOBAL_N4.md`).
+Theorem M1; for e = 2 with every component of C_X bad in the sense of Theorems M2_P or M2_V. One bad
+component is not enough, since some bad components are empty while V has many points elsewhere
+(Lemma D2₀, Example HD). For n = 4 the possible bad components are listed in `MISSING.md` §2.4; for
+a generically reduced cone they cannot make up C (Theorem N4 of `combined/GLOBAL_N4.md`). For n = 5
+a product with X a complete intersection, C generically reduced and W schön is excluded too
+(Corollary STQ₅ of `combined/STRUCTURE_QUOTIENT.md`).
 
 ## 8. Route B: no escape (WACP)
 

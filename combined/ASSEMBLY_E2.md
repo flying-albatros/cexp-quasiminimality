@@ -109,8 +109,8 @@ an explicit residue.
 | (M), weight ≤ 0 (curvilinear with (c), or non-curvilinear weight 0) | a branch of weight ≤ 0 with (E) and (F) or a non-exceptional value (Theorem B0, which contains Corollaries KS₂ and KS₂⁺ at roots of any multiplicity) [Gal] | (I) at ξ₀ and a simple root w₀ of g (Corollary Z_KS₂) [Gal]; otherwise Corollary Z_KS₂′, not re-proved on a branch |
 | (M), weight ≤ 0, C′ in a rational hyperplane, s = 1, w*_b omitted | (ν_b), automatic when e₁ < 1, for instance at a root of g of multiplicity μ ≥ 2 with n₀ ≠ 0 and q ∉ ℂ∇F₂ (Lemma KSB); then Theorem GC and Proposition LSB | not treated |
 | (S), (E) failing on an open set of real points of a real-type C′, r = 1 | always (Lemma CYL with Theorem PC) | a good ray of X′ × W′ along which the branch is unramified (U), with Theorem Z_m's hypotheses when the ray is end-type with Re γ₀ ≠ 0 (Proposition Z_CYL); or ramified with a log-Puiseux expansion, except at end-type rays with Re γ₀ ≠ 0 (Proposition Z_CYL′; automatic at rays of type (c1)) |
-| same, r ≥ 2, case B | (B2) (Proposition D2_B) | (B2) (Proposition D2_B) |
-| same, r ≥ 2, case A | a non-degenerate root of the RO₂ limit system, for instance by Lemma RO (Theorem RO₂) | rational ξ₀, (RO-D) and (RO-w) (Proposition Z_RO₂) |
+| same, r ≥ 2, case B | (B2) (Proposition D2_B), or dim π(C) ≤ n − r − 2 (Theorem QB) | (B2) (Proposition D2_B) |
+| same, r ≥ 2, case A | a non-degenerate root of the RO₂ limit system, for instance by Lemma RO (Theorem RO₂); or r = 2 and a sheet of X over ℂⁿ/R_ℂ of growth e > 1, for instance if π(C) is not dense (Theorem QA) | rational ξ₀, (RO-D) and (RO-w) (Proposition Z_RO₂) |
 
 * (b), (E), (F), B and the face charts are those of `FACE_KRONECKER.md` and `BOUNDARY_EAC.md`.
 * (I), (ZR) and (N) are those of `DENSITY_IRRATIONAL.md`.
@@ -325,17 +325,19 @@ chart, hence on V. ∎
   good ray of X′ × W′ (with Theorem Z_m's hypotheses at end-type rays with Re γ₀ ≠ 0), and
   Proposition Z_CYL′ at ramified branches with a log-Puiseux expansion (all rays of type (c1)),
   except end-type rays with Re γ₀ ≠ 0.
-* r ≥ 2, case B: Proposition D2_B, with density, under (B2).
+* r ≥ 2, case B: Proposition D2_B, with density, under (B2); existence without (B2) if
+  dim π(C) ≤ n − r − 2 (Theorem QB of `STRUCTURE_QUOTIENT.md`).
+* r = 2, case A: existence if some sheet of X over ℂⁿ/R_ℂ grows faster than linearly, for instance
+  if π(C) is not dense (Theorem QA there).
 * r ≥ 2, case A: Theorem RO₂ at a divisor E of an snc compactification with v_E ∈ R, horizontal
   over W′; such an E always exists (Lemma OD and Proposition TD of `SNC_REAL.md`). Lemma RO
   gives the root when c̃ is affine with a ∉ ℝ², and Proposition Z_RO₂ gives density at rational
   ξ₀.
 * Left: c̃ constant along the orbits (for C′ = R_ℂ, as for n = 4, Lemma D2₀ and Proposition D2₀⁺
   settle existence: no points if e^{−b₀} ∉ W′, infinitely many if e^{−b₀} ∈ W′, up to degenerate
-  cases), non-affine c̃ without a root, in case B line fibres of a constant rational direction
-  (Proposition CD and Question OV of `MULT_PLANES.md`; varying and irrational directions are
-  Propositions VD and DBM there), and r = 1 density at ramified end-type rays with Re γ₀ ≠ 0
-  (degenerate E_m contacts).
+  cases), non-affine c̃ without a root, both only where Theorems QA and QB do not apply (r ≥ 3 in
+  case A, or π(C) too large because of other components), and r = 1 density at ramified end-type
+  rays with Re γ₀ ≠ 0 (degenerate E_m contacts).
 
 ### 2.6 What the check found
 * **Density at r = 1 (Lemma CYL).** Theorem PS's table has no density entry there, since Lemma
@@ -429,14 +431,14 @@ says how far each is narrowed for n = 4.
 7. **D2** r = 1 density when every good ray is end-type with Re γ₀ ≠ 0 at a ramified point, or
    ramified without a log-Puiseux expansion (Propositions Z_CYL and Z_CYL′ cover the rest). For
    r ≥ 2: c̃ constant along the R-orbits (the two-scale core, Lemma D2₀, Proposition D2₀⁺ and,
-   at non-reduced planes, Corollary PN₁ of `MULT_PLANES.md`), non-affine c̃ without a root, line
-   fibres in case B with a constant rational direction (Question OV there) and their density
-   (for every free W, Proposition TD of `SNC_REAL.md`). For n ≥ 5 (`GLOBAL_N5.md` §§2–4): the
-   cylinder directions are minimal fibration subspaces, two of which span ℝⁿ (Lemma FPₙ); if
-   every component is a cylinder they share one R and C = π⁻¹(D) (Theorem SR), which happens
-   with every chart of §1 blind (Example SR₅); in case A with r = 2, Proposition D2_A with Lemma
-   FT gives points at a puncture P of W′ with v_P regular for X and non-degenerate tie data.
-   Left there: punctures with v_P ∈ Σ_X or degenerate ties, and case A with r ≥ 3.
+   at non-reduced planes, Corollary PN₁ of `MULT_PLANES.md`), non-affine c̃ without a root, and the
+   density of line fibres in case B with a constant rational direction (for every free W,
+   Proposition TD of `SNC_REAL.md`). Existence holds in case A with r = 2 when π(C) is not dense,
+   and in case B when dim π(C) ≤ n − r − 2 (Theorems QA, QB of `STRUCTURE_QUOTIENT.md`). For n ≥ 5
+   (`GLOBAL_N5.md` §§2–4): the cylinder directions are minimal fibration subspaces, two of which
+   span ℝⁿ (Lemma FPₙ); if every component is a cylinder they share one R and C = π⁻¹(D) (Theorem
+   SR), which happens with every chart of §1 blind (Example SR₅); then Theorems QA and QB give
+   points, except in case A with r ≥ 3, which is left (Question QW of `STRUCTURE_QUOTIENT.md`).
 
 I know no product in the residue, and I do not show that it is empty. By Corollary M2g it is a
 null set in the space of linear positions, for every X₀ with a generically reduced cone and every
@@ -457,7 +459,7 @@ work: for existence, the local items 2–5 matter only at a component with a rea
 | 4. coincidence values in B | Off real type only inside item 2. In real type as in item 3 for the places; then for s = 1 only non-reduced fibres where F is a coset of a 1-dimensional subtorus, or (ν⁺) failing (Proposition LSᵢ, Remark GG₁); for s = 2 only curves of χ⁻¹(w*) along which the leading direction of log(χ/w*) is constant and misses the frozen one (Proposition BC₂ᵢ); at a rational plane none for free X (Corollary KD₄ of `GLOBAL_N4.md` §4 for a constant coincidence value, Corollary RP₂ for a moving one) |
 | 5. (T) | Every branch at a real point is non-real. Lemma E₂β gives charts unless every branch has degenerate first-order data (r_B vanishing on a ray, or a real tangent line). Lemmas E₂τ⁺, E₂κ⁺, E₂π, E₂π′ and Corollary W₈′ then decide at every order, smooth or singular: a branch is bad only if every cone meets its real tangent plane, or each of its half-branches has its leading direction on the image of a ray whose star lies in span(ξ₀, v_ρ), or is flat with j_b = j₀, or from which it projects to a real half-branch with C′ in H_ρ ⊗ ℂ |
 | 6. (M) | At a real non-reduced component that is not a rational plane, every branch of positive weight gives points unless its rotated leading vectors lie on ray half-lines (Theorem BP, Lemma HL, Corollary BPB) and the second order fails (Propositions SO, SO₂); every branch of weight ≤ 0 gives points unless C′ lies in a rational hyperplane with a constant w*_b and (A1) or (A2) of `BRANCHES_M.md` §9 (Theorem B0, Corollary RTB, Proposition LSB, Lemma KSB). Simplicity of roots is never needed (Proposition IR). Rational planes as in §3. Non-real components, and real ones without a real arc, are good outside blind arcs of ray contacts at every multiplicity (Theorems HM, HRM, Corollary HM₁ of `MULT_GLOBAL.md`: a ray contact splits into m roots, one of which leaves the face on the corner side by balancing); rational planes with (E) are good unless every branch of X over the plane is of kinds (R1)–(R3) (Theorem KDM there) |
-| 7. D2 | r = 1 is existence-good (Lemma CYL). For r = 2, C′ = R_ℂ. Reduced along C′ (y′ pinned): the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and infinite if e^{−b₀} ∈ W′ (Proposition D2₀⁺, at a zero of any order: Corollary PN₁ of `MULT_PLANES.md`), outside fibres of T_v-cosets in the zero direction. Non-reduced along C′: on the pinned sheets the same holds sheet by sheet (Proposition PN, Corollary PN₁ there), and a moving pinned value gives points when e^{β₀} meets W′ at a non-real direction (Proposition PN₂ there); on the unpinned sheets (y′ ≍ \|z\|^θ, 0 < θ < 1) the plane is good, with ≫ R^{1+θ} points, unless (U1)–(U3) of Corollary UP₄ or (T5) of Proposition UP_ℝ fail (`MULT_UNPINNED.md`). Left: those cases, non-affine c̃ without a root, and in case B line fibres of a constant rational direction (Question OV of `MULT_PLANES.md`), for every free W (Proposition TD of `SNC_REAL.md`). Not every component is of this kind when C is generically reduced (Lemma G4); a cone made of D2 planes is C = m·Π_ℂ, m = deg X ≥ 2 (Lemma G4m of `MULT_PLANES.md`) |
+| 7. D2 | r = 1 is existence-good (Lemma CYL). For r = 2, C′ = R_ℂ. Reduced along C′ (y′ pinned): the two-scale core is empty if e^{−b₀} ∉ W′ (Lemma D2₀) and infinite if e^{−b₀} ∈ W′ (Proposition D2₀⁺, at a zero of any order: Corollary PN₁ of `MULT_PLANES.md`), outside fibres of T_v-cosets in the zero direction. Non-reduced along C′: on the pinned sheets the same holds sheet by sheet (Proposition PN, Corollary PN₁ there), and a moving pinned value gives points when e^{β₀} meets W′ at a non-real direction (Proposition PN₂ there); on the unpinned sheets (y′ ≍ \|z\|^θ, 0 < θ < 1) the plane is good, with ≫ R^{1+θ} points, unless (U1)–(U3) of Corollary UP₄ or (T5) of Proposition UP_ℝ fail (`MULT_UNPINNED.md`). The unpinned sheets matter only if their leading coefficients have constant direction (Corollary QU of `STRUCTURE_QUOTIENT.md`). Left: those cases, and non-affine c̃ without a root, for every free W (Proposition TD of `SNC_REAL.md`). Not every component is of this kind when C is generically reduced (Lemma G4); a cone made of D2 planes is C = m·Π_ℂ, m = deg X ≥ 2 (Lemma G4m of `MULT_PLANES.md`), and then X × W has points (Corollary QM₄ of `STRUCTURE_QUOTIENT.md`) |
 
 **Where n = 4 stands.** Let C′ be a component of C along which C is generically reduced;
 otherwise it is of type (M), item 6, and is treated at the end of this subsection.
@@ -638,13 +640,13 @@ their multiplicities, add up to deg X̄.
   outside (A1), (A2), (B1), (B2) of its §9.
 * *Rational planes without (E)* (`MULT_PLANES.md`, `MULT_UNPINNED.md`). Pinned sheets give points
   by Corollary PN₁ and Proposition PN₂, unpinned sheets by Corollary UP₄ and Proposition UP_ℝ,
-  outside their degenerate cases. A cone made of such planes is a single plane C = m·Π_ℂ with
-  m = deg X ≥ 2 (Lemma G4m). Then Corollary UP₅ gives points outside (Δ0)–(Δ3), and Theorem NR
-  in case B outside Question OV.
+  outside their degenerate cases, and by Corollary QU of `STRUCTURE_QUOTIENT.md` when the leading
+  coefficient has no constant direction. A cone made of such planes is a single plane C = m·Π_ℂ with
+  m = deg X ≥ 2 (Lemma G4m), and then X × W has points (Corollary QM₄ there).
 
 Theorem N4MR of `MULT_GLOBAL.md` [P, Gal] puts these together, for X a free complete
-intersection and W schön: X × W has infinitely many exponential points unless every component
-of C is in one of these residues, with an explicit list.
+intersection and W schön: X × W has infinitely many exponential points unless every component of C
+is in one of these residues, and not all are planes without (E), with an explicit list.
 
 ### 3b. The residue for n ≥ 5
 
@@ -656,8 +658,11 @@ Real components with (E) are good for free X (Theorem RC of `STRUCTURE_QUOTIENT.
 this settles items 3 and 4 at s = 1 through the whole fibre of the coincidence character. Non-real
 ones with (E) are good if they carry tropical mass (Theorem NMP of `POSITIVE_MASS.md`), which is
 always so for n ≤ 5 (Theorem PM there). If no component is exceptional, one R serves all of them and
-C = π⁻¹(D) (Theorem STR of `STRUCTURE_QUOTIENT.md`). What is left then is the one-direction cylinder
-configuration of item 7, in the cases listed there (`GLOBAL_N5.md` §7).
+C = π⁻¹(D) (Theorem STR of `STRUCTURE_QUOTIENT.md`). The quotient theorems QA and QB there settle
+this configuration in case A with dim R = 2 and in case B. So:
+* for n = 5 nothing is left (Corollary STQ₅ of `STRUCTURE_QUOTIENT.md`);
+* for n ≥ 6 a product is missed only if some component is exceptional, or C = π⁻¹(D) with π(X) dense
+  and 3 ≤ dim R ≤ n − 3 (Theorem STQ and Question QW there).
 
 ## 4. Non-products with surface fibres (Theorem M2_V)
 

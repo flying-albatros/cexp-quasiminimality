@@ -888,7 +888,8 @@ below).
   invariant under a one-dimensional subtorus and Lemma CYL gives the points at any multiplicity,
   since Lemma CYL does not involve C.
 * **(G4_m) Lemma G4 with multiplicities.** The components in the residue of (D2_m), together
-  with the D2 planes of items 2 and 5 of `MISSING.md` §2.4 of multiplicity 1, do not make up C.
+  with the D2 planes of items 2 and 5 of `MISSING.md` §2.4 of multiplicity 1, do not make up C,
+  or X × W has infinitely many exponential points all the same.
 
 **A caution on (G4_m).** It cannot be proved from the configuration of the planes alone, as
 Lemma G4 is: one rational plane of multiplicity m ≥ 2 can be all of C, for free complete
@@ -970,35 +971,29 @@ is of the listed kinds. Then every component is bad.
   with r = 2, of multiplicity m ≥ 2, the ends of X over good directions are pinned sheets and
   unpinned sheets.
   * Pinned sheets: Corollary PN₁ and Proposition PN₂ there, outside their degenerate cases.
-  * Unpinned sheets: Corollary UP₄ and Proposition UP_ℝ there, outside the failure of (U1)–(U3)
-    or of (T5).
+    * Unpinned sheets: Corollary QU of `STRUCTURE_QUOTIENT.md` if the leading coefficient a has no
+    constant direction; otherwise Corollary UP₄ and Proposition UP_ℝ of `MULT_UNPINNED.md`, outside
+    the failure of (U1)–(U3) or of (T5).
 * **(G4_m)** is Lemma G4m of `MULT_PLANES.md`: if every component of C is a rational plane
-  without (E), then C = m·Π_ℂ for one plane, m = deg X ≥ 2. For such a cone Corollary UP₅ of
-  `MULT_UNPINNED.md` gives points outside (Δ0)–(Δ3), and when π(X) is a curve Theorem NR of
-  `MULT_PLANES.md` gives them unless Question OV has a positive answer.
+  without (E), then C = m·Π_ℂ for one plane, m = deg X ≥ 2. For such a cone X × W has infinitely
+  many exponential points, by Corollary QM₄ of `STRUCTURE_QUOTIENT.md`.
 
 > **Theorem N4MR (Theorem N4 for every cone, up to a residue) [P, Gal].** In the setting above
 > (X a free complete intersection, W schön, X × W free and rotund, C arbitrary), X × W has
-> infinitely many exponential points unless one of the following holds.
-> * **(I)** C = m·Π_ℂ for one rational plane Π without (E), with m = deg X ≥ 2 and W fibred by
->   curves in T_Π-cosets over a free curve W′. Moreover every sheet Y with θ_Y > 0 and every
->   puncture of W′ are in one of the cases (Δ0)–(Δ3) of Corollary UP₅ of `MULT_UNPINNED.md`.
->   Every pinned sheet is in a degenerate case of Corollary PN₁ and Proposition PN₂ of
->   `MULT_PLANES.md`. If π(X) is a curve, Question OV there has a positive answer.
-> * **(II)** Some component of C is not a rational plane without (E), and every component C′ of
->   C is of one of these kinds:
->   * a rational plane without (E) along which C is generically reduced (a D2 plane of
->     `MISSING.md` §2.4, items 2 and 5);
->   * of multiplicity ≥ 2, not real or real without a real arc, and some ray of Trop(W) carries
->     a blind arc of contacts of C′ (§3);
->   * of multiplicity ≥ 2, real with a real arc, not a rational plane, and in (A1), (A2), (B1)
->     or (B2) of `BRANCHES_M.md` §9;
->   * a rational plane with (E) of multiplicity ≥ 2, every branch of X over a disc around a
->     real point of kind (R1), (R2) or (R3) of Theorem KDM;
->   * a rational plane without (E), with r = 2, of multiplicity ≥ 2, whose pinned sheets are in
->     the degenerate cases of Corollary PN₁ and Proposition PN₂ of `MULT_PLANES.md`, and whose
->     unpinned sheets fail (U1)–(U3) of Corollary UP₄, or (T5) of Proposition UP_ℝ, of
->     `MULT_UNPINNED.md` at every puncture.
+> infinitely many exponential points unless some component of C is not a rational plane without
+> (E), and every component C′ of C is of one of these kinds:
+> * a rational plane without (E) along which C is generically reduced (a D2 plane of
+>   `MISSING.md` §2.4, items 2 and 5);
+> * of multiplicity ≥ 2, not real or real without a real arc, and some ray of Trop(W) carries
+>   a blind arc of contacts of C′ (§3);
+> * of multiplicity ≥ 2, real with a real arc, not a rational plane, and in (A1), (A2), (B1)
+>   or (B2) of `BRANCHES_M.md` §9;
+> * a rational plane with (E) of multiplicity ≥ 2, every branch of X over a disc around a
+>   real point of kind (R1), (R2) or (R3) of Theorem KDM;
+> * a rational plane without (E), with r = 2, of multiplicity ≥ 2, whose pinned sheets are in
+>   the degenerate cases of Corollary PN₁ and Proposition PN₂ of `MULT_PLANES.md`, and whose
+>   unpinned sheets have leading coefficients of constant direction and fail (U1)–(U3) of
+>   Corollary UP₄, or (T5) of Proposition UP_ℝ, of `MULT_UNPINNED.md` at every puncture.
 
 *Proof.* Suppose X × W has only finitely many exponential points. If W is invariant under a
 one-dimensional subtorus, Lemma CYL gives the points, so it is not. Every component is bad.
@@ -1013,20 +1008,17 @@ one-dimensional subtorus, Lemma CYL gives the points, so it is not. Every compon
   are of kinds (R1)–(R3).
 * A rational plane without (E) of multiplicity ≥ 2 has r = 2, as W is not invariant under a
   one-dimensional subtorus (Lemma D2). It is good by Corollary PN₁ or Proposition PN₂ at a
-  pinned sheet, and by Corollary UP₄ or Proposition UP_ℝ at an unpinned sheet, outside the
-  cases listed.
+  pinned sheet, and by Corollary QU, Corollary UP₄ or Proposition UP_ℝ at an unpinned sheet,
+  outside the cases listed.
 
-So every component is of the kinds of (II). If every component is a rational plane without (E),
-Lemma G4m gives C = m·Π_ℂ with m = deg X ≥ 2. Then Corollary UP₅ gives points unless (Δ0)–(Δ3)
-hold at every sheet with θ_Y > 0 and every puncture, and when π(X) is a curve Theorem NR gives
-them unless Question OV has a positive answer: so (I) holds. Otherwise some component is not a
-rational plane without (E), and (II) holds. ∎
+So every component is of these kinds. If every component is a rational plane without (E),
+Corollary QM₄ gives points. ∎
 
-* Every case of (I) and (II) is a closed, explicit condition. None is known to occur at every
+* Every case is a closed, explicit condition. None is known to occur at every
   component of a single product. This is a precise residue, not a proof of the test case for
   non-reduced cones.
-* The example of §6 (X = {y₃ = y₁², y₄ = y₂²}, W = {s₂ = s₁ + 2} × {s₄ = s₃ + 1}) is not in (I):
-  it has points by Lemma UPB of `MULT_UNPINNED.md`.
+* The example of §6 (X = {y₃ = y₁², y₄ = y₂²}, W = {s₂ = s₁ + 2} × {s₄ = s₃ + 1}) has C = 4·Π_ℂ; its
+  points are counted by Lemma UPB of `MULT_UNPINNED.md`.
 
 **What is left for n = 4 at components of multiplicity m ≥ 2, after this note.**
 1. *Blind arcs* (§3): an arc of ray contacts at which C′ is not curvilinear or the next-order

@@ -18,7 +18,8 @@ checked by an outside expert.
   π(X) is dense (case A). The sheet of the quotient is fixed, the quotient point runs into a
   puncture P of W′, and the fibre condition is an exponential sum in one variable whose terms
   tie along explicit arcs. It applies when v_P is a regular direction of X and a rank condition
-  holds; Example SR₅ satisfies both (`num/d2a_check.py`).
+  holds; Example SR₅ satisfies both (`num/d2a_check.py`). Theorem QA of `STRUCTURE_QUOTIENT.md`
+  gives points with no condition at the punctures, but does not locate them.
 * §5. Lemma E₂ᶠ: at a smooth real point with R = 0, or with R = ℝr at a cone where r changes
   sign, Theorem E_m applies near 2πiξ as soon as ξ is isolated in C ∩ (ξ + span_ℂ σ), without
   L(ξ)V_σ invertible. At generic real points this is Theorem E₂ again; it matters at real points
@@ -29,9 +30,9 @@ checked by an outside expert.
 * §7. Theorem Nₙ [P]: the residue for n ≥ 5, component by component, with the global
   constraint of Theorem SR: real components are cylindrical, non-real ones are cylindrical
   for n = 5 (Theorem NMP of `POSITIVE_MASS.md`), and for n ≥ 6 cylindrical or exceptional in the
-  sense of Question EX there. Corollary Nₙ^ℝ: for n = 5, or if all components are real, only the
-  one-direction cylinder configurations are left, and among them case A with r = 2 is settled by
-  Proposition D2_A at a good puncture.
+  sense of Question EX there. The one-direction cylinder
+  configurations are settled by Theorems QA and QB of `STRUCTURE_QUOTIENT.md`, except for r ≥ 3 in
+  case A. So for n = 5 there are always infinitely many exponential points (Corollary Nₙ^ℝ).
 * §8. Numerics: `num/fpn_check.py`, `num/d2a_check.py`, `num/e2f_check.py`.
 
 **Notation.** As in `PRODUCTS_SURFACE.md` §§1, 2d and `ASSEMBLY_E2.md` §1. A *rational subspace*
@@ -502,11 +503,11 @@ at v_P.
   α = F(1, 1, 1) = (4, −6) is real, and DA(v_P) = −DF(1, 1, 1) = (4, 0, −16; 0, 11, 7) has rank 2.
   So Lemma FT(b) and Proposition D2_A apply, and Example SR₅ has infinitely many exponential
   points. `num/d2a_check.py` (§8.2) finds them.
-* **What is left in case A with r = 2:** every puncture P of W′ with v_P ∈ Σ_X, or with
-  α ∈ ℂ·a and b(κ) ∈ ℝa for every κ (for real data: rank DA(v_P) ≤ 1). These are closed
-  conditions on X and W′. Then the tie is decided by the linear terms m_λKλ̃ or by later Puiseux
-  terms, which Proposition D2_A does not use; `num/d2a_check.py` part 3 shows a sheet (κ = 0, where
-  b(κ) = 0) on which the points still exist.
+* **Where the chart is blind:** at a puncture P of W′ with v_P ∈ Σ_X, or with α ∈ ℂ·a and
+  b(κ) ∈ ℝa for every κ (for real data: rank DA(v_P) ≤ 1). Then the tie is decided by the linear
+  terms m_λKλ̃ or by later Puiseux terms, or the points lie over the compact part of W′ (Example QK
+  of `STRUCTURE_QUOTIENT.md`). Theorem QA there gives points in all these cases; `num/d2a_check.py`
+  part 3 shows a sheet (κ = 0, where b(κ) = 0) on which the points still exist.
 
 ## 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ)
 
@@ -726,13 +727,9 @@ Kinds of components, for n ≥ 5 (C′ a component of C, C generically reduced a
 >   of Question EX of `POSITIVE_MASS.md`: (E) holds on C′, but μ_F(C′) = 0. Exceptional cones do not
 >   exist for n = 5. For n ≥ 6, (E) fails at every smooth real point of an exceptional C′.
 > * **(D)** Two cylindrical components with different R meet in dimension ≤ n − 4. If every
->   component is cylindrical, then one R serves all of them, 2 ≤ r ≤ n − 3, C = π⁻¹(D) with D a
->   complete intersection cone in ℂ^{n−r}, and (E) fails on C. Moreover:
->   * in case A (π(X) dense) with r = 2: at every puncture P of W′, no open cone of regular
->     directions with a homogeneous leading coefficient contains v_P (so v_P ∈ Σ_X), or A(v_P) = c·a
->     with a ∈ ℝ² and b(κ) ∈ ℝa for every κ ∈ ℝ^{n−2} (for real data: rank DA(v_P) ≤ 1);
->   * in case B (π(X) a hypersurface): condition (B2) of Proposition D2_B fails;
->   * in either case, Theorem RO₂ does not apply.
+>   component is cylindrical, then one R serves all of them, C = π⁻¹(D) with D a complete
+>   intersection cone of codimension 2 in ℂ^{n−r}, (E) fails on C, π(X) is dense in ℂ^{n−r} (case
+>   A), 3 ≤ r ≤ n − 3, and Theorem RO₂ does not apply. In particular n ≥ 6.
 
 *Proof.* Suppose X × W has finitely many exponential points.
 1. **(A)** is Lemma CYL (with Theorem PCZ or Lemma AH).
@@ -745,13 +742,13 @@ Kinds of components, for n ≥ 5 (C′ a component of C, C generically reduced a
 3. **(C).** If (E) fails on C′, it is cylindrical by Lemma RDE(b) of `POSITIVE_MASS.md`. Otherwise
    Theorem NMP there gives points if μ_F(C′) ≠ 0, which holds for n = 5 (Theorem PM(b)) and, for
    every n, if (E) holds at a smooth real point (Corollary SRP).
-4. **(D)** is Theorem SR, with (A) for r ≥ 2; in case A with r = 2, Lemma REG (π(C) = D has
-   codimension 2), Proposition D2_A and Lemma FT; in case B, Proposition D2_B; and Theorem RO₂. ∎
+4. **(D)** is Theorem SR, with (A) for r ≥ 2. As dim π(C) = dim D = n − r − 2, Theorem QB of
+   `STRUCTURE_QUOTIENT.md` excludes case B and Theorem QA there excludes r = 2 in case A. ∎
 
-> **Corollary Nₙ^ℝ (no exceptional components) [P].** In the setting of Theorem Nₙ, suppose that n =
-> 5, or that every component of C is real. Then X × W has infinitely many exponential points, unless
-> the configuration of Theorem Nₙ(D) occurs: one R ∈ 𝓡_min(W) with 2 ≤ r ≤ n − 3, C = π⁻¹(D), (E)
-> failing on C, and the conditions listed in (D).
+> **Corollary Nₙ^ℝ (no exceptional components) [P].** In the setting of Theorem Nₙ, X × W has
+> infinitely many exponential points if n = 5. The same holds for n ≥ 6 if no component of C is
+> exceptional, for instance if all are real, unless C = π⁻¹(D) for one R ∈ 𝓡_min(W) with
+> 3 ≤ r ≤ n − 3 and π(X) is dense.
 
 *Proof.* By Theorem Nₙ(B), (C) every component is cylindrical, and Theorem Nₙ(D) applies. ∎
 
@@ -762,23 +759,19 @@ constraint (D).
 1. *Exceptional cones*, only for n ≥ 6: non-real components on which (E) holds and that carry no
    tropical mass (Question EX of `POSITIVE_MASS.md`). None is known.
 2. *Cylindrical components* (D2 with r ≥ 2). If all components are cylindrical they share one R
-   (Theorem SR), and the configuration is bad only if: in case A with r = 2, every puncture of W′
-   is irregular for X or has degenerate tie data (Lemma FT); in case A with r ≥ 3, the fibre
-   condition is r − 1 equations in the one quotient variable and the r − 2 fibre coordinates of
-   X, for which no chart is written; in case B, (B2) fails. Such configurations exist for every
-   n ≥ 5 with all the charts of `ASSEMBLY_E2.md` §1 blind (Example SR₅), and Proposition D2_A
-   finds the points of that example.
+   (Theorem SR), and then 3 ≤ r ≤ n − 3 and π(X) is dense (Theorems QA, QB of
+   `STRUCTURE_QUOTIENT.md`). The fibre condition is r − 1 equations in the one quotient variable and
+   the r − 2 fibre coordinates of X; Question QW there states what is missing.
 
-* **What would finish n ≥ 5 for this class** (X a complete intersection, C generically reduced, W
-  schön): (i) for n ≥ 6, a negative answer to Question EX; (ii) charts for the one-direction
-  cylinder configurations C = π⁻¹(D): case A with r ≥ 3, and the degenerate punctures of case A with
-  r = 2 (v_P ∈ Σ_X, or rank DA(v_P) ≤ 1), where the tie is decided by the linear terms m_λKλ̃ or
-  later Puiseux terms; case B with (B2) failing. If Question EX has a negative answer, no other
-  configuration is left, for every n (Theorem STR of `STRUCTURE_QUOTIENT.md`).
-* **Where rotundity is used.** In Lemma D2(c) (case A or B), in Proposition D2_B, and through
-  freeness of X in Corollaries RPₙ, KD₅ and Theorem SR(d). Lemma FPₙ and Theorem SR use only that
-  W is free. Rotundity of X × W does not exclude the configurations of Theorem Nₙ(D): Example SR₅
-  is rotund.
+For n = 5 the residue is empty.
+
+* **What would finish n ≥ 6 for this class** (X a complete intersection, C generically reduced, W
+  schön): (i) a negative answer to Question EX; (ii) the configurations C = π⁻¹(D) in case A with
+  r ≥ 3 (Question QW). No other configuration is left if Question EX has a negative answer
+  (Theorem STQ of `STRUCTURE_QUOTIENT.md`).
+* **Where rotundity is used.** In Lemma D2(c) (case A or B), and through freeness of X in
+  Corollaries RPₙ, KD₅ and Theorem SR(d). Lemma FPₙ and Theorem SR use only that W is free.
+  Rotundity of X × W does not exclude the configurations C = π⁻¹(D): Example SR₅ is rotund.
 
 ## 8. Numerics [N]
 
@@ -815,7 +808,7 @@ one-dimensional subtorus). All pass.
   (complex conjugation), and for k₃ = 2 the s₁ double, as b(κ) is linear in κ.
 * Part 3: the sheet k = 0, where b(κ) = 0 and Lemma FT does not apply. Zeros still exist, with arg L
   → ±5π/6 and all three ties occurring: there the tie is decided by the linear terms m_λL of the
-  fibre equation, which Proposition D2_A does not use (§7, item 3).
+  fibre equation, which Proposition D2_A does not use (end of §4).
 
 **8.3 `num/e2f_check.py` (Lemma E₂ᶠ).** n = 5, F₁ = y₅(y₁ + iy₃) + y₂², F₂ = y₅(y₂ + iy₄) + y₁², ξ₀
 = e₅, σ = cone(e₁, e₃). C is irreducible and reduced (a graph over y₅ ≠ 0, plus a plane of dimension

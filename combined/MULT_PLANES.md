@@ -1,7 +1,9 @@
 # Non-reduced D2 planes for n = 4: the global lemma, the structure of C = mΠ_ℂ, and case B
 
 **State.** The unpinned ends of a non-reduced D2 plane are in `MULT_UNPINNED.md`; this note has
-the global lemma, case B and the pinned ends.
+the global lemma, case B and the pinned ends. If C = m·Π_ℂ, X × W always has infinitely many
+exponential points (Corollary QM₄ of `STRUCTURE_QUOTIENT.md`); the charts here also give density in
+some cases, and they apply when Π_ℂ is not all of C.
 * §1. Condition (E) at a component of any multiplicity is read off the conormal of the reduced
   component (Lemma EC). Lemmas EF, D2, FP and Corollary FP₁ use nothing else, so they hold at
   non-reduced components. With connectedness of hyperplane sections (Enriques–Severi–Zariski),
@@ -16,9 +18,8 @@ the global lemma, case B and the pinned ends.
   the generic fibres are unions of lines (Lemma LF). Varying directions give points
   (Proposition VD): the countability issue of the remark after D2_B disappears for existence,
   because only finitely many rational directions can carry omitted values. A constant rational
-  direction v reduces to X/ℂv times a surface in n = 3, which is T_u-invariant here, and gives
-  points unless the omitted values of one character catch every quotient point (Proposition CD,
-  Question OV). Theorem NR collects this.
+  direction v reduces to X/ℂv times a surface in n = 3, which is T_u-invariant here (Proposition
+  CD), and gives points by Theorem OVA of `STRUCTURE_QUOTIENT.md`. Theorem NR collects this.
 * §4. Pinned ends (Proposition PN, Corollary PN₁): near a direction of a non-reduced D2 plane,
   the ends on which y′ stays bounded are finitely many sheets with Puiseux expansions in
   |z|^{−1/e}. Lemma D2₀(a), (b), Proposition D2₀⁺ (with sublinear corrections) and the R-orbit
@@ -430,17 +431,10 @@ be a cofinite open subset of X′ ∩ π(X) over which X_{y′} is a curve, so t
   π₁(V), and Mantova–Masser note (end of their §1) that density in V is unclear already for
   n = 2, in their case (c).
 
-> **Question OV (omitted values catch the quotient points) [C].** In case B, with (B2) failing,
-> δ ≡ [e₄] rational, and a ray of 𝒱 on ℝe₄: can every ȳ = (y′, t) ∈ X̄ with y′ ∈ E ∩ U_X and
-> e^{y′} ∈ U_W satisfy e^t ∈ O_{e₃*}(e^{y′})?
-
-* A positive answer would need, by Proposition CD(e), Re t bounded on every branch of X̄ over
-  every sequence of quotient points with e^{y′} converging in U_W, while |t| ≫ |y′| on X̄
-  (Proposition SP(b): the cone of X̄ at infinity is ℂe₃). Each quotient point imposes one
-  further transcendental equation, e^t = ω(e^{y′}) for one of the omitted values ω.
-* In the examples checked it fails (`num/lines_check.py`, §6.2): there Re t → ±∞ along E.
-* A proof would need the location of E from the charts of Theorem PCZ (Kronecker or end
-  points), and the growth of Re t along them. Not done.
+* **It does happen.** Suppose δ ≡ [e₄] is rational, and ℝe₄ contains a ray of 𝒱. The omitted values
+  O_q(e^{y′}) cannot catch every quotient point: |t| ≫ |y′| on X̄ (Proposition SP(b)), so Theorem
+  OVA of `STRUCTURE_QUOTIENT.md` gives infinitely many (y′, t) ∈ X̄ with y′ ∈ E ∩ U_X, e^{y′} ∈ U_W
+  and e^t ∉ O_q(e^{y′}). In the example of §6.2 even Re t → ±∞ along E.
 
 ### 3e. Case B, assembled
 
@@ -455,21 +449,21 @@ be a cofinite open subset of X′ ∩ π(X) over which X_{y′} is a curve, so t
 > * (b) if the generic fibres are lines whose direction varies, X × W has infinitely many
 >   exponential points (Proposition VD);
 > * (c) if they are lines with a constant rational direction v, X × W has infinitely many
->   exponential points unless ℝv contains a ray of the generic fibre Trop(W_{w′}) and Question
->   OV has a positive answer for X × W (Proposition CD).
+>   exponential points (Proposition CD, with Theorem OVA of `STRUCTURE_QUOTIENT.md`).
 >
 > No complete-intersection, schön or reducedness hypothesis is made.
 
 *Proof.* Lemma G4m and Proposition SP give the first part. By Lemma LF, either (B2) holds or the
-generic fibres are lines with δ constant or not. The three cases are Propositions DBM, VD and
-CD. ∎
+generic fibres are lines with δ constant or not. The three cases are Propositions DBM, VD, and CD
+with the remark after it. ∎
 
-* **Not covered.** Existence: Question OV. Density: case (b) without (DV), and case (c), where
+* **Every r.** Theorem QB of `STRUCTURE_QUOTIENT.md` is the existence statement for all n and r.
+* **Not covered.** Density: case (b) without (DV), and case (c), where
   over each quotient point the exponential points lie on finitely many lines y + ℂv, each with a
   single value of e^y (§7).
-* **Case A** (π(X) dense in ℂ²): the unpinned ends are treated in `MULT_UNPINNED.md`
-  (Corollaries UP₄, UP₅); §4 supplies the pinned part, which is also what a non-reduced D2 plane
-  looks like when it is not all of C.
+* **Case A** (π(X) dense in ℂ²): existence is Theorem QA of `STRUCTURE_QUOTIENT.md`. The unpinned
+  ends are treated in `MULT_UNPINNED.md` (Corollaries UP₄, UP₅); §4 supplies the pinned part, which
+  is also what a non-reduced D2 plane looks like when it is not all of C.
 
 ## 4. Pinned ends at a non-reduced D2 plane
 
@@ -773,9 +767,8 @@ formula s ∈ Log(e^t + e^{t³}) + 2πiℤ needs e^{t³} ≠ −e^t, the omitted
 * (CR) X_c = {y₂ = −√2y₁, y₃ = y₁³}: C = 3·Π_ℂ, X_c + ℂe₄ = X_c, fibres the lines {y₃ = y₁³} of the
   exceptional direction e₄, omitted value −w₁ of s₃ on W_{w′}. Over the 307 quotient points with
   |Im y₁| ≤ 400, the distance of y₁³ − y₁ to iπ(2ℤ + 1) is at least 3.16, and |Re(y₁³ − y₁)| ≥ 662
-  once |Im y₁| > 50: Proposition CD(e) applies, and no quotient point is bad (Question OV has a
-  negative answer here). Exponential points y = (y₁, −√2y₁, y₁³, log(e^{y₁} + e^{y₁³}) + 2πik),
-  residuals ≤ 3·10⁻⁴⁰.
+  once |Im y₁| > 50: Proposition CD(e) applies, and no quotient point is bad. Exponential points y =
+  (y₁, −√2y₁, y₁³, log(e^{y₁} + e^{y₁³}) + 2πik), residuals ≤ 3·10⁻⁴⁰.
 * (VD) X_v = {y₂ = −√2y₁, y₃ + y₁y₄ = y₁³}: C = 3·Π_ℂ, line directions (−y₁, 1), exceptional only at
   y₁ ∈ {0, −1}, which are not quotient points. The fibre function h(y₄) = e^{y₄} − e^{y₁} − e^{y₁³ −
   y₁y₄} has 15, 31, 63 (resp. 61, 120, 242 and 82, 164, 330) zeros in |y₄| ≤ 50, 100, 200 over three
@@ -802,25 +795,21 @@ formula s ∈ Log(e^t + e^{t³}) + 2πiℤ needs e^{t³} ≠ −e^t, the omitted
 
 For n = 4, X × W free and rotund, W not invariant under a one-dimensional subtorus, and every
 component of C a rational plane where (E) fails: C = m·Π_ℂ, m = deg X ≥ 2 (Lemma G4m), with no
-complete-intersection, schön or reducedness hypothesis. What is not covered:
-1. **Question OV** (existence, case B): the generic fibres of X → X′ are lines of a constant
-   rational direction v, ℝv contains a ray of the generic fibre tropical curve of W → W′, and the
-   values e^t of the lines over all quotient points are omitted by the character s^q on the fibres
-   of W. Not covered because it is a statement about the location of the exponential points of the
-   curve product X′ × W′ (Proposition CD(e) settles it when Re t is unbounded along a sequence of
-   them with e^{y′} converging in U_W).
-2. **(DV)** (density, case B, varying directions): the quotient points over which X_{y′} has a line
+complete-intersection, schön or reducedness hypothesis. Then X × W has infinitely many exponential
+points (Corollary QM₄ of `STRUCTURE_QUOTIENT.md`). What is not covered:
+1. **(DV)** (density, case B, varying directions): the quotient points over which X_{y′} has a line
    of irrational direction are Zariski dense in X′ × W′. Not covered: they are the complement of a
    countable set in the countable set E.
-3. **Density, case B, constant rational direction**: over each quotient point the exponential
+2. **Density, case B, constant rational direction**: over each quotient point the exponential
    points lie on finitely many lines y + ℂv with fixed e^y; density in X × W is a Zariski-density
    statement for the exponential points of X̄ × W̄ lifted to W, of the kind Mantova–Masser call
    unclear already for n = 2.
-4. **Case A** (π(X) dense in ℂ²): the unpinned ends (Proposition UP of `MULT_UNPINNED.md`), and
-   on the pinned sheets the degenerate cases of Corollary PN₁: no zero direction of the first term
-   of ψ∘y′ in Θ (the sheet is then empty over Θ), fibres over w′₀ made of T_v-cosets in the zero
-   direction, edges whose λ are not collinear when ζ₁ is a complex multiple of a real vector, moving
-   pinned values β₀ with e^{β₀([ζ])} ∉ W′ ∖ F_E at every non-real direction [ζ] ∈ Θ (Proposition
-   PN₂), and the finitely many directions of Σ.
-5. Outside this note: non-reduced components that are not D2 planes (`BRANCHES_M.md`,
+3. **Points near one plane, case A**, when Π_ℂ is not all of C: the unpinned ends of constant
+   direction (`MULT_UNPINNED.md`; the others give points by Corollary QU of
+   `STRUCTURE_QUOTIENT.md`), and on the pinned sheets the degenerate cases of Corollary PN₁: no zero
+   direction of the first term of ψ∘y′ in Θ (the sheet is then empty over Θ), fibres over w′₀ made
+   of T_v-cosets in the zero direction, edges whose λ are not collinear when ζ₁ is a complex
+   multiple of a real vector, moving pinned values β₀ with e^{β₀([ζ])} ∉ W′ ∖ F_E at every non-real
+   direction [ζ] ∈ Θ (Proposition PN₂), and the finitely many directions of Σ.
+4. Outside this note: non-reduced components that are not D2 planes (`BRANCHES_M.md`,
    `MULT_GLOBAL.md`; Theorem N4MR there combines them with this note).

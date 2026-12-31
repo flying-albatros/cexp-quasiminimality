@@ -503,11 +503,13 @@ produces a non-degenerate D directly, for every n and every free W.
 > | Case at ξ₀ | Chart | Conditions |
 > |---|---|---|
 > | s = 0 | Corollary GG [Gal] | (E) |
-> | s = 1, w* attained | Corollary GG [Gal]; without Gallinaro, Remark GG₁ or Proposition LSᵢ | (E); h_F non-constant on a component F of χ^{−1}(w*), and (ν⁺) for LSᵢ |
-> | s = 1, w* omitted (case γ) | Theorem GCR, then Theorem LS₂c at a crossing of W̃ or Theorem LS₂(α) at a coincidence divisor of W̃ | (E), (ν⁺) |
-> | s = 2, w* attained | Corollary GG | (E) |
-> | s = 2, w* omitted | Theorem BC₂ on an snc compactification Ŵ on which χ = (s^{q₁}, s^{q₂}) is a morphism | its transversality conditions, read on Ŵ |
-> | (E) fails | Lemmas EF and CYL (r = 1), Proposition D2_B, Theorem RO₂ at a divisor of W̃ in R (§6) | as in `PRODUCTS_SURFACE.md` §2d |
+> | s = 1, w* attained | Corollary GG [Gal]; without Gallinaro, Remark GG₁ or Proposition LSᵢ | (E);
+> h_F non-constant on a component F of χ^{−1}(w*), and (ν⁺) for LSᵢ | | s = 1, w* omitted (case γ) |
+> Theorem GCR, then Theorem LS₂c at a crossing of W̃ or Theorem LS₂(α) at a coincidence divisor of
+> W̃ | (E), (ν⁺) | | s = 2, w* attained | Corollary GG | (E) | | s = 2, w* omitted | Theorem BC₂ on
+> an snc compactification Ŵ on which χ = (s^{q₁}, s^{q₂}) is a morphism | its transversality
+> conditions, read on Ŵ | | (E) fails | Lemmas EF and CYL (r = 1), Proposition D2_B, Theorem RO₂ at
+> a divisor of W̃ in R (§6) | as in `PRODUCTS_SURFACE.md` §2d |
 >
 > (ν⁺) holds at the generic real points of a real-type component for free X (Lemma NC(c)), and
 > (ν) may replace it, with (u-dom) not needed (Proposition UD; ζ is real in case (γ)). The E_m
@@ -741,10 +743,10 @@ Items 1 and 2 are new; 3 and 4 are the old items, shortened.
    Proposition WL(a) of `NONSCHON_N4.md`. Contacts in the relative interior of 2-cones of Σ̃ are
    Corollary W₅R.
 3. **D2, for every free W**: c̃ constant along the R-orbits, in the degenerate cases of
-   Proposition D2₀⁺ (coset fibres in the zero direction); non-affine c̃ without a root; in case B
-   line fibres of a constant rational direction (Question OV of `MULT_PLANES.md`); density at
-   RO₂ points. Vertical boundary curves
-   and the absence of rays in R are not obstructions (Lemma OD, Proposition TD(d)).
+   Proposition D2₀⁺ (coset fibres in the zero direction); non-affine c̃ without a root; density at
+   RO₂ points. (Theorems QA and QB of `STRUCTURE_QUOTIENT.md` hold for every free W, and settle
+   existence when C = m·Π_ℂ.) Vertical boundary curves and the absence of rays in R are not
+   obstructions (Lemma OD, Proposition TD(d)).
 4. **s = 2, w* omitted**: the transversality conditions of Theorem BC₂, read on Ŵ. For n = 4
    these components are rational planes, treated by Corollaries KD₄ and RP₂, so this is not
    needed for Theorem N4.
