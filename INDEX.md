@@ -19,7 +19,7 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary M2g (almost every linear position) | [P] | 174 | 1. Statement |
 | Corollary M2g_ℝ (real X) | [P, Gal] | 216 | 1. Statement |
 | Lemma G4 (the planes of D2 cannot be all of C) | [P] | 590 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 687 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Theorem M2_V | [P] | 690 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -228,42 +228,42 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma TB (the boundary terms are bivectors through the real point) | [P] | 259 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Proposition HF (the Hermitian form of a bad component) | [P] | 284 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Corollary HF₁ (a decomposable boundary bivector) | [P] | 312 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Lemma HT (the sign of h_M at a real point) | [P] | 348 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 387 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Lemma HF₂ (components that share a ruling) | [P] | 429 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Proposition HQ₂ (contacts from the slices parallel to a real tangent plane) | [P] | 449 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Proposition HQ₄ (the far field when the first normal term is real) | [P] | 589 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Theorem HR (a bad component has no real point) | [P] | 689 | 2. The Hermitian form and the far field of a bad component (approach C) |
-| Lemma FP (a surface has at most two fibration planes) | [P] | 742 | 3. Fibration planes (approach E) |
-| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 776 | 3. Fibration planes (approach E) |
-| Theorem KD (Kronecker sheets from the degree of χ) | [P] | 848 | 4. The degree of the coincidence character (item 1) |
-| Proposition KD₂ (the frozen tangent case) | [P] | 943 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₄ (rigid rational planes are good) | [P] | 1030 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₃ (density on a rational plane with (E)) | [P] | 1052 | 4. The degree of the coincidence character (item 1) |
-| Corollary KD₅ (rigid rational planes for every n) | [P] | 1125 | 4. The degree of the coincidence character (item 1) |
-| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1173 | 5. The test case n = 4, and what is left |
-| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1237 | 5. The test case n = 4, and what is left |
-| Question MP (positivity of the leading count) | [C] | 1258 | 5. The test case n = 4, and what is left |
+| Lemma TB (the boundary terms are bivectors through the real point) | [P] | 260 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Proposition HF (the Hermitian form of a bad component) | [P] | 285 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Corollary HF₁ (a decomposable boundary bivector) | [P] | 313 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Lemma HT (the sign of h_M at a real point) | [P] | 349 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Theorem HQ (a bad component with a generic real point lies in a non-real hyperplane) | [P] | 388 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Lemma HF₂ (components that share a ruling) | [P] | 430 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Proposition HQ₂ (contacts from the slices parallel to a real tangent plane) | [P] | 450 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Proposition HQ₄ (the far field when the first normal term is real) | [P] | 590 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Theorem HR (a bad component has no real point) | [P] | 690 | 2. The Hermitian form and the far field of a bad component (approach C) |
+| Lemma FP (a surface has at most two fibration planes) | [P] | 743 | 3. Fibration planes (approach E) |
+| Corollary FP₁ (the planes forced by the residue, n = 4) | [P] | 777 | 3. Fibration planes (approach E) |
+| Theorem KD (Kronecker sheets from the degree of χ) | [P] | 849 | 4. The degree of the coincidence character (item 1) |
+| Proposition KD₂ (the frozen tangent case) | [P] | 944 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₄ (rigid rational planes are good) | [P] | 1031 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₃ (density on a rational plane with (E)) | [P] | 1053 | 4. The degree of the coincidence character (item 1) |
+| Corollary KD₅ (rigid rational planes for every n) | [P] | 1126 | 4. The degree of the coincidence character (item 1) |
+| Theorem N4 (the test case n = 4, e = 2, for a generically reduced cone) | [P, Gal] | 1174 | 5. The test case n = 4, and what is left |
+| Corollary KD₁ (where the leading count sits, n = 4) | [P] | 1238 | 5. The test case n = 4, and what is left |
+| Question MP (positivity of the leading count) | [P] | 1259 | 5. The test case n = 4, and what is left |
 
 ## `combined/GLOBAL_N5.md`
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma FPₙ (two minimal fibration subspaces span ℝⁿ) | [P] | 90 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
-| Example M05 (five minimal fibration subspaces, n = 5) |  | 156 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
-| Theorem SR (one cylinder direction) | [P] | 188 | 3. Cylindrical components share one direction (Theorem SR) |
-| Example SR₅ (every component cylindrical, n = 5) | [P] | 260 | 3. Cylindrical components share one direction (Theorem SR) |
-| Lemma REG (regular directions) | [P] | 319 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
-| Proposition D2_A (a chart at a puncture of W′, r = 2, case A) | [P] | 369 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
-| Lemma FT (ties at the far end of a puncture) | [P] | 440 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
-| Lemma E₂ᶠ (contacts from isolated fibres) | [P] | 513 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
-| Corollary E₂ᶠ₅ (real points with R = 0, n = 5) | [P] | 570 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
-| Corollary RTₙ (real components off rational hyperplanes) | [P, Gal] | 618 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
-| Corollary RPₙ (rational (n − 2)-planes with (E)) | [P] | 647 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
-| Theorem Nₙ (products with a surface, n ≥ 5, generically reduced cone) | [P, Gal] | 720 | 7. Theorem Nₙ and the precise residue |
+| Lemma FPₙ (two minimal fibration subspaces span ℝⁿ) | [P] | 93 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
+| Example M05 (five minimal fibration subspaces, n = 5) |  | 159 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
+| Theorem SR (one cylinder direction) | [P] | 191 | 3. Cylindrical components share one direction (Theorem SR) |
+| Example SR₅ (every component cylindrical, n = 5) | [P] | 263 | 3. Cylindrical components share one direction (Theorem SR) |
+| Lemma REG (regular directions) | [P] | 322 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
+| Proposition D2_A (a chart at a puncture of W′, r = 2, case A) | [P] | 372 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
+| Lemma FT (ties at the far end of a puncture) | [P] | 443 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
+| Lemma E₂ᶠ (contacts from isolated fibres) | [P] | 516 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
+| Corollary E₂ᶠ₅ (real points with R = 0, n = 5) | [P] | 574 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
+| Corollary RTₙ (real components off rational hyperplanes) | [P, Gal] | 622 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
+| Corollary RPₙ (rational (n − 2)-planes with (E)) | [P] | 651 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
+| Theorem Nₙ (products with a surface, n ≥ 5, generically reduced cone) | [P, Gal] | 724 | 7. Theorem Nₙ and the precise residue |
 
 ## `combined/GOOD_FANS.md`
 
@@ -375,8 +375,8 @@ file and line, section. Find a result here, then read only that part of the note
 | Lemma MV (moving an E_m contact off a finite set) | [P] | 268 | 3. Charts of Y that see only X |
 | Lemma BLX (branches at a point of Σ) | [P] | 311 | 3. Charts of Y that see only X |
 | Proposition TRX (the classification transfers from Y to X) | [P, Gal] | 403 | 5. The classification for every X, and Theorem N4 |
-| Proposition TRS (the transfer for every free W) | [P, Gal] | 486 | 5. The classification for every X, and Theorem N4 |
-| Remark NL (non-lci components) | [P] | 589 | 7. When C_X is not generically a local complete intersection |
+| Proposition TRS (the transfer for every free W) | [P, Gal] | 487 | 5. The classification for every X, and Theorem N4 |
+| Remark NL (non-lci components) | [P] | 590 | 7. When C_X is not generically a local complete intersection |
 
 ## `combined/NONSCHON_N4.md`
 
@@ -391,6 +391,31 @@ file and line, section. Find a result here, then read only that part of the note
 | Proposition WL (the local ray lemmas on an snc model) | [P] | 466 | 5. The local ray lemmas of `PRODUCTS_SURFACE.md` §§2f–2h (Proposition WL) |
 | Theorem HS (Theorems H and HR on an snc model) | [P] | 516 | 6. The global arguments without schönness (Theorem HS) |
 | Proposition RPS (the rational-plane and fibration steps for every free W) | [P] | 592 | 7. Rational planes and fibrations (Proposition RPS) |
+
+## `combined/POSITIVE_MASS.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Lemma RDE (residues decide (E)) | [P] | 48 | 1. Residues decide (E) |
+| Lemma KZM (the mass) | [P] | 113 | 2. The mass |
+| Lemma SMP (strong minimum principle) | [P] | 180 | 3. Without mass, contacts spread |
+| Lemma SG (star growth) | [P] | 209 | 3. Without mass, contacts spread |
+| Lemma TR (traversing a cone) | [P] | 235 | 3. Without mass, contacts spread |
+| Lemma HI (one two-dimensional piece) | [P] | 259 | 4. Components whose real points lie in the lineality space |
+| Proposition NRP (no real points off the lineality space) | [P] | 286 | 4. Components whose real points lie in the lineality space |
+| Corollary SRP (a smooth real point with (E)) | [P] | 336 | 4. Components whose real points lie in the lineality space |
+| Lemma PZ (the product limit) | [P] | 363 | 5. Fibration subspaces and tangent cones |
+| Proposition HB (the image is a hypersurface) | [P] | 385 | 5. Fibration subspaces and tangent cones |
+| Proposition FF (a tangent cone that contains R_ℂ, r = n − 2) | [P] | 403 | 5. Fibration subspaces and tangent cones |
+| Lemma TP (F as a divisor) | [P] | 443 | 5. Fibration subspaces and tangent cones |
+| Lemma LV (Liouville) | [P] | 460 | 5. Fibration subspaces and tangent cones |
+| Proposition PF (dense image, r = 2) | [P] | 484 | 5. Fibration subspaces and tangent cones |
+| Theorem PM (positivity of the mass) | [P] | 531 | 6. The structure theorem |
+| Question EX (exceptional cones for n ≥ 6) | [C] | 563 | 6. The structure theorem |
+| Lemma MC (mass on a non-real component gives a good contact) | [P] | 584 | 7.1 From mass to exponential points |
+| Theorem LSₙ (the log-scale chart at a wall in a rational hyperplane) | [P] | 609 | 7.1 From mass to exponential points |
+| Theorem NMP (non-real components with mass) | [P] | 656 | 7.1 From mass to exponential points |
+| Corollary MP₄₅ (the leading count for n = 4, 5) | [P] | 683 | 7.2 The leading count of C |
 
 ## `combined/PRODUCTS_CURVE.md`
 

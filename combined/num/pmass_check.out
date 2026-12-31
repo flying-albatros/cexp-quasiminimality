@@ -1,0 +1,30 @@
+Part 1: boundary complexes
+  SR5: |Q V| = 0 (balancing with self-intersections), signs of Q: + 1, - 2, 0 5
+  tensor, n = 6: |Q V| = 0 (balancing with self-intersections), signs of Q: + 1, - 2, 0 6
+  generic plane, n = 5: |Q V| = 0 (balancing with self-intersections), signs of Q: + 1, - 0, 0 5
+  SR5: max |det(L V_sigma)| over the 9 components and 13 cones = 0.0e+00 -> leading count 0 at every component
+  Lemma RDE(a): rank L dlog = 2 iff some det(L V_sigma) != 0: 200/200 random L agree
+Part 2: linear T = ker L (n = 5): fraction of theta with a contact, over 2000 theta
+  SR5 surface    R = 0                     : smallest fraction 0.997, zero for 0/12 L
+  SR5 surface    R = line                  : smallest fraction 1.000, zero for 0/12 L
+  SR5 surface    ray in T, R = 0           : smallest fraction 0.983, zero for 0/12 L
+  SR5 surface    cylindrical along e4, e5  : smallest fraction 0.000, zero for 12/12 L
+  generic plane  R = 0                     : smallest fraction 1.000, zero for 0/12 L
+  generic plane  R = line                  : smallest fraction 1.000, zero for 0/12 L
+  generic plane  ray in T, R = 0           : smallest fraction 1.000, zero for 0/12 L
+  generic plane  cylindrical along e4, e5  : smallest fraction 1.000, zero for 0/12 L
+Part 3: (TC) at a smooth real point with (E), n = 5, generic plane
+  K = 1e+02: contacts near i K xi = contacts of the tangent space for 37/40 theta (mean number 4.10)
+  K = 3e+02: contacts near i K xi = contacts of the tangent space for 40/40 theta (mean number 3.38)
+  K = 1e+03: contacts near i K xi = contacts of the tangent space for 39/40 theta (mean number 3.85)
+Part 4: the rank-one cone B(z)y21 = A(z)y11, B(z)y22 = A(z)y12 (n = 6, R = <e5, e6>)
+  (E) at a random point: max |det(L V_sigma)| = 1.83
+  |a| ~ 0.3   : mean number of contacts with |y| < 4 per theta in [-1,1]^6: 4.500
+  |a| ~ 0.1   : mean number of contacts with |y| < 4 per theta in [-1,1]^6: 4.000
+  |a| ~ 0.03  : mean number of contacts with |y| < 4 per theta in [-1,1]^6: 3.733
+  |a| ~ 0.01  : mean number of contacts with |y| < 4 per theta in [-1,1]^6: 3.650
+  |a| ~ 0.003 : mean number of contacts with |y| < 4 per theta in [-1,1]^6: 3.700
+Part 5: non-real cones finite over y' (n = 5, R = <e4, e5>, SR5 surface)
+  y4^2 = y1^2 + i y2 y3, y5 = i y1: mean number of contacts 3.75, positive for 1.00 of theta
+  y4^2 = y1 y2, y5^2 = -y3^2 + (1+i) y1 y2: mean number of contacts 6.63, positive for 1.00 of theta
+  y4 = y1, y5^2 = y1^2 + y2^2 + y3^2 (real): mean number of contacts 1.40, positive for 0.80 of theta

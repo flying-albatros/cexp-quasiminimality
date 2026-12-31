@@ -33,8 +33,9 @@ outside expert. §1 assesses the approaches A–E; none of them finishes n = 4 o
   (Corollary KD₄). Corollary KD₃ gives Zariski density there, with a map built on the end of X
   and Ax's theorem. The same proofs work for every n (Corollary KD₅).
 * §5: Theorem N4 and what it rests on; the leading count (Corollary KD₁) and Question MP, its
-  positivity (the analogue of Gallinaro's Lemma 7.9, false without reducedness), which Theorem
-  N4 does not need; the next steps, outside the hypotheses of Theorem N4.
+  positivity (the analogue of Gallinaro's Lemma 7.9, true for n = 4 by `POSITIVE_MASS.md`,
+  false without reducedness and for n = 5), which Theorem N4 does not need; the next steps, outside
+  the hypotheses of Theorem N4.
 * §6, numerics: `num/hf_check.py` checks Lemmas TB and HT and Corollary HF₁,
   `num/kd_check.py` Theorem KD and Proposition KD₂ (also under a double cancellation),
   `num/hq2_check.py` the far-field equations of Proposition HQ₂, and `num/hq4_check.py` the
@@ -129,10 +130,10 @@ Trop(W), and each component contributes in its own way.
 
 So rotundity alone does not make the leading count positive: Example CI satisfies every
 hypothesis of Theorem N4 except generic reducedness. For linear X the positivity is
-Gallinaro's Lemma 7.9. For X with a generically reduced cone it is open (Question MP, §5). A
-counting argument would need, besides that positivity, a lower bound for a count whose leading
-term can fail to be realised. No such theorem exists for exponential sums restricted to an
-algebraic variety. Theorem KD is such a lower bound on one kind of component.
+Gallinaro's Lemma 7.9. For X with a generically reduced cone it holds for n = 4, not for n = 5
+(Question MP, §5). A counting argument would need, besides that positivity, a lower bound for a
+count whose leading term can fail to be realised. No such theorem exists for exponential sums
+restricted to an algebraic variety. Theorem KD is such a lower bound on one kind of component.
 
 ### 1.2 B. Generalising Gallinaro
 
@@ -1252,12 +1253,20 @@ give points. The bad ones carry nothing.
   `NONCI_N4.md` if X is not a complete intersection or W is not schön) it gives exponential
   points. ∎
 
-Theorem N4 does not need the following positivity. It would find the points through the
-leading count, which is the form a global argument for n ≥ 5 could take.
+Theorem N4 does not need the following positivity, which finds the points through the leading
+count.
 
-> **Question MP (positivity of the leading count) [C].** Let n = 4, let X × W be free and
+> **Question MP (positivity of the leading count) [P].** Let n = 4, let X × W be free and
 > rotund with W not invariant under a one-dimensional subtorus, and let C be generically
-> reduced. Does some component of C carry leading count?
+> reduced. Does some component of C carry leading count? *Yes*: Corollary MP₄₅ of
+> `POSITIVE_MASS.md`. The analogue for n = 5 is false: in Example SR₅ of `GLOBAL_N5.md`, C is
+> reduced and consists of nine rational 3-planes without (E), so the leading count is 0 at every
+> component.
+
+* **What the mass sees.** For n ≤ 5 the leading count of a component vanishes exactly when (E)
+  fails on it, that is, when it is cylindrical along a fibration subspace of W (Theorem PM of
+  `POSITIVE_MASS.md`). For n = 5 all components have leading count 0 iff C = π⁻¹(D) for one
+  fibration plane R (Corollary MP₄₅).
 
 * For linear X the corresponding positivity, of the mixed pseudo-volume, is Gallinaro's
   Lemma 7.9 (§1.2).
@@ -1267,12 +1276,7 @@ leading count, which is the form a global argument for n ≥ 5 could take.
   two lattice indices at the scales R and R^θ (Proposition UPC of `MULT_UNPINNED.md`).
 * Lemma G4 answers it when every component is a rational plane: the planes of items 2 and 5
   cannot make up a generically reduced C, so some plane has (E). Without reducedness they make
-  up C only as C = m·Π_ℂ, m ≥ 2 (Lemma G4m of `MULT_PLANES.md`). It is open when some component
-  is not a plane. Such
-  a component gives points (Theorem HR, and the classification of `MISSING.md` §2.4), but not
-  necessarily through a contact that carries leading count.
-* A positive answer is sufficient, not necessary. A component can be good without carrying
-  leading count: through ray contacts (Lemma W₈), whose contact set has measure 0.
+  up C only as C = m·Π_ℂ, m ≥ 2 (Lemma G4m of `MULT_PLANES.md`).
 
 **The residue after this note.** Items 1 and 3 of `MISSING.md` §2.4 are empty (Corollary KD₄,
 Theorem HR). Items 2 and 5 occur, and can carry no points (Lemma D2₀), but they cannot make up C

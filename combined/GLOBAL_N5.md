@@ -27,7 +27,9 @@ checked by an outside expert.
 * §6. Corollary RTₙ (real components off rational hyperplanes are good or cylindrical) [P, Gal]
   and Corollary RPₙ (every rational (n − 2)-plane with (E) is good, for free X), for every n ≥ 4.
 * §7. Theorem Nₙ [P, Gal]: the residue for n ≥ 5, component by component, with the global
-  constraint of Theorem SR; Corollary Nₙ^ℝ: if every component is real and lies in no rational
+  constraint of Theorem SR. Non-real components are cylindrical for n = 5 (Theorem NMP of
+  `POSITIVE_MASS.md`), and for n ≥ 6 cylindrical or exceptional in the sense of Question EX
+  there. Corollary Nₙ^ℝ: if every component is real and lies in no rational
   hyperplane or is a rational plane, only the one-direction cylinder configurations are left,
   and among them case A with r = 2 is settled by Proposition D2_A at a good puncture.
 * §8. Numerics: `num/fpn_check.py`, `num/d2a_check.py`, `num/e2f_check.py`.
@@ -77,9 +79,10 @@ results that use n = 4 in their proofs. Checking each proof gives the following.
   argument. So for n ≥ 5 one has to use the whole (n − 3)-dimensional family of rulings near ξ.
   That is Lemma E₂ᶠ (§5): at a real point with R = 0 the map ζ ↦ Re ζ is a submersion of C′ near
   2πiξ, and contacts exist in every maximal cone.
-* **What remains of item 1 (N) for n ≥ 5.** Theorem W (Corollary W′) gives contacts at every
-  component without real points; whether one of them is isolated is open. Nothing here changes
-  that.
+* **What replaces them.** The tropical mass of a component (`POSITIVE_MASS.md`). It is continuous,
+  so it can be computed on tangent cones, and where it vanishes contacts spread over the whole
+  fan. For n ≤ 5 it vanishes only on cylindrical components (Theorem PM there), and a non-real
+  component that carries mass gives exponential points (Theorem NMP there).
 
 ## 2. Fibration subspaces of a free surface (Lemma FPₙ)
 
@@ -564,8 +567,9 @@ an isolated root. The following lemma uses only that.
   P(C′) has dimension < n − 2, every fibre of P|_{C′} has positive dimension, and (Iso_σ) fails at
   every point. So on open sets of real points (Iso_σ) is equivalent to the invertibility of
   Theorem E₂, and Lemma EI decides it. The lemma matters at real points that are not generic: the
-  real points of components whose real locus is not Zariski dense (item 1 (N) and item 3 of
-  `ASSEMBLY_E2.md` §3), where every L(ξ₀)V_σ can be singular while the fibres are finite.
+  real points of components whose real locus is not Zariski dense, where every L(ξ₀)V_σ can be
+  singular while the fibres are finite. For free X and schön W, Corollary SRP and Theorem NMP of
+  `POSITIVE_MASS.md` contain it: there it is enough that (E) holds at ξ₀.
 
 > **Corollary E₂ᶠ₅ (real points with R = 0, n = 5) [P].** Let n = 5, W schön with a fixed
 > unimodular tropical fan, X a complete intersection, and ξ₀ a real point of C at which C is
@@ -728,16 +732,9 @@ Kinds of components, for n ≥ 5 (C′ a component of C, C generically reduced a
 >     data are constant on a non-empty open subset of Ω(C′) (h_F constant at an attained value,
 >     or h_D constant on the coincidence curve of Theorem GC at an omitted one). Then
 >     C′ + V = C′ for a rational V ≠ 0 with dim V ≤ n − 3 (Lemma HD(d)).
-> * **(C)** Every non-real component C′ has: every contact degenerate (item 1 (N) of
->   `ASSEMBLY_E2.md` §3), and at every real point ξ of C′ at which C is smooth one of
->   * R(ξ) = 0 and (Iso_σ) fails for every maximal cone σ of a unimodular tropical fan; for n = 5
->     this needs ±ξ to span a ray whose deletion disconnects the ray graph Γ (Corollary E₂ᶠ₅);
->   * R(ξ) = ℝr and (Iso_σ) fails at every maximal cone σ on which r changes sign (vacuous if
->     there is none);
->   * dim R(ξ) = 2, and the real-type rows (items 2–4 of `ASSEMBLY_E2.md` §3) fail at ξ;
->
->   and at the real points where C is singular the iterated tangent cones are degenerate (item 5
->   (T)).
+> * **(C)** Every non-real component C′ is cylindrical, or it is an exceptional cone in the sense
+>   of Question EX of `POSITIVE_MASS.md`: (E) holds on C′, but μ_F(C′) = 0. Exceptional cones do not
+>   exist for n = 5. For n ≥ 6, (E) fails at every smooth real point of an exceptional C′.
 > * **(D)** Two cylindrical components with different R meet in dimension ≤ n − 4. If every
 >   component is cylindrical, then one R serves all of them, 2 ≤ r ≤ n − 3, C = π⁻¹(D) with D a
 >   complete intersection cone in ℂ^{n−r}, and (E) fails on C. Moreover:
@@ -762,8 +759,9 @@ Kinds of components, for n ≥ 5 (C′ a component of C, C generically reduced a
      unless the data are constant on an open set, and then Lemma HD(d), and the same argument for
      h_F in step 3 of Corollary RT, give C′ + V = C′ with V = (R_F)^⊥ ⊗ ℂ or (R_D)^⊥ ⊗ ℂ, rational
      and non-zero. dim V = n − 2 would make C′ = V a rational plane, where s = 2.
-3. **(C)** is the residue of `ASSEMBLY_E2.md` §3 at a non-real component, narrowed at smooth
-   real points by Lemma E₂ᶠ (cases (i), (ii)), with Corollary E₂ᶠ₅ for n = 5.
+3. **(C).** If (E) fails on C′, it is cylindrical by Lemma RDE(b) of `POSITIVE_MASS.md`. Otherwise
+   Theorem NMP there gives points if μ_F(C′) ≠ 0, which holds for n = 5 (Theorem PM(b)) and, for
+   every n, if (E) holds at a smooth real point (Corollary SRP).
 4. **(D)** is Theorem SR, with (A) for r ≥ 2; in case A with r = 2, Lemma REG (π(C) = D has
    codimension 2), Proposition D2_A and Lemma FT; in case B, Proposition D2_B; and Theorem RO₂. ∎
 
@@ -780,10 +778,8 @@ cylindrical, and Theorem Nₙ(D) applies. ∎
 generically reduced cone, W schön, X × W free and rotund, a product without infinitely many
 exponential points must have every component of C in the following list, with the global
 constraint (D).
-1. *Non-real components* with every contact degenerate and every smooth real point bad in the
-   sense of Theorem Nₙ(C). The n = 4 tools (Theorems H, HR) have no analogue (§1); Lemma E₂ᶠ
-   narrows the real points. Whether a non-real component always has a non-degenerate contact is
-   open for n ≥ 5.
+1. *Exceptional cones*, only for n ≥ 6: non-real components on which (E) holds and that carry no
+   tropical mass (Question EX of `POSITIVE_MASS.md`). None is known.
 2. *Real components in one rational hyperplane* with constant s = 1 data: cylinders C′ + V = C′
    along a rational V, 1 ≤ dim V ≤ n − 3, not necessarily a fibration subspace of W.
 3. *Cylindrical components* (D2 with r ≥ 2). If all components are cylindrical they share one R
@@ -795,12 +791,11 @@ constraint (D).
    finds the points of that example.
 
 * **What would finish n ≥ 5 for this class** (X a complete intersection, C generically reduced, W
-  schön): (i) a non-degenerate contact or a good real point at non-real components (item 1);
-  (ii) the s = 1 cylinders of item 2; (iii) the D2_A chart for r ≥ 3 and for the degenerate
-  punctures (v_P ∈ Σ_X, or rank DA(v_P) ≤ 1), where the tie is decided by the linear terms
-  m_λKλ̃ or later Puiseux terms; (iv) mixed configurations, where cylindrical components with
-  different R, or with components of items 1–2, make up C. Theorem SR excludes only the
-  configurations in which all components are cylindrical with different R.
+  schön): (i) for n ≥ 6, a negative answer to Question EX; (ii) the s = 1 cylinders of item 2; (iii)
+  the D2_A chart for r ≥ 3 and for the degenerate punctures (v_P ∈ Σ_X, or rank DA(v_P) ≤ 1), where
+  the tie is decided by the linear terms m_λKλ̃ or later Puiseux terms; (iv) mixed configurations,
+  where cylindrical components with different R, or with components of items 1–2, make up C. Theorem
+  SR excludes only the configurations in which all components are cylindrical with different R.
 * **Where rotundity is used.** In Lemma D2(c) (case A or B), in Proposition D2_B, and through
   freeness of X in Corollaries RPₙ, KD₅ and Theorem SR(d). Lemma FPₙ and Theorem SR use only that
   W is free. Rotundity of X × W does not exclude the configurations of Theorem Nₙ(D): Example SR₅

@@ -266,8 +266,9 @@ O(1/K).
   `combined/NONSCHON_N4.md` and `combined/SNC_REAL.md`). Left for n = 4: C not generically
   reduced, where Theorem N4MR of `combined/MULT_GLOBAL.md` leaves an explicit residue
   (`MISSING.md` §2.4). For n ≥ 5 the n = 4 global tools do not transfer; `combined/GLOBAL_N5.md`
-  (Lemma FPₙ, Theorem SR, Proposition D2_A, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ, Theorem Nₙ) reduces
-  the step to non-real components, s = 1 cylinders and cylinder configurations.
+  (Lemma FPₙ, Theorem SR, Proposition D2_A, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ, Theorem Nₙ) and
+  `combined/POSITIVE_MASS.md` (Theorems PM, NMP) reduce the step to s = 1 cylinders and cylinder
+  configurations, and for n ≥ 6 also to exceptional cones (Question EX).
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.

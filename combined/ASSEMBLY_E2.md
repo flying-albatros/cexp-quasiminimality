@@ -650,14 +650,17 @@ of C is in one of these residues, with an explicit list.
 
 For n ≥ 5, X a complete intersection with generically reduced cone and W schön, Theorem Nₙ of
 `GLOBAL_N5.md` [P, Gal] narrows §3: a product without infinitely many exponential points has
-every component non-real with degenerate contacts and bad real points (items 1, 2 and 5 at
-those points, with Lemma E₂ᶠ), real in one rational hyperplane with constant s = 1 data (a
-cylinder along a rational V of dimension ≤ n − 3, items 3 and 4), or cylindrical (item 7 with
-r ≥ 2). Real components in no rational hyperplane are good or cylindrical (Corollary RTₙ), and
-rational (n − 2)-planes with (E) are good for free X (Corollary RPₙ). The global steps of §3a
-(Theorems H and HR, Lemma G4) are specific to n = 4; Theorem SR replaces Lemma G4 only for
-configurations in which every component is cylindrical, and then leaves the one-direction
-cylinders of item 7 (`GLOBAL_N5.md` §7).
+every component exceptional in the sense of Question EX of `POSITIVE_MASS.md` (non-real, with
+(E), of tropical mass 0; only for n ≥ 6, and none is known), real in one rational hyperplane with
+constant s = 1 data (a cylinder along a rational V of dimension ≤ n − 3, items 3 and 4), or
+cylindrical (item 7 with r ≥ 2). Real components in no rational hyperplane are good or cylindrical
+(Corollary RTₙ), and rational (n − 2)-planes with (E) are good for free X (Corollary RPₙ). The
+global steps of §3a (Theorems H and HR, Lemma G4) are specific to n = 4; Theorem SR replaces Lemma
+G4 only for configurations in which every component is cylindrical, and then leaves the
+one-direction cylinders of item 7 (`GLOBAL_N5.md` §7). The tropical mass (`POSITIVE_MASS.md`) does
+the work of Theorems H and HR for non-real components, and works for every n up to Question EX: a
+component with (E) and mass gives points (Theorem NMP), and for n ≤ 5 a component without mass is
+cylindrical (Theorem PM).
 
 ## 4. Non-products with surface fibres (Theorem M2_V)
 

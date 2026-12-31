@@ -55,7 +55,7 @@ generically reduced cone [P, Gal] (§2.4).
    explicit list of closed conditions, one kind per kind of component, none known to occur at
    every component of one product. For n ≥ 5, for X a complete intersection with C generically
    reduced and W schön, Theorem Nₙ of `combined/GLOBAL_N5.md` [P, Gal] narrows it to three kinds
-   of components (§2.3): non-real components with degenerate contacts and bad real points, real
+   of components (§2.3): exceptional non-real cones (only for n ≥ 6, none known), real
    components in one rational hyperplane that are cylinders with constant s = 1 data, and
    cylindrical (D2) components. The n = 4 global steps (Theorems H, HR, Lemma G4) do not
    generalise, and the analogue of Lemma G4 is false for every n ≥ 5 (Example SR₅ there).
@@ -64,9 +64,10 @@ generically reduced cone [P, Gal] (§2.4).
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
        components of items 2 and 5 of §2.4 carry none of it, and the rational planes with (E)
        carry deg χ points per lattice point.
-     * Its positivity, the analogue of Gallinaro's Lemma 7.9, is open for generically reduced C
-       (Question MP, `combined/GLOBAL_N4.md` §5), and no longer needed for n = 4. It fails
-       without reducedness, while points still exist: Example CI of `combined/MULT_PLANES.md` is
+     * Its positivity, the analogue of Gallinaro's Lemma 7.9, holds for n = 4 and generically
+       reduced C (Corollary MP₄₅ of `combined/POSITIVE_MASS.md`). For n = 5 it fails exactly for
+       the one-direction cylinder configurations, such as Example SR₅. It also fails without
+       reducedness, while points still exist: Example CI of `combined/MULT_PLANES.md` is
        a free complete intersection with W schön, C = 3·Π_ℂ, (E) failing, leading count 0, and
        ≍ R^{5/3} exponential points in B_R; at a D2 plane with unpinned ends the count is
        ≫ R^{1+θ} (Proposition UPC of `combined/MULT_UNPINNED.md`).
@@ -132,12 +133,12 @@ Route B (§4) survives only in a weakened form.
 * **Products for n ≥ 5** (X a complete intersection, C generically reduced, W schön; Theorem Nₙ
   of `combined/GLOBAL_N5.md` [P, Gal]). The product is missed only if every component C′ of C is
   of one of these kinds.
-  1. *Non-real* (C′_ℝ not Zariski dense), with every contact degenerate and every smooth real
-     point bad. At a smooth real point with R = 0, or R = ℝr at a cone where r changes sign,
-     badness needs (Iso_σ) to fail: ξ is not isolated in C ∩ (ξ + span_ℂσ) (Lemma E₂ᶠ). For
-     n = 5 and R = 0 this happens only on a ray of Trop(W) whose deletion disconnects the ray
-     graph (Corollary E₂ᶠ₅). Whether a non-real component always has a non-degenerate contact
-     is open.
+  1. *Exceptional* (only for n ≥ 6): non-real (C′_ℝ not Zariski dense), with (E), but carrying no
+     mass of the tropical current of Trop(W). Whether such cones exist is Question EX of
+     `combined/POSITIVE_MASS.md`; none is known. The first case is n = 6, with a tangent cone at a
+     real point cylindrical along a fibration subspace R of dimension 3 and C′ → ℂ⁶/R_ℂ
+     dominant. All other non-real components give points or are cylindrical (Theorems PM and
+     NMP there), so for n = 5 this kind is empty.
   2. *Real, in exactly one rational hyperplane, not a plane*, with (E) and constant s = 1 data
      on an open set of real points; then C′ + V = C′ for a rational V with 1 ≤ dim V ≤ n − 3
      (Lemma HD(d)), not necessarily a fibration subspace of W.
@@ -348,7 +349,8 @@ Every [P] result. In order of how much rests on it:
    Corollary PN₁, Proposition PN₂ and Theorem NR of `combined/MULT_PLANES.md`; Proposition UP
    and Corollary UP₄ of `combined/MULT_UNPINNED.md`. For n ≥ 5, Lemma FPₙ, Theorem SR,
    Proposition D2_A with Lemmas REG and FT, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ and Theorem Nₙ
-   (`combined/GLOBAL_N5.md`).
+   (`combined/GLOBAL_N5.md`), and all of `combined/POSITIVE_MASS.md`, above all Lemmas SMP and HI,
+   Propositions NRP, FF and PF, and Theorem LSₙ.
 5. On route B: Theorem NW of `proof_side/WACP_FAILS.md`, which refutes the hypothesis of a published
    criterion (first Lemma ST, one stage of the escaping path, then the choice of integers in §5);
    Propositions RW and JT; and `proof_side/LEMMA_G.md` §4 (a specialist's check).

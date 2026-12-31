@@ -459,7 +459,8 @@ G4.
 * For X a complete intersection with C generically reduced, the scheme Z(Φ₁, Φ₂) is reduced, so
   C_X = Z(F₁, F₂), and Proposition TRX is empty.
 * **Corollary KD₁** of `GLOBAL_N4.md` holds for every irreducible X with C_X generically reduced,
-  with the same proof and Proposition TRX for "by the classification". Question MP is unchanged.
+  with the same proof and Proposition TRX for "by the classification". For Question MP see
+  Corollary MP₄₅ of `POSITIVE_MASS.md`.
 * **Density** is not claimed, as in Theorem N4. Transferring the density theorems (Theorem Z_m and
   the others) would need, in addition, that their polynomial arguments along a chart see only the
   component X × W of Y × W. That is not checked here.
