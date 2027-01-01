@@ -719,9 +719,11 @@ conserved for K large. So there is an exponential point with |y′| ≍ K. ∎
 
 * **Both cases.** By Theorem FBM of `FIXED_BASE.md` §3 a component of the cones at infinity of the
   fibres X_{y′} can also be supposed to lie in a fixed hypersurface cone of R_ℂ, or the real
-  symmetry (RS) holds.
+  symmetry (RS) holds. Theorems FBH and TLQ of `REAL_ZEROS.md` settle most components of
+  multiplicity one. Its §4 lists the three kinds that are left.
 * **On (i).** All other G are settled by Theorem PHX, with points for which 2πiκ′ is fixed and only
-  the lattice part of z tends to infinity. Left are the directions near real zeros of g₀.
+  the lattice part of z tends to infinity. Left are the directions near real zeros of g₀; simple
+  real factors of g₀ are settled, up to rational exceptions, by Corollary RZP of `REAL_ZEROS.md`.
 * **On (ii).** For r = 2, §4 replaces the charts by an argument with one function on log W′. For r ≥
   3 there are two equations at the two scales K and K^{e₁}. All other real components of X_{e₁} with
   mass give points, outside (i) (Theorems RWD, RWH of `WEIGHTED_WALLS.md`). In (ii) the value of a

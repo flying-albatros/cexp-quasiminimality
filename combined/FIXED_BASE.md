@@ -129,13 +129,10 @@ direction θ.
   0} and c = P|_{X′}: |P(y′)|/|y′| → ∞ over the generic point of every component of the cone of {u₁
   = 0}, and no relation a·y′ + mP = const, (a, m) ∈ ℤ^{k+1} ∖ 0, on {u₁ = 0}. So each factor of u is
   a·y′ − c with a rational, or one of these two hypotheses fails for it.
-* **On g₀.** What is not used yet are the real zeros θ of g₀, where the lower order terms of G and
-  log s̃ enter at the same order. For κ′ fixed and u(y₁′) ≠ 0 the equation near such a θ, at which
-  g₀ is smooth, is
-     (2) K g₀(2πiθ_K) + G_{δ−1}(y′, 2πiθ)/u(y′) + dg₀(2πiθ)·log s̃ = o(1)
-  on the analytic curve {s₁ = e^{P(y′)}} over B̃. Needed is a statement on the values of this
-  function on the curve. The functions with y′ → ∞ are not controlled by g₀ alone when G_{δ−1} has
-  high degree in y′.
+* **On g₀.** At real zeros of g₀ the lower order terms of G and log s̃ enter at the same order.
+  Corollary RZP of `REAL_ZEROS.md` settles the case that g₀ has a simple irreducible real factor
+  with a real zero set of full dimension, with exceptions for rational linear factors. Left are g₀
+  without such a factor: no real zeros of dimension r − 2, or only multiple factors.
 
 ## 3. Every X in case A: contacts over a fixed base point
 
@@ -238,8 +235,9 @@ in §1. Take θ_K → θ with Kθ_K ∈ ℤ^r, and t = e^{Kρ}, ρ near ρ₀. T
   Re ρ₀ ≠ 0.
 * **What is left.** If π(X) is dense, some component Z of Z_∞ dominates N_ℂ. If it does not dominate
   R_ℂ, its image is a hypersurface cone {g = 0} ⊂ R_ℂ or has codimension 2. So the cones at infinity
-  of the fibres X_{y′} have a component in a fixed hypersurface cone of R_ℂ. Under (PH) this is the
-  case g = q·z.
+  of the fibres X_{y′} have a component in a fixed hypersurface cone of R_ℂ. Under (PH) the image
+  has codimension 2. Theorems FBH and TLQ of `REAL_ZEROS.md` treat both cases when Z has
+  multiplicity one.
 
 ## 4. Numerics [N]
 

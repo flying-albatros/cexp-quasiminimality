@@ -271,8 +271,9 @@ O(1/K).
   STR) and `combined/PRODUCT_MASS.md` (Theorem NEX) reduce the step to one-direction cylinder
   configurations C = π⁻¹(D). The quotient theorems QA and QB of `combined/STRUCTURE_QUOTIENT.md`
   give points for these configurations, except when π(X) is dense and dim R ≥ 3, where Theorems WW,
-  RWD and RWH of `combined/WEIGHTED_WALLS.md` and Theorem PHX of `combined/FIXED_BASE.md` leave two
-  special cases (Question QW). So this class is done for n = 5 (Corollary STQ₅).
+  RWD and RWH of `combined/WEIGHTED_WALLS.md`, Theorem PHX of `combined/FIXED_BASE.md` and Theorems
+  FBH and TLQ of `combined/REAL_ZEROS.md` leave two special cases (Question QW). So this class is
+  done for n = 5 (Corollary STQ₅).
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.

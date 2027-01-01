@@ -217,8 +217,8 @@ file and line, section. Find a result here, then read only that part of the note
 |---|---|---|---|
 | Lemma FBR (Rouché over a fixed base point) | [P] | 40 | 1. The theorem |
 | Theorem PHX (exact character equation) | [P] | 53 | 1. The theorem |
-| Lemma FBI (isolated contacts) | [P] | 153 | 3. Every X in case A: contacts over a fixed base point |
-| Theorem FBM (moving cones) | [P] | 165 | 3. Every X in case A: contacts over a fixed base point |
+| Lemma FBI (isolated contacts) | [P] | 150 | 3. Every X in case A: contacts over a fixed base point |
+| Theorem FBM (moving cones) | [P] | 162 | 3. Every X in case A: contacts over a fixed base point |
 
 ## `combined/GENERAL_V.md`
 
@@ -560,6 +560,16 @@ file and line, section. Find a result here, then read only that part of the note
 |---|---|---|---|
 | Theorem E (End–Rouché) |  | 33 | 1. Statement |
 | Corollary D′ (Proposition D, rigorous and strengthened) |  | 44 | 1. Statement |
+
+## `combined/REAL_ZEROS.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Theorem FBH (fixed hypersurface cone) | [P] | 27 | 1. Components over a hypersurface cone |
+| Lemma TRP (trace of the positive part) | [P] | 96 | 2. One real equation on a family of curves |
+| Lemma TRI (the same without rational covectors) | [P] | 142 | 2. One real equation on a family of curves |
+| Theorem TLQ (translation limits) | [P] | 184 | 3. Components N_ℂ × Y |
+| Corollary RZP (case (PH)) | [P] | 230 | 4. Consequences for Question QW |
 
 ## `combined/RI_DIM2.md`
 
