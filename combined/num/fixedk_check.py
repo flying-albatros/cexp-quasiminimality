@@ -36,3 +36,25 @@ run("A, kappa' = (0,2), theta = (3,-2)", GA, mpc(-2) / 3, (0, 2), (3, -2))
 tb = (-1 + sqrt(1 + 4 * exp(mpf(1)))) / 2
 run("B, kappa' = (0,0), theta = (1,1)", GB, log(mpc(tb)), (0, 0), (1, 1))
 run("B, kappa' = (3,-3), theta = (1,2)", GB, log(mpc(tb)), (3, -3), (1, 2))
+
+# Theorem FBM: no exact equation. X = {z1 = y1*z2 + y2^2 + 1, z3 = y2*z2 + y1^3},
+# Z_inf = {z1 = y1*z2, z3 = y2*z2}, end Q: v -> 0, v_Q = (1,0,0). Leading order:
+# y2 = th3/th2, rho = 2 pi i (th2*y1 - th1), Re rho = -4 pi^2 th2*kappa'_1 + O(1) part of Arg t.
+print("C, ends of the fibre curve: unknowns log t and log v")
+for k, th in (((1, 0), (0, 1, 1)), ((-1, 1), (1, -2, 1)), ((2, -1), (-1, 3, 2))):
+    y20 = mpf(th[2]) / th[1]                  # = log(1+t) + 2 pi i k[1]
+    w0 = log(exp(mpc(y20)) - 1)
+    # log(1+t) on the branch with value y20 - 2 pi i k[1]
+    rho0 = 2 * pi * I * (th[1] * (w0 + 2 * pi * I * k[0]) - th[0])
+    print(f"  kappa' = {k}, theta = {th}: predicted rho = {nstr(rho0, 8)}")
+    for K in (10, 100, 1000, 10 ** 4):
+        def g(w, om):
+            t, v = exp(w), exp(om)
+            y1 = w + 2 * pi * I * k[0]
+            y2 = y20 + log((1 + t) / exp(mpc(y20)))
+            z1, z2 = om + 2 * pi * I * K * th[0], log(1 + v) + 2 * pi * I * K * th[1]
+            z3 = log(v - 2 + t) + 2 * pi * I * K * th[2]
+            return (z1 - y1 * z2 - y2 ** 2 - 1) / K, (z3 - y2 * z2 - y1 ** 3) / K
+        s = findroot(g, (w0, K * rho0), tol=1e-60, maxsteps=60)
+        print(f"    K = {K:6d}: |t - t0| = {nstr(abs(exp(s[0]) - exp(w0)), 5):>12s}, log v/K = "
+              f"{nstr(s[1] / K, 10)}")

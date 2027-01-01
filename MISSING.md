@@ -153,11 +153,13 @@ Route B (§4) survives only in a weakened form.
     `combined/WEIGHTED_WALLS.md`): (i) X = {q·z = P(y′), G(y′, z̃) = 0}, z the coordinates along R,
     q rational, P a polynomial of degree ≥ 2, when the top form of G in z̃ is u(y′)g₀(z̃), u without
     usable zeros and g₀ hyperbolic in certain directions (Theorem PHX of `combined/FIXED_BASE.md`
-    settles all other G; its §2 says what is needed); (ii) all mass of all X_e on real components
-    that lie in {q·y′ = 0} or {q·z = A(y′)}, q rational, so that one of the two equations prescribes
-    the value of a character of the quotient curve or of the fibre curve, and the other one has to
-    be solved at the same time. All other real components with mass give points (Theorems RWD, RWH
-    there). The first case is n = 6, dim R = 3.
+    settles all other G; its §2 says what is needed); in both cases, by Theorem FBM there, a
+    component of the cones at infinity of the fibres X_{y′} lies in a fixed hypersurface cone of
+    R_ℂ, or the real symmetry (RS) holds; (ii) all mass of all X_e on real components that lie in
+    {q·y′ = 0} or {q·z = A(y′)}, q rational, so that one of the two equations prescribes the value
+    of a character of the quotient curve or of the fibre curve, and the other one has to be solved
+    at the same time. All other real components with mass give points (Theorems RWD, RWH there). The
+    first case is n = 6, dim R = 3.
 
   X not a complete intersection, C not generically reduced, and W not schön are not treated for n ≥
   5, except when (Q) alone applies: Theorems QA and QB need none of these hypotheses.
@@ -357,9 +359,10 @@ Every [P] result. In order of how much rests on it:
    Kalkbrener–Sturmfels' theorem), on which Theorem NEX rests; Lemma LVW, Theorem WW (the change of
    N in case (II), and step 3) and Theorems RWD (cases (β) and 2(b)) and RWH of
    `combined/WEIGHTED_WALLS.md`; Theorem PHX of `combined/FIXED_BASE.md` (step (a2), and step 1 of
-   (c)); and, in `combined/STRUCTURE_QUOTIENT.md`, Lemmas AS and LOC and Theorem RC, then the
-   quotient theorems: Lemma LBT and Theorem QA (the Wronskian bound and the use of Lemma SMP), and
-   Theorem OVA (the case division, and van der Waerden's theorem in cases I–III) with Theorem QB.
+   (c)), and Theorem FBM there (steps 3–5); and, in `combined/STRUCTURE_QUOTIENT.md`, Lemmas AS and
+   LOC and Theorem RC, then the quotient theorems: Lemma LBT and Theorem QA (the Wronskian bound and
+   the use of Lemma SMP), and Theorem OVA (the case division, and van der Waerden's theorem in cases
+   I–III) with Theorem QB.
 5. On route B: Theorem NW of `proof_side/WACP_FAILS.md`, which refutes the hypothesis of a published
    criterion (first Lemma ST, one stage of the escaping path, then the choice of integers in §5);
    Propositions RW and JT; and `proof_side/LEMMA_G.md` §4 (a specialist's check).

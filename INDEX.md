@@ -215,8 +215,10 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma FBR (Rouché over a fixed base point) | [P] | 37 | 1. The theorem |
-| Theorem PHX (exact character equation) | [P] | 50 | 1. The theorem |
+| Lemma FBR (Rouché over a fixed base point) | [P] | 40 | 1. The theorem |
+| Theorem PHX (exact character equation) | [P] | 53 | 1. The theorem |
+| Lemma FBI (isolated contacts) | [P] | 153 | 3. Every X in case A: contacts over a fixed base point |
+| Theorem FBM (moving cones) | [P] | 165 | 3. Every X in case A: contacts over a fixed base point |
 
 ## `combined/GENERAL_V.md`
 

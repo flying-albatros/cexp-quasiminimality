@@ -717,6 +717,9 @@ conserved for K large. So there is an exponential point with |y′| ≍ K. ∎
 > * (ii) For every e > 1 the mass of X_e for −F′ × −F_R lies on iℝⁿ, and every component that
 >   carries it is real and lies in {q·y′ = 0} or in {q·z = A(y′)}, with q a rational covector.
 
+* **Both cases.** By Theorem FBM of `FIXED_BASE.md` §3 a component of the cones at infinity of the
+  fibres X_{y′} can also be supposed to lie in a fixed hypersurface cone of R_ℂ, or the real
+  symmetry (RS) holds.
 * **On (i).** All other G are settled by Theorem PHX, with points for which 2πiκ′ is fixed and only
   the lattice part of z tends to infinity. Left are the directions near real zeros of g₀.
 * **On (ii).** For r = 2, §4 replaces the charts by an argument with one function on log W′. For r ≥
