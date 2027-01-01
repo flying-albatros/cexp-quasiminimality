@@ -28,9 +28,8 @@ checked by an outside expert.
 * §6. Corollary RTₙ (real components off rational hyperplanes are good or cylindrical) [P]
   and Corollary RPₙ (every rational (n − 2)-plane with (E) is good, for free X), for every n ≥ 4.
 * §7. Theorem Nₙ [P]: the residue for n ≥ 5, component by component, with the global
-  constraint of Theorem SR: real components are cylindrical, non-real ones are cylindrical
-  for n = 5 (Theorem NMP of `POSITIVE_MASS.md`), and for n ≥ 6 cylindrical or exceptional in the
-  sense of Question EX there. The one-direction cylinder
+  constraint of Theorem SR: all components are cylindrical (for non-real ones by Theorem NMP of
+  `POSITIVE_MASS.md` and Theorem NEX of `PRODUCT_MASS.md`). The one-direction cylinder
   configurations are settled by Theorems QA and QB of `STRUCTURE_QUOTIENT.md`, except for r ≥ 3 in
   case A. So for n = 5 there are always infinitely many exponential points (Corollary Nₙ^ℝ).
 * §8. Numerics: `num/fpn_check.py`, `num/d2a_check.py`, `num/e2f_check.py`.
@@ -723,13 +722,11 @@ Kinds of components, for n ≥ 5 (C′ a component of C, C generically reduced a
 > * **(A)** W is invariant under no one-dimensional subtorus.
 > * **(B)** Every real component C′ is cylindrical, with 2 ≤ r ≤ n − 2 (r = n − 2 exactly when
 >   C′ = R_ℂ is a rational plane).
-> * **(C)** Every non-real component C′ is cylindrical, or it is an exceptional cone in the sense
->   of Question EX of `POSITIVE_MASS.md`: (E) holds on C′, but μ_F(C′) = 0. Exceptional cones do not
->   exist for n = 5. For n ≥ 6, (E) fails at every smooth real point of an exceptional C′.
-> * **(D)** Two cylindrical components with different R meet in dimension ≤ n − 4. If every
->   component is cylindrical, then one R serves all of them, C = π⁻¹(D) with D a complete
->   intersection cone of codimension 2 in ℂ^{n−r}, (E) fails on C, π(X) is dense in ℂ^{n−r} (case
->   A), 3 ≤ r ≤ n − 3, and Theorem RO₂ does not apply. In particular n ≥ 6.
+> * **(C)** Every non-real component C′ is cylindrical, with 2 ≤ r ≤ n − 3.
+> * **(D)** Two cylindrical components with different R meet in dimension ≤ n − 4. So one R serves
+>   all components, C = π⁻¹(D) with D a complete intersection cone of codimension 2 in ℂ^{n−r}, (E)
+>   fails on C, π(X) is dense in ℂ^{n−r} (case A), 3 ≤ r ≤ n − 3, and Theorem RO₂ does not apply. In
+>   particular n ≥ 6.
 
 *Proof.* Suppose X × W has finitely many exponential points.
 1. **(A)** is Lemma CYL (with Theorem PCZ or Lemma AH).
@@ -740,35 +737,29 @@ Kinds of components, for n ≥ 5 (C′ a component of C, C generically reduced a
    * s(C′) = 1: Theorem RC(b) of `STRUCTURE_QUOTIENT.md` gives points (X is free, as X × W is).
    * s(C′) = 2: C′ is a rational (n − 2)-plane, and Corollary RPₙ gives points.
 3. **(C).** If (E) fails on C′, it is cylindrical by Lemma RDE(b) of `POSITIVE_MASS.md`. Otherwise
-   Theorem NMP there gives points if μ_F(C′) ≠ 0, which holds for n = 5 (Theorem PM(b)) and, for
-   every n, if (E) holds at a smooth real point (Corollary SRP).
+   Theorem NMP there gives points if μ_F(C′) ≠ 0, which holds for n = 5 by Theorem PM(b) and for
+   every n by Theorem NEX of `PRODUCT_MASS.md`. So C′ is cylindrical; r ≥ 2 as in step 2, and r ≤ n
+   − 3, since r = n − 2 would give C′ = R_ℂ, which is real.
 4. **(D)** is Theorem SR, with (A) for r ≥ 2. As dim π(C) = dim D = n − r − 2, Theorem QB of
    `STRUCTURE_QUOTIENT.md` excludes case B and Theorem QA there excludes r = 2 in case A. ∎
 
-> **Corollary Nₙ^ℝ (no exceptional components) [P].** In the setting of Theorem Nₙ, X × W has
-> infinitely many exponential points if n = 5. The same holds for n ≥ 6 if no component of C is
-> exceptional, for instance if all are real, unless C = π⁻¹(D) for one R ∈ 𝓡_min(W) with
+> **Corollary Nₙ^ℝ (n = 5) [P].** In the setting of Theorem Nₙ, X × W has infinitely many
+> exponential points if n = 5. The same holds for n ≥ 6 unless C = π⁻¹(D) for one R ∈ 𝓡_min(W) with
 > 3 ≤ r ≤ n − 3 and π(X) is dense.
 
-*Proof.* By Theorem Nₙ(B), (C) every component is cylindrical, and Theorem Nₙ(D) applies. ∎
+*Proof.* Theorem Nₙ(D). ∎
 
 **The residue ℛₙ, stated as current state.** For n ≥ 5, X a complete intersection with
 generically reduced cone, W schön, X × W free and rotund, a product without infinitely many
-exponential points must have every component of C in the following list, with the global
-constraint (D).
-1. *Exceptional cones*, only for n ≥ 6: non-real components on which (E) holds and that carry no
-   tropical mass (Question EX of `POSITIVE_MASS.md`). None is known.
-2. *Cylindrical components* (D2 with r ≥ 2). If all components are cylindrical they share one R
-   (Theorem SR), and then 3 ≤ r ≤ n − 3 and π(X) is dense (Theorems QA, QB of
-   `STRUCTURE_QUOTIENT.md`). The fibre condition is r − 1 equations in the one quotient variable and
-   the r − 2 fibre coordinates of X; Question QW there states what is missing.
+exponential points has C = π⁻¹(D) for one R ∈ 𝓡_min(W) with 3 ≤ r ≤ n − 3 and π(X) dense (Theorem
+SR; Theorems QA, QB of `STRUCTURE_QUOTIENT.md`). The fibre condition is r − 1 equations in the one
+quotient variable and the r − 2 fibre coordinates of X; Question QW there states what is missing.
 
 For n = 5 the residue is empty.
 
 * **What would finish n ≥ 6 for this class** (X a complete intersection, C generically reduced, W
-  schön): (i) a negative answer to Question EX; (ii) the configurations C = π⁻¹(D) in case A with
-  r ≥ 3 (Question QW). No other configuration is left if Question EX has a negative answer
-  (Theorem STQ of `STRUCTURE_QUOTIENT.md`).
+  schön): the configurations C = π⁻¹(D) in case A with r ≥ 3 (Question QW of
+  `STRUCTURE_QUOTIENT.md`, Theorem STQ there).
 * **Where rotundity is used.** In Lemma D2(c) (case A or B), and through freeness of X in
   Corollaries RPₙ, KD₅ and Theorem SR(d). Lemma FPₙ and Theorem SR use only that W is free.
   Rotundity of X × W does not exclude the configurations C = π⁻¹(D): Example SR₅ is rotund.

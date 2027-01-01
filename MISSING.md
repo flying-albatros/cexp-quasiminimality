@@ -56,24 +56,25 @@ intersection with generically reduced cone and W schön (§2.3).
    explicit list of closed conditions, one kind per kind of component, none known to occur at
    every component of one product. For n ≥ 5, for X a complete intersection with C generically
    reduced and W schön, it is done for n = 5 (Corollary STQ₅ of `combined/STRUCTURE_QUOTIENT.md`
-   [P]). For n ≥ 6 two configurations are left (Theorem STQ there; §2.3): an exceptional non-real
-   cone among the components of C (none known), and C = π⁻¹(D) for one fibration subspace R of W
-   with 3 ≤ dim R ≤ n − 3 and π(X) dense. The proof is a structure theorem (Theorem STR there:
-   all-bad products are one-direction cylinders) and a quotient theorem (Theorems QA and QB there:
-   they have points after all). The n = 4 global steps (Theorems H, HR, Lemma G4) do not generalise,
-   and the analogue of Lemma G4 is false for every n ≥ 5 (Example SR₅ of `combined/GLOBAL_N5.md`).
+   [P]). For n ≥ 6 one configuration is left (Theorem STQ there; §2.3): C = π⁻¹(D) for one fibration
+   subspace R of W with 3 ≤ dim R ≤ n − 3 and π(X) dense. The proof is a structure theorem (Theorem
+   STR there: all-bad products are one-direction cylinders) and a quotient theorem (Theorems QA and
+   QB there: they have points after all). The n = 4 global steps (Theorems H, HR, Lemma G4) do not
+   generalise, and the analogue of Lemma G4 is false for every n ≥ 5 (Example SR₅ of
+   `combined/GLOBAL_N5.md`).
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
      method, the whole-cone topology, deformation, and a counterexample search. None finishes.
      * The count of order R² is the mass on C of the tropical current of Trop(W). The bad
        components of items 2 and 5 of §2.4 carry none of it, and the rational planes with (E)
        carry deg χ points per lattice point.
      * Its positivity, the analogue of Gallinaro's Lemma 7.9, holds for n = 4 and generically
-       reduced C (Corollary MP₄₅ of `combined/POSITIVE_MASS.md`). For n = 5 it fails exactly for
-       the one-direction cylinder configurations, such as Example SR₅. It also fails without
-       reducedness, while points still exist: Example CI of `combined/MULT_PLANES.md` is
-       a free complete intersection with W schön, C = 3·Π_ℂ, (E) failing, leading count 0, and
-       ≍ R^{5/3} exponential points in B_R; at a D2 plane with unpinned ends the count is
-       ≫ R^{1+θ} (Proposition UPC of `combined/MULT_UNPINNED.md`).
+       reduced C (Corollary MP₄₅ of `combined/POSITIVE_MASS.md`). For a single component it holds
+       exactly when (E) does, for every n (Theorem NEX of `combined/PRODUCT_MASS.md`). For n = 5 it
+       fails on all of C exactly for the one-direction cylinder configurations, such as Example SR₅.
+       It also fails without reducedness, while points still exist: Example CI of
+       `combined/MULT_PLANES.md` is a free complete intersection with W schön, C = 3·Π_ℂ, (E)
+       failing, leading count 0, and ≍ R^{5/3} exponential points in B_R; at a D2 plane with
+       unpinned ends the count is ≫ R^{1+θ} (Proposition UPC of `combined/MULT_UNPINNED.md`).
    * The far field at a real point, with the balancing of Trop(W) in the slices parallel to its
      tangent plane and at the rays of that plane, shows that a non-real component in no real
      hyperplane with a real point gives points (Propositions HQ₂, HQ₄, Theorem HR). With
@@ -135,27 +136,23 @@ Route B (§4) survives only in a weakened form.
   of the resolution fan Σ̃ (rays inside a 2-cone of Trop(W); the configurations listed after
   Proposition TE of `combined/SNC_REAL.md`).
 * **Products for n ≥ 5** (X a complete intersection, C generically reduced, W schön; Theorem Nₙ
-  of `combined/GLOBAL_N5.md` [P]). The product is missed only if n ≥ 6 and every component
-  C′ of C is of one of these kinds.
-  1. *Exceptional* (only for n ≥ 6): non-real (C′_ℝ not Zariski dense), with (E), but carrying no
-     mass of the tropical current of Trop(W). Whether such cones exist is Question EX of
-     `combined/POSITIVE_MASS.md`; none is known. The first case is n = 6, with a tangent cone at a
-     real point cylindrical along a fibration subspace R of dimension 3 and C′ → ℂ⁶/R_ℂ
-     dominant. All other non-real components give points or are cylindrical (Theorems PM and
-     NMP there), so for n = 5 this kind is empty.
-  2. *Cylindrical*: C′ + R_ℂ = C′ for a minimal fibration subspace R of W with dim R ≥ 2; (E)
-     fails on C′. If every component is cylindrical, one R serves all and C = π⁻¹(D) (Theorem SR).
-     Then the product has points if dim R = 2 or if π(X) is a hypersurface (Theorems QA, QB of
-     `combined/STRUCTURE_QUOTIENT.md`). Left: 3 ≤ dim R ≤ n − 3 and π(X) dense, so n ≥ 6. What is
-     needed there is Question QW of that note: a good contact of a weighted initial cone of X
-     with the product of the fans of the quotient curve and of the fibre curve, or a substitute
-     when its mass vanishes or sits on real directions. The first case is n = 6, dim R = 3.
+  of `combined/GLOBAL_N5.md` [P]). The product is missed only if n ≥ 6, every component of C is
+  cylindrical along one minimal fibration subspace R of W, 3 ≤ dim R ≤ n − 3, C = π⁻¹(D), and π(X)
+  is dense in ℂⁿ/R_ℂ (Theorem STQ of `combined/STRUCTURE_QUOTIENT.md`). Components on which (E)
+  holds give points: real ones by Theorem RC there and Corollary RPₙ, non-real ones because they
+  carry mass (Theorem NEX of `combined/PRODUCT_MASS.md`, Theorem NMP of
+  `combined/POSITIVE_MASS.md`).
+  * *What is known there.* Some weighted cone X_e of X, e > 1, carries mass for the product of the
+    fans of the quotient curve and of the fibre curve (Proposition MWC of
+    `combined/PRODUCT_MASS.md`). If the mass charges an open cone, there are points (Proposition QC
+    of `combined/STRUCTURE_QUOTIENT.md`).
+  * *What is missing* (Question QW of that note): the case in which, for every e, the mass sits only
+    on contacts with Re y′ = 0 or Re z = 0. Needed are a chart on such a wall with the two scales K
+    and K^e, and a replacement for Theorem QA when X_e has a real component. The first case is n =
+    6, dim R = 3.
 
-  Real components with (E) give points for free X (Theorem RC of `combined/STRUCTURE_QUOTIENT.md`,
-  Corollary RPₙ). So the only mixed
-  configurations left contain an exceptional cone (Theorem STR there). X not a complete
-  intersection, C not generically reduced, and W not schön are not treated for n ≥ 5, except when
-  (Q) alone applies: Theorems QA and QB need none of these hypotheses.
+  X not a complete intersection, C not generically reduced, and W not schön are not treated for n ≥
+  5, except when (Q) alone applies: Theorems QA and QB need none of these hypotheses.
 * **Non-products with surface fibres** (Theorem M2_V, `combined/ASSEMBLY_E2.md` §4.2): the same
   kinds, plus (TRI) or (TR) failing, real type without a transverse crossing, and omitted
   coincidences without (ED).
@@ -347,7 +344,9 @@ Every [P] result. In order of how much rests on it:
    and Corollary UP₄ of `combined/MULT_UNPINNED.md`. For n ≥ 5, Lemma FPₙ, Theorem SR,
    Proposition D2_A with Lemmas REG and FT, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ and Theorem Nₙ
    (`combined/GLOBAL_N5.md`), and all of `combined/POSITIVE_MASS.md`, above all Lemmas SMP and HI,
-   Propositions NRP, FF and PF, and Theorem LSₙ; and, in
+   Propositions NRP, FF and PF, and Theorem LSₙ; Theorems RIG and WPF of `combined/PRODUCT_MASS.md`
+   (steps 3–6 of the first; in the second the limits Z_β at a real point, and the use of
+   Kalkbrener–Sturmfels' theorem), on which Theorem NEX rests; and, in
    `combined/STRUCTURE_QUOTIENT.md`, Lemmas AS and LOC and Theorem RC, then the quotient theorems:
    Lemma LBT and Theorem QA (the Wronskian bound and the use of Lemma SMP), and Theorem OVA (the
    case division, and van der Waerden's theorem in cases I–III) with Theorem QB.

@@ -1315,7 +1315,7 @@ residue.
    `STRUCTURE_QUOTIENT.md`,
    Corollary RP₂ by Corollary RPₙ, and the s = 0 case of Corollary RT by Corollary RTₙ. Rigid
    rational (n − 2)-planes are done (Corollary KD₅). The residue is Theorem Nₙ there: empty
-   for n = 5; for n ≥ 6 exceptional cones, and cylinder configurations in case A with dim R ≥ 3. For
+   for n = 5; for n ≥ 6 cylinder configurations in case A with dim R ≥ 3. For
    density, Lemma TS and Proposition ZS of `DENSITY_N4.md` need their analogue for
    (n − 2)-dimensional cones in an affine lattice of rank n − 1.
 

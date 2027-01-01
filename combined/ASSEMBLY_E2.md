@@ -651,18 +651,17 @@ is in one of these residues, and not all are planes without (E), with an explici
 ### 3b. The residue for n ≥ 5
 
 For n ≥ 5, X a complete intersection with generically reduced cone and W schön, Theorem Nₙ of
-`GLOBAL_N5.md` [P] narrows §3: a product without infinitely many exponential points has
-every component exceptional in the sense of Question EX of `POSITIVE_MASS.md` (non-real, with
-(E), of tropical mass 0; only for n ≥ 6, and none is known), or cylindrical (item 7 with r ≥ 2).
-Real components with (E) are good for free X (Theorem RC of `STRUCTURE_QUOTIENT.md`, Corollary RPₙ);
-this settles items 3 and 4 at s = 1 through the whole fibre of the coincidence character. Non-real
-ones with (E) are good if they carry tropical mass (Theorem NMP of `POSITIVE_MASS.md`), which is
-always so for n ≤ 5 (Theorem PM there). If no component is exceptional, one R serves all of them and
-C = π⁻¹(D) (Theorem STR of `STRUCTURE_QUOTIENT.md`). The quotient theorems QA and QB there settle
-this configuration in case A with dim R = 2 and in case B. So:
+`GLOBAL_N5.md` [P] narrows §3: a product without infinitely many exponential points has every
+component cylindrical (item 7 with r ≥ 2). Real components with (E) are good for free X (Theorem RC
+of `STRUCTURE_QUOTIENT.md`, Corollary RPₙ); this settles items 3 and 4 at s = 1 through the whole
+fibre of the coincidence character. Non-real ones with (E) are good if they carry tropical mass
+(Theorem NMP of `POSITIVE_MASS.md`), which is always so (Theorem PM there for n ≤ 5, Theorem NEX of
+`PRODUCT_MASS.md` for every n). One R serves all components and C = π⁻¹(D) (Theorem STR of
+`STRUCTURE_QUOTIENT.md`). The quotient theorems QA and QB there settle this configuration in case A
+with dim R = 2 and in case B. So:
 * for n = 5 nothing is left (Corollary STQ₅ of `STRUCTURE_QUOTIENT.md`);
-* for n ≥ 6 a product is missed only if some component is exceptional, or C = π⁻¹(D) with π(X) dense
-  and 3 ≤ dim R ≤ n − 3 (Theorem STQ and Question QW there).
+* for n ≥ 6 a product is missed only if C = π⁻¹(D) with π(X) dense and 3 ≤ dim R ≤ n − 3 (Theorem
+  STQ and Question QW there).
 
 ## 4. Non-products with surface fibres (Theorem M2_V)
 

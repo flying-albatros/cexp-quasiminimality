@@ -11,9 +11,8 @@ checked by an outside expert.
   (Theorem RC(a)).
 * §2. Theorem RC(b): for free X, a real component in exactly one rational hyperplane at which (E)
   holds gives points. So kind 2 of Theorem Nₙ (`GLOBAL_N5.md`) is empty, for every n.
-* §3. **Theorem STR, the structure theorem (S).** For n = 5, and for every n if W has no
-  exceptional cones (Question EX of `POSITIVE_MASS.md`). X is a complete intersection here, with
-  C generically reduced, and W is schön.
+* §3. **Theorem STR, the structure theorem (S)**, for every n. X is a complete intersection here,
+  with C generically reduced, and W is schön.
 * §4. **Theorem QA, (Q) in case A with dim R = 2.** If π(X) is dense in ℂⁿ/R_ℂ and π(C) is not, X ×
   W has infinitely many exponential points. There is no condition at the punctures of the quotient
   curve.
@@ -21,9 +20,9 @@ checked by an outside expert.
   − 2, X × W has infinitely many exponential points. The main step is Theorem OVA: the values
   omitted by a character do not catch all quotient points.
 * §6. Together: for n = 5, X a complete intersection with C generically reduced and W schön, X × W
-  has infinitely many exponential points (Corollary STQ₅). For n ≥ 6 what is left is an
-  exceptional cone, or case A with 3 ≤ dim R ≤ n − 3 (Theorem STQ). For n = 4 a cone made of planes
-  without (E), of any multiplicity, gives points (Corollary QM₄).
+  has infinitely many exponential points (Corollary STQ₅). For n ≥ 6 what is left is case A with 3 ≤
+  dim R ≤ n − 3 (Theorem STQ). For n = 4 a cone made of planes without (E), of any multiplicity,
+  gives points (Corollary QM₄).
 * §7. The open part of (Q): Question QW, with the weighted contacts of Proposition QC.
 * §8. A sketch for dim W ≥ 3 and for non-products.
 * Existence only. Density is not treated.
@@ -223,13 +222,11 @@ C′ + R_ℂ = C′, and (E) fails (§1 of `POSITIVE_MASS.md`).
 > **Theorem STR (structure) [P].** Let n ≥ 4, X ⊆ ℂⁿ a complete intersection of dimension n − 2
 > whose cone C is generically reduced, W ⊆ (ℂ^×)ⁿ a schön surface, X × W free and rotund. Suppose X
 > × W has only finitely many exponential points.
-> * (a) W is not invariant under a one-dimensional subtorus. Every component of C is either
->   cylindrical along some R ∈ 𝓡_min(W) with dim R ≥ 2, or an exceptional cone (non-real, with (E),
->   of tropical mass 0), which needs n ≥ 6.
-> * (b) If no component of C is exceptional, for instance if n = 5, then there is one R ∈ 𝓡_min(W),
->   2 ≤ r := dim R ≤ n − 3, with C + R_ℂ = C. So C = π^{−1}(D), π: ℂⁿ → ℂⁿ/R_ℂ, D a complete
->   intersection cone of codimension 2 in ℂⁿ/R_ℂ, and W is fibred by curves in T_R-cosets over a
->   free curve W′ in (ℂ^×)ⁿ/T_R. In particular n ≥ 5.
+> * (a) W is not invariant under a one-dimensional subtorus. Every component of C is cylindrical
+>   along some R ∈ 𝓡_min(W) with dim R ≥ 2.
+> * (b) There is one R ∈ 𝓡_min(W), 2 ≤ r := dim R ≤ n − 3, with C + R_ℂ = C. So C = π^{−1}(D), π:
+>   ℂⁿ → ℂⁿ/R_ℂ, D a complete intersection cone of codimension 2 in ℂⁿ/R_ℂ, and W is fibred by
+>   curves in T_R-cosets over a free curve W′ in (ℂ^×)ⁿ/T_R. In particular n ≥ 5.
 
 *Proof.*
 1. The first statement of (a) is Lemma CYL of `PRODUCTS_SURFACE.md`, with Theorem PCZ or Lemma AH.
@@ -238,19 +235,19 @@ C′ + R_ℂ = C′, and (E) fails (§1 of `POSITIVE_MASS.md`).
 2. Suppose (E) holds on C′. If C′ is real, it lies in no rational hyperplane, in exactly one, or in
    two independent ones, and then it is a rational (n − 2)-plane. Theorem RC(a), (b) and Corollary
    RPₙ (`GLOBAL_N5.md`) give infinitely many exponential points, a contradiction. If C′ is not real,
-   Theorem NMP of `POSITIVE_MASS.md` gives them unless μ_F(C′) = 0, and then n ≥ 6 (Theorem PM(b)).
+   Corollary NMPₙ of `PRODUCT_MASS.md` gives them (for n ≤ 5 Theorem NMP of `POSITIVE_MASS.md`).
 3. (b) is Theorem SR(c), (d) of `GLOBAL_N5.md` and Lemma FPₙ(a). ∎
 
 > **Corollary STR₄ (n = 4 without Gallinaro's theorem) [P].** Let X ⊆ ℂ⁴ be a complete intersection
 > surface with generically reduced cone, W ⊆ (ℂ^×)⁴ a schön surface, and X × W free and rotund. Then
 > X × W has infinitely many exponential points.
 
-*Proof.* Theorem STR for n = 4: there are no exceptional cones, and (b) would give n ≥ 5. ∎
+*Proof.* Theorem STR: (b) would give n ≥ 5. ∎
 
 * This is Theorem N4 of `GLOBAL_N4.md` for these X and W, with a shorter proof.
-* **Mixed configurations.** By (a) the only mixed configurations left contain an exceptional cone.
-  Two cylinders with different R, or a cylinder with a component of kind 2, do not make up C: every
-  component with (E) and mass gives points, and Theorem SR excludes the rest.
+* **No mixed configurations.** Two cylinders with different R, or a cylinder with a component on
+  which (E) holds, do not make up C: every component with (E) gives points, and Theorem SR excludes
+  the rest.
 
 ## 4. The quotient theorem, case A with r = 2
 
@@ -640,14 +637,13 @@ free. ∎
 
 > **Theorem STQ (what (S) and (Q) give) [P].** Let n ≥ 4, X ⊆ ℂⁿ a complete intersection of
 > dimension n − 2 whose cone C is generically reduced, W ⊆ (ℂ^×)ⁿ a schön surface, X × W free and
-> rotund. If X × W has only finitely many exponential points, then n ≥ 6, and
-> * (a) some component of C is an exceptional cone (Question EX of `POSITIVE_MASS.md`), or
-> * (b) C = π^{−1}(D) for one R ∈ 𝓡_min(W) with 3 ≤ dim R ≤ n − 3, and π(X) is dense in ℂⁿ/R_ℂ.
+> rotund. If X × W has only finitely many exponential points, then n ≥ 6, and C = π^{−1}(D) for one
+> R ∈ 𝓡_min(W) with 3 ≤ dim R ≤ n − 3, and π(X) is dense in ℂⁿ/R_ℂ.
 
-*Proof.* If no component is exceptional, Theorem STR(b) gives R with C = π^{−1}(D), 2 ≤ r ≤ n − 3, D
-of codimension 2. By rotundity π(X) is dense or a hypersurface (Lemma D2(c) of
-`PRODUCTS_SURFACE.md`). As dim π(C) = n − r − 2, Theorem QB excludes the second case, and Theorem QA
-excludes r = 2 in the first. So 3 ≤ r ≤ n − 3. In both cases n ≥ 6. ∎
+*Proof.* Theorem STR(b) gives R with C = π^{−1}(D), 2 ≤ r ≤ n − 3, D of codimension 2. By rotundity
+π(X) is dense or a hypersurface (Lemma D2(c) of `PRODUCTS_SURFACE.md`). As dim π(C) = n − r − 2,
+Theorem QB excludes the second case, and Theorem QA excludes r = 2 in the first. So 3 ≤ r ≤ n − 3,
+and n ≥ 6. ∎
 
 > **Corollary STQ₅ (n = 5) [P].** Let X ⊆ ℂ⁵ be a complete intersection of dimension 3 whose cone is
 > generically reduced, W ⊆ (ℂ^×)⁵ a schön surface, and X × W free and rotund. Then X × W has
@@ -702,27 +698,26 @@ contact, and holomorphic in (λ, σ). The rescaled X converges to X_e as a cycle
 number of the graph of ℓ with X_e in a small ball around the contact is positive, and it is
 conserved for K large. So there is an exponential point with |y′| ≍ K. ∎
 
-* **There is always something to look at.** If C = π^{−1}(D), X_e = C for e > 1 near 1, while for e
-  large X_e has a component that dominates ℂ^k. So there is a smallest e₁ at which X_{e₁} has a
-  component Z that is not R_ℂ-invariant. Z is not of the form ℂ^k × Z_R either, because such a
-  component is invariant under z ↦ z/M and would persist for e < e₁. So Z is not cylindrical along a
-  minimal fibration subspace of the product surface W′ × W_p, whose fan is F′ × F_R (Lemma FPₙ(d)).
-* **The mass** of X_{e₁} for the fan −F′ × −F_R of the logarithms (Lemma PZ of `POSITIVE_MASS.md`)
-  is positive if Z has a hypersurface as image in ℂ^k (as in Proposition HB there), and, for r = 2,
-  for the exponent e₁ = e of §4, by steps 4 and 5 there. If it charges the open cones, Lemma KZM(d)
-  gives a contact as in Proposition QC.
+* **There is mass at some scale.** For some rational e₁ > 1 the mass of X_{e₁} for the fan −F′ ×
+  −F_R of the logarithms is not 0 (Proposition MWC of `PRODUCT_MASS.md`). If it charges the open
+  cones, Lemma KZM(d) of `POSITIVE_MASS.md` gives a contact as in Proposition QC, and X × W has
+  infinitely many exponential points.
 
 > **Question QW (weighted cones, case A, r ≥ 3) [C].** Let C = π^{−1}(D) with 3 ≤ r ≤ n − 3 and π(X)
-> dense. Is there an e > 1 such that X_e has an isolated contact as in Proposition QC? If not, does
-> X × W have exponential points near the real points of X_{e₁}, or over the compact parts of W′ or
-> W_p?
+> dense, and suppose that for every e > 1 the mass of X_e for −F′ × −F_R sits on {Re y′ = 0} ∪ {Re z
+> = 0}. Does X × W have infinitely many exponential points, near these contacts?
 
-* This is the question of chart completeness again, for the quasi-homogeneous cycle X_{e₁} and the
-  product surface W′ × W_p in place of C and W. The two ways in which it could fail are: a non-real
-  Z without mass (a weighted exceptional cone), and a Z whose mass sits on Re y′ = 0 or Re z = 0.
-  For the second, §4 replaces the charts by an argument with one function on log W′. For r ≥ 3 there
-  are two equations, and no such argument is known. The first case is n = 6, k = r = 3, the first
-  case of Question EX too.
+* **Contacts on a wall.** A contact with Re y′ ∈ ℝ_{>0}u, Re z = 0 corresponds to points over a
+  puncture of W′ and over the compact part of the fibre curve; one with Re y′ = 0, Re z ∈ ℝ_{>0}v to
+  points over the compact part of W′. At the walls of W itself the analogue is Corollary FK1 of
+  `FACE_KRONECKER.md` with Theorem LSₙ of `POSITIVE_MASS.md`: there one equation is solved on a
+  boundary curve, and a Kronecker argument moves its data. For X_{e₁} the two scales K and K^{e₁}
+  have to be moved together. This is not done.
+* **Contacts with Re y′ = Re z = 0** carry the mass only if X_{e₁} has a component whose real points
+  are Zariski dense (as in Lemma MC of `POSITIVE_MASS.md`). For r = 2, §4 replaces the charts by an
+  argument with one function on log W′. For r ≥ 3 there are two equations, and no such argument is
+  known.
+* The first case is n = 6, k = r = 3.
 
 ## 8. Beyond products with a surface (sketch)
 

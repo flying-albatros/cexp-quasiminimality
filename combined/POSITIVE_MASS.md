@@ -18,7 +18,8 @@ are written out here and not checked by an outside expert.
   hypersurface, or is dense with dim R = 2, or when R_ℂ is a component of a tangent cone of Z at a
   real point, dim R = n − 2.
 * §6. **Theorem PM.** For n ≤ 5: μ_F(Z) = 0 ⟺ (E) fails on Z ⟺ Z is cylindrical along a
-  fibration subspace of W. For n ≥ 6 one configuration is left (Question EX).
+  fibration subspace of W. For n ≥ 6 part (c) leaves one configuration, which `PRODUCT_MASS.md`
+  excludes (Theorem NEX there): (b) holds for every n.
 * §7. Consequences. Theorem NMP: for n = 5 and X free, non-real components with (E) give
   exponential points, so the kind-1 components of Theorem Nₙ (`GLOBAL_N5.md`) are cylindrical.
   Question MP of `GLOBAL_N4.md` has answer yes for n = 4 and no for n = 5 (Example SR₅), and for
@@ -560,19 +561,12 @@ h_P ≥ ε₀|·| on R with ε₀ > 0. (Then T_F = c·dd^c(φ∘Re·T_{F′×R})
 5. **(b).** If n ≤ 5, there is no r with 3 ≤ r ≤ n − 3. So there is no cone Z with (E) and
    μ_F(Z) = 0, as one with dim Lin(Z) maximal would contradict (c). ∎
 
-> **Question EX (exceptional cones for n ≥ 6) [C].** Are there, for some n ≥ 6, a free surface W
-> and an irreducible cone Z of dimension n − 2 on which (E) holds, with μ_F(Z) = 0? By Theorem
-> PM(c) one of maximal lineality is non-real, and each of its tangent cones at real points
-> ξ ∉ Lin(Z) is a union of cylinders along subspaces R ∈ 𝓡_min(W), 3 ≤ dim R ≤ n − 3, with
-> π_R(Z) dense.
-
-* **Where the argument stops.** For 3 ≤ r ≤ n − 3 and π_R(Z) dense the fibres of Z → ℂⁿ/R_ℂ have
-  codimension 2 in R_ℂ and dimension r − 2 ≥ 1, so F restricted to a fibre is not a divisor and
-  there is no function φ as in Lemma TP; and the base has dimension ≥ 3, so a tangent cylinder
-  need not contain a whole N_ℂ-neighbourhood, as R_ℂ does for r = n − 2. A purely local argument at
-  ξ cannot suffice when no contact of Z near iξ exists, for instance when Z is close to a cylinder
-  π⁻¹(D′) with Re D′ ∩ F′ = {0} near π(iξ).
-* The first case is n = 6, r = 3: Z → ℂ³ with curves as fibres.
+* **For n ≥ 6**, call Z an *exceptional cone* if (E) holds on it and μ_F(Z) = 0. Part (c) says what
+  one of maximal lineality would look like. There are none: Theorem NEX of `PRODUCT_MASS.md` [P]
+  excludes the configuration of (c), so (b) holds for every n.
+* **Why another argument is needed there.** For 3 ≤ r ≤ n − 3 and π_R(Z) dense the fibres of Z →
+  ℂⁿ/R_ℂ have codimension 2 in R_ℂ and dimension r − 2 ≥ 1, so F restricted to a fibre is not a
+  divisor and there is no function φ as in Lemma TP.
 
 ## 7. Consequences
 
@@ -676,7 +670,7 @@ that lie on another component or where C is not smooth and reduced, and apply Le
   dim R = 3, C′ = R_ℂ is real). This is the structure statement (S) at a single component, and
   Theorem SR globalises it.
 * No theorem of Gallinaro is used, and no hypothesis on the real points of C′.
-* For n ≥ 6 the same holds unless C′ is an exceptional cone (Question EX).
+* For n ≥ 6 the same holds, by Theorem NEX of `PRODUCT_MASS.md` (Corollary NMPₙ there).
 
 ### 7.2 The leading count of C
 

@@ -19,7 +19,7 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary M2g (almost every linear position) | [P] | 174 | 1. Statement |
 | Corollary M2g_ℝ (real X) | [P, Gal] | 216 | 1. Statement |
 | Lemma G4 (the planes of D2 cannot be all of C) | [P] | 592 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 692 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Theorem M2_V | [P] | 691 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -252,19 +252,19 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma FPₙ (two minimal fibration subspaces span ℝⁿ) | [P] | 94 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
-| Example M05 (five minimal fibration subspaces, n = 5) |  | 160 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
-| Theorem SR (one cylinder direction) | [P] | 192 | 3. Cylindrical components share one direction (Theorem SR) |
-| Example SR₅ (every component cylindrical, n = 5) | [P] | 264 | 3. Cylindrical components share one direction (Theorem SR) |
-| Lemma REG (regular directions) | [P] | 323 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
-| Proposition D2_A (a chart at a puncture of W′, r = 2, case A) | [P] | 373 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
-| Lemma FT (ties at the far end of a puncture) | [P] | 444 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
-| Lemma E₂ᶠ (contacts from isolated fibres) | [P] | 517 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
-| Corollary E₂ᶠ₅ (real points with R = 0, n = 5) | [P] | 575 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
-| Corollary RTₙ (real components off rational hyperplanes) | [P] | 623 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
-| Corollary RPₙ (rational (n − 2)-planes with (E)) | [P] | 650 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
-| Theorem Nₙ (products with a surface, n ≥ 5, generically reduced cone) | [P] | 719 | 7. Theorem Nₙ and the precise residue |
-| Corollary Nₙ^ℝ (no exceptional components) | [P] | 748 | 7. Theorem Nₙ and the precise residue |
+| Lemma FPₙ (two minimal fibration subspaces span ℝⁿ) | [P] | 93 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
+| Example M05 (five minimal fibration subspaces, n = 5) |  | 159 | 2. Fibration subspaces of a free surface (Lemma FPₙ) |
+| Theorem SR (one cylinder direction) | [P] | 191 | 3. Cylindrical components share one direction (Theorem SR) |
+| Example SR₅ (every component cylindrical, n = 5) | [P] | 263 | 3. Cylindrical components share one direction (Theorem SR) |
+| Lemma REG (regular directions) | [P] | 322 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
+| Proposition D2_A (a chart at a puncture of W′, r = 2, case A) | [P] | 372 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
+| Lemma FT (ties at the far end of a puncture) | [P] | 443 | 4. A chart for cylindrical configurations with r = 2 (Proposition D2_A) |
+| Lemma E₂ᶠ (contacts from isolated fibres) | [P] | 516 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
+| Corollary E₂ᶠ₅ (real points with R = 0, n = 5) | [P] | 574 | 5. Contacts at a real point without an invertible cone (Lemma E₂ᶠ) |
+| Corollary RTₙ (real components off rational hyperplanes) | [P] | 622 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
+| Corollary RPₙ (rational (n − 2)-planes with (E)) | [P] | 649 | 6. Real components and rational planes for every n (Corollaries RTₙ, RPₙ) |
+| Theorem Nₙ (products with a surface, n ≥ 5, generically reduced cone) | [P] | 718 | 7. Theorem Nₙ and the precise residue |
+| Corollary Nₙ^ℝ (n = 5) | [P] | 746 | 7. Theorem Nₙ and the precise residue |
 
 ## `combined/GOOD_FANS.md`
 
@@ -396,26 +396,25 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma RDE (residues decide (E)) | [P] | 48 | 1. Residues decide (E) |
-| Lemma KZM (the mass) | [P] | 113 | 2. The mass |
-| Lemma SMP (strong minimum principle) | [P] | 180 | 3. Without mass, contacts spread |
-| Lemma SG (star growth) | [P] | 209 | 3. Without mass, contacts spread |
-| Lemma TR (traversing a cone) | [P] | 235 | 3. Without mass, contacts spread |
-| Lemma HI (one two-dimensional piece) | [P] | 259 | 4. Components whose real points lie in the lineality space |
-| Proposition NRP (no real points off the lineality space) | [P] | 286 | 4. Components whose real points lie in the lineality space |
-| Corollary SRP (a smooth real point with (E)) | [P] | 336 | 4. Components whose real points lie in the lineality space |
-| Lemma PZ (the product limit) | [P] | 363 | 5. Fibration subspaces and tangent cones |
-| Proposition HB (the image is a hypersurface) | [P] | 385 | 5. Fibration subspaces and tangent cones |
-| Proposition FF (a tangent cone that contains R_ℂ, r = n − 2) | [P] | 403 | 5. Fibration subspaces and tangent cones |
-| Lemma TP (F as a divisor) | [P] | 443 | 5. Fibration subspaces and tangent cones |
-| Lemma LV (Liouville) | [P] | 460 | 5. Fibration subspaces and tangent cones |
-| Proposition PF (dense image, r = 2) | [P] | 484 | 5. Fibration subspaces and tangent cones |
-| Theorem PM (positivity of the mass) | [P] | 531 | 6. The structure theorem |
-| Question EX (exceptional cones for n ≥ 6) | [C] | 563 | 6. The structure theorem |
-| Lemma MC (mass on a non-real component gives a good contact) | [P] | 584 | 7.1 From mass to exponential points |
-| Theorem LSₙ (the log-scale chart at a wall in a rational hyperplane) | [P] | 609 | 7.1 From mass to exponential points |
-| Theorem NMP (non-real components with mass) | [P] | 656 | 7.1 From mass to exponential points |
-| Corollary MP₄₅ (the leading count for n = 4, 5) | [P] | 683 | 7.2 The leading count of C |
+| Lemma RDE (residues decide (E)) | [P] | 49 | 1. Residues decide (E) |
+| Lemma KZM (the mass) | [P] | 114 | 2. The mass |
+| Lemma SMP (strong minimum principle) | [P] | 181 | 3. Without mass, contacts spread |
+| Lemma SG (star growth) | [P] | 210 | 3. Without mass, contacts spread |
+| Lemma TR (traversing a cone) | [P] | 236 | 3. Without mass, contacts spread |
+| Lemma HI (one two-dimensional piece) | [P] | 260 | 4. Components whose real points lie in the lineality space |
+| Proposition NRP (no real points off the lineality space) | [P] | 287 | 4. Components whose real points lie in the lineality space |
+| Corollary SRP (a smooth real point with (E)) | [P] | 337 | 4. Components whose real points lie in the lineality space |
+| Lemma PZ (the product limit) | [P] | 364 | 5. Fibration subspaces and tangent cones |
+| Proposition HB (the image is a hypersurface) | [P] | 386 | 5. Fibration subspaces and tangent cones |
+| Proposition FF (a tangent cone that contains R_ℂ, r = n − 2) | [P] | 404 | 5. Fibration subspaces and tangent cones |
+| Lemma TP (F as a divisor) | [P] | 444 | 5. Fibration subspaces and tangent cones |
+| Lemma LV (Liouville) | [P] | 461 | 5. Fibration subspaces and tangent cones |
+| Proposition PF (dense image, r = 2) | [P] | 485 | 5. Fibration subspaces and tangent cones |
+| Theorem PM (positivity of the mass) | [P] | 532 | 6. The structure theorem |
+| Lemma MC (mass on a non-real component gives a good contact) | [P] | 578 | 7.1 From mass to exponential points |
+| Theorem LSₙ (the log-scale chart at a wall in a rational hyperplane) | [P] | 603 | 7.1 From mass to exponential points |
+| Theorem NMP (non-real components with mass) | [P] | 650 | 7.1 From mass to exponential points |
+| Corollary MP₄₅ (the leading count for n = 4, 5) | [P] | 677 | 7.2 The leading count of C |
 
 ## `combined/PRODUCTS_CURVE.md`
 
@@ -535,6 +534,17 @@ file and line, section. Find a result here, then read only that part of the note
 | Proposition Z_LS₂β (drifting sheets) | [P] | 5251 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
 | Proposition Z_LS₂ι (irrational ξ₀) | [P] | 5341 | 4d. Density at the boundary charts (Lemma PL, Theorem Z_BC₂, Proposition Z_RO₂) |
 
+## `combined/PRODUCT_MASS.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Theorem RIG (rigidity) | [P] | 22 | 1. Rigidity |
+| Theorem WPF (weighted cycles without mass) | [P] | 89 | 2. Weighted cycles and product fans |
+| Lemma PSY (partial symmetry) | [P] | 94 | 2. Weighted cycles and product fans |
+| Theorem NEX (no exceptional cones) | [P] | 230 | 3. No exceptional cones |
+| Corollary NMPₙ (non-real components, every n) | [P] | 255 | 4. Consequences for products with a surface |
+| Proposition MWC (some weighted cone carries mass) | [P] | 264 | 4. Consequences for products with a surface |
+
 ## `combined/PROP_D.md`
 
 | Statement | Label | Line | Section |
@@ -606,23 +616,23 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma AS (L·log\|s\| is onto) | [P] | 43 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
-| Theorem RC (real components) | [P] | 81 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
-| Lemma LOC (where the solutions sit) | [P] | 118 | 2. Real components in one rational hyperplane |
-| Theorem STR (structure) | [P] | 223 | 3. The structure theorem |
-| Corollary STR₄ (n = 4 without Gallinaro's theorem) | [P] | 244 | 3. The structure theorem |
-| Lemma LBT (no cancellation) | [P] | 304 | 4.1 The function on log W′ |
-| Theorem QA (quotient theorem, case A, r = 2) | [P] | 349 | 4.2 The theorem |
-| Example QK (points only over the compact part of W′ at leading order) | [P] | 419 | 4.2 The theorem |
-| Theorem OVA (omitted values) | [P] | 440 | 5.1 Omitted values do not catch the quotient points |
-| Lemma FCH (characters that omit a value) | [P] | 590 | 5.2 The theorem |
-| Theorem QB (quotient theorem, case B) | [P] | 600 | 5.2 The theorem |
-| Theorem STQ (what (S) and (Q) give) | [P] | 641 | 6. Structure and quotient together |
-| Corollary STQ₅ (n = 5) | [P] | 652 | 6. Structure and quotient together |
-| Corollary QM₄ (cones of planes without (E), n = 4) | [P] | 658 | 6. Structure and quotient together |
-| Corollary QU (unpinned sheets of varying direction, n = 4) | [P] | 668 | 6. Structure and quotient together |
-| Proposition QC (weighted contacts) | [P] | 691 | 7. What is left of (Q): case A with r ≥ 3 |
-| Question QW (weighted cones, case A, r ≥ 3) | [C] | 715 | 7. What is left of (Q): case A with r ≥ 3 |
+| Lemma AS (L·log\|s\| is onto) | [P] | 42 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
+| Theorem RC (real components) | [P] | 80 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
+| Lemma LOC (where the solutions sit) | [P] | 117 | 2. Real components in one rational hyperplane |
+| Theorem STR (structure) | [P] | 222 | 3. The structure theorem |
+| Corollary STR₄ (n = 4 without Gallinaro's theorem) | [P] | 241 | 3. The structure theorem |
+| Lemma LBT (no cancellation) | [P] | 301 | 4.1 The function on log W′ |
+| Theorem QA (quotient theorem, case A, r = 2) | [P] | 346 | 4.2 The theorem |
+| Example QK (points only over the compact part of W′ at leading order) | [P] | 416 | 4.2 The theorem |
+| Theorem OVA (omitted values) | [P] | 437 | 5.1 Omitted values do not catch the quotient points |
+| Lemma FCH (characters that omit a value) | [P] | 587 | 5.2 The theorem |
+| Theorem QB (quotient theorem, case B) | [P] | 597 | 5.2 The theorem |
+| Theorem STQ (what (S) and (Q) give) | [P] | 638 | 6. Structure and quotient together |
+| Corollary STQ₅ (n = 5) | [P] | 648 | 6. Structure and quotient together |
+| Corollary QM₄ (cones of planes without (E), n = 4) | [P] | 654 | 6. Structure and quotient together |
+| Corollary QU (unpinned sheets of varying direction, n = 4) | [P] | 664 | 6. Structure and quotient together |
+| Proposition QC (weighted contacts) | [P] | 687 | 7. What is left of (Q): case A with r ≥ 3 |
+| Question QW (weighted cones, case A, r ≥ 3) | [C] | 706 | 7. What is left of (Q): case A with r ≥ 3 |
 
 ## `combined/SURFACE_FIBRES.md`
 

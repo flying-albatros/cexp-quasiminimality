@@ -214,7 +214,7 @@ O(1/K).
 | e = 0 (π₁ dominant) | [lit] | [lit] | [lit] |
 | X × W, W a free curve | [P] Theorem E at a puncture | [P] Theorem PC | [P] Theorem PCZ |
 | Non-products, curve fibres (e = 1) | [P] Theorem M1 outside (N0)–(N6) | [P] Theorem M1 outside (N0)–(N6) | [P] same |
-| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled [P, Gal] for X and W free and C generically reduced (Theorem N4, with the linkage of `combined/NONCI_N4.md` when X is not a complete intersection and the snc charts of `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md` when W is not schön); for C not generically reduced, X a free complete intersection and W schön, an explicit residue (Theorem N4MR of `combined/MULT_GLOBAL.md`); `MISSING.md` §2.4; for X a complete intersection, C generically reduced and W schön, n = 5 is settled [P] (Corollary STQ₅ of `combined/STRUCTURE_QUOTIENT.md`), and for n ≥ 6 there is the residue of Theorem STQ there (`MISSING.md` §2.3) | [P] at non-degenerate charts; n = 4 [P, Gal] for X a complete intersection, W schön and C generically reduced, except cylindrical W outside Propositions Z_CYL, Z_CYL′ and planar-walled components (Theorem N4_Z of `combined/DENSITY_N4.md`; `MISSING.md` §2.4) |
+| X × W, W a surface (e = 2) | [P] Theorem M2_P outside its residue; a.e. position by Theorem G | [P] Theorem M2_P outside its residue; n = 4 settled [P, Gal] for X and W free and C generically reduced (Theorem N4, with the linkage of `combined/NONCI_N4.md` when X is not a complete intersection and the snc charts of `combined/NONSCHON_N4.md`, `combined/SNC_REAL.md` when W is not schön); for C not generically reduced, X a free complete intersection and W schön, an explicit residue (Theorem N4MR of `combined/MULT_GLOBAL.md`); `MISSING.md` §2.4; for X a complete intersection, C generically reduced and W schön, n = 5 is settled [P] (Corollary STQ₅ of `combined/STRUCTURE_QUOTIENT.md`), and for n ≥ 6 only the cylinder configurations of Theorem STQ there are left (`MISSING.md` §2.3) | [P] at non-degenerate charts; n = 4 [P, Gal] for X a complete intersection, W schön and C generically reduced, except cylindrical W outside Propositions Z_CYL, Z_CYL′ and planar-walled components (Theorem N4_Z of `combined/DENSITY_N4.md`; `MISSING.md` §2.4) |
 | Non-products, surface fibres | [P] Theorem M2_V outside its residue | [P] Theorem M2_V outside its residue | [P] at non-degenerate charts; a.e. position (Corollary Mg_V) |
 | e ≥ 3 | [P] a.e. position (Theorems G, G_V) | [P, Gal] smooth real points with (E) | [P] a.e. position (Corollary Mg_V) |
 
@@ -268,10 +268,10 @@ O(1/K).
   (`MISSING.md` §2.4). For n ≥ 5 the n = 4 global tools do not transfer; `combined/GLOBAL_N5.md`
   (Lemma FPₙ, Theorem SR, Proposition D2_A, Lemma E₂ᶠ, Corollaries RTₙ, RPₙ, Theorem Nₙ) and
   `combined/POSITIVE_MASS.md` (Theorems PM, NMP) and `combined/STRUCTURE_QUOTIENT.md` (Theorems RC,
-  STR) reduce the step to one-direction cylinder configurations C = π⁻¹(D), and for n ≥ 6 also to
-  exceptional cones (Question EX). The quotient theorems QA and QB of
-  `combined/STRUCTURE_QUOTIENT.md` give points for these configurations, except when π(X) is dense
-  and dim R ≥ 3 (Question QW). So this class is done for n = 5 (Corollary STQ₅).
+  STR) and `combined/PRODUCT_MASS.md` (Theorem NEX) reduce the step to one-direction cylinder
+  configurations C = π⁻¹(D). The quotient theorems QA and QB of `combined/STRUCTURE_QUOTIENT.md`
+  give points for these configurations, except when π(X) is dense and dim R ≥ 3 (Question QW). So
+  this class is done for n = 5 (Corollary STQ₅).
 * **Steps 2–3: one reduction lemma for the rigid items** (constant leading data force, by Ax's
   theorem, a rational subspace along which W is fibred or flat; Lemmas EF, D2, D2₀, HD) and a
   **K-adic Newton polygon in two variables** for the higher-order items.
