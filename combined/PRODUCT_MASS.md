@@ -274,9 +274,8 @@ of algebraic growth ≤ K^{e₀}, so for e > e₀ every generic (ζ, 0) is in X_
 contradiction. The e at which X_e changes are rational. ∎
 
 * If the mass at e₁ charges the product of two open rays, Proposition QC of `STRUCTURE_QUOTIENT.md`
-  gives exponential points. What is left
-  (Question QW there) is mass that sits only on Re y′ = 0 or Re z = 0, where a contact corresponds
-  to points over the compact part of W′ or of the fibre curve.
+  gives exponential points. Mass that sits only on Re y′ = 0 or Re z = 0 is treated in
+  `WEIGHTED_WALLS.md`.
 
 ## 5. Numerics [N]
 

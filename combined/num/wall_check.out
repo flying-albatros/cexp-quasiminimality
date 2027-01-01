@@ -1,0 +1,25 @@
+irrational conormal q = (1, sqrt 2), c = sqrt 3
+  K =    3: log|t| =  -17.693174, log v =  (-0.57778407 + 0.56299278j), residual < 1e-61
+  K =   10: log|t| =  -59.484925, log v =  (-0.57814261 + 0.56012461j), residual < 1e-137
+  K =   30: log|t| =  -178.47992, log v =  (-0.57760566 + 0.56441592j), residual < 1e-296
+  K =  100: log|t| =  -594.98384, log v =  (-0.57737419 + 0.56625519j), residual < 1e-855
+the same with a = 0.3: Re q.z ~ -0.6 pi K
+  K =    3: log|t| =  -17.682958, log v =   (-5.6581509 + 0.84270313j), residual < 1e-76
+  K =   10: log|t| =  -59.481853, log v =   (-18.849556 + 0.84202816j), residual < 1e-122
+  K =   30: log|t| =  -178.47889, log v =   (-56.548668 + 0.84853597j), residual < 1e-296
+  K =  100: log|t| =  -594.98353, log v =   (-188.49556 + 0.85132566j), residual < 1e-855
+the same with a = -0.3: Re q.z ~ 0.6 pi K
+  K =    3: log|t| =  -17.825132, log v =    (2.2891038 + 0.37020074j), residual < 1e-81
+  K =   10: log|t| =  -59.526296, log v =    (7.8075179 + 0.34886089j), residual < 1e-116
+  K =   30: log|t| =  -178.49369, log v =    (23.423225 + 0.35147511j), residual < 1e-299
+  K =  100: log|t| =  -594.98797, log v =    (78.077417 + 0.35263063j), residual < 1e-855
+q = (1,0), c = 1, value e^d = -2 attained
+  K =    3: log|t| =  -17.684296, log v =     (0.69314731 + 3.088541j), residual < 1e-80
+  K =   10: log|t| =   -59.48198, log v =    (0.69314718 + 3.1256772j), residual < 1e-122
+  K =   30: log|t| =  -178.47891, log v =    (0.69314718 + 3.1362875j), residual < 1e-298
+  K =  100: log|t| =  -594.98353, log v =    (0.69314718 + 3.1400011j), residual < 1e-855
+q = (0,1), c = 1, value 1 omitted, decaying term 1/y2
+  K =    3: log|t| =  -18.014817, log v =    (-2.9366065 - 1.5973205j), residual < 1e-82
+  K =   10: log|t| =  -59.581726, log v =    (-4.1404727 - 1.5787541j), residual < 1e-139
+  K =   30: log|t| =  -178.51221, log v =    (-5.2390756 - 1.5734489j), residual < 1e-297
+  K =  100: log|t| =  -594.99353, log v =    (-6.4430474 - 1.5715921j), residual < 1e-855

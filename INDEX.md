@@ -19,7 +19,7 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary M2g (almost every linear position) | [P] | 174 | 1. Statement |
 | Corollary M2g_ℝ (real X) | [P, Gal] | 216 | 1. Statement |
 | Lemma G4 (the planes of D2 cannot be all of C) | [P] | 592 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 691 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Theorem M2_V | [P] | 692 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -616,23 +616,23 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma AS (L·log\|s\| is onto) | [P] | 42 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
-| Theorem RC (real components) | [P] | 80 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
-| Lemma LOC (where the solutions sit) | [P] | 117 | 2. Real components in one rational hyperplane |
-| Theorem STR (structure) | [P] | 222 | 3. The structure theorem |
-| Corollary STR₄ (n = 4 without Gallinaro's theorem) | [P] | 241 | 3. The structure theorem |
-| Lemma LBT (no cancellation) | [P] | 301 | 4.1 The function on log W′ |
-| Theorem QA (quotient theorem, case A, r = 2) | [P] | 346 | 4.2 The theorem |
-| Example QK (points only over the compact part of W′ at leading order) | [P] | 416 | 4.2 The theorem |
-| Theorem OVA (omitted values) | [P] | 437 | 5.1 Omitted values do not catch the quotient points |
-| Lemma FCH (characters that omit a value) | [P] | 587 | 5.2 The theorem |
-| Theorem QB (quotient theorem, case B) | [P] | 597 | 5.2 The theorem |
-| Theorem STQ (what (S) and (Q) give) | [P] | 638 | 6. Structure and quotient together |
-| Corollary STQ₅ (n = 5) | [P] | 648 | 6. Structure and quotient together |
-| Corollary QM₄ (cones of planes without (E), n = 4) | [P] | 654 | 6. Structure and quotient together |
-| Corollary QU (unpinned sheets of varying direction, n = 4) | [P] | 664 | 6. Structure and quotient together |
-| Proposition QC (weighted contacts) | [P] | 687 | 7. What is left of (Q): case A with r ≥ 3 |
-| Question QW (weighted cones, case A, r ≥ 3) | [C] | 706 | 7. What is left of (Q): case A with r ≥ 3 |
+| Lemma AS (L·log\|s\| is onto) | [P] | 43 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
+| Theorem RC (real components) | [P] | 81 | 1. Amoebas of surfaces, and real components in no rational hyperplane |
+| Lemma LOC (where the solutions sit) | [P] | 118 | 2. Real components in one rational hyperplane |
+| Theorem STR (structure) | [P] | 223 | 3. The structure theorem |
+| Corollary STR₄ (n = 4 without Gallinaro's theorem) | [P] | 242 | 3. The structure theorem |
+| Lemma LBT (no cancellation) | [P] | 302 | 4.1 The function on log W′ |
+| Theorem QA (quotient theorem, case A, r = 2) | [P] | 347 | 4.2 The theorem |
+| Example QK (points only over the compact part of W′ at leading order) | [P] | 417 | 4.2 The theorem |
+| Theorem OVA (omitted values) | [P] | 438 | 5.1 Omitted values do not catch the quotient points |
+| Lemma FCH (characters that omit a value) | [P] | 588 | 5.2 The theorem |
+| Theorem QB (quotient theorem, case B) | [P] | 598 | 5.2 The theorem |
+| Theorem STQ (what (S) and (Q) give) | [P] | 639 | 6. Structure and quotient together |
+| Corollary STQ₅ (n = 5) | [P] | 649 | 6. Structure and quotient together |
+| Corollary QM₄ (cones of planes without (E), n = 4) | [P] | 655 | 6. Structure and quotient together |
+| Corollary QU (unpinned sheets of varying direction, n = 4) | [P] | 665 | 6. Structure and quotient together |
+| Proposition QC (weighted contacts) | [P] | 688 | 7. What is left of (Q): case A with r ≥ 3 |
+| Question QW (case A, r ≥ 3) | [C] | 711 | 7. What is left of (Q): case A with r ≥ 3 |
 
 ## `combined/SURFACE_FIBRES.md`
 
@@ -652,6 +652,14 @@ file and line, section. Find a result here, then read only that part of the note
 | Proposition E⁺₂_V | [P] | 845 | 7a. Multiple real factors at a corner (Proposition E⁺₂_V, Corollaries Z⁺₂_V, KS₂_V) |
 | Corollary Z⁺₂_V (density) | [P] | 883 | 7a. Multiple real factors at a corner (Proposition E⁺₂_V, Corollaries Z⁺₂_V, KS₂_V) |
 | Corollary KS₂_V (the blind case) | [P] | 906 | 7a. Multiple real factors at a corner (Proposition E⁺₂_V, Corollaries Z⁺₂_V, KS₂_V) |
+
+## `combined/WEIGHTED_WALLS.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Lemma LVW (values close to a finite set) | [P] | 35 | 1. Values at lattice points |
+| Theorem WW (weighted walls) | [P] | 70 | 2. Contacts on a wall |
+| Corollary WWQ (case A) | [P] | 222 | 3. What is left of case A |
 
 ## `proof_side/BADPOINT.md`
 

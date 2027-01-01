@@ -758,8 +758,8 @@ quotient variable and the r − 2 fibre coordinates of X; Question QW there stat
 For n = 5 the residue is empty.
 
 * **What would finish n ≥ 6 for this class** (X a complete intersection, C generically reduced, W
-  schön): the configurations C = π⁻¹(D) in case A with r ≥ 3 (Question QW of
-  `STRUCTURE_QUOTIENT.md`, Theorem STQ there).
+  schön): the configurations C = π⁻¹(D) in case A with r ≥ 3, in the two cases left by Corollary WWQ
+  of `WEIGHTED_WALLS.md` (Question QW of `STRUCTURE_QUOTIENT.md`).
 * **Where rotundity is used.** In Lemma D2(c) (case A or B), and through freeness of X in
   Corollaries RPₙ, KD₅ and Theorem SR(d). Lemma FPₙ and Theorem SR use only that W is free.
   Rotundity of X × W does not exclude the configurations C = π⁻¹(D): Example SR₅ is rotund.

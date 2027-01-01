@@ -57,9 +57,10 @@ intersection with generically reduced cone and W schön (§2.3).
    every component of one product. For n ≥ 5, for X a complete intersection with C generically
    reduced and W schön, it is done for n = 5 (Corollary STQ₅ of `combined/STRUCTURE_QUOTIENT.md`
    [P]). For n ≥ 6 one configuration is left (Theorem STQ there; §2.3): C = π⁻¹(D) for one fibration
-   subspace R of W with 3 ≤ dim R ≤ n − 3 and π(X) dense. The proof is a structure theorem (Theorem
-   STR there: all-bad products are one-direction cylinders) and a quotient theorem (Theorems QA and
-   QB there: they have points after all). The n = 4 global steps (Theorems H, HR, Lemma G4) do not
+   subspace R of W with 3 ≤ dim R ≤ n − 3 and π(X) dense, and there only two special cases
+   (Corollary WWQ of `combined/WEIGHTED_WALLS.md`). The proof is a structure theorem (Theorem STR
+   there: all-bad products are one-direction cylinders) and a quotient theorem (Theorems QA and QB
+   there: they have points after all). The n = 4 global steps (Theorems H, HR, Lemma G4) do not
    generalise, and the analogue of Lemma G4 is false for every n ≥ 5 (Example SR₅ of
    `combined/GLOBAL_N5.md`).
    * `combined/GLOBAL_N4.md` §1 assesses the global approaches: counting (Kazarnovskii), Gallinaro's
@@ -146,10 +147,13 @@ Route B (§4) survives only in a weakened form.
     fans of the quotient curve and of the fibre curve (Proposition MWC of
     `combined/PRODUCT_MASS.md`). If the mass charges an open cone, there are points (Proposition QC
     of `combined/STRUCTURE_QUOTIENT.md`).
-  * *What is missing* (Question QW of that note): the case in which, for every e, the mass sits only
-    on contacts with Re y′ = 0 or Re z = 0. Needed are a chart on such a wall with the two scales K
-    and K^e, and a replacement for Theorem QA when X_e has a real component. The first case is n =
-    6, dim R = 3.
+    The same holds if it charges a wall Re y′ = 0 or Re z = 0 off Re y = 0 (Theorem WW of
+    `combined/WEIGHTED_WALLS.md`), outside the exception (i) below.
+  * *What is missing* (Question QW of `combined/STRUCTURE_QUOTIENT.md`; Corollary WWQ of
+    `combined/WEIGHTED_WALLS.md`): (i) X contained in a hypersurface {q·z = P(y′)}, z the
+    coordinates along R, q rational, P a polynomial of degree ≥ 2; (ii) all mass of all X_e on
+    imaginary points, where two equations at the scales K and K^e have to be solved near a real
+    component of X_e. The first case is n = 6, dim R = 3.
 
   X not a complete intersection, C not generically reduced, and W not schön are not treated for n ≥
   5, except when (Q) alone applies: Theorems QA and QB need none of these hypotheses.
@@ -346,7 +350,8 @@ Every [P] result. In order of how much rests on it:
    (`combined/GLOBAL_N5.md`), and all of `combined/POSITIVE_MASS.md`, above all Lemmas SMP and HI,
    Propositions NRP, FF and PF, and Theorem LSₙ; Theorems RIG and WPF of `combined/PRODUCT_MASS.md`
    (steps 3–6 of the first; in the second the limits Z_β at a real point, and the use of
-   Kalkbrener–Sturmfels' theorem), on which Theorem NEX rests; and, in
+   Kalkbrener–Sturmfels' theorem), on which Theorem NEX rests; Lemma LVW and Theorem WW of
+   `combined/WEIGHTED_WALLS.md` (the change of N in case (II), and step 3); and, in
    `combined/STRUCTURE_QUOTIENT.md`, Lemmas AS and LOC and Theorem RC, then the quotient theorems:
    Lemma LBT and Theorem QA (the Wronskian bound and the use of Lemma SMP), and Theorem OVA (the
    case division, and van der Waerden's theorem in cases I–III) with Theorem QB.

@@ -21,9 +21,10 @@ checked by an outside expert.
   omitted by a character do not catch all quotient points.
 * §6. Together: for n = 5, X a complete intersection with C generically reduced and W schön, X × W
   has infinitely many exponential points (Corollary STQ₅). For n ≥ 6 what is left is case A with 3 ≤
-  dim R ≤ n − 3 (Theorem STQ). For n = 4 a cone made of planes without (E), of any multiplicity,
-  gives points (Corollary QM₄).
-* §7. The open part of (Q): Question QW, with the weighted contacts of Proposition QC.
+  dim R ≤ n − 3 (Theorem STQ), narrowed further in `WEIGHTED_WALLS.md`. For n = 4 a cone made of
+  planes without (E), of any multiplicity, gives points (Corollary QM₄).
+* §7. The open part of (Q): the weighted contacts of Proposition QC, and the two cases left by
+  `WEIGHTED_WALLS.md` (Question QW).
 * §8. A sketch for dim W ≥ 3 and for non-products.
 * Existence only. Density is not treated.
 
@@ -703,20 +704,23 @@ conserved for K large. So there is an exponential point with |y′| ≍ K. ∎
   cones, Lemma KZM(d) of `POSITIVE_MASS.md` gives a contact as in Proposition QC, and X × W has
   infinitely many exponential points.
 
-> **Question QW (weighted cones, case A, r ≥ 3) [C].** Let C = π^{−1}(D) with 3 ≤ r ≤ n − 3 and π(X)
-> dense, and suppose that for every e > 1 the mass of X_e for −F′ × −F_R sits on {Re y′ = 0} ∪ {Re z
-> = 0}. Does X × W have infinitely many exponential points, near these contacts?
+* **Mass off the imaginary points is enough**, except in one case. By Theorem WW of
+  `WEIGHTED_WALLS.md`, if the mass of some X_e charges {Re y ≠ 0}, X × W has infinitely many
+  exponential points, or X ⊆ {q·z = P(y′)} with q a rational covector on R and deg P ≥ 2.
 
-* **Contacts on a wall.** A contact with Re y′ ∈ ℝ_{>0}u, Re z = 0 corresponds to points over a
-  puncture of W′ and over the compact part of the fibre curve; one with Re y′ = 0, Re z ∈ ℝ_{>0}v to
-  points over the compact part of W′. At the walls of W itself the analogue is Corollary FK1 of
-  `FACE_KRONECKER.md` with Theorem LSₙ of `POSITIVE_MASS.md`: there one equation is solved on a
-  boundary curve, and a Kronecker argument moves its data. For X_{e₁} the two scales K and K^{e₁}
-  have to be moved together. This is not done.
-* **Contacts with Re y′ = Re z = 0** carry the mass only if X_{e₁} has a component whose real points
-  are Zariski dense (as in Lemma MC of `POSITIVE_MASS.md`). For r = 2, §4 replaces the charts by an
-  argument with one function on log W′. For r ≥ 3 there are two equations, and no such argument is
-  known.
+> **Question QW (case A, r ≥ 3) [C].** Let C = π^{−1}(D) with 3 ≤ r ≤ n − 3 and π(X) dense. Does X ×
+> W have infinitely many exponential points in the two cases left by Corollary WWQ of
+> `WEIGHTED_WALLS.md`?
+> * (i) X ⊆ {q·z = P(y′)}, 0 ≠ q ∈ (R ∩ ℤⁿ)^*, P a polynomial of degree ≥ 2.
+> * (ii) For every e > 1 the mass of X_e for −F′ × −F_R lies on iℝⁿ. Then some X_{e₁} has a
+>   component in which the imaginary points are Zariski dense.
+
+* **On (i).** On the fibre of W over p the equation reads s_R^q = e^{P(y′)}, y′ = 2πiκ′ + l(p). It
+  leaves finitely many points of the fibre curve, and the second equation of X has to be solved by
+  the choice of p. This asks for a combination of Theorems OVA and QA.
+* **On (ii).** For r = 2, §4 replaces the charts by an argument with one function on log W′. For r ≥
+  3 there are two equations at the two scales K and K^{e₁}. The analogue at a real component of C is
+  Theorem RC(a), with Lemma AS as its global input.
 * The first case is n = 6, k = r = 3.
 
 ## 8. Beyond products with a surface (sketch)
