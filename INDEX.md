@@ -19,7 +19,7 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary M2g (almost every linear position) | [P] | 174 | 1. Statement |
 | Corollary M2g_ℝ (real X) | [P, Gal] | 216 | 1. Statement |
 | Lemma G4 (the planes of D2 cannot be all of C) | [P] | 592 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 692 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Theorem M2_V | [P] | 693 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -210,6 +210,13 @@ file and line, section. Find a result here, then read only that part of the note
 |---|---|---|---|
 | Theorem KGER |  | 73 | 3. The K-adic End–Rouché theorem |
 | Theorem G_V (generic existence for non-products) |  | 123 | 4. Generic existence for non-products |
+
+## `combined/FIXED_BASE.md`
+
+| Statement | Label | Line | Section |
+|---|---|---|---|
+| Lemma FBR (Rouché over a fixed base point) | [P] | 37 | 1. The theorem |
+| Theorem PHX (exact character equation) | [P] | 50 | 1. The theorem |
 
 ## `combined/GENERAL_V.md`
 

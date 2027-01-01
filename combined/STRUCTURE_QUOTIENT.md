@@ -711,13 +711,14 @@ conserved for K large. So there is an exponential point with |y′| ≍ K. ∎
 > **Question QW (case A, r ≥ 3) [C].** Let C = π^{−1}(D) with 3 ≤ r ≤ n − 3 and π(X) dense. Does X ×
 > W have infinitely many exponential points in the two cases left by Corollary WWQ of
 > `WEIGHTED_WALLS.md`?
-> * (i) X ⊆ {q·z = P(y′)}, 0 ≠ q ∈ (R ∩ ℤⁿ)^*, P a polynomial of degree ≥ 2.
+> * (i) X = {q·z = P(y′), G(y′, z̃) = 0}, 0 ≠ q ∈ (R ∩ ℤⁿ)^*, P a polynomial of degree ≥ 2, z̃ the
+>   other coordinates of z, and the top form of G in z̃ is u(y′)g₀(z̃), with (b), (c) of Theorem PHX
+>   of `FIXED_BASE.md`.
 > * (ii) For every e > 1 the mass of X_e for −F′ × −F_R lies on iℝⁿ, and every component that
 >   carries it is real and lies in {q·y′ = 0} or in {q·z = A(y′)}, with q a rational covector.
 
-* **On (i).** On the fibre of W over p the equation reads s_R^q = e^{P(y′)}, y′ = 2πiκ′ + l(p). It
-  leaves finitely many points of the fibre curve, and the second equation of X has to be solved by
-  the choice of p. This asks for a combination of Theorems OVA and QA.
+* **On (i).** All other G are settled by Theorem PHX, with points for which 2πiκ′ is fixed and only
+  the lattice part of z tends to infinity. Left are the directions near real zeros of g₀.
 * **On (ii).** For r = 2, §4 replaces the charts by an argument with one function on log W′. For r ≥
   3 there are two equations at the two scales K and K^{e₁}. All other real components of X_{e₁} with
   mass give points, outside (i) (Theorems RWD, RWH of `WEIGHTED_WALLS.md`). In (ii) the value of a

@@ -398,21 +398,22 @@ the rows such that
 > cone C is generically reduced, W ⊆ (ℂ^×)ⁿ a schön surface, X × W free and rotund. If X × W has
 > only finitely many exponential points, then C = π^{−1}(D) for one R ∈ 𝓡_min(W), 3 ≤ dim R ≤ n − 3,
 > π(X) is dense, and
-> * (i) X ⊆ {q·z = P(y′)} as in (PH), or
+> * (i) X ⊆ {q·z = P(y′)} as in (PH), and the second equation of X satisfies (a), (b), (c) of
+>   Theorem PHX of `FIXED_BASE.md`, or
 > * (ii) for every e > 1 the mass T ∧ [X_e] lies on iℝⁿ; for some e₁ it is not 0; and every
 >   component Z of X_{e₁} that carries mass is real and satisfies (RN) or (RR) of Theorem RWH: Z ⊆
 >   {q·y′ = 0} or Z ⊆ {q·z = A(y′)}, with q rational.
 
-*Proof.* Theorem STQ of `STRUCTURE_QUOTIENT.md` gives the first part. Suppose (i) fails. By Theorem
-WW the mass lies on iℝⁿ, and by Proposition MWC of `PRODUCT_MASS.md` it is not 0 for some e₁. Let Z
-carry mass. The mass charges no set of zero (n − 2)-dimensional measure (Lemma KZM(c) of
-`POSITIVE_MASS.md`), so Z ∩ iℝⁿ has dimension n − 2, and Z is real. Z is not D′ × R_ℂ or N_ℂ × Y′,
-since these carry no mass. Theorem RWH applies. ∎
+*Proof.* Theorem STQ of `STRUCTURE_QUOTIENT.md` gives the first part. If (PH) holds, Theorem PHX
+gives (i). Suppose (PH) fails. By Theorem WW the mass lies on iℝⁿ, and by Proposition MWC of
+`PRODUCT_MASS.md` it is not 0 for some e₁. Let Z carry mass. The mass charges no set of zero (n −
+2)-dimensional measure (Lemma KZM(c) of `POSITIVE_MASS.md`), so Z ∩ iℝⁿ has dimension n − 2, and Z
+is real. Z is not D′ × R_ℂ or N_ℂ × Y′, since these carry no mass. Theorem RWH applies. ∎
 
-* **On (i).** In (PH) the equation q·z = P(y′) has one unknown less. On the fibre of W over p it
-  reads s_R^q = e^{P(2πiκ′ + l(p))}. It determines finitely many points of the fibre curve for each
-  p, and the second equation of X has to be solved by the choice of p. A combination of Theorems OVA
-  and QA is needed.
+* **On (i).** In (PH) the first equation is exact. So one can fix the lattice part of y′ and let
+  only that of z tend to infinity. This gives points unless the second equation G(y′, z̃) = 0 has
+  the top form u(y′)g₀(z̃) in z̃, with u without usable zeros and g₀ hyperbolic in certain
+  directions. See `FIXED_BASE.md` §2 for what is left.
 * **On (ii).** In (RN) the value of the character s′^q on the quotient curve is prescribed to
   leading order, so p is no longer free, or runs into a puncture if the value is omitted, and the
   second equation has to be solved on the fibre curve over p. In (RR) the value of s_R^q is
