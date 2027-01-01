@@ -19,7 +19,7 @@ file and line, section. Find a result here, then read only that part of the note
 | Corollary M2g (almost every linear position) | [P] | 174 | 1. Statement |
 | Corollary M2g_ℝ (real X) | [P, Gal] | 216 | 1. Statement |
 | Lemma G4 (the planes of D2 cannot be all of C) | [P] | 592 | 3a. The residue for n = 4 |
-| Theorem M2_V | [P] | 692 | 4. Non-products with surface fibres (Theorem M2_V) |
+| Theorem M2_V | [P] | 693 | 4. Non-products with surface fibres (Theorem M2_V) |
 
 ## `combined/BOUNDARY_EAC.md`
 
@@ -657,9 +657,10 @@ file and line, section. Find a result here, then read only that part of the note
 
 | Statement | Label | Line | Section |
 |---|---|---|---|
-| Lemma LVW (values close to a finite set) | [P] | 35 | 1. Values at lattice points |
-| Theorem WW (weighted walls) | [P] | 70 | 2. Contacts on a wall |
-| Corollary WWQ (case A) | [P] | 222 | 3. What is left of case A |
+| Lemma LVW (values close to a finite set) | [P] | 37 | 1. Values at lattice points |
+| Theorem WW (weighted walls) | [P] | 72 | 2. Contacts on a wall |
+| Theorem RWD (real components that dominate both factors) | [P] | 227 | 3. Real components of a weighted cone |
+| Corollary WWQ (case A) | [P] | 324 | 4. What is left of case A |
 
 ## `proof_side/BADPOINT.md`
 

@@ -1,0 +1,30 @@
+ray v -> 0, a = (0.0, 0.0)
+  K =    4: t = (-1.1937852 + 0.67594612j), Re(log coordinate)/K = -0.37091382, |t - t0| = 0.186, residual < 1e-90
+  K =   16: t = (-1.1117042 + 0.74142056j), Re(log coordinate)/K = -0.23395027, |t - t0| = 0.083, residual < 1e-239
+  K =   64: t = (-1.0336973 + 0.77405761j), Re(log coordinate)/K =  -0.2099844, |t - t0| = 0.0016, residual < 1e-814
+ray v -> -1, a = (0.0, 0.0)
+  K =    4: t =  (0.5218484 + 0.24222876j), Re(log coordinate)/K = -0.11637719, |t - t0| = 0.0413, residual < 1e-96
+  K =   16: t = (0.49927637 + 0.24382019j), Re(log coordinate)/K = -0.16867103, |t - t0| = 0.0255, residual < 1e-239
+  K =   64: t =  (0.49175916 + 0.2601904j), Re(log coordinate)/K = -0.17116584, |t - t0| = 0.00746, residual < 1e-814
+ray v -> oo, a = (0.0, 0.0)
+  K =    4: t = (-1.6686663 + 0.30541965j), Re(log coordinate)/K = -0.21717061, |t - t0| = 0.103, residual < 1e-88
+  K =   16: t = (-1.6537704 + 0.36435738j), Re(log coordinate)/K = -0.24314586, |t - t0| = 0.0428, residual < 1e-239
+  K =   64: t =  (-1.6285473 + 0.4136567j), Re(log coordinate)/K =  -0.2357879, |t - t0| = 0.0126, residual < 1e-814
+ray v -> 0, a = (0.3, -0.1)
+  K =    4: t = (0.38515544 - 0.0012730266j), Re(log coordinate)/K =  -2.8711584, |t - t0| = 0.194, residual < 1e-97
+  K =   16: t = (0.32430909 + 0.22808345j), Re(log coordinate)/K =  -2.9207387, |t - t0| = 0.0447, residual < 1e-239
+  K =   64: t = (0.33849804 + 0.20164987j), Re(log coordinate)/K =  -2.8960426, |t - t0| = 0.0147, residual < 1e-814
+ray v -> -1, a = (0.3, -0.1)
+  no point of Theta on this open ray for the sampled phases
+ray v -> oo, a = (0.3, -0.1)
+  K =    4: t =  (1.7918778 + 0.46966893j), Re(log coordinate)/K =  -2.3043402, |t - t0| = 0.454, residual < 1e-93
+  K =   16: t =  (1.6334475 + 0.94493607j), Re(log coordinate)/K =   -2.301894, |t - t0| = 0.0466, residual < 1e-239
+  K =   64: t =  (1.6451839 + 0.91387841j), Re(log coordinate)/K =   -2.292097, |t - t0| = 0.0134, residual < 1e-814
+ray v -> 0, a = (-0.2, 0.25)
+  no point of Theta on this open ray for the sampled phases
+ray v -> -1, a = (-0.2, 0.25)
+  K =    4: t = (0.31633066 + 0.17077419j), Re(log coordinate)/K =   -2.318425, |t - t0| = 0.00223, residual < 1e-94
+  K =   16: t = (0.31527084 + 0.17038936j), Re(log coordinate)/K =   -2.316561, |t - t0| = 0.00163, residual < 1e-239
+  K =   64: t = (0.31468117 + 0.17106157j), Re(log coordinate)/K =  -2.3160399, |t - t0| = 0.000746, residual < 1e-814
+ray v -> oo, a = (-0.2, 0.25)
+  no point of Theta on this open ray for the sampled phases

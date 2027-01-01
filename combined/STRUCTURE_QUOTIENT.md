@@ -712,15 +712,16 @@ conserved for K large. So there is an exponential point with |y′| ≍ K. ∎
 > W have infinitely many exponential points in the two cases left by Corollary WWQ of
 > `WEIGHTED_WALLS.md`?
 > * (i) X ⊆ {q·z = P(y′)}, 0 ≠ q ∈ (R ∩ ℤⁿ)^*, P a polynomial of degree ≥ 2.
-> * (ii) For every e > 1 the mass of X_e for −F′ × −F_R lies on iℝⁿ. Then some X_{e₁} has a
->   component in which the imaginary points are Zariski dense.
+> * (ii) For every e > 1 the mass of X_e for −F′ × −F_R lies on iℝⁿ, and the components that carry
+>   it have a hypersurface as image in ℂ^k or in R_ℂ.
 
 * **On (i).** On the fibre of W over p the equation reads s_R^q = e^{P(y′)}, y′ = 2πiκ′ + l(p). It
   leaves finitely many points of the fibre curve, and the second equation of X has to be solved by
   the choice of p. This asks for a combination of Theorems OVA and QA.
 * **On (ii).** For r = 2, §4 replaces the charts by an argument with one function on log W′. For r ≥
-  3 there are two equations at the two scales K and K^{e₁}. The analogue at a real component of C is
-  Theorem RC(a), with Lemma AS as its global input.
+  3 there are two equations at the two scales K and K^{e₁}. Real components of X_{e₁} that dominate
+  both factors give points (Theorem RWD of `WEIGHTED_WALLS.md`). In (ii) one of the two equations
+  involves only y′, or only z, at leading order.
 * The first case is n = 6, k = r = 3.
 
 ## 8. Beyond products with a surface (sketch)

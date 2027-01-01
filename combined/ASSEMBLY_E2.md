@@ -661,8 +661,9 @@ fibre of the coincidence character. Non-real ones with (E) are good if they carr
 with dim R = 2 and in case B. So:
 * for n = 5 nothing is left (Corollary STQ₅ of `STRUCTURE_QUOTIENT.md`);
 * for n ≥ 6 a product is missed only if C = π⁻¹(D) with π(X) dense and 3 ≤ dim R ≤ n − 3 (Theorem
-  STQ there), and X ⊆ {q·z = P(y′)} or all weighted cones X_e have their mass on imaginary points
-  (Corollary WWQ of `WEIGHTED_WALLS.md`, Question QW).
+  STQ there), and X ⊆ {q·z = P(y′)} or all weighted cones X_e have their mass on real components
+  whose image in ℂⁿ/R_ℂ or R_ℂ is a hypersurface (Corollary WWQ of `WEIGHTED_WALLS.md`, Question
+  QW).
 
 ## 4. Non-products with surface fibres (Theorem M2_V)
 

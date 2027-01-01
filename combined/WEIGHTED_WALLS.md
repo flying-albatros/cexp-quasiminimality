@@ -10,9 +10,11 @@ outside expert.
 * §2. **Theorem WW.** If some X_e has mass outside Re y = 0, X × W has infinitely many exponential
   points, unless X lies in a hypersurface {q·z = P(y′)} with q a rational covector on R and P a
   polynomial of degree ≥ 2.
-* §3. What is left of Question QW: (i) X ⊆ {q·z = P(y′)}; (ii) all mass of all X_e on imaginary
-  points, so that X_e has a real component.
-* §4. Numerics: `num/wall_check.py`.
+* §3. **Theorem RWD.** If some X_e has a real component that dominates N_ℂ and R_ℂ, the same
+  conclusion holds.
+* §4. What is left of Question QW: (i) X ⊆ {q·z = P(y′)}; (ii) all mass of all X_e on real
+  components whose image in N_ℂ or R_ℂ is a hypersurface.
+* §5. Numerics: `num/wall_check.py`, `num/realweight_check.py`.
 
 **Notation.** N is a rational complement of R, ℂⁿ = N_ℂ × R_ℂ, y = (y′, z), k = dim N = n − r. F′ =
 {u_P} and F_R = {v_Q} are the fans of `POSITIVE_MASS.md` §5. T := T_{−F′} ⊗ T_{−F_R}. X_e is the
@@ -217,36 +219,140 @@ be the finite set of values in ℂ^× that it omits. On the sheet δ_KX̃_K use 
   fibre over P, there is no solution near this fibre. Then points have to come from other fibres,
   where l(p) is not constant modulo u_P, as in Theorem OVA of `STRUCTURE_QUOTIENT.md`.
 
-## 3. What is left of case A
+## 3. Real components of a weighted cone
+
+Call a component Z of X_e *real* if Z ∩ iℝⁿ is Zariski dense in Z. Z *dominates* N (or R) if its
+projection to N_ℂ (or R_ℂ) is dense.
+
+> **Theorem RWD (real components that dominate both factors) [P].** Let X, W, R be as in Theorem WW,
+> and suppose that for some rational e > 1 a real component Z of X_e dominates N_ℂ and R_ℂ. Then X ×
+> W has infinitely many exponential points, or (PH) holds.
+
+*Proof.* Suppose that there are only finitely many exponential points.
+
+**Step 0. The data.** Let 𝒪 be an open set of smooth points ix of Z ∩ iℝⁿ, Zariski dense in Z, near
+which a sheet X̃_K = {H_K = 0} of δ_K^{−1}X is given as in step 0 of Theorem WW, now with H_K =
+(H_K¹, H_K²) holomorphic in (K^{−1/N₁}, y), H_∞ = 0 equations of Z, real in the sense that H_∞(iℝⁿ)
+⊆ iℝ², and dH_∞(ix) = L(x) = (L′, L_R) a real 2 × n matrix. Z dominates N_ℂ iff L_R has rank 2 at
+generic points, as the kernel of T Z → N_ℂ is ker L_R. Likewise for R and L′. So we may suppose that
+L′ and L_R have rank 2 on 𝒪. Hence the L_Rv_Q span ℝ² and have a positive combination equal to 0.
+Let Φ be the fan of the rays ℝ_{≥0}(−L_Rv_Q), L_Rv_Q ≠ 0. The components of ℝ² ∖ Φ are open sectors
+of angle < π. *We use:*
+  (8) if ν ≠ 0 is a linear form on ℝ², some ν(L′u_P) is > 0 and some is < 0;
+   for otherwise all are 0 by balancing, and νL′ = 0.
+   * *Lattice points.* For κ ∈ L₀ put c_κ := K^eH_K(δ_K^{−1}(2πiκ)) ∈ ℂ². As L_R has rank 2, for
+     every κ′ we can choose κ_R such that Im c_κ = O(1), and δ_K^{−1}(2πκ) → x for suitable κ′. On
+     {Im H_K = O(K^{−e})} near ix, Re H_K has an expansion in powers of K^{−1/N₁}. Let K^{−η}a(x),
+     η > 0, a ≢ 0, be its first term (η = ∞ if there is none). For y = 2πiκ + (l, ζ) with |l| ≤ CT,
+     |ζ| ≤ CK^{e−1}T, 1 ≤ T = o(K),
+     (9) K^eH_K(δ_K^{−1}y) = c_κ + K^{e−1}L′l + L_Rζ + o(K^{e−1}T).
+
+**Step 1. η < 1.** Shrink 𝒪 such that a(x) ≠ 0 on 𝒪. Put T := K^{1−η}, so T → ∞, T = o(K), and c_κ =
+K^{e−1}T(a(x) + o(1)). Let 𝒮 be the star of the segments a + ℝ_{≥0}(−L′u_P) ⊆ ℝ². It does not lie in
+the closure of one sector: a linear form ν that is > 0 on this closure off 0 would be bounded below
+on 𝒮, against (8). So one of the following holds.
+   * *(α) a lies in an open ray of Φ, that of −L_Rv_Q.* Let λ be a linear form with kernel ℝL_Rv_Q.
+     λL′ and λL_R are not 0. This is case (I) of Theorem WW for Y = π_v(Z), v = v_Q, with the
+     conormal ϱ = λL, except that the contact lies over Re = 0. In (4) we have Re K^eS_K =
+     −K^{e−1}T(s₀ + o(1)), s₀ > 0, at the base point, and it changes by O(K^{e−1}(1 + |l(b)|)). In
+     (Ia), (Ib) |l(b)| = O(1 + |Re c_K|), c_K the number there, that is K^{1−e}λ(c_κ) up to a term
+     o(T), and λ(a) = 0. So |l(b)| = o(T), and Re K^eS_K → −∞ at the solutions: t = e^{K^eσ} is
+     exponentially small, as needed. As ϱ_R = λL_R ≠ 0, (Ia) or (Ib) gives exponential points.
+   * *(β′) Some segment a + ℝ_{>0}(−L′u_P) crosses an open ray ℝ_{>0}(−L_Rv_Q) transversally.* Take
+     a crossing of D_Q with a curve D_j over P, and the coordinates there such that l = Tωu_P +
+     O(1), ζ = K^{e−1}Tω′v_Q + O(T). By (9) the limit equation is a + ωL′u_P + ω′L_Rv_Q = 0. It has
+     one solution, with ω, ω′ < 0. Rouché's theorem gives exponential points.
+   * *(β) a ∈ ℝ_{>0}L′u_P for some P.* If (α) and (β′) fail, 𝒮 leaves the closure of the sector of a
+     through 0, so we are in this case. As neither (α) nor (β′) can hold for any x ∈ 𝒪, after
+     shrinking 𝒪 we have a(x) = t₀(x)L′(x)u_P with t₀ > 0 and one P for all x ∈ 𝒪. This is case (II)
+     of Theorem WW for Y = π_v(Z), v = u_P, with the conormal ϱ = μL, μ a linear form with kernel
+     ℝL′u_P, and ϱ_R = μL_R ≠ 0, so (3) holds. Again the contact lies over Re = 0, but Re τ_K =
+     −K^{1−η}(t₀ + o(1)). *Step 2 of Theorem WW and its step 3 apply with T₀ := K^{1−η} in place of
+     K as the scale of Re τ*: the errors O(e^{−cK}) become O(e^{−cT₀}), which is smaller than every
+     power of K; in (IIa) T = |Re c_K| = o(K^{e−1}T₀), so τ = τ_K + O(KT/K^e) = τ_K + o(T₀); in
+     (IIb) the vertices of Γ are −t₀z_j/m_j; (IIc), (IId) and step 3 are unchanged. So there are
+     exponential points, or (PH) holds.
+
+**Step 2. η ≥ 1.** Now Re c_κ = K^{e−1}(a₁(x) + o(1)), with a₁ = a if η = 1 and 0 otherwise. Fix x ∈
+𝒪 and put Θ(p) := a₁ + L′log|s′(p)|, a pair of harmonic functions on B.
+   * *(a) Θ(p₀) lies in an open ray of Φ for some p₀*, that of −L_Rv_Q. Let λ be as in (α). λΘ is
+     harmonic and not constant, so we can move p₀ along {λΘ = 0} and suppose that there is a point
+     b₀ ∈ D_Q° over p₀, where D_Q → B̄ is étale. Near b₀, l = l(b) and ζ = K^{e−1}σv_Q + O(1), t =
+     e^{K^{e−1}σ}. Since K^{1−e}L_R(R ∩ ℤⁿ) becomes dense in ℝ², we can choose κ_R such that
+     K^{1−e}c_κ → a₁ + iβ with any given β ∈ ℝ². By (9) with T = 1 the limit equation is a₁ + iβ +
+     L′l(b) + σL_Rv_Q = 0. Choose β and σ₀ < 0 such that (b₀, σ₀) is a solution. It is isolated,
+     since λL′l is not constant. Rouché's theorem gives exponential points.
+   * *(b) Otherwise Θ(B) lies in {0} and the open sectors.* If {Θ = 0} were discrete, Θ would map B
+     ∖ {Θ = 0}, which is connected, to one sector. A linear form ν that is > 0 on its closure off 0
+     gives a harmonic function ν∘Θ ≥ 0 on B, with ν(L′u_P) ≤ 0 for all P, against (8). So {Θ = 0}
+     contains an analytic arc γ. Let ∂l be the derivative of l in a coordinate of B and d := L′∂l,
+     which is not ≡ 0. As Θ is constant on γ, d(p)·(tangent of γ) ∈ iℝ². So for p ∈ γ outside a
+     discrete set, d(p) is a complex multiple of a real vector d_ℝ(p) ≠ 0. Let μ_p be a real linear
+     form with kernel ℝd_ℝ(p). *The direction of μ_p is not constant on γ*: otherwise μL′∂l = 0 on
+     γ, hence on B, so μL′log|s′| is constant, and μL′u_P = 0 for all P, against (8). L_R has rank
+     2, so the direction of μ_pL_R is not constant either, and we can fix p₀ ∈ γ, outside a given
+     finite set, with μL_R ∉ ℝ·ℚ^r, μ := μ_{p₀}, d(p₀) ≠ 0.
+     * *Solving one row.* Let D be a linear form with D(d_ℝ(p₀)) = 1, and consider c_κ(p) :=
+       K^eH_K(δ_K^{−1}(2πiκ + (l(p), 0))), κ with Im c_κ(p₀) = O(1). As Θ(p₀) = 0, c_κ(p₀) =
+       o(K^{e−1}), and dc_κ/dp = K^{e−1}(d(p) + o(1)). So there is p_K → p₀ with D(c_κ(p_K)) = 0.
+       Put c^μ := μ(c_κ(p_K)) = o(K^{e−1}). A change of κ_R by w = o(K^{e−1}) moves p_K by
+       O(K^{1−e}|w|), and as μ(d(p_K)) → 0 it changes c^μ by 2πi μL_Rw + o(|w|). So we can suppose
+       Im c^μ = O(1).
+     * *Near p_K.* For p = p_K + K^{1−e}ω̃, ζ = log s_R and |ω̃|, |ζ| = O(T), 1 ≤ T = o(K^{e−1}),
+       the two rows are D(d(p₀))ω̃ + DL_Rζ + o(T) and c^μ + μL_Rζ + o(T).
+     * *|Re c^μ| → ∞ on a sequence.* Put T := |Re c^μ|. By balancing, μL_Rv_Q has both signs. Choose
+       Q with the sign of Re c^μ and ζ = Tσv_Q + O(1). The second row is ±1 + σμL_Rv_Q = 0 in the
+       limit, with σ < 0, and the first one determines ω̃/T. Rouché's theorem gives exponential
+       points.
+     * *Re c^μ bounded.* Since μL_R ∉ ℝ·ℚ^r, bounded changes of κ_R give Im c^μ any value up to
+       o(1). Re c^μ → c^* along a subsequence. μL_Rlog|s_R| is harmonic on the fibre curve of W over
+       p₀ and takes the value −c^* at some point. As in (Ib), now in the variables (ω̃, s_R) and
+       with T = 1, we get exponential points.
+
+In all cases there are infinitely many exponential points, as |κ| → ∞, or (PH) holds. ∎
+
+* **What is used.** That T ∧ [X_e] has mass on Z is not assumed; it follows, as some det(L′u_P,
+  L_Rv_Q) is not 0. No rationality condition on Z is needed in step 2: the second scale K^{e−1}
+  makes the lattice dense.
+* **Where domination is used.** If L_R has rank 1, the image of Z in N_ℂ is a hypersurface {g(y′) =
+  0}, and one of the two equations does not see z at leading order. If L′ has rank 1, the image in
+  R_ℂ is a hypersurface {g(z) = 0}, and one of them does not see y′. Then the imaginary parts cannot
+  be adjusted by κ_R alone, or the directions μ_p are constant.
+
+## 4. What is left of case A
 
 > **Corollary WWQ (case A) [P].** Let n ≥ 6, X ⊆ ℂⁿ a complete intersection of dimension n − 2 whose
 > cone C is generically reduced, W ⊆ (ℂ^×)ⁿ a schön surface, X × W free and rotund. If X × W has
 > only finitely many exponential points, then C = π^{−1}(D) for one R ∈ 𝓡_min(W), 3 ≤ dim R ≤ n − 3,
 > π(X) is dense, and
 > * (i) X ⊆ {q·z = P(y′)} as in (PH), or
-> * (ii) for every e > 1 the mass T ∧ [X_e] lies on iℝⁿ, and for some e₁ it is not 0. Then X_{e₁}
->   has a component whose real points are Zariski dense.
+> * (ii) for every e > 1 the mass T ∧ [X_e] lies on iℝⁿ; for some e₁ it is not 0; and every
+>   component Z of X_{e₁} that carries mass is real, and its image in N_ℂ or in R_ℂ is a
+>   hypersurface.
 
-*Proof.* Theorem STQ of `STRUCTURE_QUOTIENT.md`, Theorem WW, and Proposition MWC of
-`PRODUCT_MASS.md`. The mass charges no set of zero (n − 2)-dimensional measure (Lemma KZM(c)), so in
-(ii) some component Z has Z ∩ iℝⁿ of dimension n − 2, and its real points, up to the factor i, are
-Zariski dense. Here the map ζ ↦ iζ is replaced by (y′, z) ↦ (iy′, iz); *real* means that Z ∩ iℝⁿ is
-Zariski dense in Z. ∎
+*Proof.* Theorem STQ of `STRUCTURE_QUOTIENT.md` gives the first part. Suppose (i) fails. By Theorem
+WW the mass lies on iℝⁿ, and by Proposition MWC of `PRODUCT_MASS.md` it is not 0 for some e₁. Let Z
+carry mass. The mass charges no set of zero (n − 2)-dimensional measure (Lemma KZM(c) of
+`POSITIVE_MASS.md`), so Z ∩ iℝⁿ has dimension n − 2, and Z is real. By Theorem RWD Z does not
+dominate both factors. Z is not D′ × R_ℂ or N_ℂ × Y′, since these carry no mass. So L′ ≠ 0 and L_R ≠
+0 at generic points, and the image of Z in a factor that it does not dominate is a hypersurface. ∎
 
 * **On (i).** In (PH) the equation q·z = P(y′) has one unknown less. On the fibre of W over p it
   reads s_R^q = e^{P(2πiκ′ + l(p))}. It determines finitely many points of the fibre curve for each
   p, and the second equation of X has to be solved by the choice of p. A combination of Theorems OVA
   and QA is needed.
-* **On (ii).** Here two equations have to be solved near a real point of X_{e₁}, for the two scales
-  K and K^{e₁}. For a real component of C this is Theorem RC of `STRUCTURE_QUOTIENT.md`, whose
-  global input is that L·log|s| is onto ℝ² (Lemma AS). For dim R = 2 it is step 2 of Theorem QA.
+* **On (ii).** Let the image in N_ℂ be {g(y′) = 0}. The first equation then is one on the quotient
+  curve W′ alone, up to lower order, and the second one has to be solved on the fibre curve over a
+  point p that is no longer free. If the image in R_ℂ is {g(z) = 0}, the roles are exchanged. The
+  difficult case is that of a rational hyperplane, where the values omitted by a character come in,
+  as in step 3 of Theorem WW, but for two equations.
 
-## 4. Numerics [N]
+## 5. Numerics [N]
 
-`num/wall_check.py` tests case (II) with n = 5, k = 2, r = 3, W = {(t, 1 + t, v, 1 + v, v − 2 + t)},
-P: t = 0, and X = {y₁ = iy₂ + z₃/y₂, q·z = cy₂²/(2πi) + a·iy₂ + b/y₂ + d}, e = 2. Newton's method,
-started at the solution of the limit equation, converges for K = 3, 10, 30, 100, with residuals
-below 10^{−60}, and log|t| ≈ −5.95K, in each of these cases:
+**5.1 `num/wall_check.py` (Theorem WW).** It tests case (II) with n = 5, k = 2, r = 3, W = {(t, 1 +
+t, v, 1 + v, v − 2 + t)}, P: t = 0, and X = {y₁ = iy₂ + z₃/y₂, q·z = cy₂²/(2πi) + a·iy₂ + b/y₂ + d},
+e = 2. Newton's method, started at the solution of the limit equation, converges for K = 3, 10, 30,
+100, with residuals below 10^{−60}, and log|t| ≈ −5.95K, in each of these cases:
 * q = (1, √2, 0), a = 0, as in (IIc): v tends to a finite limit;
 * the same with a = ±0.3, as in (IIb): log|v| grows linearly in K, with the sign of −a;
 * q = (1, 0, 0), e^d = −2, attained by χ = v: v → −2;
@@ -254,3 +360,10 @@ below 10^{−60}, and log|t| ≈ −5.95K, in each of these cases:
   step 3.
 
 Not tested: case (I), the intermediate scales with non-integral exponents, and Lemma LVW.
+
+**5.2 `num/realweight_check.py` (Theorem RWD, step 2(a)).** The same W, e = 2, and X = {z₁ = (y₁² +
+√2y₂²)/(2πi) + a₁iy₁, z₂ = y₁y₂/(2πi) + a₂iy₂}, whose cone X₂ is real and dominates both factors.
+For three values of (a₁, a₂), five phases of t and the three rays of Φ the script looks for a point
+t₀ with Θ(t₀) on the ray. For every (a₁, a₂) at least one ray is met, as the proof says. From there
+Newton's method for the full system converges for K = 4, 16, 64, with residuals below 10^{−80}, and
+the solutions tend to t₀. Steps 1 and 2(b) of Theorem RWD were not tested.

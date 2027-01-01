@@ -151,9 +151,10 @@ Route B (§4) survives only in a weakened form.
     `combined/WEIGHTED_WALLS.md`), outside the exception (i) below.
   * *What is missing* (Question QW of `combined/STRUCTURE_QUOTIENT.md`; Corollary WWQ of
     `combined/WEIGHTED_WALLS.md`): (i) X contained in a hypersurface {q·z = P(y′)}, z the
-    coordinates along R, q rational, P a polynomial of degree ≥ 2; (ii) all mass of all X_e on
-    imaginary points, where two equations at the scales K and K^e have to be solved near a real
-    component of X_e. The first case is n = 6, dim R = 3.
+    coordinates along R, q rational, P a polynomial of degree ≥ 2; (ii) all mass of all X_e on real
+    components whose image in ℂⁿ/R_ℂ or in R_ℂ is a hypersurface, so that one of the two equations
+    involves only one factor at leading order. Real components that dominate both factors give
+    points (Theorem RWD there). The first case is n = 6, dim R = 3.
 
   X not a complete intersection, C not generically reduced, and W not schön are not treated for n ≥
   5, except when (Q) alone applies: Theorems QA and QB need none of these hypotheses.
@@ -350,11 +351,11 @@ Every [P] result. In order of how much rests on it:
    (`combined/GLOBAL_N5.md`), and all of `combined/POSITIVE_MASS.md`, above all Lemmas SMP and HI,
    Propositions NRP, FF and PF, and Theorem LSₙ; Theorems RIG and WPF of `combined/PRODUCT_MASS.md`
    (steps 3–6 of the first; in the second the limits Z_β at a real point, and the use of
-   Kalkbrener–Sturmfels' theorem), on which Theorem NEX rests; Lemma LVW and Theorem WW of
-   `combined/WEIGHTED_WALLS.md` (the change of N in case (II), and step 3); and, in
-   `combined/STRUCTURE_QUOTIENT.md`, Lemmas AS and LOC and Theorem RC, then the quotient theorems:
-   Lemma LBT and Theorem QA (the Wronskian bound and the use of Lemma SMP), and Theorem OVA (the
-   case division, and van der Waerden's theorem in cases I–III) with Theorem QB.
+   Kalkbrener–Sturmfels' theorem), on which Theorem NEX rests; Lemma LVW, Theorem WW (the change of
+   N in case (II), and step 3) and Theorem RWD (cases (β) and 2(b)) of `combined/WEIGHTED_WALLS.md`;
+   and, in `combined/STRUCTURE_QUOTIENT.md`, Lemmas AS and LOC and Theorem RC, then the quotient
+   theorems: Lemma LBT and Theorem QA (the Wronskian bound and the use of Lemma SMP), and Theorem
+   OVA (the case division, and van der Waerden's theorem in cases I–III) with Theorem QB.
 5. On route B: Theorem NW of `proof_side/WACP_FAILS.md`, which refutes the hypothesis of a published
    criterion (first Lemma ST, one stage of the escaping path, then the choice of integers in §5);
    Propositions RW and JT; and `proof_side/LEMMA_G.md` §4 (a specialist's check).
