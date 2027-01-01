@@ -1,0 +1,14 @@
+Part N
+  K =    15: solution (-0.51491532 + 0.45987074j), distance to the limit    0.0861, log|v|/K = -2.3956, residual < 1e-82
+  K =   102: solution (-0.50244652 + 0.3807313j), distance to the limit     0.006, log|v|/K = -2.50853, residual < 1e-341
+  K =   848: solution (-0.50159351 + 0.37406982j), distance to the limit  0.000711, log|v|/K = -2.51698, residual < 1e-2578
+  K =    15: solution (-0.51491403 + 0.45986624j), distance to the limit    0.0861, log|v|/K = 0.771279, residual < 1e-83
+  K =   102: solution (-0.50244651 + 0.38073122j), distance to the limit     0.006, log|v|/K = 0.636265, residual < 1e-342
+  K =   848: solution (-0.50159351 + 0.37406981j), distance to the limit  0.000711, log|v|/K = 0.624991, residual < 1e-2577
+Part R
+  K =    19: solution (0.42810471 + 0.52174079j), distance to the limit    0.0815, t = (0.132678 + 1.37702j), |t - t0| = 0.64, residual < 1e-57
+  K =   199: solution (0.37164257 + 0.58593489j), distance to the limit   0.00396, t = (0.203645 + 1.3665j), |t - t0| = 0.571, residual < 1e-55
+  K =  1999: solution (0.37245183 + 0.58513297j), distance to the limit   0.00282, t = (0.647688 + 1.16784j), |t - t0| = 0.0861, residual < 1e-53
+  K =    19: solution  (0.4281007 + 0.52174152j), distance to the limit    0.0815, t = (-0.013702 + 0.562824j), |t - t0| = 0.323, residual < 1e-57
+  K =   199: solution (0.37164253 + 0.58593489j), distance to the limit   0.00396, t = (0.0187326 + 0.56245j), |t - t0| = 0.293, residual < 1e-56
+  K =  1999: solution (0.37245183 + 0.58513297j), distance to the limit   0.00282, t = (0.224212 + 0.491363j), |t - t0| = 0.0768, residual < 1e-53

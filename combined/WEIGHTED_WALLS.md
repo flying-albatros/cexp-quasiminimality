@@ -11,10 +11,11 @@ outside expert.
   points, unless X lies in a hypersurface {q·z = P(y′)} with q a rational covector on R and P a
   polynomial of degree ≥ 2.
 * §3. **Theorem RWD.** If some X_e has a real component that dominates N_ℂ and R_ℂ, the same
-  conclusion holds.
+  conclusion holds. **Theorem RWH** (§3.1): so does any other real component with mass, unless it
+  lies in {q·y′ = 0} or {q·z = A(y′)} with q rational.
 * §4. What is left of Question QW: (i) X ⊆ {q·z = P(y′)}; (ii) all mass of all X_e on real
-  components whose image in N_ℂ or R_ℂ is a hypersurface.
-* §5. Numerics: `num/wall_check.py`, `num/realweight_check.py`.
+  components of these two kinds.
+* §5. Numerics: `num/wall_check.py`, `num/realweight_check.py`, `num/realhyper_check.py`.
 
 **Notation.** N is a rational complement of R, ℂⁿ = N_ℂ × R_ℂ, y = (y′, z), k = dim N = n − r. F′ =
 {u_P} and F_R = {v_Q} are the fans of `POSITIVE_MASS.md` §5. T := T_{−F′} ⊗ T_{−F_R}. X_e is the
@@ -314,10 +315,82 @@ In all cases there are infinitely many exponential points, as |κ| → ∞, or (
 * **What is used.** That T ∧ [X_e] has mass on Z is not assumed; it follows, as some det(L′u_P,
   L_Rv_Q) is not 0. No rationality condition on Z is needed in step 2: the second scale K^{e−1}
   makes the lattice dense.
-* **Where domination is used.** If L_R has rank 1, the image of Z in N_ℂ is a hypersurface {g(y′) =
-  0}, and one of the two equations does not see z at leading order. If L′ has rank 1, the image in
-  R_ℂ is a hypersurface {g(z) = 0}, and one of them does not see y′. Then the imaginary parts cannot
-  be adjusted by κ_R alone, or the directions μ_p are constant.
+### 3.1 Components with a hypersurface as image
+
+> **Theorem RWH (the other real components) [P].** Let X, W, R be as in Theorem WW, and let Z be a
+> real component of X_e, e > 1 rational, that is neither D′ × R_ℂ nor N_ℂ × Y′. Then X × W has
+> infinitely many exponential points, or (PH) holds, or one of the following does:
+> * (RN) Z ⊆ {q·y′ = 0} for some 0 ≠ q ∈ (N ∩ ℤⁿ)^*;
+> * (RR) Z ⊆ {q·z = A(y′)} near its generic imaginary points, for some 0 ≠ q ∈ (R ∩ ℤⁿ)^* and a
+>   function A(y′), homogeneous of degree e and algebraic, possibly 0.
+
+*Proof.* If Z dominates both factors this is Theorem RWD. Suppose that X × W has only finitely many
+exponential points and that (PH) fails. Notation as in the proof of Theorem RWD, step 0. L′ and L_R
+are not 0 at generic points, as Z is not invariant under N_ℂ or R_ℂ. The *axis* is the line ℝε₁ ⊆ ℝ²
+of the first row.
+
+**Case R: L′ has rank 1, L_R rank 2.** The image of Z in R_ℂ is a hypersurface {g(z) = 0}. Choose
+the rows such that
+     L = ((r′, ϱ₁), (0, ϱ₂)), r′ ≠ 0, ϱ₂ ≠ 0 the conormal of {g = 0}.
+   So L′u_P = (r′·u_P)ε₁, and r′·u_P takes both signs. Im c_κ can still be adjusted by κ_R alone,
+   and η, a are defined as before. Write a = (a₁, a₂).
+   1. *η < 1, a₂ ≠ 0 at some x ∈ 𝒪.* If a lies in an open ray of Φ, (α) applies: this ray is not on
+      the axis, so λL′ ≠ 0. Otherwise the union of the segments a + ℝ_{≥0}(−L′u_P) is the line a +
+      ℝε₁, which does not contain 0. Some −L_Rv_Q has a second coordinate of the sign of a₂, by
+      balancing. So the line crosses an open ray transversally, and (β′) applies.
+   2. *η < 1, a₂ ≡ 0.* So a = a₁ε₁, a₁ ≠ 0 on 𝒪 after shrinking, and there is P with r′·u_P of the
+      sign of a₁. This is case (β) of Theorem RWD, with μ the second coordinate and ϱ_R = ϱ₂ ≠ 0. So
+      there are exponential points, or (PH) holds.
+   3. *η ≥ 1.* Let a₂ be the second coordinate of the vector a₁(x) of step 2 there. Θ(B) is the line
+      {second coordinate = a₂}, since r′·log|s′| takes all real values on B. If a₂ ≠ 0, it meets an
+      open ray transversally, and (a) applies. If a₂ = 0, {Θ = 0} contains an arc γ, and d =
+      (r′·∂l)ε₁ is a multiple of a real vector, ≠ 0 at a generic point p₀ of γ. So μ is the second
+      coordinate, μL_R = ϱ₂, and (b) applies if ϱ₂(x) ∉ ℝ·ℚ^r for some x ∈ 𝒪. Otherwise ϱ₂ has a
+      constant rational direction q, {g = 0} = {q·z = 0}, and this is (RR) with A = 0.
+
+**Case N: L_R has rank 1.** L′ may have rank 1 or 2. The image of Z in N_ℂ is a hypersurface {g(y′)
+= 0}. Choose the rows such that
+     L = ((r₁, ϱ), (r₂, 0)), ϱ ≠ 0, r₂ ≠ 0 the conormal of {g = 0}.
+   All L_Rv_Q = (ϱ·v_Q)ε₁ lie on the axis, in both directions, so Φ is the axis. Suppose that (RN)
+   fails. Then r₂(x) ∉ ℝ·ℚ^k for generic x ∈ 𝒪: otherwise its direction is constant by Baire's
+   theorem and analyticity. The first row is counted in units of K^{−e}, and the second in units of
+   K^{−1}:
+     c¹_κ := K^eH_K¹, c²_κ := K·H_K² at δ_K^{−1}(2πiκ).
+   *Lattice points.* Im c¹_κ can be adjusted up to O(1) by κ_R, and a change of κ_R by w changes
+   c²_κ by o(K^{1−e}|w|). Im c²_κ can be given any value up to o(1) by bounded changes of κ′, since
+   r₂ is irrational; these change Im c¹_κ by O(K^{e−1}), which is corrected by |w| = O(K^{e−1}),
+   with the effect o(1) on c²_κ. So both can be prescribed, up to O(1) and o(1). Let K^{−η₁}a₁(x)
+   and K^{−η₂}a₂(x) be the first terms of Re H_K¹ and Re H_K² on {Im H_K ≈ 0}, and shrink 𝒪 such
+   that a₁, a₂ ≠ 0 on it, as far as η₁, η₂ < ∞.
+   1. *η₁ < 1, η₁ < η₂.* Choose Q such that ϱ·v_Q has the sign of a₁. As in case (I) of Theorem WW
+      let Y = π_v(Z), v = v_Q, with the conormal (r₂, 0), which satisfies (3). At the base points Re
+      K^eS_K = −K^{e−η₁}(s₀ + o(1)), s₀ > 0. The number c_K of step 1 there has Re c_K =
+      O(K^{1−η₂}) + o(K^{1−η₁}) = o(K^{1−η₁}). In (Ia), (Ib), (Ic) and step 3 the solutions have
+      |l(b)| = O(1 + |Re c_K| + log K) = o(K^{1−η₁}), so Re K^eS_K changes by o(K^{e−η₁}) and tends
+      to −∞ at them. So case (I) of Theorem WW applies, and it has no exception: there are
+      exponential points.
+   2. *η₂ < 1, η₂ ≤ η₁.* Put T := K^{1−η₂} → ∞. Now K^{1−e}T^{−1}(c¹_κ, K^{e−1}c²_κ) → a := (a₁ or
+      0, a₂), a₂ ≠ 0, and with the two units (9) holds as before. As r₂·u_P takes both signs, some
+      segment a + ℝ_{>0}(−L′u_P) crosses the axis, transversally. If it does so off 0, this is (β′)
+      with an open ray of Φ. If this happens for no x ∈ 𝒪, then a ∈ ℝ_{>0}L′u_P on 𝒪, for one P
+      after shrinking 𝒪. This is (β), with μL_R a non-zero multiple of ϱ, as L′u_P does not lie on
+      the axis. So there are exponential points, or (PH) holds.
+   3. *η₁, η₂ ≥ 1.* Let Θ = (Θ₁, Θ₂) := a* + L′log|s′| with a* ∈ ℝ² the limit of (K^{1−e}Re c¹_κ, Re
+      c²_κ). Θ₂ is harmonic, not constant, and takes all real values. If Θ₁(p₀) ≠ 0 for some p₀ with
+      Θ₂(p₀) = 0, this is step 2(a) of Theorem RWD, with λ the second coordinate: the imaginary part
+      β of the limit equation can be prescribed in both rows, and λL′l = r₂·l is not constant. So
+      let Θ₁ = 0 on {Θ₂ = 0}, and let γ ⊆ {Θ₂ = 0} be an arc. As in step 2(b), d = L′∂l is on γ a
+      complex multiple of a real vector, and it does not lie on the axis, as r₂·∂l ≠ 0 at generic
+      points of γ. So μ_pL_R is a non-zero multiple of ϱ. If ϱ(x) ∉ ℝ·ℚ^r for some x ∈ 𝒪 with r₂(x)
+      irrational, step 2(b) gives exponential points: choose κ with Im c²_κ(p₀) = o(1) and Im
+      c¹_κ(p₀) = O(1), so that c_κ(p₀) = o(K^{e−1}) in both rows, and solve the row D by p_K. Then
+      change κ_R by w = o(K^{e−1}) to get Im c^μ = O(1), and go on as there.
+   4. *ϱ rational.* Otherwise ϱ(x) ∈ ℝ·ℚ^r on 𝒪, so it is a multiple of a constant primitive q ∈ (R
+      ∩ ℤⁿ)^*. H_∞¹ = 0 can be solved for q·z, and its derivative in the other coordinates of z is 0
+      on Z. So q·z = A(y′) on Z, and this is (RR). ∎
+
+* **The two cases left** are those in which a character of T_R, or of (ℂ^×)ⁿ/T_R, sees one of the
+  two equations alone. They are the analogue of the omitted coincidences for W itself.
 
 ## 4. What is left of case A
 
@@ -327,25 +400,25 @@ In all cases there are infinitely many exponential points, as |κ| → ∞, or (
 > π(X) is dense, and
 > * (i) X ⊆ {q·z = P(y′)} as in (PH), or
 > * (ii) for every e > 1 the mass T ∧ [X_e] lies on iℝⁿ; for some e₁ it is not 0; and every
->   component Z of X_{e₁} that carries mass is real, and its image in N_ℂ or in R_ℂ is a
->   hypersurface.
+>   component Z of X_{e₁} that carries mass is real and satisfies (RN) or (RR) of Theorem RWH: Z ⊆
+>   {q·y′ = 0} or Z ⊆ {q·z = A(y′)}, with q rational.
 
 *Proof.* Theorem STQ of `STRUCTURE_QUOTIENT.md` gives the first part. Suppose (i) fails. By Theorem
 WW the mass lies on iℝⁿ, and by Proposition MWC of `PRODUCT_MASS.md` it is not 0 for some e₁. Let Z
 carry mass. The mass charges no set of zero (n − 2)-dimensional measure (Lemma KZM(c) of
-`POSITIVE_MASS.md`), so Z ∩ iℝⁿ has dimension n − 2, and Z is real. By Theorem RWD Z does not
-dominate both factors. Z is not D′ × R_ℂ or N_ℂ × Y′, since these carry no mass. So L′ ≠ 0 and L_R ≠
-0 at generic points, and the image of Z in a factor that it does not dominate is a hypersurface. ∎
+`POSITIVE_MASS.md`), so Z ∩ iℝⁿ has dimension n − 2, and Z is real. Z is not D′ × R_ℂ or N_ℂ × Y′,
+since these carry no mass. Theorem RWH applies. ∎
 
 * **On (i).** In (PH) the equation q·z = P(y′) has one unknown less. On the fibre of W over p it
   reads s_R^q = e^{P(2πiκ′ + l(p))}. It determines finitely many points of the fibre curve for each
   p, and the second equation of X has to be solved by the choice of p. A combination of Theorems OVA
   and QA is needed.
-* **On (ii).** Let the image in N_ℂ be {g(y′) = 0}. The first equation then is one on the quotient
-  curve W′ alone, up to lower order, and the second one has to be solved on the fibre curve over a
-  point p that is no longer free. If the image in R_ℂ is {g(z) = 0}, the roles are exchanged. The
-  difficult case is that of a rational hyperplane, where the values omitted by a character come in,
-  as in step 3 of Theorem WW, but for two equations.
+* **On (ii).** In (RN) the value of the character s′^q on the quotient curve is prescribed to
+  leading order, so p is no longer free, or runs into a puncture if the value is omitted, and the
+  second equation has to be solved on the fibre curve over p. In (RR) the value of s_R^q is
+  prescribed, and p is determined by the other equation. Step 3 of Theorem WW treats one such
+  equation. Here the second one, whose lower order terms can be of any size between 1 and K^{e−1},
+  has to be solved at the same time.
 
 ## 5. Numerics [N]
 
@@ -367,3 +440,14 @@ For three values of (a₁, a₂), five phases of t and the three rays of Φ the 
 t₀ with Θ(t₀) on the ray. For every (a₁, a₂) at least one ray is met, as the proof says. From there
 Newton's method for the full system converges for K = 4, 16, 64, with residuals below 10^{−80}, and
 the solutions tend to t₀. Steps 1 and 2(b) of Theorem RWD were not tested.
+
+**5.3 `num/realhyper_check.py` (Theorem RWH).** The same W, e = 2.
+* *Part N.* X = {y₁ = √2y₂ + 1/5 + z₃/y₂³, z₁ = y₂²/(2πi) + a·iy₂}, with the irrational hyperplane
+  {y₁ = √2y₂} as image in N. t₀ is fixed on {Θ₂ = 0}. For a = ±1/4 and the best K in [5, 20), [50,
+  200), [500, 2000), Newton's method converges. The solutions t tend to t₀, and log|v|/K tends to a
+  limit of either sign: this is case N, item 3, with Θ₁ ≠ 0.
+* *Part R.* X = {z₁ + √2z₂ = 1/5 + z₃/y₂³, z₁ = (y₁² + y₁y₂)/(2πi) + a·iy₁}, with an irrational
+  hyperplane as image in R: case R, item 3, with a₂ = 0. For K up to 1999 the solutions v tend to a
+  prescribed v₀, and the t to a point with Θ = 0.
+
+The other cases of Theorem RWH were not tested.

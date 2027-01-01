@@ -712,16 +712,16 @@ conserved for K large. So there is an exponential point with |y′| ≍ K. ∎
 > W have infinitely many exponential points in the two cases left by Corollary WWQ of
 > `WEIGHTED_WALLS.md`?
 > * (i) X ⊆ {q·z = P(y′)}, 0 ≠ q ∈ (R ∩ ℤⁿ)^*, P a polynomial of degree ≥ 2.
-> * (ii) For every e > 1 the mass of X_e for −F′ × −F_R lies on iℝⁿ, and the components that carry
->   it have a hypersurface as image in ℂ^k or in R_ℂ.
+> * (ii) For every e > 1 the mass of X_e for −F′ × −F_R lies on iℝⁿ, and every component that
+>   carries it is real and lies in {q·y′ = 0} or in {q·z = A(y′)}, with q a rational covector.
 
 * **On (i).** On the fibre of W over p the equation reads s_R^q = e^{P(y′)}, y′ = 2πiκ′ + l(p). It
   leaves finitely many points of the fibre curve, and the second equation of X has to be solved by
   the choice of p. This asks for a combination of Theorems OVA and QA.
 * **On (ii).** For r = 2, §4 replaces the charts by an argument with one function on log W′. For r ≥
-  3 there are two equations at the two scales K and K^{e₁}. Real components of X_{e₁} that dominate
-  both factors give points (Theorem RWD of `WEIGHTED_WALLS.md`). In (ii) one of the two equations
-  involves only y′, or only z, at leading order.
+  3 there are two equations at the two scales K and K^{e₁}. All other real components of X_{e₁} with
+  mass give points, outside (i) (Theorems RWD, RWH of `WEIGHTED_WALLS.md`). In (ii) the value of a
+  character is prescribed by one equation, and the other one has to be solved at the same time.
 * The first case is n = 6, k = r = 3.
 
 ## 8. Beyond products with a surface (sketch)
