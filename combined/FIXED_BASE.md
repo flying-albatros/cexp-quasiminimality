@@ -131,8 +131,9 @@ direction θ.
   a·y′ − c with a rational, or one of these two hypotheses fails for it.
 * **On g₀.** At real zeros of g₀ the lower order terms of G and log s̃ enter at the same order.
   Corollary RZP of `REAL_ZEROS.md` settles the case that g₀ has a simple irreducible real factor
-  with a real zero set of full dimension, with exceptions for rational linear factors. Left are g₀
-  without such a factor: no real zeros of dimension r − 2, or only multiple factors.
+  with a real zero set of full dimension, with exceptions for rational linear factors. Corollary MZP
+  of `INTERMEDIATE_SCALES.md` does this for multiple real factors, if G_{δ−1}/u depends on y′ there.
+  Left are mainly the g₀ without real zeros of dimension r − 2.
 
 ## 3. Every X in case A: contacts over a fixed base point
 
@@ -236,8 +237,8 @@ in §1. Take θ_K → θ with Kθ_K ∈ ℤ^r, and t = e^{Kρ}, ρ near ρ₀. T
 * **What is left.** If π(X) is dense, some component Z of Z_∞ dominates N_ℂ. If it does not dominate
   R_ℂ, its image is a hypersurface cone {g = 0} ⊂ R_ℂ or has codimension 2. So the cones at infinity
   of the fibres X_{y′} have a component in a fixed hypersurface cone of R_ℂ. Under (PH) the image
-  has codimension 2. Theorems FBH and TLQ of `REAL_ZEROS.md` treat both cases when Z has
-  multiplicity one.
+  has codimension 2. Theorems FHM and ISL of `INTERMEDIATE_SCALES.md` and TLQ of `REAL_ZEROS.md`
+  treat these cases.
 
 ## 4. Numerics [N]
 

@@ -10,7 +10,7 @@ W. All proofs are written out here and not checked by an outside expert.
   harmonic.
 * §3. **Theorem TLQ.** A component N_ℂ × Y of multiplicity one, Y real of codimension 2, gives
   points if the first-order function φ_θ grows faster than linearly in y′, with two exceptions.
-* §4. Consequences for Question QW. It is not settled.
+* §4. Consequences for Question QW. It is not settled; see `INTERMEDIATE_SCALES.md` §3.
 * §5. Numerics: `num/realzero_check.py`.
 
 *First-order functions.* Let Z be a component of Z_∞ of multiplicity one, and ε = 1/K. The closure
@@ -239,19 +239,8 @@ spanned by the dz̄_i. Put A_i := −φ_i(·, 2πiθ), A_a accordingly for a ∈
 m₂a₂ with m₂ ≠ 0, as P is not linear; so a₂ is proportional to a rational vector, for generic θ, and
 S is linear and rational. In (E2) S is rational and linear as well. ∎
 
-* **What is left of Question QW.** π(X) is dense, so some component Z of Z_∞ dominates N_ℂ. By
-  Theorems FBM, FBH and TLQ we can suppose that each such Z is of one of the following kinds:
-  1. Z dominates R_ℂ, and the real symmetry (RS) holds;
-  2. Z lies over a real hyperbolic {g = 0}, and has multiplicity ≥ 2 in Z_∞ or satisfies (O);
-  3. Z = N_ℂ × Y, codim Y = 2, and Y is not real, or Z has multiplicity ≥ 2, or e_θ ≤ 1, or (E1) or
-     (E2) holds.
-* **Examples not covered.** Kind 3 with Y not real: X = {z₁ = P(y′), z₂ + iz₃ = H(y′)}. Here no
-  lattice direction of R_ℂ is an asymptotic direction of the fibres of X, and all points have y′ →
-  ∞. Only Theorem WW applies. Kind 3 with multiplicity 2: {z₁ = P(y′), z₂² = y₁z₃ + H(y′)}, where
-  the next term has the size K^{1/2}.
-* **The obstruction.** Multiplicities need the same theorems at intermediate scales K^β, 0 < β < 1.
-  For Y not real one needs a version of Lemma TRP for two equations at the scales of
-  `WEIGHTED_WALLS.md`, in which z is not large against all powers of y′.
+* **What is left.** Theorem FBH(b), (c) and the case of multiple components are treated by Theorems
+  FHM and ISL of `INTERMEDIATE_SCALES.md`, whose §3 lists what is left of Question QW.
 
 ## 5. Numerics [N]
 
